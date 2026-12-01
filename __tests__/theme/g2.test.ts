@@ -90,6 +90,7 @@ describe('G2 theme mapping', () => {
     ).toEqual([
       {
         text: 'value',
+        formatter: expect.any(Function),
         position: 'inside',
         transform: [
           { type: 'contrastReverse', palette: ['#111827', '#ffffff'] },
@@ -107,11 +108,37 @@ describe('G2 theme mapping', () => {
     expect(getDataLabels(explicit, { visible: true, text: 'value', contrast: 'inside' })).toEqual([
       {
         text: 'value',
+        formatter: expect.any(Function),
         fill: '#f8fafc',
         transform: [{ type: 'overflowStroke' }],
         lineWidth: 1.5,
         paintFirst: 'stroke',
       },
     ]);
+  });
+
+  it.each([
+    [0.1 + 0.2, '0.3'],
+    [1.23456789123, '1.2346'],
+    [-1.23455, '-1.2346'],
+    [1234.23, '1234.23'],
+    [0.0001, '0.0001'],
+    [-1.23456789123e-9, '-1.235e-9'],
+    [-0, '0'],
+    [1e21, '1e+21'],
+    ['001.23456789', '001.23456789'],
+    ['A: 12.5%', 'A: 12.5%'],
+  ])('formats data label %s as %s by default', (value, expected) => {
+    const [label] = getDataLabels({}, { defaultVisible: true, text: 'value' })!;
+    const formatter = label.formatter as (value: unknown) => string;
+    expect(formatter(value)).toBe(expected);
+  });
+
+  it('preserves explicit data label formatters', () => {
+    const formatWithUnit = (value: unknown) => `${value} kg`;
+    for (const formatter of ['~s', formatWithUnit]) {
+      const [label] = getDataLabels({}, { defaultVisible: true, text: 'value', formatter })!;
+      expect(label.formatter).toBe(formatter);
+    }
   });
 });

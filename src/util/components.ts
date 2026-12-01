@@ -9,6 +9,25 @@ export const resolveChartLocale = (locale?: string): ChartLocale =>
 export const getColorLegend = (visible: boolean): false | { color: Record<string, never> } =>
   visible ? { color: {} } : false;
 
+const labelPrecision = 4;
+const labelMinimum = 10 ** -labelPrecision;
+const labelDecimal = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: labelPrecision,
+  useGrouping: false,
+});
+
+function formatValueLabel(value: unknown): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
+  if (value === 0) return '0';
+  const magnitude = Math.abs(value);
+  if (magnitude >= 1e21) return String(value);
+  if (magnitude < labelMinimum) {
+    const [coefficient, exponent] = value.toExponential(labelPrecision - 1).split('e');
+    return `${Number(coefficient)}e${exponent}`;
+  }
+  return labelDecimal.format(value);
+}
+
 /** Label content and placement belong to the chart; paint comes from the native theme. */
 export function getDataLabels(
   theme: Theme,
@@ -18,6 +37,7 @@ export function getDataLabels(
     contrast,
     style,
     transform,
+    formatter = formatValueLabel,
     ...content
   }: {
     visible?: boolean;
@@ -29,7 +49,7 @@ export function getDataLabels(
     position?: string;
     dx?: number;
     dy?: number;
-    formatter?: string;
+    formatter?: string | ((value: unknown) => string);
   },
 ): Record<string, unknown>[] | undefined {
   if (visible === false) return [];
@@ -49,6 +69,7 @@ export function getDataLabels(
   return [
     {
       ...content,
+      formatter,
       ...(strokeTransform.length ? { lineWidth: 1.5, paintFirst: 'stroke' } : {}),
       ...(transforms.length ? { transform: transforms } : {}),
       ...style,
