@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { readCatalog, readEntry } from './gallery-catalog.mjs';
+import { galleryPreviewKeys } from './gallery-preview-keys.mjs';
 
 const site = resolve(import.meta.dirname, '..');
 const catalog = readCatalog(join(site, 'content/gallery'));
@@ -115,6 +124,72 @@ console.log(
 console.log(
   'SEE Conf: 77 independent entries, 10 layouts, 10 themes, 13 chart types; original attribution and local rendering data.',
 );
+
+if (!process.argv.includes('--export')) {
+  const root = mkdtempSync(join(tmpdir(), 'gptvis-gallery-previews-'));
+  try {
+    const fakeSite = join(root, 'site');
+    function write(path, value = '') {
+      const file = join(fakeSite, path);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, value);
+    }
+    for (const path of [
+      'app/globals.css',
+      'app/gallery/gallery.module.css',
+      'app/components/I18nProvider.tsx',
+      'next.config.ts',
+      'postcss.config.mjs',
+      'tsconfig.json',
+      'package.json',
+      'pnpm-lock.yaml',
+      '../package.json',
+      '../pnpm-lock.yaml',
+      'scripts/gallery-preview-keys.mjs',
+      'scripts/generate-gallery-previews.mjs',
+    ])
+      write(path);
+    const themes = '../src/theme/presets.ts';
+    write('../src/index.ts', "export { THEME_PRESETS } from './theme/presets';");
+    write(themes, "export const THEME_PRESETS = [{ id: 'ink', radius: 1 }, { id: 'sand' }];");
+    write('messages/zh.json', '{"Home":"首页","Chart":"图表"}');
+    write('public/alpha.svg', '<svg/>');
+    const cases = 'content/gallery/cases';
+    write(`${cases}/alpha/index.tsx`, "import './chart'; export const image = '/alpha.svg';");
+    write(`${cases}/alpha/chart.ts`, "import('@antv/gpt-vis'); export const theme = 'ink';");
+    write(`${cases}/beta/index.tsx`, "import('@antv/gpt-vis'); export const theme = 'sand';");
+    write(`${cases}/gamma/index.tsx`, "import('@antv/gpt-vis'); export const title = 'Chart';");
+    const entries = ['alpha', 'beta', 'gamma'].map((slug) => ({ slug }));
+    let previous = await galleryPreviewKeys(fakeSite, entries);
+    async function expectChanges(expected) {
+      const current = await galleryPreviewKeys(fakeSite, entries);
+      assert.deepEqual(
+        [...current].filter(([slug, key]) => previous.get(slug) !== key).map(([slug]) => slug),
+        expected,
+      );
+      previous = current;
+    }
+    write('app/(zh)/zh/page.tsx', 'export const metadata = { title: "New home title" };');
+    write('messages/zh.json', '{"Home":"新首页","Chart":"图表"}');
+    await expectChanges([]);
+    write(
+      `${cases}/alpha/chart.ts`,
+      "import('@antv/gpt-vis'); export const theme = 'ink', count = 2;",
+    );
+    await expectChanges(['alpha']);
+    write('public/alpha.svg', '<svg width="1"/>');
+    await expectChanges(['alpha']);
+    write(themes, "export const THEME_PRESETS = [{ id: 'ink', radius: 2 }, { id: 'sand' }];");
+    await expectChanges(['alpha']);
+    write('messages/zh.json', '{"Home":"新首页","Chart":"统计图"}');
+    await expectChanges(['gamma']);
+    write('app/globals.css', 'body { color: red; }');
+    await expectChanges(['alpha', 'beta', 'gamma']);
+    console.log('Gallery preview cache: per-work imports, themes, translations and shared styles.');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
 
 if (process.argv.includes('--export')) {
   const out = join(site, 'out');

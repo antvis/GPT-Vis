@@ -2,14 +2,11 @@
 
 import { useState } from 'react';
 import { LiveChart } from '../../../../app/components/LiveChart';
-import {
-  dashboardChartTheme,
-  dashboardColors,
-} from '../../../../app/gallery/official-example-theme';
 import styles from '../../../../app/gallery/official-example.module.css';
 import { cn } from '../../../../app/lib/cn';
 import type { GalleryMetadata } from '../../types';
 import { records, regions, summarize, weeks } from './data';
+import { dashboardChartTheme, dashboardColors } from './theme';
 
 export const metadata = {
   title: '零售经营驾驶舱：从总览到区域',

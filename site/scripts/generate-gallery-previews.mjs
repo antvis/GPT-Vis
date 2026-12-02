@@ -1,5 +1,4 @@
 import { spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
@@ -9,18 +8,34 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { createServer } from 'node:net';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from 'playwright';
 import { readCatalog } from './gallery-catalog.mjs';
+import { galleryPreviewKeys, hashParts } from './gallery-preview-keys.mjs';
 
 const site = resolve(import.meta.dirname, '..');
 const output = join(site, 'public/gallery/previews');
 const manifestFile = join(site, '.cache/gallery-previews.json');
 const { entries } = readCatalog(join(site, 'content/gallery'));
+const keys = await galleryPreviewKeys(site, entries);
+if (process.argv.includes('--cache-key')) {
+  console.log(hashParts([...keys]));
+  process.exit(0);
+}
+const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {};
+const jobs = entries
+  .map((entry) => ({ entry, key: keys.get(entry.slug) }))
+  .filter(({ entry, key }) => {
+    const previous = manifest[entry.slug];
+    return previous?.key !== key || !existsSync(join(output, `${entry.slug}-${key}.webp`));
+  });
+if (process.argv.includes('--needs-capture')) {
+  console.log(jobs.length > 0);
+  process.exit(0);
+}
+
 mkdirSync(output, { recursive: true });
 mkdirSync(dirname(manifestFile), { recursive: true });
-const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {};
 
 function pruneOldImages() {
   const active = new Set(entries.map(({ slug }) => manifest[slug]?.src.split('/').pop()));
@@ -29,53 +44,13 @@ function pruneOldImages() {
   }
 }
 
-function files(root) {
-  return readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(root, entry.name);
-    if (entry.name.startsWith('.') || entry.name.includes('.generated.')) return [];
-    return entry.isDirectory() ? files(path) : [path];
-  });
-}
-function hash(paths) {
-  const digest = createHash('sha256');
-  for (const path of paths.sort()) digest.update(relative(site, path)).update(readFileSync(path));
-  return digest.digest('hex');
-}
-// Every shared rendering dependency invalidates the cache. Individual entries only
-// invalidate their own image. Content hashes keep deployed assets immutable.
-const shared = hash([
-  ...files(join(site, 'app')),
-  ...files(join(site, '../src')),
-  ...files(join(site, 'messages')),
-  ...files(join(site, 'public/gallery/seeconf-2026/materials')),
-  ...['package-lock.json', 'pnpm-lock.yaml']
-    .map((name) => join(site, name))
-    .filter((path) => existsSync(path)),
-  ...[
-    'package.json',
-    'next.config.ts',
-    'content/gallery/types.ts',
-    'scripts/generate-gallery-previews.mjs',
-  ].map((name) => join(site, name)),
-]);
-const jobs = entries
-  .map((entry) => ({
-    entry,
-    key: createHash('sha256')
-      .update(shared)
-      .update(hash(files(join(site, 'content/gallery/cases', entry.slug))))
-      .digest('hex')
-      .slice(0, 20),
-  }))
-  .filter(({ entry, key }) => {
-    const previous = manifest[entry.slug];
-    return previous?.key !== key || !existsSync(join(site, 'public', previous.src));
-  });
 if (!jobs.length) {
   pruneOldImages();
   console.log(`Gallery previews: ${entries.length} cached images ready.`);
   process.exit(0);
 }
+
+const { chromium } = await import('playwright');
 
 // A private Next dev instance avoids the build -> screenshot -> rebuild cycle and
 // works on a cold checkout. It never invokes predev recursively.

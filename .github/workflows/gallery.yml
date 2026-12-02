@@ -5,12 +5,9 @@ on:
     paths:
       - 'site/**'
       - 'src/**'
-      - '.github/workflows/gallery.yml'
-  push:
-    branches: [ai]
-    paths:
-      - 'site/**'
-      - 'src/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/actions/gallery-preview-cache/**'
       - '.github/workflows/gallery.yml'
 
 permissions:
@@ -32,20 +29,7 @@ jobs:
         run: pnpm build
       - name: Install site dependencies
         run: pnpm --dir site install --no-frozen-lockfile
-      - name: Install preview browser
-        working-directory: site
-        run: pnpm exec playwright install --with-deps chromium
-      - uses: actions/cache@v4
-        with:
-          path: |
-            site/public/gallery/previews
-            site/.cache/gallery-previews.json
-          key: >-
-            gallery-previews-v2-${{ runner.os }}-${{ hashFiles('src/**', 'site/app/**',
-            'site/content/gallery/**', 'site/messages/**', 'site/scripts/**',
-            'site/public/gallery/seeconf-2026/materials/**', 'site/next.config.ts',
-            'site/package.json', 'site/pnpm-lock.yaml') }}
-          restore-keys: gallery-previews-v2-${{ runner.os }}-
+      - uses: ./.github/actions/gallery-preview-cache
       - name: Check contribution contract and source
         working-directory: site
         run: |
@@ -56,7 +40,35 @@ jobs:
           pnpm exec eslint app/gallery content/gallery scripts/*gallery*.mjs
       - name: Build and check static pages
         working-directory: site
+        env:
+          SITE_PREVIEW: '1'
         run: |
           pnpm build
           pnpm check:gallery --export
           pnpm check:i18n --export
+      - uses: actions/upload-artifact@v4
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          name: site-preview
+          path: site/out
+          if-no-files-found: error
+          retention-days: 1
+
+  preview:
+    needs: validate
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-preview
+          path: site/out
+      - uses: afc163/surge-preview@v1
+        with:
+          surge_token: ${{ secrets.SURGE_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          dist: site/out
+          build: echo "Site already built"

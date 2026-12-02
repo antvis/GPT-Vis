@@ -1,7 +1,7 @@
 import { LiveChart } from '../../../../app/components/LiveChart';
-import { reportChartTheme, reportColors } from '../../../../app/gallery/official-example-theme';
 import styles from '../../../../app/gallery/official-example.module.css';
 import type { GalleryMetadata } from '../../types';
+import { reportChartTheme, reportColors } from './theme';
 
 export const metadata = {
   title: '从第一次贡献到持续参与：社区半年观察',

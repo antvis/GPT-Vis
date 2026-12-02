@@ -1,30 +1,13 @@
 import type { CSSProperties } from 'react';
 import type { ThemeSpec } from '../../../src';
 
-const reportPalette = {
-  paper: '#fff8e7',
-  surface: '#fffdfa',
-  ink: '#321c32',
-  muted: '#675266',
-  rule: '#e8d9df',
-  accent: '#c21d65',
-  signal: '#ffb9d4',
-  tint: '#ffe487',
-};
+type Palette = Record<
+  'paper' | 'surface' | 'ink' | 'muted' | 'rule' | 'accent' | 'signal' | 'tint',
+  string
+>;
 
-const dashboardPalette: typeof reportPalette = {
-  paper: '#f2f1ed',
-  surface: '#fff',
-  ink: '#171717',
-  muted: '#505050',
-  rule: '#dbdad5',
-  accent: '#0066cc',
-  signal: '#fff',
-  tint: '#ffdf67',
-};
-
-const pageColors = (
-  palette: typeof reportPalette,
+export const exampleColors = (
+  palette: Palette,
 ): CSSProperties & Record<`--demo-${string}`, string> => ({
   '--demo-paper': palette.paper,
   '--demo-surface': palette.surface,
@@ -36,10 +19,10 @@ const pageColors = (
   '--demo-tint': palette.tint,
 });
 
-const chartTheme = (
+export const exampleChartTheme = (
   id: string,
   label: string,
-  palette: typeof reportPalette,
+  palette: Palette,
   series: string[],
   rounded: boolean,
 ): ThemeSpec => ({
@@ -73,21 +56,3 @@ const chartTheme = (
     },
   },
 });
-
-export const reportColors = pageColors(reportPalette);
-export const dashboardColors = pageColors(dashboardPalette);
-
-export const reportChartTheme = chartTheme(
-  'gallery-fizz',
-  'Community report',
-  reportPalette,
-  ['#3674c7', '#dc9826'],
-  true,
-);
-export const dashboardChartTheme = chartTheme(
-  'gallery-bauhaus',
-  'Retail dashboard',
-  dashboardPalette,
-  ['#d4a017', '#dc2626'],
-  false,
-);

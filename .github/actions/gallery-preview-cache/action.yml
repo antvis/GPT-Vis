@@ -1,0 +1,31 @@
+name: 'Gallery preview cache'
+description: 'Restore Gallery thumbnails and install Chromium only for missing or changed previews'
+runs:
+  using: composite
+  steps:
+    - name: Calculate thumbnail cache key
+      id: fingerprint
+      shell: bash
+      working-directory: site
+      run: |
+        key=$(node scripts/generate-gallery-previews.mjs --cache-key)
+        echo "key=$key" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      with:
+        path: |
+          site/public/gallery/previews
+          site/.cache/gallery-previews.json
+        key: gallery-previews-v3-${{ runner.os }}-${{ steps.fingerprint.outputs.key }}
+        restore-keys: gallery-previews-v3-${{ runner.os }}-
+    - name: Check for uncached thumbnails
+      id: capture
+      shell: bash
+      working-directory: site
+      run: |
+        pending=$(node scripts/generate-gallery-previews.mjs --needs-capture)
+        echo "pending=$pending" >> "$GITHUB_OUTPUT"
+    - name: Install preview browser
+      if: steps.capture.outputs.pending == 'true'
+      shell: bash
+      working-directory: site
+      run: pnpm exec playwright install --with-deps chromium
