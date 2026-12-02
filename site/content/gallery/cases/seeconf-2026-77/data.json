@@ -1,0 +1,62 @@
+{
+  "id": 77,
+  "authorName": "珊珊",
+  "content": {
+    "title": "一百千卡里的蛋白质",
+    "insight": "在同样100千卡条件下，这批6份乳饮料和植物蛋白饮料标签的蛋白质含量分布在[1.33至3.16克/100千卡](metric_value)区间。[3.16克/100千卡](metric_value)最高，来自[旺仔奶类饮品](dimension_value)；[1.33克/100千卡](metric_value)最低，来自[娃哈哈AD钙奶（标签样本二）](dimension_value)。[六个核桃](dimension_value)两款样本因energy_kcal_100ml差异（38.24与40.39），[蛋白质/热量之比](metric_name)分别为1.57与1.49克/100千卡，体现同产品不同标签版本的热量标注差异。数据来源Open Food Facts 2026-11-23，6份标签由Sive逐张核对，不代表品牌全线配方。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "旺仔奶类饮品",
+            "numerator": 2.3,
+            "denominator": 72.897,
+            "value": 3.1551366997270116
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "numerator": 1,
+            "denominator": 34.178,
+            "value": 2.9258587395400553
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "numerator": 1,
+            "denominator": 37.524,
+            "value": 2.664961091568063
+          },
+          {
+            "category": "六个核桃（标签样本一）",
+            "numerator": 0.6,
+            "denominator": 38.241,
+            "value": 1.5689966266572528
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "numerator": 0.6,
+            "denominator": 40.392,
+            "value": 1.48544266191325
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "numerator": 1,
+            "denominator": 75.287,
+            "value": 1.328250561185862
+          }
+        ],
+        "axisXTitle": "标签产品",
+        "title": "一百千卡里的蛋白质",
+        "axisYTitle": "蛋白质（克/100千卡）"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-11",
+    "question": "同样 100 千卡，这批乳饮料和植物蛋白饮料能提供多少蛋白质？",
+    "themeId": "paper",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 05:11:06"
+}

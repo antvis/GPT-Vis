@@ -1,7 +1,7 @@
 .illustration {
   margin: -12px -12px 24px;
-  background: #fcfbfe;
-  border: 1px solid #f0ebf5;
+  background: var(--site-surface-tint);
+  border: 1px solid var(--site-line-cool);
   border-radius: 8px;
   overflow: hidden;
 }

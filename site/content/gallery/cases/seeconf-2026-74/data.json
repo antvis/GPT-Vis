@@ -1,0 +1,254 @@
+{
+  "id": 74,
+  "authorName": "double",
+  "content": {
+    "title": "七个年代的电影时长",
+    "insight": "1950—2019年[57部](metric_value)最佳影片样本显示，各年代片长中位数集中于[118至132分钟](metric_value)。[2010年代](dimension_value)最短[100分钟](metric_value)与最长[133分钟](metric_value)差距[33分钟](metric_value)最小，[1950年代](dimension_value)差距[131分钟](metric_value)最大，[184至222分钟](metric_value)的长片仅见于1950年代。",
+    "visualization": {
+      "chartType": "boxplot",
+      "config": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "1950年代（n=11）",
+            "value": 91
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 108
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 108
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 109
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 118
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 119
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 138
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 152
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 156
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 184
+          },
+          {
+            "category": "1950年代（n=11）",
+            "value": 222
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 108
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 109
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 118
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 125
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 128
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 146
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 150
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 171
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 174
+          },
+          {
+            "category": "1960年代（n=10）",
+            "value": 216
+          },
+          {
+            "category": "1970年代（n=5）",
+            "value": 100
+          },
+          {
+            "category": "1970年代（n=5）",
+            "value": 119
+          },
+          {
+            "category": "1970年代（n=5）",
+            "value": 129
+          },
+          {
+            "category": "1970年代（n=5）",
+            "value": 170
+          },
+          {
+            "category": "1970年代（n=5）",
+            "value": 175
+          },
+          {
+            "category": "1980年代（n=4）",
+            "value": 99
+          },
+          {
+            "category": "1980年代（n=4）",
+            "value": 124
+          },
+          {
+            "category": "1980年代（n=4）",
+            "value": 128
+          },
+          {
+            "category": "1980年代（n=4）",
+            "value": 165
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 118
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 121
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 123
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 130
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 142
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 162
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 177
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 194
+          },
+          {
+            "category": "1990年代（n=9）",
+            "value": 195
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 113
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 120
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 122
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 131
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 132
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 135
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 151
+          },
+          {
+            "category": "2000年代（n=8）",
+            "value": 155
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 100
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 111
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 118
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 119
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 120
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 123
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 128
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 130
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 132
+          },
+          {
+            "category": "2010年代（n=10）",
+            "value": 133
+          }
+        ],
+        "title": "七个年代的电影时长",
+        "axisXTitle": "年代与样本数",
+        "axisYTitle": "片长（分钟）"
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-05",
+    "question": "1950—2019 年的最佳影片，每个年代的片长差多少？",
+    "themeId": "mono-signal",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 05:05:23"
+}

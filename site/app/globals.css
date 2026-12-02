@@ -4,16 +4,60 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
-  --primary: #691eff;
-  --primary-light: rgba(105, 30, 255, 0.1);
-  --primary-medium: rgba(105, 30, 255, 0.3);
+  --foreground: var(--site-ink);
+  --site-accent: #d1e0ed;
+  --primary: #456580;
+  --site-accent-hover: #36536c;
+  --site-accent-display: #73a4ce;
+  --site-sand: #f3e9d2;
+  --site-heading-blue: color-mix(in srgb, var(--site-accent-display) 50%, var(--primary));
+  --site-heading-mark: #c8ad76;
+  --site-accent-soft: color-mix(in srgb, var(--site-accent) 50%, var(--background));
+  --site-accent-line: #bfd2e2;
+  --site-accent-on-dark: var(--site-accent);
+  --site-ink: #242b30;
+  --site-muted: #59636b;
+  --site-line: #e2ded5;
+  --site-paper: #f8f6f0;
+  --site-surface-tint: color-mix(in srgb, var(--site-accent) 18%, var(--background));
+  --site-line-cool: #dde6ee;
+  --site-header-height: 65px;
+}
+
+.site-heading-accent {
+  width: fit-content;
+  color: var(--site-heading-blue);
+}
+
+.site-heading-mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.site-heading-mark::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--heading-mark-offset, 0px);
+  block-size: 0.16em;
+  background: var(--site-heading-mark);
+  mask: url('/home/title-brush.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+@media (forced-colors: active) {
+  .site-heading-accent {
+    color: CanvasText;
+  }
+  .site-heading-mark::after {
+    display: none;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
 }
 
 body {
@@ -75,21 +119,21 @@ body.is-scrolling::-webkit-scrollbar-thumb {
   --font-headline: 'Alibaba PuHuiTi', sans-serif;
   --font-body: 'Alibaba PuHuiTi', sans-serif;
 
-  --color-primary: #691eff;
-  --color-primary-dim: #5216cc;
-  --color-primary-container: #f0eaff;
+  --color-primary: var(--primary);
+  --color-primary-dim: var(--site-accent-hover);
+  --color-primary-container: var(--site-accent-soft);
   --color-on-primary: #ffffff;
 
   --color-surface: #ffffff;
-  --color-surface-container: #f8f9fa;
+  --color-surface-container: var(--site-paper);
   --color-surface-container-low: #fdfdfd;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-high: #f1f3f5;
 
-  --color-on-surface: #23272f;
-  --color-on-surface-variant: #44474e;
-  --color-outline: #74777f;
-  --color-outline-variant: #e2e8f0;
+  --color-on-surface: var(--site-ink);
+  --color-on-surface-variant: var(--site-muted);
+  --color-outline: #767b82;
+  --color-outline-variant: var(--site-line);
 
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
@@ -189,22 +233,6 @@ aside.is-scrolling::-webkit-scrollbar-thumb {
 }
 
 /* Shared website and documentation foundations. */
-:root {
-  --primary: #7047eb;
-  --site-ink: #302b3d;
-  --site-muted: #686171;
-  --site-line: #e6e1ec;
-  --site-paper: #faf9f6;
-}
-@theme {
-  --color-primary: #7047eb;
-  --color-primary-dim: #5530be;
-  --color-primary-container: #f0eaff;
-  --color-on-surface: #302b3d;
-  --color-on-surface-variant: #686171;
-  --color-outline-variant: #e6e1ec;
-  --color-surface-container: #faf9f6;
-}
 body {
   line-height: 1.65;
 }
@@ -235,11 +263,22 @@ input:focus-visible {
   inset: 0 0 auto;
   z-index: 40;
   border-bottom: 1px solid var(--site-line);
-  background: #fff;
+  background: var(--background);
+}
+.site-header[data-blended='true']:not(:has(.site-mobile-nav[open])) {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out;
+  }
 }
 .site-header-inner {
   max-width: 1440px;
-  min-height: 64px;
+  min-height: calc(var(--site-header-height) - 1px);
   padding: 10px 28px;
   margin: auto;
   display: grid;
@@ -303,7 +342,7 @@ input:focus-visible {
   border-color: var(--primary);
 }
 .site-button-primary:hover {
-  background: #5530be;
+  background: var(--site-accent-hover);
 }
 .site-button-secondary {
   color: var(--site-ink);
@@ -315,6 +354,30 @@ input:focus-visible {
 .site-button:disabled {
   cursor: default;
   opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-button {
+    transition: transform 180ms ease-out;
+  }
+  .site-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .site-button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  [data-copy-state='copied'] > svg {
+    animation: copy-confirm 160ms ease-out both;
+  }
+}
+@keyframes copy-confirm {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 .site-text-link {
   display: inline-flex;
@@ -329,6 +392,29 @@ input:focus-visible {
     monospace;
   color: var(--site-muted);
 }
+.site-paper-heading {
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background:
+    url('/home/paper-grain.svg'),
+    linear-gradient(
+      110deg,
+      var(--site-paper),
+      color-mix(in srgb, var(--site-accent-soft) 55%, var(--site-paper))
+    );
+  background-blend-mode: multiply;
+}
+.site-paper-heading .site-eyebrow {
+  color: var(--primary);
+}
+.site-page-title {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 .home-swatches {
   display: flex;
   gap: 2px;
@@ -337,11 +423,6 @@ input:focus-visible {
   width: 7px;
   height: 16px;
   border-radius: 3px;
-}
-@media (max-width: 1000px) {
-  .site-desktop-nav {
-    gap: 16px;
-  }
 }
 @media (max-width: 760px) {
   .site-header-inner {
@@ -366,10 +447,10 @@ input:focus-visible {
   }
   .site-mobile-nav nav {
     position: absolute;
-    top: 64px;
+    top: 100%;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--background);
     padding: 12px 24px;
     border-bottom: 1px solid var(--site-line);
     display: grid;
@@ -402,8 +483,8 @@ input:focus-visible {
 }
 .site-select-trigger:hover,
 .site-select-trigger[data-state='open'] {
-  border-color: #b6a3d7;
-  background: #faf8fd;
+  border-color: var(--site-accent-line);
+  background: var(--site-paper);
 }
 .site-select-trigger:disabled {
   opacity: 0.5;
@@ -416,11 +497,11 @@ input:focus-visible {
   max-height: min(360px, var(--radix-select-content-available-height));
   overflow: hidden;
   padding: 5px;
-  border: 1px solid #e5dfec;
+  border: 1px solid var(--site-line);
   border-radius: 12px;
   color: var(--site-ink);
   background: #fff;
-  box-shadow: 0 10px 30px #302b3d14;
+  box-shadow: 0 10px 30px rgb(32 36 43 / 8%);
 }
 .site-select-item {
   position: relative;
@@ -436,13 +517,13 @@ input:focus-visible {
   cursor: pointer;
   user-select: none;
 }
-.site-select-item[data-highlighted] {
-  color: #6542b3;
-  background: #f2edf9;
-}
 .site-select-item[data-state='checked'] {
-  color: #6542b3;
-  background: #f8f5fc;
+  color: var(--primary);
+  background: var(--site-paper);
+}
+.site-select-item[data-highlighted] {
+  color: var(--primary);
+  background: var(--site-accent-soft);
 }
 .site-select-scroll {
   display: flex;
@@ -472,9 +553,13 @@ input:focus-visible {
   font-size: 13px;
   color: var(--site-muted);
 }
-@media (max-width: 1000px) {
+@media (760px < width <= 1000px) {
   .site-header-inner {
-    gap: 24px;
+    grid-template-columns: minmax(max-content, 1fr) max-content max-content;
+    gap: 16px;
+  }
+  .site-resource-nav {
+    gap: 16px;
   }
 }
 @media (max-width: 760px) {
@@ -496,7 +581,7 @@ input:focus-visible {
 }
 
 .site-header-space {
-  height: 65px;
+  height: var(--site-header-height);
 }
 .site-icon-link {
   width: 38px;
@@ -505,12 +590,12 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  color: #796d85;
+  color: var(--site-muted);
 }
 .site-icon-link:hover,
 .site-icon-link[aria-current] {
   color: var(--primary);
-  background: #f5f1fb;
+  background: var(--site-accent-soft);
 }
 @media (max-width: 760px) {
   .site-header-tools {

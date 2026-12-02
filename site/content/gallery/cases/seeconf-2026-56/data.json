@@ -1,0 +1,80 @@
+{
+  "id": 56,
+  "authorName": "奥斯卡",
+  "content": {
+    "title": "最佳影片里的长片",
+    "insight": "片长最长的三部最佳影片为[《乱世佳人》238分钟](dimension_value)、[《宾虚》222分钟](dimension_value)、[《阿拉伯的劳伦斯》216分钟](dimension_value)。三者与第四部[《辛德勒的名单》195分钟](dimension_value)的差距分别为43分钟、27分钟和21分钟。本次12部样本中，仅有这三部超过200分钟，其余九部分布于172至195分钟区间。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "乱世佳人",
+            "value": 238
+          },
+          {
+            "category": "宾虚",
+            "value": 222
+          },
+          {
+            "category": "阿拉伯的劳伦斯",
+            "value": 216
+          },
+          {
+            "category": "辛德勒的名单",
+            "value": 195
+          },
+          {
+            "category": "泰坦尼克号",
+            "value": 194
+          },
+          {
+            "category": "环游世界八十天",
+            "value": 184
+          },
+          {
+            "category": "奥本海默",
+            "value": 180.15
+          },
+          {
+            "category": "勇敢的心",
+            "value": 177
+          },
+          {
+            "category": "歌舞大王齊格飛",
+            "value": 176
+          },
+          {
+            "category": "教父",
+            "value": 175
+          },
+          {
+            "category": "音樂之聲",
+            "value": 174
+          },
+          {
+            "category": "黄金时代",
+            "value": 172
+          }
+        ],
+        "axisXTitle": "影片",
+        "axisYTitle": "片长（分钟）",
+        "title": "最佳影片里的长片",
+        "annotations": [
+          {
+            "type": "topN",
+            "n": 3
+          }
+        ]
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-01",
+    "question": "这些最佳影片里，哪三部最长？和其他长片差多少？",
+    "themeId": "neon-circuit",
+    "layoutId": "product"
+  },
+  "createdAt": "2026-11-28 03:29:57"
+}

@@ -1,0 +1,65 @@
+{
+  "id": 39,
+  "authorName": "强子",
+  "content": {
+    "title": "年代与全球票房档位",
+    "insight": "在27部样本中，全球票房过亿美元的华语片共[18部](metric_value)。按年代分布：[2010年代](dimension_value)[11部](metric_value)最多，[2020年代](dimension_value)[4部](metric_value)，[2000年代](dimension_value)[3部](metric_value)。无1990年代影片过亿。1990年代仅[1部](metric_value)不足千万美元；2010年代档位分布最均衡，同时含各档影片。",
+    "visualization": {
+      "chartType": "sankey",
+      "config": {
+        "type": "sankey",
+        "data": [
+          {
+            "source": "1990年代",
+            "target": "不足1000万美元",
+            "value": 1
+          },
+          {
+            "source": "2000年代",
+            "target": "1000万至不足1亿美元",
+            "value": 1
+          },
+          {
+            "source": "2000年代",
+            "target": "1亿美元起",
+            "value": 3
+          },
+          {
+            "source": "2010年代",
+            "target": "1000万至不足1亿美元",
+            "value": 3
+          },
+          {
+            "source": "2010年代",
+            "target": "1亿美元起",
+            "value": 11
+          },
+          {
+            "source": "2010年代",
+            "target": "不足1000万美元",
+            "value": 3
+          },
+          {
+            "source": "2020年代",
+            "target": "1000万至不足1亿美元",
+            "value": 1
+          },
+          {
+            "source": "2020年代",
+            "target": "1亿美元起",
+            "value": 4
+          }
+        ],
+        "title": "年代与全球票房档位",
+        "nodeAlign": "justify"
+      }
+    },
+    "datasetId": "chinese-film-gross",
+    "sourceLabel": "Wikidata · 所选华语电影全球美元票房 · CC0",
+    "questionId": "FILM-07",
+    "question": "不同年代的这些华语片，有多少部全球票房过亿美元？",
+    "themeId": "terra-print",
+    "layoutId": "gpt-vis"
+  },
+  "createdAt": "2026-11-28 01:21:59"
+}

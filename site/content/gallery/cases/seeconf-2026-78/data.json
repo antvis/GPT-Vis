@@ -1,0 +1,76 @@
+{
+  "id": 78,
+  "authorName": "余泽",
+  "content": {
+    "title": "收费景点报价中位数比较",
+    "insight": "在收费且正报价的景点中，西藏收费景点报价中位数最高为[150元](metric_value)，中国澳门以[135.5元](metric_value)次之，青海[108元](metric_value)列第三，显著高于浙江[103.5元](metric_value)和吉林[98元](metric_value)等东部省份。前十组样本量均在[38至76条](metric_value)之间，数据来源于历史记录非当前门票价格，且未涵盖全体地区。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "西藏",
+            "value": 150,
+            "n": 73
+          },
+          {
+            "category": "中国澳门",
+            "value": 135.5,
+            "n": 38
+          },
+          {
+            "category": "青海",
+            "value": 108,
+            "n": 73
+          },
+          {
+            "category": "浙江",
+            "value": 103.5,
+            "n": 60
+          },
+          {
+            "category": "吉林",
+            "value": 98,
+            "n": 72
+          },
+          {
+            "category": "内蒙古",
+            "value": 97,
+            "n": 76
+          },
+          {
+            "category": "云南",
+            "value": 79,
+            "n": 75
+          },
+          {
+            "category": "山东",
+            "value": 79,
+            "n": 75
+          },
+          {
+            "category": "广东",
+            "value": 78,
+            "n": 75
+          },
+          {
+            "category": "海南",
+            "value": 78,
+            "n": 72
+          }
+        ],
+        "title": "收费景点报价中位数比较",
+        "axisXTitle": "来源地区",
+        "axisYTitle": "报价中位数（元）"
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-01",
+    "question": "哪里的收费景点，报价通常更高？",
+    "themeId": "pop",
+    "layoutId": "gpt-vis"
+  },
+  "createdAt": "2026-11-28 05:20:32"
+}

@@ -15,10 +15,10 @@ export function ExampleDetailHeading({
   icon: ReactNode;
 }) {
   return (
-    <header className="example-detail-heading">
+    <header className="example-detail-heading site-paper-heading">
       <div>
         <p className="site-eyebrow">{eyebrow}</p>
-        <h1 className="text-balance">{title}</h1>
+        <h1 className="site-page-title">{title}</h1>
         <p className="text-pretty">{description}</p>
       </div>
       <span className="example-detail-icon" aria-hidden="true">

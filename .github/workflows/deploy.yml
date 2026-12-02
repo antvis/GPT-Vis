@@ -8,6 +8,7 @@ on:
       - 'site/**'
       - 'src/**'
       - 'package.json'
+      - '.github/workflows/deploy.yml'
 
 permissions:
   contents: write
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [22.x]
     steps:
       - uses: actions/checkout@v4
 
@@ -32,11 +33,30 @@ jobs:
       - name: Build shadcn registry
         run: pnpm registry:build
 
+      - name: Install site dependencies
+        working-directory: site
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Cache Gallery thumbnails
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/public/gallery/previews
+            site/.cache/gallery-previews.json
+          key: >-
+            deploy-gallery-previews-v2-${{ runner.os }}-${{ hashFiles('src/**', 'site/app/**',
+            'site/content/gallery/**', 'site/messages/**', 'site/scripts/**',
+            'site/public/gallery/seeconf-2026/materials/**', 'site/next.config.ts',
+            'site/package.json', 'site/pnpm-lock.yaml') }}
+          restore-keys: deploy-gallery-previews-v2-${{ runner.os }}-
+
+      - name: Install preview browser
+        working-directory: site
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Build site
-        run: |
-          cd site
-          npm install
-          npm run build
+        working-directory: site
+        run: pnpm build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { groupedExamplesData } from './examples/examplesData';
 import { annotationHref, annotationsData } from './examples/examplesData/annotations';
+import { collectionHref, galleryCollections, galleryEntries, workLocale } from './gallery/catalog';
 import { docHref, docs } from './lib/docs';
 import { localeHref } from './lib/i18n';
 
@@ -35,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...['/gallery', '/gallery/contribute', ...galleryCollections.map(collectionHref)].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      }),
+    ),
     ...docs.slice(1).map((doc) => ({
       url: `${baseUrl}${docHref(doc.slug)}`,
       changeFrequency: 'monthly' as const,
@@ -53,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ),
   ];
-  return pages.flatMap((page) =>
+  const localizedPages = pages.flatMap((page) =>
     (['en', 'zh'] as const).map((locale) => ({
       ...page,
       url: `${baseUrl}${localeHref(new URL(page.url).pathname, locale)}`,
@@ -65,4 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+  return [
+    ...localizedPages,
+    ...galleryEntries.map((work) => ({
+      url: `${baseUrl}${localeHref(work.href, workLocale(work))}`,
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+    })),
+  ];
 }

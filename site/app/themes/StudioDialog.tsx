@@ -2,14 +2,17 @@
 import { useTranslation } from '../components/I18nProvider';
 
 import { X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { usePrefersReducedMotion } from '../lib/use-motion-playback';
 
 export function StudioDialog({
   open,
   title,
   description,
   onClose,
+  onClosed,
   children,
   className,
   id,
@@ -18,23 +21,37 @@ export function StudioDialog({
   title: string;
   description: string;
   onClose: () => void;
+  onClosed?: () => void;
   children: ReactNode;
   className?: string;
   id?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const reduced = usePrefersReducedMotion();
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog?.open) dialog?.showModal();
-    if (!open && dialog?.open) dialog.close();
   }, [open]);
 
   const t = useTranslation();
   return (
-    <dialog
+    <motion.dialog
       ref={ref}
       id={id}
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        onClosed?.();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      initial={false}
+      animate={{ opacity: open ? 1 : 0, y: open || reduced ? 0 : 8 }}
+      transition={{ duration: reduced ? 0 : 0.18, ease: 'easeOut' }}
+      onAnimationComplete={() => {
+        if (!open) ref.current?.close();
+      }}
       aria-label={title}
       className={cn(
         'm-auto max-h-[calc(100dvh-3rem)] w-11/12 max-w-5xl overflow-auto rounded-2xl border border-outline-variant bg-white p-0 text-on-surface shadow-xl backdrop:bg-slate-950/35',
@@ -48,7 +65,7 @@ export function StudioDialog({
         </div>
         <button
           type="button"
-          onClick={() => ref.current?.close()}
+          onClick={onClose}
           aria-label={t('Close {name}', { name: title })}
           className="flex size-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary"
         >
@@ -56,6 +73,6 @@ export function StudioDialog({
         </button>
       </header>
       {children}
-    </dialog>
+    </motion.dialog>
   );
 }

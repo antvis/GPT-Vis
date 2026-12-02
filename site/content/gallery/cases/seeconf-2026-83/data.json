@@ -1,0 +1,109 @@
+{
+  "id": 83,
+  "authorName": "mx",
+  "content": {
+    "title": "AI Agent 帮上了哪些忙",
+    "insight": "在9875名AI Agent自报当前使用者中，[75.81%](metric_value)认为Agent[提高工作效率](dimension_value)有帮助，[75.41%](metric_value)认可[缩短任务用时](dimension_value)，但仅[20.70%](metric_value)认同[改善团队协作](dimension_value)；[改善代码质量](dimension_value)认同率也偏低([41.62%](metric_value))。数据为2025年Stack Overflow全球自报感受，非性能测试。",
+    "visualization": {
+      "chartType": "radar",
+      "config": {
+        "type": "radar",
+        "data": [
+          {
+            "name": "加快学习新知识",
+            "group": "同意比例",
+            "numerator": 5965,
+            "denominator": 8796,
+            "value": 67.81491587085038,
+            "strongly_agree": 2728,
+            "somewhat_agree": 3237,
+            "neutral": 1665,
+            "somewhat_disagree": 657,
+            "strongly_disagree": 509
+          },
+          {
+            "name": "提高工作效率",
+            "group": "同意比例",
+            "numerator": 6753,
+            "denominator": 8908,
+            "value": 75.80826223619219,
+            "strongly_agree": 2980,
+            "somewhat_agree": 3773,
+            "neutral": 1441,
+            "somewhat_disagree": 429,
+            "strongly_disagree": 285
+          },
+          {
+            "name": "改善代码质量",
+            "group": "同意比例",
+            "numerator": 3667,
+            "denominator": 8810,
+            "value": 41.62315550510783,
+            "strongly_agree": 1304,
+            "somewhat_agree": 2363,
+            "neutral": 2680,
+            "somewhat_disagree": 1470,
+            "strongly_disagree": 993
+          },
+          {
+            "name": "改善团队协作",
+            "group": "同意比例",
+            "numerator": 1805,
+            "denominator": 8720,
+            "value": 20.69954128440367,
+            "strongly_agree": 732,
+            "somewhat_agree": 1073,
+            "neutral": 3462,
+            "somewhat_disagree": 1738,
+            "strongly_disagree": 1715
+          },
+          {
+            "name": "缩短任务用时",
+            "group": "同意比例",
+            "numerator": 6626,
+            "denominator": 8787,
+            "value": 75.40685102993058,
+            "strongly_agree": 3008,
+            "somewhat_agree": 3618,
+            "neutral": 1307,
+            "somewhat_disagree": 540,
+            "strongly_disagree": 314
+          },
+          {
+            "name": "自动处理重复工作",
+            "group": "同意比例",
+            "numerator": 6174,
+            "denominator": 8821,
+            "value": 69.99206439179231,
+            "strongly_agree": 3013,
+            "somewhat_agree": 3161,
+            "neutral": 1678,
+            "somewhat_disagree": 564,
+            "strongly_disagree": 405
+          },
+          {
+            "name": "解决复杂问题",
+            "group": "同意比例",
+            "numerator": 4776,
+            "denominator": 8796,
+            "value": 54.29740791268758,
+            "strongly_agree": 1777,
+            "somewhat_agree": 2999,
+            "neutral": 2004,
+            "somewhat_disagree": 1187,
+            "strongly_disagree": 829
+          }
+        ],
+        "title": "AI Agent 帮上了哪些忙",
+        "align": true
+      }
+    },
+    "datasetId": "developer-ai-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "AI-09",
+    "question": "用过 AI Agent 的人，觉得它帮上了哪些忙？",
+    "themeId": "pop",
+    "layoutId": "product"
+  },
+  "createdAt": "2026-11-28 05:53:31"
+}

@@ -45,3 +45,8 @@ next-env.d.ts
 
 # Generated from skills/chart-visualization by scripts/generate-skill.mjs
 /public/downloads/chart-visualization.zip
+
+# Generated Gallery registry, thumbnails, and capture build output.
+/app/gallery/registry.generated.ts
+/public/gallery/previews/
+/.next-capture/

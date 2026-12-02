@@ -1,0 +1,86 @@
+{
+  "id": 101,
+  "authorName": "哈哈",
+  "content": {
+    "title": "三类饮品的热量差别",
+    "insight": "这批样本中，[茶饮料](dimension_value)（n=8）热量分布为[19.6至39.4](metric_value)[千卡/100ml](metric_name)，[汽水](dimension_value)（n=3）跨度最大、[0至49.2](metric_value)[千卡/100ml](metric_name)，含零热量样本；[乳饮料](dimension_value)（n=4）整体最高、[34.2至75.3](metric_value)[千卡/100ml](metric_name)。三类最低值差异约[15至34](metric_value)[千卡/100ml](metric_name)，最高值相差可达[36](metric_value)[千卡/100ml](metric_name)以上。",
+    "visualization": {
+      "chartType": "boxplot",
+      "config": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "茶饮料（n=8）",
+            "value": 19.598
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 19.598
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 32.266
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 33.222
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 34
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 35.373
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 39.436
+          },
+          {
+            "category": "茶饮料（n=8）",
+            "value": 39.436
+          },
+          {
+            "category": "汽水（n=3）",
+            "value": 0
+          },
+          {
+            "category": "汽水（n=3）",
+            "value": 14.101
+          },
+          {
+            "category": "汽水（n=3）",
+            "value": 49.235
+          },
+          {
+            "category": "乳饮料（n=4）",
+            "value": 34.178
+          },
+          {
+            "category": "乳饮料（n=4）",
+            "value": 37.524
+          },
+          {
+            "category": "乳饮料（n=4）",
+            "value": 72.897
+          },
+          {
+            "category": "乳饮料（n=4）",
+            "value": 75.287
+          }
+        ],
+        "axisXTitle": "饮品类别与标签数",
+        "axisYTitle": "热量（千卡/100ml）",
+        "title": "三类饮品的热量差别"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-09",
+    "question": "这批茶饮料、汽水和乳饮料，每 100 毫升热量差多少？",
+    "themeId": "product",
+    "layoutId": "neon-circuit"
+  },
+  "createdAt": "2026-11-28 08:02:09"
+}

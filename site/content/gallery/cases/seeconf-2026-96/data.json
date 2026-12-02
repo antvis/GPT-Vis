@@ -1,0 +1,86 @@
+{
+  "id": 96,
+  "authorName": "clw",
+  "content": {
+    "title": "饮品标签上的钠含量",
+    "insight": "直接标注钠含量的饮品中，[112毫克](metric_value)与[0毫克](metric_value)相差最大，跨度达112毫克/100毫升。乳饮料普遍较高，[娃哈哈AD钙奶](dimension_value)居首，[旺仔奶类饮品](dimension_value)次之；多数茶饮、碳酸饮料在[8至24毫克](metric_value)区间，[加多宝凉茶](dimension_value)为唯一零钠样本。数值分布极不均匀，偏高值集中于乳饮料与植物蛋白饮料类别，15条为2026年11月23日获取的人工分类互斥样本。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "value": 112
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "value": 45
+          },
+          {
+            "category": "盼盼就是桃",
+            "value": 28
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "value": 27
+          },
+          {
+            "category": "达利园青梅绿茶",
+            "value": 24
+          },
+          {
+            "category": "美汁源果粒橙",
+            "value": 22
+          },
+          {
+            "category": "果子熟了多多柠檬茶",
+            "value": 19
+          },
+          {
+            "category": "可口可乐零度",
+            "value": 18
+          },
+          {
+            "category": "奈雪青提香乌龙茶",
+            "value": 18
+          },
+          {
+            "category": "怡宝菊花茶",
+            "value": 16
+          },
+          {
+            "category": "统一雅哈柠檬水",
+            "value": 12
+          },
+          {
+            "category": "茶π蜜桃乌龙茶",
+            "value": 9
+          },
+          {
+            "category": "大窑嘉宾",
+            "value": 9
+          },
+          {
+            "category": "北冰洋橙汁汽水",
+            "value": 8
+          },
+          {
+            "category": "加多宝凉茶",
+            "value": 0
+          }
+        ],
+        "title": "饮品标签上的钠含量",
+        "axisXTitle": "标签产品",
+        "axisYTitle": "钠（毫克/100ml）"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-07",
+    "question": "直接标了钠含量的饮品，每 100 毫升相差多少？",
+    "themeId": "pop",
+    "layoutId": "candy-pop"
+  },
+  "createdAt": "2026-11-28 07:35:01"
+}

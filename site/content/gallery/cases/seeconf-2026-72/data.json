@@ -1,0 +1,86 @@
+{
+  "id": 72,
+  "authorName": "zzy",
+  "content": {
+    "title": "最佳影片的制作足迹",
+    "insight": "[美国](dimension_value)以[87部](metric_value)遥遥领先，占可统计关联的绝大多数；[英国](dimension_value)以[17部](metric_value)居第二，其余13地合计仅[21部](metric_value)。合拍片中[中国香港](dimension_value)参与[2部](metric_value)，[中华人民共和国](dimension_value)仅[1部](metric_value)。全部15个制作地中，[12地](metric_value)涉及电影数[不足3部](metric_value)，呈现高度集中于英语国家的分布特征。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "美国",
+            "value": 87
+          },
+          {
+            "category": "英国",
+            "value": 17
+          },
+          {
+            "category": "法国",
+            "value": 4
+          },
+          {
+            "category": "意大利",
+            "value": 3
+          },
+          {
+            "category": "中国香港",
+            "value": 2
+          },
+          {
+            "category": "加拿大",
+            "value": 2
+          },
+          {
+            "category": "德国",
+            "value": 2
+          },
+          {
+            "category": "中华人民共和国",
+            "value": 1
+          },
+          {
+            "category": "印度",
+            "value": 1
+          },
+          {
+            "category": "墨西哥",
+            "value": 1
+          },
+          {
+            "category": "大韩民国",
+            "value": 1
+          },
+          {
+            "category": "新西兰",
+            "value": 1
+          },
+          {
+            "category": "比利时",
+            "value": 1
+          },
+          {
+            "category": "澳大利亚",
+            "value": 1
+          },
+          {
+            "category": "菲律宾",
+            "value": 1
+          }
+        ],
+        "title": "最佳影片的制作足迹",
+        "axisXTitle": "制作国家或地区",
+        "axisYTitle": "参与制作的样本影片数（部）"
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-11",
+    "question": "这些最佳影片里，哪些国家或地区参与制作最多？",
+    "themeId": "paper",
+    "layoutId": "terra-print"
+  },
+  "createdAt": "2026-11-28 04:58:23"
+}

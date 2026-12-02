@@ -31,7 +31,12 @@ export function CopyAction({
   }
   return (
     <span className="inline-flex flex-col items-start gap-1">
-      <button type="button" onClick={copy} className={cn('site-button', className)}>
+      <button
+        type="button"
+        onClick={copy}
+        data-copy-state={status}
+        className={cn('site-button', className)}
+      >
         {status === 'copied' ? (
           <Check className="size-4" aria-hidden="true" />
         ) : (

@@ -1,0 +1,37 @@
+{
+  "id": 70,
+  "authorName": "罗",
+  "content": {
+    "title": "2016 中国代表团的获奖参赛人次",
+    "insight": "根据2016年中国代表团[499条](metric_value)运动员—比赛项目记录，中国队获奖参赛人次为：金牌[46人次](metric_value)、银牌[30人次](metric_value)、铜牌[37人次](metric_value)，合计获奖参赛人次[113人次](metric_value)。需要说明的是，此为参赛人次统计，同一运动员参加多个event或团体项目多人均有独立记录，非国家奖牌榜枚数；另有[386人次](metric_value)未获奖。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "金牌",
+            "value": 46
+          },
+          {
+            "category": "银牌",
+            "value": 30
+          },
+          {
+            "category": "铜牌",
+            "value": 37
+          }
+        ],
+        "title": "2016 中国代表团的获奖参赛人次",
+        "innerRadius": 0.62
+      }
+    },
+    "datasetId": "olympics-summer-1988-2016",
+    "sourceLabel": "夏季奥运历史样本 · Kaggle（截至 2016）",
+    "questionId": "OLY-06",
+    "question": "2016 年中国队的获奖人次里，金银铜各占多少？",
+    "themeId": "neon-circuit",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 04:53:08"
+}

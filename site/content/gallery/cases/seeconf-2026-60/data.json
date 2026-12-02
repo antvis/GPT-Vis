@@ -1,0 +1,92 @@
+{
+  "id": 60,
+  "authorName": "韶音的分析",
+  "content": {
+    "title": "职业开发者的岗位分布",
+    "insight": "人数最多的三种岗位依次是[全栈开发](dimension_value)（[11785人](metric_value)）、[后端开发](dimension_value)（[6252人](metric_value)）和[软件架构](dimension_value)（[2274人](metric_value)），三者合计占前十岗位总人数的[84.5%](metric_value)。前端开发位列第四（[1793人](metric_value)），与前三名差距显著。该分布反映2025年Stack Overflow全球自选问卷中职业开发者的岗位自报情况，非招聘市场需求。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "全栈开发",
+            "value": 11785,
+            "numerator": 11785,
+            "denominator": 33686
+          },
+          {
+            "category": "后端开发",
+            "value": 6252,
+            "numerator": 6252,
+            "denominator": 33686
+          },
+          {
+            "category": "软件架构",
+            "value": 2274,
+            "numerator": 2274,
+            "denominator": 33686
+          },
+          {
+            "category": "前端开发",
+            "value": 1793,
+            "numerator": 1793,
+            "denominator": 33686
+          },
+          {
+            "category": "桌面与企业应用",
+            "value": 1779,
+            "numerator": 1779,
+            "denominator": 33686
+          },
+          {
+            "category": "移动开发",
+            "value": 1309,
+            "numerator": 1309,
+            "denominator": 33686
+          },
+          {
+            "category": "嵌入式开发",
+            "value": 1182,
+            "numerator": 1182,
+            "denominator": 33686
+          },
+          {
+            "category": "DevOps",
+            "value": 745,
+            "numerator": 745,
+            "denominator": 33686
+          },
+          {
+            "category": "工程管理",
+            "value": 736,
+            "numerator": 736,
+            "denominator": 33686
+          },
+          {
+            "category": "其他岗位（自填）",
+            "value": 677,
+            "numerator": 677,
+            "denominator": 33686
+          }
+        ],
+        "title": "职业开发者的岗位分布",
+        "axisXTitle": "当前或任职最久岗位",
+        "axisYTitle": "职业开发者（人）",
+        "annotations": [
+          {
+            "type": "topN",
+            "n": 3
+          }
+        ]
+      }
+    },
+    "datasetId": "developer-work-life-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "DEV-01",
+    "question": "这份职业开发者问卷里，人数最多的三种岗位是什么？",
+    "themeId": "pop",
+    "layoutId": "bauhaus"
+  },
+  "createdAt": "2026-11-28 03:51:36"
+}

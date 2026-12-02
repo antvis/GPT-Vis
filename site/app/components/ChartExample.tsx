@@ -66,23 +66,27 @@ export function ChartExample({ title, dsl, json, chartId }: ChartExampleProps) {
         {showCode && <CopyButton text={code} theme="light" />}
       </div>
       <div className="example-live-preview">
-        {showCode ? (
+        {showCode && (
           <pre tabIndex={0} aria-label={t('Example code')} className="example-live-code">
             <code>{code}</code>
           </pre>
-        ) : (
-          <div className="h-full">
-            <ChartPreview
-              wrapper
-              deferUntilVisible
-              dsl={dsl}
-              json={json}
-              codeFormat={syntax}
-              chartId={chartId}
-              className="h-full min-h-0"
-            />
-          </div>
         )}
+        <div
+          className="h-full"
+          aria-hidden={showCode}
+          inert={showCode}
+          style={{ visibility: showCode ? 'hidden' : undefined }}
+        >
+          <ChartPreview
+            wrapper
+            deferUntilVisible
+            dsl={dsl}
+            json={json}
+            codeFormat={syntax}
+            chartId={chartId}
+            className="h-full min-h-0"
+          />
+        </div>
       </div>
     </div>
   );

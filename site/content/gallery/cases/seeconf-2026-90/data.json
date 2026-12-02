@@ -1,0 +1,146 @@
+{
+  "id": 90,
+  "authorName": "亦敏",
+  "content": {
+    "title": "三类华语片的票房分布",
+    "insight": "本次27部华语片中，[动作片](dimension_value)8部全球票房跨度最大，从[10.79百万美元](metric_value)到[870.33百万美元](metric_value)；[喜剧电影](dimension_value)仅4部，最高[686.26百万美元](metric_value)；[剧情片](dimension_value)12部数量最多但单片票房偏低，最低仅[0.05百万美元](metric_value)，最高[589百万美元](metric_value)。三级类型票房差距显著，动作片头部效应最强。",
+    "visualization": {
+      "chartType": "boxplot",
+      "config": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "动作片（n=8）",
+            "name": "头文字D",
+            "value": 10.793051
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "从21世纪安全撤离",
+            "value": 15.790467
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "英雄",
+            "value": 177.395557
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "臥虎藏龍",
+            "value": 213.5
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "功夫瑜伽",
+            "value": 254.212245
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "唐人街探案3",
+            "value": 686.257563
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "哪吒之魔童降世",
+            "value": 726
+          },
+          {
+            "category": "动作片（n=8）",
+            "name": "戰狼2",
+            "value": 870.325439
+          },
+          {
+            "category": "喜剧电影（n=4）",
+            "name": "从21世纪安全撤离",
+            "value": 15.790467
+          },
+          {
+            "category": "喜剧电影（n=4）",
+            "name": "西游伏妖篇",
+            "value": 246.6
+          },
+          {
+            "category": "喜剧电影（n=4）",
+            "name": "美人鱼",
+            "value": 553.810228
+          },
+          {
+            "category": "喜剧电影（n=4）",
+            "name": "唐人街探案3",
+            "value": 686.257563
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "大象席地而坐",
+            "value": 0.047264
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "过春天",
+            "value": 1.589212
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "霸王别姬",
+            "value": 6.122607
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "地久天长",
+            "value": 8.096596
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "你好，之華",
+            "value": 11.834622
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "刺客聂隐娘",
+            "value": 11.991669
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "从21世纪安全撤离",
+            "value": 15.790467
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "南方车站的聚会",
+            "value": 31.064835
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "英雄",
+            "value": 177.395557
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "臥虎藏龍",
+            "value": 213.5
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "寻龙诀",
+            "value": 259.4
+          },
+          {
+            "category": "剧情片（n=12）",
+            "name": "满江红",
+            "value": 589
+          }
+        ],
+        "title": "三类华语片的票房分布",
+        "axisXTitle": "类型与样本数（可重叠）",
+        "axisYTitle": "全球票房（百万美元）"
+      }
+    },
+    "datasetId": "chinese-film-gross",
+    "sourceLabel": "Wikidata · 所选华语电影全球美元票房 · CC0",
+    "questionId": "FILM-10",
+    "question": "这批华语片里，动作片、喜剧片和剧情片的全球票房差多少？",
+    "themeId": "gpt-vis",
+    "layoutId": "bauhaus"
+  },
+  "createdAt": "2026-11-28 07:14:53"
+}

@@ -1,0 +1,1526 @@
+{
+  "id": 99,
+  "authorName": "ls",
+  "content": {
+    "title": "五地区500元以内收费报价",
+    "insight": "符合筛选条件的五个地区依次为云南、北京、天津、安徽、山西，每区各[75条](metric_value)样本。票价分布显示：云南存在[0.4元](metric_value)的极低值，北京、天津均有低于1元的记录，整体区间跨度大；多数票价集中在[20至150元](metric_value)，但各区均出现[200元以上](metric_value)的较高报价，如天津[385元](metric_value)、山西[280元](metric_value)。数据来源于历史记录，不代表当前门票价格。",
+    "visualization": {
+      "chartType": "boxplot",
+      "config": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "云南（n=75）",
+            "value": 185
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 184
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 40
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 75
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 280
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 28
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 60
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 98
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 79
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 97
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 15
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 45
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 328
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 188
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 38.7
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 196
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 58
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 35
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 15
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 90
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 180
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 152
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 40
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 0.4
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 68
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 20
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 32
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 61
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 95
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 166
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 70
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 29
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 108
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 20
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 90
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 99
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 145
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 180
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 67
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 85
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 35
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 118
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 180
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 100
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 40
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 169
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 18
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 65
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 70
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 113.5
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 98
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 38
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 220
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 388
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 368
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 25
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 178
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 55
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 18.9
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 94.3
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 94.3
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 114
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 188
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 32
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 108
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 43
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 39
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 35
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 76
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 190
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 150
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 58
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 24
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 103
+          },
+          {
+            "category": "云南（n=75）",
+            "value": 53
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 95
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 50
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 7.8
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 4.7
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 27
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 30
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 77.5
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 38
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 68
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 106
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 98
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 10
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 80
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 40
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 45
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 36
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 45
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 18.7
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 38.4
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 18
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 50
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 0.8
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 39
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 148.5
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 12.25
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 299
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 25
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 175
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 90
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 2.5
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 142.9
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 49.3
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 11.9
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 38
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 55
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 55
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 199
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 8
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 278
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 40
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 10
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 16.2
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 58.6
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 76.8
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 29
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 132
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 20
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 31
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 81
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 40
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 50
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 42.9
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 40
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 40
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 100
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 58.6
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 48
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 39.9
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 95
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 30
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 11.9
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 15
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 29
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 0.7
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 12
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 69
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 150
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 54
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 10
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 28
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 79
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 56
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 30.7
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 13.7
+          },
+          {
+            "category": "北京（n=75）",
+            "value": 38
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 59
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 85
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 140
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 46
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 59
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 20
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 79
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 79
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 49
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 25
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 1.7
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 106
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 29.9
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 79
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 129
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 49.9
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 106
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 88
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 26.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 88
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.4
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 25
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 78
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 115
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 1.4
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 143.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 3
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 38
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 39
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 280
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 99
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 33
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 220
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 234
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 59
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 40
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 75
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 3
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 79.3
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 78
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 20
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 50
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 58
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 58
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 45
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 18.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 24
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 40
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 80
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 49
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 8
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 65
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 58
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 1.4
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 98
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 58
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 64
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 39
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.5
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 385
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 65
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 22
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 40
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 23.9
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 30
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 70
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 80
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 106
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 58
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 9
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 0.4
+          },
+          {
+            "category": "天津（n=75）",
+            "value": 68
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 93.8
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 68
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 98
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 48
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 50
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 60
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 35
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 85
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 49
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 32
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 69
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 155
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 10
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 102
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 35
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 80
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 89.7
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 108
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 107
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 18
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 55.5
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 50
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 35
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 94
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 75
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 50
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 20
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 95
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 133
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 36
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 35
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 59.9
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 40
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 23
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 27
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 164
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 90
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 55
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 55
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 5
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 38
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 54
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 100
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 19
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 60
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 188
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 265
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 245
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 60
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 25
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 100
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 92
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 33
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 48.8
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 55
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 50
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 54
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 68
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 58
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 198
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 60
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 70
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 190
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 36
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 34
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 64
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 55
+          },
+          {
+            "category": "安徽（n=75）",
+            "value": 45
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 24
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 29.9
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 6
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 55
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 145
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 0.38
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 90
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 120
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 135
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 50
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 35
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 238
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 120
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 48
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 165
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 1.4
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 0.5
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 280
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 52.3
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 10
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 50
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 45
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 165
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 68
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 2.4
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 65
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 3
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 35
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 2.2
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 80
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 60
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 82
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 80
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 124
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 29.9
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 46.9
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 67
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 68
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 65
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 8
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 124
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 29
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 48
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 55
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 55
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 75
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 30
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 28
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 0.7
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 42
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 45
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 55
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 75
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 49.9
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 40
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 160
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 3
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 25
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 35
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 33
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 48
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 160
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 72
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 54
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 40
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 58
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 37
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 83.5
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 28
+          },
+          {
+            "category": "山西（n=75）",
+            "value": 15
+          }
+        ],
+        "title": "五地区500元以内收费报价",
+        "axisXTitle": "地区与样本数",
+        "axisYTitle": "报价（元）"
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-04",
+    "question": "500 元以内，这五个地区的景点报价差多少？",
+    "themeId": "paper",
+    "layoutId": "product"
+  },
+  "createdAt": "2026-11-28 07:56:32"
+}

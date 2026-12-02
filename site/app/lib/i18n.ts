@@ -17,7 +17,8 @@ export function localeHref(href: string, locale: Locale): string {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const bare = stripLocale(href);
   const path = bare.startsWith('/') ? bare : `/${bare}`;
-  if (!/^\/(?:[?#]|$|(?:docs|examples|themes)(?:[/?#]|$))/.test(path)) return href;
+  if (/\.[^/]+$/.test(path.split(/[?#]/)[0])) return href;
+  if (!/^\/(?:[?#]|$|(?:docs|examples|themes|gallery)(?:[/?#]|$))/.test(path)) return href;
   return locale === 'zh' ? `/zh${path === '/' ? '' : path}` : path;
 }
 

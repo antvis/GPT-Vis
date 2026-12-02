@@ -1,0 +1,62 @@
+{
+  "id": 85,
+  "authorName": "归海",
+  "content": {
+    "title": "一百千卡里的蛋白质",
+    "insight": "同样100千卡，这批乳饮料和植物蛋白饮料可提供蛋白质[1.33](metric_value)至[3.16](metric_value)克。乳饮料普遍更高：[旺仔奶类饮品](dimension_value)达[3.16克/100千卡](metric_value)，[李子园甜牛奶饮品](dimension_value)和[娃哈哈AD钙奶](dimension_value)约[2.6至2.9克/100千卡](metric_value)；植物蛋白饮料[六个核桃](dimension_value)两个版本仅[1.49至1.57克/100千卡](metric_value)。样本为2026年11月获取的6份标签，不代表品牌全线。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "旺仔奶类饮品",
+            "numerator": 2.3,
+            "denominator": 72.897,
+            "value": 3.1551366997270116
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "numerator": 1,
+            "denominator": 34.178,
+            "value": 2.9258587395400553
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "numerator": 1,
+            "denominator": 37.524,
+            "value": 2.664961091568063
+          },
+          {
+            "category": "六个核桃（标签样本一）",
+            "numerator": 0.6,
+            "denominator": 38.241,
+            "value": 1.5689966266572528
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "numerator": 0.6,
+            "denominator": 40.392,
+            "value": 1.48544266191325
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "numerator": 1,
+            "denominator": 75.287,
+            "value": 1.328250561185862
+          }
+        ],
+        "title": "一百千卡里的蛋白质",
+        "axisXTitle": "标签产品",
+        "axisYTitle": "蛋白质（克/100千卡）"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-11",
+    "question": "同样 100 千卡，这批乳饮料和植物蛋白饮料能提供多少蛋白质？",
+    "themeId": "paper",
+    "layoutId": "bauhaus"
+  },
+  "createdAt": "2026-11-28 06:17:29"
+}

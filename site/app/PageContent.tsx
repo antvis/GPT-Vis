@@ -5,6 +5,7 @@ import { AnnotationShowcase } from './components/home/AnnotationShowcase';
 import { CommunitySection } from './components/home/CommunitySection';
 import { HeadingArtwork } from './components/home/HeadingArtwork';
 import { HeroArtwork } from './components/home/HeroArtwork';
+import { HeroGuides } from './components/home/HeroGuides';
 import { HeroSlogan } from './components/home/HeroSlogan';
 import { IntegrationOptions } from './components/home/IntegrationOptions';
 import { Reveal } from './components/home/Reveal';
@@ -36,6 +37,7 @@ export default function Home({ locale }: { locale: Locale }) {
   return (
     <main className={styles.page} id="main-content">
       <section className={styles.hero} aria-labelledby="hero-heading">
+        <HeroGuides className={styles.heroGuides} />
         <div className={styles.heroCopy}>
           <Link href="/docs/agent-skill" className={styles.announcement}>
             <span className={styles.newBadge}>{t('AGENT SKILL')}</span>
@@ -43,7 +45,7 @@ export default function Home({ locale }: { locale: Locale }) {
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
           <p className={styles.eyebrow}>{t('OPEN-SOURCE VISUALIZATION FOR AI')}</p>
-          <HeroSlogan />
+          <HeroSlogan locale={locale} />
           <p className={styles.heroDescription}>
             {t(
               'Ask your assistant for a chart, or bring live visualizations into your app. Render',
@@ -101,9 +103,7 @@ export default function Home({ locale }: { locale: Locale }) {
             )}{' '}
           </p>
         </Reveal>
-        <Reveal>
-          <IntegrationOptions />
-        </Reveal>
+        <IntegrationOptions />
       </section>
       <section className={styles.section} id="streaming" aria-labelledby="streaming-heading">
         <Reveal className={styles.sectionHeading} data-wash="blue">
@@ -119,15 +119,12 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
           <p>
             {t(
-              'Keep passing the accumulated output to render(). GPT-Vis updates the chart as more data arrives. Switch between Syntax and JSON below to compare the two formats.',
+              'A question, a tool call, a visual answer. Follow an agent conversation as GPT-Vis turns streaming data into an interactive chart.',
             )}{' '}
           </p>
         </Reveal>
-        <Reveal>
-          <GenerationDemo />
-        </Reveal>
+        <GenerationDemo />
         <p className="mt-5 text-sm text-on-surface-variant">
-          {t('This is a simulated response using fixed sample data.')}{' '}
           <Link href="/docs/streaming" className="site-text-link">
             {t('Read the streaming guide →')}{' '}
           </Link>
@@ -147,13 +144,11 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
           <p>
             {t(
-              'Follow the path from source data to a visual answer. AVA calculates the result and recommends a chart; GPT-Vis brings the findings into focus with annotations. Inspect the values, keep the JSON, and see where each finding comes from.',
+              'AVA answers a question from the data. GPT-Vis draws the chart and marks the finding.',
             )}
           </p>
         </Reveal>
-        <Reveal>
-          <AnalysisShowcase />
-        </Reveal>
+        <AnalysisShowcase />
       </section>
       <section className={styles.upcoming} id="analysis" aria-labelledby="analysis-heading">
         <div className={styles.section}>
@@ -210,9 +205,7 @@ export default function Home({ locale }: { locale: Locale }) {
               )}{' '}
             </p>
           </Reveal>
-          <Reveal>
-            <ThemeGallery />
-          </Reveal>
+          <ThemeGallery />
         </div>
       </section>
       <CommunitySection />

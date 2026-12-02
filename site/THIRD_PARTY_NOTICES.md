@@ -1,5 +1,9 @@
 # Third-party notices
 
+## SEE Conf logomark
+
+`public/gallery/seeconf-2026/materials/seeconf-logo.png` is the [SEE Conf website](https://seeconf.antfin.com/) icon, retrieved on 2026-11-30 from the [original asset](https://mdn.alipayobjects.com/huamei_gfjztz/afts/img/B6p1QKvkz3wAAAAAQCAAAAgAevYwAQFr/original). It identifies the SEE Conf collection. The trademark remains its owner's property.
+
 ## Flint Chart — Pop preset
 
 The `pop` preset in `src/theme/presets.ts`, shared by the SDK and website, references and adapts the visual settings of [Flint Chart's Pop preset](https://github.com/microsoft/flint-chart/blob/a794557384adcc3293a77043f6b9aff1c33d152c/packages/flint-js/src/core/theme/presets/pop.ts) to GPT-Vis appearance fields. This notice records its source and retains the applicable copyright and license text.

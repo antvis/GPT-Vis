@@ -1,0 +1,74 @@
+{
+  "id": 36,
+  "authorName": "徐飞飞",
+  "content": {
+    "title": "所选华语片的全球票房",
+    "insight": "在27部样本中，[長津湖](dimension_value)以[902.17百万美元](metric_value)全球票房居首，[戰狼2](dimension_value)和[你好，李煥英](dimension_value)分别以[870.33百万美元](metric_value)和[822.01百万美元](metric_value)位列前三。前12名跨度从[902.17百万美元](metric_value)至[259.4百万美元](metric_value)，仅3部超800百万美元，显示头部集中度较高。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "長津湖",
+            "value": 902.172234
+          },
+          {
+            "category": "戰狼2",
+            "value": 870.325439
+          },
+          {
+            "category": "你好，李煥英",
+            "value": 822.009764
+          },
+          {
+            "category": "哪吒之魔童降世",
+            "value": 726
+          },
+          {
+            "category": "流浪地球",
+            "value": 699.760773
+          },
+          {
+            "category": "唐人街探案3",
+            "value": 686.257563
+          },
+          {
+            "category": "满江红",
+            "value": 589
+          },
+          {
+            "category": "红海行动",
+            "value": 579.22056
+          },
+          {
+            "category": "美人鱼",
+            "value": 553.810228
+          },
+          {
+            "category": "捉妖记",
+            "value": 385.3
+          },
+          {
+            "category": "捉妖记2",
+            "value": 361.7
+          },
+          {
+            "category": "寻龙诀",
+            "value": 259.4
+          }
+        ],
+        "axisXTitle": "影片",
+        "axisYTitle": "全球票房（百万美元）",
+        "title": "所选华语片的全球票房"
+      }
+    },
+    "datasetId": "chinese-film-gross",
+    "sourceLabel": "Wikidata · 所选华语电影全球美元票房 · CC0",
+    "questionId": "FILM-01",
+    "question": "这批华语片里，谁的全球票房最高？",
+    "themeId": "terra-print",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 01:10:09"
+}

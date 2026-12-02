@@ -1,0 +1,131 @@
+{
+  "id": 31,
+  "authorName": "interstellarmt",
+  "content": {
+    "title": "碳水与热量的关系",
+    "insight": "碳水与热量[并非简单正相关](metric_name)。样本中[可口可乐零度](dimension_value)碳水[0g](metric_value)热量[0kcal](metric_value)，而[娃哈哈AD钙奶（标签样本二）](dimension_value)以[14g](metric_value)碳水达到最高[75.287kcal](metric_value)；但[六个核桃](dimension_value)两款碳水仅[3.6-3.7g](metric_value)却含[38-40kcal](metric_value)，高于[怡宝菊花茶](dimension_value)的[4.6g](metric_value)碳水[19.598kcal](metric_value)。热量还受蛋白质、脂肪等影响，2026-11-23获取的21份标签不足以建立单调关系。",
+    "visualization": {
+      "chartType": "scatter",
+      "config": {
+        "type": "scatter",
+        "data": [
+          {
+            "name": "加多宝凉茶",
+            "x": 8.5,
+            "y": 34
+          },
+          {
+            "name": "可口可乐零度",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "name": "娃哈哈AD钙奶（标签样本二）",
+            "x": 14,
+            "y": 75.287
+          },
+          {
+            "name": "娃哈哈AD钙奶（标签样本一）",
+            "x": 6,
+            "y": 37.524
+          },
+          {
+            "name": "脉动维生素饮料",
+            "x": 4.8,
+            "y": 21.033
+          },
+          {
+            "name": "旺仔奶类饮品",
+            "x": 10,
+            "y": 72.897
+          },
+          {
+            "name": "六个核桃（标签样本一）",
+            "x": 3.6,
+            "y": 38.241
+          },
+          {
+            "name": "六个核桃（标签样本二）",
+            "x": 3.7,
+            "y": 40.392
+          },
+          {
+            "name": "李子园甜牛奶饮品",
+            "x": 4.9,
+            "y": 34.178
+          },
+          {
+            "name": "怡宝菊花茶",
+            "x": 4.6,
+            "y": 19.598
+          },
+          {
+            "name": "康师傅冰红茶（250ml条目标签）",
+            "x": 9.7,
+            "y": 39.436
+          },
+          {
+            "name": "茶π蜜桃乌龙茶",
+            "x": 8,
+            "y": 33.222
+          },
+          {
+            "name": "康师傅冰红茶（500ml条目标签）",
+            "x": 9.2,
+            "y": 39.436
+          },
+          {
+            "name": "盼盼就是桃",
+            "x": 3.9,
+            "y": 15.774
+          },
+          {
+            "name": "统一雅哈柠檬水",
+            "x": 6.2,
+            "y": 25.813
+          },
+          {
+            "name": "达利园青梅绿茶",
+            "x": 7.8,
+            "y": 32.266
+          },
+          {
+            "name": "奈雪青提香乌龙茶",
+            "x": 7.8,
+            "y": 19.598
+          },
+          {
+            "name": "北冰洋橙汁汽水",
+            "x": 12.1,
+            "y": 49.235
+          },
+          {
+            "name": "果子熟了多多柠檬茶",
+            "x": 8.2,
+            "y": 35.373
+          },
+          {
+            "name": "大窑嘉宾",
+            "x": 3.2,
+            "y": 14.101
+          },
+          {
+            "name": "美汁源果粒橙",
+            "x": 9.4,
+            "y": 39.914
+          }
+        ],
+        "axisXTitle": "碳水（克/100ml）",
+        "axisYTitle": "热量（千卡/100ml）",
+        "title": "碳水与热量的关系"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-02",
+    "question": "碳水越多，饮品热量就越高吗？",
+    "themeId": "pop",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 00:50:33"
+}

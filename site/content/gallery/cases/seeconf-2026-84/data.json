@@ -1,0 +1,129 @@
+{
+  "id": 84,
+  "authorName": "关于操作系统的第一个antv卡片",
+  "content": {
+    "title": "开发者日常设备里的操作系统",
+    "insight": "参与Stack Overflow 2025全球自选问卷个人操作系统题的[31417人](metric_value)中，[Windows](dimension_value)占比最高达[17925人](metric_value)，其次为[MacOS](dimension_value)的[10350人](metric_value)和移动端的[Android](dimension_value)与[Ubuntu](dimension_value)。Linux发行版分散于[Ubuntu](dimension_value)、[Linux](dimension_value)、[Debian](dimension_value)等多个选项，合计使用广泛；[WSL](dimension_value)有[5024人](metric_value)使用但独立于Linux计数。各系统使用人数差异显著，头部系统与长尾小众发行版并存，体现开发者群体操作系统的多元选择。样本为2025年全球自选问卷，不推断总体装机率或因果关联。",
+    "visualization": {
+      "chartType": "word-cloud",
+      "config": {
+        "type": "word-cloud",
+        "data": [
+          {
+            "category": "Windows",
+            "value": 17925,
+            "numerator": 17925,
+            "denominator": 31417,
+            "text": "Windows"
+          },
+          {
+            "category": "MacOS",
+            "value": 10350,
+            "numerator": 10350,
+            "denominator": 31417,
+            "text": "MacOS"
+          },
+          {
+            "category": "Android",
+            "value": 9201,
+            "numerator": 9201,
+            "denominator": 31417,
+            "text": "Android"
+          },
+          {
+            "category": "Ubuntu",
+            "value": 8784,
+            "numerator": 8784,
+            "denominator": 31417,
+            "text": "Ubuntu"
+          },
+          {
+            "category": "iOS",
+            "value": 5963,
+            "numerator": 5963,
+            "denominator": 31417,
+            "text": "iOS"
+          },
+          {
+            "category": "Linux",
+            "value": 5561,
+            "numerator": 5561,
+            "denominator": 31417,
+            "text": "Linux"
+          },
+          {
+            "category": "WSL",
+            "value": 5024,
+            "numerator": 5024,
+            "denominator": 31417,
+            "text": "WSL"
+          },
+          {
+            "category": "Debian",
+            "value": 3599,
+            "numerator": 3599,
+            "denominator": 31417,
+            "text": "Debian"
+          },
+          {
+            "category": "Arch",
+            "value": 3070,
+            "numerator": 3070,
+            "denominator": 31417,
+            "text": "Arch"
+          },
+          {
+            "category": "iPadOS",
+            "value": 2554,
+            "numerator": 2554,
+            "denominator": 31417,
+            "text": "iPadOS"
+          },
+          {
+            "category": "Fedora",
+            "value": 1825,
+            "numerator": 1825,
+            "denominator": 31417,
+            "text": "Fedora"
+          },
+          {
+            "category": "NixOS",
+            "value": 1065,
+            "numerator": 1065,
+            "denominator": 31417,
+            "text": "NixOS"
+          },
+          {
+            "category": "Pop!_OS",
+            "value": 739,
+            "numerator": 739,
+            "denominator": 31417,
+            "text": "Pop!_OS"
+          },
+          {
+            "category": "ChromeOS",
+            "value": 710,
+            "numerator": 710,
+            "denominator": 31417,
+            "text": "ChromeOS"
+          },
+          {
+            "category": "Red Hat",
+            "value": 565,
+            "numerator": 565,
+            "denominator": 31417,
+            "text": "Red Hat"
+          }
+        ],
+        "title": "开发者日常设备里的操作系统"
+      }
+    },
+    "datasetId": "developer-work-life-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "DEV-10",
+    "question": "参加问卷的人，平时都用什么操作系统？",
+    "themeId": "terra-print",
+    "layoutId": "mono-signal"
+  },
+  "createdAt": "2026-11-28 06:02:39"
+}

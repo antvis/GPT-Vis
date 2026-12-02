@@ -1,0 +1,62 @@
+name: Gallery checks
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'src/**'
+      - '.github/workflows/gallery.yml'
+  push:
+    branches: [ai]
+    paths:
+      - 'site/**'
+      - 'src/**'
+      - '.github/workflows/gallery.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gallery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/prepare-install
+        with:
+          node-version: '22.x'
+      - name: Build library
+        run: pnpm build
+      - name: Install site dependencies
+        run: pnpm --dir site install --no-frozen-lockfile
+      - name: Install preview browser
+        working-directory: site
+        run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: |
+            site/public/gallery/previews
+            site/.cache/gallery-previews.json
+          key: >-
+            gallery-previews-v2-${{ runner.os }}-${{ hashFiles('src/**', 'site/app/**',
+            'site/content/gallery/**', 'site/messages/**', 'site/scripts/**',
+            'site/public/gallery/seeconf-2026/materials/**', 'site/next.config.ts',
+            'site/package.json', 'site/pnpm-lock.yaml') }}
+          restore-keys: gallery-previews-v2-${{ runner.os }}-
+      - name: Check contribution contract and source
+        working-directory: site
+        run: |
+          pnpm gallery:generate
+          pnpm check:gallery
+          pnpm check:docs
+          pnpm check:i18n
+          pnpm exec eslint app/gallery content/gallery scripts/*gallery*.mjs
+      - name: Build and check static pages
+        working-directory: site
+        run: |
+          pnpm build
+          pnpm check:gallery --export
+          pnpm check:i18n --export

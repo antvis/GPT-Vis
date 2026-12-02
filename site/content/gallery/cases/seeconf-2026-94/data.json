@@ -1,0 +1,150 @@
+{
+  "id": 94,
+  "authorName": "史TT",
+  "content": {
+    "title": "2016中国八类主要运动与获奖记录",
+    "insight": "2016年中国代表团[499条](metric_value)参赛记录中，[游泳](dimension_value)未获奖最多([69条](metric_value))，[其他类别](dimension_value)获[金牌40条](metric_value)为各类最高；[体操](dimension_value)是唯一[无金牌银牌](metric_name)的入榜类别，[曲棍球](dimension_value)则[17条全未获奖](metric_value)。",
+    "visualization": {
+      "chartType": "sankey",
+      "config": {
+        "type": "sankey",
+        "data": [
+          {
+            "source": "类别：体操",
+            "target": "结果：未获奖",
+            "value": 35
+          },
+          {
+            "source": "类别：体操",
+            "target": "结果：铜牌",
+            "value": 10
+          },
+          {
+            "source": "类别：其他类别",
+            "target": "结果：未获奖",
+            "value": 142
+          },
+          {
+            "source": "类别：其他类别",
+            "target": "结果：金牌",
+            "value": 40
+          },
+          {
+            "source": "类别：其他类别",
+            "target": "结果：铜牌",
+            "value": 17
+          },
+          {
+            "source": "类别：其他类别",
+            "target": "结果：银牌",
+            "value": 20
+          },
+          {
+            "source": "类别：击剑",
+            "target": "结果：未获奖",
+            "value": 14
+          },
+          {
+            "source": "类别：击剑",
+            "target": "结果：铜牌",
+            "value": 1
+          },
+          {
+            "source": "类别：击剑",
+            "target": "结果：银牌",
+            "value": 4
+          },
+          {
+            "source": "类别：射击",
+            "target": "结果：未获奖",
+            "value": 18
+          },
+          {
+            "source": "类别：射击",
+            "target": "结果：金牌",
+            "value": 1
+          },
+          {
+            "source": "类别：射击",
+            "target": "结果：铜牌",
+            "value": 4
+          },
+          {
+            "source": "类别：射击",
+            "target": "结果：银牌",
+            "value": 2
+          },
+          {
+            "source": "类别：曲棍球",
+            "target": "结果：未获奖",
+            "value": 17
+          },
+          {
+            "source": "类别：游泳",
+            "target": "结果：未获奖",
+            "value": 69
+          },
+          {
+            "source": "类别：游泳",
+            "target": "结果：金牌",
+            "value": 1
+          },
+          {
+            "source": "类别：游泳",
+            "target": "结果：铜牌",
+            "value": 3
+          },
+          {
+            "source": "类别：游泳",
+            "target": "结果：银牌",
+            "value": 2
+          },
+          {
+            "source": "类别：田径",
+            "target": "结果：未获奖",
+            "value": 51
+          },
+          {
+            "source": "类别：田径",
+            "target": "结果：金牌",
+            "value": 2
+          },
+          {
+            "source": "类别：田径",
+            "target": "结果：铜牌",
+            "value": 2
+          },
+          {
+            "source": "类别：田径",
+            "target": "结果：银牌",
+            "value": 2
+          },
+          {
+            "source": "类别：篮球",
+            "target": "结果：未获奖",
+            "value": 24
+          },
+          {
+            "source": "类别：自行车",
+            "target": "结果：未获奖",
+            "value": 16
+          },
+          {
+            "source": "类别：自行车",
+            "target": "结果：金牌",
+            "value": 2
+          }
+        ],
+        "title": "2016中国八类主要运动与获奖记录",
+        "nodeAlign": "justify"
+      }
+    },
+    "datasetId": "olympics-summer-1988-2016",
+    "sourceLabel": "夏季奥运历史样本 · Kaggle（截至 2016）",
+    "questionId": "OLY-08",
+    "question": "2016 年中国队，各类运动的获奖情况怎么样？",
+    "themeId": "bauhaus",
+    "layoutId": "terra-print"
+  },
+  "createdAt": "2026-11-28 07:31:21"
+}

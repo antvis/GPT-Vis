@@ -16,6 +16,7 @@ export const siteMetadata = (locale: Locale): Metadata => ({
   }),
   keywords: ['GPT-Vis', 'AI visualization', 'LLM', 'charts', 'data visualization', 'AI-native'],
   authors: [{ name: 'AntV Team' }],
+  ...(process.env.SITE_PREVIEW === '1' && { robots: { index: false } }),
 });
 
 export default function RootLayout({

@@ -1,0 +1,144 @@
+{
+  "id": 102,
+  "authorName": "YCW",
+  "content": {
+    "title": "最佳影片的类型拼图",
+    "insight": "剧情片是最常见的最佳影片类型，出现[84部](metric_value)，远超其他类型；传记、[战争](dimension_value)、[爱情片](dimension_value)分列二至四位，分别为[21部](metric_value)、[18部](metric_value)、[17部](metric_value)。样本为98部奥斯卡最佳影片，数据来自Wikidata 2026-11-23，类型标签存在中英夹杂，如romantic comedy film未本地化为浪漫喜剧片。",
+    "visualization": {
+      "chartType": "word-cloud",
+      "config": {
+        "type": "word-cloud",
+        "data": [
+          {
+            "category": "剧情片",
+            "value": 84,
+            "text": "剧情片"
+          },
+          {
+            "category": "传记电影",
+            "value": 21,
+            "text": "传记电影"
+          },
+          {
+            "category": "战争片",
+            "value": 18,
+            "text": "战争片"
+          },
+          {
+            "category": "爱情片",
+            "value": 17,
+            "text": "爱情片"
+          },
+          {
+            "category": "犯罪片",
+            "value": 14,
+            "text": "犯罪片"
+          },
+          {
+            "category": "惊悚电影",
+            "value": 13,
+            "text": "惊悚电影"
+          },
+          {
+            "category": "剧情喜剧片",
+            "value": 12,
+            "text": "剧情喜剧片"
+          },
+          {
+            "category": "动作片",
+            "value": 12,
+            "text": "动作片"
+          },
+          {
+            "category": "历史片",
+            "value": 12,
+            "text": "历史片"
+          },
+          {
+            "category": "史诗片",
+            "value": 12,
+            "text": "史诗片"
+          },
+          {
+            "category": "喜剧电影",
+            "value": 12,
+            "text": "喜剧电影"
+          },
+          {
+            "category": "歌舞片",
+            "value": 12,
+            "text": "歌舞片"
+          },
+          {
+            "category": "倒叙电影",
+            "value": 10,
+            "text": "倒叙电影"
+          },
+          {
+            "category": "romantic comedy film",
+            "value": 9,
+            "text": "romantic comedy film"
+          },
+          {
+            "category": "冒险电影",
+            "value": 9,
+            "text": "冒险电影"
+          },
+          {
+            "category": "crime drama film",
+            "value": 6,
+            "text": "crime drama film"
+          },
+          {
+            "category": "crime thriller film",
+            "value": 6,
+            "text": "crime thriller film"
+          },
+          {
+            "category": "神秘片",
+            "value": 6,
+            "text": "神秘片"
+          },
+          {
+            "category": "suspense film",
+            "value": 5,
+            "text": "suspense film"
+          },
+          {
+            "category": "伙伴片",
+            "value": 5,
+            "text": "伙伴片"
+          },
+          {
+            "category": "同志片",
+            "value": 5,
+            "text": "同志片"
+          },
+          {
+            "category": "浪漫片",
+            "value": 5,
+            "text": "浪漫片"
+          },
+          {
+            "category": "historical drama film",
+            "value": 4,
+            "text": "historical drama film"
+          },
+          {
+            "category": "police procedural film",
+            "value": 4,
+            "text": "police procedural film"
+          }
+        ],
+        "title": "最佳影片的类型拼图"
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-06",
+    "question": "这些最佳影片里，哪些类型最常见？",
+    "themeId": "product",
+    "layoutId": "terra-print"
+  },
+  "createdAt": "2026-11-28 08:09:27"
+}

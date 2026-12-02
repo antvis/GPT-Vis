@@ -44,7 +44,7 @@
   font:
     10px ui-monospace,
     monospace;
-  color: #8b8195;
+  color: var(--site-muted);
 }
 .liveLabel > i {
   width: 5px;
@@ -55,7 +55,7 @@
 .workspace {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
-  border: 1px solid #e4deeb;
+  border: 1px solid var(--site-line);
   border-radius: 16px;
   background: #fff;
   overflow: hidden;
@@ -63,8 +63,8 @@
 }
 .authoring {
   padding: 20px;
-  background: #fdfcfe;
-  border-right: 1px solid #e9e3ef;
+  background: var(--site-paper);
+  border-right: 1px solid var(--site-line);
   min-width: 0;
 }
 .referenceBoard {
@@ -158,9 +158,9 @@
   align-items: center;
   padding: 4px 6px;
   background: #fff;
-  border: 1px solid #e5deec;
+  border: 1px solid var(--site-line-cool);
   border-radius: 4px;
-  color: #766783;
+  color: var(--site-muted);
   font-size: 8px;
 }
 .referenceTypes {
@@ -169,7 +169,7 @@
   gap: 6px;
   margin-top: 10px;
   font-size: 9px;
-  color: #8a7d95;
+  color: var(--site-muted);
 }
 .referenceTypes > span {
   display: inline-flex;
@@ -181,17 +181,17 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: #a396b0;
+  color: var(--site-muted);
   margin: 12px 0;
 }
 .specBridge > span {
   width: 25%;
   height: 1px;
-  background: #e5deed;
+  background: var(--site-line-cool);
 }
 .specCard {
   padding: 13px 14px 0;
-  border: 1px solid #e8e1ef;
+  border: 1px solid var(--site-line-cool);
   border-radius: 9px;
   background: #fff;
 }
@@ -200,11 +200,11 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 13px;
-  color: #756581;
+  color: var(--site-muted);
   font-size: 10px;
 }
 .specCard strong {
-  color: #54485f;
+  color: var(--site-ink);
   font-weight: 500;
 }
 .specCard > div:first-child > span {
@@ -212,13 +212,13 @@
   font:
     8px ui-monospace,
     monospace;
-  color: #a092ab;
+  color: var(--site-muted);
 }
 .specCard code {
   font:
     9px ui-monospace,
     monospace;
-  color: #998ba6;
+  color: var(--site-muted);
 }
 .palette {
   display: flex;
@@ -233,18 +233,18 @@
 }
 .specCard p {
   font-size: 11px;
-  color: #54485f;
+  color: var(--site-ink);
   margin: 5px 0 14px;
 }
 .specCard footer {
   padding: 9px 0;
-  border-top: 1px solid #efeaf4;
-  color: #867690;
+  border-top: 1px solid var(--site-line-cool);
+  color: var(--site-muted);
   font-size: 9px;
 }
 .authoringHint {
   margin-top: 16px;
-  color: #8a7a96;
+  color: var(--site-muted);
   font-size: 11px;
   line-height: 1.7;
 }
@@ -253,7 +253,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 9px;
-  color: #7653b6;
+  color: var(--primary);
   font-size: 11px;
   font-weight: 500;
   min-height: 32px;
@@ -409,7 +409,7 @@
   }
   .authoring {
     border-right: 0;
-    border-top: 1px solid #e9e3ef;
+    border-top: 1px solid var(--site-line);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 24px;

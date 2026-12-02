@@ -1,0 +1,154 @@
+{
+  "id": 40,
+  "authorName": "飞旭",
+  "content": {
+    "title": "五个行业里的开发岗位",
+    "insight": "开发者最多的五个行业依次为[软件开发](dimension_value)、[金融科技](dimension_value)、[医疗健康](dimension_value)、[互联网与通信](dimension_value)、[银行与金融服务](dimension_value)，共计[1296条](metric_value)可统计样本。[全栈开发](dimension_value)在五个行业中均为人数最多的岗位之一，[后端开发](dimension_value)和[软件架构](dimension_value)也普遍进入前四；仅金融科技和银行与金融服务的前四岗位包含[桌面与企业应用](dimension_value)或[前端开发](dimension_value)，呈现差异化分布。",
+    "visualization": {
+      "chartType": "treemap",
+      "config": {
+        "type": "treemap",
+        "data": [
+          {
+            "name": "互联网与通信",
+            "value": 1296,
+            "children": [
+              {
+                "name": "其他岗位",
+                "value": 472
+              },
+              {
+                "name": "全栈开发",
+                "value": 373
+              },
+              {
+                "name": "后端开发",
+                "value": 290
+              },
+              {
+                "name": "软件架构",
+                "value": 88
+              },
+              {
+                "name": "嵌入式开发",
+                "value": 73
+              }
+            ]
+          },
+          {
+            "name": "医疗健康",
+            "value": 1168,
+            "children": [
+              {
+                "name": "全栈开发",
+                "value": 441
+              },
+              {
+                "name": "其他岗位",
+                "value": 407
+              },
+              {
+                "name": "后端开发",
+                "value": 169
+              },
+              {
+                "name": "软件架构",
+                "value": 84
+              },
+              {
+                "name": "桌面与企业应用",
+                "value": 67
+              }
+            ]
+          },
+          {
+            "name": "软件开发",
+            "value": 14981,
+            "children": [
+              {
+                "name": "全栈开发",
+                "value": 5580
+              },
+              {
+                "name": "其他岗位",
+                "value": 4587
+              },
+              {
+                "name": "后端开发",
+                "value": 2871
+              },
+              {
+                "name": "软件架构",
+                "value": 1061
+              },
+              {
+                "name": "桌面与企业应用",
+                "value": 882
+              }
+            ]
+          },
+          {
+            "name": "金融科技",
+            "value": 1523,
+            "children": [
+              {
+                "name": "全栈开发",
+                "value": 482
+              },
+              {
+                "name": "后端开发",
+                "value": 466
+              },
+              {
+                "name": "其他岗位",
+                "value": 390
+              },
+              {
+                "name": "软件架构",
+                "value": 98
+              },
+              {
+                "name": "前端开发",
+                "value": 87
+              }
+            ]
+          },
+          {
+            "name": "银行与金融服务",
+            "value": 1159,
+            "children": [
+              {
+                "name": "全栈开发",
+                "value": 366
+              },
+              {
+                "name": "其他岗位",
+                "value": 355
+              },
+              {
+                "name": "后端开发",
+                "value": 303
+              },
+              {
+                "name": "软件架构",
+                "value": 82
+              },
+              {
+                "name": "桌面与企业应用",
+                "value": 53
+              }
+            ]
+          }
+        ],
+        "title": "五个行业里的开发岗位"
+      }
+    },
+    "datasetId": "developer-work-life-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "DEV-08",
+    "question": "开发者最多的五个行业里，都有哪些岗位？",
+    "themeId": "product",
+    "layoutId": "candy-pop"
+  },
+  "createdAt": "2026-11-28 01:22:32"
+}

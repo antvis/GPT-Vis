@@ -2,8 +2,26 @@
   position: relative;
   width: 100%;
 }
-.liveChart :global(canvas) {
-  animation: canvas-reveal 180ms ease-out both;
+@media (prefers-reduced-motion: no-preference) {
+  .liveChart[data-chart-reveal='pending'] > :first-child {
+    opacity: 0;
+  }
+  .liveChart[data-chart-reveal='shown'] > :first-child {
+    animation-name: chartReveal;
+    animation-duration: 260ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+  }
+}
+@keyframes chartReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .chartError {
   position: absolute;
@@ -12,19 +30,11 @@
   align-content: center;
   justify-items: center;
   padding: 20px;
-  color: #7e6575;
+  color: var(--site-muted);
   background: #fff;
   font-size: 12px;
 }
 .chartError a {
   color: var(--accent);
   text-decoration: underline;
-}
-@keyframes canvas-reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }

@@ -1,0 +1,55 @@
+{
+  "id": 91,
+  "authorName": "赵新成",
+  "content": {
+    "title": "开发者怎样安排办公",
+    "insight": "职业开发者中，完全[远程办公](dimension_value)者最多，达[9722人](metric_value)；到公司办公者[4536人](metric_value)，占比显著低于远程。混合办公两类合计超万人，[自己决定](dimension_value)者[3440人](metric_value)。样本为2025年Stack Overflow全球自选问卷职业开发者，[28286人](metric_value)有效回答办公方式单选题。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "远程办公",
+            "value": 9722,
+            "numerator": 9722,
+            "denominator": 28286
+          },
+          {
+            "category": "混合·主要到公司",
+            "value": 5622,
+            "numerator": 5622,
+            "denominator": 28286
+          },
+          {
+            "category": "混合·比较灵活",
+            "value": 4966,
+            "numerator": 4966,
+            "denominator": 28286
+          },
+          {
+            "category": "到公司办公",
+            "value": 4536,
+            "numerator": 4536,
+            "denominator": 28286
+          },
+          {
+            "category": "自己决定",
+            "value": 3440,
+            "numerator": 3440,
+            "denominator": 28286
+          }
+        ],
+        "title": "开发者怎样安排办公",
+        "innerRadius": 0.62
+      }
+    },
+    "datasetId": "developer-work-life-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "DEV-02",
+    "question": "职业开发者现在还经常去公司吗？",
+    "themeId": "midnight",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 07:21:44"
+}

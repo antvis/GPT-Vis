@@ -85,7 +85,7 @@ export function ThemeGallery() {
     '--report-paper': swatch.background,
     '--report-ink': swatch.foreground,
     '--report-muted': theme.tokens?.colorTextSecondary ?? swatch.foreground,
-    '--report-accent': palette[0] ?? '#7047eb',
+    '--report-accent': palette[0] ?? 'var(--primary)',
     '--report-stroke':
       theme.tokens?.colorStroke ??
       `color-mix(in srgb, ${swatch.foreground} 15%, ${swatch.background})`,
