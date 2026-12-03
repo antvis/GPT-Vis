@@ -1,12 +1,12 @@
 import type { Theme } from '@antv/g2';
 import { format } from '@antv/vendor/d3-format';
 
-const formatNumericLabel = format('.4~s');
+const formatDecimalLabel = format('.4~r');
+const formatSILabel = format('.4~s');
 
 export function formatDataLabelValue(value: unknown): string {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? formatNumericLabel(value)
-    : String(value);
+  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
+  return Math.abs(value) < 1 ? formatDecimalLabel(value) : formatSILabel(value);
 }
 
 /** Label content and placement belong to the chart; paint comes from the native theme. */

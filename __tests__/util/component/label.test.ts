@@ -4,8 +4,11 @@ import { formatDataLabelValue, getDataLabels } from '../../../src/util/component
 
 describe('formatDataLabelValue', () => {
   it.each([
-    [0.125, '125m'],
-    [0.000123456, '123.5µ'],
+    [0, '0'],
+    [0.125, '0.125'],
+    [-0.375, '−0.375'],
+    [0.000123456, '0.0001235'],
+    [1, '1'],
     [999.95, '1k'],
     [1_234.23, '1.234k'],
     [12_345_678, '12.35M'],
