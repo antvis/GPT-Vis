@@ -1,26 +1,31 @@
 4:"$Sreact.fragment"
 5:"static/chunks/2e647965-0d8037ec4d5178bd.js"
 6:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-7:"static/chunks/2348-f2941ec39a369a48.js"
-8:"static/chunks/4227-d022fd1c13407026.js"
-9:"static/chunks/4492-5fa91218a3acde9b.js"
-a:"static/chunks/2243-75dada1d6fb260ca.js"
-b:"static/chunks/6740-76c31edd6939b452.js"
-c:"static/chunks/8381-6232f840f4b170a7.js"
-d:"static/chunks/4241-5a9aaecc49580caf.js"
-e:"static/chunks/7648-7563c1886b1b731c.js"
-f:"static/chunks/app/(en)/docs/page-f92b1fe6023e231d.js"
-10:"LegacyDocRedirect"
-11:I[13646,["9185","$5","1600","$6","2348","$7","4227","$8","4492","$9","2243","$a","6740","$b","8381","$c","4241","$d","7648","$e","4193","$f"],"$10"]
-12:I[90209,["9185","$5","1600","$6","2348","$7","4227","$8","4492","$9","2243","$a","6740","$b","8381","$c","4241","$d","7648","$e","4193","$f"],"default"]
-13:I[96680,["9185","$5","1600","$6","2348","$7","4227","$8","4492","$9","2243","$a","6740","$b","8381","$c","4241","$d","7648","$e","4193","$f"],"CopyAction"]
-29:"ViewportBoundary"
-2a:I[90484,[],"$29"]
-2b:"MetadataBoundary"
-2c:I[90484,[],"$2b"]
-2d:"$Sreact.suspense"
-2e:I[86869,[],"IconMark"]
-14:T83f,# Introduction
+7:"static/chunks/22b8f64a-96922affeb38f410.js"
+8:"static/chunks/6f999969-29d1ad7ca7bb8373.js"
+9:"static/chunks/422-5e06573876741438.js"
+a:"static/chunks/8409-dd6fe13bd71068cc.js"
+b:"static/chunks/4492-5fa91218a3acde9b.js"
+c:"static/chunks/8706-506c27e084128040.js"
+d:"static/chunks/2243-75f791c8efdd2fdf.js"
+e:"static/chunks/1639-4132ab974ef60aba.js"
+f:"static/chunks/6128-bb4e8ce8bd798f46.js"
+10:"static/chunks/2625-3d8f3d7cd12ed725.js"
+11:"static/chunks/8381-0672163024cab07c.js"
+12:"static/chunks/8946-e262da8bb467cb8f.js"
+13:"static/chunks/7648-62f14c86cff8660e.js"
+14:"static/chunks/app/(en)/docs/page-cf4954356813e165.js"
+15:"LegacyDocRedirect"
+16:I[13646,["9185","$5","1600","$6","7056","$7","4428","$8","422","$9","8409","$a","4492","$b","8706","$c","2243","$d","1639","$e","6128","$f","2625","$10","8381","$11","8946","$12","7648","$13","4193","$14"],"$15"]
+17:I[90209,["9185","$5","1600","$6","7056","$7","4428","$8","422","$9","8409","$a","4492","$b","8706","$c","2243","$d","1639","$e","6128","$f","2625","$10","8381","$11","8946","$12","7648","$13","4193","$14"],"default"]
+18:I[96680,["9185","$5","1600","$6","7056","$7","4428","$8","422","$9","8409","$a","4492","$b","8706","$c","2243","$d","1639","$e","6128","$f","2625","$10","8381","$11","8946","$12","7648","$13","4193","$14"],"CopyAction"]
+2c:"ViewportBoundary"
+2d:I[90484,[],"$2c"]
+2e:"MetadataBoundary"
+2f:I[90484,[],"$2e"]
+30:"$Sreact.suspense"
+31:I[86869,[],"IconMark"]
+19:T83f,# Introduction
 
 Charts for AI agents and applications.
 
@@ -49,36 +54,34 @@ Your application supplies the data. GPT-Vis handles rendering, chart defaults, v
 ## Next steps
 
 [Install the Agent Skill](/docs/agent-skill), [start with the SDK](/docs/quickstart), or browse [all chart types](/docs/charts).
-28:X
-3:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$4","c",{"children":[[["$","$L11",null,{}],[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L12",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Get started"]}],["$","$L13",null,{"text":"$14","label":"Copy Markdown"}]]}],[["$","span","getting-started",{"id":"getting-started"}]],["$","h1",null,{"children":"Introduction"}],["$","p",null,{"className":"docs-description","children":"Charts for AI agents and applications."}]]}],["$","article",null,{"className":"docs-prose docs-introduction","children":[["$","p",null,{"children":"GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries."}],"\n",["$","h2",null,{"id":"choose-a-starting-point","children":"Choose a starting point"}],"\n",["$","ul",null,{"children":["\n","$L15","\n","$L16","\n","$L17","\n"]}],"\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20"]}],"$L21","$L22","$L23"]}],"$L24"]],["$L25"],"$L26"]}],"p":"$@27","v":null,"s":"$28"}}]]
+2b:X
+3:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$4","c",{"children":[[["$","$L16",null,{}],[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L17",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Get started"]}],["$","$L18",null,{"text":"$19","label":"Copy Markdown"}]]}],[["$","span","getting-started",{"id":"getting-started"}]],["$","h1",null,{"className":"site-page-title","children":"Introduction"}],["$","p",null,{"className":"docs-description text-pretty","children":"Charts for AI agents and applications."}]]}],["$","article",null,{"className":"docs-prose docs-introduction","children":[["$","p",null,{"children":"GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries."}],"\n",["$","h2",null,{"id":"choose-a-starting-point","children":"Choose a starting point"}],"\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23"]}],"$L24","$L25","$L26"]}],"$L27"]],["$L28"],"$L29"]}],"p":"$@2a","v":null,"s":"$2b"}}]]
 2:[["children",{"s":"docs","h":32,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":112,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L2a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Introduction | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Charts for AI agents and applications."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Charts for AI agents and applications."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Charts for AI agents and applications."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2e","23",{}]]}]}],null]}],null]}],"p":"$@2f","v":null,"s":"$28"}},"u":"$@30","b":"D0YWIPfN7sfqtX_hZ7mC4"}
-31:I[22243,["9185","$5","1600","$6","2348","$7","4227","$8","4492","$9","2243","$a","6740","$b","8381","$c","4241","$d","7648","$e","4193","$f"],"default"]
-32:I[40042,["9185","$5","1600","$6","2348","$7","4227","$8","4492","$9","2243","$a","6740","$b","8381","$c","4241","$d","7648","$e","4193","$f"],"DocsToc"]
-33:I[90484,[],"OutletBoundary"]
-:HL["/_next/static/css/05e120f47e4f0303.css","style"]
-15:["$","li",null,{"children":[["$","strong",null,{"children":"Use an agent:"}]," install the ",["$","$L31",null,{"href":"/docs/agent-skill","children":"chart-visualization Skill"}]," to choose charts, generate configurations, and create reusable themes."]}]
-16:["$","li",null,{"children":[["$","strong",null,{"children":"Build an application:"}]," follow the ",["$","$L31",null,{"href":"/docs/quickstart","children":"SDK quickstart"}]," to render your first chart in JavaScript or TypeScript."]}]
-17:["$","li",null,{"children":[["$","strong",null,{"children":"Explore the output:"}]," browse ",["$","$L31",null,{"href":"/examples","children":"chart examples"}]," or switch themes in the ",["$","$L31",null,{"href":"/#charts","children":"homepage gallery"}],"."]}]
-18:["$","h2",null,{"id":"one-theme-across-your-visualizations","children":"One theme across your visualizations"}]
-19:["$","p",null,{"children":["The ",["$","code",null,{"children":"theme"}]," option accepts shared colors, typography, and supported style settings. Use the same object for statistical charts, relationship graphs, tables, and summaries. Explore the ",["$","$L31",null,{"href":"/themes","children":"theme gallery"}],", download its JSON, or ask your agent to create a theme from your brand references."]}]
-1a:["$","p",null,{"children":["Custom theme objects are available from ",["$","strong",null,{"children":"@antv/gpt-vis 1.3.0"}],". Use gallery presets by their built-in names, such as ",["$","code",null,{"children":"pop"}]," or ",["$","code",null,{"children":"midnight"}],". For a customized style, pass the complete JSON object. See ",["$","$L31",null,{"href":"/docs/themes","children":"themes and supported names"}],"."]}]
-1b:["$","h2",null,{"id":"model-output-rendered-as-it-arrives","children":"Model output, rendered as it arrives"}]
-1c:["$","p",null,{"children":["GPT-Vis accepts both ",["$","$L31",null,{"href":"/docs/syntax","children":"JSON and Syntax"}],". For streaming responses, pass the accumulated Syntax to the same instance as more text arrives. See ",["$","$L31",null,{"href":"/docs/streaming","children":"streaming rendering"}],"."]}]
-1d:["$","h2",null,{"id":"what-gpt-vis-handles","children":"What GPT-Vis handles"}]
-1e:["$","p",null,{"children":["Your application supplies the data. GPT-Vis handles rendering, chart defaults, visual styling, and supported chart interactions. Its ",["$","$L31",null,{"href":"/docs/annotations","children":"28 analysis annotations"}]," calculate supported summaries such as rankings, means, and crossings and display them in supported charts. Querying databases, forecasting, and explaining business causes belong in the agent or application that uses it."]}]
-1f:["$","h2",null,{"id":"next-steps","children":"Next steps"}]
-20:["$","p",null,{"children":[["$","$L31",null,{"href":"/docs/agent-skill","children":"Install the Agent Skill"}],", ",["$","$L31",null,{"href":"/docs/quickstart","children":"start with the SDK"}],", or browse ",["$","$L31",null,{"href":"/docs/charts","children":"all chart types"}],"."]}]
-21:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
-22:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","span",null,{}],["$","$L31",null,{"href":"/docs/agent-skill","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"Agent Skill"}]]}]]}]
-23:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
-24:["$","$L32","introduction",{}]
-25:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/05e120f47e4f0303.css","precedence":"next"}]
-26:["$","$L33",null,{"children":["$","$2d",null,{"name":"Next.MetadataOutlet","children":"$@34"}]}]
-30:true
-34:null
-28:300
-28:C
-2f:"$undefined"
-27:"$undefined"
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L2d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$30",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Introduction | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Charts for AI agents and applications."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Charts for AI agents and applications."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Charts for AI agents and applications."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L31","23",{}]]}]}],null]}],null]}],"p":"$@32","v":null,"s":"$2b"}},"u":"$@33","b":"fNePD8IE-WZZxf6vK_Ia0"}
+34:I[22243,["9185","$5","1600","$6","7056","$7","4428","$8","422","$9","8409","$a","4492","$b","8706","$c","2243","$d","1639","$e","6128","$f","2625","$10","8381","$11","8946","$12","7648","$13","4193","$14"],"default"]
+35:I[40042,["9185","$5","1600","$6","7056","$7","4428","$8","422","$9","8409","$a","4492","$b","8706","$c","2243","$d","1639","$e","6128","$f","2625","$10","8381","$11","8946","$12","7648","$13","4193","$14"],"DocsToc"]
+36:I[90484,[],"OutletBoundary"]
+:HL["/_next/static/css/b4e9a22b7be508de.css","style"]
+1a:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"Use an agent:"}]," install the ",["$","$L34",null,{"href":"/docs/agent-skill","children":"chart-visualization Skill"}]," to choose charts, generate configurations, and create reusable themes."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Build an application:"}]," follow the ",["$","$L34",null,{"href":"/docs/quickstart","children":"SDK quickstart"}]," to render your first chart in JavaScript or TypeScript."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Explore the output:"}]," browse ",["$","$L34",null,{"href":"/examples","children":"chart examples"}]," or switch themes in the ",["$","$L34",null,{"href":"/#charts","children":"homepage gallery"}],"."]}],"\n"]}]
+1b:["$","h2",null,{"id":"one-theme-across-your-visualizations","children":"One theme across your visualizations"}]
+1c:["$","p",null,{"children":["The ",["$","code",null,{"children":"theme"}]," option accepts shared colors, typography, and supported style settings. Use the same object for statistical charts, relationship graphs, tables, and summaries. Explore the ",["$","$L34",null,{"href":"/themes","children":"theme gallery"}],", download its JSON, or ask your agent to create a theme from your brand references."]}]
+1d:["$","p",null,{"children":["Custom theme objects are available from ",["$","strong",null,{"children":"@antv/gpt-vis 1.3.0"}],". Use gallery presets by their built-in names, such as ",["$","code",null,{"children":"pop"}]," or ",["$","code",null,{"children":"midnight"}],". For a customized style, pass the complete JSON object. See ",["$","$L34",null,{"href":"/docs/themes","children":"themes and supported names"}],"."]}]
+1e:["$","h2",null,{"id":"model-output-rendered-as-it-arrives","children":"Model output, rendered as it arrives"}]
+1f:["$","p",null,{"children":["GPT-Vis accepts both ",["$","$L34",null,{"href":"/docs/syntax","children":"JSON and Syntax"}],". For streaming responses, pass the accumulated Syntax to the same instance as more text arrives. See ",["$","$L34",null,{"href":"/docs/streaming","children":"streaming rendering"}],"."]}]
+20:["$","h2",null,{"id":"what-gpt-vis-handles","children":"What GPT-Vis handles"}]
+21:["$","p",null,{"children":["Your application supplies the data. GPT-Vis handles rendering, chart defaults, visual styling, and supported chart interactions. Its ",["$","$L34",null,{"href":"/docs/annotations","children":"28 analysis annotations"}]," calculate supported summaries such as rankings, means, and crossings and display them in supported charts. Querying databases, forecasting, and explaining business causes belong in the agent or application that uses it."]}]
+22:["$","h2",null,{"id":"next-steps","children":"Next steps"}]
+23:["$","p",null,{"children":[["$","$L34",null,{"href":"/docs/agent-skill","children":"Install the Agent Skill"}],", ",["$","$L34",null,{"href":"/docs/quickstart","children":"start with the SDK"}],", or browse ",["$","$L34",null,{"href":"/docs/charts","children":"all chart types"}],"."]}]
+24:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
+25:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","span",null,{}],["$","$L34",null,{"href":"/docs/agent-skill","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"Agent Skill"}]]}]]}]
+26:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
+27:["$","$L35","introduction",{}]
+28:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/b4e9a22b7be508de.css","precedence":"next"}]
+29:["$","$L36",null,{"children":["$","$30",null,{"name":"Next.MetadataOutlet","children":"$@37"}]}]
+33:true
+37:null
+2b:300
+2b:C
+32:"$undefined"
+2a:"$undefined"

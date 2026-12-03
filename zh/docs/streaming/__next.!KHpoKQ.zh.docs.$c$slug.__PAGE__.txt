@@ -3,71 +3,77 @@
 7:I[74581,[],""]
 c:"static/chunks/2e647965-0d8037ec4d5178bd.js"
 d:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-e:"static/chunks/2348-f2941ec39a369a48.js"
-f:"static/chunks/4227-d022fd1c13407026.js"
-10:"static/chunks/4492-5fa91218a3acde9b.js"
-11:"static/chunks/2243-75dada1d6fb260ca.js"
-12:"static/chunks/6740-76c31edd6939b452.js"
-13:"static/chunks/8381-6232f840f4b170a7.js"
-14:"static/chunks/4241-5a9aaecc49580caf.js"
-15:"static/chunks/7648-7563c1886b1b731c.js"
-16:"static/chunks/app/(zh)/zh/docs/page-31fb27e44df76f21.js"
-17:I[90209,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"default"]
-18:I[96680,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"CopyAction"]
-19:I[40126,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"CopyButton"]
-38:"ViewportBoundary"
-39:I[90484,[],"$38"]
-3a:"MetadataBoundary"
-3b:I[90484,[],"$3a"]
-3c:"$Sreact.suspense"
-3d:I[86869,[],"IconMark"]
+e:"static/chunks/22b8f64a-96922affeb38f410.js"
+f:"static/chunks/6f999969-29d1ad7ca7bb8373.js"
+10:"static/chunks/422-5e06573876741438.js"
+11:"static/chunks/8409-dd6fe13bd71068cc.js"
+12:"static/chunks/4492-5fa91218a3acde9b.js"
+13:"static/chunks/8706-506c27e084128040.js"
+14:"static/chunks/2243-75f791c8efdd2fdf.js"
+15:"static/chunks/1639-4132ab974ef60aba.js"
+16:"static/chunks/6128-bb4e8ce8bd798f46.js"
+17:"static/chunks/2625-3d8f3d7cd12ed725.js"
+18:"static/chunks/8381-0672163024cab07c.js"
+19:"static/chunks/8946-e262da8bb467cb8f.js"
+1a:"static/chunks/7648-62f14c86cff8660e.js"
+1b:"static/chunks/app/(zh)/zh/docs/page-962855ca6b4116fe.js"
+1c:I[90209,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"default"]
+1d:I[96680,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"CopyAction"]
+1e:I[40126,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"CopyButton"]
+3e:"ViewportBoundary"
+3f:I[90484,[],"$3e"]
+40:"MetadataBoundary"
+41:I[90484,[],"$40"]
+42:"$Sreact.suspense"
+43:I[86869,[],"IconMark"]
 9:X
 9:C
 a:X
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L17",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"图表配置"]}],["$","$L18",null,{"text":"# 流式渲染\n\n随着模型输出更新图表。\n\n当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。\n\n## 接入 Token 流\n\n```typescript\nimport { GPTVis, isVisSyntax } from '@antv/gpt-vis';\n\nconst chart = new GPTVis({ container: '#chart' });\nlet buffer = '';\n\nfunction onToken(token: string) {\n  buffer += token;\n  if (isVisSyntax(buffer)) chart.render(buffer);\n}\n\n// Connect onToken to your model client's stream callbacks.\n// When the view unmounts, stop the stream and call chart.destroy().\n```\n\n`isVisSyntax()` 检查文本是否带有 `vis` 前缀，不负责校验数据结构。响应到达过程中，渲染器允许 Syntax 暂不完整；所需字段和数据逐步补齐后，图表也会逐步呈现。\n\n## 试试流式示例\n\n下面的演示重放一份准备好的响应，不会调用 AI 模型。可以切换 Syntax 和 JSON，比较数据逐步到达时的渲染效果。\n\n## JSON 响应\n\n完整的 JSON 配置对象可以直接传给 `render()`。尚未完整的 JSON 文本不能作为配置对象使用，需要先累积到可解析，或由模型客户端的结构化输出解析器处理后再渲染。若希望直接渲染逐步输出的纯文本，建议使用 Syntax。\n\n## 渲染频率与清理\n\n输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。\n\n主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。\n","label":"复制 Markdown"}]]}],[["$","span","streaming",{"id":"streaming"}]],["$","h1",null,{"children":"流式渲染"}],["$","p",null,{"className":"docs-description","children":"随着模型输出更新图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":["当模型分段输出 Syntax 时，每次调用 ",["$","code",null,{"children":"render()"}]," 都应传入",["$","strong",null,{"children":"当前累积的完整文本"}],"。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。"]}],"\n",["$","h2",null,{"id":"connect-a-token-stream","children":"接入 Token 流"}],"\n",["$","div",null,{"className":"code-block-shell bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L19",null,{"text":"import { GPTVis, isVisSyntax } from '@antv/gpt-vis';\n\nconst chart = new GPTVis({ container: '#chart' });\nlet buffer = '';\n\nfunction onToken(token: string) {\n  buffer += token;\n  if (isVisSyntax(buffer)) chart.render(buffer);\n}\n\n// Connect onToken to your model client's stream callbacks.\n// When the view unmounts, stop the stream and call chart.destroy().","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis, isVisSyntax } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"chart"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"new"}],"$L1a","$L1b","$L1c","$L1d","$L1e"],"\n"]}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27"]}]}]}]]}],"\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30"]}],"$L31","$L32","$L33"]}],"$L34"],["$L35"],"$L36"]}],"p":"$@37","v":null,"s":"$a"}}]]
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L1c",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"图表配置"]}],["$","$L1d",null,{"text":"# 流式渲染\n\n随着模型输出更新图表。\n\n当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。\n\n## 接入 Token 流\n\n```typescript\nimport { GPTVis, isVisSyntax } from '@antv/gpt-vis';\n\nconst chart = new GPTVis({ container: '#chart' });\nlet buffer = '';\n\nfunction onToken(token: string) {\n  buffer += token;\n  if (isVisSyntax(buffer)) chart.render(buffer);\n}\n\n// Connect onToken to your model client's stream callbacks.\n// When the view unmounts, stop the stream and call chart.destroy().\n```\n\n`isVisSyntax()` 检查文本是否带有 `vis` 前缀，不负责校验数据结构。响应到达过程中，渲染器允许 Syntax 暂不完整；所需字段和数据逐步补齐后，图表也会逐步呈现。\n\n## 试试流式示例\n\n下面的演示重放一份准备好的响应，不会调用 AI 模型。展开图表代码，可以看到 Syntax 如何随数据到达而增长。\n\n## JSON 响应\n\n完整的 JSON 配置对象可以直接传给 `render()`。尚未完整的 JSON 文本不能作为配置对象使用，需要先累积到可解析，或由模型客户端的结构化输出解析器处理后再渲染。若希望直接渲染逐步输出的纯文本，建议使用 Syntax。\n\n## 渲染频率与清理\n\n输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。\n\n主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。\n","label":"复制 Markdown"}]]}],[["$","span","streaming",{"id":"streaming"}]],["$","h1",null,{"className":"site-page-title","children":"流式渲染"}],["$","p",null,{"className":"docs-description text-pretty","children":"随着模型输出更新图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":["当模型分段输出 Syntax 时，每次调用 ",["$","code",null,{"children":"render()"}]," 都应传入",["$","strong",null,{"children":"当前累积的完整文本"}],"。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。"]}],"\n",["$","h2",null,{"id":"connect-a-token-stream","children":"接入 Token 流"}],"\n",["$","div",null,{"className":"code-block-shell bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L1e",null,{"text":"import { GPTVis, isVisSyntax } from '@antv/gpt-vis';\n\nconst chart = new GPTVis({ container: '#chart' });\nlet buffer = '';\n\nfunction onToken(token: string) {\n  buffer += token;\n  if (isVisSyntax(buffer)) chart.render(buffer);\n}\n\n// Connect onToken to your model client's stream callbacks.\n// When the view unmounts, stop the stream and call chart.destroy().","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis, isVisSyntax } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"chart"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],"$L1f","$L20","$L21","$L22","$L23","$L24"],"\n"]}],"$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d"]}]}]}]]}],"\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36"]}],"$L37","$L38","$L39"]}],"$L3a"],["$L3b"],"$L3c"]}],"p":"$@3d","v":null,"s":"$a"}}]]
 4:[["children",{"s":{"n":"slug","t":"c","k":"streaming","s":[]},"h":131136,"d":{"r":["$","$5","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
 3:[["children",{"s":"docs","h":262176,"c":"$Q4"}]]
 2:[["children",{"s":"zh","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(zh)","h":262256,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L39",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L3b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"流式渲染 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"随着模型输出更新图表。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/streaming"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/streaming"}],["$","meta","8",{"property":"og:title","content":"流式渲染 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"随着模型输出更新图表。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"流式渲染 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"随着模型输出更新图表。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L3d","23",{}]]}]}],null]}],null]}],"p":"$@3e","v":null,"s":"$a"}},"u":"$@3f","b":"D0YWIPfN7sfqtX_hZ7mC4"}
-40:I[2690,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"GenerationDemo"]
-41:I[22243,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"default"]
-42:I[40042,["9185","$c","1600","$d","2348","$e","4227","$f","4492","$10","2243","$11","6740","$12","8381","$13","4241","$14","7648","$15","6337","$16"],"DocsToc"]
-43:I[90484,[],"OutletBoundary"]
-:HL["/_next/static/css/05e120f47e4f0303.css","style"]
-1a:["$","span","7",{"style":{"color":"#24292E"},"children":" "}]
-1b:["$","span","8",{"style":{"color":"#6F42C1"},"children":"GPTVis"}]
-1c:["$","span","9",{"style":{"color":"#24292E"},"children":"({ container: "}]
-1d:["$","span","10",{"style":{"color":"#032F62"},"children":"'#chart'"}]
-1e:["$","span","11",{"style":{"color":"#24292E"},"children":" });"}]
-1f:["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"let"}],["$","span","1",{"style":{"color":"#24292E"},"children":" buffer "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"="}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"''"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
-20:["$","span","4",{"children":[[],"\n"]}]
-21:["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"function"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#6F42C1"},"children":"onToken"}],["$","span","3",{"style":{"color":"#24292E"},"children":"("}],["$","span","4",{"style":{"color":"#E36209"},"children":"token"}],["$","span","5",{"style":{"color":"#D73A49"},"children":":"}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"string"}],["$","span","8",{"style":{"color":"#24292E"},"children":") {"}]],"\n"]}]
-22:["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  buffer "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"+="}],["$","span","2",{"style":{"color":"#24292E"},"children":" token;"}]],"\n"]}]
-23:["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"isVisSyntax"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(buffer)) chart."}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","6",{"style":{"color":"#24292E"},"children":"(buffer);"}]],"\n"]}]
-24:["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],"\n"]}]
-25:["$","span","9",{"children":[[],"\n"]}]
-26:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#6A737D"},"children":"// Connect onToken to your model client's stream callbacks."}]],"\n"]}]
-27:["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#6A737D"},"children":"// When the view unmounts, stop the stream and call chart.destroy()."}]],false]}]
-28:["$","p",null,{"children":[["$","code",null,{"children":"isVisSyntax()"}]," 检查文本是否带有 ",["$","code",null,{"children":"vis"}]," 前缀，不负责校验数据结构。响应到达过程中，渲染器允许 Syntax 暂不完整；所需字段和数据逐步补齐后，图表也会逐步呈现。"]}]
-29:["$","h2",null,{"id":"try-a-sample-stream","children":"试试流式示例"}]
-2a:["$","p",null,{"children":"下面的演示重放一份准备好的响应，不会调用 AI 模型。可以切换 Syntax 和 JSON，比较数据逐步到达时的渲染效果。"}]
-2b:["$","$L40",null,{}]
-2c:["$","h2",null,{"id":"json-responses","children":"JSON 响应"}]
-2d:["$","p",null,{"children":["完整的 JSON 配置对象可以直接传给 ",["$","code",null,{"children":"render()"}],"。尚未完整的 JSON 文本不能作为配置对象使用，需要先累积到可解析，或由模型客户端的结构化输出解析器处理后再渲染。若希望直接渲染逐步输出的纯文本，建议使用 Syntax。"]}]
-2e:["$","h2",null,{"id":"rendering-cadence-and-cleanup","children":"渲染频率与清理"}]
-2f:["$","p",null,{"children":["输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 ",["$","code",null,{"children":"destroy()"}]," 释放图表。"]}]
-30:["$","p",null,{"children":"主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。"}]
-31:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
-32:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L41",null,{"href":"/docs/annotations","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"分析标注"}]]}],["$","$L41",null,{"href":"/docs/themes","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"主题与样式"}]]}]]}]
-33:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
-34:["$","$L42","streaming",{}]
-35:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/05e120f47e4f0303.css","precedence":"next"}]
-36:["$","$L43",null,{"children":["$","$3c",null,{"name":"Next.MetadataOutlet","children":"$@44"}]}]
-3f:true
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L3f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L41",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$42",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"流式渲染 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"随着模型输出更新图表。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/streaming"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/streaming"}],["$","meta","8",{"property":"og:title","content":"流式渲染 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"随着模型输出更新图表。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/streaming"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"流式渲染 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"随着模型输出更新图表。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L43","23",{}]]}]}],null]}],null]}],"p":"$@44","v":null,"s":"$a"}},"u":"$@45","b":"fNePD8IE-WZZxf6vK_Ia0"}
+46:I[3115,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"GenerationDemo"]
+47:I[22243,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"default"]
+48:I[40042,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","4492","$12","8706","$13","2243","$14","1639","$15","6128","$16","2625","$17","8381","$18","8946","$19","7648","$1a","6337","$1b"],"DocsToc"]
+49:I[90484,[],"OutletBoundary"]
+:HL["/_next/static/css/b4e9a22b7be508de.css","style"]
+1f:["$","span","6",{"style":{"color":"#D73A49"},"children":"new"}]
+20:["$","span","7",{"style":{"color":"#24292E"},"children":" "}]
+21:["$","span","8",{"style":{"color":"#6F42C1"},"children":"GPTVis"}]
+22:["$","span","9",{"style":{"color":"#24292E"},"children":"({ container: "}]
+23:["$","span","10",{"style":{"color":"#032F62"},"children":"'#chart'"}]
+24:["$","span","11",{"style":{"color":"#24292E"},"children":" });"}]
+25:["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"let"}],["$","span","1",{"style":{"color":"#24292E"},"children":" buffer "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"="}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"''"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
+26:["$","span","4",{"children":[[],"\n"]}]
+27:["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"function"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#6F42C1"},"children":"onToken"}],["$","span","3",{"style":{"color":"#24292E"},"children":"("}],["$","span","4",{"style":{"color":"#E36209"},"children":"token"}],["$","span","5",{"style":{"color":"#D73A49"},"children":":"}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"string"}],["$","span","8",{"style":{"color":"#24292E"},"children":") {"}]],"\n"]}]
+28:["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  buffer "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"+="}],["$","span","2",{"style":{"color":"#24292E"},"children":" token;"}]],"\n"]}]
+29:["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"isVisSyntax"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(buffer)) chart."}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","6",{"style":{"color":"#24292E"},"children":"(buffer);"}]],"\n"]}]
+2a:["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],"\n"]}]
+2b:["$","span","9",{"children":[[],"\n"]}]
+2c:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#6A737D"},"children":"// Connect onToken to your model client's stream callbacks."}]],"\n"]}]
+2d:["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#6A737D"},"children":"// When the view unmounts, stop the stream and call chart.destroy()."}]],false]}]
+2e:["$","p",null,{"children":[["$","code",null,{"children":"isVisSyntax()"}]," 检查文本是否带有 ",["$","code",null,{"children":"vis"}]," 前缀，不负责校验数据结构。响应到达过程中，渲染器允许 Syntax 暂不完整；所需字段和数据逐步补齐后，图表也会逐步呈现。"]}]
+2f:["$","h2",null,{"id":"try-a-sample-stream","children":"试试流式示例"}]
+30:["$","p",null,{"children":"下面的演示重放一份准备好的响应，不会调用 AI 模型。展开图表代码，可以看到 Syntax 如何随数据到达而增长。"}]
+31:["$","$L46",null,{}]
+32:["$","h2",null,{"id":"json-responses","children":"JSON 响应"}]
+33:["$","p",null,{"children":["完整的 JSON 配置对象可以直接传给 ",["$","code",null,{"children":"render()"}],"。尚未完整的 JSON 文本不能作为配置对象使用，需要先累积到可解析，或由模型客户端的结构化输出解析器处理后再渲染。若希望直接渲染逐步输出的纯文本，建议使用 Syntax。"]}]
+34:["$","h2",null,{"id":"rendering-cadence-and-cleanup","children":"渲染频率与清理"}]
+35:["$","p",null,{"children":["输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 ",["$","code",null,{"children":"destroy()"}]," 释放图表。"]}]
+36:["$","p",null,{"children":"主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。"}]
+37:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
+38:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L47",null,{"href":"/docs/annotations","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"分析标注"}]]}],["$","$L47",null,{"href":"/docs/themes","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"主题与样式"}]]}]]}]
+39:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
+3a:["$","$L48","streaming",{}]
+3b:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/b4e9a22b7be508de.css","precedence":"next"}]
+3c:["$","$L49",null,{"children":["$","$42",null,{"name":"Next.MetadataOutlet","children":"$@4a"}]}]
+45:true
 a:300
-44:null
+4a:null
 a:C
 8:"$undefined"
-3e:"$undefined"
-37:"$undefined"
+44:"$undefined"
+3d:"$undefined"
