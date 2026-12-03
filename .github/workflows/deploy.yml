@@ -8,9 +8,6 @@ on:
       - 'site/**'
       - 'src/**'
       - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.github/actions/gallery-preview-cache/**'
-      - '.github/workflows/deploy.yml'
 
 permissions:
   contents: write
@@ -35,18 +32,11 @@ jobs:
       - name: Build shadcn registry
         run: pnpm registry:build
 
-      - name: Install site dependencies
-        working-directory: site
-        run: pnpm install --no-frozen-lockfile
-
-      - uses: ./.github/actions/gallery-preview-cache
-
-      - name: Build and check static pages
-        working-directory: site
+      - name: Build site
         run: |
-          pnpm build
-          pnpm check:gallery --export
-          pnpm check:i18n --export
+          cd site
+          npm install
+          npm run build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

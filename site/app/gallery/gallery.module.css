@@ -483,10 +483,6 @@
   height: 100%;
   object-fit: contain;
 }
-.thumbnailPending {
-  aspect-ratio: 1.1;
-  background: var(--color-surface-container);
-}
 .wallLabel {
   display: grid;
   grid-template-columns: 40% 40%;

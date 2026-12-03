@@ -8,7 +8,7 @@ import {
   collectionHref,
   galleryCollections,
   galleryEntries,
-  galleryLoaders,
+  galleryWorks,
   workLocale,
 } from './catalog';
 import styles from './gallery.module.css';
@@ -24,16 +24,16 @@ export function metadataFor(slug: string) {
     description: entry.description,
     path: entry.href,
     type: 'article',
-    image: entry.thumbnail && { ...entry.thumbnail, alt: entry.title },
+    image: { ...entry.thumbnail, alt: entry.title },
   });
 }
 
-export default async function Content({ slug, locale }: { slug: string; locale: Locale }) {
+export default function Content({ slug, locale }: { slug: string; locale: Locale }) {
   const index = galleryEntries.findIndex((item) => item.slug === slug);
-  if (index < 0) notFound();
+  const Work = galleryWorks[slug];
+  if (index < 0 || !Work) notFound();
   const entry = galleryEntries[index];
   const contentLocale = workLocale(entry);
-  const { default: Work } = await galleryLoaders[slug]();
   const collections = galleryCollections.filter((item) => item.cases.includes(slug));
   const t = getTranslator(locale);
   const creator = t('Created by {author}', { author: entry.author.name });

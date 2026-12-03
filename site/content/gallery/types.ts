@@ -10,7 +10,6 @@ export interface GalleryMetadata {
   sources: { label: string; url?: string; license?: string }[];
 }
 
-/** The site renders one complete work and generates its thumbnail automatically. */
 export interface GalleryProps {
   locale?: Locale;
 }
@@ -22,7 +21,7 @@ export interface GalleryThumbnail {
 }
 
 export interface GalleryEntry extends GalleryMetadata {
-  thumbnail?: GalleryThumbnail;
+  thumbnail: GalleryThumbnail;
   slug: string;
   href: string;
 }

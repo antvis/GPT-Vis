@@ -11,7 +11,7 @@ export const metadataFor = (locale: Locale) =>
     locale,
     title: 'Submit your work | GPT-Vis',
     description:
-      'Share a chart, insight card, analysis report, or dashboard through a GitHub pull request. Start with one TSX file.',
+      'Share a chart, insight card, analysis report, or dashboard and its preview through a GitHub pull request.',
     path: '/gallery/contribute',
   });
 
@@ -36,20 +36,20 @@ export default function Content({ locale }: { locale: Locale }) {
       <ol className={styles.contributionSteps} role="list">
         {[
           [
-            'Start with one file',
+            'Create your work',
             'Create cases/your-work-name/index.tsx. Export metadata and your React component, using the official examples below as a reference.',
           ],
           [
-            'Make it your own',
-            'Add your data, findings, layout, and interactions. The site generates a preview from your complete work. Include authorship and data sources.',
+            'Add a preview image',
+            'Include authorship and data sources. Save a screenshot as preview.webp in the work directory and register the work and image in the Gallery catalog.',
           ],
           [
             'Preview and check',
-            'From site/, run pnpm check:gallery and pnpm dev. Open your work page and check the mobile layout, keyboard controls, and original aspect ratio.',
+            'From site/, run pnpm dev. Open your work page and check the mobile layout, keyboard controls, and preview image.',
           ],
           [
             'Open a pull request',
-            'Submit your work directory. The site discovers it automatically; maintainers review the work before it appears on the published site.',
+            'Submit the work directory and catalog entry together. Maintainers review the work before it appears on the published site.',
           ],
         ].map(([title, description]) => (
           <li key={title}>

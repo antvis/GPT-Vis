@@ -7,14 +7,11 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "pnpm gallery:previews && node scripts/generate-skill.mjs",
-    "predev": "node scripts/generate-gallery-registry.mjs && node scripts/generate-skill.mjs",
-    "gallery:generate": "node scripts/generate-gallery-registry.mjs",
-    "gallery:previews": "node scripts/generate-gallery-registry.mjs && node scripts/generate-gallery-previews.mjs && node scripts/generate-gallery-registry.mjs",
+    "prebuild": "node scripts/generate-skill.mjs",
+    "predev": "node scripts/generate-skill.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "check:examples": "node scripts/check-examples.mjs",
-    "check:gallery": "node scripts/check-gallery.mjs"
+    "check:examples": "node scripts/check-examples.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.191",
@@ -45,7 +42,6 @@
     "@types/turndown": "^5.0.6",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
-    "playwright": "^1.65.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

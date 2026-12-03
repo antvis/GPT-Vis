@@ -16,9 +16,8 @@ const subscribeVisibility = (notify: () => void) => {
   return () => document.removeEventListener('visibilitychange', notify);
 };
 
-/** The generated image records each work's own dimensions. Rows share only a height. */
 function WallArtwork({ entry }: { entry: GalleryEntry }) {
-  const ratio = entry.thumbnail ? entry.thumbnail.width / entry.thumbnail.height : 1.1;
+  const ratio = entry.thumbnail.width / entry.thumbnail.height;
   return (
     <div
       className={styles.wallArtwork}

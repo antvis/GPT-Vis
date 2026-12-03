@@ -27,7 +27,6 @@ Live previews use the library source so the homepage, examples, and documentatio
 
 ```bash
 cd site
-pnpm exec playwright install chromium
 pnpm build
 ```
 
@@ -73,16 +72,12 @@ Theme Studio renders the chart gallery directly. Theme switches retain the chart
 
 Browse featured and all works at `/gallery`, open a work at `/gallery/<slug>`, or submit at `/gallery/contribute`. Each page has a matching `/zh` route. Works can be charts, insight cards, analysis reports, or dashboards. `/examples` remains the SDK example library.
 
-Each work lives in `content/gallery/cases/<stable-slug>/index.tsx`, exporting a literal `metadata` object and a default React component. A single file can include state, data, chart configuration, layout, and styles; larger works may split local files. There is no separate ID or schema version. See [the contribution guide and official examples](content/gallery/README.md).
-
-`predev` and `prebuild` discover work directories, validate metadata, and generate an ignored registry. Metadata is parsed without executing the work, so a single-file client component can export metadata and use hooks. Contributors do not edit routes, registry arrays, filters, or the sitemap. After adding a directory or editing metadata during development, restart the dev server. `pnpm gallery:generate` regenerates the catalog explicitly.
+Each work lives in `content/gallery/cases/<stable-slug>/` with an `index.tsx` that exports `metadata` and a default React component, plus a `preview.webp` screenshot. Register both in [the Gallery catalog](app/gallery/catalog.ts); the detail route and sitemap follow from that entry. See [the contribution guide and official examples](content/gallery/README.md).
 
 Optional `content/gallery/collections/*.json` manifests reference work slugs and curate featured works. Each collection lists its works at `/gallery/collections/<slug>`, including SEE Conf at `/gallery/collections/seeconf-2026`.
 
-The featured wall, previews, and searchable grid use generated WebP thumbnails; detail pages render the complete work component. The grid loads cards in batches and includes a directory for browsing without JavaScript. `pnpm dev` reuses existing thumbnails and shows placeholders when none are available. Run `pnpm gallery:previews` to refresh images using Chromium; production builds do this automatically. Generated assets are ignored, cached by source hash, and included in the static export. See the contribution guide for browser setup and capture policy. The report and interactive dashboard demos under `content/gallery/cases/demo-*` show different layouts using the same metadata contract.
+The featured wall, preview dialog, and searchable grid use the submitted WebP images; detail pages render the interactive works. Screenshots are committed alongside the source and bundled by the static export. Development and production builds do not take screenshots.
 
-SEE Conf entries call one shared activity renderer, keeping all ten poster compositions, themes, insights, decorations, source labels, and signatures. These are internal shared components, not a public template registry. Posters use measured natural heights; generated images preserve the complete poster and signature. Historical text stays in its original language; shared `LiveChart` also supports `translateInput={false}` for community work.
+SEE Conf entries call one shared activity renderer, keeping all ten poster compositions, themes, insights, decorations, source labels, and signatures. These are internal shared components, not a public template registry. Screenshots preserve the complete poster and signature. Historical text stays in its original language; shared `LiveChart` also supports `translateInput={false}` for community work.
 
-Each SEE Conf entry owns its saved rendering data in `content/gallery/cases/<slug>/data.json`. The collection manifest only describes the event and references works. [Source notes and licenses](public/gallery/seeconf-2026/sources.md) remain available. Work images are generated, never manually submitted or committed. The booth's 100+ collection target is not the 77 works in this export.
-
-Run `pnpm check:gallery`, `pnpm check:docs`, and `pnpm check:i18n`; after building, run `pnpm check:gallery --export` and `pnpm check:i18n --export`. Gallery CI runs on fork PRs without deployment secrets. The existing Surge deployment step is limited to same-repository PRs; external contributors still receive build and validation checks.
+Each SEE Conf entry owns its saved rendering data in `content/gallery/cases/<slug>/data.json`. The collection manifest only describes the event and references works. [Source notes and licenses](public/gallery/seeconf-2026/sources.md) remain available.

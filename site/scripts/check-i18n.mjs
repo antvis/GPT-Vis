@@ -5,7 +5,6 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { docsMarkdown } from '../app/lib/docs-markdown.mjs';
-import { readCatalog } from './gallery-catalog.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(site, 'app/lib/i18n.ts');
@@ -25,10 +24,6 @@ for (const path of [
   '/docs',
   '/docs/reference/api',
   '/examples/line-chart',
-  '/gallery',
-  '/gallery/seeconf-2026-28?from=collection#work-sources-heading',
-  '/gallery/collections/seeconf-2026',
-  '/gallery/contribute',
   '/themes?from=home#theme=j.test',
 ]) {
   const zh = localeHref(path, 'zh');
@@ -43,8 +38,6 @@ for (const path of [
   'mailto:team@example.com',
   '/downloads/chart-visualization.zip',
   '/gpt-vis-logo.png',
-  '/gallery/seeconf-2026/materials/seeconf-logo.png',
-  '/gallery/seeconf-2026/sources.md',
   '/llms.txt',
   '/docs-other',
 ])
@@ -181,10 +174,6 @@ if (process.argv.includes('--export')) {
     );
   }
   const htmlFiles = walk(out).filter((file) => file.endsWith('.html') && !file.includes('/_next/'));
-  const preview = process.env.SITE_PREVIEW === '1';
-  const workLocales = new Map(
-    readCatalog(join(site, 'content/gallery')).entries.map(({ href, locale }) => [href, locale ?? 'zh']),
-  );
   let checked = 0;
   for (const file of htmlFiles) {
     if (/\/(?:404|_not-found)(?:\.html|\/)/.test(file)) continue;
@@ -197,7 +186,9 @@ if (process.argv.includes('--export')) {
         .slice(out.length + 1)
         .replace(/\.html$/, '')
         .replace(/^index$/, '');
-    const workLocale = workLocales.get(stripLocale(route));
+    const workLocale = html.includes(' data-gallery-work="')
+      ? html.match(/<h1\b[^>]*\blang="(en|zh)"/)?.[1]
+      : undefined;
     if (workLocale) assert.doesNotMatch(html, /rel="alternate" hrefLang=/, file);
     else assert.match(html, /rel="alternate" hrefLang="zh-CN"/, file);
     const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
@@ -210,8 +201,6 @@ if (process.argv.includes('--export')) {
     const meta = (name) => [
       ...html.matchAll(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`, 'g')),
     ];
-    const noindex = meta('robots').some(([, content]) => content.split(/\s*,\s*/).includes('noindex'));
-    assert.equal(noindex, preview, `Unexpected robots indexing directive: ${file}`);
     for (const name of [
       'description',
       'og:title',
@@ -255,7 +244,7 @@ if (process.argv.includes('--export')) {
           existsSync(join(target, 'index.html')),
         `Broken link ${href} in ${file}`,
       );
-      if (zh && /^\/(?:docs|examples|themes|gallery)(?:\/|$)/.test(path) && !/\.[^/]+$/.test(path))
+      if (zh && /^\/(?:docs|examples|themes)(?:\/|$)/.test(path))
         assert.match(
           match[0],
           /(?:Switch to English|切换到中文)/,
