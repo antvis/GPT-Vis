@@ -50,7 +50,7 @@ if (!jobs.length) {
   process.exit(0);
 }
 
-const { chromium } = await import('playwright');
+const { chromium, errors } = await import('playwright');
 
 // A private Next dev instance avoids the build -> screenshot -> rebuild cycle and
 // works on a cold checkout. It never invokes predev recursively.
@@ -103,34 +103,14 @@ process.once('SIGTERM', () => {
   stop();
   process.exit(143);
 });
-try {
-  const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  const executablePath =
-    process.env.GALLERY_CHROME_PATH || (existsSync(macChrome) ? macChrome : undefined);
-  browser = await chromium.launch({ executablePath, headless: true });
-  const deadline = Date.now() + 120000;
-  while (true) {
-    if (serverError) throw serverError;
-    if (server.exitCode !== null || server.signalCode !== null || Date.now() > deadline)
-      throw new Error('Thumbnail server failed to start.');
-    const response = await fetch(`${origin}/robots.txt`, {
-      method: 'HEAD',
-      signal: AbortSignal.timeout(2000),
-    }).catch(() => null);
-    if (response?.ok) break;
-    await delay(200);
-  }
-  console.log(`Gallery previews: generating ${jobs.length} images from complete work components.`);
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 2000 },
-    deviceScaleFactor: 1,
-    reducedMotion: 'reduce',
-  });
-  const page = await context.newPage();
-  for (const { entry, key } of jobs) {
-    const errors = [];
-    const onError = (error) => errors.push(error.message);
-    page.on('pageerror', onError);
+
+class CaptureBrowserError extends Error {}
+
+async function capture(page, entry) {
+  const pageErrors = [];
+  const onError = (error) => pageErrors.push(error.message);
+  page.on('pageerror', onError);
+  try {
     const prefix = entry.locale === 'en' ? '' : '/zh';
     const response = await page.goto(origin + prefix + entry.href, {
       waitUntil: 'load',
@@ -190,9 +170,7 @@ try {
     const height = Math.floor(
       (await target.count()) ? bounds.height : Math.min(bounds.height, 1200),
     );
-    const src = `/gallery/previews/${entry.slug}-${key}.webp`;
-    await page.screenshot({
-      path: join(site, 'public', src),
+    const image = await page.screenshot({
       type: 'webp',
       quality: 84,
       fullPage: true,
@@ -204,8 +182,79 @@ try {
       },
       animations: 'disabled',
     });
-    if (errors.length) throw new Error(`Browser error in ${entry.slug}: ${errors.join('; ')}`);
+    if (pageErrors.length)
+      throw new CaptureBrowserError(`Browser error in ${entry.slug}: ${pageErrors.join('; ')}`);
+    return { image, width, height };
+  } catch (error) {
+    if (error instanceof errors.TimeoutError) {
+      const states = await Promise.race([
+        page
+          .evaluate(() => {
+            const attributes = [
+              'data-artwork-chart-state',
+              'data-artwork-summary-state',
+              'data-live-chart-state',
+            ];
+            return Object.fromEntries(
+              attributes.map((attribute) => [
+                attribute,
+                Array.from(document.querySelectorAll(`[data-gallery-work] [${attribute}]`),
+                  (element) => element.getAttribute(attribute),
+                ),
+              ]),
+            );
+          })
+          .catch(() => null),
+        delay(2000, null, { ref: false }),
+      ]);
+      console.error(`Gallery preview timed out for ${entry.slug}: ${error.message}`);
+      console.error(JSON.stringify({ url: page.url(), states, pageErrors }));
+    }
+    throw error;
+  } finally {
     page.off('pageerror', onError);
+  }
+}
+
+try {
+  const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const executablePath =
+    process.env.GALLERY_CHROME_PATH || (existsSync(macChrome) ? macChrome : undefined);
+  browser = await chromium.launch({ executablePath, headless: true });
+  const deadline = Date.now() + 120000;
+  while (true) {
+    if (serverError) throw serverError;
+    if (server.exitCode !== null || server.signalCode !== null || Date.now() > deadline)
+      throw new Error('Thumbnail server failed to start.');
+    const response = await fetch(`${origin}/robots.txt`, {
+      method: 'HEAD',
+      signal: AbortSignal.timeout(2000),
+    }).catch(() => null);
+    if (response?.ok) break;
+    await delay(200);
+  }
+  console.log(`Gallery previews: generating ${jobs.length} images from complete work components.`);
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 2000 },
+    deviceScaleFactor: 1,
+    reducedMotion: 'reduce',
+  });
+  let page = await context.newPage();
+  for (const { entry, key } of jobs) {
+    let result;
+    try {
+      result = await capture(page, entry);
+    } catch (error) {
+      if (error instanceof CaptureBrowserError) console.error(error.message);
+      else if (!(error instanceof errors.TimeoutError)) throw error;
+      console.warn(`Retrying Gallery preview for ${entry.slug} in a new page.`);
+      await page.close();
+      page = await context.newPage();
+      result = await capture(page, entry);
+    }
+    const { image, width, height } = result;
+    const src = `/gallery/previews/${entry.slug}-${key}.webp`;
+    writeFileSync(join(site, 'public', src), image);
     manifest[entry.slug] = { key, src, width, height };
     writeFileSync(
       manifestFile,

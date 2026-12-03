@@ -311,6 +311,8 @@
     color-mix(in srgb, var(--artwork-secondary) 7%, var(--artwork-background))
   );
   color: var(--artwork-ink);
+  font-size: 18px;
+  line-height: 1.35;
 }
 .seeconf-artwork .artwork-creator > span {
   flex: none;
@@ -318,10 +320,7 @@
 .seeconf-artwork .artwork-creator-name {
   display: block;
   min-width: 0;
-  color: var(--artwork-ink);
-  font-size: 22px;
   font-weight: 700;
-  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .seeconf-artwork .artwork-poster[data-artwork-template='paper'] .artwork-creator,
