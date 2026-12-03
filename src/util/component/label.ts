@@ -1,38 +1,12 @@
 import type { Theme } from '@antv/g2';
+import { format } from '@antv/vendor/d3-format';
 
-const labelFractionDigits = 4;
-const labelSignificantDigits = 4;
-const labelMinimum = 10 ** -labelFractionDigits;
-const compactMinimum = 10_000;
-const compactLimit = 1e15;
-const labelDecimal = new Intl.NumberFormat('en-US', {
-  maximumFractionDigits: labelFractionDigits,
-  useGrouping: false,
-});
-const labelCompact = new Intl.NumberFormat('en-US', {
-  notation: 'compact',
-  maximumSignificantDigits: labelSignificantDigits,
-  useGrouping: false,
-});
-
-function formatExponentialLabel(value: number): string {
-  const [coefficient, exponent] = value.toExponential(labelSignificantDigits - 1).split('e');
-  return `${Number(coefficient)}e${exponent}`;
-}
+const formatNumericLabel = format('.4~s');
 
 export function formatDataLabelValue(value: unknown): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
-  if (value === 0) return '0';
-  const magnitude = Math.abs(value);
-  if (magnitude >= 1e21) return String(value);
-  if (magnitude < labelMinimum) return formatExponentialLabel(value);
-  if (magnitude >= compactMinimum) {
-    const roundedMagnitude = Number(magnitude.toPrecision(labelSignificantDigits));
-    return roundedMagnitude >= compactLimit
-      ? formatExponentialLabel(value)
-      : labelCompact.format(value);
-  }
-  return labelDecimal.format(value);
+  return typeof value === 'number' && Number.isFinite(value)
+    ? formatNumericLabel(value)
+    : String(value);
 }
 
 /** Label content and placement belong to the chart; paint comes from the native theme. */

@@ -1,6 +1,6 @@
 Choose a chart for the relationship you want to show. GPT-Vis supports **26 visualization types**. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
-Numeric data labels on chart marks shorten values from 10,000 in magnitude with K, M, B, or T, using up to four significant digits. For example, `12345678` displays as `12.35M`. Smaller values retain up to four decimal places. Very small values and numbers beyond the T range use scientific notation. Pass the original numbers; this label rule does not change the data, axis ticks, or tooltips.
+Numeric data labels on chart marks use D3's `.4~s` format: SI prefixes and up to four significant digits, with trailing zeros trimmed. For example, `1234.23` displays as `1.234k`, `12345678` as `12.35M`, and `0.125` as `125m`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
 ## Trends and comparisons
 
