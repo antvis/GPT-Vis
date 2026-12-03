@@ -40,7 +40,7 @@ export default async function DocPage({ doc, locale }: { doc: Doc; locale: Local
   return (
     <>
       <main className="docs-main" id="docs-content">
-        <header className="docs-page-header">
+        <header className="docs-page-header site-paper-heading">
           <div className="docs-page-toolbar">
             <span className="site-eyebrow">
               <BookOpen className="size-3.5" aria-hidden="true" />
@@ -51,8 +51,8 @@ export default async function DocPage({ doc, locale }: { doc: Doc; locale: Local
           {anchors.map((id) => (
             <span key={id} id={id} />
           ))}
-          <h1>{t(doc.title)}</h1>
-          <p className="docs-description">{t(doc.description)}</p>
+          <h1 className="site-page-title">{t(doc.title)}</h1>
+          <p className="docs-description text-pretty">{t(doc.description)}</p>
         </header>
         <article
           className={doc.slug === 'introduction' ? 'docs-prose docs-introduction' : 'docs-prose'}

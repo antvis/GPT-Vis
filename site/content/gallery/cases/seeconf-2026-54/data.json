@@ -1,0 +1,76 @@
+{
+  "id": 54,
+  "authorName": "升姜",
+  "content": {
+    "title": "开源世界的账号版图",
+    "insight": "2026年二季度，GitHub开发者账号最多的三个地区是[美国](dimension_value)（[3506.42万](metric_value)）、[印度](dimension_value)（[2901.34万](metric_value)）和[中国大陆](dimension_value)（[1181.17万](metric_value)）。美国和印度占图中前十地区总量的[54.3%](metric_value)。欧洲入围的三个国家中，[英国](dimension_value)的账号数略高于美国的六分之一，[德国](dimension_value)和[法国](dimension_value)则低于六分之一。数据涵盖已公开地区的账号，含不活跃账号，不代表用户国籍。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "美国",
+            "value": 3506.4239,
+            "accounts": 35064239
+          },
+          {
+            "category": "印度",
+            "value": 2901.3416,
+            "accounts": 29013416
+          },
+          {
+            "category": "中国大陆",
+            "value": 1181.1657,
+            "accounts": 11811657
+          },
+          {
+            "category": "巴西",
+            "value": 911.0073,
+            "accounts": 9110073
+          },
+          {
+            "category": "日本",
+            "value": 623.5551,
+            "accounts": 6235551
+          },
+          {
+            "category": "英国",
+            "value": 595.3889,
+            "accounts": 5953889
+          },
+          {
+            "category": "印度尼西亚",
+            "value": 575.2869,
+            "accounts": 5752869
+          },
+          {
+            "category": "德国",
+            "value": 574.9724,
+            "accounts": 5749724
+          },
+          {
+            "category": "俄罗斯",
+            "value": 489.6508,
+            "accounts": 4896508
+          },
+          {
+            "category": "法国",
+            "value": 438.0952,
+            "accounts": 4380952
+          }
+        ],
+        "title": "开源世界的账号版图",
+        "axisXTitle": "来源地区",
+        "axisYTitle": "开发者账号（万个）"
+      }
+    },
+    "datasetId": "github-open-source",
+    "sourceLabel": "GitHub Innovation Graph · CC0-1.0",
+    "questionId": "OSS-01",
+    "question": "GitHub 上，哪些地方的开发者账号最多？",
+    "themeId": "midnight",
+    "layoutId": "terra-print"
+  },
+  "createdAt": "2026-11-28 03:06:23"
+}

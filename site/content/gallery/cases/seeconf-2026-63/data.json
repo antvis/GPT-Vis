@@ -1,0 +1,82 @@
+{
+  "id": 63,
+  "authorName": "Z微",
+  "content": {
+    "title": "中国大陆 GitHub 账号的年度净增",
+    "insight": "中国大陆GitHub账号从2020年二季度的[628.1702万](metric_value)增至2026年二季度的[1181.1657万](metric_value)。这六个同比区间中，[2025–2026年](dimension_value)的净增最多，为[120.3519万](metric_value)；2020–2021年净增114.3201万，次之。2023–2024年净增71.8537万，是六个区间中最少的。",
+    "visualization": {
+      "chartType": "waterfall",
+      "config": {
+        "type": "waterfall",
+        "data": [
+          {
+            "category": "2020年二季度",
+            "value": 628.1702,
+            "account_change": 6281702,
+            "isTotal": false,
+            "position": 0
+          },
+          {
+            "category": "2020→2021",
+            "value": 114.3201,
+            "account_change": 1143201,
+            "isTotal": false,
+            "position": 1
+          },
+          {
+            "category": "2021→2022",
+            "value": 73.6124,
+            "account_change": 736124,
+            "isTotal": false,
+            "position": 2
+          },
+          {
+            "category": "2022→2023",
+            "value": 87.1848,
+            "account_change": 871848,
+            "isTotal": false,
+            "position": 3
+          },
+          {
+            "category": "2023→2024",
+            "value": 71.8537,
+            "account_change": 718537,
+            "isTotal": false,
+            "position": 4
+          },
+          {
+            "category": "2024→2025",
+            "value": 85.6726,
+            "account_change": 856726,
+            "isTotal": false,
+            "position": 5
+          },
+          {
+            "category": "2025→2026",
+            "value": 120.3519,
+            "account_change": 1203519,
+            "isTotal": false,
+            "position": 6
+          },
+          {
+            "category": "2026年二季度",
+            "value": 1181.1657,
+            "account_change": 11811657,
+            "isTotal": true,
+            "position": 7
+          }
+        ],
+        "title": "中国大陆 GitHub 账号的年度净增",
+        "axisYTitle": "开发者账号（万个）",
+        "axisXTitle": "二季度末存量与年度净增"
+      }
+    },
+    "datasetId": "github-open-source",
+    "sourceLabel": "GitHub Innovation Graph · CC0-1.0",
+    "questionId": "OSS-09",
+    "question": "从 2020 年到 2026 年，中国大陆 GitHub 账号每年多了多少？",
+    "themeId": "terra-print",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 03:57:26"
+}

@@ -1,0 +1,48 @@
+{
+  "id": 43,
+  "authorName": "布蕾",
+  "content": {
+    "title": "景点样本的 A 级构成",
+    "insight": "未标注景点[1530条](metric_value)最多，远超有等级景区总和。4A[560条](metric_value)次之，5A[268条](metric_value)与3A[85条](metric_value)依次递减。本数据为Kaggle数据集[2443条](metric_value)历史记录，非当前普查，地区标签混有省市级单位。",
+    "visualization": {
+      "chartType": "column",
+      "config": {
+        "type": "column",
+        "data": [
+          {
+            "category": "3A",
+            "value": 85
+          },
+          {
+            "category": "4A",
+            "value": 560
+          },
+          {
+            "category": "5A",
+            "value": 268
+          },
+          {
+            "category": "未标注",
+            "value": 1530
+          }
+        ],
+        "title": "景点样本的 A 级构成",
+        "axisXTitle": "景点等级",
+        "axisYTitle": "景点数（条）",
+        "annotations": [
+          {
+            "type": "maxY",
+            "label": "记录最多"
+          }
+        ]
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-02",
+    "question": "这份记录里，3A、4A、5A 和未标注，哪一类最多？",
+    "themeId": "paper",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 01:28:37"
+}

@@ -1,0 +1,88 @@
+{
+  "id": 71,
+  "authorName": "Potato",
+  "content": {
+    "title": "乳饮与植物饮品的两项营养",
+    "insight": "乳饮料与植物蛋白饮料共[12条](metric_value)蛋白质和[脂肪](metric_name)记录。蛋白质介于[0.6至2.3](metric_value)g/100ml，旺仔奶类饮品最高，六个核桃两类样本最低；脂肪介于[0.7至2.6](metric_value)g/100ml，旺仔奶类饮品与六个核桃样本二最高，娃哈哈AD钙奶两类样本最低。数据为2026年11月23日获取的[6份标签](metric_value)样本，每100ml计量。",
+    "visualization": {
+      "chartType": "column",
+      "config": {
+        "type": "column",
+        "data": [
+          {
+            "category": "六个核桃（标签样本一）",
+            "group": "脂肪",
+            "value": 2.4
+          },
+          {
+            "category": "六个核桃（标签样本一）",
+            "group": "蛋白质",
+            "value": 0.6
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "group": "脂肪",
+            "value": 2.6
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "group": "蛋白质",
+            "value": 0.6
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "group": "脂肪",
+            "value": 0.7
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "group": "蛋白质",
+            "value": 1
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "group": "脂肪",
+            "value": 0.7
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "group": "蛋白质",
+            "value": 1
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "group": "脂肪",
+            "value": 2.6
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "group": "蛋白质",
+            "value": 2.3
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "group": "脂肪",
+            "value": 1.2
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "group": "蛋白质",
+            "value": 1
+          }
+        ],
+        "title": "乳饮与植物饮品的两项营养",
+        "group": true,
+        "stack": false,
+        "axisXTitle": "标签产品",
+        "axisYTitle": "含量（克/100ml）"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-08",
+    "question": "乳饮料和植物蛋白饮料，蛋白质和脂肪各有多少？",
+    "themeId": "midnight",
+    "layoutId": "candy-pop"
+  },
+  "createdAt": "2026-11-28 04:58:09"
+}

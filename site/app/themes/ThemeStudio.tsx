@@ -15,13 +15,14 @@ import {
   FileUp,
   Link2,
   Palette,
-  Sparkles,
 } from 'lucide-react';
+import { LayoutGroup, motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ThemeSpec } from '../../../src';
 import Link from '../components/LocaleLink';
 import { ThemeAttribution } from '../components/ThemeAttribution';
 import { cn } from '../lib/cn';
+import { usePrefersReducedMotion } from '../lib/use-motion-playback';
 import { getActiveTheme, setActiveTheme, STUDIO_STORAGE_KEY, useActiveTheme } from './active-theme';
 import type { ThemeExample } from './examples';
 import {
@@ -52,6 +53,7 @@ const editorTool = `inline-flex size-11 cursor-pointer items-center justify-cent
 
 export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) {
   const t = useTranslation();
+  const reduced = usePrefersReducedMotion();
   const theme = useActiveTheme();
   const appliedTheme = useRef(theme);
   const [returnTo, setReturnTo] = useState('/examples');
@@ -69,6 +71,7 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
   const [codeOpen, setCodeOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [expanded, setExpanded] = useState<ThemeExample | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const parsed = useMemo(() => {
     try {
@@ -242,7 +245,10 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
               htmlFor={id}
               className="flex items-center gap-2 font-mono text-xs font-medium text-slate-300"
             >
-              <FileJson2 aria-hidden="true" className="size-3.5 text-violet-300" />
+              <FileJson2
+                aria-hidden="true"
+                className="size-3.5 text-[var(--site-accent-on-dark)]"
+              />
               theme.json
             </label>
             <div className="flex items-center">
@@ -301,7 +307,7 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
             aria-describedby={parsed.error ? errorId : undefined}
             spellCheck={false}
             className={cn(
-              'block w-full resize-y bg-transparent p-4 font-mono text-sm leading-6 text-slate-200 caret-violet-300 focus-visible:outline-none',
+              'block w-full resize-y bg-transparent p-4 font-mono text-sm leading-6 text-slate-200 caret-[var(--site-accent-on-dark)] focus-visible:outline-none',
               large ? 'h-[55dvh] min-h-80' : 'h-72 min-h-52 lg:h-[32dvh]',
             )}
           />
@@ -341,11 +347,11 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
   }
 
   return (
-    <main className="min-h-dvh bg-surface-container">
+    <main className={styles.workspace}>
       <div className="mx-auto grid max-w-screen-2xl lg:grid-cols-[360px_minmax(0,1fr)]">
         <aside
           aria-label={t('Theme tools')}
-          className="min-w-0 self-start border-b border-outline-variant bg-white lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:border-r lg:border-b-0"
+          className="min-w-0 self-start border-b border-outline-variant bg-surface-container lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:border-r lg:border-b-0"
         >
           <div className="p-5 sm:p-6">
             <Link
@@ -369,88 +375,98 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
               {t('Valid changes also apply to chart and annotation examples.')}
             </p>
 
-            <section aria-labelledby="preset-heading" className="mt-6">
-              <h2
-                id="preset-heading"
-                className="mb-3 flex items-center gap-2 text-sm font-semibold"
-              >
-                <span className="flex size-5 items-center justify-center rounded-md bg-primary-container font-mono text-xs text-primary">
-                  1
-                </span>
-                {t('Choose a starting point')}{' '}
-              </h2>
-              {[
-                { heading: t('Base themes'), presets: BASE_THEMES },
-                { heading: t('Curated themes'), presets: CURATED_THEMES },
-              ].map(({ heading, presets }) => (
-                <div key={heading} className="mt-4">
-                  <h3 className="mb-2 text-balance text-xs font-medium text-on-surface-variant">
-                    {heading}
-                  </h3>
-                  <div className="grid grid-cols-2 gap-2">
-                    {presets.map((preset) => {
-                      const selected = source === preset.id;
-                      const { palette, background, radius } = themeSwatch(preset);
-                      return (
-                        <button
-                          type="button"
-                          key={preset.id}
-                          aria-pressed={selected}
-                          title={themeDisplayName(preset, t)}
-                          onClick={() => choose(preset)}
-                          className={cn(
-                            'relative flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border p-2 text-left transition-colors duration-150 motion-reduce:transition-none',
-                            selected
-                              ? 'border-primary bg-primary-container/30 ring-1 ring-primary'
-                              : 'border-outline-variant hover:border-primary/40',
-                            focus,
-                          )}
-                        >
-                          <span className="relative shrink-0" aria-hidden="true">
-                            <svg
-                              viewBox="0 0 32 32"
-                              className="size-8 rounded-md"
-                              style={{ backgroundColor: background }}
-                            >
-                              {[14, 22, 18].map((height, index) => (
-                                <rect
-                                  key={index}
-                                  x={5 + index * 8}
-                                  y={27 - height}
-                                  width="6"
-                                  height={height}
-                                  rx={Math.min(radius, 2)}
-                                  fill={palette[index]}
-                                />
-                              ))}
-                            </svg>
-                            {selected && (
-                              <span className="absolute -bottom-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-primary text-white">
-                                <Check className="size-2.5" />
-                              </span>
+            <LayoutGroup>
+              <section aria-labelledby="preset-heading" className="mt-6">
+                <h2
+                  id="preset-heading"
+                  className="mb-3 flex items-center gap-2 text-sm font-semibold"
+                >
+                  <span className="flex size-5 items-center justify-center rounded-md bg-primary-container font-mono text-xs text-primary">
+                    1
+                  </span>
+                  {t('Choose a starting point')}{' '}
+                </h2>
+                {[
+                  { heading: t('Base themes'), presets: BASE_THEMES },
+                  { heading: t('Curated themes'), presets: CURATED_THEMES },
+                ].map(({ heading, presets }) => (
+                  <div key={heading} className="mt-4">
+                    <h3 className="mb-2 text-balance text-xs font-medium text-on-surface-variant">
+                      {heading}
+                    </h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {presets.map((preset) => {
+                        const selected = source === preset.id;
+                        const { palette, background, radius } = themeSwatch(preset);
+                        return (
+                          <button
+                            type="button"
+                            key={preset.id}
+                            aria-pressed={selected}
+                            title={themeDisplayName(preset, t)}
+                            onClick={() => choose(preset)}
+                            className={cn(
+                              'relative flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border p-2 text-left transition-colors duration-150 motion-reduce:transition-none',
+                              selected
+                                ? 'border-transparent bg-primary-container/30'
+                                : 'border-outline-variant hover:border-primary/40',
+                              focus,
                             )}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-xs font-semibold">
-                              {themeDisplayName(preset, t)}
+                          >
+                            {selected && (
+                              <motion.span
+                                layoutId="theme-selection"
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-lg border-2 border-primary"
+                                transition={{ duration: reduced ? 0 : 0.18, ease: 'easeOut' }}
+                              />
+                            )}
+                            <span className="relative shrink-0" aria-hidden="true">
+                              <svg
+                                viewBox="0 0 32 32"
+                                className="size-8 rounded-md"
+                                style={{ backgroundColor: background }}
+                              >
+                                {[14, 22, 18].map((height, index) => (
+                                  <rect
+                                    key={index}
+                                    x={5 + index * 8}
+                                    y={27 - height}
+                                    width="6"
+                                    height={height}
+                                    rx={Math.min(radius, 2)}
+                                    fill={palette[index]}
+                                  />
+                                ))}
+                              </svg>
+                              {selected && (
+                                <span className="absolute -bottom-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-primary text-white">
+                                  <Check className="size-2.5" />
+                                </span>
+                              )}
                             </span>
-                            <span className="mt-1.5 flex gap-0.5" aria-hidden="true">
-                              {palette.slice(0, 5).map((color) => (
-                                <span
-                                  key={color}
-                                  className="h-1 flex-1 rounded-full"
-                                  style={{ backgroundColor: color }}
-                                />
-                              ))}
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-xs font-semibold">
+                                {themeDisplayName(preset, t)}
+                              </span>
+                              <span className="mt-1.5 flex gap-0.5" aria-hidden="true">
+                                {palette.slice(0, 5).map((color) => (
+                                  <span
+                                    key={color}
+                                    className="h-1 flex-1 rounded-full"
+                                    style={{ backgroundColor: color }}
+                                  />
+                                ))}
+                              </span>
                             </span>
-                          </span>
-                        </button>
-                      );
-                    })}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </section>
+                ))}
+              </section>
+            </LayoutGroup>
 
             <section aria-labelledby="editor-heading" className="mt-6">
               <h2
@@ -543,7 +559,10 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
         </aside>
 
         <section aria-label={t('Theme gallery')} className="min-w-0 px-5 py-7 sm:px-8 lg:py-9">
-          <header className="mb-7">
+          <p className="sr-only" role="status">
+            {t('Previewing {name}', { name: themeDisplayName(theme, t) })}
+          </p>
+          <header className={styles.galleryHeading}>
             <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-5">
               <div className="min-w-0 flex-1 basis-64 py-1">
                 <p className="flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -551,8 +570,9 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
                   {t('THEME PREVIEW')}{' '}
                 </p>
                 <h2 className="mt-3 text-balance text-3xl font-bold leading-tight sm:text-4xl">
-                  {themeDisplayName(theme, t)}
-                  <span className="text-primary">.</span>
+                  <span className="text-[var(--site-heading-blue)]">
+                    {themeDisplayName(theme, t)}
+                  </span>
                 </h2>
                 {theme.description && (
                   <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-slate-500">
@@ -564,74 +584,19 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
                 type="button"
                 id="from-reference"
                 onClick={() => setAiOpen(true)}
-                aria-label={t('View AI creation guide and prompt')}
                 aria-haspopup="dialog"
-                className={cn(
-                  'group inline-flex min-h-20 cursor-pointer items-center gap-3 rounded-2xl border border-outline-variant bg-white py-2 pr-4 pl-2 text-left shadow-sm hover:border-primary/30',
-                  styles.aiTrigger,
-                  focus,
-                )}
+                className={cn(styles.referenceNote, focus)}
               >
-                <svg
-                  viewBox="0 0 80 64"
-                  aria-hidden="true"
-                  className="h-16 w-20 shrink-0 overflow-visible"
-                >
-                  <g className={styles.aiSwatchBack}>
-                    <rect
-                      x="20"
-                      y="10"
-                      width="38"
-                      height="46"
-                      rx="7"
-                      fill="#e8f4fd"
-                      stroke="#c8dfef"
-                    />
-                    <path
-                      d="M26 39L33 28L40 33L51 20"
-                      fill="none"
-                      stroke="#38bdf8"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                  <g className={styles.aiSwatchFront}>
-                    <rect
-                      x="20"
-                      y="10"
-                      width="38"
-                      height="46"
-                      rx="7"
-                      fill="white"
-                      stroke="#d9d7e6"
-                    />
-                    <rect x="26" y="21" width="5" height="18" rx="2" fill="#7047eb" />
-                    <rect x="35" y="29" width="5" height="10" rx="2" fill="#3b9bb7" />
-                    <rect x="44" y="17" width="5" height="22" rx="2" fill="#f0af54" />
-                    <path d="M26 46H49" stroke="#e2e8f0" strokeWidth="2" strokeLinecap="round" />
-                  </g>
-                  <path
-                    d="M65 6L66.8 11.2L72 13L66.8 14.8L65 20L63.2 14.8L58 13L63.2 11.2Z"
-                    fill="currentColor"
-                    className="text-primary"
-                  />
-                </svg>
-                <span className="flex flex-col gap-1">
-                  <span className="flex items-center gap-2 text-base font-semibold text-on-surface">
-                    {t('Create with AI')}{' '}
-                    <Sparkles aria-hidden="true" className="size-3.5 text-primary" />
-                  </span>
-                  <span className="text-xs font-medium text-slate-500">
-                    {t('Theme creator Skill')}
-                  </span>
+                <span className={styles.referenceSwatches} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
                 </span>
-                <span className="ml-2 flex size-8 items-center justify-center rounded-full bg-primary-container text-primary">
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
-                  />
+                <span className={styles.referenceCopy}>
+                  <strong>{t('Create a theme from a reference')}</strong>
+                  <small>{t('Copy the prompt for your Agent')}</small>
                 </span>
+                <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
               </button>
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant pt-4">
@@ -670,7 +635,10 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
                 example={example}
                 theme={theme}
                 index={index}
-                onExpand={() => setExpanded(example)}
+                onExpand={() => {
+                  setExpanded(example);
+                  setPreviewOpen(true);
+                }}
               />
             ))}
           </div>
@@ -740,7 +708,7 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
       </StudioDialog>
       <StudioDialog
         open={aiOpen}
-        title={t('Create your theme with AI')}
+        title={t('Create a theme from a reference')}
         description={t(
           'Send this prompt and your references to your AI agent, then paste the theme JSON into the editor.',
         )}
@@ -761,7 +729,7 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
               </li>
             ))}
           </ol>
-          <pre className="max-h-[45dvh] overflow-auto whitespace-pre-wrap rounded-xl bg-slate-950 p-5 text-sm leading-6 text-slate-200">
+          <pre className="max-h-[45dvh] overflow-auto whitespace-pre-wrap wrap-anywhere rounded-lg border border-outline-variant bg-surface-container p-5 text-sm leading-6 text-on-surface">
             {t(THEME_CREATOR_PROMPT)}
           </pre>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -795,10 +763,11 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
         </div>
       </StudioDialog>
       <StudioDialog
-        open={Boolean(expanded)}
+        open={previewOpen}
         title={t(expanded?.name ?? 'Chart preview')}
         description={t('A closer look at {name}.', { name: themeDisplayName(theme, t) })}
-        onClose={() => setExpanded(null)}
+        onClose={() => setPreviewOpen(false)}
+        onClosed={() => setExpanded(null)}
       >
         {expanded && (
           <div className="p-5">

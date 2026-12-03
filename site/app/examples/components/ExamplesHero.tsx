@@ -50,46 +50,63 @@ export function ExamplesHero({
           <span className="examples-art-tape" />
           {analysis ? (
             <svg viewBox="0 0 200 138" fill="none">
-              <rect x="29" y="34" width="72" height="75" rx="3" fill="#eaf0e5" />
-              <path d="M18 109H184M18 19V109" stroke="#dcd4e4" />
-              <path d="M18 82H184M18 55H184M18 28H184" stroke="#ebe6ef" strokeDasharray="2 4" />
-              <path d="M18 67H184" stroke="#9e855b" strokeDasharray="4 3" />
+              <rect x="29" y="34" width="72" height="75" fill="var(--site-sand)" />
+              <path d="M18 109H184M18 19V109" stroke="var(--site-accent-line)" />
+              <path
+                d="M18 82H184M18 55H184M18 28H184"
+                stroke="var(--site-line-cool)"
+                strokeDasharray="2 4"
+              />
+              <path d="M18 67H184" stroke="var(--site-heading-mark)" strokeDasharray="4 3" />
               <path
                 d="m22 95 27-25 27 15 28-47 27 22 29-40 21 31"
-                stroke="#80629f"
+                stroke="var(--primary)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="m22 95 27-25 27 15 28-47 27 22 29-40 21 31V109H22Z"
-                fill="#80629f"
+                fill="var(--primary)"
                 fillOpacity=".05"
               />
-              <circle cx="160" cy="20" r="9" stroke="#80629f" strokeOpacity=".3" />
-              <circle cx="160" cy="20" r="3.5" fill="#80629f" stroke="#fff" />
-              <path d="M160 11V4H116" stroke="#a58bbf" />
-              <text x="114" y="7" textAnchor="end" fill="#80629f" fontSize="8">
+              <circle cx="160" cy="20" r="9" stroke="var(--site-accent-line)" />
+              <circle cx="160" cy="20" r="3.5" fill="var(--primary)" stroke="var(--background)" />
+              <path d="M160 11V4H116" stroke="var(--site-heading-blue)" />
+              <text x="114" y="7" textAnchor="end" fill="var(--primary)" fontSize="8">
                 maxY
               </text>
-              <rect x="145" y="61" width="39" height="13" rx="3" fill="#fffdf8" stroke="#e4d9c3" />
-              <text x="164" y="70" textAnchor="middle" fill="#8b7048" fontSize="8">
+              <rect
+                x="145"
+                y="61"
+                width="39"
+                height="13"
+                rx="2"
+                fill="var(--site-paper)"
+                stroke="var(--site-line)"
+              />
+              <text x="164" y="70" textAnchor="middle" fill="var(--site-muted)" fontSize="8">
                 mean
               </text>
-              <text x="65" y="124" textAnchor="middle" fill="#68815d" fontSize="8">
+              <text x="65" y="124" textAnchor="middle" fill="var(--site-muted)" fontSize="8">
                 rangeX
               </text>
             </svg>
           ) : (
             <svg viewBox="0 0 180 110" fill="none">
-              <path d="M16 90H166M16 20V90" stroke="#ded8e5" />
-              <rect x="32" y="53" width="22" height="37" rx="3" fill="#b6a2e3" />
-              <rect x="70" y="34" width="22" height="56" rx="3" fill="#9fc8bd" />
-              <rect x="108" y="17" width="22" height="73" rx="3" fill="#b6a2e3" />
+              <path d="M16 90H166M16 20V90" stroke="var(--site-accent-line)" />
+              <path
+                d="M16 68H166M16 46H166M16 24H166"
+                stroke="var(--site-line-cool)"
+                strokeDasharray="2 4"
+              />
+              <rect x="32" y="53" width="22" height="37" fill="var(--site-accent)" />
+              <rect x="70" y="34" width="22" height="56" fill="var(--site-sand)" />
+              <rect x="108" y="17" width="22" height="73" fill="var(--site-accent)" />
               <path
                 d="m26 45 36-19 35 17 43-32"
-                stroke="#796191"
-                strokeWidth="2"
+                stroke="var(--primary)"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -99,7 +116,14 @@ export function ExamplesHero({
                 ['97', '43'],
                 ['140', '11'],
               ].map(([cx, cy]) => (
-                <circle key={cx} cx={cx} cy={cy} r="3" fill="#796191" />
+                <circle
+                  key={cx}
+                  cx={cx}
+                  cy={cy}
+                  r="2.5"
+                  fill="var(--background)"
+                  stroke="var(--primary)"
+                />
               ))}
             </svg>
           )}

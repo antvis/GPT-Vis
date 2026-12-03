@@ -38,11 +38,16 @@ export function CopyButton({ text, theme = 'dark' }: { text: string; theme?: The
   return (
     <button
       onClick={handleCopy}
+      data-copy-state={copied ? 'copied' : 'idle'}
       className={`transition-colors ${buttonThemeStyles[theme]}`}
       title={copied ? t('Copied!') : t('Copy to clipboard')}
       aria-label={copied ? t('Copied to clipboard') : t('Copy code to clipboard')}
     >
-      {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+      {copied ? (
+        <Check className="w-4 h-4 text-green-400" aria-hidden="true" />
+      ) : (
+        <Copy className="w-4 h-4" aria-hidden="true" />
+      )}
     </button>
   );
 }

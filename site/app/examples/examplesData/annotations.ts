@@ -270,25 +270,43 @@ export function annotationGroup(type: AnalysisType) {
   return annotationGroups.find((group) => (group.types as readonly string[]).includes(type))!;
 }
 
-export function annotationPreviewChart(example: AnalysisExample): AnnotationChart {
-  switch (example.type) {
-    case 'maxX':
-    case 'minX':
-      return 'scatter';
-    case 'topN':
-      return 'column';
-    case 'bottomN':
-      return 'bar';
-    case 'group':
-      return 'column';
-    case 'contribution':
-      return 'pie';
-    default:
-      return example.charts[0];
-  }
+const previewCharts = {
+  maxX: 'scatter',
+  minX: 'area',
+  maxY: 'column',
+  minY: 'bar',
+  first: 'line',
+  last: 'column',
+  peak: 'area',
+  valley: 'line',
+  topN: 'bar',
+  bottomN: 'table',
+  group: 'column',
+  contribution: 'pie',
+  mean: 'column',
+  median: 'bar',
+  quantile: 'line',
+  outlier: 'scatter',
+  centroid: 'scatter',
+  thresholdX: 'scatter',
+  thresholdY: 'bar',
+  target: 'column',
+  thresholdHighlight: 'area',
+  rangeX: 'area',
+  rangeY: 'scatter',
+  rangeInside: 'column',
+  rangeOutside: 'table',
+  quadrant: 'scatter',
+  event: 'column',
+  crossing: 'line',
+} satisfies Record<AnalysisType, AnnotationChart>;
+
+export function annotationPreviewChart({ type }: { type: AnalysisType }): AnnotationChart {
+  return previewCharts[type];
 }
 
 const values = [24, 58, 31, 76, 29, 54, 36, 140];
+const tableValues = [24, 58, 31, 76, 29, 140];
 
 export type AnnotationVariant = {
   variant: string;
@@ -404,7 +422,8 @@ export function annotationExample(
   const yField = chart === 'scatter' ? 'y' : 'value';
   const xValue = (index: number) =>
     xField === 'category' ? String.fromCharCode(65 + index) : index + 1;
-  let data: Record<string, unknown>[] = values.map((value, index) => ({
+  const sampleValues = chart === 'table' ? tableValues : values;
+  let data: Record<string, unknown>[] = sampleValues.map((value, index) => ({
     [xField]: xValue(index),
     [yField]: value,
   }));
@@ -442,7 +461,7 @@ export function annotationExample(
   if (example.type === 'event' && variant === 'multiple')
     annotation.data = [{ [xField]: xValue(1) }, { [xField]: xValue(5) }];
   if (example.type === 'contribution')
-    annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(7) }];
+    annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(data.length - 1) }];
   if (example.type === 'contribution' && variant === 'single')
     annotation.data = { [xField]: xValue(3) };
   if (example.type === 'thresholdX') annotation.threshold = xValue(3);
@@ -484,7 +503,7 @@ export function annotationExample(
     annotation.data = {
       field: 'value',
       column: 'value',
-      ...(example.type === 'contribution' ? { row: [{ category: 'D' }, { category: 'H' }] } : {}),
+      ...(example.type === 'contribution' ? { row: annotation.data } : {}),
     };
   }
   Object.assign(

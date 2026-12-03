@@ -1,0 +1,80 @@
+{
+  "id": 86,
+  "authorName": "Esan",
+  "content": {
+    "title": "每百毫升的饮品热量",
+    "insight": "热量最高的三款依次为[娃哈哈AD钙奶](dimension_value)（[75.287千卡/100毫升](metric_value)）、[旺仔奶类饮品](dimension_value)（[72.897千卡/100毫升](metric_value)）和[北冰洋橙汁汽水](dimension_value)（[49.235千卡/100毫升](metric_value)）。乳饮料占据热量前两名，显著高于果汁、茶饮料等其他类别；12条高能量标签中乳饮料与植物蛋白饮料共[6条](metric_value)，能量分布跨度从[34](metric_value)至[75.287](metric_value)千卡/100毫升，差距超过一倍。数据源自Open Food Facts 2026-11-23版本，经人工核对营养标签，kJ已按4.184换算为千卡。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "value": 75.287
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "value": 72.897
+          },
+          {
+            "category": "北冰洋橙汁汽水",
+            "value": 49.235
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "value": 40.392
+          },
+          {
+            "category": "美汁源果粒橙",
+            "value": 39.914
+          },
+          {
+            "category": "康师傅冰红茶（250ml条目标签）",
+            "value": 39.436
+          },
+          {
+            "category": "康师傅冰红茶（500ml条目标签）",
+            "value": 39.436
+          },
+          {
+            "category": "六个核桃（标签样本一）",
+            "value": 38.241
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本一）",
+            "value": 37.524
+          },
+          {
+            "category": "果子熟了多多柠檬茶",
+            "value": 35.373
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "value": 34.178
+          },
+          {
+            "category": "加多宝凉茶",
+            "value": 34
+          }
+        ],
+        "title": "每百毫升的饮品热量",
+        "axisXTitle": "标签产品",
+        "axisYTitle": "热量（千卡/100ml）",
+        "annotations": [
+          {
+            "type": "topN",
+            "n": 3
+          }
+        ]
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-01",
+    "question": "这些饮品，每 100 毫升热量最高的三款是谁？",
+    "themeId": "mono-signal",
+    "layoutId": "mono-signal"
+  },
+  "createdAt": "2026-11-28 06:24:57"
+}

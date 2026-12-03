@@ -1,6 +1,6 @@
 .section {
   padding: 70px 24px 80px;
-  border-top: 1px solid #e6e1ec;
+  border-top: 1px solid var(--site-line-cool);
   background: #faf9f6 url('/home/paper-grain.svg');
 }
 .inner {
@@ -35,7 +35,7 @@
 }
 .copy > p:not(:first-child) {
   max-width: 390px;
-  color: #82768f;
+  color: var(--site-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -52,12 +52,12 @@
   gap: 6px;
   min-height: 44px;
   font-size: 12px;
-  color: #7b619a;
+  color: var(--primary);
 }
 .copy > p.source {
   margin-top: 16px;
   font-size: 10px;
-  color: #968a9f;
+  color: var(--site-muted);
 }
 .source a {
   text-decoration: underline;
@@ -81,7 +81,7 @@
   width: 260px;
   padding: 24px;
   background: #fff;
-  border: 1px solid #e2daeb;
+  border: 1px solid var(--site-line-cool);
   border-radius: 8px;
   box-shadow: var(--home-panel-shadow);
   transform: rotate(-5deg);
@@ -91,7 +91,7 @@
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #8d7d9b;
+  color: var(--site-muted);
 }
 .tape {
   position: absolute;
@@ -118,7 +118,7 @@
 }
 .starPaper > strong {
   display: block;
-  color: #483558;
+  color: var(--site-ink);
   font-size: 72px;
   line-height: 1.2;
   font-weight: 600;
@@ -143,7 +143,7 @@
   text-align: center;
 }
 .starPaper p {
-  color: #8d7a9c;
+  color: var(--site-muted);
   font:
     italic 13px Georgia,
     serif;
@@ -153,10 +153,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px dashed #e9e3ef;
+  border-top: 1px dashed var(--site-line-cool);
   padding-top: 12px;
   margin-top: 20px;
-  color: #9e8ea9;
+  color: var(--site-muted);
   font:
     8px ui-monospace,
     monospace;
@@ -237,9 +237,9 @@
   width: 65px;
   height: 65px;
   border-radius: 50%;
-  background: #ede5fa;
-  border: 1px solid #d8cbea;
-  color: #8a6baa;
+  background: var(--site-accent-soft);
+  border: 1px solid var(--site-accent-line);
+  color: var(--primary);
   display: grid;
   place-content: center;
   text-align: center;

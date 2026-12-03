@@ -2,9 +2,10 @@
 
 import { useTranslation } from './I18nProvider';
 
-import { BookOpen, House, LayoutGrid, Menu, Palette } from 'lucide-react';
+import { BookOpen, House, Images, LayoutGrid, Menu, Palette } from 'lucide-react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 import packageInfo from '../../../package.json';
 import { stripLocale } from '../lib/i18n';
 import { GithubIcon } from './GithubIcon';
@@ -14,15 +15,26 @@ import Link from './LocaleLink';
 const links = [
   { href: '/', label: 'Home', icon: House },
   { href: '/examples', label: 'Examples', icon: LayoutGrid },
+  { href: '/gallery', label: 'Gallery', icon: Images },
   { href: '/docs', label: 'Docs', icon: BookOpen },
 ];
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+}
+
+const isScrolled = () => window.scrollY > 12;
+const serverIsScrolled = () => false;
+
 export function TopBar() {
   const t = useTranslation();
   const pathname = stripLocale(usePathname());
+  const scrolled = useSyncExternalStore(subscribeToScroll, isScrolled, serverIsScrolled);
   const current = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-blended={pathname === '/' && !scrolled}>
         <div className="site-header-inner">
           <Link href="/" className="site-brand" aria-label={t('GPT-Vis home')}>
             <Image src="/gpt-vis-logo.png" alt="" width={32} height={32} />

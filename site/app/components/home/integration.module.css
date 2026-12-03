@@ -48,13 +48,9 @@
   color: var(--site-muted);
   font-size: 14px;
 }
-.description p.hint {
-  font-size: 12px;
-  max-width: 360px;
-}
 .detail {
   border-left: 1px solid var(--site-line);
-  background: #fdfcfe;
+  background: var(--site-surface-tint);
 }
 .detail details {
   padding: 15px 0;
@@ -76,8 +72,8 @@
   font:
     12px/1.75 ui-monospace,
     monospace;
-  color: #544c62;
-  background: #f2eff7;
+  color: var(--site-ink);
+  background: var(--site-accent-soft);
   padding: 16px;
   border-radius: 8px;
   margin: 12px 0;
@@ -165,7 +161,7 @@
     monospace;
   padding: 12px;
   background: var(--site-paper);
-  color: #544c62;
+  color: var(--site-ink);
   border: 1px solid var(--site-line);
   border-radius: 6px;
   margin: 10px 0;
@@ -190,7 +186,7 @@
   justify-content: center;
   min-width: 0;
   padding: 20px 28px;
-  background: #f7f5fa url('/home/paper-grain.svg');
+  background: var(--site-surface-tint) url('/home/paper-grain.svg');
   border-left: 1px solid var(--site-line);
 }
 .workflowArt {
@@ -205,7 +201,7 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  color: #9583ac;
+  color: var(--primary);
   font:
     italic 14px Georgia,
     serif;
@@ -217,7 +213,7 @@
   top: 34px;
   width: 225px;
   padding: 20px;
-  border: 1px solid #dfd6e9;
+  border: 1px solid var(--site-line-cool);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 6px 12px #302b3d06;
@@ -237,7 +233,7 @@
   align-items: center;
   gap: 6px;
   font-size: 10px;
-  color: #8a719c;
+  color: var(--primary);
 }
 .skillPaper strong {
   display: block;
@@ -251,7 +247,7 @@
   align-items: center;
   gap: 6px;
   font-size: 10px;
-  color: #8a7d95;
+  color: var(--site-muted);
   margin-top: 9px;
 }
 .skillRow svg {
@@ -265,8 +261,8 @@
     monospace;
   margin-top: 14px;
   padding-top: 8px;
-  border-top: 1px dashed #e7e0ef;
-  color: #9c8fa8;
+  border-top: 1px dashed var(--site-line-cool);
+  color: var(--site-muted);
 }
 .outputPaper {
   position: absolute;
@@ -314,7 +310,7 @@
   font:
     8px ui-monospace,
     monospace;
-  color: #8e7e9b;
+  color: var(--site-muted);
 }
 .skillSticker {
   position: absolute;
@@ -391,7 +387,7 @@
   gap: 8px 14px;
   margin-top: 7px;
   font-size: 11px;
-  color: #655971;
+  color: var(--site-muted);
 }
 .clientList[data-kind='assistants'] {
   display: grid;
@@ -421,7 +417,7 @@
   flex-wrap: wrap;
   gap: 0 6px;
   margin-top: 8px;
-  color: #655971;
+  color: var(--site-muted);
   font-size: 11px;
 }
 .routeHint > p:first-child {
@@ -435,7 +431,7 @@
 }
 .routeDetails {
   font-size: 11px;
-  color: #655971;
+  color: var(--site-muted);
   margin-top: 6px;
 }
 .routeDetails p {

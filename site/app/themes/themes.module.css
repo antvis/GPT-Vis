@@ -1,16 +1,31 @@
+.workspace {
+  min-height: 100dvh;
+  background: color-mix(in srgb, var(--site-paper) 50%, var(--background));
+}
+
+.galleryHeading {
+  margin-bottom: 28px;
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background:
+    url('/home/paper-grain.svg'),
+    linear-gradient(110deg, var(--site-paper), var(--site-accent-soft));
+  background-blend-mode: multiply;
+}
+
 .card,
 .feedback {
   animation: enter 180ms ease-out both;
 }
 
 .card,
-.aiTrigger {
+.referenceNote {
   transition: transform 180ms ease-out;
 }
 
 .card:hover,
-.card:focus-within,
-.aiTrigger:hover {
+.card:focus-within {
   transform: translateY(-2px);
 }
 
@@ -18,34 +33,106 @@
   overflow: hidden;
 }
 
-.chart > div {
-  animation: reveal 180ms ease-out both;
+.referenceNote {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  min-height: 80px;
+  padding: 14px 16px;
+  border: 1px solid var(--site-line);
+  border-radius: 3px;
+  background:
+    url('/home/paper-grain.svg'), linear-gradient(155deg, var(--background), var(--site-paper));
+  background-blend-mode: multiply;
+  box-shadow:
+    0 1px 1px #29251c1f,
+    0 5px 9px -4px #29251c35;
+  color: var(--site-ink);
+  text-align: left;
+  cursor: pointer;
 }
 
-.aiSwatchBack,
-.aiSwatchFront {
-  transform-origin: 40px 45px;
-  transition: transform 180ms ease-out;
+.referenceNote::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px 1px -4px;
+  border: 1px solid var(--site-accent-line);
+  border-radius: 3px;
+  background: var(--site-accent);
+  box-shadow: 0 2px 3px #29251c15;
+  transform: rotate(1.5deg);
 }
 
-.aiSwatchBack {
-  transform: rotate(14deg) translateX(5px);
+.referenceNote::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  background-blend-mode: multiply;
 }
 
-.aiSwatchFront {
-  transform: rotate(-8deg);
+.referenceNote:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .aiTrigger:hover .aiSwatchBack,
-  .aiTrigger:focus-visible .aiSwatchBack {
-    transform: rotate(22deg) translateX(8px);
-  }
+.referenceSwatches {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  width: 35px;
+  flex: none;
+  padding: 6px 5px 5px;
+  border: 1px solid var(--site-line);
+  background: var(--background);
+  box-shadow: 0 2px 4px #29251c25;
+  transform: rotate(-7deg);
+}
 
-  .aiTrigger:hover .aiSwatchFront,
-  .aiTrigger:focus-visible .aiSwatchFront {
-    transform: rotate(-14deg) translateX(-2px);
-  }
+.referenceSwatches::before {
+  content: '';
+  position: absolute;
+  inset: -13px 3px auto auto;
+  width: 9px;
+  height: 24px;
+  border: 2px solid #8d969c;
+  border-top-color: #c6cbd0;
+  border-right-color: #aab3b9;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 0 1px #f9fcff80,
+    1px 1px 1px #29251c29;
+  transform: rotate(12deg);
+}
+
+.referenceSwatches i {
+  height: 8px;
+  background: var(--primary);
+}
+
+.referenceSwatches i:nth-child(2) {
+  background: var(--site-accent);
+}
+
+.referenceSwatches i:nth-child(3) {
+  background: var(--site-sand);
+}
+
+.referenceCopy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.referenceCopy small {
+  color: var(--site-muted);
+  font-size: 12px;
 }
 
 /* Tables grow with their content instead of scrolling inside a fixed canvas. */
@@ -78,29 +165,18 @@
   }
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card,
   .chart > div,
   .feedback,
-  .aiTrigger,
-  .aiSwatchBack,
-  .aiSwatchFront {
+  .referenceNote {
     animation: none;
     transition: none;
   }
 
   .card:hover,
   .card:focus-within,
-  .aiTrigger:hover {
+  .referenceNote:hover {
     transform: none;
   }
 }

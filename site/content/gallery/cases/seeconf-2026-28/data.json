@@ -1,0 +1,29 @@
+{
+  "id": 28,
+  "authorName": "interstellar",
+  "content": {
+    "title": "饮品标签里的碳水分布",
+    "insight": "21份饮品标签的每100毫升碳水为[0](metric_value)至[14](metric_value)克，多数落在[3.2](metric_value)至[9.7](metric_value)克之间。[娃哈哈AD钙奶（标签样本二）](dimension_value)的碳水最高，为[14克](metric_value)；仅1份标签标为零碳水。[7.8克](metric_value)出现两次，其余数值各出现一次。标签于2026-11-23取自Open Food Facts并经Sive人工核对，不代表品牌全部产品或当前配方。",
+    "visualization": {
+      "chartType": "histogram",
+      "config": {
+        "type": "histogram",
+        "data": [
+          0, 3.2, 3.6, 3.7, 3.9, 4.6, 4.8, 4.9, 6, 6.2, 7.8, 7.8, 8, 8.2, 8.5, 9.2, 9.4, 9.7, 10,
+          12.1, 14
+        ],
+        "binNumber": 6,
+        "title": "饮品标签里的碳水分布",
+        "axisXTitle": "碳水（克/100ml）",
+        "axisYTitle": "标签数（份）"
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-03",
+    "question": "这些饮品，每 100 毫升的碳水大多有多少？",
+    "themeId": "candy-pop",
+    "layoutId": "product"
+  },
+  "createdAt": "2026-11-27 16:49:03"
+}

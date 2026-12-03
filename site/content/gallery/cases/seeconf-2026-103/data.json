@@ -1,0 +1,726 @@
+{
+  "id": 103,
+  "authorName": "cat",
+  "content": {
+    "title": "2016 不同运动类别的年龄分布",
+    "insight": "2016年中国奥运代表团前六大运动类别（运动员人数降序）中，年龄存在明显差异。田径[52人](metric_value)年龄跨度[18岁至37岁](metric_value)，射击[22人](metric_value)集中在[20岁至38岁](metric_value)且整体偏高，游泳[43人](metric_value)则普遍较低、[14岁](metric_value)为最低。",
+    "visualization": {
+      "chartType": "boxplot",
+      "config": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "田径（n=52）",
+            "value": 23
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 24
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 23
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 27
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 29
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 23
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 18
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 27
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 37
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 19
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 21
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 27
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 27
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 21
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 19
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 29
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 26
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 27
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 26
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 24
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 20
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 21
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 19
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 24
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 24
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 28
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 24
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 26
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 23
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 28
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 20
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 29
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 30
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 22
+          },
+          {
+            "category": "田径（n=52）",
+            "value": 25
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 14
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 21
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 18
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 21
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 27
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 21
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 24
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 22
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 22
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 18
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 20
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 22
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 19
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 18
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 21
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 18
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 23
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 17
+          },
+          {
+            "category": "游泳（n=43）",
+            "value": 26
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 33
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 28
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 22
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 24
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 22
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 27
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 20
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 27
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 24
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 29
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 26
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 26
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 24
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 24
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 23
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 22
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 22
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 28
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 23
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 20
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 21
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 26
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 20
+          },
+          {
+            "category": "篮球（n=24）",
+            "value": 20
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 28
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 32
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 38
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 34
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 32
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 38
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 27
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 26
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 31
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 30
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 30
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 28
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 27
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 33
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 20
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 27
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 27
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 22
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 27
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 25
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 34
+          },
+          {
+            "category": "射击（n=22）",
+            "value": 31
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 25
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 26
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 28
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 29
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 21
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 22
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 20
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 24
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 30
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 24
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 24
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 21
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 27
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 24
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 19
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 23
+          },
+          {
+            "category": "曲棍球（n=17）",
+            "value": 27
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 27
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 25
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 27
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 29
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 22
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 23
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 27
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 20
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 18
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 27
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 25
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 32
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 19
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 23
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 23
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 26
+          },
+          {
+            "category": "赛艇（n=17）",
+            "value": 26
+          }
+        ],
+        "title": "2016 不同运动类别的年龄分布",
+        "axisXTitle": "运动类别与样本数",
+        "axisYTitle": "年龄（岁）"
+      }
+    },
+    "datasetId": "olympics-summer-1988-2016",
+    "sourceLabel": "夏季奥运历史样本 · Kaggle（截至 2016）",
+    "questionId": "OLY-04",
+    "question": "2016 年中国奥运选手，不同运动的年龄差别大吗？",
+    "themeId": "pop",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 08:11:38"
+}

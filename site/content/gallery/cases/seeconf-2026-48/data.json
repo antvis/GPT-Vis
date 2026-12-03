@@ -1,0 +1,86 @@
+{
+  "id": 48,
+  "authorName": "Demo",
+  "content": {
+    "title": "最佳影片的制作足迹",
+    "insight": "美国以[87部](metric_value)参与制作遥遥领先，占比最高；[英国](dimension_value)以[17部](metric_value)位居第二，但与美国差距显著。其余13地参与均不足[5部](metric_value)，其中[中国香港](dimension_value)与加拿大、德国各有[2部](metric_value)，菲律宾、澳大利亚、比利时等9地仅各有[1部](metric_value)，分布高度集中于好莱坞主导的制作体系。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "美国",
+            "value": 87
+          },
+          {
+            "category": "英国",
+            "value": 17
+          },
+          {
+            "category": "法国",
+            "value": 4
+          },
+          {
+            "category": "意大利",
+            "value": 3
+          },
+          {
+            "category": "中国香港",
+            "value": 2
+          },
+          {
+            "category": "加拿大",
+            "value": 2
+          },
+          {
+            "category": "德国",
+            "value": 2
+          },
+          {
+            "category": "中华人民共和国",
+            "value": 1
+          },
+          {
+            "category": "印度",
+            "value": 1
+          },
+          {
+            "category": "墨西哥",
+            "value": 1
+          },
+          {
+            "category": "大韩民国",
+            "value": 1
+          },
+          {
+            "category": "新西兰",
+            "value": 1
+          },
+          {
+            "category": "比利时",
+            "value": 1
+          },
+          {
+            "category": "澳大利亚",
+            "value": 1
+          },
+          {
+            "category": "菲律宾",
+            "value": 1
+          }
+        ],
+        "axisXTitle": "制作国家或地区",
+        "axisYTitle": "参与制作的样本影片数（部）",
+        "title": "最佳影片的制作足迹"
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-11",
+    "question": "这些最佳影片里，哪些国家或地区参与制作最多？",
+    "themeId": "neon-circuit",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 02:02:05"
+}

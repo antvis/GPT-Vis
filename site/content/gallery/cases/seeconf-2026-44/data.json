@@ -1,0 +1,33 @@
+{
+  "id": 44,
+  "authorName": "sean",
+  "content": {
+    "title": "样本景点的免费与收费",
+    "insight": "在这份2443条历史景点数据中，[收费](dimension_value)景点占绝大多数，共[2381条](metric_value)；[免费](dimension_value)景点仅[62条](metric_value)。免费占比不足3%，呈现显著的收费主导分布。该数据为历史记录快照，非当前景点普查，门票价格与免费状态以源表标记为准，未从实际报价推断。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "免费",
+            "value": 62
+          },
+          {
+            "category": "收费",
+            "value": 2381
+          }
+        ],
+        "title": "样本景点的免费与收费",
+        "innerRadius": 0.62
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-06",
+    "question": "这份数据里的景点，免费和收费各占多少？",
+    "themeId": "mono-signal",
+    "layoutId": "terra-print"
+  },
+  "createdAt": "2026-11-28 01:28:45"
+}

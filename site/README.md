@@ -4,7 +4,7 @@ The 1.x website, chart examples, Theme Studio, and documentation share a Next.js
 
 ## Development
 
-Install the main package dependencies and build it from the repository root, then install the site dependencies:
+Use Node.js 22 or later. Install the main package dependencies and build it from the repository root, then install the site dependencies:
 
 ```bash
 pnpm install
@@ -56,10 +56,28 @@ English keeps the existing URLs. Chinese pages use `/zh`, including `/zh/docs`, 
 - The header switch preserves query parameters and fragments, including shared themes. The homepage honors a saved language choice; direct links to other pages use their explicit language.
 - Run `pnpm check:docs` and `pnpm check:i18n`. After building, run `pnpm check:i18n --export` to validate exported page links, language metadata, and anchors.
 
-The homepage theme showcase uses local selection only. Theme Studio keeps its own draft and supports importing, exporting, and sharing theme JSON. Documentation and chart examples render the settings shown in their code. The SDK and website share presets from `src/theme/presets.ts`; Studio usage code uses names for unchanged presets and complete JSON objects for custom themes.
+The homepage theme gallery uses local selection only. Theme Studio keeps its own draft and supports importing, exporting, and sharing theme JSON. Documentation and chart examples render the settings shown in their code. The SDK and website share presets from `src/theme/presets.ts`; Studio usage code uses names for unchanged presets and complete JSON objects for custom themes.
 
 Third-party source attribution for the Pop gallery preset is recorded in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 Agent Skill is an existing capability. Terminal Skill installation uses the third-party skills installer; GPT-Vis does not ship an independent chart CLI. Future features on the homepage must stay labeled Coming soon until released.
 
-The analysis showcase pairs AVA's existing analysis-to-visualization workflow with live GPT-Vis charts. Its scenarios use fixed sample data and predefined findings; it does not call an analysis service. Keep chart values, metrics, source tables, and copied JSON consistent. AVA links point to its analysis interface and visualization documentation; planned analytical expression remains in the Coming soon cards below.
+The analysis gallery pairs AVA's existing analysis-to-visualization workflow with live GPT-Vis charts. Its scenarios use fixed sample data and predefined findings; it does not call an analysis service. Keep chart values, metrics, source tables, and copied JSON consistent. AVA links point to its analysis interface and visualization documentation; planned analytical expression remains in the Coming soon cards below.
+
+The homepage streaming demo uses AI SDK `useChat` with a browser-local `ChatTransport` in `app/components/agent-demo-transport.ts`. It streams text, tool-call states, accumulated chart Syntax, and a final insight. The agent responses and tool results are simulated from six sample rows; GPT-Vis renders the charts live. Three sample questions cover monthly columns, a trend line, and quarterly totals. Stop/replay use the SDK lifecycle; playback pauses offscreen and in background tabs. Reduced motion shows the completed response immediately. No model endpoint, API key, or server route is required. A production chat can replace the local transport with `DefaultChatTransport` connected to its own authenticated backend.
+
+Theme Studio renders the chart gallery directly. Theme switches retain the chart host; individual chart renderers may redraw rather than interpolate between styles.
+
+## Community gallery
+
+Browse featured and all works at `/gallery`, open a work at `/gallery/<slug>`, or submit at `/gallery/contribute`. Each page has a matching `/zh` route. Works can be charts, insight cards, analysis reports, or dashboards. `/examples` remains the SDK example library.
+
+Each work lives in `content/gallery/cases/<stable-slug>/` with an `index.tsx` that exports `metadata` and a default React component, plus a `preview.webp` screenshot. Register both in [the Gallery catalog](app/gallery/catalog.ts); the detail route and sitemap follow from that entry. See [the contribution guide and official examples](content/gallery/README.md).
+
+Optional `content/gallery/collections/*.json` manifests reference work slugs and curate featured works. Each collection lists its works at `/gallery/collections/<slug>`, including SEE Conf at `/gallery/collections/seeconf-2026`.
+
+The featured wall, preview dialog, and searchable grid use the submitted WebP images; detail pages render the interactive works. Screenshots are committed alongside the source and bundled by the static export. Development and production builds do not take screenshots.
+
+SEE Conf entries call one shared activity renderer, keeping all ten poster compositions, themes, insights, decorations, source labels, and signatures. These are internal shared components, not a public template registry. Screenshots preserve the complete poster and signature. Historical text stays in its original language; shared `LiveChart` also supports `translateInput={false}` for community work.
+
+Each SEE Conf entry owns its saved rendering data in `content/gallery/cases/<slug>/data.json`. The collection manifest only describes the event and references works. [Source notes and licenses](public/gallery/seeconf-2026/sources.md) remain available.

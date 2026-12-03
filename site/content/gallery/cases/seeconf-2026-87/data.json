@@ -1,0 +1,45 @@
+{
+  "id": 87,
+  "authorName": "ez",
+  "content": {
+    "title": "最佳影片中的多国合拍",
+    "insight": "[20部](metric_value)多国合拍片占全部[98部](metric_value)样本的[约20.4%](metric_value)，不到四分之一；[78部](metric_value)单国制作占近八成 dominance。合拍片虽非主体，但在近百年最佳影片中仍保持稳定存在，体现跨国合作传统。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "单国制作",
+            "value": 78,
+            "numerator": 78,
+            "denominator": 98
+          },
+          {
+            "category": "多国合拍",
+            "value": 20,
+            "numerator": 20,
+            "denominator": 98
+          }
+        ],
+        "title": "最佳影片中的多国合拍",
+        "innerRadius": 0.62,
+        "annotations": [
+          {
+            "type": "contribution",
+            "data": {
+              "category": "多国合拍"
+            }
+          }
+        ]
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-08",
+    "question": "这些最佳影片里，多国合拍占了几成？",
+    "themeId": "mono-signal",
+    "layoutId": "midnight"
+  },
+  "createdAt": "2026-11-28 06:42:43"
+}

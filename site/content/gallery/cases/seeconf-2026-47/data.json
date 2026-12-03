@@ -1,0 +1,295 @@
+{
+  "id": 47,
+  "authorName": "我的作品",
+  "content": {
+    "title": "公司规模与办公方式",
+    "insight": "大公司（万人及以上）的远程办公占比[26.5%](metric_value)与中小公司差异不大，但[混合·主要到公司](dimension_value)比例达[24.7%](metric_value)高于小公司；自由职业者[远程办公](dimension_value)比例最高[64.5%](metric_value)，而[自己决定](dimension_value)选项在单人公司中[17.6%](metric_value)显著高于其他组。整体样本[26,593人](metric_value)中，远程办公在20—99人公司[34.1%](metric_value)和不到20人公司[39.5%](metric_value)均较突出，500—999人公司的[混合·比较灵活](dimension_value)比例[20.5%](metric_value)为各组最高。",
+    "visualization": {
+      "chartType": "sankey",
+      "config": {
+        "type": "sankey",
+        "data": [
+          {
+            "source": "规模：1000—4999人",
+            "target": "办公：到公司办公",
+            "value": 445,
+            "source_total": 3349
+          },
+          {
+            "source": "规模：1000—4999人",
+            "target": "办公：混合·主要到公司",
+            "value": 751,
+            "source_total": 3349
+          },
+          {
+            "source": "规模：1000—4999人",
+            "target": "办公：混合·比较灵活",
+            "value": 725,
+            "source_total": 3349
+          },
+          {
+            "source": "规模：1000—4999人",
+            "target": "办公：自己决定",
+            "value": 415,
+            "source_total": 3349
+          },
+          {
+            "source": "规模：1000—4999人",
+            "target": "办公：远程办公",
+            "value": 1013,
+            "source_total": 3349
+          },
+          {
+            "source": "规模：100—499人",
+            "target": "办公：到公司办公",
+            "value": 800,
+            "source_total": 5251
+          },
+          {
+            "source": "规模：100—499人",
+            "target": "办公：混合·主要到公司",
+            "value": 1039,
+            "source_total": 5251
+          },
+          {
+            "source": "规模：100—499人",
+            "target": "办公：混合·比较灵活",
+            "value": 934,
+            "source_total": 5251
+          },
+          {
+            "source": "规模：100—499人",
+            "target": "办公：自己决定",
+            "value": 655,
+            "source_total": 5251
+          },
+          {
+            "source": "规模：100—499人",
+            "target": "办公：远程办公",
+            "value": 1823,
+            "source_total": 5251
+          },
+          {
+            "source": "规模：1万人及以上",
+            "target": "办公：到公司办公",
+            "value": 561,
+            "source_total": 4053
+          },
+          {
+            "source": "规模：1万人及以上",
+            "target": "办公：混合·主要到公司",
+            "value": 1002,
+            "source_total": 4053
+          },
+          {
+            "source": "规模：1万人及以上",
+            "target": "办公：混合·比较灵活",
+            "value": 963,
+            "source_total": 4053
+          },
+          {
+            "source": "规模：1万人及以上",
+            "target": "办公：自己决定",
+            "value": 452,
+            "source_total": 4053
+          },
+          {
+            "source": "规模：1万人及以上",
+            "target": "办公：远程办公",
+            "value": 1075,
+            "source_total": 4053
+          },
+          {
+            "source": "规模：20—99人",
+            "target": "办公：到公司办公",
+            "value": 1117,
+            "source_total": 5880
+          },
+          {
+            "source": "规模：20—99人",
+            "target": "办公：混合·主要到公司",
+            "value": 1162,
+            "source_total": 5880
+          },
+          {
+            "source": "规模：20—99人",
+            "target": "办公：混合·比较灵活",
+            "value": 888,
+            "source_total": 5880
+          },
+          {
+            "source": "规模：20—99人",
+            "target": "办公：自己决定",
+            "value": 707,
+            "source_total": 5880
+          },
+          {
+            "source": "规模：20—99人",
+            "target": "办公：远程办公",
+            "value": 2006,
+            "source_total": 5880
+          },
+          {
+            "source": "规模：5000—9999人",
+            "target": "办公：到公司办公",
+            "value": 144,
+            "source_total": 1247
+          },
+          {
+            "source": "规模：5000—9999人",
+            "target": "办公：混合·主要到公司",
+            "value": 307,
+            "source_total": 1247
+          },
+          {
+            "source": "规模：5000—9999人",
+            "target": "办公：混合·比较灵活",
+            "value": 285,
+            "source_total": 1247
+          },
+          {
+            "source": "规模：5000—9999人",
+            "target": "办公：自己决定",
+            "value": 144,
+            "source_total": 1247
+          },
+          {
+            "source": "规模：5000—9999人",
+            "target": "办公：远程办公",
+            "value": 367,
+            "source_total": 1247
+          },
+          {
+            "source": "规模：500—999人",
+            "target": "办公：到公司办公",
+            "value": 244,
+            "source_total": 1983
+          },
+          {
+            "source": "规模：500—999人",
+            "target": "办公：混合·主要到公司",
+            "value": 403,
+            "source_total": 1983
+          },
+          {
+            "source": "规模：500—999人",
+            "target": "办公：混合·比较灵活",
+            "value": 406,
+            "source_total": 1983
+          },
+          {
+            "source": "规模：500—999人",
+            "target": "办公：自己决定",
+            "value": 282,
+            "source_total": 1983
+          },
+          {
+            "source": "规模：500—999人",
+            "target": "办公：远程办公",
+            "value": 648,
+            "source_total": 1983
+          },
+          {
+            "source": "规模：不到20人",
+            "target": "办公：到公司办公",
+            "value": 1025,
+            "source_total": 4832
+          },
+          {
+            "source": "规模：不到20人",
+            "target": "办公：混合·主要到公司",
+            "value": 794,
+            "source_total": 4832
+          },
+          {
+            "source": "规模：不到20人",
+            "target": "办公：混合·比较灵活",
+            "value": 590,
+            "source_total": 4832
+          },
+          {
+            "source": "规模：不到20人",
+            "target": "办公：自己决定",
+            "value": 515,
+            "source_total": 4832
+          },
+          {
+            "source": "规模：不到20人",
+            "target": "办公：远程办公",
+            "value": 1908,
+            "source_total": 4832
+          },
+          {
+            "source": "规模：不清楚规模",
+            "target": "办公：到公司办公",
+            "value": 130,
+            "source_total": 586
+          },
+          {
+            "source": "规模：不清楚规模",
+            "target": "办公：混合·主要到公司",
+            "value": 103,
+            "source_total": 586
+          },
+          {
+            "source": "规模：不清楚规模",
+            "target": "办公：混合·比较灵活",
+            "value": 93,
+            "source_total": 586
+          },
+          {
+            "source": "规模：不清楚规模",
+            "target": "办公：自己决定",
+            "value": 76,
+            "source_total": 586
+          },
+          {
+            "source": "规模：不清楚规模",
+            "target": "办公：远程办公",
+            "value": 184,
+            "source_total": 586
+          },
+          {
+            "source": "规模：自由职业·单人",
+            "target": "办公：到公司办公",
+            "value": 61,
+            "source_total": 1072
+          },
+          {
+            "source": "规模：自由职业·单人",
+            "target": "办公：混合·主要到公司",
+            "value": 56,
+            "source_total": 1072
+          },
+          {
+            "source": "规模：自由职业·单人",
+            "target": "办公：混合·比较灵活",
+            "value": 75,
+            "source_total": 1072
+          },
+          {
+            "source": "规模：自由职业·单人",
+            "target": "办公：自己决定",
+            "value": 189,
+            "source_total": 1072
+          },
+          {
+            "source": "规模：自由职业·单人",
+            "target": "办公：远程办公",
+            "value": 691,
+            "source_total": 1072
+          }
+        ],
+        "title": "公司规模与办公方式",
+        "nodeAlign": "justify"
+      }
+    },
+    "datasetId": "developer-work-life-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "DEV-07",
+    "question": "大公司和小公司，办公方式有什么不同？",
+    "themeId": "gpt-vis",
+    "layoutId": "paper"
+  },
+  "createdAt": "2026-11-28 02:01:41"
+}

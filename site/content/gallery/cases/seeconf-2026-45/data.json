@@ -1,0 +1,157 @@
+{
+  "id": 45,
+  "authorName": "Janger",
+  "content": {
+    "title": "搭建 AI Agent 的常用工具",
+    "insight": "2025年Stack Overflow全球自选问卷中，AI Agent框架使用人数最多的是[Ollama](dimension_value)，有[1,921人](metric_value)，占比超半数；其次为[LangChain](dimension_value)的[1,239人](metric_value)与[LangGraph](dimension_value)的[608人](metric_value)。前十框架使用人数形成明显梯队，后十名如[Martian](dimension_value)的[66人](metric_value)和[lyzr](dimension_value)的[58人](metric_value)则差距显著。全部19个返回结果均来自本次有效回答的[3,760名](metric_value)Agent使用者，未纳入未填写框架的自报使用者。",
+    "visualization": {
+      "chartType": "word-cloud",
+      "config": {
+        "type": "word-cloud",
+        "data": [
+          {
+            "category": "Ollama",
+            "value": 1921,
+            "numerator": 1921,
+            "denominator": 3760,
+            "text": "Ollama"
+          },
+          {
+            "category": "LangChain",
+            "value": 1239,
+            "numerator": 1239,
+            "denominator": 3760,
+            "text": "LangChain"
+          },
+          {
+            "category": "LangGraph",
+            "value": 608,
+            "numerator": 608,
+            "denominator": 3760,
+            "text": "LangGraph"
+          },
+          {
+            "category": "Vertex AI",
+            "value": 570,
+            "numerator": 570,
+            "denominator": 3760,
+            "text": "Vertex AI"
+          },
+          {
+            "category": "Amazon Bedrock Agents",
+            "value": 546,
+            "numerator": 546,
+            "denominator": 3760,
+            "text": "Amazon Bedrock Agents"
+          },
+          {
+            "category": "OpenRouter",
+            "value": 505,
+            "numerator": 505,
+            "denominator": 3760,
+            "text": "OpenRouter"
+          },
+          {
+            "category": "Llama Index",
+            "value": 502,
+            "numerator": 502,
+            "denominator": 3760,
+            "text": "Llama Index"
+          },
+          {
+            "category": "AutoGen (Microsoft)",
+            "value": 454,
+            "numerator": 454,
+            "denominator": 3760,
+            "text": "AutoGen (Microsoft)"
+          },
+          {
+            "category": "Zapier",
+            "value": 443,
+            "numerator": 443,
+            "denominator": 3760,
+            "text": "Zapier"
+          },
+          {
+            "category": "CrewAI",
+            "value": 284,
+            "numerator": 284,
+            "denominator": 3760,
+            "text": "CrewAI"
+          },
+          {
+            "category": "Semantic Kernel",
+            "value": 225,
+            "numerator": 225,
+            "denominator": 3760,
+            "text": "Semantic Kernel"
+          },
+          {
+            "category": "IBM watsonx.ai",
+            "value": 216,
+            "numerator": 216,
+            "denominator": 3760,
+            "text": "IBM watsonx.ai"
+          },
+          {
+            "category": "Haystack",
+            "value": 165,
+            "numerator": 165,
+            "denominator": 3760,
+            "text": "Haystack"
+          },
+          {
+            "category": "Smolagents",
+            "value": 140,
+            "numerator": 140,
+            "denominator": 3760,
+            "text": "Smolagents"
+          },
+          {
+            "category": "Agno",
+            "value": 127,
+            "numerator": 127,
+            "denominator": 3760,
+            "text": "Agno"
+          },
+          {
+            "category": "phidata",
+            "value": 80,
+            "numerator": 80,
+            "denominator": 3760,
+            "text": "phidata"
+          },
+          {
+            "category": "Smol-AGI",
+            "value": 73,
+            "numerator": 73,
+            "denominator": 3760,
+            "text": "Smol-AGI"
+          },
+          {
+            "category": "Martian",
+            "value": 66,
+            "numerator": 66,
+            "denominator": 3760,
+            "text": "Martian"
+          },
+          {
+            "category": "lyzr",
+            "value": 58,
+            "numerator": 58,
+            "denominator": 3760,
+            "text": "lyzr"
+          }
+        ],
+        "title": "搭建 AI Agent 的常用工具"
+      }
+    },
+    "datasetId": "developer-ai-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "AI-10",
+    "question": "搭 AI Agent，大家常用哪些框架和工具？",
+    "themeId": "candy-pop",
+    "layoutId": "candy-pop"
+  },
+  "createdAt": "2026-11-28 01:33:10"
+}

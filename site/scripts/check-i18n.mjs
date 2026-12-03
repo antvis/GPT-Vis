@@ -180,19 +180,22 @@ if (process.argv.includes('--export')) {
     const html = readFileSync(file, 'utf8');
     const zh = file.startsWith(join(out, 'zh'));
     assert.match(html, zh ? /<html[^>]+lang="zh-CN"/ : /<html[^>]+lang="en"/);
-    assert.match(html, /rel="alternate" hrefLang="zh-CN"/);
-    assert.match(html, /rel="canonical"/);
     const route =
       '/' +
       file
         .slice(out.length + 1)
         .replace(/\.html$/, '')
         .replace(/^index$/, '');
+    const workLocale = html.includes(' data-gallery-work="')
+      ? html.match(/<h1\b[^>]*\blang="(en|zh)"/)?.[1]
+      : undefined;
+    if (workLocale) assert.doesNotMatch(html, /rel="alternate" hrefLang=/, file);
+    else assert.match(html, /rel="alternate" hrefLang="zh-CN"/, file);
     const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
     assert.equal(canonical.length, 1, `Expected one canonical: ${file}`);
     assert.equal(
       canonical[0][1],
-      `https://gpt-vis.antv.vision${route}`,
+      `https://gpt-vis.antv.vision${workLocale ? localeHref(route, workLocale) : route}`,
       `Incorrect canonical: ${file}`,
     );
     const meta = (name) => [

@@ -1,0 +1,224 @@
+{
+  "id": 42,
+  "authorName": "翼",
+  "content": {
+    "title": "八个省级地区的景点样本分布",
+    "insight": "八个省级地区中，[广东](dimension_value)的记录最多（[79条](metric_value)），[重庆](dimension_value)和[内蒙古](dimension_value)以[76条](metric_value)并列第二，其余五个地区各75条。天津和重庆的记录各集中在一个下级标签；[成都](dimension_value)以[32条](metric_value)居四川首位。内蒙古与安徽合并到“其他地区”的记录最多，分别为24条和28条，超过各自单列的下级地区。样本为Kaggle历史数据，并非普查。",
+    "visualization": {
+      "chartType": "treemap",
+      "config": {
+        "type": "treemap",
+        "data": [
+          {
+            "name": "云南",
+            "value": 75,
+            "children": [
+              {
+                "name": "昆明",
+                "value": 20
+              },
+              {
+                "name": "丽江",
+                "value": 13
+              },
+              {
+                "name": "大理",
+                "value": 13
+              },
+              {
+                "name": "西双版纳",
+                "value": 12
+              },
+              {
+                "name": "其他地区",
+                "value": 11
+              },
+              {
+                "name": "红河",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "name": "内蒙古",
+            "value": 76,
+            "children": [
+              {
+                "name": "其他地区",
+                "value": 24
+              },
+              {
+                "name": "呼伦贝尔",
+                "value": 16
+              },
+              {
+                "name": "鄂尔多斯",
+                "value": 11
+              },
+              {
+                "name": "呼和浩特",
+                "value": 10
+              },
+              {
+                "name": "包头",
+                "value": 8
+              },
+              {
+                "name": "乌兰察布",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "name": "四川",
+            "value": 75,
+            "children": [
+              {
+                "name": "成都",
+                "value": 32
+              },
+              {
+                "name": "其他地区",
+                "value": 15
+              },
+              {
+                "name": "乐山",
+                "value": 9
+              },
+              {
+                "name": "阿坝藏族羌族自治州",
+                "value": 8
+              },
+              {
+                "name": "甘孜州",
+                "value": 6
+              },
+              {
+                "name": "雅安",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "name": "天津",
+            "value": 75,
+            "children": [
+              {
+                "name": "天津",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "name": "宁夏",
+            "value": 75,
+            "children": [
+              {
+                "name": "银川",
+                "value": 49
+              },
+              {
+                "name": "中卫",
+                "value": 9
+              },
+              {
+                "name": "吴忠",
+                "value": 7
+              },
+              {
+                "name": "固原",
+                "value": 6
+              },
+              {
+                "name": "石嘴山",
+                "value": 3
+              },
+              {
+                "name": "其他地区",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "name": "安徽",
+            "value": 75,
+            "children": [
+              {
+                "name": "其他地区",
+                "value": 28
+              },
+              {
+                "name": "黄山",
+                "value": 19
+              },
+              {
+                "name": "合肥",
+                "value": 8
+              },
+              {
+                "name": "宣城",
+                "value": 7
+              },
+              {
+                "name": "芜湖",
+                "value": 7
+              },
+              {
+                "name": "六安",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "name": "广东",
+            "value": 79,
+            "children": [
+              {
+                "name": "广州",
+                "value": 22
+              },
+              {
+                "name": "其他地区",
+                "value": 14
+              },
+              {
+                "name": "深圳",
+                "value": 12
+              },
+              {
+                "name": "珠海",
+                "value": 11
+              },
+              {
+                "name": "佛山",
+                "value": 10
+              },
+              {
+                "name": "清远",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "name": "重庆",
+            "value": 76,
+            "children": [
+              {
+                "name": "重庆",
+                "value": 76
+              }
+            ]
+          }
+        ],
+        "title": "八个省级地区的景点样本分布"
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-07",
+    "question": "景点记录最多的八个省级地区，景点都在哪些地方？",
+    "themeId": "candy-pop",
+    "layoutId": "neon-circuit"
+  },
+  "createdAt": "2026-11-28 01:25:55"
+}

@@ -1,0 +1,92 @@
+{
+  "id": 32,
+  "authorName": "孙",
+  "content": {
+    "title": "开发者用过的 AI 模型",
+    "insight": "这份问卷中，开发者用过人数最多的三个AI模型依次是[GPT 对话模型](dimension_value)（[13424人](metric_value)）、[Claude Sonnet](dimension_value)（[7063人](metric_value)）和[Gemini Flash](dimension_value)（[5823人](metric_value)），三者合计已覆盖绝大多数当前使用者。样本来自Stack Overflow 2025全球自选问卷，模型使用题有效基数为[16281人](metric_value)，[OpenAI 推理模型](dimension_value)（5716人）与[Gemini Pro](dimension_value)（4221人）位列第四、第六，显示OpenAI和Google系模型占据主导地位，但[DeepSeek R](dimension_value)（3848人）作为非美系模型也进入前十。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "GPT 对话模型",
+            "value": 13424,
+            "numerator": 13424,
+            "denominator": 16281
+          },
+          {
+            "category": "Claude Sonnet",
+            "value": 7063,
+            "numerator": 7063,
+            "denominator": 16281
+          },
+          {
+            "category": "Gemini Flash",
+            "value": 5823,
+            "numerator": 5823,
+            "denominator": 16281
+          },
+          {
+            "category": "OpenAI 推理模型",
+            "value": 5716,
+            "numerator": 5716,
+            "denominator": 16281
+          },
+          {
+            "category": "OpenAI 图像模型",
+            "value": 4395,
+            "numerator": 4395,
+            "denominator": 16281
+          },
+          {
+            "category": "Gemini Pro",
+            "value": 4221,
+            "numerator": 4221,
+            "denominator": 16281
+          },
+          {
+            "category": "DeepSeek R",
+            "value": 3848,
+            "numerator": 3848,
+            "denominator": 16281
+          },
+          {
+            "category": "Llama",
+            "value": 2941,
+            "numerator": 2941,
+            "denominator": 16281
+          },
+          {
+            "category": "DeepSeek V",
+            "value": 2363,
+            "numerator": 2363,
+            "denominator": 16281
+          },
+          {
+            "category": "Grok",
+            "value": 1839,
+            "numerator": 1839,
+            "denominator": 16281
+          }
+        ],
+        "axisXTitle": "模型选项",
+        "axisYTitle": "使用者（人）",
+        "title": "开发者用过的 AI 模型",
+        "annotations": [
+          {
+            "type": "topN",
+            "n": 3
+          }
+        ]
+      }
+    },
+    "datasetId": "developer-ai-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "AI-01",
+    "question": "这份问卷里，开发者用过最多的三个 AI 模型是什么？",
+    "themeId": "paper",
+    "layoutId": "paper"
+  },
+  "createdAt": "2026-11-28 00:53:47"
+}

@@ -1,0 +1,50 @@
+{
+  "id": 30,
+  "authorName": "不如怀念",
+  "content": {
+    "title": "AI 编程中最常见的困扰",
+    "insight": "当前AI使用者中，[18584人](metric_value)（[74.9%](metric_value)）认为[答案差一点才对](dimension_value)是最大困扰，其次是[调试反而更费时](metric_value)的[12043人](metric_value)。[对自己解题没信心](dimension_value)（[5744人](metric_value)）和[难理解生成的代码](dimension_value)（[4266人](metric_value)）占比更低。四项困扰可并存，数据来自Stack Overflow 2025全球自选问卷24,827名当前AI使用者子样本。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "答案差一点才对",
+            "value": 18584,
+            "numerator": 18584,
+            "denominator": 24827
+          },
+          {
+            "category": "调试反而更费时",
+            "value": 12043,
+            "numerator": 12043,
+            "denominator": 24827
+          },
+          {
+            "category": "对自己解题没信心",
+            "value": 5744,
+            "numerator": 5744,
+            "denominator": 24827
+          },
+          {
+            "category": "难理解生成的代码",
+            "value": 4266,
+            "numerator": 4266,
+            "denominator": 24827
+          }
+        ],
+        "title": "AI 编程中最常见的困扰",
+        "axisXTitle": "具体困扰",
+        "axisYTitle": "遇到该问题（人）"
+      }
+    },
+    "datasetId": "developer-ai-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "AI-07",
+    "question": "用 AI 写代码，最让人头疼的是什么？",
+    "themeId": "midnight",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 00:49:29"
+}

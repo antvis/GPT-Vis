@@ -1,0 +1,80 @@
+{
+  "id": 51,
+  "authorName": "leo",
+  "content": {
+    "title": "三种 AI 模型的共同用户",
+    "insight": "16,281名有效受访者中，[15,331人](metric_value)至少用过这三种模型中的一种。仅用过[GPT对话模型](dimension_value)、[Claude Sonnet](dimension_value)或[Gemini Flash](dimension_value)的分别为[5,492人](metric_value)、[911人](metric_value)和[608人](metric_value)。GPT用户中，[59.1%](metric_value)也用过另外至少一种模型。三种都用过的有[2,659人](metric_value)（16.3%），三种都未用过的有950人（5.8%）。数据来自2025年Stack Overflow自选问卷。",
+    "visualization": {
+      "chartType": "venn",
+      "config": {
+        "type": "venn",
+        "data": [
+          {
+            "category": "A",
+            "value": 13424,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["A"],
+            "label": "GPT 对话模型"
+          },
+          {
+            "category": "B",
+            "value": 7063,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["B"],
+            "label": "Claude Sonnet"
+          },
+          {
+            "category": "C",
+            "value": 5823,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["C"],
+            "label": "Gemini Flash"
+          },
+          {
+            "category": "AB",
+            "value": 5764,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["A", "B"],
+            "label": "AB"
+          },
+          {
+            "category": "AC",
+            "value": 4827,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["A", "C"],
+            "label": "AC"
+          },
+          {
+            "category": "BC",
+            "value": 3047,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["B", "C"],
+            "label": "BC"
+          },
+          {
+            "category": "ABC",
+            "value": 2659,
+            "universe": 16281,
+            "outside": 950,
+            "sets": ["A", "B", "C"],
+            "label": "ABC"
+          }
+        ],
+        "title": "三种 AI 模型的共同用户"
+      }
+    },
+    "datasetId": "developer-ai-2025",
+    "sourceLabel": "Stack Overflow Developer Survey 2025 · Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0",
+    "questionId": "AI-02",
+    "question": "GPT、Claude Sonnet、Gemini Flash，有多少人都用过？",
+    "themeId": "pop",
+    "layoutId": "candy-pop"
+  },
+  "createdAt": "2026-11-28 02:35:53"
+}

@@ -1,0 +1,78 @@
+{
+  "id": 52,
+  "authorName": "最佳影片",
+  "content": {
+    "title": "不止一次的最佳影片导演",
+    "insight": "威廉·惠勒是唯一执导过[3部](metric_value)最佳影片的导演，其余[12位](metric_value)导演各执导[2部](metric_value)。[威廉·惠勒](dimension_value)数量领先，但样本仅含[98部](metric_value)奥斯卡最佳影片（2026-11-23获取），未覆盖全部获奖史；多导演影片每位均独立计数，可能高估个人贡献。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "威廉·惠勒",
+            "value": 3
+          },
+          {
+            "category": "伊利亚·卡赞",
+            "value": 2
+          },
+          {
+            "category": "克林特·伊斯特伍德",
+            "value": 2
+          },
+          {
+            "category": "喬治·丘克",
+            "value": 2
+          },
+          {
+            "category": "大卫·利恩",
+            "value": 2
+          },
+          {
+            "category": "弗朗西斯·福特·科波拉",
+            "value": 2
+          },
+          {
+            "category": "弗蘭克·洛伊德",
+            "value": 2
+          },
+          {
+            "category": "弗雷德·金尼曼",
+            "value": 2
+          },
+          {
+            "category": "文森特·明内利",
+            "value": 2
+          },
+          {
+            "category": "比利·怀尔德",
+            "value": 2
+          },
+          {
+            "category": "法蘭克·卡普拉",
+            "value": 2
+          },
+          {
+            "category": "米洛斯·福曼",
+            "value": 2
+          },
+          {
+            "category": "罗伯特·怀斯",
+            "value": 2
+          }
+        ],
+        "title": "不止一次的最佳影片导演",
+        "axisXTitle": "导演",
+        "axisYTitle": "样本影片数（部）"
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-07",
+    "question": "哪些导演，拍过不止一部最佳影片？",
+    "themeId": "gpt-vis",
+    "layoutId": "pop"
+  },
+  "createdAt": "2026-11-28 02:41:22"
+}

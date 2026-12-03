@@ -29,7 +29,7 @@ export default function VersionSwitcher() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:text-[#691eff] transition-colors rounded-md hover:bg-gray-50"
+        className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-on-surface-variant transition-colors hover:bg-primary-container hover:text-primary"
         aria-label={t('Switch version')}
         aria-expanded={isOpen}
       >
@@ -59,11 +59,11 @@ export default function VersionSwitcher() {
             disabled
           >
             <span className="text-gray-900 font-medium">v1.x</span>
-            <span className="text-xs text-[#691eff] font-medium">{t('Current')}</span>
+            <span className="text-xs font-medium text-primary">{t('Current')}</span>
           </button>
           <a
             href="https://gpt-vis-0.x-site.antv.vision/"
-            className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#691eff] transition-colors"
+            className="block px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-primary-container hover:text-primary"
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"

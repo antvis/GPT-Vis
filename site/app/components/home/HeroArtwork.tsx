@@ -2,13 +2,21 @@
 
 import { useTranslation } from '../I18nProvider';
 
-import { Code2, GitBranch, RotateCcw, Sparkles } from 'lucide-react';
+import { GitBranch, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import { useInView } from '../../lib/use-in-view';
 import { THEME_EXAMPLES } from '../../themes/examples';
 import styles from './hero-artwork.module.css';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const productPoints = [
+  { month: 'Jan', x: 36, y: 180 },
+  { month: 'Feb', x: 128, y: 145 },
+  { month: 'Mar', x: 222, y: 124 },
+  { month: 'Apr', x: 318, y: 81 },
+  { month: 'May', x: 414, y: 58 },
+  { month: 'Jun', x: 516, y: 22 },
+].map((point) => ({ ...point, value: Math.round(15 + ((200 - point.y) * 25) / 55) }));
+const aprilGain = productPoints[3].value - productPoints[2].value;
 
 export function HeroArtwork() {
   const t = useTranslation();
@@ -18,7 +26,7 @@ export function HeroArtwork() {
   const pointer = useRef<{
     bounds: DOMRect;
     scrollY: number;
-    layers: { element: HTMLElement | SVGElement; depth: number }[];
+    layers: { element: HTMLElement; depth: number }[];
   } | null>(null);
   const clip = useId();
 
@@ -35,9 +43,7 @@ export function HeroArtwork() {
       bounds: event.currentTarget.getBoundingClientRect(),
       scrollY: window.scrollY,
       layers: Array.from(
-        event.currentTarget.querySelectorAll<HTMLElement | SVGElement>(
-          `.${styles.paper}, .${styles.starSticker}, .${styles.handwritten}`,
-        ),
+        event.currentTarget.querySelectorAll<HTMLElement>(`.${styles.paper}`),
         (element) => ({
           element,
           depth: Number(getComputedStyle(element).getPropertyValue('--depth')),
@@ -86,22 +92,53 @@ export function HeroArtwork() {
           <svg className={styles.connectors} viewBox="0 0 1100 440" fill="none">
             <path
               d="M100 140C170 30 285 30 330 75M760 60C910 0 1010 35 1020 160M890 350C790 440 630 425 600 370"
-              stroke="#b9b0c9"
+              stroke="var(--site-accent-line)"
               strokeDasharray="4 6"
             />
-            <path d="M322 65L331 76L315 78M1008 151L1020 164L1029 149" stroke="#b9b0c9" />
+            <path
+              d="M322 65L331 76L315 78M1008 151L1020 164L1029 149"
+              stroke="var(--site-accent-line)"
+            />
           </svg>
-          <div className={styles.codeSlip}>
-            <div className={styles.paper}>
-              <div className={styles.slipTitle}>
-                <Code2 size={14} /> {t('a few simple lines')}{' '}
-              </div>
-              <pre>
-                <span>vis</span> line{'\n'}
-                <span>data</span>
-                {'\n'} - time Jan{'\n'} value 18{'\n'} - time Feb{'\n'} value 28
-              </pre>
-              <span className={styles.codeCursor} />
+          <div className={styles.sourceSheet}>
+            <div className={`${styles.paper} ${styles.photoPaper}`}>
+              <svg className={styles.paperAsset} viewBox="137 106 750 475">
+                <defs>
+                  <clipPath id={`${clip}-source`}>
+                    <path
+                      clipRule="evenodd"
+                      d="M139 108H885V580H139ZM157 195a8 8 0 1 0 16 0 8 8 0 1 0-16 0ZM157 489a8 8 0 1 0 16 0 8 8 0 1 0-16 0Z"
+                    />
+                  </clipPath>
+                </defs>
+                <image
+                  href="/home/source-sheet.png"
+                  width="1024"
+                  height="690"
+                  clipPath={`url(#${clip}-source)`}
+                />
+                <g className={styles.sourceInk}>
+                  <text x="202" y="168" className={styles.sourceTitle}>
+                    monthly.csv
+                  </text>
+                  <text x="220" y="237">
+                    {t('Month')}
+                  </text>
+                  <text x="536" y="237">
+                    {t('Product')}
+                  </text>
+                  {productPoints.slice(2).map(({ month, value }, index) => (
+                    <g
+                      key={month}
+                      className={month === 'Apr' ? styles.sourceFocus : undefined}
+                      transform={`translate(0 ${[305, 371, 432, 497][index]})`}
+                    >
+                      <text x="220">{t(month)}</text>
+                      <text x="536">{value}</text>
+                    </g>
+                  ))}
+                </g>
+              </svg>
             </div>
           </div>
           <div className={styles.mainPlot}>
@@ -148,14 +185,7 @@ export function HeroArtwork() {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  {[
-                    [36, 180],
-                    [128, 145],
-                    [222, 124],
-                    [318, 81],
-                    [414, 58],
-                    [516, 22],
-                  ].map(([x, y]) => (
+                  {productPoints.map(({ x, y }) => (
                     <circle
                       key={x}
                       cx={x}
@@ -167,15 +197,8 @@ export function HeroArtwork() {
                     />
                   ))}
                 </g>
-                {months.map((month, i) => (
-                  <text
-                    key={month}
-                    x={36 + i * 96}
-                    y="228"
-                    textAnchor="middle"
-                    fill="#817b8b"
-                    fontSize="10"
-                  >
+                {productPoints.map(({ month, x }) => (
+                  <text key={month} x={x} y="228" textAnchor="middle" fill="#817b8b" fontSize="10">
                     {t(month)}
                   </text>
                 ))}
@@ -233,7 +256,7 @@ export function HeroArtwork() {
           <div className={styles.donutSlip}>
             <div className={styles.paper}>
               <span className={styles.slipTitle}>{t('A little perspective')}</span>
-              <svg viewBox="0 0 210 210">
+              <svg className={styles.donutChart} viewBox="0 0 210 210">
                 <g fill="none" strokeWidth="28" transform="rotate(-90 105 105)">
                   <circle cx="105" cy="105" r="68" stroke="#f0edf5" />
                   <circle cx="105" cy="105" r="68" stroke="#7047eb" strokeDasharray="157 428" />
@@ -279,52 +302,49 @@ export function HeroArtwork() {
               <div className={styles.donutCaption}>
                 <span /> {t('Make every part count.')}{' '}
               </div>
-            </div>
-          </div>
-          <div className={styles.summarySlip}>
-            <div className={styles.paper}>
-              <span>{t('THE BIG PICTURE')}</span>
-              <p>
-                {t('Less noise.')} <br />
-                <strong>{t('More insight.')}</strong>
-              </p>
-              <svg width="72" height="24" viewBox="0 0 72 24">
-                <path
-                  d="M2 20L14 16L24 19L37 9L48 12L69 2"
-                  fill="none"
-                  stroke="#278160"
-                  strokeWidth="2"
+              <svg className={styles.indexTab} viewBox="126 135 389 44">
+                <defs>
+                  <clipPath id={`${clip}-tab`}>
+                    <path d="M136 137H513V177H136Q128 177 128 169V145Q128 137 136 137Z" />
+                  </clipPath>
+                </defs>
+                <image
+                  href="/home/index-tab.png"
+                  width="640"
+                  height="320"
+                  clipPath={`url(#${clip}-tab)`}
                 />
-                <path d="M59 2H69V12" fill="none" stroke="#278160" strokeWidth="2" />
               </svg>
             </div>
           </div>
-          <svg className={styles.starSticker} viewBox="0 0 100 100">
-            <path
-              d="M50 1L59 24L80 10L78 35L100 39L82 55L96 77L70 75L66 100L49 82L28 98L28 72L3 70L20 50L1 33L27 29L27 4L47 20Z"
-              fill="#c7eece"
-            />
-            <text x="50" y="47" textAnchor="middle" fontSize="12" fontWeight="600" fill="#245136">
-              {t('made for')}{' '}
-            </text>
-            <text
-              x="50"
-              y="63"
-              textAnchor="middle"
-              fontSize="14"
-              fontStyle="italic"
-              fontFamily="Georgia, serif"
-              fill="#245136"
-            >
-              {t('what’s next')}{' '}
-            </text>
-          </svg>
-          <span className={styles.handwritten}>{t('a new point of view ↗')}</span>
+          <div className={styles.proofNote}>
+            <div className={`${styles.paper} ${styles.photoPaper}`}>
+              <svg className={styles.paperAsset} viewBox="92 72 595 437">
+                <defs>
+                  <clipPath id={`${clip}-proof`}>
+                    <path d="M116 156L94 135L162 74L180 100H683V506H116Z" />
+                  </clipPath>
+                </defs>
+                <image
+                  href="/home/proof-note.png"
+                  width="800"
+                  height="609"
+                  clipPath={`url(#${clip}-proof)`}
+                />
+                <text className={styles.proofLabel} x="168" y="222">
+                  {t('Largest monthly gain')}
+                </text>
+                <text className={styles.proofFinding} x="168" y="330">
+                  {t('Apr')} <tspan>+{aprilGain}</tspan>
+                </text>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
       <figcaption className="sr-only">
         {t(
-          'An illustrated collage of a growing trend, a connected network, a ring chart, and a data summary.',
+          'A collage of source data, a rising product trend with its largest gain marked in April, a network, and a ring chart.',
         )}{' '}
       </figcaption>
       <button

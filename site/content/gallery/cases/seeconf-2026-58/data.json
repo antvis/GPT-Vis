@@ -1,0 +1,167 @@
+{
+  "id": 58,
+  "authorName": "stella",
+  "content": {
+    "title": "糖与总碳水，并排看",
+    "insight": "13份标注糖含量的饮品标签中，有[6份](metric_value)的标示糖含量与总碳水相等。以总碳水减去标示糖含量，[康师傅冰红茶（250 mL条目标签）](dimension_value)的差值最大，为[7.2 g/100 mL](metric_value)；[李子园甜牛奶饮品](dimension_value)其次，为[3.2 g/100 mL](metric_value)。这个差值不能用来判断添加糖含量。数据为2026-11-23的标签样本。",
+    "visualization": {
+      "chartType": "column",
+      "config": {
+        "type": "column",
+        "data": [
+          {
+            "category": "六个核桃（标签样本一）",
+            "group": "总碳水",
+            "value": 3.6
+          },
+          {
+            "category": "六个核桃（标签样本一）",
+            "group": "糖",
+            "value": 3.6
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "group": "总碳水",
+            "value": 3.7
+          },
+          {
+            "category": "六个核桃（标签样本二）",
+            "group": "糖",
+            "value": 3.7
+          },
+          {
+            "category": "加多宝凉茶",
+            "group": "总碳水",
+            "value": 8.5
+          },
+          {
+            "category": "加多宝凉茶",
+            "group": "糖",
+            "value": 8.5
+          },
+          {
+            "category": "可口可乐零度",
+            "group": "总碳水",
+            "value": 0
+          },
+          {
+            "category": "可口可乐零度",
+            "group": "糖",
+            "value": 0
+          },
+          {
+            "category": "奈雪青提香乌龙茶",
+            "group": "总碳水",
+            "value": 7.8
+          },
+          {
+            "category": "奈雪青提香乌龙茶",
+            "group": "糖",
+            "value": 4.8
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "group": "总碳水",
+            "value": 14
+          },
+          {
+            "category": "娃哈哈AD钙奶（标签样本二）",
+            "group": "糖",
+            "value": 13
+          },
+          {
+            "category": "康师傅冰红茶（250ml条目标签）",
+            "group": "总碳水",
+            "value": 9.7
+          },
+          {
+            "category": "康师傅冰红茶（250ml条目标签）",
+            "group": "糖",
+            "value": 2.5
+          },
+          {
+            "category": "康师傅冰红茶（500ml条目标签）",
+            "group": "总碳水",
+            "value": 9.2
+          },
+          {
+            "category": "康师傅冰红茶（500ml条目标签）",
+            "group": "糖",
+            "value": 9
+          },
+          {
+            "category": "怡宝菊花茶",
+            "group": "总碳水",
+            "value": 4.6
+          },
+          {
+            "category": "怡宝菊花茶",
+            "group": "糖",
+            "value": 4.3
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "group": "总碳水",
+            "value": 10
+          },
+          {
+            "category": "旺仔奶类饮品",
+            "group": "糖",
+            "value": 9.6
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "group": "总碳水",
+            "value": 4.9
+          },
+          {
+            "category": "李子园甜牛奶饮品",
+            "group": "糖",
+            "value": 1.7
+          },
+          {
+            "category": "美汁源果粒橙",
+            "group": "总碳水",
+            "value": 9.4
+          },
+          {
+            "category": "美汁源果粒橙",
+            "group": "糖",
+            "value": 9.4
+          },
+          {
+            "category": "脉动维生素饮料",
+            "group": "总碳水",
+            "value": 4.8
+          },
+          {
+            "category": "脉动维生素饮料",
+            "group": "糖",
+            "value": 4.8
+          }
+        ],
+        "title": "糖与总碳水，并排看",
+        "axisXTitle": "标签产品",
+        "axisYTitle": "含量（克/100ml）",
+        "group": true,
+        "stack": false,
+        "annotations": [
+          {
+            "type": "group",
+            "data": {
+              "group": "糖"
+            },
+            "label": "糖含量"
+          }
+        ]
+      }
+    },
+    "datasetId": "china-market-drinks",
+    "sourceLabel": "Open Food Facts 及其贡献者 · 标签整理：Sive · ODbL / DbCL",
+    "questionId": "DRINK-06",
+    "question": "标了糖的这些饮品，糖含量和总碳水相差多少？",
+    "themeId": "candy-pop",
+    "layoutId": "mono-signal"
+  },
+  "createdAt": "2026-11-28 03:45:10"
+}

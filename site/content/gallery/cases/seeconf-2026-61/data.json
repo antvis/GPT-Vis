@@ -1,0 +1,33 @@
+{
+  "id": 61,
+  "authorName": "甜荔枝",
+  "content": {
+    "title": "样本景点的免费与收费",
+    "insight": "本题样本中景点共2443条。按is_free标记严格划分，[62条](metric_value)[免费](dimension_value)、[2381条](metric_value)[收费](dimension_value)，收费景点占绝对多数。免费样本极小，不足总数3%。数据来源为Kaggle同名数据集的data.xlsx历史记录，含3A至5A及未评级景点，非全国普查或当前门票价格。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "免费",
+            "value": 62
+          },
+          {
+            "category": "收费",
+            "value": 2381
+          }
+        ],
+        "title": "样本景点的免费与收费",
+        "innerRadius": 0.62
+      }
+    },
+    "datasetId": "tourism-attractions",
+    "sourceLabel": "旅游景点样本 · Kaggle tour123",
+    "questionId": "TOUR-06",
+    "question": "这份数据里的景点，免费和收费各占多少？",
+    "themeId": "pop",
+    "layoutId": "product"
+  },
+  "createdAt": "2026-11-28 03:54:35"
+}

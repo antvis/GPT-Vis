@@ -1,0 +1,45 @@
+{
+  "id": 41,
+  "authorName": "Brother",
+  "content": {
+    "title": "五部影片与其余样本",
+    "insight": "票房前五的影片合计[4020268210美元](metric_value)，在全部27部样本中占比约45.8%，与[其余22部](dimension_value)的[4764892833美元](metric_value)接近对半。分母[8785161043美元](metric_name)为全部样本票房之和，统计日不同或未注明，金额为名义美元未校正通胀。",
+    "visualization": {
+      "chartType": "pie",
+      "config": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "其余样本",
+            "value": 4764892833,
+            "numerator": 4764892833,
+            "denominator": 8785161043
+          },
+          {
+            "category": "前五部",
+            "value": 4020268210,
+            "numerator": 4020268210,
+            "denominator": 8785161043
+          }
+        ],
+        "title": "五部影片与其余样本",
+        "innerRadius": 0.62,
+        "annotations": [
+          {
+            "type": "contribution",
+            "data": {
+              "category": "前五部"
+            }
+          }
+        ]
+      }
+    },
+    "datasetId": "chinese-film-gross",
+    "sourceLabel": "Wikidata · 所选华语电影全球美元票房 · CC0",
+    "questionId": "FILM-05",
+    "question": "票房前五的影片，合起来占了这批样本多少？",
+    "themeId": "gpt-vis",
+    "layoutId": "bauhaus"
+  },
+  "createdAt": "2026-11-28 01:23:32"
+}

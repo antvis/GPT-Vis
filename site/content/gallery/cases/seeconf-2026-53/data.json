@@ -1,0 +1,87 @@
+{
+  "id": 53,
+  "authorName": "Kex",
+  "content": {
+    "title": "最佳影片的制作足迹",
+    "insight": "[美国](dimension_value)以[87部](metric_value)遥遥领先，占本次[98部](metric_value)奥斯卡最佳影片样本的主导地位；[英国](dimension_value)以[17部](metric_value)次之。其余13个地区均不超过4部，[法国](dimension_value)为[4部](dimension_value)，[意大利](dimension_value)为[3部](metric_value)，[中国香港、加拿大、德国](dimension_value)各[2部](metric_value)，另有[9地](metric_value)仅[各1部](metric_value)。合拍机制使总计[125条](metric_value)关联超过实际片数。",
+    "visualization": {
+      "chartType": "bar",
+      "config": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "美国",
+            "value": 87
+          },
+          {
+            "category": "英国",
+            "value": 17
+          },
+          {
+            "category": "法国",
+            "value": 4
+          },
+          {
+            "category": "意大利",
+            "value": 3
+          },
+          {
+            "category": "中国香港",
+            "value": 2
+          },
+          {
+            "category": "加拿大",
+            "value": 2
+          },
+          {
+            "category": "德国",
+            "value": 2
+          },
+          {
+            "category": "中华人民共和国",
+            "value": 1
+          },
+          {
+            "category": "印度",
+            "value": 1
+          },
+          {
+            "category": "墨西哥",
+            "value": 1
+          },
+          {
+            "category": "大韩民国",
+            "value": 1
+          },
+          {
+            "category": "新西兰",
+            "value": 1
+          },
+          {
+            "category": "比利时",
+            "value": 1
+          },
+          {
+            "category": "澳大利亚",
+            "value": 1
+          },
+          {
+            "category": "菲律宾",
+            "value": 1
+          }
+        ],
+        "title": "最佳影片的制作足迹",
+        "axisXTitle": "制作国家或地区",
+        "axisYTitle": "参与制作的样本影片数（部）",
+        "stack": false
+      }
+    },
+    "datasetId": "wikidata-best-picture",
+    "sourceLabel": "Wikidata · 奥斯卡最佳影片样本 · CC0",
+    "questionId": "MOVIE-11",
+    "question": "这些最佳影片里，哪些国家或地区参与制作最多？",
+    "themeId": "pop",
+    "layoutId": "gpt-vis"
+  },
+  "createdAt": "2026-11-28 02:53:50"
+}
