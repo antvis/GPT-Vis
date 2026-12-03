@@ -297,6 +297,8 @@
   display: flex;
   flex: none;
   align-items: center;
+  justify-content: flex-end;
+  text-align: right;
   min-width: 0;
   max-width: 48%;
   padding: 6px 14px;
@@ -309,6 +311,9 @@
     color-mix(in srgb, var(--artwork-secondary) 7%, var(--artwork-background))
   );
   color: var(--artwork-ink);
+}
+.seeconf-artwork .artwork-creator > span {
+  flex: none;
 }
 .seeconf-artwork .artwork-creator-name {
   display: block;

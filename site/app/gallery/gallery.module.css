@@ -586,6 +586,7 @@
 }
 .previewAuthor {
   margin: 18px 0 24px;
+  text-align: right;
 }
 .previewDescription:focus-visible {
   outline: 2px solid var(--primary);
@@ -701,12 +702,10 @@
   line-height: 1.8;
 }
 .author {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: 12px;
   margin-top: 18px;
   overflow-wrap: anywhere;
+  text-align: right;
 }
 .cardPreview {
   position: relative;
@@ -796,7 +795,12 @@
   color: var(--site-muted);
   font-size: 12px;
 }
-.detailByline > a:first-child {
+.detailCreator {
+  margin-inline-start: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.detailCreator > a {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;

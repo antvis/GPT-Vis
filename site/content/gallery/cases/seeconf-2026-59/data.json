@@ -1,6 +1,6 @@
 {
   "id": 59,
-  "authorName": "q",
+  "authorName": "佚名",
   "content": {
     "title": "500元以内景点报价与评分",
     "insight": "在返回的[300条](metric_value)样本中，报价[100元](metric_value)以内且评分至少[4.5分](metric_value)的景点共[14处](metric_value)，遍及云南、内蒙古、四川、吉林、天津、宁夏、安徽、山东等地。其中云南占[5处](metric_value)最多，包含[0.4元](metric_value)的[大理古城](dimension_value)；四川[成都武侯祠](dimension_value)仅[6元](metric_value)且[4.5分](metric_value)，内蒙古[成吉思汗陵](dimension_value)[0.8元](metric_value)可达[5分](metric_value)。这些低价高分样本多位于西部和东北地区，东部沿海及大城市同类样本较少。",

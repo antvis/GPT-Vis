@@ -197,7 +197,9 @@ export function ExhibitionWall({ entries }: { entries: GalleryEntry[] }) {
                           </div>
                           <span className={styles.wallLabel}>
                             <span title={entry.title}>{entry.title}</span>
-                            <span title={entry.author.name}>{entry.author.name}</span>
+                            <span title={entry.author.name}>
+                              {t('Created by {author}', { author: entry.author.name })}
+                            </span>
                           </span>
                         </button>
                       ))}
@@ -282,7 +284,9 @@ export function ExhibitionWall({ entries }: { entries: GalleryEntry[] }) {
                         {selected.entry.description}
                       </p>
                     </Dialog.Description>
-                    <p className={styles.previewAuthor}>{selected.entry.author.name}</p>
+                    <p className={styles.previewAuthor}>
+                      {t('Created by {author}', { author: selected.entry.author.name })}
+                    </p>
                     <Link href={selected.entry.href} className="site-button site-button-primary">
                       {t('View full work')}
                       <ArrowUpRight size={16} aria-hidden="true" />

@@ -210,7 +210,8 @@ export function ArtworkCard({
             )}
           </p>
           <div className="artwork-creator">
-            <strong className="artwork-creator-name">{signature || '你的名字'}</strong>
+            <span>创作者：</span>
+            <strong className="artwork-creator-name">{signature}</strong>
           </div>
         </div>
       </div>

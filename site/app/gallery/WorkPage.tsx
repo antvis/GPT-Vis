@@ -36,6 +36,7 @@ export default async function Content({ slug, locale }: { slug: string; locale: 
   const { default: Work } = await galleryLoaders[slug]();
   const collections = galleryCollections.filter((item) => item.cases.includes(slug));
   const t = getTranslator(locale);
+  const creator = t('Created by {author}', { author: entry.author.name });
   const origin = 'https://gpt-vis.antv.vision';
   const structuredData = {
     '@context': 'https://schema.org',
@@ -89,15 +90,13 @@ export default async function Content({ slug, locale }: { slug: string; locale: 
           {entry.description}
         </p>
         <div className={styles.detailByline}>
-          {entry.author.url ? (
-            <a href={entry.author.url}>{t('Created by {author}', { author: entry.author.name })}</a>
-          ) : (
-            <span>{t('Created by {author}', { author: entry.author.name })}</span>
-          )}
           <a href={caseSourceHref(slug)} className="site-button site-button-secondary">
             <Code2 size={14} aria-hidden="true" />
             {t('View source')}
           </a>
+          <span className={styles.detailCreator}>
+            {entry.author.url ? <a href={entry.author.url}>{creator}</a> : creator}
+          </span>
         </div>
       </header>
       <div className={styles.workContent} data-gallery-work={slug}>

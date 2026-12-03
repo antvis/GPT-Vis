@@ -90,7 +90,9 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
                         <Link href={entry.href}>{entry.title}</Link>
                       </h3>
                       <p className={styles.cardInsight}>{entry.description}</p>
-                      <p className={styles.author}>{entry.author.name}</p>
+                      <p className={styles.author}>
+                        {t('Created by {author}', { author: entry.author.name })}
+                      </p>
                     </div>
                   </article>
                 </li>
@@ -137,7 +139,7 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
               {entries.slice(batchSize).map((entry) => (
                 <li key={entry.slug}>
                   <Link href={entry.href}>
-                    {entry.title} · {entry.author.name}
+                    {entry.title} · {t('Created by {author}', { author: entry.author.name })}
                   </Link>
                 </li>
               ))}
