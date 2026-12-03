@@ -414,10 +414,26 @@
 .wallTracks[data-paused='true'] .wallTrack {
   animation-play-state: paused;
 }
-.flowWall[data-compact='true'] .wallTrack {
+.flowWall[data-keyboard='true'] .wallViewport {
+  inset-inline: 0;
+  overflow: clip;
+  mask-image: none;
+}
+.flowWall[data-keyboard='true'] .wallTracks {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+.flowWall[data-keyboard='true'] .wallRow {
+  overflow-x: auto;
+  padding-inline: 8px;
+  scroll-padding-inline: 8px;
+}
+.flowWall:is([data-compact='true'], [data-keyboard='true']) .wallTrack {
   animation: none;
 }
-.flowWall[data-compact='true'] .wallSet[aria-hidden='true'] {
+.flowWall:is([data-compact='true'], [data-keyboard='true']) .wallSet[aria-hidden='true'] {
   display: none;
 }
 .wallSet {

@@ -131,7 +131,8 @@ try {
     const errors = [];
     const onError = (error) => errors.push(error.message);
     page.on('pageerror', onError);
-    const response = await page.goto(origin + '/zh' + entry.href, {
+    const prefix = entry.locale === 'en' ? '' : '/zh';
+    const response = await page.goto(origin + prefix + entry.href, {
       waitUntil: 'load',
       timeout: 120000,
     });

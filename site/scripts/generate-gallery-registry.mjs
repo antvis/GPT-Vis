@@ -11,6 +11,7 @@ try {
   if (error.code !== 'ENOENT') throw error;
 }
 for (const entry of entries) {
+  if (!Object.hasOwn(thumbnails, entry.slug)) continue;
   const thumbnail = thumbnails[entry.slug];
   if (thumbnail && existsSync(join(site, 'public', thumbnail.src)))
     entry.thumbnail = { src: thumbnail.src, width: thumbnail.width, height: thumbnail.height };

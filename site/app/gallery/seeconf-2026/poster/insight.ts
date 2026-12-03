@@ -1,5 +1,11 @@
 const annotation =
-  /\[([^[\]\r\n]+)\]\((metric_value|metric_name|dimension_value|(?:delta_value|ratio_value),\s*assessment=(?:positive|negative))\)/g;
+  /\[([^[\]\r\n]+)\]\((metric_value|metric_name|dim_value|dimension_value|(?:delta_value|ratio_value),\s*assessment=(?:positive|negative))\)/g;
+
+export function normalizeSeeconfInsight(syntax: string): string {
+  return syntax.replace(annotation, (match, value: string, type: string) =>
+    type === 'dimension_value' ? `[${value}](dim_value)` : match,
+  );
+}
 
 export function seeconfInsightText(syntax: string): string {
   return syntax.replace(annotation, (_match, value: string, type: string) => {

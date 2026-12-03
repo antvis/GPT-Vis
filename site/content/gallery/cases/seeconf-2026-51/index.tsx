@@ -5,7 +5,7 @@ import work from './data.json';
 export const metadata = {
   title: '三种 AI 模型的共同用户',
   description:
-    '在16,281名有效受访者中，9,508人至少用过这三种模型之一。仅用过GPT对话模型的有7,660人（占比47.0%），仅用过Claude Sonnet的有396人，仅用过Gemini Flash的有2人。三者都用过2,659人（16.3%），意味着约四成GPT用户同时接触过Sonnet或Flash。完全未用此三者的950人占5.8%，显示主流模型高度集中。2025年Stack Overflow全球自选数据。',
+    '16,281名有效受访者中，15,331人至少用过这三种模型中的一种。仅用过GPT对话模型、Claude Sonnet或Gemini Flash的分别为5,492人、911人和608人。GPT用户中，59.1%也用过另外至少一种模型。三种都用过的有2,659人（16.3%），三种都未用过的有950人（5.8%）。数据来自2025年Stack Overflow自选问卷。',
   author: {
     name: 'leo',
   },

@@ -46,6 +46,7 @@ export function ArtworkStage({
     <div
       ref={viewportRef}
       className="seeconf-artwork relative w-full overflow-hidden"
+      lang="zh"
       style={size.scale ? { height: size.height } : { minHeight: 180 }}
     >
       <div

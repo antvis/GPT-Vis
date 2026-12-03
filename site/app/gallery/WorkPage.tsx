@@ -77,11 +77,17 @@ export default async function Content({ slug, locale }: { slug: string; locale: 
             <span aria-hidden="true">/</span>
           </>
         )}
-        <span aria-current="page">{entry.title}</span>
+        <span aria-current="page" lang={contentLocale}>
+          {entry.title}
+        </span>
       </nav>
       <header className={`${styles.detailHeader} site-paper-heading`}>
-        <h1 className="site-page-title">{entry.title}</h1>
-        <p className={styles.detailDescription}>{entry.description}</p>
+        <h1 className="site-page-title" lang={contentLocale}>
+          {entry.title}
+        </h1>
+        <p className={styles.detailDescription} lang={contentLocale}>
+          {entry.description}
+        </p>
         <div className={styles.detailByline}>
           {entry.author.url ? (
             <a href={entry.author.url}>{t('Created by {author}', { author: entry.author.name })}</a>

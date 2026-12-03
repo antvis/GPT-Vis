@@ -3,7 +3,7 @@
   "authorName": "朱重八",
   "content": {
     "title": "八个省级地区的景点样本分布",
-    "insight": "天津[75条](metric_value)和重庆[76条](metric_value)景点记录数居首，但各自仅一地级标签；宁夏[49条](metric_value)集中于银川，其余分散。云南、四川、广东、内蒙古、安徽五省呈现多中心分布，成都[32条](metric_value)、广州[22条](metric_value)为省会最高，黄山[19条](metric_value)为地级市最高。内蒙古“其他地区”[24条](metric_value)占比最高，反映次级地名多元。本次样本为Kaggle 2443条历史记录中的[606条](metric_value)，非全国普查，不含当前评分、门票信息。",
+    "insight": "图中八个省级地区共[606条](metric_value)记录。[广东](dimension_value)最多（[79条](metric_value)），[重庆](dimension_value)和[内蒙古](dimension_value)各76条，其余五个地区各75条。天津和重庆的记录各集中在一个下级标签；[银川](dimension_value)占宁夏75条中的[49条](metric_value)，[成都](dimension_value)占四川75条中的[32条](metric_value)（42.7%）。这些是Kaggle历史样本，不代表全国普查。",
     "visualization": {
       "chartType": "treemap",
       "config": {

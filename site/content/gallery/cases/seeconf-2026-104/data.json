@@ -3,7 +3,7 @@
   "authorName": "yyds",
   "content": {
     "title": "八个省级地区的景点样本分布",
-    "insight": "景点记录最多的八个省级地区为天津、重庆、宁夏、四川、广东、云南、内蒙古、安徽。其中[天津](dimension_value)和[重庆](dimension_value)各仅有一组下级标签，记录数分别为[75条](metric_value)和[76条](metric_value)，实际为直辖市整体统计；宁夏[银川](dimension_value)占该省[49条](metric_value)中的绝大部分。四川[成都](dimension_value)以[32条](metric_value)居八省下级标签之首，而内蒙古、安徽的\"其他地区\"占比最高，显示景点分布较分散。",
+    "insight": "图中八个省级地区里，[广东](dimension_value)以[79条](metric_value)居首，[重庆](dimension_value)和[内蒙古](dimension_value)各76条，其余五个地区各75条。天津和重庆的记录各集中在一个下级标签。宁夏75条记录中，[银川](dimension_value)有[49条](metric_value)；四川75条中，[成都](dimension_value)以[32条](metric_value)居省内首位，少于银川。",
     "visualization": {
       "chartType": "treemap",
       "config": {

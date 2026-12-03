@@ -19,7 +19,7 @@ export function SeeConfArtwork({ work, locale = 'en' }: GalleryProps & { work: W
           {content.question && (
             <section>
               <h2>{t('The question')}</h2>
-              <p>{content.question}</p>
+              <p lang="zh">{content.question}</p>
             </section>
           )}
           <section>

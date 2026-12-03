@@ -3,7 +3,7 @@
   "authorName": "最佳影片",
   "content": {
     "title": "年代与片长的关系",
-    "insight": "84部有效片长样本的中位数为[128.5分钟](metric_value)。片长较长的最佳影片主要分布在[1939至1962年](dimension_value)及[1990年代](dimension_value)，如[238分钟](metric_value)的《乱世佳人》(1939)、[222分钟](metric_value)的《宾虚》(1959)、[216分钟](metric_value)的《阿拉伯的劳伦斯》(1962)；2000年后仅[195分钟](metric_value)的《辛德勒的名单》(1993)、[194分钟](metric_value)的《泰坦尼克号》(1997)等少数超过[180分钟](metric_value)。近年片长趋于集中，[2023年](dimension_value)《奥本海默》[180.15分钟](metric_value)为近年较长者。",
+    "insight": "84部影片的片长中位数为[128.5分钟](metric_value)。较长的影片包括《乱世佳人》（1939年，[238分钟](metric_value)）、《宾虚》（1959年，222分钟）和《阿拉伯的劳伦斯》（1962年，216分钟）。[1990年代](dimension_value)有《辛德勒的名单》（1993年，195分钟）和《泰坦尼克号》（1997年，194分钟）。2000年后，样本中只有[《奥本海默》](dimension_value)（2023年，[180.15分钟](metric_value)）超过180分钟。",
     "visualization": {
       "chartType": "scatter",
       "config": {

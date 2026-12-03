@@ -3,7 +3,7 @@
   "authorName": "stella",
   "content": {
     "title": "糖与总碳水，并排看",
-    "insight": "标糖的13份饮品中，[糖](metric_name)与[总碳水](metric_name)的差值范围从[0](metric_value)到[7.2g/100ml](metric_value)不等。两者完全相等的有7份（如[可口可乐零度](dimension_value)、[脉动维生素饮料](dimension_value)），差值最大的是[李子园甜牛奶饮品](dimension_value)（[4.9](metric_value) vs [1.7g/100ml](metric_value)），其次是[康师傅冰红茶（250ml条目标签）](dimension_value)（[9.7](metric_value) vs [2.5g/100ml](metric_value)）。差值反映配方中添加糖以外的其他碳水化合物（如淀粉、膳食纤维等）含量差异，2026-11-23样本数据。",
+    "insight": "13份标注糖含量的饮品标签中，有[6份](metric_value)的标示糖含量与总碳水相等。以总碳水减去标示糖含量，[康师傅冰红茶（250 mL条目标签）](dimension_value)的差值最大，为[7.2 g/100 mL](metric_value)；[李子园甜牛奶饮品](dimension_value)其次，为[3.2 g/100 mL](metric_value)。这个差值不能用来判断添加糖含量。数据为2026-11-23的标签样本。",
     "visualization": {
       "chartType": "column",
       "config": {

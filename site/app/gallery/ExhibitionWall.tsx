@@ -83,14 +83,21 @@ export function ExhibitionWall({ entries }: { entries: GalleryEntry[] }) {
   const { ref, inView } = useInView<HTMLDivElement>({ once: false, threshold: 0.05 });
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState<Element>();
   const [selected, setSelected] = useState<Selection>();
   const [previewOpen, setPreviewOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const split = Math.ceil(entries.length / 2);
   const rows = [entries.slice(0, split), entries.slice(split)].filter((row) => row.length);
-  const stopped = paused || hovered || focused || !!selected || !visible || !inView || !!reduced;
+  const stopped =
+    paused || hovered || !!keyboardFocus || !!selected || !visible || !inView || !!reduced;
   const transition = { duration: reduced ? 0 : 0.2, ease: 'easeOut' as const };
+
+  useLayoutEffect(() => {
+    if (keyboardFocus?.hasAttribute('data-wall-card')) {
+      keyboardFocus.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+    }
+  }, [keyboardFocus]);
 
   function open(entry: GalleryEntry, button: HTMLButtonElement, triggerId: string) {
     const paper = button.querySelector<HTMLElement>('[data-wall-paper]')!;
@@ -142,17 +149,18 @@ export function ExhibitionWall({ entries }: { entries: GalleryEntry[] }) {
         ref={ref}
         className={styles.flowWall}
         data-compact={entries.length < 4}
+        data-keyboard={!!keyboardFocus}
         aria-label={t('Featured artworks')}
         onPointerEnter={(event) => {
-          if (event.pointerType === 'mouse') {
-            setHovered(true);
-            setFocused(false);
-          }
+          if (event.pointerType === 'mouse') setHovered(true);
         }}
         onPointerLeave={() => setHovered(false)}
-        onFocusCapture={(event) => setFocused(event.target.matches(':focus-visible'))}
+        onFocusCapture={(event) =>
+          setKeyboardFocus(event.target.matches(':focus-visible') ? event.target : undefined)
+        }
         onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+          if (!selected && !event.currentTarget.contains(event.relatedTarget))
+            setKeyboardFocus(undefined);
         }}
       >
         <div className={styles.wallViewport}>

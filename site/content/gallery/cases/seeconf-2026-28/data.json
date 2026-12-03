@@ -3,7 +3,7 @@
   "authorName": "interstellar",
   "content": {
     "title": "饮品标签里的碳水分布",
-    "insight": "21份饮品标签的每100毫升碳水分布于[0](metric_value)至[14](metric_value)克。多数样本集中在[3.2](metric_value)至[9.7](metric_value)克区间，其中[7.8](metric_value)克出现两次为唯一并列值，仅1份标签显示零碳水，最高值[14](metric_value)克为椰树牌椰汁。数据来源于2026-11-23获取的Open Food Facts及Sive人工核对标签，不代表品牌全线或当前所有配方。",
+    "insight": "21份饮品标签的每100毫升碳水为[0](metric_value)至[14](metric_value)克，多数落在[3.2](metric_value)至[9.7](metric_value)克之间。[娃哈哈AD钙奶（标签样本二）](dimension_value)的碳水最高，为[14克](metric_value)；仅1份标签标为零碳水。[7.8克](metric_value)出现两次，其余数值各出现一次。标签于2026-11-23取自Open Food Facts并经Sive人工核对，不代表品牌全部产品或当前配方。",
     "visualization": {
       "chartType": "histogram",
       "config": {

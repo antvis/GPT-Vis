@@ -3,7 +3,7 @@
   "authorName": "nocte",
   "content": {
     "title": "开源世界的账号版图",
-    "insight": "2026年二季度，GitHub开发者账号存量前三大地区为[美国](dimension_value)（[3506.42万](metric_value)）、[印度](dimension_value)（[2901.34万](metric_value)）和[中国大陆](dimension_value)（[1181.17万](metric_value)）。前两名合计超6400万，占前十总量的六成以上；[德国](dimension_value)与[印度尼西亚](dimension_value)账号数接近（约575万），存在排名并列可能。本数据为季度末存量快照，不跨期累加。",
+    "insight": "2026年二季度，GitHub开发者账号存量前三名是[美国](dimension_value)（[3506.42万](metric_value)）、[印度](dimension_value)（[2901.34万](metric_value)）和[中国大陆](dimension_value)（[1181.17万](metric_value)）。美国和印度合计超过6400万，占图中前十地区总量的[54.3%](metric_value)。[印度尼西亚](dimension_value)比[德国](dimension_value)多[3,145个](metric_value)账号，分列第七和第八。数据为季度末存量，不跨期累加。",
     "visualization": {
       "chartType": "bar",
       "config": {

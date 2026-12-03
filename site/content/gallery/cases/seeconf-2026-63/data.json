@@ -3,7 +3,7 @@
   "authorName": "Z微",
   "content": {
     "title": "中国大陆 GitHub 账号的年度净增",
-    "insight": "2020年二季度，中国大陆 GitHub 账号存量为[628.1702万](metric_value)。此后六年间，年度同比净增波动变化：2020→2021年净增最高达[114.3201万](metric_value)，2023→2024年最低为[71.8537万](metric_value)，2025→2026年回升至[120.3519万](metric_value)。2026年二季度存量累计至[1181.1657万](metric_value)，[类别名](dimension_value)覆盖完整的存量时点与年度净增，单位均为万。",
+    "insight": "中国大陆GitHub账号从2020年二季度的[628.1702万](metric_value)增至2026年二季度的[1181.1657万](metric_value)。这六个同比区间中，[2025–2026年](dimension_value)的净增最多，为[120.3519万](metric_value)；2020–2021年净增114.3201万，次之。2023–2024年净增71.8537万，是六个区间中最少的。",
     "visualization": {
       "chartType": "waterfall",
       "config": {

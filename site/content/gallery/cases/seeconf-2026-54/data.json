@@ -3,7 +3,7 @@
   "authorName": "升姜",
   "content": {
     "title": "开源世界的账号版图",
-    "insight": "2026年二季度，GitHub开发者账号最多的地区是[美国](dimension_value)，拥有[3506.4239万](metric_value)账号，其次为[印度](dimension_value)的[2901.3416万](metric_value)和[中国大陆](dimension_value)的[1181.1657万](metric_value)。前两名合计超过6400万账号，占前十总量的近63%；欧洲主要国家[英国](dimension_value)、[德国](dimension_value)、[法国](dimension_value)均入围，但账号数不足美国的六分之一。样本范围为已公开地区，含不活跃账号，CN/HK/TW分别列示不代表国籍。",
+    "insight": "2026年二季度，GitHub开发者账号最多的三个地区是[美国](dimension_value)（[3506.42万](metric_value)）、[印度](dimension_value)（[2901.34万](metric_value)）和[中国大陆](dimension_value)（[1181.17万](metric_value)）。美国和印度占图中前十地区总量的[54.3%](metric_value)。欧洲入围的三个国家中，[英国](dimension_value)的账号数略高于美国的六分之一，[德国](dimension_value)和[法国](dimension_value)则低于六分之一。数据涵盖已公开地区的账号，含不活跃账号，不代表用户国籍。",
     "visualization": {
       "chartType": "bar",
       "config": {

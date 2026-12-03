@@ -3,7 +3,7 @@
   "authorName": "Svedd",
   "content": {
     "title": "八个省级地区的景点样本分布",
-    "insight": "景点记录最多的八个省级地区中，[重庆](dimension_value)以[76条](metric_value)居首，[天津](dimension_value)紧随其后为[75条](metric_value)；[宁夏](dimension_value)第三但高度集中，[银川](dimension_value)独占[49条](metric_value)占该省[65.3%](metric_value)。地方分布差异显著：四川[成都](dimension_value)有[32条](metric_value)为该省[42.1%](metric_value)，而内蒙古无单一城市超[16条](metric_value)，[其他地区](dimension_value)合并达[24条](metric_value)反而最高。613条记录属本查询未覆盖的其他省级地区。",
+    "insight": "八个省级地区中，[广东](dimension_value)以[79条](metric_value)居首，[重庆](dimension_value)和[内蒙古](dimension_value)各76条，并列第二，其余五个地区各75条。宁夏的75条记录中，[银川](dimension_value)有[49条](metric_value)（65.3%）；四川的75条中，[成都](dimension_value)以[32条](metric_value)居省内首位，占[42.7%](metric_value)。内蒙古合并到“其他地区”的有24条，多于任一单列城市。",
     "visualization": {
       "chartType": "treemap",
       "config": {

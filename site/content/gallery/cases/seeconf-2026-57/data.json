@@ -3,7 +3,7 @@
   "authorName": "科普",
   "content": {
     "title": "碳水与热量的关系",
-    "insight": "碳水与热量呈正相关但非绝对。[可口可乐零度](dimension_value)为[0g/100ml](metric_value)、[0kcal/100ml](metric_value)的极端例外；[北冰洋橙汁汽水](dimension_value)碳水最高[12.1g/100ml](metric_value)对应[49.235kcal/100ml](metric_value)，但[盼盼就是桃](dimension_value)仅[3.9g/100ml](metric_value)、[15.774kcal/100ml](metric_value)却高于[大窑嘉宾](dimension_value)的[3.2g/100ml](metric_value)、[14.101kcal/100ml](metric_value)，说明蛋白质与脂肪亦贡献热量，数据时段为2026-11-23。",
+    "insight": "这21份标签中，[娃哈哈AD钙奶（标签样本二）](dimension_value)的碳水最高，为[14 g/100 mL](metric_value)，热量为75.287 kcal/100 mL。两份[六个核桃](dimension_value)标签的碳水分别为3.6和3.7 g/100 mL，低于[怡宝菊花茶](dimension_value)的4.6 g/100 mL，热量却更高：38.241和40.392 kcal/100 mL，对比19.598 kcal/100 mL。这些标签取自2026-11-23的样本。",
     "visualization": {
       "chartType": "scatter",
       "config": {

@@ -3,7 +3,7 @@
   "authorName": "木木",
   "content": {
     "title": "五个行业里的开发岗位",
-    "insight": "开发者最多的五个行业依次为[软件开发](dimension_value)、[互联网与通信](dimension_value)、[金融科技](dimension_value)、[医疗健康](dimension_value)和[银行与金融服务](dimension_value)。其中[全栈开发](dimension_value)在四个行业中位列第一或第二，[后端开发](dimension_value)普遍进入前四；[软件开发](dimension_value)行业规模最大，全栈开发人数达[5580人](metric_value)，显著高于其他行业。[互联网与通信](dimension_value)的\"其他岗位\"占比最高，达到[472人](metric_value)。本数据覆盖Stack Overflow 2025自选问卷职业开发者样本，各行业前四岗位加其他归类呈现。",
+    "insight": "按样本数排序，前五个行业是[软件开发](dimension_value)、[金融科技](dimension_value)（1,523人）、[互联网与通信](dimension_value)（1,296人）、[医疗健康](dimension_value)和[银行与金融服务](dimension_value)。[全栈开发](dimension_value)在五个行业中都位居人数最多的两类，在软件开发行业有[5,580人](metric_value)。互联网与通信的“其他岗位”有[472人](metric_value)，占该行业图示人数的[36.4%](metric_value)。",
     "visualization": {
       "chartType": "treemap",
       "config": {

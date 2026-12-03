@@ -3,7 +3,7 @@
   "authorName": "飞旭",
   "content": {
     "title": "五个行业里的开发岗位",
-    "insight": "开发者最多的五个行业依次为[软件开发](dimension_value)、[金融科技](dimension_value)、[医疗健康](dimension_value)、[互联网与通信](dimension_value)、[银行与金融服务](dimension_value)，共计[1296条](metric_value)可统计样本。[全栈开发](dimension_value)在五个行业中均为人数最多的岗位之一，[后端开发](dimension_value)和[软件架构](dimension_value)也普遍进入前四；仅金融科技和银行与金融服务的前四岗位包含[桌面与企业应用](dimension_value)或[前端开发](dimension_value)，呈现差异化分布。",
+    "insight": "图中五个行业按样本数从高到低依次是[软件开发](dimension_value)、[金融科技](dimension_value)、[互联网与通信](dimension_value)、[医疗健康](dimension_value)和[银行与金融服务](dimension_value)，合计[20,127条](metric_value)记录。[全栈开发](dimension_value)在五个行业中均位居前两类。软件开发、医疗健康和银行与金融服务列出了[桌面与企业应用](dimension_value)，金融科技则列出了[前端开发](dimension_value)。",
     "visualization": {
       "chartType": "treemap",
       "config": {

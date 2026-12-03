@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Summary } from '../../../../../src';
 import type { ArtworkTheme } from './artwork-templates';
-import { canRenderSeeconfInsight, seeconfInsightText } from './insight';
+import { canRenderSeeconfInsight, normalizeSeeconfInsight, seeconfInsightText } from './insight';
 
 export function ArtworkSummary({ syntax, theme }: { syntax: string; theme: ArtworkTheme }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export function ArtworkSummary({ syntax, theme }: { syntax: string; theme: Artwo
             },
           },
         });
-        summary.render(syntax);
+        summary.render(normalizeSeeconfInsight(syntax));
         if (!container.textContent?.trim()) throw new Error('洞察未完成绘制');
         setState('ready');
       })
