@@ -2,13 +2,17 @@ import type * as Component from '@antv/component';
 import { measureTextWidth } from '@antv/component';
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
-import { bindCartesianAxisLayout, createCartesianAxis, getCartesianAxis } from '../../src/util';
-import { Area } from '../../src/vis/area';
-import { Column } from '../../src/vis/column';
-import { Histogram } from '../../src/vis/histogram';
-import { Line } from '../../src/vis/line';
-import { Scatter } from '../../src/vis/scatter';
-import { chartOptions, MockChart } from '../helpers/renderers';
+import {
+  bindCartesianAxisLayout,
+  createCartesianAxis,
+  getCartesianAxis,
+} from '../../../src/util/component/axis';
+import { Area } from '../../../src/vis/area';
+import { Column } from '../../../src/vis/column';
+import { Histogram } from '../../../src/vis/histogram';
+import { Line } from '../../../src/vis/line';
+import { Scatter } from '../../../src/vis/scatter';
+import { chartOptions, MockChart } from '../../helpers/renderers';
 
 vi.mock('@antv/component', async (original) => ({
   ...(await original<typeof Component>()),
@@ -16,7 +20,7 @@ vi.mock('@antv/component', async (original) => ({
     (text: string, font: { fontSize: number }) => Array.from(text).length * font.fontSize * 0.6,
   ),
 }));
-vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers')).MockChart }));
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
 describe('Cartesian axis label policy', () => {

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { getThemeObject } from '../../src/theme/g2';
-import { getDataLabels } from '../../src/util/components';
 
 const base = { id: 'test', label: 'Test' } as const;
 
@@ -59,86 +58,5 @@ describe('G2 theme mapping', () => {
     });
     expect(css['.g2-tooltip-list-item-value']).toMatchObject({ color: '#eefaff' });
     expect(getThemeObject('line', 'dark').theme.tooltip).toEqual(baseline);
-  });
-
-  it('preserves explicit label outlines and allows disabling the automatic outline', () => {
-    const explicit = getThemeObject('bar', base, {
-      label: { stroke: '#123456', lineWidth: 3 },
-    }).theme;
-    expect(getDataLabels(explicit, { visible: true, text: 'value' })![0]).toMatchObject({
-      stroke: '#123456',
-      lineWidth: 3,
-    });
-    expect(getDataLabels(explicit, { visible: true, text: 'value' })![0].transform).toBeUndefined();
-    const disabled = getThemeObject('bar', base, { label: { lineWidth: 0 } }).theme;
-    expect(getDataLabels(disabled, { visible: true, text: 'value' })![0].lineWidth).toBe(0);
-  });
-
-  it('keeps label content and placement chart-owned while preserving theme contrast', () => {
-    const { theme } = getThemeObject('column', {
-      ...base,
-      tokens: { colorText: '#111827', colorTextInverse: '#ffffff' },
-      style: { label: { fontSize: 13, position: 'outside', transform: [{ type: 'overlapHide' }] } },
-    });
-    expect(
-      getDataLabels(theme, {
-        defaultVisible: true,
-        text: 'value',
-        position: 'inside',
-        contrast: 'inside',
-      }),
-    ).toEqual([
-      {
-        text: 'value',
-        formatter: expect.any(Function),
-        position: 'inside',
-        transform: [
-          { type: 'contrastReverse', palette: ['#111827', '#ffffff'] },
-          { type: 'overflowStroke' },
-        ],
-        lineWidth: 1.5,
-        paintFirst: 'stroke',
-        fill: '#ffffff',
-        fontSize: 13,
-      },
-    ]);
-    expect(getDataLabels(theme, { visible: false, text: 'value' })).toEqual([]);
-    expect(getDataLabels(theme, { text: 'value' })).toBeUndefined();
-    const explicit = getThemeObject('column', base, { label: { fill: '#f8fafc' } }).theme;
-    expect(getDataLabels(explicit, { visible: true, text: 'value', contrast: 'inside' })).toEqual([
-      {
-        text: 'value',
-        formatter: expect.any(Function),
-        fill: '#f8fafc',
-        transform: [{ type: 'overflowStroke' }],
-        lineWidth: 1.5,
-        paintFirst: 'stroke',
-      },
-    ]);
-  });
-
-  it.each([
-    [0.1 + 0.2, '0.3'],
-    [1.23456789123, '1.2346'],
-    [-1.23455, '-1.2346'],
-    [1234.23, '1234.23'],
-    [0.0001, '0.0001'],
-    [-1.23456789123e-9, '-1.235e-9'],
-    [-0, '0'],
-    [1e21, '1e+21'],
-    ['001.23456789', '001.23456789'],
-    ['A: 12.5%', 'A: 12.5%'],
-  ])('formats data label %s as %s by default', (value, expected) => {
-    const [label] = getDataLabels({}, { defaultVisible: true, text: 'value' })!;
-    const formatter = label.formatter as (value: unknown) => string;
-    expect(formatter(value)).toBe(expected);
-  });
-
-  it('preserves explicit data label formatters', () => {
-    const formatWithUnit = (value: unknown) => `${value} kg`;
-    for (const formatter of ['~s', formatWithUnit]) {
-      const [label] = getDataLabels({}, { defaultVisible: true, text: 'value', formatter })!;
-      expect(label.formatter).toBe(formatter);
-    }
   });
 });

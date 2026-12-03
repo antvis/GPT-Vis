@@ -84,7 +84,7 @@ vi.mock('@antv/g2', () => ({
   selectPlotArea: () => mocks.plot,
 }));
 
-import { bindCrosshairAxisLabels } from '../../src/util/crosshair-axis-labels';
+import { bindCrosshairAxisLabels } from '../../../src/util/component/crosshair-axis';
 
 describe('crosshair axis labels', () => {
   beforeEach(() => {

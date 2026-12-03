@@ -233,26 +233,13 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             position: 'inside',
             contrast: 'inside',
             transform: [{ type: 'overflowHide' }],
-            formatter: '~s',
           }),
           tooltip: {
             title: (d: any) => d.category,
             items: [
-              {
-                field: '__value__',
-                name: '数值',
-                valueFormatter: '~s',
-              },
-              {
-                field: '__start__',
-                name: '起始',
-                valueFormatter: '~s',
-              },
-              {
-                field: '__end__',
-                name: '结束',
-                valueFormatter: '~s',
-              },
+              { field: '__value__', name: '数值' },
+              { field: '__start__', name: '起始' },
+              { field: '__end__', name: '结束' },
             ],
           },
         },

@@ -4,6 +4,7 @@ import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../..
 import {
   CHART_FONT_FAMILY,
   CHART_STYLE_DEFAULTS,
+  formatDataLabelValue,
   getChartVisualTokens,
   getDataLabels,
   resolveChartLocale,
@@ -142,7 +143,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
 
     const connectorMark = connectorStyle;
 
-    const formatValue = (value: number): string =>
+    const formatTooltipValue = (value: number): string =>
       Number.isFinite(value) ? numberFormatter.format(value) : '—';
     const isInverted = data.length > 1 && data[0].value < data[data.length - 1].value;
     const metricsByCategory = new Map(
@@ -164,7 +165,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       items: [
         (d: FunnelDataItem) => ({
           name: labels.currentValue,
-          value: formatValue(d.value),
+          value: formatTooltipValue(d.value),
         }),
         (d: FunnelDataItem) => ({
           name: labels.stageConversion,
@@ -175,7 +176,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
           value:
             metricsByCategory.get(d.category)?.dropOff === null
               ? '—'
-              : formatValue(metricsByCategory.get(d.category)?.dropOff ?? Number.NaN),
+              : formatTooltipValue(metricsByCategory.get(d.category)?.dropOff ?? Number.NaN),
         }),
       ],
     };
@@ -188,7 +189,8 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
           lineHeight: 17,
         },
         defaultVisible: true,
-        text: (d: FunnelDataItem) => `${d.category}\n${formatValue(d.value)}`,
+        text: ({ category, value }: FunnelDataItem) =>
+          `${category}\n${Number.isFinite(value) ? formatDataLabelValue(value) : '—'}`,
         position: 'inside',
         contrast: 'inside',
       }) ?? [];
