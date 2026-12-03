@@ -1,7 +1,7 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, Theme } from '@antv/g2';
-import type { VisualizationOptions } from '../types';
-import { CHART_FONT_FAMILY } from './tokens';
+import type { VisualizationOptions } from '../../types';
+import { CHART_FONT_FAMILY } from '../tokens';
 
 type CartesianAxisOptions = {
   container?: VisualizationOptions['container'];

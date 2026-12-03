@@ -1,29 +1,36 @@
 import type { Theme } from '@antv/g2';
-import type { PluginOptions } from '@antv/g6';
 
-export type ChartLocale = 'en-US' | 'zh-CN';
-
-export const resolveChartLocale = (locale?: string): ChartLocale =>
-  locale?.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US';
-
-export const getColorLegend = (visible: boolean): false | { color: Record<string, never> } =>
-  visible ? { color: {} } : false;
-
-const labelPrecision = 4;
-const labelMinimum = 10 ** -labelPrecision;
+const labelFractionDigits = 4;
+const labelSignificantDigits = 4;
+const labelMinimum = 10 ** -labelFractionDigits;
+const compactMinimum = 10_000;
+const compactLimit = 1e15;
 const labelDecimal = new Intl.NumberFormat('en-US', {
-  maximumFractionDigits: labelPrecision,
+  maximumFractionDigits: labelFractionDigits,
+  useGrouping: false,
+});
+const labelCompact = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumSignificantDigits: labelSignificantDigits,
   useGrouping: false,
 });
 
-function formatValueLabel(value: unknown): string {
+function formatExponentialLabel(value: number): string {
+  const [coefficient, exponent] = value.toExponential(labelSignificantDigits - 1).split('e');
+  return `${Number(coefficient)}e${exponent}`;
+}
+
+export function formatDataLabelValue(value: unknown): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
   if (value === 0) return '0';
   const magnitude = Math.abs(value);
   if (magnitude >= 1e21) return String(value);
-  if (magnitude < labelMinimum) {
-    const [coefficient, exponent] = value.toExponential(labelPrecision - 1).split('e');
-    return `${Number(coefficient)}e${exponent}`;
+  if (magnitude < labelMinimum) return formatExponentialLabel(value);
+  if (magnitude >= compactMinimum) {
+    const roundedMagnitude = Number(magnitude.toPrecision(labelSignificantDigits));
+    return roundedMagnitude >= compactLimit
+      ? formatExponentialLabel(value)
+      : labelCompact.format(value);
   }
   return labelDecimal.format(value);
 }
@@ -37,7 +44,7 @@ export function getDataLabels(
     contrast,
     style,
     transform,
-    formatter = formatValueLabel,
+    formatter = formatDataLabelValue,
     ...content
   }: {
     visible?: boolean;
@@ -76,27 +83,4 @@ export function getDataLabels(
       ...paint,
     },
   ];
-}
-
-/** Keep the title plugin's canvas and graph padding in step with its typography. */
-export function getGraphTitle(title?: string, subtitle?: string, style: Record<string, any> = {}) {
-  if (!title)
-    return {
-      plugins: [] as PluginOptions,
-      padding: 20 as number | [number, number, number, number],
-    };
-  const contentHeight =
-    Math.ceil((style.titleFontSize ?? 16) * 1.2) +
-    (subtitle ? (style.spacing ?? 8) + Math.ceil((style.subtitleFontSize ?? 12) * 1.2) : 0);
-  return {
-    plugins: [
-      { key: 'title', type: 'title', title, subtitle, ...style, size: Math.max(44, contentHeight) },
-    ] as PluginOptions,
-    padding: [Math.max(46, Math.ceil(contentHeight + 24)), 20, 20, 20] as [
-      number,
-      number,
-      number,
-      number,
-    ],
-  };
 }
