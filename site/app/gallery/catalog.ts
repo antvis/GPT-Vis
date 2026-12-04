@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import * as autumnCityClimate from '../../content/gallery/cases/autumn-city-climate';
+import autumnCityClimatePreview from '../../content/gallery/cases/autumn-city-climate/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -174,6 +176,7 @@ type GalleryWorkModule = {
 
 const cases = {
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
+  'autumn-city-climate': [autumnCityClimate, autumnCityClimatePreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
   'seeconf-2026-29': [seeconf202629, seeconf202629Preview],
