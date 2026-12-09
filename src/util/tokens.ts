@@ -46,8 +46,7 @@ const LIGHT_THEME_VALUES: BuiltInThemeValues = {
   tooltipBorder: 'rgba(15, 23, 42, 0.09)',
   tooltipDivider: 'rgba(15, 23, 42, 0.08)',
   tooltipMarkerShadow: '0 0 0 2px #FFFFFF, 0 1px 3px rgba(15, 23, 42, 0.20)',
-  tooltipShadow:
-    '0 12px 32px rgba(15, 23, 42, 0.12), 0 3px 8px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.82)',
+  tooltipShadow: '0 3px 10px rgba(15, 23, 42, 0.12)',
 };
 
 const DARK_THEME_VALUES: BuiltInThemeValues = {
@@ -64,8 +63,7 @@ const DARK_THEME_VALUES: BuiltInThemeValues = {
   tooltipBorder: 'rgba(255, 255, 255, 0.12)',
   tooltipDivider: 'rgba(255, 255, 255, 0.10)',
   tooltipMarkerShadow: '0 0 0 2px #1A1B1F, 0 1px 3px rgba(0, 0, 0, 0.42)',
-  tooltipShadow:
-    '0 14px 36px rgba(0, 0, 0, 0.34), 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+  tooltipShadow: '0 3px 10px rgba(0, 0, 0, 0.34)',
 };
 
 const ACADEMY_THEME_VALUES: BuiltInThemeValues = {
@@ -82,8 +80,7 @@ const ACADEMY_THEME_VALUES: BuiltInThemeValues = {
   tooltipBorder: 'rgba(83, 72, 60, 0.14)',
   tooltipDivider: 'rgba(83, 72, 60, 0.12)',
   tooltipMarkerShadow: '0 0 0 2px #FFFDF9, 0 1px 3px rgba(63, 49, 38, 0.20)',
-  tooltipShadow:
-    '0 12px 30px rgba(63, 49, 38, 0.11), 0 3px 8px rgba(63, 49, 38, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88)',
+  tooltipShadow: '0 3px 10px rgba(63, 49, 38, 0.11)',
 };
 
 export const getChartVisualTokens = (theme: string): BuiltInThemeValues => {

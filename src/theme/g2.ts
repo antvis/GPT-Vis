@@ -10,6 +10,8 @@ import {
   pickStyle,
 } from './shared';
 
+const TOOLTIP_PADDING = [6, 9] as const;
+
 const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
   const tokens = getChartVisualTokens(type);
   const isDark = type === 'dark';
@@ -191,16 +193,14 @@ const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
         '.g2-tooltip': {
           'background-color': tokens.tooltipBackground,
           border: `1px solid ${tokens.tooltipBorder}`,
-          'border-radius': '10px',
+          'border-radius': '6px',
           'box-shadow': tokens.tooltipShadow,
           color: tokens.textSecondary,
-          padding: '10px 12px',
-          'min-width': '164px',
+          padding: `${TOOLTIP_PADDING[0]}px ${TOOLTIP_PADDING[1]}px`,
+          'min-width': '0',
           'max-width': '300px',
           overflow: 'hidden',
           'box-sizing': 'border-box',
-          'backdrop-filter': 'blur(10px) saturate(1.08)',
-          '-webkit-backdrop-filter': 'blur(10px) saturate(1.08)',
           'font-family': CHART_FONT_FAMILY,
           'font-size': '12px',
           'line-height': '18px',
@@ -214,26 +214,23 @@ const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
           'font-size': '11px',
           'font-weight': '500',
           'line-height': '16px',
-          'letter-spacing': '0.01em',
-          'margin-bottom': '6px',
-          'padding-bottom': '7px',
+          'margin-bottom': '4px',
+          'padding-bottom': '3px',
           'border-bottom': `1px solid ${tokens.tooltipDivider}`,
-          'max-width': '276px',
         },
         '.g2-tooltip-list': {
           display: 'grid',
-          gap: '4px',
+          gap: '2px',
         },
         '.g2-tooltip-list-item': {
           display: 'grid',
-          'grid-template-columns': 'minmax(0, 1fr) auto',
+          'grid-template-columns': 'minmax(24px, 1fr) minmax(0, auto)',
           'align-items': 'center',
-          'column-gap': '18px',
-          'min-height': '22px',
-          'line-height': '22px',
+          'column-gap': '8px',
+          'line-height': '18px',
         },
         '.g2-tooltip-list-item-name': {
-          gap: '8px',
+          gap: '5px',
           'min-width': '0',
           'max-width': '208px',
           overflow: 'hidden',
@@ -247,10 +244,11 @@ const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
           color: tokens.textPrimary,
           'font-weight': '600',
           flex: '0 0 auto',
-          'min-width': '40px',
+          'min-width': '0',
           'margin-left': '0',
           'text-align': 'right',
-          'letter-spacing': '-0.01em',
+          'white-space': 'normal',
+          'overflow-wrap': 'anywhere',
           'font-variant-numeric': 'tabular-nums',
           'font-feature-settings': '"tnum" 1, "zero" 1',
         },
@@ -588,7 +586,7 @@ export function getThemeObject(
     padding:
       tokens.spacingSmall === undefined && tokens.spacingMedium === undefined
         ? undefined
-        : `${tokens.spacingSmall ?? 10}px ${tokens.spacingMedium ?? 12}px`,
+        : `${tokens.spacingSmall ?? TOOLTIP_PADDING[0]}px ${tokens.spacingMedium ?? TOOLTIP_PADDING[1]}px`,
   });
   for (const name of [
     '.g2-tooltip-title',
