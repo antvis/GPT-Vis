@@ -81,6 +81,17 @@ describe('render - funnel theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('formats stage values without changing conversion rates', () => {
+    const data = [
+      { category: 'Visit', value: 1000 },
+      { category: 'Buy', value: 300 },
+    ];
+    Funnel(options).render({ data, label: { format: ',.2f' } });
+    const [stages, overall] = chartOptions.at(-1).children;
+    expect(stages.labels[0].text(data[0])).toBe('Visit\n1,000.00');
+    expect(overall.labels[0].text).toContain('30.0%');
+  });
   it('applies chart-specific mark styles', () => {
     Funnel(options).render({
       data: [

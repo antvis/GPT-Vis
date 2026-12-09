@@ -4,10 +4,9 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
 import {
-  bindCartesianAxisLayout,
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
-  createCartesianAxis,
+  getAxis,
   getChartAnimation,
   getColorLegend,
   getLineHighlightState,
@@ -112,8 +111,6 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     const cartesianAxisOptions = {
       axisXTitle,
       axisYTitle,
-      preferHorizontal: true,
-      xTicksAtEdges: true,
       xValues: data.map(({ time }) => time),
       container,
       chartWidth: width,
@@ -122,7 +119,10 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
 
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const cartesianAxis = createCartesianAxis(cartesianAxisOptions, rendererTheme);
+    const cartesianAxis = getAxis(
+      { ...cartesianAxisOptions, chart: { type: 'area' } },
+      rendererTheme,
+    );
     const areaMark = {
       fillOpacity: CHART_STYLE_DEFAULTS.areaOpacity,
       ...appearance.mark.area,
@@ -278,7 +278,7 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    bindCartesianAxisLayout(chart, cartesianAxis);
+    cartesianAxis.bind(chart);
     cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
     chart.render();
     hasRendered = true;

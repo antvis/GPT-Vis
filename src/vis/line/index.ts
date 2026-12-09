@@ -4,10 +4,9 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
 import {
-  bindCartesianAxisLayout,
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
-  createCartesianAxis,
+  getAxis,
   getChartAnimation,
   getColorLegend,
   getSharedTooltipInteraction,
@@ -104,7 +103,6 @@ export const Line = (options: VisualizationOptions): LineInstance => {
     const cartesianAxisOptions = {
       axisXTitle,
       axisYTitle,
-      preferHorizontal: true,
       xValues: data.map(({ time }) => time),
       container,
       chartWidth: width,
@@ -113,7 +111,10 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const cartesianAxis = createCartesianAxis(cartesianAxisOptions, rendererTheme);
+    const cartesianAxis = getAxis(
+      { ...cartesianAxisOptions, chart: { type: 'line' } },
+      rendererTheme,
+    );
     const lineMark = {
       lineWidth: CHART_STYLE_DEFAULTS.lineWidth,
       lineCap: 'round',
@@ -213,7 +214,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
     };
 
     chart.options(chartOptions);
-    bindCartesianAxisLayout(chart, cartesianAxis);
+    cartesianAxis.bind(chart);
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'line',

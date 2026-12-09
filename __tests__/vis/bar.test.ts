@@ -121,7 +121,7 @@ describe('render - bar theme', () => {
 
     expect(chartOptions.at(-1)).toMatchObject({
       animate: false,
-      labels: [expect.objectContaining({ text: 'value', fill: '#FFFFFF' })],
+      labels: [{ text: 'value' }],
     });
   });
 
@@ -135,6 +135,24 @@ describe('render - bar theme', () => {
     expect(chartOptions.at(-1).labels).toEqual([]);
   });
 
+  it('applies the configured format only to value labels', () => {
+    const data = [
+      { category: 'Growth', value: 2.18 },
+      { category: 'Decline', value: -10.88 },
+    ];
+    Bar(options).render({ data, label: { format: '+.2f' } });
+
+    const chartOption = chartOptions.at(-1);
+    const [interval, zeroLine] = chartOption.children;
+    const [label] = interval.labels;
+    expect(chartOption.coordinate.transform).toEqual([{ type: 'transpose' }]);
+    expect(zeroLine).toMatchObject({ type: 'lineY', data: [0], style: { lineDash: [] } });
+    expect(label.formatter(2.18)).toBe('+2.18');
+    expect(label.formatter(-10.88)).toBe('−10.88');
+    expect(chartOption.axis.y.labelFormatter(2.18)).toBe('2.18');
+    expect(interval.tooltip.items[0](data[0]).value).toBe(2.18);
+  });
+
   it('bar preserves an explicit label fill', () => {
     const chart = Bar({ container: {} as HTMLElement, width: 600, height: 400 });
 
@@ -146,9 +164,5 @@ describe('render - bar theme', () => {
     expect(chartOptions.at(-1)?.labels[0]).toMatchObject({
       fill: '#b42318',
     });
-    expect(chartOptions.at(-1)?.labels[0].transform).toEqual([
-      { type: 'overflowStroke' },
-      { type: 'overflowHide' },
-    ]);
   });
 });

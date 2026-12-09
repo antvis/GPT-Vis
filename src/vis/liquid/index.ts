@@ -1,7 +1,12 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { CHART_FONT_FAMILY } from '../../util';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import { CHART_FONT_FAMILY, getDataLabelFormatter } from '../../util';
 
 // Default dimensions used for font size calculation when not explicitly provided
 const DEFAULT_WIDTH = 640;
@@ -14,6 +19,7 @@ export interface LiquidConfig {
   type?: 'liquid';
   percent: number;
   shape?: 'circle' | 'rect' | 'pin' | 'triangle';
+  label?: DataLabelConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -57,7 +63,15 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
    * Render the liquid chart with the given configuration.
    */
   const render = (config: LiquidConfig): void => {
-    const { percent, shape, theme = chartTheme, title, subtitle, style: localStyle = {} } = config;
+    const {
+      percent,
+      shape,
+      label,
+      theme = chartTheme,
+      title,
+      subtitle,
+      style: localStyle = {},
+    } = config;
 
     // Clean up previous chart if exists
     if (chart) {
@@ -81,6 +95,7 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
     const chartSize = Math.min(width ?? DEFAULT_WIDTH, height ?? DEFAULT_HEIGHT);
     const waveLength = Math.min(Math.max(chartSize * 0.4, 96), 192);
     const formattedPercent = `${Number((normalizedPercent * 100).toFixed(1))}%`;
+    const labelText = label === false ? '' : getDataLabelFormatter(label)?.(normalizedPercent);
     const liquidColor = colors[0];
     const isAcademy = baseTheme === 'academy';
     const outlineShadowColor =
@@ -133,6 +148,7 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
         // Use palette color if provided
         ...(liquidColor ? { fill: liquidColor, outlineStroke: liquidColor } : {}),
         ...liquidStyle,
+        ...(labelText !== undefined ? { contentText: labelText } : {}),
         shape: resolvedShape,
       },
 

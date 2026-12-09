@@ -4,7 +4,7 @@ import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../..
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  getAxis,
   getChartAnimation,
   getColorLegend,
   getLineHighlightState,
@@ -120,7 +120,6 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     }
 
     const cartesianAxisOptions = {
-      xType: 'category' as const,
       xValues: categories,
       axisXTitle,
       container,
@@ -130,7 +129,10 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
 
     const appearance = getThemeObject('dual-axes', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const cartesianAxis = getCartesianAxis(cartesianAxisOptions, rendererTheme);
+    const { axis: cartesianAxis } = getAxis(
+      { ...cartesianAxisOptions, chart: { type: 'dual-axes' } },
+      rendererTheme,
+    );
     const intervalMark = {
       fillOpacity: 0.86,
       columnWidthRatio: CHART_STYLE_DEFAULTS.intervalWidthRatio,

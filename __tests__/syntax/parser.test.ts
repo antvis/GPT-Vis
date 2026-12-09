@@ -24,6 +24,15 @@ describe('isVisSyntax', () => {
 });
 
 describe('parse - basic functionality', () => {
+  it('parses a top-level label format block without changing the boolean shorthand', () => {
+    expect(parse('vis bar\nlabel\n  format "+.2f"\ntitle Growth')).toEqual({
+      type: 'bar',
+      label: { format: '+.2f' },
+      title: 'Growth',
+    });
+    expect(parse('vis bar\nlabel false').label).toBe(false);
+  });
+
   it('should parse chart type', () => {
     const result = parse('vis pie');
     expect(result.type).toBe('pie');

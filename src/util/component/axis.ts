@@ -2,21 +2,35 @@ import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
 import { CHART_FONT_FAMILY } from '../tokens';
+import { formatDataLabelValue } from './label';
 
 type CartesianAxisOptions = {
+  chart?: AxisChart;
   container?: VisualizationOptions['container'];
   chartWidth?: number;
   chartHeight?: number;
-  /** When omitted, infer from values; category IDs opt out explicitly. */
-  xType?: 'number' | 'category';
-  /** Prefer thinning to rotation for dense line/area categories. */
-  preferHorizontal?: boolean;
-  /** Point scales place the first/last ticks at the plot edges, without half a band. */
-  xTicksAtEdges?: boolean;
   xValues?: unknown[];
   axisXTitle?: string | false;
   axisYTitle?: string | false;
+};
+
+type IntervalAxisChart = {
+  type: 'bar' | 'column' | 'waterfall';
+  data: readonly { category: string; value?: number; __start__?: number; __end__?: number }[];
+  stacked?: boolean;
+  labels?: boolean;
+};
+type AxisChart =
+  | IntervalAxisChart
+  | { type: 'line' | 'area' | 'boxplot' | 'violin' | 'dual-axes' | 'scatter' | 'histogram' };
+type CategoryRules = {
   transposed?: boolean;
+  preferHorizontal?: boolean;
+  xTicksAtEdges?: boolean;
+};
+type AxisRules = CategoryRules & {
+  xType?: 'number' | 'category';
+  value?: ReturnType<typeof getIntervalValueAxis>;
 };
 
 const DEFAULT_MARGIN_RIGHT = 16;
@@ -25,20 +39,19 @@ const MAX_DIAGONAL_MARGIN_RIGHT = 64;
 const AXIS_HORIZONTAL_PADDING = 96;
 
 type CategoryLayout = { angle: 0 | 45 | 90; textWidth: number; marginRight?: number };
-type CategoryLayoutOptions = Pick<
-  CartesianAxisOptions,
-  'transposed' | 'preferHorizontal' | 'xTicksAtEdges'
-> & {
+type CategoryLayoutOptions = CategoryRules & {
   width: number;
   height: number;
   labelCount: number;
   fullWidth: number;
   fontSize: number;
 };
+type GridTick = { label: string };
 
 /** GPT-Vis policy only; component handles text truncation and overlap hiding. */
-export function createCartesianAxis(options: CartesianAxisOptions, theme: Theme = {}) {
-  const { axisXTitle, axisYTitle, transposed, xValues = [], xType } = options;
+export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
+  const { value, xType, ...rules } = getAxisRules(options.chart);
+  const { axisXTitle, axisYTitle, xValues = [] } = options;
   const numericX =
     xType === undefined
       ? xValues.length > 0 &&
@@ -58,7 +71,8 @@ export function createCartesianAxis(options: CartesianAxisOptions, theme: Theme 
             ? 'right'
             : 'center',
   };
-  const category = numericX ? undefined : createCategoryAxis(options, theme);
+  const category = numericX ? undefined : createCategoryAxis({ ...options, ...rules }, theme);
+  const gridFilter = theme.axisY?.gridFilter ?? theme.axis?.gridFilter;
   const axis: Record<'x' | 'y', AxisComponent> = {
     x: {
       title: axisXTitle || false,
@@ -67,26 +81,112 @@ export function createCartesianAxis(options: CartesianAxisOptions, theme: Theme 
     y: {
       title: axisYTitle || false,
       ...numericLabels,
-      ...(transposed ? horizontalNumericLabels : {}),
+      ...(rules.transposed ? horizontalNumericLabels : {}),
+      ...value?.axis,
+      ...(value?.zeroLine
+        ? {
+            gridFilter: (tick: GridTick, index: number, ticks: GridTick[]) =>
+              tick.label !== '0' && (gridFilter?.(tick, index, ticks) ?? true),
+          }
+        : {}),
     },
   };
-  return { axis, layout: category?.layout ?? (() => ({ marginRight: undefined })) };
+  const layout = category?.layout ?? (() => ({ marginRight: undefined }));
+  return {
+    axis,
+    valueScale: value?.scale,
+    referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],
+    layout,
+    bind(chart: Chart) {
+      chart.on('beforechangesize', () => chart.attr('marginRight', layout().marginRight));
+    },
+  };
 }
 
-export function getCartesianAxis(options: CartesianAxisOptions, theme: Theme = {}) {
-  return createCartesianAxis(options, theme).axis;
+function getAxisRules(chart?: AxisChart): AxisRules {
+  switch (chart?.type) {
+    case 'bar':
+    case 'column':
+    case 'waterfall':
+      return {
+        xType: 'category',
+        transposed: chart.type === 'bar',
+        value: getIntervalValueAxis(chart),
+      };
+    case 'line':
+      return { preferHorizontal: true };
+    case 'area':
+      return { preferHorizontal: true, xTicksAtEdges: true };
+    case 'boxplot':
+    case 'violin':
+    case 'dual-axes':
+      return { xType: 'category' };
+    case 'scatter':
+    case 'histogram':
+      return { xType: 'number' };
+    default:
+      return {};
+  }
 }
 
-/** Update right margin before G2's existing autoFit render. */
-export function bindCartesianAxisLayout(
-  chart: Chart,
-  axis: ReturnType<typeof createCartesianAxis>,
-) {
-  chart.on('beforechangesize', () => chart.attr('marginRight', axis.layout().marginRight));
+function getIntervalValueAxis({ type, data, stacked, labels = true }: IntervalAxisChart) {
+  const waterfall = type === 'waterfall';
+  let min = 0;
+  let max = 0;
+  const stacks = new Map<string, { negative: number; positive: number }>();
+  for (const row of data) {
+    if (waterfall) {
+      min = Math.min(min, row.__start__ ?? 0, row.__end__ ?? 0);
+      max = Math.max(max, row.__start__ ?? 0, row.__end__ ?? 0);
+    } else if (Number.isFinite(row.value)) {
+      const value = row.value!;
+      if (stacked) {
+        const sum = stacks.get(row.category) ?? { negative: 0, positive: 0 };
+        if (value < 0) sum.negative += value;
+        else sum.positive += value;
+        stacks.set(row.category, sum);
+        min = Math.min(min, sum.negative);
+        max = Math.max(max, sum.positive);
+      } else {
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+      }
+    }
+  }
+  const zeroLine = min < 0 && max > 0;
+  const valueAxis = { labelFormatter: formatDataLabelValue };
+  if (!labels || min === max) return { axis: valueAxis, scale: { nice: true }, zeroLine };
+  const headroom = (max - min) * (type === 'bar' ? 0.16 : 0.14);
+  return {
+    axis: valueAxis,
+    scale: {
+      nice: true,
+      domainMin: min < 0 ? min - headroom : min,
+      domainMax: max > 0 ? max + headroom : max,
+    },
+    zeroLine,
+  };
+}
+
+function getZeroLine(theme: Theme) {
+  return {
+    type: 'lineY',
+    data: [0],
+    encode: { y: (value: number) => value },
+    style: {
+      stroke: theme.axis?.labelFill ?? theme.label?.fill,
+      strokeOpacity: 0.7,
+      lineWidth: 1,
+      lineDash: [],
+      pointerEvents: 'none',
+    },
+    zIndex: -1,
+    tooltip: false,
+  };
 }
 
 /** Supply one policy to both G2's size measurement and component's final rendering. */
-function createCategoryAxis(options: CartesianAxisOptions, theme: Theme) {
+function createCategoryAxis(options: CartesianAxisOptions & CategoryRules, theme: Theme) {
   const { xValues = [], transposed, preferHorizontal } = options;
   const labels = [...new Set(xValues.map((value) => String(value ?? '')))];
   const font = {

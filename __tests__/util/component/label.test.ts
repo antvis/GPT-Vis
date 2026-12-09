@@ -1,6 +1,11 @@
+import { Selection } from '@antv/g2';
 import { describe, expect, it } from 'vitest';
 import { getThemeObject } from '../../../src/theme/g2';
-import { formatDataLabelValue, getDataLabels } from '../../../src/util/component/label';
+import {
+  formatDataLabelValue,
+  getDataLabelFormatter,
+  getDataLabels,
+} from '../../../src/util/component/label';
 
 describe('formatDataLabelValue', () => {
   it.each([
@@ -22,20 +27,40 @@ describe('formatDataLabelValue', () => {
   });
 });
 
+describe('getDataLabelFormatter', () => {
+  it('formats finite numbers without changing text labels', () => {
+    const formatter = getDataLabelFormatter({ format: '+.2f' })!;
+    expect([2.18, -10.88, 'not a number', Infinity].map(formatter)).toEqual([
+      '+2.18',
+      '−10.88',
+      'not a number',
+      'Infinity',
+    ]);
+  });
+
+  it.each(['invalid format', '1000d', ''])('ignores unusable formats (%s)', (format) => {
+    expect(getDataLabelFormatter({ format })).toBeUndefined();
+  });
+});
+
 describe('getDataLabels', () => {
   const base = { id: 'test', label: 'Test' } as const;
+  const pie = { layout: { type: 'pie', count: 2 }, text: 'value' } as const;
 
   it('preserves explicit label outlines and allows disabling the automatic outline', () => {
-    const explicit = getThemeObject('bar', base, {
+    const explicit = getThemeObject('pie', base, {
       label: { stroke: '#123456', lineWidth: 3 },
     }).theme;
-    expect(getDataLabels(explicit, { visible: true, text: 'value' })![0]).toMatchObject({
+    const [manual] = getDataLabels(explicit, pie)!;
+    expect(manual).toMatchObject({
       stroke: '#123456',
       lineWidth: 3,
     });
-    expect(getDataLabels(explicit, { visible: true, text: 'value' })![0].transform).toBeUndefined();
-    const disabled = getThemeObject('bar', base, { label: { lineWidth: 0 } }).theme;
-    expect(getDataLabels(disabled, { visible: true, text: 'value' })![0].lineWidth).toBe(0);
+    expect(manual.transform).not.toContainEqual({ type: 'overflowStroke' });
+    const disabled = getThemeObject('pie', base, { label: { lineWidth: 0 } }).theme;
+    const [withoutOutline] = getDataLabels(disabled, pie)!;
+    expect(withoutOutline.lineWidth).toBe(0);
+    expect(withoutOutline.transform).not.toContainEqual({ type: 'overflowStroke' });
   });
 
   it('keeps label content and placement chart-owned while preserving theme contrast', () => {
@@ -44,48 +69,108 @@ describe('getDataLabels', () => {
       tokens: { colorText: '#111827', colorTextInverse: '#ffffff' },
       style: { label: { fontSize: 13, position: 'outside', transform: [{ type: 'overlapHide' }] } },
     });
-    expect(
-      getDataLabels(theme, {
-        defaultVisible: true,
-        text: 'value',
-        position: 'inside',
-        contrast: 'inside',
-      }),
-    ).toEqual([
+    const options = { layout: { type: 'column' }, text: 'value' } as const;
+    expect(getDataLabels(theme, options)).toMatchObject([
       {
         text: 'value',
-        formatter: formatDataLabelValue,
         position: 'inside',
-        transform: [
-          { type: 'contrastReverse', palette: ['#111827', '#ffffff'] },
-          { type: 'overflowStroke' },
-        ],
-        lineWidth: 1.5,
-        paintFirst: 'stroke',
-        fill: '#ffffff',
         fontSize: 13,
       },
     ]);
-    expect(getDataLabels(theme, { visible: false, text: 'value' })).toEqual([]);
-    expect(getDataLabels(theme, { text: 'value' })).toBeUndefined();
-    const explicit = getThemeObject('column', base, { label: { fill: '#f8fafc' } }).theme;
-    expect(getDataLabels(explicit, { visible: true, text: 'value', contrast: 'inside' })).toEqual([
-      {
-        text: 'value',
-        formatter: formatDataLabelValue,
-        fill: '#f8fafc',
-        transform: [{ type: 'overflowStroke' }],
-        lineWidth: 1.5,
-        paintFirst: 'stroke',
-      },
-    ]);
+    expect(getDataLabels(theme, { ...options, label: false })).toEqual([]);
   });
 
-  it('preserves explicit data label formatters', () => {
-    const formatWithUnit = (value: unknown) => `${value} kg`;
-    for (const formatter of ['~s', formatWithUnit]) {
-      const [label] = getDataLabels({}, { defaultVisible: true, text: 'value', formatter })!;
-      expect(label.formatter).toBe(formatter);
-    }
+  it.each([
+    { name: 'fully inside a bright mark', height: 20, fill: '#333333', outlined: false },
+    {
+      name: 'fully inside the default blue mark',
+      markFill: '#5B6CFF',
+      height: 20,
+      fill: '#FFFFFF',
+      outlined: false,
+    },
+    {
+      name: 'within rounding tolerance at the edge',
+      height: 14.999,
+      fill: '#333333',
+      outlined: false,
+    },
+    { name: 'mostly inside a bright mark', height: 14, fill: '#333333', outlined: true },
+    { name: 'mostly over the dark canvas', height: 7, fill: '#FFFFFF', outlined: true },
+    { name: 'fully over the dark canvas', height: 4, fill: '#FFFFFF', outlined: true },
+    {
+      name: 'inside a nearly transparent mark',
+      height: 20,
+      opacity: 0.001,
+      fill: '#FFFFFF',
+      outlined: false,
+    },
+    {
+      name: 'across two dark surfaces',
+      markFill: '#2055c9',
+      height: 7,
+      fill: '#FFFFFF',
+      outlined: true,
+    },
+    {
+      name: 'across two light surfaces',
+      backgroundColor: '#FFFFFF',
+      height: 7,
+      fill: '#333333',
+      outlined: true,
+    },
+    {
+      name: 'with an explicit white override on a bright mark',
+      explicitFill: '#FFFFFF',
+      height: 20,
+      fill: '#FFFFFF',
+      outlined: false,
+    },
+  ])(
+    'chooses the label fill $name',
+    ({
+      markFill = '#F2B84B',
+      backgroundColor,
+      height,
+      opacity = 1,
+      explicitFill,
+      fill,
+      outlined,
+    }) => {
+      const selection = new Selection([]);
+      const mark = selection.createElement('rect');
+      mark.attr({ width: 40, height, fill: markFill, opacity });
+      const label = selection.createElement('g');
+      const ink = selection.createElement('rect');
+      ink.id = 'text';
+      ink.attr({ x: 10, y: 5, width: 20, height: 10 });
+      label.appendChild(ink);
+
+      const { theme, hasExplicitLabelFill } = getThemeObject('bar', 'dark', {
+        backgroundColor,
+        ...(explicitFill ? { label: { fill: explicitFill } } : {}),
+      });
+      const [options] = getDataLabels(theme, {
+        text: 'value',
+        layout: { type: 'bar' },
+        hasExplicitLabelFill,
+      })!;
+      label.attr({ fill: options.fill, dependentElement: mark });
+      const transforms = options.transform as { type: () => (labels: (typeof label)[]) => void }[];
+      const styleLabel = transforms.at(-1)!.type();
+
+      styleLabel([label]);
+      expect(label.attr('fill')).toBe(fill);
+      expect(label.attr('stroke')).toBe(outlined ? markFill : 'none');
+    },
+  );
+
+  it('keeps pie labels visible by default only up to eight slices', () => {
+    expect(getDataLabels({}, { layout: { type: 'pie', count: 8 }, text: 'value' })).toMatchObject([
+      { position: 'outside' },
+    ]);
+    const dense = { layout: { type: 'pie', count: 9 }, text: 'value' } as const;
+    expect(getDataLabels({}, dense)).toBeUndefined();
+    expect(getDataLabels({}, { ...dense, label: { format: '.2%' } })).toHaveLength(1);
   });
 });

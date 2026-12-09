@@ -37,7 +37,7 @@
   data: { category: string; value: number; group?: string }[];
   group?: boolean;
   stack?: boolean;
-  label?: boolean;
+  label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
 }

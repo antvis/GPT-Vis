@@ -2,10 +2,15 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  getAxis,
   getCategoryBackgroundHighlightState,
   getCategoryHighlightInteraction,
   getColorLegend,
@@ -31,8 +36,8 @@ export interface BarConfig {
   stack?: boolean;
   title?: string;
   subtitle?: string;
-  /** Show value labels. Defaults to `true`. */
-  label?: boolean;
+  /** Show value labels or customize their D3 number format. Defaults to `true`. */
+  label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
   theme?: VisualizationTheme;
@@ -142,49 +147,37 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       encode = { x: 'category', y: 'value' };
     }
 
-    // Configure scale
-    const scaleConfig: any = {
-      y: { nice: true },
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+    const layout = {
+      grouped: hasGroupField && group && !stack,
+      stacked: hasGroupField && stack,
     };
-    // Configure chart options
-    // Note: Using 'any' type due to G2's complex type system with transformations
-    // This is consistent with how G2 5.0 is used elsewhere in the codebase
-    const chartOptions: any = {
+    const showLabel = label !== false;
+    const cartesianAxis = getAxis(
+      {
+        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel },
+        xValues: data.map(({ category }) => category),
+        container,
+        chartWidth: width,
+        chartHeight: height,
+        axisXTitle,
+        axisYTitle,
+      },
+      rendererTheme,
+    );
+    const interval = {
       // G2 growInX currently computes interval label bounds from the animated
       // clip path, which leaves inside labels at the axis baseline. Keep the
       // interval and its labels in sync until the upstream runtime is fixed.
       animate: false,
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
       encode,
       transform,
-      coordinate: { transform: [{ type: 'transpose' }] },
-      scale: scaleConfig,
-      axis: getCartesianAxis(
-        {
-          xType: 'category',
-          xValues: data.map(({ category }) => category),
-          container,
-          chartWidth: width,
-          chartHeight: height,
-          axisXTitle,
-          axisYTitle,
-          transposed: true,
-        },
-        rendererTheme,
-      ),
-      legend: getColorLegend(hasGroupField),
       labels: getDataLabels(rendererTheme, {
-        visible: label,
-        defaultVisible: true,
+        label,
         text: 'value',
-        position: 'right',
-        contrast: 'inside',
-        dx: -4,
-        dy: 0,
-        transform: [{ type: 'overflowHide' }],
+        layout: { type: 'bar', grouped: layout.grouped },
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: {
         items: [
@@ -195,12 +188,26 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
         ],
       },
       state: getCategoryBackgroundHighlightState(baseTheme),
+      style: intervalMark,
+    };
+    const { referenceMarks } = cartesianAxis;
+    const chartOptions: any = {
+      ...(referenceMarks.length
+        ? { type: 'view', children: [interval, ...referenceMarks] }
+        : interval),
+      title: title ? { title, subtitle } : '',
+      coordinate: { transform: [{ type: 'transpose' }] },
+      scale: {
+        y: cartesianAxis.valueScale,
+        ...(layout.grouped && showLabel ? { x: { paddingInner: 0.44 } } : {}),
+        ...(hasGroupField ? { color: { range: colors } } : {}),
+      },
+      axis: cartesianAxis.axis,
+      legend: getColorLegend(hasGroupField),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
       },
-      style: intervalMark,
-
       theme: rendererTheme,
     };
 

@@ -2,7 +2,12 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getChartAnimation,
@@ -27,6 +32,7 @@ export interface PieConfig {
   type?: 'pie';
   data: PieDataItem[];
   innerRadius?: number;
+  label?: DataLabelConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -82,6 +88,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     const {
       data = [],
       innerRadius,
+      label,
       theme = chartTheme,
       title,
       subtitle,
@@ -135,19 +142,19 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
       },
       legend: getColorLegend(true),
       labels: getDataLabels(rendererTheme, {
-        defaultVisible: data.length <= 8,
-        text: (d: any) => {
-          const percentage = sumValue
-            ? Math.round((d.value / sumValue) * 100 * PERCENTAGE_PRECISION_MULTIPLIER) /
-              PERCENTAGE_PRECISION_MULTIPLIER
-            : 0;
-          const formattedPercentage = Number(percentage.toFixed(1)).toString();
-          return `${d.category}: ${formattedPercentage}%`;
-        },
+        label,
+        layout: { type: 'pie', count: data.length },
+        buildText:
+          (formatShare) =>
+          ({ category, value }: PieDataItem) => {
+            const share = sumValue ? value / sumValue : 0;
+            if (formatShare) return `${category}: ${formatShare(share)}`;
+            const percentage =
+              Math.round(share * 100 * PERCENTAGE_PRECISION_MULTIPLIER) /
+              PERCENTAGE_PRECISION_MULTIPLIER;
+            return `${category}: ${Number(percentage.toFixed(1))}%`;
+          },
         style: { annotationNativePercentage: true },
-        position: 'outside',
-        contrast: 'outside',
-        transform: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
       }),
       tooltip: {
         items: [

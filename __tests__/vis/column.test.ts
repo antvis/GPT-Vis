@@ -111,7 +111,7 @@ describe('render - column theme', () => {
 
     expect(chartOptions.at(-1)).toMatchObject({
       animate: false,
-      labels: [expect.objectContaining({ text: 'value', fill: '#FFFFFF' })],
+      labels: [{ text: 'value' }],
     });
   });
 
@@ -123,6 +123,31 @@ describe('render - column theme', () => {
     });
 
     expect(chartOptions.at(-1).labels).toEqual([]);
+  });
+
+  it('formats value labels without changing the axis format', () => {
+    Column(options).render({ data: [{ category: 'A', value: 1234 }], label: { format: ',.2f' } });
+    const { labels, axis } = chartOptions.at(-1);
+    expect(labels[0].formatter(1234)).toBe('1,234.00');
+    expect(axis.y.labelFormatter(1234)).toBe('1.234k');
+  });
+
+  it('draws a solid zero baseline for mixed signs even when labels are disabled', () => {
+    Column(options).render({
+      data: [
+        { category: 'Sales', value: 60 },
+        { category: 'Refunds', value: -15 },
+      ],
+      label: false,
+    });
+
+    const { axis, children } = chartOptions.at(-1);
+    expect(children).toMatchObject([
+      { type: 'interval', labels: [] },
+      { type: 'lineY', data: [0], style: { lineDash: [] } },
+    ]);
+    const ticks = [{ label: '−20' }, { label: '0' }, { label: '20' }];
+    expect(ticks.filter(axis.y.gridFilter)).toEqual([{ label: '20' }]);
   });
 
   it('keeps a mark background in the native theme', () => {

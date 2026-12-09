@@ -132,10 +132,9 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
         ...pathMark,
       },
       labels: getDataLabels(rendererTheme, {
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: { fillOpacity: 0.85, fontSize: 10 },
-        defaultVisible: true,
-        position: 'inside',
-        contrast: 'inside',
+        layout: { type: 'venn' },
         text: (d: VennDataItem) => d.label || '',
       }),
 
