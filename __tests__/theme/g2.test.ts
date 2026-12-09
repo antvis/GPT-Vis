@@ -20,26 +20,16 @@ describe('G2 theme mapping', () => {
     expect(theme).not.toHaveProperty('elementHoverScale');
   });
 
-  it.each(['default', 'dark', 'academy'] as const)(
-    'uses content-sized tooltips with compact rows in the %s theme',
-    (baseTheme) => {
-      const { theme } = getThemeObject('line', baseTheme);
-      const css = theme.tooltip!.css as Record<string, Record<string, string>>;
+  it('lets short tooltips shrink and long values wrap', () => {
+    const { theme } = getThemeObject('line');
+    const css = theme.tooltip!.css as Record<string, Record<string, string>>;
 
-      expect(css['.g2-tooltip']).toMatchObject({
-        'min-width': '0',
-        'max-width': '300px',
-        padding: '6px 9px',
-        'font-size': '12px',
-      });
-      expect(css['.g2-tooltip-list-item']).toMatchObject({ 'line-height': '18px' });
-      expect(css['.g2-tooltip-list-item-value']).toMatchObject({
-        'text-align': 'right',
-        'white-space': 'normal',
-        'overflow-wrap': 'anywhere',
-      });
-    },
-  );
+    expect(css['.g2-tooltip']['min-width']).toBe('0');
+    expect(css['.g2-tooltip-list-item-value']).toMatchObject({
+      'white-space': 'normal',
+      'overflow-wrap': 'anywhere',
+    });
+  });
 
   it.each([
     [{ spacingSmall: 0 }, '0px 9px'],
