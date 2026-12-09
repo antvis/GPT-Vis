@@ -14,7 +14,7 @@ import {
   getCategoryBackgroundHighlightState,
   getCategoryHighlightInteraction,
   getColorLegend,
-  getDataLabels,
+  getLabels,
 } from '../../util';
 
 /**
@@ -181,10 +181,11 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       data,
       encode,
       transform,
-      labels: getDataLabels(rendererTheme, {
+      labels: getLabels(rendererTheme, {
+        type: 'column',
         label,
         text: 'value',
-        layout: { type: 'column', grouped: layout.grouped },
+        grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: {

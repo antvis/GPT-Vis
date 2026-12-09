@@ -14,7 +14,7 @@ import {
   getCategoryBackgroundHighlightState,
   getCategoryHighlightInteraction,
   getColorLegend,
-  getDataLabels,
+  getLabels,
 } from '../../util';
 
 /**
@@ -173,10 +173,11 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       data,
       encode,
       transform,
-      labels: getDataLabels(rendererTheme, {
+      labels: getLabels(rendererTheme, {
+        type: 'bar',
         label,
         text: 'value',
-        layout: { type: 'bar', grouped: layout.grouped },
+        grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: {

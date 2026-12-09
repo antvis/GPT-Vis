@@ -1,7 +1,7 @@
 export { getChartAnimation } from './animation';
 export { getAxis } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
-export { formatDataLabelValue, getDataLabelFormatter, getDataLabels } from './component/label';
+export { getLabels } from './component/label';
 export { getColorLegend } from './component/legend';
 export { getGraphTitle } from './component/title';
 export { escapeHtml } from './html';

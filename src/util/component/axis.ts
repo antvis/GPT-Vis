@@ -1,8 +1,8 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
+import { formatCompactNumber } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
-import { formatDataLabelValue } from './label';
 
 type CartesianAxisOptions = {
   chart?: AxisChart;
@@ -154,7 +154,7 @@ function getIntervalValueAxis({ type, data, stacked, labels = true }: IntervalAx
     }
   }
   const zeroLine = min < 0 && max > 0;
-  const valueAxis = { labelFormatter: formatDataLabelValue };
+  const valueAxis = { labelFormatter: formatCompactNumber };
   if (!labels || min === max) return { axis: valueAxis, scale: { nice: true }, zeroLine };
   const headroom = (max - min) * (type === 'bar' ? 0.16 : 0.14);
   return {

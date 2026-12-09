@@ -2,9 +2,8 @@ import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
 import { format, formatSpecifier } from '@antv/vendor/d3-format';
 import type { DataLabelConfig } from '../../types';
+import { formatCompactNumber } from '../number-format';
 
-const formatDecimalLabel = format('.4~r');
-const formatSILabel = format('.4~s');
 const LIGHT_LABEL = '#FFFFFF';
 const DARK_LABEL = '#333333';
 const MIN_SHARED_CONTRAST = 4.5;
@@ -30,28 +29,39 @@ type LabelRules = {
   inkBounds?: InkBounds;
   transforms?: Record<string, unknown>[];
   formatter?: (value: unknown, datum: Record<string, unknown>, index: number) => string;
+  formatTextValue?: (value: number) => string;
 };
-type DataLabelOptions = {
+type MarkLabelOptions = LabelLayout & {
   label?: DataLabelConfig;
-  layout: LabelLayout;
   hasExplicitLabelFill?: boolean;
   style?: LabelStyle;
-} & ({ text: unknown } | { buildText: (format?: NumberFormatter) => unknown });
+} & ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
+type LiquidLabelOptions = {
+  type: 'liquid';
+  label?: DataLabelConfig;
+  percent: number;
+};
+type MarkLabels = Record<string, unknown>[] | undefined;
+type LiquidLabel = { contentText: string };
 
-export function getDataLabels(
+export function getLabels(theme: Theme, options: LiquidLabelOptions): LiquidLabel;
+export function getLabels(theme: Theme, options: MarkLabelOptions): MarkLabels;
+export function getLabels(
   theme: Theme,
-  options: DataLabelOptions,
-): Record<string, unknown>[] | undefined {
-  const { label, layout, hasExplicitLabelFill, style } = options;
+  options: MarkLabelOptions | LiquidLabelOptions,
+): MarkLabels | LiquidLabel {
+  if (options.type === 'liquid') return getLiquidLabel(options);
+
+  const { label, hasExplicitLabelFill, style } = options;
   if (label === false) return [];
-  const rules = getLabelRules(layout);
+  const rules = getLabelRules(options);
   if (!label && !rules.defaultVisible) return undefined;
 
-  const formatLabel = getDataLabelFormatter(label);
+  const formatLabel = resolveLabelFormatter(label);
   const content =
     'buildText' in options
-      ? { text: options.buildText(formatLabel) }
-      : { text: options.text, formatter: formatLabel ?? rules.formatter ?? formatDataLabelValue };
+      ? { text: options.buildText(formatLabel ?? rules.formatTextValue ?? formatCompactNumber) }
+      : { text: options.text, formatter: formatLabel ?? rules.formatter ?? formatCompactNumber };
   const inside = rules.position === 'inside';
   const paint = inside ? theme.innerLabel : theme.label;
   const autoStroke =
@@ -107,17 +117,26 @@ function getPieLabelRules(count: number): LabelRules {
   return {
     defaultVisible: count <= 8,
     position: 'outside',
+    formatTextValue: formatPieShare,
     transforms: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
   };
 }
 
-export function formatDataLabelValue(value: unknown): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
-  return Math.abs(value) < 1 ? formatDecimalLabel(value) : formatSILabel(value);
+function formatPieShare(share: number) {
+  const precision = 10_000;
+  const percentage = Math.round(share * 100 * precision) / precision;
+  return `${Number(percentage.toFixed(1))}%`;
+}
+
+function getLiquidLabel({ label, percent }: LiquidLabelOptions): LiquidLabel {
+  if (label === false) return { contentText: '' };
+  const formatter = resolveLabelFormatter(label);
+  if (formatter) return { contentText: formatter(percent) };
+  return { contentText: `${Number((percent * 100).toFixed(1))}%` };
 }
 
 function formatWaterfallLabel(value: unknown, datum: Record<string, unknown>, index: number) {
-  const text = formatDataLabelValue(value);
+  const text = formatCompactNumber(value);
   const isIncrease =
     index > 0 &&
     !datum.isTotal &&
@@ -128,7 +147,7 @@ function formatWaterfallLabel(value: unknown, datum: Record<string, unknown>, in
   return isIncrease ? `+${text}` : text;
 }
 
-export function getDataLabelFormatter(label?: DataLabelConfig): NumberFormatter | undefined {
+function resolveLabelFormatter(label?: DataLabelConfig): NumberFormatter | undefined {
   const specifier = typeof label === 'object' ? label?.format : undefined;
   if (typeof specifier !== 'string' || !specifier) return undefined;
   try {
@@ -138,7 +157,7 @@ export function getDataLabelFormatter(label?: DataLabelConfig): NumberFormatter 
     return (value) =>
       typeof value === 'number' && Number.isFinite(value)
         ? formatNumber(value)
-        : formatDataLabelValue(value);
+        : formatCompactNumber(value);
   } catch {
     return undefined;
   }

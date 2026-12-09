@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getDataLabels } from '../../util';
+import { getAxis, getLabels } from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -227,9 +227,9 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             },
             ...intervalMark,
           },
-          labels: getDataLabels(rendererTheme, {
+          labels: getLabels(rendererTheme, {
+            type: 'waterfall',
             label,
-            layout: { type: 'waterfall' },
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
             style: {
               fontSize: 10,

@@ -9,9 +9,8 @@ import type {
 import {
   CHART_FONT_FAMILY,
   CHART_STYLE_DEFAULTS,
-  formatDataLabelValue,
   getChartVisualTokens,
-  getDataLabels,
+  getLabels,
   resolveChartLocale,
 } from '../../util';
 
@@ -188,7 +187,8 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       ],
     };
     const primaryLabels =
-      getDataLabels(rendererTheme, {
+      getLabels(rendererTheme, {
+        type: 'funnel',
         label,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: {
@@ -197,9 +197,8 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
           fontWeight: 500,
           lineHeight: 17,
         },
-        layout: { type: 'funnel' },
         buildText:
-          (formatStageValue = formatDataLabelValue) =>
+          (formatStageValue) =>
           ({ category, value }: FunnelDataItem) =>
             `${category}\n${Number.isFinite(value) ? formatStageValue(value) : '—'}`,
       }) ?? [];

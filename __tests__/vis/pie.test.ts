@@ -142,7 +142,10 @@ describe('render - pie theme', () => {
       { category: 'Research', value: 3 },
       { category: 'Design', value: 5 },
     ];
-    Pie(options).render({ data, label: { format: '.2%' } });
+    const chart = Pie(options);
+    chart.render({ data });
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 37.5%');
+    chart.render({ data, label: { format: '.2%' } });
     expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 37.50%');
   });
 });

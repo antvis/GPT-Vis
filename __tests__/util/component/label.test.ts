@@ -1,35 +1,16 @@
 import { Selection } from '@antv/g2';
 import { describe, expect, it } from 'vitest';
 import { getThemeObject } from '../../../src/theme/g2';
-import {
-  formatDataLabelValue,
-  getDataLabelFormatter,
-  getDataLabels,
-} from '../../../src/util/component/label';
+import { getLabels } from '../../../src/util/component/label';
 
-describe('formatDataLabelValue', () => {
-  it.each([
-    [0, '0'],
-    [0.125, '0.125'],
-    [-0.375, '−0.375'],
-    [0.000123456, '0.0001235'],
-    [1, '1'],
-    [999.95, '1k'],
-    [1_234.23, '1.234k'],
-    [12_345_678, '12.35M'],
-    [-1_250_000_000, '−1.25G'],
-    [1e12, '1T'],
-    [1e15, '1P'],
-    ['12345678', '12345678'],
-    ['Search: 39.4%', 'Search: 39.4%'],
-  ])('formats %s as %s', (value, expected) => {
-    expect(formatDataLabelValue(value)).toBe(expected);
-  });
-});
+describe('getLabels', () => {
+  const base = { id: 'test', label: 'Test' } as const;
+  const pie = { type: 'pie', count: 2, text: 'value' } as const;
+  const column = { type: 'column', text: 'value' } as const;
 
-describe('getDataLabelFormatter', () => {
   it('formats finite numbers without changing text labels', () => {
-    const formatter = getDataLabelFormatter({ format: '+.2f' })!;
+    const [label] = getLabels({}, { ...column, label: { format: '+.2f' } })!;
+    const formatter = label.formatter as (value: unknown) => string;
     expect([2.18, -10.88, 'not a number', Infinity].map(formatter)).toEqual([
       '+2.18',
       '−10.88',
@@ -38,27 +19,27 @@ describe('getDataLabelFormatter', () => {
     ]);
   });
 
-  it.each(['invalid format', '1000d', ''])('ignores unusable formats (%s)', (format) => {
-    expect(getDataLabelFormatter({ format })).toBeUndefined();
-  });
-});
-
-describe('getDataLabels', () => {
-  const base = { id: 'test', label: 'Test' } as const;
-  const pie = { layout: { type: 'pie', count: 2 }, text: 'value' } as const;
+  it.each(['invalid format', '1000d', ''])(
+    'uses the default for unusable formats (%s)',
+    (format) => {
+      const [label] = getLabels({}, { ...column, label: { format } })!;
+      const formatter = label.formatter as (value: number) => string;
+      expect(formatter(1234)).toBe('1.234k');
+    },
+  );
 
   it('preserves explicit label outlines and allows disabling the automatic outline', () => {
     const explicit = getThemeObject('pie', base, {
       label: { stroke: '#123456', lineWidth: 3 },
     }).theme;
-    const [manual] = getDataLabels(explicit, pie)!;
+    const [manual] = getLabels(explicit, pie)!;
     expect(manual).toMatchObject({
       stroke: '#123456',
       lineWidth: 3,
     });
     expect(manual.transform).not.toContainEqual({ type: 'overflowStroke' });
     const disabled = getThemeObject('pie', base, { label: { lineWidth: 0 } }).theme;
-    const [withoutOutline] = getDataLabels(disabled, pie)!;
+    const [withoutOutline] = getLabels(disabled, pie)!;
     expect(withoutOutline.lineWidth).toBe(0);
     expect(withoutOutline.transform).not.toContainEqual({ type: 'overflowStroke' });
   });
@@ -69,15 +50,14 @@ describe('getDataLabels', () => {
       tokens: { colorText: '#111827', colorTextInverse: '#ffffff' },
       style: { label: { fontSize: 13, position: 'outside', transform: [{ type: 'overlapHide' }] } },
     });
-    const options = { layout: { type: 'column' }, text: 'value' } as const;
-    expect(getDataLabels(theme, options)).toMatchObject([
+    expect(getLabels(theme, column)).toMatchObject([
       {
         text: 'value',
         position: 'inside',
         fontSize: 13,
       },
     ]);
-    expect(getDataLabels(theme, { ...options, label: false })).toEqual([]);
+    expect(getLabels(theme, { ...column, label: false })).toEqual([]);
   });
 
   it.each([
@@ -150,9 +130,9 @@ describe('getDataLabels', () => {
         backgroundColor,
         ...(explicitFill ? { label: { fill: explicitFill } } : {}),
       });
-      const [options] = getDataLabels(theme, {
+      const [options] = getLabels(theme, {
+        type: 'bar',
         text: 'value',
-        layout: { type: 'bar' },
         hasExplicitLabelFill,
       })!;
       label.attr({ fill: options.fill, dependentElement: mark });
@@ -166,11 +146,9 @@ describe('getDataLabels', () => {
   );
 
   it('keeps pie labels visible by default only up to eight slices', () => {
-    expect(getDataLabels({}, { layout: { type: 'pie', count: 8 }, text: 'value' })).toMatchObject([
-      { position: 'outside' },
-    ]);
-    const dense = { layout: { type: 'pie', count: 9 }, text: 'value' } as const;
-    expect(getDataLabels({}, dense)).toBeUndefined();
-    expect(getDataLabels({}, { ...dense, label: { format: '.2%' } })).toHaveLength(1);
+    expect(getLabels({}, { ...pie, count: 8 })).toMatchObject([{ position: 'outside' }]);
+    const dense = { ...pie, count: 9 };
+    expect(getLabels({}, dense)).toBeUndefined();
+    expect(getLabels({}, { ...dense, label: { format: '.2%' } })).toHaveLength(1);
   });
 });

@@ -87,7 +87,10 @@ describe('render - funnel theme', () => {
       { category: 'Visit', value: 1000 },
       { category: 'Buy', value: 300 },
     ];
-    Funnel(options).render({ data, label: { format: ',.2f' } });
+    const chart = Funnel(options);
+    chart.render({ data });
+    expect(chartOptions.at(-1).children[0].labels[0].text(data[0])).toBe('Visit\n1k');
+    chart.render({ data, label: { format: ',.2f' } });
     const [stages, overall] = chartOptions.at(-1).children;
     expect(stages.labels[0].text(data[0])).toBe('Visit\n1,000.00');
     expect(overall.labels[0].text).toContain('30.0%');

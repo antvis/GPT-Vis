@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { CHART_FONT_FAMILY, getDataLabelFormatter } from '../../util';
+import { CHART_FONT_FAMILY, getLabels } from '../../util';
 
 // Default dimensions used for font size calculation when not explicitly provided
 const DEFAULT_WIDTH = 640;
@@ -94,8 +94,6 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
     const fontSize = Math.min(Math.max(inferFontSize, 24), 64);
     const chartSize = Math.min(width ?? DEFAULT_WIDTH, height ?? DEFAULT_HEIGHT);
     const waveLength = Math.min(Math.max(chartSize * 0.4, 96), 192);
-    const formattedPercent = `${Number((normalizedPercent * 100).toFixed(1))}%`;
-    const labelText = label === false ? '' : getDataLabelFormatter(label)?.(normalizedPercent);
     const liquidColor = colors[0];
     const isAcademy = baseTheme === 'academy';
     const outlineShadowColor =
@@ -119,7 +117,6 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
       title: title ? { title, subtitle } : '',
       inset: 20,
       style: {
-        contentText: formattedPercent,
         contentFontSize: fontSize,
         contentFill: rendererTheme.label!.fill,
         contentStroke: backgroundColor,
@@ -148,7 +145,11 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
         // Use palette color if provided
         ...(liquidColor ? { fill: liquidColor, outlineStroke: liquidColor } : {}),
         ...liquidStyle,
-        ...(labelText !== undefined ? { contentText: labelText } : {}),
+        ...getLabels(rendererTheme, {
+          type: 'liquid',
+          label,
+          percent: normalizedPercent,
+        }),
         shape: resolvedShape,
       },
 

@@ -13,8 +13,8 @@ import {
   getChartAnimation,
   getChartVisualTokens,
   getColorLegend,
-  getDataLabels,
   getElementHoverScaleInteraction,
+  getLabels,
 } from '../../util';
 
 /**
@@ -78,9 +78,6 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
 
-  // Precision multiplier for rounding percentages to 4 decimal places
-  const PERCENTAGE_PRECISION_MULTIPLIER = 10000;
-
   /**
    * Render the pie chart with the given configuration.
    */
@@ -141,19 +138,14 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
         color: { range: colors },
       },
       legend: getColorLegend(true),
-      labels: getDataLabels(rendererTheme, {
+      labels: getLabels(rendererTheme, {
+        type: 'pie',
         label,
-        layout: { type: 'pie', count: data.length },
+        count: data.length,
         buildText:
           (formatShare) =>
-          ({ category, value }: PieDataItem) => {
-            const share = sumValue ? value / sumValue : 0;
-            if (formatShare) return `${category}: ${formatShare(share)}`;
-            const percentage =
-              Math.round(share * 100 * PERCENTAGE_PRECISION_MULTIPLIER) /
-              PERCENTAGE_PRECISION_MULTIPLIER;
-            return `${category}: ${Number(percentage.toFixed(1))}%`;
-          },
+          ({ category, value }: PieDataItem) =>
+            `${category}: ${formatShare(sumValue ? value / sumValue : 0)}`,
         style: { annotationNativePercentage: true },
       }),
       tooltip: {
