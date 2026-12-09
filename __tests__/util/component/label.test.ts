@@ -60,14 +60,52 @@ describe('getLabels', () => {
     expect(getLabels(theme, { ...column, label: false })).toEqual([]);
   });
 
+  it('preserves an explicit zero font size through interval layout', () => {
+    const selection = new Selection([]);
+    const mark = selection.createElement('rect');
+    mark.attr({ width: 40, height: 20 });
+    const label = selection.createElement('g');
+    const ink = selection.createElement('rect');
+    ink.id = 'text';
+    label.appendChild(ink);
+
+    const { theme } = getThemeObject('column', 'default', { label: { fontSize: 0 } });
+    const [options] = getLabels(theme, column)!;
+    const [layout] = options.transform as { type: () => (labels: (typeof label)[]) => void }[];
+    label.attr({ fontSize: options.fontSize, dependentElement: mark });
+    layout.type()([label]);
+
+    expect(label.attr('fontSize')).toBe(0);
+  });
+
   it.each([
     { name: 'fully inside a bright mark', height: 20, fill: '#333333', outlined: false },
     {
       name: 'fully inside the default blue mark',
       markFill: '#5B6CFF',
+      backgroundColor: '#FFFFFF',
+      fillOpacity: 0.96,
       height: 20,
       fill: '#FFFFFF',
       outlined: false,
+    },
+    {
+      name: 'fully inside a red mark with insufficient contrast for dark gray',
+      markFill: '#EF6A6A',
+      backgroundColor: '#FFFFFF',
+      fillOpacity: 0.96,
+      height: 20,
+      fill: '#000000',
+      outlined: false,
+    },
+    {
+      name: 'across the same red mark and the canvas',
+      markFill: '#EF6A6A',
+      backgroundColor: '#FFFFFF',
+      fillOpacity: 0.96,
+      height: 14,
+      fill: '#333333',
+      outlined: true,
     },
     {
       name: 'within rounding tolerance at the edge',
@@ -113,13 +151,14 @@ describe('getLabels', () => {
       backgroundColor,
       height,
       opacity = 1,
+      fillOpacity = 1,
       explicitFill,
       fill,
       outlined,
     }) => {
       const selection = new Selection([]);
       const mark = selection.createElement('rect');
-      mark.attr({ width: 40, height, fill: markFill, opacity });
+      mark.attr({ width: 40, height, fill: markFill, opacity, fillOpacity });
       const label = selection.createElement('g');
       const ink = selection.createElement('rect');
       ink.id = 'text';

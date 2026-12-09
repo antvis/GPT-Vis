@@ -6,7 +6,7 @@ import { formatCompactNumber } from '../number-format';
 
 const LIGHT_LABEL = '#FFFFFF';
 const DARK_LABEL = '#333333';
-const MIN_SHARED_CONTRAST = 4.5;
+const MIN_LABEL_CONTRAST = 4.5;
 
 const lightLabelLuminance = luminance(rgb(LIGHT_LABEL));
 const darkLabelLuminance = luminance(rgb(DARK_LABEL));
@@ -260,10 +260,11 @@ function contrastRatio(text: number, surface: number) {
   return (Math.max(text, surface) + 0.05) / (Math.min(text, surface) + 0.05);
 }
 
-function contrastingFill(surface: number) {
-  return contrastRatio(lightLabelLuminance, surface) >= contrastRatio(darkLabelLuminance, surface)
-    ? LIGHT_LABEL
-    : DARK_LABEL;
+function contrastingFill(surface: number, allowBlackFallback = false) {
+  const light = contrastRatio(lightLabelLuminance, surface);
+  const dark = contrastRatio(darkLabelLuminance, surface);
+  if (light >= dark) return LIGHT_LABEL;
+  return allowBlackFallback && dark < MIN_LABEL_CONTRAST ? '#000000' : DARK_LABEL;
 }
 
 function chooseInsideLabelFill(
@@ -273,13 +274,14 @@ function chooseInsideLabelFill(
 ) {
   if (coverage === 0 && canvasLuminance !== undefined) return contrastingFill(canvasLuminance);
   if (markLuminance === undefined) return undefined;
-  if (coverage === 1 || canvasLuminance === undefined) return contrastingFill(markLuminance);
+  if (coverage === 1) return contrastingFill(markLuminance, true);
+  if (canvasLuminance === undefined) return contrastingFill(markLuminance);
 
   const sharedContrast = (text: number) =>
     Math.min(contrastRatio(text, markLuminance), contrastRatio(text, canvasLuminance));
   const light = sharedContrast(lightLabelLuminance);
   const dark = sharedContrast(darkLabelLuminance);
-  if (Math.max(light, dark) >= MIN_SHARED_CONTRAST) return light >= dark ? LIGHT_LABEL : DARK_LABEL;
+  if (Math.max(light, dark) >= MIN_LABEL_CONTRAST) return light >= dark ? LIGHT_LABEL : DARK_LABEL;
   return contrastingFill(coverage >= 0.5 ? markLuminance : canvasLuminance);
 }
 
@@ -303,7 +305,8 @@ function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakM
       const mark = label.attr('dependentElement') as Label | undefined;
       if (!mark || !label.getElementById('text')) continue;
       const box = bounds(mark.getLocalBounds());
-      const font = Number(label.attr('fontSize')) || 12;
+      const configuredFont = Number(label.attr('fontSize') ?? 12);
+      const font = Number.isFinite(configuredFont) ? configuredFont : 12;
       const band = type === 'bar' ? box.bottom - box.top : box.right - box.left;
       label.attr({
         textAlign: 'center',
