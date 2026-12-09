@@ -1,60 +1,368 @@
-import type { Theme } from '@antv/g2';
-import { format } from '@antv/vendor/d3-format';
+import type { G2Context, Theme } from '@antv/g2';
+import { rgb } from '@antv/vendor/d3-color';
+import { format, formatSpecifier } from '@antv/vendor/d3-format';
+import type { DataLabelConfig } from '../../types';
+import { formatCompactNumber } from '../number-format';
 
-const formatDecimalLabel = format('.4~r');
-const formatSILabel = format('.4~s');
+const LIGHT_LABEL = '#FFFFFF';
+const DARK_LABEL = '#333333';
+const MIN_LABEL_CONTRAST = 4.5;
 
-export function formatDataLabelValue(value: unknown): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
-  return Math.abs(value) < 1 ? formatDecimalLabel(value) : formatSILabel(value);
-}
+const lightLabelLuminance = luminance(rgb(LIGHT_LABEL));
+const darkLabelLuminance = luminance(rgb(DARK_LABEL));
 
-/** Label content and placement belong to the chart; paint comes from the native theme. */
-export function getDataLabels(
+type View = NonNullable<G2Context['views']>[number];
+type Label = Parameters<View['labelTransform']>[0][number];
+type Point = [number, number];
+type Box = { left: number; top: number; right: number; bottom: number };
+type InkBounds = (label: Label) => Box | undefined;
+type LabelStyle = Record<string, unknown>;
+type NumberFormatter = (value: unknown) => string;
+type IntervalLayout = {
+  type: 'bar' | 'column' | 'waterfall';
+  grouped?: boolean;
+};
+type LabelLayout = IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'venn' };
+type LabelRules = {
+  defaultVisible: boolean;
+  position: 'inside' | 'outside';
+  inkBounds?: InkBounds;
+  transforms?: Record<string, unknown>[];
+  formatter?: (value: unknown, datum: Record<string, unknown>, index: number) => string;
+  formatTextValue?: (value: number) => string;
+};
+type MarkLabelOptions = LabelLayout & {
+  label?: DataLabelConfig;
+  hasExplicitLabelFill?: boolean;
+  style?: LabelStyle;
+} & ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
+type LiquidLabelOptions = {
+  type: 'liquid';
+  label?: DataLabelConfig;
+  percent: number;
+};
+type MarkLabels = Record<string, unknown>[] | undefined;
+type LiquidLabel = { contentText: string };
+
+export function getLabels(theme: Theme, options: LiquidLabelOptions): LiquidLabel;
+export function getLabels(theme: Theme, options: MarkLabelOptions): MarkLabels;
+export function getLabels(
   theme: Theme,
-  {
-    visible,
-    defaultVisible = false,
-    contrast,
-    style,
-    transform,
-    formatter = formatDataLabelValue,
-    ...content
-  }: {
-    visible?: boolean;
-    defaultVisible?: boolean;
-    contrast?: 'inside' | 'outside';
-    style?: Record<string, unknown>;
-    transform?: Record<string, unknown>[];
-    text: unknown;
-    position?: string;
-    dx?: number;
-    dy?: number;
-    formatter?: string | ((value: unknown) => string);
-  },
-): Record<string, unknown>[] | undefined {
-  if (visible === false) return [];
-  if (visible !== true && !defaultVisible) return undefined;
-  const paint = contrast === 'inside' ? theme.innerLabel : theme.label;
-  const textColor = theme.label?.fill;
-  const inverseColor = theme.innerLabel?.fill;
-  const contrastTransform =
-    contrast === 'inside' && textColor !== inverseColor
-      ? [{ type: 'contrastReverse', palette: [textColor, inverseColor] }]
-      : [];
-  // Native overflowStroke chooses a contrasting outline when a label crosses its
-  // mark's edge. Inside labels retain contrastReverse; explicit paint wins.
-  const strokeTransform =
-    paint?.stroke === undefined && style?.stroke === undefined ? [{ type: 'overflowStroke' }] : [];
-  const transforms = [...contrastTransform, ...strokeTransform, ...(transform ?? [])];
+  options: MarkLabelOptions | LiquidLabelOptions,
+): MarkLabels | LiquidLabel {
+  if (options.type === 'liquid') return getLiquidLabel(options);
+
+  const { label, hasExplicitLabelFill, style } = options;
+  if (label === false) return [];
+  const rules = getLabelRules(options);
+  if (!label && !rules.defaultVisible) return undefined;
+
+  const formatLabel = resolveLabelFormatter(label);
+  const content =
+    'buildText' in options
+      ? { text: options.buildText(formatLabel ?? rules.formatTextValue ?? formatCompactNumber) }
+      : { text: options.text, formatter: formatLabel ?? rules.formatter ?? formatCompactNumber };
+  const inside = rules.position === 'inside';
+  const paint = inside ? theme.innerLabel : theme.label;
+  const autoStroke =
+    paint?.stroke === undefined &&
+    style?.stroke === undefined &&
+    (paint?.lineWidth ?? style?.lineWidth) !== 0;
+  const transforms = rules.transforms ?? [];
+  if (inside) {
+    const autoContrast = !hasExplicitLabelFill && style?.fill === undefined;
+    if (autoContrast || autoStroke) {
+      transforms.push({
+        type: styleInsideLabel({
+          autoContrast,
+          autoStroke,
+          background: theme.view?.viewFill,
+          fallbackFill: paint?.fill,
+          inkBounds: rules.inkBounds,
+        }),
+      });
+    }
+  } else if (autoStroke) {
+    transforms.unshift({ type: 'overflowStroke' });
+  }
+
   return [
     {
       ...content,
-      formatter,
-      ...(strokeTransform.length ? { lineWidth: 1.5, paintFirst: 'stroke' } : {}),
+      position: rules.position,
+      ...(autoStroke ? { lineWidth: 2, paintFirst: 'stroke' } : {}),
       ...(transforms.length ? { transform: transforms } : {}),
       ...style,
       ...paint,
     },
   ];
+}
+
+function getLabelRules(layout: LabelLayout): LabelRules {
+  switch (layout.type) {
+    case 'bar':
+    case 'column':
+      return getIntervalLabelRules(layout);
+    case 'waterfall':
+      return { ...getIntervalLabelRules(layout), formatter: formatWaterfallLabel };
+    case 'pie':
+      return getPieLabelRules(layout.count);
+    case 'funnel':
+    case 'venn':
+      return { defaultVisible: true, position: 'inside' };
+  }
+}
+
+function getPieLabelRules(count: number): LabelRules {
+  return {
+    defaultVisible: count <= 8,
+    position: 'outside',
+    formatTextValue: formatPieShare,
+    transforms: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
+  };
+}
+
+function formatPieShare(share: number) {
+  const precision = 10_000;
+  const percentage = Math.round(share * 100 * precision) / precision;
+  return `${Number(percentage.toFixed(1))}%`;
+}
+
+function getLiquidLabel({ label, percent }: LiquidLabelOptions): LiquidLabel {
+  if (label === false) return { contentText: '' };
+  const formatter = resolveLabelFormatter(label);
+  if (formatter) return { contentText: formatter(percent) };
+  return { contentText: `${Number((percent * 100).toFixed(1))}%` };
+}
+
+function formatWaterfallLabel(value: unknown, datum: Record<string, unknown>, index: number) {
+  const text = formatCompactNumber(value);
+  const isIncrease =
+    index > 0 &&
+    !datum.isTotal &&
+    !datum.isIntermediateTotal &&
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value > 0;
+  return isIncrease ? `+${text}` : text;
+}
+
+function resolveLabelFormatter(label?: DataLabelConfig): NumberFormatter | undefined {
+  const specifier = typeof label === 'object' ? label?.format : undefined;
+  if (typeof specifier !== 'string' || !specifier) return undefined;
+  try {
+    const parsed = formatSpecifier(specifier);
+    if ((parsed.width ?? 0) > 100) return undefined;
+    const formatNumber = format(specifier);
+    return (value) =>
+      typeof value === 'number' && Number.isFinite(value)
+        ? formatNumber(value)
+        : formatCompactNumber(value);
+  } catch {
+    return undefined;
+  }
+}
+
+function containsLabel(label: Box, mark: Box) {
+  const epsilon = 0.01;
+  return (
+    label.left >= mark.left - epsilon &&
+    label.right <= mark.right + epsilon &&
+    label.top >= mark.top - epsilon &&
+    label.bottom <= mark.bottom + epsilon
+  );
+}
+
+function getMarkCoverage(label: Box, mark: Box) {
+  const area = (label.right - label.left) * (label.bottom - label.top);
+  if (area <= 0) return 0;
+  const width = Math.max(0, Math.min(label.right, mark.right) - Math.max(label.left, mark.left));
+  const height = Math.max(0, Math.min(label.bottom, mark.bottom) - Math.max(label.top, mark.top));
+  return (width * height) / area;
+}
+
+function bounds({ min, max }: ReturnType<Label['getBounds']>): Box {
+  return { left: min[0], top: min[1], right: max[0], bottom: max[1] };
+}
+
+function solidColor(fill: unknown) {
+  if (typeof fill !== 'string') return undefined;
+  const color = rgb(fill);
+  return color.opacity > 0 && [color.r, color.g, color.b].every(Number.isFinite)
+    ? color
+    : undefined;
+}
+
+function styleInsideLabel({
+  autoContrast,
+  autoStroke,
+  background,
+  fallbackFill,
+  inkBounds,
+}: {
+  autoContrast: boolean;
+  autoStroke: boolean;
+  background: unknown;
+  fallbackFill: unknown;
+  inkBounds?: InkBounds;
+}) {
+  const canvasFill = solidColor(background);
+  const canvasLuminance = canvasFill && luminance(canvasFill);
+  return (): View['labelTransform'] => (labels) => {
+    for (const label of labels) {
+      const text = label.getElementById('text');
+      const mark = label.attr('dependentElement') as Label | undefined;
+      if (!text || !mark) continue;
+      const textBox = inkBounds?.(label) ?? bounds(text.getBounds());
+      const markBox = bounds(mark.getBounds());
+      const markFill = mark.attr('fill');
+      const contained = containsLabel(textBox, markBox);
+      if (autoContrast) {
+        const coverage = contained ? 1 : getMarkCoverage(textBox, markBox);
+        const opacity = Number(mark.attr('opacity') ?? 1) * Number(mark.attr('fillOpacity') ?? 1);
+        const surface = getMarkSurface(markFill, opacity, canvasFill);
+        const fill =
+          chooseInsideLabelFill(coverage, surface && luminance(surface), canvasLuminance) ??
+          fallbackFill;
+        if (fill !== undefined) label.attr('fill', fill);
+      }
+      if (autoStroke) {
+        label.attr('stroke', !contained && solidColor(markFill) ? markFill : 'none');
+      }
+    }
+    return labels;
+  };
+}
+
+function getMarkSurface(fill: unknown, opacity: number, background?: ReturnType<typeof rgb>) {
+  if (typeof fill !== 'string') return undefined;
+  const color = rgb(fill);
+  const alpha = Math.min(1, Math.max(0, color.opacity * opacity));
+  if (alpha === 0) return background;
+  if (!Number.isFinite(alpha) || ![color.r, color.g, color.b].every(Number.isFinite)) return;
+  if (alpha === 1 || !background) return color;
+  return rgb(
+    color.r * alpha + background.r * (1 - alpha),
+    color.g * alpha + background.g * (1 - alpha),
+    color.b * alpha + background.b * (1 - alpha),
+  );
+}
+
+function luminance({ r, g, b }: ReturnType<typeof rgb>) {
+  const linear = (channel: number) => {
+    const value = Math.min(255, Math.max(0, channel)) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+function contrastRatio(text: number, surface: number) {
+  return (Math.max(text, surface) + 0.05) / (Math.min(text, surface) + 0.05);
+}
+
+function contrastingFill(surface: number, allowBlackFallback = false) {
+  const light = contrastRatio(lightLabelLuminance, surface);
+  const dark = contrastRatio(darkLabelLuminance, surface);
+  if (light >= dark) return LIGHT_LABEL;
+  return allowBlackFallback && dark < MIN_LABEL_CONTRAST ? '#000000' : DARK_LABEL;
+}
+
+function chooseInsideLabelFill(
+  coverage: number,
+  markLuminance: number | undefined,
+  canvasLuminance: number | undefined,
+) {
+  if (coverage === 0 && canvasLuminance !== undefined) return contrastingFill(canvasLuminance);
+  if (markLuminance === undefined) return undefined;
+  if (coverage === 1) return contrastingFill(markLuminance, true);
+  if (canvasLuminance === undefined) return contrastingFill(markLuminance);
+
+  const sharedContrast = (text: number) =>
+    Math.min(contrastRatio(text, markLuminance), contrastRatio(text, canvasLuminance));
+  const light = sharedContrast(lightLabelLuminance);
+  const dark = sharedContrast(darkLabelLuminance);
+  if (Math.max(light, dark) >= MIN_LABEL_CONTRAST) return light >= dark ? LIGHT_LABEL : DARK_LABEL;
+  return contrastingFill(coverage >= 0.5 ? markLuminance : canvasLuminance);
+}
+
+function getIntervalLabelRules(layout: IntervalLayout): LabelRules {
+  const inkBoxes = new WeakMap<Label, Box>();
+  return {
+    defaultVisible: true,
+    position: 'inside',
+    inkBounds: (label) => inkBoxes.get(label),
+    transforms: [{ type: createIntervalLayout(layout, inkBoxes) }],
+  };
+}
+
+function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakMap<Label, Box>) {
+  let meter: CanvasRenderingContext2D | null | undefined;
+  return (): View['labelTransform'] => (labels) => {
+    meter ??=
+      typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+    for (const label of labels) {
+      inkBoxes.delete(label);
+      const mark = label.attr('dependentElement') as Label | undefined;
+      if (!mark || !label.getElementById('text')) continue;
+      const box = bounds(mark.getLocalBounds());
+      const configuredFont = Number(label.attr('fontSize') ?? 12);
+      const font = Number.isFinite(configuredFont) ? configuredFont : 12;
+      const band = type === 'bar' ? box.bottom - box.top : box.right - box.left;
+      label.attr({
+        textAlign: 'center',
+        textBaseline: 'middle',
+        fontSize: grouped && band < font ? Math.min(font, 11) : font,
+      });
+      const measured = measureLabelGlyphs(label, meter);
+      const [markX, markY] = center(box);
+      const [inkX, inkY] = measured ? center(measured) : [0, 0];
+      label.attr({ x: markX - inkX, y: markY - inkY });
+      if (measured) {
+        const [left, top] = label.getPosition();
+        inkBoxes.set(label, translate(measured, left, top));
+      }
+    }
+    return labels;
+  };
+}
+
+function measureLabelGlyphs(
+  label: Label,
+  meter: CanvasRenderingContext2D | null | undefined,
+): Box | undefined {
+  const text = label.getElementById('text');
+  if (!text || !meter) return;
+  const { fontSize, fontFamily, fontStyle, fontWeight } = text.parsedStyle;
+  meter.font = `${fontStyle ?? 'normal'} ${fontWeight ?? 'normal'} ${fontSize}px ${fontFamily ?? 'sans-serif'}`;
+  meter.textAlign = 'center';
+  meter.textBaseline = 'middle';
+  const {
+    actualBoundingBoxLeft,
+    actualBoundingBoxRight,
+    actualBoundingBoxAscent,
+    actualBoundingBoxDescent,
+  } = meter.measureText(String(label.attr('text')));
+  if (
+    [
+      actualBoundingBoxLeft,
+      actualBoundingBoxRight,
+      actualBoundingBoxAscent,
+      actualBoundingBoxDescent,
+    ].every(Number.isFinite)
+  ) {
+    return {
+      left: -actualBoundingBoxLeft,
+      right: actualBoundingBoxRight,
+      top: -actualBoundingBoxAscent,
+      bottom: actualBoundingBoxDescent,
+    };
+  }
+}
+
+function center(box: Box): Point {
+  return [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
+}
+
+function translate(box: Box, x: number, y: number): Box {
+  return { left: box.left + x, right: box.right + x, top: box.top + y, bottom: box.bottom + y };
 }

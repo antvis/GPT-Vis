@@ -136,4 +136,16 @@ describe('render - pie theme', () => {
       'Research and engineering: 20%',
     );
   });
+
+  it('formats shares without changing category names', () => {
+    const data = [
+      { category: 'Research', value: 3 },
+      { category: 'Design', value: 5 },
+    ];
+    const chart = Pie(options);
+    chart.render({ data });
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 37.5%');
+    chart.render({ data, label: { format: '.2%' } });
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 37.50%');
+  });
 });

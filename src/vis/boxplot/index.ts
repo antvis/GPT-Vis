@@ -1,7 +1,7 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getCartesianAxis, getColorLegend } from '../../util';
+import { getAxis, getColorLegend } from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -148,9 +148,9 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode: encode,
-      axis: getCartesianAxis(
+      axis: getAxis(
         {
-          xType: 'category',
+          chart: { type: 'boxplot' },
           xValues: data.map(({ category }) => category),
           container,
           chartWidth: width,
@@ -159,7 +159,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
           axisYTitle,
         },
         rendererTheme,
-      ),
+      ).axis,
       scale: {
         x: { paddingInner: 0.6, paddingOuter: 0.3 },
         series: { paddingInner: 0.3, paddingOuter: 0.1 },

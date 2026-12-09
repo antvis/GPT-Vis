@@ -9,6 +9,7 @@
   type: 'pie';
   data: { category: string; value: number }[];
   innerRadius?: number;
+  label?: DataLabelConfig;
 }
 ```
 
@@ -21,10 +22,11 @@
   type: 'funnel';
   data: { category: string; value: number }[];
   conversionRateLabel?: string;
+  label?: DataLabelConfig;
 }
 ```
 
-数据顺序就是流程顺序，通常应从上一步到下一步排列。
+数据顺序就是流程顺序，通常应从上一步到下一步排列。`label` 只控制各阶段的主标签，不影响转化率标注。
 
 ## `waterfall`
 
@@ -39,10 +41,11 @@
   }[];
   axisXTitle?: string;
   axisYTitle?: string;
+  label?: DataLabelConfig;
 }
 ```
 
-普通增减项通过正负 `value` 表示；汇总项设置 `isIntermediateTotal` 或 `isTotal`。瀑布图色板顺序为 `[正值色, 负值色, 汇总色]`。
+普通增减项通过正负 `value` 表示；汇总项设置 `isIntermediateTotal` 或 `isTotal`。瀑布图色板顺序为 `[正值色, 负值色, 汇总色]`。默认只给正向变化加 `+`；显式设置 `label.format` 后，所有项都遵循该格式的符号规则。
 
 ## `liquid`
 
@@ -51,6 +54,7 @@
   type: 'liquid';
   percent: number;
   shape?: 'rect' | 'circle' | 'pin' | 'triangle';
+  label?: DataLabelConfig;
 }
 ```
 

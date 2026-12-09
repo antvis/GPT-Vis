@@ -6,6 +6,9 @@ export type { BuiltinThemeName, ChartType, ThemeSpec, ThemeStyle, ThemeTokens } 
 /** Built-in visualization themes supported by GPT-Vis. */
 export type VisualizationTheme = BuiltinThemeName | ThemeSpec;
 
+/** Show, hide, or set a D3 number format for a chart's data labels. */
+export type DataLabelConfig = boolean | { format: string };
+
 /** Common construction options shared by every visualization. */
 export interface VisualizationOptions {
   container: string | HTMLElement;

@@ -71,6 +71,8 @@ type CommonConfig = {
 
 `ChartType` 是上表的类型集合。`ThemeStyle` 提供 `backgroundColor`、`palette`、`title`、`axis`、`legend`、`label`、`mark`、`node`、`edge`、`table`、`summary`、`texture` 等命名空间，各图表只消费支持的字段。需要精确样式字段时查看 [Theme Creator 的配置表](references/theme-creator.md#style-namespaces-style-and-chartstypestyle)。
 
+数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`waterfall`、`funnel`、`pie` 和 `liquid`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例（例如 `.2%` 将 `0.375` 显示为 `37.50%`）。不影响坐标轴、Tooltip、文本标签或标注；外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
+
 支持标注的图表通过 `annotations` 数组配置，公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有 26 种图表都已接入标注，生成前读取标注参考。
 
 `render()` 接收 JSON 配置对象、以 `vis <type>` 开头的 Syntax 字符串，或 Summary 的 T8 文本。同类型重复渲染复用图表实例，切换类型时销毁旧图表。页面或组件卸载时调用 `destroy()`。

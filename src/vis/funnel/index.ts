@@ -1,12 +1,16 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_FONT_FAMILY,
   CHART_STYLE_DEFAULTS,
-  formatDataLabelValue,
   getChartVisualTokens,
-  getDataLabels,
+  getLabels,
   resolveChartLocale,
 } from '../../util';
 
@@ -28,6 +32,7 @@ export interface FunnelConfig {
   title?: string;
   subtitle?: string;
   conversionRateLabel?: string;
+  label?: DataLabelConfig;
   style?: ThemeStyle;
 }
 
@@ -105,6 +110,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       title,
       subtitle,
       conversionRateLabel,
+      label,
       style: localStyle = {},
     } = config;
     const chartLocale = resolveChartLocale(locale);
@@ -181,18 +187,20 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       ],
     };
     const primaryLabels =
-      getDataLabels(rendererTheme, {
+      getLabels(rendererTheme, {
+        type: 'funnel',
+        label,
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: {
           fontFamily: CHART_FONT_FAMILY,
           fontSize: 12,
           fontWeight: 500,
           lineHeight: 17,
         },
-        defaultVisible: true,
-        text: ({ category, value }: FunnelDataItem) =>
-          `${category}\n${Number.isFinite(value) ? formatDataLabelValue(value) : '—'}`,
-        position: 'inside',
-        contrast: 'inside',
+        buildText:
+          (formatStageValue) =>
+          ({ category, value }: FunnelDataItem) =>
+            `${category}\n${Number.isFinite(value) ? formatStageValue(value) : '—'}`,
       }) ?? [];
 
     // Create chart

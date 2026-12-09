@@ -1,7 +1,7 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getDataLabels } from '../../util';
+import { getLabels } from '../../util';
 
 /**
  * VennDataItem is the type for each data item in the venn chart.
@@ -131,11 +131,10 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
         opacity: (d: VennDataItem) => (normalizeVennSets(d.sets).length > 1 ? 0.001 : 0.65),
         ...pathMark,
       },
-      labels: getDataLabels(rendererTheme, {
+      labels: getLabels(rendererTheme, {
+        type: 'venn',
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: { fillOpacity: 0.85, fontSize: 10 },
-        defaultVisible: true,
-        position: 'inside',
-        contrast: 'inside',
         text: (d: VennDataItem) => d.label || '',
       }),
 

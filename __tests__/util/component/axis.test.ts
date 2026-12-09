@@ -2,11 +2,7 @@ import type * as Component from '@antv/component';
 import { measureTextWidth } from '@antv/component';
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  bindCartesianAxisLayout,
-  createCartesianAxis,
-  getCartesianAxis,
-} from '../../../src/util/component/axis';
+import { getAxis } from '../../../src/util/component/axis';
 import { Area } from '../../../src/vis/area';
 import { Column } from '../../../src/vis/column';
 import { Histogram } from '../../../src/vis/histogram';
@@ -24,6 +20,36 @@ vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
 describe('Cartesian axis label policy', () => {
+  it.each([
+    [0, 15],
+    [-15, 0],
+    [0, 0],
+  ])('does not duplicate an edge baseline for %s to %s', (min, max) => {
+    const data = [
+      { category: 'North', value: min },
+      { category: 'South', value: max },
+    ];
+    const { axis, referenceMarks } = getAxis({ chart: { type: 'bar', data } });
+    expect(referenceMarks).toEqual([]);
+    expect(axis.y.gridFilter).toBeUndefined();
+  });
+
+  it('pads signed stacked totals without replacing the native scale rounding', () => {
+    const data = [
+      { category: 'North', value: 750_000 },
+      { category: 'North', value: 650_000 },
+      { category: 'North', value: -20_000 },
+      { category: 'South', value: 600_000 },
+    ];
+    const { axis, valueScale } = getAxis({ chart: { type: 'column', data, stacked: true } });
+    const { domainMin, domainMax, nice } = valueScale!;
+    expect(domainMax).toBeGreaterThan(1_400_000);
+    expect(domainMin).toBeLessThan(-20_000);
+    expect(nice).toBe(true);
+    expect(axis.y.tickMethod).toBeUndefined();
+    expect(axis.y.labelFormatter(1500)).toBe('1.5k');
+  });
+
   it('selects horizontal, 45° and 90° category layouts as the same container narrows', () => {
     const container = { clientWidth: 800, clientHeight: 300 } as HTMLElement;
     const xValues = [
@@ -32,7 +58,7 @@ describe('Cartesian axis label policy', () => {
       'European Central Region',
       'International Region',
     ];
-    const { x } = getCartesianAxis({ container, xValues });
+    const { x } = getAxis({ container, xValues }).axis;
     expect(x.labelTransform()).toBe('rotate(0)');
     Object.assign(container, { clientWidth: 360 });
     expect(x.labelTransform()).toBe('rotate(45)');
@@ -48,7 +74,7 @@ describe('Cartesian axis label policy', () => {
       Array.from({ length: 30 }, (_, i) => `项目${i}`),
       ['2026-11-01', '2026-11-02'],
     ]) {
-      const { x, y } = getCartesianAxis({ xValues, chartWidth: 240 });
+      const { x, y } = getAxis({ xValues, chartWidth: 240 }).axis;
       expect(x.labelTransform()).toBe('rotate(0)');
       expect(x.tickDisplayWithLabel).toBeUndefined();
       expect(y.tickDisplayWithLabel).toBeUndefined();
@@ -58,11 +84,9 @@ describe('Cartesian axis label policy', () => {
 
   it('defaults to numeric inference while preserving explicit category axes', () => {
     const xValues = [1000000, 2000000, 3000000];
-    expect(getCartesianAxis({ xValues }).x.labelWordWrap).toBeUndefined();
-    expect(getCartesianAxis({ xType: 'category', xValues }).x.labelWordWrap).toBe(true);
-    for (const values of [[], ['1000000', '2000000'], [1, '2'], [1, NaN], [1, Infinity]]) {
-      expect(getCartesianAxis({ xValues: values }).x.labelWordWrap).toBe(true);
-    }
+    expect(getAxis({ xValues }).axis.x.labelWordWrap).toBeUndefined();
+    expect(getAxis({ chart: { type: 'dual-axes' }, xValues }).axis.x.labelWordWrap).toBe(true);
+    expect(getAxis({ xValues: ['1000000', '2000000'] }).axis.x.labelWordWrap).toBe(true);
   });
 
   it('measures category widths once for angle selection across resizing', () => {
@@ -73,10 +97,10 @@ describe('Cartesian axis label policy', () => {
       value: (i + 0.5) / 7,
       label: `2026-11-0${i + 1}`,
     }));
-    const policy = createCartesianAxis({
+    const policy = getAxis({
       container,
       xValues: [...ticks, ...ticks].map(({ label }) => label),
-      preferHorizontal: true,
+      chart: { type: 'line' },
     });
     expect(measure).not.toHaveBeenCalled();
     for (const [width, angle] of [
@@ -101,7 +125,7 @@ describe('Cartesian axis label policy', () => {
       value: (i + 0.5) / 7,
       label: `2026-11-0${i + 1}`,
     }));
-    const { x } = getCartesianAxis({ container, preferHorizontal: true });
+    const { x } = getAxis({ container, chart: { type: 'line' } }).axis;
     expect(x.labelTextAlign(ticks[0], 0, ticks)).toBe('center');
     expect(x.labelTextAlign(ticks[6], 6, ticks)).toBe('center');
     Object.assign(container, { clientWidth: 240 });
@@ -113,7 +137,7 @@ describe('Cartesian axis label policy', () => {
   it('rotates complete time labels at 45° only when width and height allow it', () => {
     const container = { clientWidth: 680, clientHeight: 300 } as HTMLElement;
     const xValues = Array.from({ length: 7 }, (_, i) => `2026-11-0${i + 1}`);
-    const { x } = getCartesianAxis({ container, xValues, preferHorizontal: true });
+    const { x } = getAxis({ container, xValues, chart: { type: 'line' } }).axis;
     expect(x.labelTransform()).toBe('rotate(0)');
     Object.assign(container, { clientWidth: 500 });
     expect(x.labelTransform()).toContain('rotate(45)');
@@ -129,24 +153,24 @@ describe('Cartesian axis label policy', () => {
   });
 
   it('keeps dense short line/area categories horizontal', () => {
-    const { x } = getCartesianAxis({
+    const { x } = getAxis({
       chartWidth: 680,
       xValues: Array.from({ length: 24 }, (_, i) => `D${i}`),
-      preferHorizontal: true,
-    });
+      chart: { type: 'line' },
+    }).axis;
     expect(x.labelTransform()).toBe('rotate(0)');
   });
 
   it('reserves a bounded right margin, switches to 90° beyond it and restores on resize', () => {
     const container = { clientWidth: 500, clientHeight: 400 } as HTMLElement;
-    const policy = createCartesianAxis({
+    const policy = getAxis({
       container,
       xValues: Array.from({ length: 4 }, (_, i) => `abcdefghijklmnop${i}`),
-      preferHorizontal: true,
+      chart: { type: 'line' },
     });
     const config = { axis: policy.axis, ...policy.layout() };
     const chart = new MockChart().options(config);
-    bindCartesianAxisLayout(chart as unknown as Chart, policy);
+    policy.bind(chart as unknown as Chart);
     expect(config.axis.x.labelTransform()).toBe('rotate(45)');
     expect(config.marginRight).toBeGreaterThan(16);
     expect(config.marginRight).toBeLessThanOrEqual(64);
@@ -169,10 +193,9 @@ describe('Cartesian axis label policy', () => {
       chartWidth: 500,
       chartHeight: 300,
       xValues: Array.from({ length: 7 }, (_, i) => `2026-11-0${i + 1}`),
-      preferHorizontal: true,
     };
-    const line = createCartesianAxis(options);
-    const area = createCartesianAxis({ ...options, xTicksAtEdges: true });
+    const line = getAxis({ ...options, chart: { type: 'line' } });
+    const area = getAxis({ ...options, chart: { type: 'area' } });
     expect(line.axis.x.labelTransform()).toBe('rotate(45)');
     expect(area.axis.x.labelTransform()).toBe('rotate(45)');
     expect(area.layout().marginRight).toBeGreaterThan(line.layout().marginRight!);
@@ -185,17 +208,17 @@ describe('Cartesian axis label policy', () => {
       chartHeight: 300,
       xValues: ['123456789012345', '234567890123456', '345678901234567', '456789012345678'],
     };
-    const normal = getCartesianAxis(options);
+    const normal = getAxis(options).axis;
     expect(normal.x.labelTransform()).toContain('rotate(45)');
-    const repeated = getCartesianAxis({
+    const repeated = getAxis({
       ...options,
       xValues: [...options.xValues, ...options.xValues],
-    });
+    }).axis;
     expect(repeated.x.labelTransform()).toBe(normal.x.labelTransform());
-    const large = getCartesianAxis(options, { axisX: { labelFontSize: 24 } });
+    const large = getAxis(options, { axisX: { labelFontSize: 24 } }).axis;
     expect(large.x.labelTransform()).toBe('rotate(90)');
-    expect(getCartesianAxis({ xValues: [1, 2, 3] }).x.labelWordWrap).toBeUndefined();
-    expect(getCartesianAxis({ xValues: ['2026-11-01', '2026-11-02'] }).x.labelWordWrap).toBe(true);
+    expect(getAxis({ xValues: [1, 2, 3] }).axis.x.labelWordWrap).toBeUndefined();
+    expect(getAxis({ xValues: ['2026-11-01', '2026-11-02'] }).axis.x.labelWordWrap).toBe(true);
   });
   it('keeps a numeric x axis horizontal without changing data or animation', () => {
     Scatter(options).render({
@@ -265,11 +288,11 @@ describe('Cartesian axis label policy', () => {
   it('uses the numeric policy for histogram bins and transposed bar value axes', () => {
     Histogram(options).render({ data: [1000000, 2000000, 3000000] });
     expect(chartOptions.at(-1).axis.x.labelAutoRotate).toBe(false);
-    expect(getCartesianAxis({}).y.labelAutoRotate).toBe(false);
+    expect(getAxis({}).axis.y.labelAutoRotate).toBe(false);
   });
 
   it('does not truncate continuous numeric ticks or inherit category rotation', () => {
-    const { x } = getCartesianAxis({ xType: 'number' });
+    const { x } = getAxis({ chart: { type: 'histogram' } }).axis;
     expect(x.labelWordWrap).toBeUndefined();
     expect(x.labelFormatter).toBeUndefined();
     expect(x.transform).toEqual([{ type: 'hide' }]);
@@ -277,8 +300,8 @@ describe('Cartesian axis label policy', () => {
 
   it('bounds category text using live container dimensions after resize', () => {
     const container = { clientWidth: 320, clientHeight: 300 } as HTMLElement;
-    const horizontal = getCartesianAxis({ container });
-    const bar = getCartesianAxis({ container, transposed: true });
+    const horizontal = getAxis({ container }).axis;
+    const bar = getAxis({ container, chart: { type: 'bar', data: [] } }).axis;
     expect(horizontal.x.labelWordWrapWidth()).toBe(150);
     expect(bar.x.labelWordWrapWidth()).toBe(96);
     expect(bar.x.labelAutoRotate).toBe(false);

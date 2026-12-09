@@ -2,14 +2,19 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  getAxis,
   getCategoryBackgroundHighlightState,
   getCategoryHighlightInteraction,
   getColorLegend,
-  getDataLabels,
+  getLabels,
 } from '../../util';
 
 /**
@@ -31,8 +36,8 @@ export interface ColumnConfig {
   stack?: boolean;
   title?: string;
   subtitle?: string;
-  /** Show value labels. Defaults to `true`. */
-  label?: boolean;
+  /** Show value labels or customize their D3 number format. Defaults to `true`. */
+  label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
   theme?: VisualizationTheme;
@@ -104,7 +109,6 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
-      xType: 'category' as const,
       xValues: data.map(({ category }) => category),
       axisXTitle,
       axisYTitle,
@@ -154,34 +158,35 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       encode = { x: 'category', y: 'value' };
     }
 
-    // Configure scale
-    const scaleConfig: any = {
-      y: { nice: true },
+    const layout = { grouped: hasGroupField && group && !stack, stacked: hasGroupField && stack };
+    const cartesianAxis = getAxis(
+      {
+        ...cartesianAxisOptions,
+        chart: { type: 'column', data, stacked: layout.stacked, labels: label !== false },
+      },
+      rendererTheme,
+    );
+    const scaleConfig = {
+      y: cartesianAxis.valueScale,
+      ...(layout.grouped && label !== false ? { x: { paddingInner: 0.44 } } : {}),
       ...(hasGroupField ? { color: { range: colors } } : {}),
     };
 
-    // Configure chart options
-    // Note: Using 'any' type due to G2's complex type system with transformations
-    // This is consistent with how G2 5.0 is used elsewhere in the codebase
-    const chartOptions: any = {
+    const interval = {
       // G2 growInY currently computes interval label bounds from the animated
       // clip path, which leaves inside labels at the axis baseline. Keep the
       // interval and its labels in sync until the upstream runtime is fixed.
       animate: false,
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
       encode,
       transform,
-      scale: scaleConfig,
-      axis: getCartesianAxis(cartesianAxisOptions, rendererTheme),
-      legend: getColorLegend(hasGroupField),
-      labels: getDataLabels(rendererTheme, {
-        visible: label,
-        defaultVisible: true,
+      labels: getLabels(rendererTheme, {
+        type: 'column',
+        label,
         text: 'value',
-        position: 'inside',
-        contrast: 'inside',
+        grouped: layout.grouped,
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: {
         items: [
@@ -192,12 +197,21 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
         ],
       },
       state: getCategoryBackgroundHighlightState(baseTheme),
+      style: intervalMark,
+    };
+    const { referenceMarks } = cartesianAxis;
+    const chartOptions: any = {
+      ...(referenceMarks.length
+        ? { type: 'view', children: [interval, ...referenceMarks] }
+        : interval),
+      title: title ? { title, subtitle } : '',
+      scale: scaleConfig,
+      axis: cartesianAxis.axis,
+      legend: getColorLegend(hasGroupField),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
       },
-      style: intervalMark,
-
       theme: rendererTheme,
     };
 

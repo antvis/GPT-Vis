@@ -1,7 +1,12 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getCartesianAxis, getDataLabels } from '../../util';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import { getAxis, getLabels } from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -24,6 +29,7 @@ export interface WaterfallConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  label?: DataLabelConfig;
   style?: ThemeStyle & {
     /**
      * Custom color palette for waterfall bars.
@@ -137,6 +143,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       subtitle,
       axisXTitle,
       axisYTitle,
+      label,
       style: localStyle = {},
     } = config;
 
@@ -169,9 +176,9 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
 
     // Generate link data for connecting lines
     const linkData = generateLinkData(transformedData);
-    const cartesianAxis = getCartesianAxis(
+    const cartesianAxis = getAxis(
       {
-        xType: 'category',
+        chart: { type: 'waterfall', data: transformedData },
         xValues: data.map(({ category }) => category),
         container,
         chartWidth: width,
@@ -181,7 +188,6 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       },
       rendererTheme,
     );
-    cartesianAxis.y.labelFormatter = '~s';
 
     // Create chart
     chart = new Chart({
@@ -199,10 +205,8 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       type: 'view',
       data: transformedData,
       title: title ? { title, subtitle } : '',
-      axis: cartesianAxis,
-      scale: {
-        y: { nice: true },
-      },
+      axis: cartesianAxis.axis,
+      scale: { y: cartesianAxis.valueScale },
       children: [
         {
           type: 'interval',
@@ -223,16 +227,15 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             },
             ...intervalMark,
           },
-          labels: getDataLabels(rendererTheme, {
+          labels: getLabels(rendererTheme, {
+            type: 'waterfall',
+            label,
+            hasExplicitLabelFill: appearance.hasExplicitLabelFill,
             style: {
               fontSize: 10,
               fontWeight: 600,
             },
-            defaultVisible: true,
             text: '__value__',
-            position: 'inside',
-            contrast: 'inside',
-            transform: [{ type: 'overflowHide' }],
           }),
           tooltip: {
             title: (d: any) => d.category,
@@ -255,6 +258,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
           style: linkMark,
           tooltip: false,
         },
+        ...cartesianAxis.referenceMarks,
       ],
       legend: false,
 

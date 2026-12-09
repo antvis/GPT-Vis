@@ -100,6 +100,55 @@ describe('render - waterfall theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('draws a solid zero line only when the running total crosses zero', () => {
+    Waterfall(options).render({
+      data: [
+        { category: 'Opening', value: 1000 },
+        { category: 'Adjustment', value: -1001 },
+      ],
+    });
+
+    const crossed = chartOptions.at(-1);
+    expect(crossed.children.find(({ type }: { type: string }) => type === 'lineY')).toMatchObject({
+      data: [0],
+      style: { lineDash: [] },
+    });
+    expect(crossed.axis.y.gridFilter({ label: '0' })).toBe(false);
+    Waterfall(options).render({ data: [{ category: 'Opening', value: 1000 }] });
+    expect(chartOptions.at(-1).children.map(({ type }: { type: string }) => type)).not.toContain(
+      'lineY',
+    );
+  });
+
+  it('uses waterfall signs by default and an explicit format when supplied', () => {
+    const chart = Waterfall(options);
+    const data = [
+      { category: 'Start', value: 28 },
+      { category: 'Increase', value: 2.18 },
+      { category: 'Decrease', value: -10.88 },
+      { category: 'Unchanged', value: 0 },
+      { category: 'Subtotal', isIntermediateTotal: true },
+      { category: 'Total', isTotal: true },
+    ];
+    for (const format of [undefined, 'invalid format', '.2f']) {
+      chart.render({ data, label: format ? { format } : undefined });
+      const waterfall = chartOptions.at(-1);
+      const [label] = waterfall.children[0].labels;
+      expect(label.position).toBe('inside');
+      expect(
+        waterfall.data.map((item: { __value__: number }, index: number) =>
+          label.formatter(item.__value__, item, index),
+        ),
+      ).toEqual(
+        format === '.2f'
+          ? ['28.00', '2.18', '−10.88', '0.00', '19.30', '19.30']
+          : ['28', '+2.18', '−10.88', '0', '19.3', '19.3'],
+      );
+      expect(waterfall.axis.y.labelFormatter(2.18)).toBe('2.18');
+    }
+  });
+
   it('applies interval and link styles', () => {
     Waterfall(options).render({
       data: [

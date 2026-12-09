@@ -5,7 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  getAxis,
   getChartAnimation,
   getColorLegend,
   getPointHighlightState,
@@ -159,7 +159,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       encode,
       legend: getColorLegend(hasGroupField),
       scale: scaleConfig,
-      axis: getCartesianAxis({ axisXTitle, axisYTitle, xType: 'number' }, rendererTheme),
+      axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'scatter' } }, rendererTheme).axis,
       style: {
         ...pointMark,
         ...(!hasGroupField ? { fill: colors[0] } : {}),

@@ -78,7 +78,7 @@ export interface ParsedConfig {
 const ARRAY_SECTIONS = new Set(['data', 'categories', 'series', 'children', 'nodes', 'edges']);
 
 // Known section names that contain objects
-const OBJECT_SECTIONS = new Set(['style']);
+const OBJECT_SECTIONS = new Set(['style', 'label']);
 
 /**
  * Try to parse a value as number, boolean, or keep as string
@@ -497,7 +497,7 @@ export function parse(syntax: string): ParsedConfig {
         i = arrNext;
         continue;
       } else if (OBJECT_SECTIONS.has(trimmed)) {
-        // Parse object section (style)
+        // Parse object section
         const sectionName = trimmed;
         const sectionObj: Record<string, unknown> = {};
         result[sectionName] = sectionObj;

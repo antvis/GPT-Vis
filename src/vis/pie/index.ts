@@ -2,14 +2,19 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getChartAnimation,
   getChartVisualTokens,
   getColorLegend,
-  getDataLabels,
   getElementHoverScaleInteraction,
+  getLabels,
 } from '../../util';
 
 /**
@@ -27,6 +32,7 @@ export interface PieConfig {
   type?: 'pie';
   data: PieDataItem[];
   innerRadius?: number;
+  label?: DataLabelConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -72,9 +78,6 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
 
-  // Precision multiplier for rounding percentages to 4 decimal places
-  const PERCENTAGE_PRECISION_MULTIPLIER = 10000;
-
   /**
    * Render the pie chart with the given configuration.
    */
@@ -82,6 +85,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     const {
       data = [],
       innerRadius,
+      label,
       theme = chartTheme,
       title,
       subtitle,
@@ -134,20 +138,15 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
         color: { range: colors },
       },
       legend: getColorLegend(true),
-      labels: getDataLabels(rendererTheme, {
-        defaultVisible: data.length <= 8,
-        text: (d: any) => {
-          const percentage = sumValue
-            ? Math.round((d.value / sumValue) * 100 * PERCENTAGE_PRECISION_MULTIPLIER) /
-              PERCENTAGE_PRECISION_MULTIPLIER
-            : 0;
-          const formattedPercentage = Number(percentage.toFixed(1)).toString();
-          return `${d.category}: ${formattedPercentage}%`;
-        },
+      labels: getLabels(rendererTheme, {
+        type: 'pie',
+        label,
+        count: data.length,
+        buildText:
+          (formatShare) =>
+          ({ category, value }: PieDataItem) =>
+            `${category}: ${formatShare(sumValue ? value / sumValue : 0)}`,
         style: { annotationNativePercentage: true },
-        position: 'outside',
-        contrast: 'outside',
-        transform: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
       }),
       tooltip: {
         items: [
