@@ -152,3 +152,26 @@ describe('render - radar theme', () => {
     });
   });
 });
+
+describe('render - radar tooltip', () => {
+  it.each([false, true])('uses polygon hit testing and raw dimensions with align=%s', (align) => {
+    chartOptions.length = 0;
+    const data = ['A', 'B'].flatMap((group, i) => [
+      { name: 'Speed', value: 80 + i, group },
+      { name: 'Strength', value: i, group },
+      { name: 'Range', value: 125 + i, group },
+    ]);
+
+    Radar(options).render({ data, align });
+
+    expect(chartOptions.at(-1)).toMatchObject({
+      coordinate: { type: 'radar' },
+      interaction: { tooltip: { series: false } },
+      encode: { position: ['Speed', 'Strength', 'Range'], color: 'group' },
+      data: [
+        { group: 'A', Speed: 80, Strength: 0, Range: 125 },
+        { group: 'B', Speed: 81, Strength: 1, Range: 126 },
+      ],
+    });
+  });
+});

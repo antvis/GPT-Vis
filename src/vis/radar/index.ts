@@ -189,7 +189,8 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
       legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
       interaction: {
-        tooltip: true,
+        // Each polygon is one datum with position channels, not a series of x/y samples.
+        tooltip: { series: false },
         ...(hasMultipleSeries ? getSeriesHighlightByColorInteraction() : {}),
       },
 
