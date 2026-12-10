@@ -6,7 +6,7 @@ import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../
 import { mergeAnnotations, type AnnotationGroup } from '../merge';
 import type { RendererAnnotation } from '../registry';
 import { drawAnnotations, prepareAnnotations } from '../registry';
-import { createPointPulse, getDimOpacity, selectedRows } from '../utils';
+import { createPointPulse, getDimOpacity, selectedRows, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type Scene = ReturnType<Graph['getCanvas']>['document'];
@@ -62,7 +62,7 @@ export function bindAnnotations<T extends object>(
   const groups = mergeAnnotations(prepared);
   const cleanupHighlights = bindHighlights(options, annotations);
   const position = (selector: AnnotationData<Datum>): Point | undefined => {
-    const row = rows.find((row) => row === selector) ?? selectDatum(rows, selector);
+    const row = rows.find((row) => row === selector) ?? selectUniqueAnchor(rows, selector);
     if (!row) return undefined;
     const id = 'source' in row ? edgeIds[data.edges.indexOf(row)] : row.name;
     if (graph.getElementVisibility(id) === 'hidden') return undefined;
@@ -137,18 +137,6 @@ function bindHighlights(
     disposed = true;
     restore.forEach((reset) => reset());
   };
-}
-
-function selectDatum(data: Datum[], selector: Partial<Datum>): Datum | undefined {
-  const entries = Object.entries(selector);
-  const matches = data.filter((row) =>
-    entries.every(([key, value]) => row[key as keyof Datum] === value),
-  );
-  if (matches.length > 1)
-    throw new Error(
-      `Invalid annotation: selector matches ${matches.length} objects; expected one.`,
-    );
-  return matches[0];
 }
 
 /** Native canvas shapes and labels, independent of the graph's own node and edge labels. */

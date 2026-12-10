@@ -1171,29 +1171,53 @@ describe('G2 native annotation adapter', () => {
     expect(draw).toThrow('range only accepts axis fields');
   });
 
-  it('skips missing rows but rejects ambiguous selectors and unknown spanning lines', () => {
+  it('skips unresolved selectors, reference lines and ranges without changing the axis domain', () => {
     const data = [
       { x: 'A', y: 2, group: 'One' },
       { x: 'A', y: 3, group: 'Two' },
     ];
-    const cases: [RendererAnnotation<Row, 'g2'>, string?][] = [
-      [{ type: 'point', data: { x: 'A' } }, 'matches 2 data objects'],
-      [{ type: 'point', data: { x: 'C' } }],
-      [{ type: 'path', data: { x: 'C' } }, 'unknown category'],
+    const { chart, draw } = setup(data, { band: true, view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      annotations: [
+        { type: 'text', data: { x: 'A' }, label: 'Ambiguous' },
+        { type: 'point', data: { x: 'C' } },
+        { type: 'path', data: { x: 'C' } },
+        { type: 'rangeX', range: ['A', 'C'] },
+        { type: 'event', data: { x: 'C' } },
+        { type: 'text', data: { x: 'A', group: 'One' }, label: 'Valid' },
+      ],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    expect(draw()).toEqual([[], [], [], [], [], [[[20, 80]]]]);
+  });
+
+  it('skips nonfinite coordinates and incomplete paths without drawing default anchors', () => {
+    const data = [{ x: 2, y: 4 }];
+    const { chart, draw } = setup(data);
+    const annotations: RendererAnnotation<Row, 'g2'>[] = [
+      { type: 'text', data: {}, label: 'Empty' },
+      { type: 'text', data: { x: 2, y: Infinity }, label: 'Not finite' },
+      { type: 'path', data: {} },
+      { type: 'path', data: [{ x: 2, y: 4 }] },
+      // @ts-expect-error Exercise a connector with one anchor from JavaScript or JSON.
+      { type: 'connector', data: [{ x: 2, y: 4 }] },
+      { type: 'point', data: { x: 2 } },
     ];
-    for (const [annotation, message] of cases) {
-      const { chart, draw } = setup(data, { band: true });
-      bindAnnotations({
-        renderer: 'g2',
-        chartType: 'scatter',
-        chart,
-        annotations: [annotation],
-        mapping: { x: 'x', y: 'y', data },
-        themeObject: theme,
-      });
-      if (message) expect(draw).toThrow(message);
-      else expect(draw()).toEqual([[]]);
-    }
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      annotations,
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    const geometry = draw();
+    expect(geometry.slice(0, -1)).toEqual([[], [], [], [], []]);
+    expect(geometry.at(-1)?.map(center)).toEqual([[20, 60]]);
   });
 
   it('keeps main data, scales, transforms, tooltip and interaction separate from annotation channels', () => {

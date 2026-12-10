@@ -42,9 +42,5 @@ function resolveAnchor<T extends object>(
     return selector;
   }
   const rows = selectRows(mapping.data, selector, { allowUnmatched: true });
-  if (rows.length > 1)
-    throw new Error(
-      `Invalid annotation: anchor matches ${rows.length} observations; expected one.`,
-    );
-  return rows[0];
+  return rows.length === 1 ? rows[0] : undefined;
 }

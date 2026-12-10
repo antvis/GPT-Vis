@@ -532,17 +532,26 @@ describe('G6 native annotation adapter', () => {
     cleanup();
   });
 
-  it('still rejects an ambiguous graph anchor', () => {
-    const { graph, emit } = setup();
+  it('skips ambiguous graph anchors and invalid anchor counts while keeping valid annotations', () => {
+    const { graph, shapes, emit } = setup();
+    const annotations: NonNullable<NetworkGraphConfig['annotations']> = [
+      { type: 'point', data: { name: 'A' } },
+      { type: 'path', data: [{ name: 'B' }], label: 'Too short' },
+      // @ts-expect-error Exercise a connector with too many anchors from JavaScript or JSON.
+      { type: 'connector', data: [{ name: 'B' }, { name: 'A' }, { name: 'B' }] },
+      { type: 'text', data: { name: 'B' }, label: 'Valid' },
+    ];
     const cleanup = bindAnnotations({
       renderer: 'g6',
       graph,
-      annotations: [{ type: 'point', data: { name: 'A' } }],
+      annotations,
       data: { ...data, nodes: [...data.nodes, { name: 'A' }] },
       edgeIds: ['internal-edge'],
       defaults,
     });
-    expect(() => emit('afterrender')).toThrow('matches 2 objects');
+    emit('afterrender');
+    expect(shapes()).toHaveLength(1);
+    expect(shapes()[0].attributes.text).toBe('Valid');
     cleanup();
   });
 

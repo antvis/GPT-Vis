@@ -16,6 +16,7 @@ import { drawLabelColors } from '../label';
 import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../layout';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
+import { selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type View = NonNullable<G2Context['views']>[number];
@@ -56,6 +57,7 @@ export interface G2AnnotationContext<T extends object> {
   ): Point | undefined;
   color(data: AnnotationData<T>): string;
   axisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number;
+  tryAxisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number | undefined;
   bandWidth(axis: 'x' | 'y', value: unknown): number;
   onlyAxisFields(data: object): boolean;
   createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions;
@@ -85,17 +87,20 @@ interface G2MarkDefinition {
   data?: (coordinate: View['coordinate']) => object[];
 }
 
-function tryAxisValue(scale: View['scale'][string], value: unknown, center = true) {
+function tryAxisValue(scale: View['scale'][string] | undefined, value: unknown, center = true) {
+  if (!scale || value == null || (typeof value === 'number' && !Number.isFinite(value)))
+    return undefined;
   const { domain, type } = scale.getOptions();
   if ((type === 'band' || type === 'point' || type === 'ordinal') && !domain.includes(value))
     return undefined;
-  return Number(scale.map(value)) + (center ? (scale.getBandWidth?.(value) ?? 0) / 2 : 0);
+  const mapped = Number(scale.map(value)) + (center ? (scale.getBandWidth?.(value) ?? 0) / 2 : 0);
+  return Number.isFinite(mapped) ? mapped : undefined;
 }
 
 function axisValue(scale: View['scale'][string], value: unknown, center = true) {
   const mapped = tryAxisValue(scale, value, center);
   if (mapped === undefined)
-    throw new Error(`Invalid annotation: unknown category ${String(value)}.`);
+    throw new Error(`Invalid annotation: cannot resolve axis value ${String(value)}.`);
   return mapped;
 }
 
@@ -155,6 +160,11 @@ export function bindAnnotations<T extends object>(
   const originalRows = new Set(mapping.data);
   const onlyAxisFields = (data: object) =>
     Object.keys(data).every((key) => key === mapping.x || key === mapping.y);
+  const mappedPosition = (row: AnnotationData<T>): Point | undefined => {
+    const x = tryAxisValue(sourceScale?.x, row[mapping.x]);
+    const y = tryAxisValue(sourceScale?.y, row[mapping.y]);
+    return x === undefined || y === undefined ? undefined : [x, y];
+  };
   const position = (
     data: AnnotationData<T>,
     coordinate: View['coordinate'],
@@ -165,23 +175,13 @@ export function bindAnnotations<T extends object>(
       data[mapping.x] !== undefined &&
       data[mapping.y] !== undefined &&
       onlyAxisFields(data)
-    ) {
-      const x = tryAxisValue(sourceScale.x, data[mapping.x]);
-      const y = tryAxisValue(sourceScale.y, data[mapping.y]);
-      return x === undefined || y === undefined ? undefined : [x, y];
-    }
-    const matches =
+    )
+      return mappedPosition(data);
+    const row =
       useSourceGeometry && originalRows.has(data as T)
-        ? [data as T]
-        : mapping.data.filter((row) =>
-            Object.entries(data).every(([key, value]) => row[key as keyof T] === value),
-          );
-    if (matches.length === 0) return undefined;
-    if (matches.length > 1)
-      throw new Error(
-        `Invalid annotation: position matches ${matches.length} data objects; expected one.`,
-      );
-    const row = matches[0];
+        ? (data as T)
+        : selectUniqueAnchor(mapping.data, data);
+    if (!row) return undefined;
     const same = (datum: T) =>
       useSourceGeometry && originalRows.has(datum)
         ? datum === row
@@ -191,10 +191,12 @@ export function bindAnnotations<T extends object>(
       const index = sourceRows.findIndex(same);
       const series = sourceGeometry.find((item) => item.seriesIndex?.includes(index));
       if (series) {
-        const point = series.points[series.seriesIndex!.indexOf(index)];
-        return coordinate.invert(point) as Point;
+        const point = series.points?.[series.seriesIndex!.indexOf(index)];
+        if (!point?.every(Number.isFinite)) return undefined;
+        const position = coordinate.invert(point) as Point;
+        return position.every(Number.isFinite) ? position : undefined;
       }
-      return [axisValue(sourceScale.x, row[mapping.x]), axisValue(sourceScale.y, row[mapping.y])];
+      return mappedPosition(row);
     }
     const target = sourceGeometry.find(({ data }) => same(data));
     if (!target) return undefined;
@@ -381,6 +383,7 @@ export function bindAnnotations<T extends object>(
     },
     onlyAxisFields,
     axisValue: (axis, value, center = true) => axisValue(sourceScale[axis], value, center),
+    tryAxisValue: (axis, value, center = true) => tryAxisValue(sourceScale?.[axis], value, center),
     bandWidth: (axis, value) => sourceScale[axis].getBandWidth?.(value) ?? 0,
     createMark,
     getTextStyle,
