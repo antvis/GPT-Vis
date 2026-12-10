@@ -4,16 +4,9 @@ on:
   push:
     tags:
       - '[0-9]*.[0-9]*.[0-9]*'
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Backfill GitHub Release and site for an already published version (e.g. 1.5.0)'
-        required: true
-        type: string
 
 jobs:
   release:
-    if: github.event_name == 'push'
     permissions:
       id-token: write
       contents: read
@@ -54,16 +47,9 @@ jobs:
 
   announce:
     needs: release
-    if: >-
-      ${{ !cancelled() && (
-        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/ai') ||
-        (needs.release.result == 'success' && !contains(github.ref_name, '-'))
-      ) }}
+    if: ${{ !contains(github.ref_name, '-') }}
     permissions:
       contents: write
-    concurrency:
-      group: npm-release-announcement-${{ inputs.version || github.ref_name }}
-      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +61,7 @@ jobs:
           node-version: 24
       - name: Create GitHub Release from reviewed notes
         env:
-          VERSION: ${{ inputs.version || github.ref_name }}
+          VERSION: ${{ github.ref_name }}
           GH_TOKEN: ${{ github.token }}
         run: node site/scripts/announce-release.mjs "$VERSION"
 
@@ -84,3 +70,5 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      ref: refs/heads/ai

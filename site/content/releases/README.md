@@ -12,4 +12,4 @@ node --test site/scripts/release-notes.test.mjs
 node site/scripts/announce-release.mjs 1.5.0 --dry-run
 ```
 
-**Publish to npm** publishes stable tags, verifies the npm version, creates the GitHub Release, and calls the existing site deploy. The website statically exports notes only for versions visible on npm. To backfill or retry the announcement and deploy, manually run the same workflow from `ai` with an already-published version. Manual runs skip npm publishing and never overwrite existing GitHub Releases.
+For stable tags, **Publish to npm** publishes the package, verifies the npm version, creates the GitHub Release, and calls the existing site deploy. The website statically exports notes only for versions visible on npm. If npm publishing succeeded but the announcement or site deploy failed, use **Re-run failed jobs** on that workflow run to retry without publishing to npm again.

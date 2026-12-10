@@ -2,6 +2,9 @@ name: Deploy Site to GitHub Pages
 
 on:
   workflow_call:
+    inputs:
+      ref:
+        type: string
   push:
     branches:
       - ai
@@ -26,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ai
+          ref: ${{ inputs.ref }}
 
       - name: Install dependencies
         uses: ./.github/actions/prepare-install
