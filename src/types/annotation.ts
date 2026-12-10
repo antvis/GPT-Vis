@@ -143,6 +143,8 @@ type StatisticOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data?: Selection<T>;
 };
 
+type QuadrantRegion = 'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight';
+
 type CrossingOptions<T extends object> = AnnotationOptions<PointStyle> & {
   direction?: 'up' | 'down' | 'both';
   pulse?: boolean;
@@ -215,8 +217,10 @@ interface AnnotationDefinitions<T extends object> {
     g2: AnnotationOptions<RangeStyle> & {
       /** Intersection of the two numeric dividers, using the chart's original axis fields. */
       data: AnnotationData<T>;
+      /** Fill only this region. Omit to fill all four regions. */
+      highlight?: QuadrantRegion;
       /** Names of the four regions. Defaults describe high/low axis values; label: '' hides all text. */
-      labels?: Partial<Record<'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight', string>>;
+      labels?: Partial<Record<QuadrantRegion, string>>;
     };
   };
   centroid: {

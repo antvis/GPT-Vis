@@ -18,6 +18,8 @@ export type ScatterDataItem = {
   x: number;
   y: number;
   group?: string;
+  /** Optional positive observation value (e.g. population) for point area, not a pixel radius. */
+  size?: number;
 };
 
 /** Accept business fields without requiring caller interfaces to have an index signature. */
@@ -101,21 +103,20 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       chart.destroy();
     }
 
-    // Get colors from style.palette or theme defaults
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const hasSizeField = data.some(({ size }) => size !== undefined);
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const pointStyle = {
+    const { size: pointSize = CHART_STYLE_DEFAULTS.scatterPointSize, ...pointOverrides } =
+      appearance.mark.point;
+    const pointMark = {
       shape: 'point',
-      size: CHART_STYLE_DEFAULTS.scatterPointSize,
       lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
       fillOpacity: 0.88,
       stroke: rendererTheme.view!.viewFill as string,
-      ...appearance.mark.point,
+      ...pointOverrides,
     };
     const colors = rendererTheme.category10 as string[];
-
-    const { size: pointSize, ...pointMark } = pointStyle;
 
     // Create chart
     chart = new Chart({
@@ -125,28 +126,21 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       autoFit: true,
     });
 
-    // Configure chart encode based on whether there's a group field
-    let encode: any = {};
-    const scaleConfig: any = {
+    const hidePoints = pointSize === 0;
+    const size = hasSizeField && !hidePoints ? resolvePointSize(data, pointSize) : undefined;
+    const encode = {
+      x: 'x',
+      y: 'y',
+      ...(hasGroupField ? { color: 'group' } : {}),
+      size: size ?? pointSize,
+    };
+    const scale = {
       y: { nice: true },
       x: { nice: true },
+      ...(hasGroupField ? { color: { range: colors } } : {}),
+      ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
-
-    if (hasGroupField) {
-      encode = {
-        x: 'x',
-        y: 'y',
-        color: 'group',
-        size: pointSize,
-      };
-      scaleConfig.color = { range: colors };
-    } else {
-      encode = {
-        x: 'x',
-        y: 'y',
-        size: pointSize,
-      };
-    }
+    const legend = getColorLegend(hasGroupField);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -157,12 +151,14 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode,
-      legend: getColorLegend(hasGroupField),
-      scale: scaleConfig,
+      legend: legend && scale.size ? { ...legend, size: false } : legend,
+      scale,
       axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'scatter' } }, rendererTheme).axis,
       style: {
         ...pointMark,
         ...(!hasGroupField ? { fill: colors[0] } : {}),
+        // G2 falls back to its default radius when the encoded radius is zero.
+        ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
       // A same-color stroke enlarges the rendered path without changing its transform or
       // hit area, so repeated pointer events cannot accumulate scale.
@@ -213,3 +209,25 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     destroy,
   };
 };
+
+function isPositiveSize(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+function resolvePointSize(data: ScatterDataItem[], pointSize: unknown) {
+  let min = Infinity;
+  let max = 0;
+  for (const { size } of data) {
+    if (!isPositiveSize(size)) continue;
+    min = Math.min(min, size);
+    max = Math.max(max, size);
+  }
+
+  const radius = isPositiveSize(pointSize) ? pointSize : CHART_STYLE_DEFAULTS.scatterPointSize;
+  if (min >= max) return radius;
+
+  // G2's size channel takes a radius, so its square must be proportional to the field.
+  const maxRoot = Math.sqrt(max);
+  return ({ size }: ScatterDataItem) =>
+    isPositiveSize(size) ? 2 * (Math.sqrt(size) / maxRoot) * radius : radius;
+}

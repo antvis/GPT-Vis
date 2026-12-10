@@ -7,13 +7,13 @@
 ```ts
 {
   type: 'scatter';
-  data: { x: number; y: number; group?: string }[];
+  data: { x: number; y: number; group?: string; size?: number }[];
   axisXTitle?: string;
   axisYTitle?: string;
 }
 ```
 
-`group` 用于区分点的类别系列。
+`group` 用于区分点的类别系列。`size` 可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小；`style.mark.point.size` 仍是点的像素样式，不是数据量。
 
 ## `histogram`
 
