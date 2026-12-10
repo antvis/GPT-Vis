@@ -75,19 +75,19 @@ path、range、connector、point、text 当前接入 line、area、column、bar�
 
 ## 选择与强调（16 种分析标注）
 
-| type                       | 专有参数                                  | 支持的图表                                                |
-| -------------------------- | ----------------------------------------- | --------------------------------------------------------- |
-| maxX / minX                | 无                                        | line、area、column、bar、scatter；x 必须是数值或 ISO 日期 |
-| maxY / minY                | 无                                        | line、area、column、bar、scatter                          |
-| first / last               | 无                                        | line、area、column、bar、scatter；输入必须有业务顺序      |
-| peak / valley              | minProminence、minDistance                | line、area                                                |
-| topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、table              |
-| thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、table                   |
-| rangeInside                | range 必填                                | line、area、column、bar、scatter、table                   |
-| rangeOutside               | range；line 也可改用 lowerField、upperField | line、area、column、bar、scatter、table                   |
-| outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、table                   |
-| group                      | 无；data 必填                             | line、area、column、bar、scatter                          |
-| contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、table              |
+| type               | 专有参数                                    | 支持的图表                                                |
+| ------------------ | ------------------------------------------- | --------------------------------------------------------- |
+| maxX / minX        | 无                                          | line、area、column、bar、scatter；x 必须是数值或 ISO 日期 |
+| maxY / minY        | 无                                          | line、area、column、bar、scatter                          |
+| first / last       | 无                                          | line、area、column、bar、scatter；输入必须有业务顺序      |
+| peak / valley      | minProminence、minDistance                  | line、area                                                |
+| topN / bottomN     | n 必填                                      | line、area、column、bar、scatter、pie、table              |
+| thresholdHighlight | threshold 必填，direction、inclusive 可选   | line、area、column、bar、scatter、table                   |
+| rangeInside        | range 必填                                  | line、area、column、bar、scatter、table                   |
+| rangeOutside       | range；line 也可改用 lowerField、upperField | line、area、column、bar、scatter、table                   |
+| outlier            | factor 可选，默认 1.5                       | line、area、column、bar、scatter、table                   |
+| group              | 无；data 必填                               | line、area、column、bar、scatter                          |
+| contribution       | 无；data 必填                               | line、area、column、bar、scatter、pie、table              |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
@@ -136,7 +136,13 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 ```
 
 ```json
-{ "type": "rangeOutside", "data": { "group": "Actual" }, "lowerField": "lower", "upperField": "upper", "label": "" }
+{
+  "type": "rangeOutside",
+  "data": { "group": "Actual" },
+  "lowerField": "lower",
+  "upperField": "upper",
+  "label": ""
+}
 ```
 
 ### 自动异常值检测
