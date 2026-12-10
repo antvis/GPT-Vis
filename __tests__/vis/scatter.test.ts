@@ -234,4 +234,21 @@ describe('render - scatter theme', () => {
     expect(spec?.encode.size).toBe(6);
     expect(spec?.scale).not.toHaveProperty('size');
   });
+
+  it.each([
+    [undefined, undefined],
+    [1, 4],
+    [4, 4],
+    [0, NaN],
+  ])('hides points at an explicit zero pixel size with row sizes %s and %s', (...sizes) => {
+    const data = sizes.map((size, x) => ({ x, y: 1, size, group: 'A' }));
+    Scatter(options).render({ data, style: { mark: { point: { size: 0 } } } });
+
+    const spec = chartOptions.at(-1);
+    expect(spec?.data).toBe(data);
+    expect(spec?.encode).toMatchObject({ x: 'x', y: 'y', color: 'group', size: 0 });
+    expect(spec?.style).toMatchObject({ visibility: 'hidden', pointerEvents: 'none' });
+    expect(spec?.scale).not.toHaveProperty('size');
+    expect(spec?.legend).toEqual({ color: {} });
+  });
 });

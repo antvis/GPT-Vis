@@ -107,17 +107,16 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     const hasSizeField = data.some(({ size }) => size !== undefined);
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const pointStyle = {
+    const { size: pointSize = CHART_STYLE_DEFAULTS.scatterPointSize, ...pointOverrides } =
+      appearance.mark.point;
+    const pointMark = {
       shape: 'point',
-      size: CHART_STYLE_DEFAULTS.scatterPointSize,
       lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
       fillOpacity: 0.88,
       stroke: rendererTheme.view!.viewFill as string,
-      ...appearance.mark.point,
+      ...pointOverrides,
     };
     const colors = rendererTheme.category10 as string[];
-
-    const { size: pointSize, ...pointMark } = pointStyle;
 
     // Create chart
     chart = new Chart({
@@ -127,7 +126,8 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       autoFit: true,
     });
 
-    const size = hasSizeField ? resolvePointSize(data, pointSize) : undefined;
+    const hidePoints = pointSize === 0;
+    const size = hasSizeField && !hidePoints ? resolvePointSize(data, pointSize) : undefined;
     const encode = {
       x: 'x',
       y: 'y',
@@ -157,6 +157,8 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       style: {
         ...pointMark,
         ...(!hasGroupField ? { fill: colors[0] } : {}),
+        // G2 falls back to its default radius when the encoded radius is zero.
+        ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
       // A same-color stroke enlarges the rendered path without changing its transform or
       // hit area, so repeated pointer events cannot accumulate scale.
