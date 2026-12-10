@@ -511,24 +511,39 @@ describe('G6 native annotation adapter', () => {
     expect(labels[2].position).toEqual([60, 120]);
   });
 
-  it('resolves node and edge selectors when drawing and rejects missing or ambiguous anchors', () => {
-    const cases: [{ name: string }, GraphData, number][] = [
-      [{ name: 'unknown' }, data, 0],
-      [{ name: 'A' }, { ...data, nodes: [...data.nodes, { name: 'A' }] }, 2],
-    ];
-    for (const [selector, source, count] of cases) {
-      const { graph, emit } = setup();
-      const cleanup = bindAnnotations({
-        renderer: 'g6',
-        graph,
-        annotations: [{ type: 'point', data: selector }],
-        data: source,
-        edgeIds: ['internal-edge'],
-        defaults,
-      });
-      expect(() => emit('afterrender')).toThrow(`matches ${count} objects`);
-      cleanup();
-    }
+  it('skips missing graph anchors while retaining valid annotations', () => {
+    const { graph, shapes, emit } = setup();
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      annotations: [
+        { type: 'point', data: { name: 'unknown' } },
+        { type: 'connector', data: [{ name: 'A' }, { source: 'B', target: 'A' }] },
+        { type: 'text', data: { name: 'B' }, label: 'Valid' },
+      ],
+      data,
+      edgeIds: ['internal-edge'],
+      defaults,
+    });
+    emit('afterrender');
+    expect(shapes().map((shape) => [shape.tag, shape.attributes.text])).toEqual([
+      ['label', 'Valid'],
+    ]);
+    cleanup();
+  });
+
+  it('still rejects an ambiguous graph anchor', () => {
+    const { graph, emit } = setup();
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      annotations: [{ type: 'point', data: { name: 'A' } }],
+      data: { ...data, nodes: [...data.nodes, { name: 'A' }] },
+      edgeIds: ['internal-edge'],
+      defaults,
+    });
+    expect(() => emit('afterrender')).toThrow('matches 2 objects');
+    cleanup();
   });
 
   it('rejects an unsupported type before drawing any annotation in the batch', () => {

@@ -85,11 +85,18 @@ interface G2MarkDefinition {
   data?: (coordinate: View['coordinate']) => object[];
 }
 
-function axisValue(scale: View['scale'][string], value: unknown, center = true) {
+function tryAxisValue(scale: View['scale'][string], value: unknown, center = true) {
   const { domain, type } = scale.getOptions();
   if ((type === 'band' || type === 'point' || type === 'ordinal') && !domain.includes(value))
-    throw new Error(`Invalid annotation: unknown category ${String(value)}.`);
+    return undefined;
   return Number(scale.map(value)) + (center ? (scale.getBandWidth?.(value) ?? 0) / 2 : 0);
+}
+
+function axisValue(scale: View['scale'][string], value: unknown, center = true) {
+  const mapped = tryAxisValue(scale, value, center);
+  if (mapped === undefined)
+    throw new Error(`Invalid annotation: unknown category ${String(value)}.`);
+  return mapped;
 }
 
 /** A stateless factory can be shared; each mark carries its own capture callback. */
@@ -153,24 +160,24 @@ export function bindAnnotations<T extends object>(
     coordinate: View['coordinate'],
     useSourceGeometry = false,
   ): Point | undefined => {
-    const mapped = (row: AnnotationData<T>): Point => [
-      axisValue(sourceScale.x, row[mapping.x]),
-      axisValue(sourceScale.y, row[mapping.y]),
-    ];
     if (
       !useSourceGeometry &&
       data[mapping.x] !== undefined &&
       data[mapping.y] !== undefined &&
       onlyAxisFields(data)
-    )
-      return mapped(data);
+    ) {
+      const x = tryAxisValue(sourceScale.x, data[mapping.x]);
+      const y = tryAxisValue(sourceScale.y, data[mapping.y]);
+      return x === undefined || y === undefined ? undefined : [x, y];
+    }
     const matches =
       useSourceGeometry && originalRows.has(data as T)
         ? [data as T]
         : mapping.data.filter((row) =>
             Object.entries(data).every(([key, value]) => row[key as keyof T] === value),
           );
-    if (matches.length !== 1)
+    if (matches.length === 0) return undefined;
+    if (matches.length > 1)
       throw new Error(
         `Invalid annotation: position matches ${matches.length} data objects; expected one.`,
       );
@@ -187,7 +194,7 @@ export function bindAnnotations<T extends object>(
         const point = series.points[series.seriesIndex!.indexOf(index)];
         return coordinate.invert(point) as Point;
       }
-      return mapped(row);
+      return [axisValue(sourceScale.x, row[mapping.x]), axisValue(sourceScale.y, row[mapping.y])];
     }
     const target = sourceGeometry.find(({ data }) => same(data));
     if (!target) return undefined;

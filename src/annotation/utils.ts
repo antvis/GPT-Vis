@@ -8,6 +8,7 @@ import type { G2AnnotationContext } from './runtime/g2';
 export function selectRows<T extends object>(
   data: T[],
   selectors?: AnnotationData<T> | AnnotationData<T>[],
+  { allowUnmatched = false }: { allowUnmatched?: boolean } = {},
 ) {
   if (selectors === undefined) return data;
   const targets = Array.isArray(selectors) ? selectors : [selectors];
@@ -27,7 +28,7 @@ export function selectRows<T extends object>(
     const matches = data.filter((row) =>
       entries.every(([key, value]) => row[key as keyof T] === value),
     );
-    if (data.length && !matches.length)
+    if (!allowUnmatched && data.length && !matches.length)
       throw new Error('Invalid annotation: selection matches no data.');
     matches.forEach((row) => selected.add(row));
   }

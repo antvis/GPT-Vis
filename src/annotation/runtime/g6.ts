@@ -63,6 +63,7 @@ export function bindAnnotations<T extends object>(
   const cleanupHighlights = bindHighlights(options, annotations);
   const position = (selector: AnnotationData<Datum>): Point | undefined => {
     const row = rows.find((row) => row === selector) ?? selectDatum(rows, selector);
+    if (!row) return undefined;
     const id = 'source' in row ? edgeIds[data.edges.indexOf(row)] : row.name;
     if (graph.getElementVisibility(id) === 'hidden') return undefined;
     const anchor =
@@ -138,12 +139,12 @@ function bindHighlights(
   };
 }
 
-function selectDatum(data: Datum[], selector: Partial<Datum>) {
+function selectDatum(data: Datum[], selector: Partial<Datum>): Datum | undefined {
   const entries = Object.entries(selector);
   const matches = data.filter((row) =>
     entries.every(([key, value]) => row[key as keyof Datum] === value),
   );
-  if (matches.length !== 1)
+  if (matches.length > 1)
     throw new Error(
       `Invalid annotation: selector matches ${matches.length} objects; expected one.`,
     );

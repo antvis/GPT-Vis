@@ -159,7 +159,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"` and accepts one/multiple axis positions or selectors that uniquely identify a row. It draws event lines and labels; it does not detect change points.
+`event` defaults to `axis: "x"` and accepts one/multiple axis positions or selectors that uniquely identify a row. Unmatched selectors are skipped; ambiguous selectors are still errors. It draws event lines and labels; it does not detect change points.
 
 ```json
 [
@@ -228,6 +228,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
 
 For positions, complete axis fields specify independent coordinates; other selectors must identify a unique row. Network anchors use original node fields such as `name`; edge highlights can select original `source` and `target` fields. `connector.orientation` is `"horizontal"` or `"vertical"` for dimension/bracket; it controls the comparison span.
+
+A selector that matches nothing, or a two-axis coordinate with a category outside the axis domain, skips that text label or point marker. A connected path or connector is skipped if any anchor is missing. Matching more than one row is still an error.
 
 ## Table and summary targets
 
