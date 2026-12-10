@@ -109,7 +109,7 @@ describe('render - violin theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
-  it('applies density and box styles while preserving internal point visibility', () => {
+  it('applies density and box styles without an outlier mark', () => {
     Violin(options).render({
       data: [
         { category: 'A', value: 1, group: 'One' },
@@ -137,9 +137,59 @@ describe('render - violin theme', () => {
       style: { fillOpacity: 0.4 },
     });
 
+    expect(violin.children).toHaveLength(2);
     expect(violin.children[1]).toMatchObject({
-      type: 'boxplot',
-      style: { lineWidth: 3, point: false, shape: 'violin' },
+      type: 'box',
+      style: { lineWidth: 3, shape: 'violin' },
     });
   });
+});
+
+describe('render - violin tooltip', () => {
+  it.each([false, true])(
+    'shares five raw sample statistics across both marks (grouped=%s)',
+    (grouped) => {
+      chartOptions.length = 0;
+      const data = [
+        ...[8, 0, 4, 2].map((value) => ({
+          category: 'A-B',
+          value,
+          ...(grouped && { group: 'C' }),
+        })),
+        ...[28, 20, 24, 22].map((value) => ({
+          category: 'A',
+          value,
+          ...(grouped && { group: 'B-C' }),
+        })),
+      ];
+
+      Violin(options).render({ data });
+
+      const {
+        data: samples,
+        children: [density, box],
+      } = chartOptions.at(-1);
+      expect(density.tooltip).toBe(box.tooltip);
+      expect(box.tooltip.items).toEqual(['min', 'q1', 'q2', 'q3', 'max']);
+      expect(box.encode).toMatchObject({ y: 'min', y1: 'q1', y2: 'q2', y3: 'q3', y4: 'max' });
+      expect(box.data).toMatchObject([
+        { category: 'A-B', min: 0, q1: 1.5, q2: 3, q3: 5, max: 8 },
+        { category: 'A', min: 20, q1: 21.5, q2: 23, q3: 25, max: 28 },
+      ]);
+
+      const [kde, enrich] = density.data.transform;
+      expect(kde.groupBy).toEqual(['distributionKey']);
+      expect(
+        new Set(samples.map((sample: { distributionKey: string }) => sample.distributionKey)).size,
+      ).toBe(2);
+
+      for (const [index, sample] of [samples[0], samples[4]].entries()) {
+        const densityDatum = enrich.callback({ ...sample, y: [-10, -20], size: [0.5, 1] });
+        expect(densityDatum).toMatchObject(box.data[index]);
+        expect(density.tooltip.title(densityDatum)).toBe(
+          grouped ? `${sample.category} / ${sample.group}` : sample.category,
+        );
+      }
+    },
+  );
 });
