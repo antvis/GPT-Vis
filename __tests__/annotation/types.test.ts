@@ -355,6 +355,17 @@ it('accepts direct dynamic bands only on line charts and keeps fixed rectangles'
   void [rectangle, band];
 });
 
+it('accepts existing line row interfaces without a string index signature', () => {
+  interface ForecastRow {
+    time: number;
+    value: number;
+    low: number;
+    high: number;
+  }
+  const rows: ForecastRow[] = [{ time: 1, value: 20, low: 21, high: 30 }];
+  expectTypeOf(rows).toExtend<LineConfig['data']>();
+});
+
 it.each(['rangeInside', 'rangeOutside'] as const)(
   '%s shares the fixed and row bound contract',
   (type) => {

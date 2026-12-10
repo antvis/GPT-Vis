@@ -1,24 +1,19 @@
-import type { Annotation, NumericRangeBounds } from '../../types/annotation';
+import type { Annotation } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
-import {
-  axisPosition,
-  axisRange,
-  formatNumber,
-  isOrderedRange,
-  selectRows,
-  type RangeBounds,
-} from '../utils';
+import { axisPosition, axisRange, formatNumber, selectRows } from '../utils';
 import { path } from './path';
 
 /** Axis bounds, including the full band at either end; omitted axes span the plot. */
 export const range: AnnotationComponent<'range', 'g2'> & {
   create: typeof createRange;
   createReference: typeof createReference;
+  validateNumericBounds: typeof validateNumericBounds;
 } = {
   create: createRange,
   createReference,
+  validateNumericBounds,
   g2: () => drawG2,
 };
 
@@ -34,16 +29,39 @@ const bands = new WeakMap<object, BandSegment[]>();
 type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' }>;
 type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField?: never }>;
 type RowRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField: string }>;
+type RangeAnalysis<T extends object> = Extract<
+  RendererAnnotation<T, 'g2'>,
+  { type: 'rangeInside' | 'rangeOutside' }
+>;
+
+function isOrderedNumericRange(bounds: unknown): bounds is [number, number] {
+  return (
+    Array.isArray(bounds) &&
+    bounds.length === 2 &&
+    Number.isFinite(bounds[0]) &&
+    Number.isFinite(bounds[1]) &&
+    bounds[0] <= bounds[1]
+  );
+}
+
+function validateNumericBounds(bounds: unknown) {
+  if (!isOrderedNumericRange(bounds))
+    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
+  return bounds;
+}
 
 /** Reference geometry for analysis; callers decide which observations to emphasize. */
 function createReference<T extends object>(
-  options: NumericRangeBounds & Pick<FixedRange<T>, 'label' | 'style'> & { type: string },
+  options: RangeAnalysis<T>,
   { mapping, chartType }: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
   rows: T[],
-): { reference: RendererAnnotation<T, 'g2'>[]; bounds: RangeBounds<T> } {
-  const { type, label, style, range: bounds, lowerField, upperField } = options;
+): {
+  reference: RendererAnnotation<T, 'g2'>[];
+  getBounds: (row: T) => [number, number] | undefined;
+} {
+  const { type, label, style, range: fixed, lowerField, upperField } = options;
   const fill = style?.fill ?? style?.stroke;
-  if (bounds === undefined) {
+  if (fixed === undefined) {
     if (chartType !== 'line')
       throw new Error(`Invalid annotation: ${type} bound fields require a line chart.`);
     const band = createBand(mapping, rows, {
@@ -51,16 +69,16 @@ function createReference<T extends object>(
       upperField,
       style: { fill, fillOpacity: style?.fillOpacity },
     });
-    return { reference: band.reference, bounds: band.pairs };
+    return { reference: band.reference, getBounds: (row) => band.pairs.get(row) };
   }
   if (lowerField !== undefined || upperField !== undefined)
     throw new Error(`Invalid annotation: ${type} accepts fixed bounds or bound fields, not both.`);
-  if (!isOrderedRange(bounds))
-    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
 
+  const bounds = validateNumericBounds(fixed);
+  const getBounds = () => bounds;
   const data = axisRange<T>(mapping.y, bounds);
   const reference = { data, style: { fill } };
-  if (chartType !== 'line') return { reference: createRange(reference), bounds };
+  if (chartType !== 'line') return { reference: createRange(reference), getBounds };
   return {
     reference: [
       ...createScaledRange(reference, bounds),
@@ -72,7 +90,7 @@ function createReference<T extends object>(
         }),
       ),
     ],
-    bounds,
+    getBounds,
   };
 }
 
@@ -117,7 +135,7 @@ function createBand<T extends object>(
     const pair = [row[lowerField as keyof T], row[upperField as keyof T]];
     if (
       !candidates.has(row) ||
-      !isOrderedRange(pair) ||
+      !isOrderedNumericRange(pair) ||
       (typeof x !== 'string' && (typeof x !== 'number' || !Number.isFinite(x)))
     ) {
       // A missing or invalid pair breaks only its own series; never bridge the gap.

@@ -60,18 +60,21 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
-/** @internal Original axis fields and their fixed bounds. */
-export type AxisRangeData<T extends object> = { [K in keyof T]?: [T[K], T[K]] };
+type RangeFields = {
+  /** Line charts: field names for the two numeric bounds on each selected source row. */
+  lowerField: string;
+  upperField: string;
+};
 
 type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
   (
     | {
         /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
-        data: AxisRangeData<T>;
+        data: { [K in keyof T]?: [T[K], T[K]] };
         lowerField?: never;
         upperField?: never;
       }
-    | (RowRangeBounds & { data?: Selection<T> })
+    | (RangeFields & { range?: never; data?: Selection<T> })
   );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
@@ -132,15 +135,10 @@ type FixedRangeBounds = {
   upperField?: never;
 };
 
-type RowRangeBounds = {
-  range?: never;
-  /** Line charts: field names for the two numeric bounds on each selected source row. */
-  lowerField: string;
-  upperField: string;
+type RangeHighlightDefinition<T extends object> = {
+  g2: SelectionOptions<T> & (FixedRangeBounds | (RangeFields & { range?: never }));
+  table: AnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
 };
-
-/** @internal Shared fixed or per-row numeric bounds for analytical ranges. */
-export type NumericRangeBounds = FixedRangeBounds | RowRangeBounds;
 
 type OutlierOptions = AnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
@@ -153,16 +151,10 @@ type GroupOptions = AnnotationOptions<HighlightStyle> & {
 };
 
 /** Charts use their existing mapping; tables require an explicit calculation field. */
-type CalculationDefinition<T extends object, ChartOptions, TableOptions = ChartOptions> = {
-  g2: ChartOptions & { data?: Selection<T> };
-  table: TableOptions & { data: TableMapping<T> };
+type CalculationDefinition<T extends object, Options> = {
+  g2: Options & { data?: Selection<T> };
+  table: Options & { data: TableMapping<T> };
 };
-
-type RangeHighlightDefinition<T extends object> = CalculationDefinition<
-  T,
-  AnnotationOptions<HighlightStyle> & NumericRangeBounds,
-  AnnotationOptions<HighlightStyle> & FixedRangeBounds
->;
 
 type StatisticOptions<T extends object> = AnnotationOptions<LineStyle> & {
   /** Logical data axis, independent of chart transposition. Defaults to y. */

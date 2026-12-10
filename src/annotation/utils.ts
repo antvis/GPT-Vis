@@ -1,6 +1,6 @@
 import type { ShapeComponent } from '@antv/g2';
 import type { getAnnotationDefaults } from '../theme/annotation';
-import type { Annotation, AnnotationData, AxisRangeData } from '../types/annotation';
+import type { Annotation, AnnotationData } from '../types/annotation';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
@@ -116,28 +116,14 @@ export function selectRank<T extends object>(
     .map(({ row }) => row);
 }
 
-export type RangeBounds<T extends object> = [number, number] | Map<T, [number, number]>;
-
-export function isOrderedRange(bounds: unknown): bounds is [number, number] {
-  return (
-    Array.isArray(bounds) &&
-    bounds.length === 2 &&
-    bounds.every(Number.isFinite) &&
-    bounds[0] <= bounds[1]
-  );
-}
-
 export function selectRange<T extends object>(
   rows: T[],
   field: keyof T & string,
-  bounds: RangeBounds<T>,
+  getBounds: (row: T) => [lower: number, upper: number] | undefined,
   matches: (value: number, bounds: [lower: number, upper: number]) => boolean,
 ) {
-  const byRow = bounds instanceof Map;
-  if (!byRow && !isOrderedRange(bounds))
-    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
   return numericRows(rows, field).flatMap(({ row, value }) => {
-    const pair = byRow ? bounds.get(row) : bounds;
+    const pair = getBounds(row);
     return pair && matches(value, pair) ? [row] : [];
   });
 }
@@ -278,7 +264,10 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
     throw new Error('Invalid annotation: range boundaries must have the same type.');
   if (typeof bounds[0] === 'number' && bounds[0] > bounds[1])
     throw new Error('Invalid annotation: numeric range bounds must be ordered.');
-  return { [field]: bounds } as AxisRangeData<T>;
+  return { [field]: bounds } as Extract<
+    Annotation<T>,
+    { type: 'range'; lowerField?: never }
+  >['data'];
 }
 
 export function formatNumber(value: number) {

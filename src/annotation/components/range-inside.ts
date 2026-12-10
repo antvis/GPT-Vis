@@ -9,27 +9,26 @@ const inside = (value: number, [lower, upper]: [number, number]) =>
 export const rangeInside: AnnotationComponent<'rangeInside'> = {
   g2: (annotations, context) =>
     annotations.flatMap((annotation) => {
-      const { mapping, chartType } = context;
+      const { mapping } = context;
       const rows = selectRows(mapping.data, annotation.data);
-      const { reference, bounds } = range.createReference(annotation, context, rows);
+      const { reference, getBounds } = range.createReference(annotation, context, rows);
       return [
         ...reference,
-        ...selectRange(rows, mapping.y, bounds, inside).flatMap((row) =>
-          highlight.create(
-            {
-              data: [row],
-              label: annotation.label ?? `Inside range: ${row[mapping.y]}`,
-              style: annotation.style,
-            },
-            chartType === 'line' ? 'observation' : true,
-          ),
+        ...selectRange(rows, mapping.y, getBounds, inside).flatMap((row) =>
+          highlight.create({
+            data: [row],
+            label: annotation.label ?? `Inside range: ${row[mapping.y]}`,
+            style: annotation.style,
+          }),
         ),
       ];
     }),
   table: (annotations, { data }) =>
     annotations.flatMap((annotation) => {
       const { field, row, column } = annotation.data;
-      return selectRange(selectRows(data, row), field, annotation.range, inside).flatMap((row) =>
+      const rows = selectRows(data, row);
+      const bounds = range.validateNumericBounds(annotation.range);
+      return selectRange(rows, field, () => bounds, inside).flatMap((row) =>
         highlight.create({
           data: [{ row, column }],
           label: annotation.label ?? `Inside range: ${row[field]}`,

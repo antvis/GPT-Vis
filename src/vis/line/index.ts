@@ -21,15 +21,13 @@ export type LineDataItem = {
   group?: string;
 };
 
-/** Accept bound fields without requiring caller interfaces to have an index signature. */
-type LineRow = LineDataItem | (LineDataItem & Record<string, unknown>);
-
 /**
  * LineConfig defines the configuration for rendering the line chart.
  */
 export interface LineConfig {
   type?: 'line';
-  data: LineRow[];
+  /** Accept inline bound fields without requiring an index signature on caller interfaces. */
+  data: (LineDataItem | (LineDataItem & Record<string, unknown>))[];
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
