@@ -348,11 +348,8 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
 
   return (
     <main className={styles.workspace}>
-      <div className="mx-auto grid max-w-screen-2xl lg:grid-cols-[360px_minmax(0,1fr)]">
-        <aside
-          aria-label={t('Theme tools')}
-          className="min-w-0 self-start border-b border-outline-variant bg-surface-container lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:border-r lg:border-b-0"
-        >
+      <div className={styles.workspaceGrid}>
+        <aside aria-label={t('Theme tools')} className={styles.workspaceSidebar}>
           <div className="p-5 sm:p-6">
             <Link
               href="/themes"

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import type { Locale } from '../lib/i18n';
 import { pageMetadata } from '../lib/page-metadata';
+import { releases } from '../releases/data';
 import { I18nProvider } from './I18nProvider';
 import { ScrollbarManager } from './ScrollbarManager';
 import { TopBar } from './TopBar';
@@ -43,7 +44,7 @@ export default function RootLayout({
       <body className="antialiased">
         <I18nProvider locale={locale}>
           <ScrollbarManager />
-          <TopBar />
+          <TopBar releaseVersion={releases[0]?.version} />
           {children}
         </I18nProvider>
       </body>

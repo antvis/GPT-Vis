@@ -1,6 +1,49 @@
 .workspace {
-  min-height: 100dvh;
-  background: color-mix(in srgb, var(--site-paper) 50%, var(--background));
+  --workspace-width: 96rem;
+  --workspace-sidebar-width: 360px;
+  --workspace-canvas: color-mix(in srgb, var(--site-paper) 50%, var(--background));
+  min-height: calc(100dvh - var(--site-header-height));
+  background: var(--workspace-canvas);
+}
+
+.workspaceGrid {
+  display: grid;
+  max-width: var(--workspace-width);
+  margin-inline: auto;
+}
+
+.workspaceSidebar {
+  min-width: 0;
+  align-self: start;
+  border-block-end: 1px solid var(--site-line);
+  background: var(--site-paper);
+}
+
+@media (min-width: 64rem) {
+  .workspace {
+    --workspace-split: calc(
+      max(0px, (100% - var(--workspace-width)) / 2) + var(--workspace-sidebar-width)
+    );
+    background: linear-gradient(
+      to right,
+      var(--site-paper) 0 calc(var(--workspace-split) - 1px),
+      var(--site-line) 0 var(--workspace-split),
+      var(--workspace-canvas) 0
+    );
+  }
+
+  .workspaceGrid {
+    grid-template-columns: var(--workspace-sidebar-width) minmax(0, 1fr);
+  }
+
+  .workspaceSidebar {
+    position: sticky;
+    inset-block-start: var(--site-header-height);
+    height: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
+    border: 0;
+    background: transparent;
+  }
 }
 
 .galleryHeading {

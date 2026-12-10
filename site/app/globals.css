@@ -22,6 +22,17 @@
   --site-surface-tint: color-mix(in srgb, var(--site-accent) 18%, var(--background));
   --site-line-cool: #dde6ee;
   --site-header-height: 65px;
+  --site-ambient-wash:
+    radial-gradient(ellipse at 96% 36%, var(--site-accent), transparent 55%),
+    radial-gradient(ellipse at 4% 28%, var(--site-sand), transparent 56%),
+    linear-gradient(180deg, var(--site-paper), #faf9f5 58%, var(--background));
+  --site-paper-wash:
+    url('/home/paper-grain.svg'),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--site-sand) 62%, var(--site-paper)),
+      var(--site-accent) 95%
+    );
 }
 
 .site-heading-accent {
@@ -286,6 +297,7 @@ input:focus-visible {
   align-items: center;
   gap: 36px;
 }
+.site-brand-group,
 .site-brand {
   justify-self: start;
   display: inline-flex;
@@ -298,14 +310,26 @@ input:focus-visible {
   font-size: 18px;
   font-weight: 700;
 }
-.site-brand > span {
-  font:
-    11px ui-monospace,
-    monospace;
+.site-release-meta {
+  display: inline-flex;
+  align-items: center;
   color: var(--site-muted);
-  border: 1px solid var(--site-line);
-  padding: 3px 6px;
-  border-radius: 6px;
+}
+.site-release-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.site-release-version::after {
+  width: 1px;
+  height: 14px;
+  background: currentColor;
+  opacity: 0.24;
+  content: '';
 }
 .site-desktop-nav {
   display: flex;
@@ -574,8 +598,23 @@ input:focus-visible {
   .site-resource-nav {
     display: none;
   }
+}
 
-  .site-brand > span {
+@media (max-width: 400px) {
+  .site-header-inner {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .site-brand-group {
+    gap: 4px;
+  }
+  .site-release-version {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .site-release-version {
     display: none;
   }
 }
@@ -584,6 +623,7 @@ input:focus-visible {
   height: var(--site-header-height);
 }
 .site-icon-link {
+  position: relative;
   width: 38px;
   height: 38px;
   display: inline-flex;
@@ -592,10 +632,16 @@ input:focus-visible {
   border-radius: 8px;
   color: var(--site-muted);
 }
-.site-icon-link:hover,
-.site-icon-link[aria-current] {
+.site-icon-link:is(:hover, :focus-visible, [aria-current='page']) {
   color: var(--primary);
-  background: var(--site-accent-soft);
+}
+.site-icon-link[aria-current='page']::after {
+  position: absolute;
+  inset-inline: calc(50% - 6px);
+  inset-block-end: 4px;
+  border-block-end: 2px solid currentColor;
+  border-radius: 1px;
+  content: '';
 }
 @media (max-width: 760px) {
   .site-header-tools {

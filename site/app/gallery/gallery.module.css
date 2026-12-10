@@ -148,13 +148,7 @@
   position: relative;
   border: 1px solid rgb(69 101 128 / 20%);
   border-radius: 2px;
-  background:
-    url('/home/paper-grain.svg'),
-    linear-gradient(
-      112deg,
-      color-mix(in srgb, var(--site-sand) 62%, var(--site-paper)),
-      var(--site-accent) 95%
-    );
+  background: var(--site-paper-wash);
   background-blend-mode: multiply;
   box-shadow:
     inset 0 1px rgb(255 255 255 / 55%),
@@ -168,6 +162,7 @@
   display: block;
   width: 14px;
   height: 27px;
+  background: url('/home/paperclip.svg') center / contain no-repeat;
   transform: rotate(11deg);
   filter: drop-shadow(1px 1px 0 rgb(36 43 48 / 28%));
   pointer-events: none;
