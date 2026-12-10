@@ -103,8 +103,8 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       chart.destroy();
     }
 
-    // Get colors from style.palette or theme defaults
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const hasSizeField = data.some(({ size }) => size !== undefined);
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const pointStyle = {
@@ -127,20 +127,20 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       autoFit: true,
     });
 
-    const size = resolvePointSize(data, pointSize);
-    const hasAreaEncoding = typeof size === 'function';
+    const size = hasSizeField ? resolvePointSize(data, pointSize) : undefined;
     const encode = {
       x: 'x',
       y: 'y',
       ...(hasGroupField ? { color: 'group' } : {}),
       size: size ?? pointSize,
     };
-    const scaleConfig: any = {
+    const scale = {
       y: { nice: true },
       x: { nice: true },
       ...(hasGroupField ? { color: { range: colors } } : {}),
-      ...(hasAreaEncoding ? { size: { type: 'identity' } } : {}),
+      ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
+    const legend = getColorLegend(hasGroupField);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -151,11 +151,8 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode,
-      legend:
-        hasAreaEncoding && hasGroupField
-          ? { color: {}, size: false }
-          : getColorLegend(hasGroupField),
-      scale: scaleConfig,
+      legend: legend && scale.size ? { ...legend, size: false } : legend,
+      scale,
       axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'scatter' } }, rendererTheme).axis,
       style: {
         ...pointMark,
@@ -216,17 +213,13 @@ function isPositiveSize(value: unknown): value is number {
 }
 
 function resolvePointSize(data: ScatterDataItem[], pointSize: unknown) {
-  let hasSize = false;
   let min = Infinity;
   let max = 0;
   for (const { size } of data) {
-    if (size === undefined) continue;
-    hasSize = true;
     if (!isPositiveSize(size)) continue;
     min = Math.min(min, size);
     max = Math.max(max, size);
   }
-  if (!hasSize) return undefined;
 
   const radius = isPositiveSize(pointSize) ? pointSize : CHART_STYLE_DEFAULTS.scatterPointSize;
   if (min >= max) return radius;
