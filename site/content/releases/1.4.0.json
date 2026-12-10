@@ -1,0 +1,121 @@
+{
+  "version": "1.4.0",
+  "previousVersion": "1.3.2",
+  "title": {
+    "en": "28 built-in analysis annotations",
+    "zh": "28 种内置分析标注"
+  },
+  "summary": {
+    "en": "Find peaks and outliers, compare values against a target, or show each selection's contribution directly on a chart through the annotations array.",
+    "zh": "在图表配置里添加 annotations，就能自动标出峰值和异常值、与目标比较，或显示所选数据的贡献占比。"
+  },
+  "highlights": [
+    {
+      "id": "analysis-annotations",
+      "title": { "en": "Compute insights from chart data", "zh": "直接从图表数据计算分析结果" },
+      "description": {
+        "en": "In this example, mean draws a reference line at the average and maxY highlights the highest value. Both use the line chart's existing data, so neither value needs to be calculated separately.",
+        "zh": "示例中，mean 自动绘制平均值参考线，maxY 标出最高值。两者都使用折线图已有的数据，不需要提前算出结果。"
+      },
+      "image": {
+        "file": "analysis-annotations.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Line chart with a mean reference line and the maximum value marked",
+          "zh": "标有均值参考线和最高数据点的折线图"
+        }
+      },
+      "example": {
+        "type": "line",
+        "data": [
+          { "time": 1, "value": 20 },
+          { "time": 2, "value": 50 },
+          { "time": 3, "value": 30 },
+          { "time": 4, "value": 70 }
+        ],
+        "annotations": [{ "type": "mean" }, { "type": "maxY" }]
+      }
+    },
+    {
+      "id": "contribution",
+      "title": { "en": "Show a selection's contribution", "zh": "显示所选数据的贡献占比" },
+      "description": {
+        "en": "Select two regions by category. The contribution annotation adds their values and divides by the total across all regions, then labels the selection on the chart.",
+        "zh": "按类别选中两个地区，contribution 会将它们的数值相加，再除以全部地区的总和，直接在图上标出占比。"
+      },
+      "image": {
+        "file": "contribution.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Column chart highlighting two regions that account for 72% of the total",
+          "zh": "柱状图突出显示合计贡献 72% 的两个地区"
+        }
+      },
+      "example": {
+        "type": "column",
+        "data": [
+          { "category": "North", "value": 42 },
+          { "category": "South", "value": 30 },
+          { "category": "East", "value": 18 },
+          { "category": "West", "value": 10 }
+        ],
+        "annotations": [
+          { "type": "contribution", "data": [{ "category": "North" }, { "category": "South" }] }
+        ]
+      }
+    },
+    {
+      "id": "scatter-quadrants",
+      "title": { "en": "Divide a scatter plot into decision regions", "zh": "用四象限划分散点图" },
+      "description": {
+        "en": "Set a cutoff of 50 on each axis to separate the observations into four regions. The quadrant annotation draws both reference lines and labels the regions for you.",
+        "zh": "把两轴的分界值设为 50，即可将数据分到四个区域。quadrant 自动绘制分界线并标出各象限。"
+      },
+      "image": {
+        "file": "scatter-quadrants.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Scatter plot split into four labeled regions at x equals 50 and y equals 50",
+          "zh": "以 X = 50 和 Y = 50 为界，分成四个区域的散点图"
+        }
+      },
+      "example": {
+        "type": "scatter",
+        "data": [
+          { "x": 14, "y": 22 },
+          { "x": 31, "y": 36 },
+          { "x": 37, "y": 16 },
+          { "x": 19, "y": 78 },
+          { "x": 35, "y": 64 },
+          { "x": 43, "y": 89 },
+          { "x": 67, "y": 24 },
+          { "x": 76, "y": 38 },
+          { "x": 91, "y": 15 },
+          { "x": 61, "y": 68 },
+          { "x": 74, "y": 88 },
+          { "x": 92, "y": 76 }
+        ],
+        "annotations": [{ "type": "quadrant", "data": { "x": 50, "y": 50 } }]
+      }
+    },
+    {
+      "id": "annotation-primitives",
+      "title": { "en": "Mark findings of your own", "zh": "把已有的分析结论标到图上" },
+      "description": {
+        "en": "Six annotation primitives let you draw paths, ranges, points, connectors, labels, and highlights. The types available depend on the visualization; highlighting can also target content in tables and summaries.",
+        "zh": "六种基础标注可以绘制路径、区间、点、连接线、文字和高亮。可用类型取决于图表；表格和摘要中的内容也可以高亮。"
+      }
+    },
+    {
+      "id": "sankey-interaction",
+      "title": { "en": "Hover highlighting in Sankey charts", "zh": "桑基图支持悬停高亮" },
+      "description": {
+        "en": "Sankey charts highlight the hovered element by default, making it easier to pick out a node or connection in a dense flow.",
+        "zh": "桑基图默认会高亮鼠标悬停的元素，流向较多时更容易找准节点或连线。"
+      }
+    }
+  ]
+}

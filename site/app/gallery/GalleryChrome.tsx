@@ -70,26 +70,7 @@ export function CollectionDock({ locale }: { locale: Locale }) {
                   <span>{t('Explore the collection')}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
-                <svg
-                  className={styles.dockPaperclip}
-                  viewBox="0 0 18 34"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 25V8a5 5 0 0 1 10 0v18a6.5 6.5 0 0 1-13 0V10a3 3 0 0 1 6 0v15"
-                    stroke="#647480"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M6 25V8a5 5 0 0 1 10 0v18a6.5 6.5 0 0 1-13 0V10a3 3 0 0 1 6 0v15"
-                    stroke="#e9f0f4"
-                    strokeWidth=".85"
-                    strokeLinecap="round"
-                    transform="translate(-.35 -.35)"
-                  />
-                </svg>
+                <span className={styles.dockPaperclip} aria-hidden="true" />
               </span>
             </Link>
           </li>

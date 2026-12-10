@@ -16,6 +16,7 @@ import { annotationsData } from './examples/examplesData/annotations';
 import styles from './home.module.css';
 import { getTranslator, type Locale } from './lib/i18n';
 import { pageMetadata } from './lib/page-metadata';
+import { releasePath, releases } from './releases/data';
 import { THEME_EXAMPLES } from './themes/examples';
 
 const chartCount = groupedExamplesData.flatMap((group) => group.charts).length;
@@ -34,18 +35,28 @@ export const pageMetadataFor = (locale: Locale) =>
 
 export default function Home({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
+  const [latestRelease] = releases;
   return (
     <main className={styles.page} id="main-content">
       <section className={styles.hero} aria-labelledby="hero-heading">
         <HeroGuides className={styles.heroGuides} />
         <div className={styles.heroCopy}>
-          <Link href="/docs/agent-skill" className={styles.announcement}>
-            <span className={styles.newBadge}>{t('AGENT SKILL')}</span>
-            {t('Chart selection, generation, and styling.')}{' '}
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </Link>
-          <p className={styles.eyebrow}>{t('OPEN-SOURCE VISUALIZATION FOR AI')}</p>
-          <HeroSlogan locale={locale} />
+          <div className={styles.slogan}>
+            <p className={styles.eyebrow}>{t('OPEN-SOURCE VISUALIZATION FOR AI')}</p>
+            <HeroSlogan locale={locale} />
+            {latestRelease && (
+              <Link
+                href={releasePath(latestRelease.version)}
+                className={styles.releaseTag}
+                aria-label={t('Release notes for {version}', { version: latestRelease.version })}
+              >
+                <span className={styles.releaseTagFace}>
+                  <span className={styles.releaseTagNew}>NEW</span>
+                  {latestRelease.version}
+                </span>
+              </Link>
+            )}
+          </div>
           <p className={styles.heroDescription}>
             {t(
               'Ask your assistant for a chart, or bring live visualizations into your app. Render',
@@ -221,6 +232,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <Link href="/docs">{t('Documentation')}</Link>
           <Link href="/examples">{t('Examples')}</Link>
           <Link href="/themes">{t('Theme Studio')}</Link>
+          <Link href="/releases">{t('Release notes')}</Link>
           <a href="https://github.com/antvis/GPT-Vis" target="_blank" rel="noopener noreferrer">
             {t('GitHub ↗')}{' '}
           </a>

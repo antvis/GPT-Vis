@@ -17,8 +17,14 @@ export function localeHref(href: string, locale: Locale): string {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const bare = stripLocale(href);
   const path = bare.startsWith('/') ? bare : `/${bare}`;
-  if (/\.[^/]+$/.test(path.split(/[?#]/)[0])) return href;
-  if (!/^\/(?:[?#]|$|(?:docs|examples|themes|gallery)(?:[/?#]|$))/.test(path)) return href;
+  const pathname = path.split(/[?#]/)[0];
+  const releasePage = /^\/releases(?:\/\d+\.\d+\.\d+)?\/?$/.test(pathname);
+  if (
+    !releasePage &&
+    (/\.[^/]+$/.test(pathname) ||
+      !/^\/(?:[?#]|$|(?:docs|examples|themes|gallery)(?:[/?#]|$))/.test(path))
+  )
+    return href;
   return locale === 'zh' ? `/zh${path === '/' ? '' : path}` : path;
 }
 

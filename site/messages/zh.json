@@ -1,4 +1,13 @@
 {
+  "Release notes": "更新日志",
+  "Run example and view code": "运行示例并查看代码",
+  "Release notes for {version}": "查看 {version} 更新日志",
+  "Latest release": "最新版本",
+  "Release notes | GPT-Vis": "更新日志 | GPT-Vis",
+  "GPT-Vis version history.": "GPT-Vis 版本记录。",
+  "GitHub Releases": "GitHub 发布记录",
+  "Compare changes on GitHub": "在 GitHub 查看变更",
+  "TypeScript migration": "TypeScript 迁移说明",
   "Artwork preview": "作品预览",
   "Featured artworks": "精选作品",
   "Rendering artwork…": "正在绘制作品…",
