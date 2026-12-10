@@ -44,6 +44,7 @@ import type {
   SummaryContext,
   TableContext,
 } from './runtime';
+import type { AxisExtent } from './scale';
 
 interface AnnotationContexts<T extends object> {
   g2: G2AnnotationContext<T>;
@@ -72,7 +73,9 @@ export type RendererAnnotation<
 > = [C] extends [undefined]
   ? RendererAnnotationOptions<T, R>
   : Extract<
-      RendererAnnotationOptions<T, R>,
+      'line' extends C
+        ? RendererAnnotationOptions<T, R>
+        : Exclude<RendererAnnotationOptions<T, R>, { type: 'rangeOutside'; lowerField: string }>,
       { type: SupportedAnnotationType<Exclude<C, undefined>> }
     >;
 
@@ -93,6 +96,7 @@ interface AnnotationSources<T extends object> {
 
 export interface AnnotationResult {
   marks?: MarkOptions[];
+  scaleExtents?: AxisExtent[];
   update?: () => void;
   cleanup?: () => void;
 }

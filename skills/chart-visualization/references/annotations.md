@@ -83,7 +83,8 @@ path、range、connector、point、text 当前接入 line、area、column、bar�
 | peak / valley              | minProminence、minDistance                | line、area                                                |
 | topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、table              |
 | thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、table                   |
-| rangeInside / rangeOutside | range 必填                                | line、area、column、bar、scatter、table                   |
+| rangeInside                | range 必填                                | line、area、column、bar、scatter、table                   |
+| rangeOutside               | range；line 也可改用 lowerField、upperField | line、area、column、bar、scatter、table                   |
 | outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、table                   |
 | group                      | 无；data 必填                             | line、area、column、bar、scatter                          |
 | contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、table              |
@@ -122,6 +123,9 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 - 折线和面积的阈值 data 只能选择完整系列，不能选择一个系列的零散观测来改变整条路径。
 - range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
 - rangeInside / rangeOutside 在统计图中自动绘制原始区间背景作为参照，并强调符合条件的观测；表格只强调对应行或单元格。
+- 折线的固定 rangeOutside 自动显示上下界参考线；上下界与实际观测一起决定 Y 轴范围。`label: ''` 隐藏标注文字，不隐藏参考线。
+- 折线的动态 rangeOutside 用 `lowerField` 和 `upperField` 替代 `range`，读取各选中行上的有序有限数值。有效上下界参与 Y 轴定标并绘制同轴区间带；缺失或无效的上下界使区间带断开，该行不判定越界。
+- 折线的 rangeOutside 只标记越界观测，不改变源折线的颜色、线宽或透明度。`style` 自定义的是标记和参考标注；`dimOpacity` 不作用于折线本身。
 - 统计图使用已有数值映射，表格通过 data.field 指定比较字段。
 
 ```json
@@ -129,6 +133,10 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
   { "type": "thresholdHighlight", "threshold": 80, "direction": "below", "inclusive": true },
   { "type": "rangeOutside", "range": [20, 80] }
 ]
+```
+
+```json
+{ "type": "rangeOutside", "data": { "group": "Actual" }, "lowerField": "lower", "upperField": "upper", "label": "" }
 ```
 
 ### 自动异常值检测

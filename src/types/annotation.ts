@@ -121,6 +121,17 @@ type RangeHighlightOptions = AnnotationOptions<HighlightStyle> & {
   range: [number, number];
 };
 
+type RangeOutsideOptions = AnnotationOptions<HighlightStyle> &
+  (
+    | { range: [number, number]; lowerField?: never; upperField?: never }
+    | {
+        range?: never;
+        /** Line charts: field names for the two numeric bounds on each selected source row. */
+        lowerField: string;
+        upperField: string;
+      }
+  );
+
 type OutlierOptions = AnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
   factor?: number;
@@ -191,7 +202,10 @@ interface AnnotationDefinitions<T extends object> {
   bottomN: CalculationDefinition<T, RankOptions>;
   thresholdHighlight: CalculationDefinition<T, ThresholdOptions>;
   rangeInside: CalculationDefinition<T, RangeHighlightOptions>;
-  rangeOutside: CalculationDefinition<T, RangeHighlightOptions>;
+  rangeOutside: {
+    g2: RangeOutsideOptions & { data?: Selection<T> };
+    table: RangeHighlightOptions & { data: TableMapping<T> };
+  };
   outlier: CalculationDefinition<T, OutlierOptions>;
   contribution: {
     /** Selected values are summed and divided by the total of all input observations. */

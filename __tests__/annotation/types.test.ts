@@ -335,6 +335,29 @@ it('accepts highlight semantics with renderer-specific fields and keeps coordina
   void [typo, pie];
 });
 
+it('accepts row bounds on line charts as an alternative to fixed bounds', () => {
+  const line: LineConfig = {
+    data: [{ time: 1, value: 20, baselineLow: 21, baselineHigh: 30 }],
+    annotations: [
+      { type: 'rangeOutside', lowerField: 'baselineLow', upperField: 'baselineHigh' },
+      // @ts-expect-error Dynamic bounds must specify both fields.
+      { type: 'rangeOutside', lowerField: 'baselineLow' },
+      {
+        type: 'rangeOutside',
+        // @ts-expect-error Fixed and dynamic bounds are mutually exclusive.
+        range: [20, 80],
+        lowerField: 'baselineLow',
+        upperField: 'baselineHigh',
+      },
+    ],
+  };
+  type BarAnnotation = NonNullable<BarConfig['annotations']>[number];
+  // @ts-expect-error Dynamic bound fields are only supported on line charts.
+  const bar: BarAnnotation = { type: 'rangeOutside', lowerField: 'lower', upperField: 'upper' };
+  expectTypeOf(line).toMatchTypeOf<LineConfig>();
+  void bar;
+});
+
 it('derives chart capabilities from registration while preserving renderer-specific data', () => {
   type Item<C extends { annotations?: unknown[] }> = NonNullable<C['annotations']>[number];
   const linePeak: Item<LineConfig> = { type: 'peak' };
