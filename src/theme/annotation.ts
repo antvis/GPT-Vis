@@ -134,6 +134,7 @@ export function getAnnotationStyle({ theme, mark }: ReturnType<typeof getThemeOb
     },
     stroke: palette[0],
     pointStroke: (mark.point.stroke ?? theme.view!.viewFill) as string,
+    pointStrokeOverride: mark.point.stroke as string | undefined,
     lineWidth: {
       path: (mark.line.lineWidth ??
         theme.line?.line?.lineWidth ??

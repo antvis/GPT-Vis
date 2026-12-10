@@ -214,4 +214,21 @@ describe('render - line theme', () => {
       },
     });
   });
+
+  it.each([false, true])(
+    'uses the stroke channel for hollow source points (grouped=%s)',
+    (grouped) => {
+      Line(options).render({
+        data: [{ time: 'Jan', value: 10, ...(grouped ? { group: 'A' } : {}) }],
+        style: { palette: ['#176c74'], mark: { point: { shape: 'hollowCircle', size: 8 } } },
+      });
+      const point = chartOptions
+        .at(-1)
+        .children.find(({ type }: { type: string }) => type === 'point');
+      expect(point.style).toMatchObject({ shape: 'hollowCircle' });
+      expect(point.style).not.toHaveProperty('fill');
+      expect(point.style.stroke).toBe(grouped ? undefined : '#176c74');
+      expect(point.encode.color).toBe(grouped ? 'group' : undefined);
+    },
+  );
 });

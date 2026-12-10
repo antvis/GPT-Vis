@@ -12,6 +12,11 @@ import {
 
 const TOOLTIP_PADDING = [6, 9] as const;
 
+/** G2 hollow point shapes render their series color in the stroke channel. */
+export function isHollowPointShape(shape: unknown) {
+  return typeof shape === 'string' && shape.startsWith('hollow');
+}
+
 const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
   const tokens = getChartVisualTokens(type);
   const isDark = type === 'dark';

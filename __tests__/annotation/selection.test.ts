@@ -103,6 +103,68 @@ describe('highlight selection semantics', () => {
     expect(ids({ type: 'last', data: { group: 'North' } })).toEqual(['B']);
   });
 
+  it('labels the final plottable observation per series, preserving explicit selections', () => {
+    const rows = [data[0], data[2], data[1], data[3], { ...data[0], value: null }];
+    const context = {
+      chartType: 'line' as const,
+      mapping: { x: 'time' as const, y: 'value' as const, data: rows, series: 'group' as const },
+      defaults,
+    };
+    expect(resolve([{ type: 'last' }], context).filter(({ type }) => type === 'highlight')).toEqual(
+      [
+        { type: 'highlight', data: [data[1]], label: 'North: 40' },
+        { type: 'highlight', data: [data[3]], label: 'South: 10' },
+      ],
+    );
+    expect(
+      resolve([{ type: 'last', data: { group: 'South' }, label: '' }], context).filter(
+        ({ type }) => type === 'highlight',
+      ),
+    ).toEqual([{ type: 'highlight', data: [data[3]], label: '' }]);
+  });
+
+  it('skips missing and nonfinite values for a default last without a series field', () => {
+    const valid = { ...data[0], value: 0 };
+    const missing = [
+      { ...data[1], value: null },
+      { ...data[2], value: NaN },
+      { ...data[3], value: Infinity },
+    ];
+    expect(highlights([{ type: 'last' }], [valid, ...missing])).toEqual([
+      { type: 'highlight', data: [valid], label: 'Last: 0' },
+    ]);
+    expect(ids({ type: 'last' }, missing)).toEqual([]);
+    expect(ids({ type: 'last', data: { id: missing[0].id } }, [valid, ...missing])).toEqual([
+      missing[0].id,
+    ]);
+  });
+
+  it('accepts only two like-typed X endpoints for bounded thresholds', () => {
+    const context = {
+      chartType: 'line' as const,
+      mapping: { x: 'time' as const, y: 'value' as const, data, series: 'group' as const },
+      defaults,
+    };
+    expect(resolve([{ type: 'thresholdY', threshold: 20, rangeX: [1, 3] }], context)).toMatchObject(
+      [
+        {
+          type: 'path',
+          data: [
+            { time: 1, value: 20 },
+            { time: 3, value: 20 },
+          ],
+        },
+      ],
+    );
+    for (const rangeX of [[3, 1], [1, Infinity], ['A', 1], [1], null])
+      expect(() =>
+        resolve(
+          [{ type: 'thresholdY', threshold: 20, rangeX: rangeX as [number, number] }],
+          context,
+        ),
+      ).toThrow('Invalid annotation');
+  });
+
   it.each([
     [{ type: 'topN', n: 2 }, ['B', 'C']],
     [{ type: 'topN', n: 1 }, ['B']],

@@ -23,8 +23,16 @@ function setup(
         getBandWidth: () => 0.4,
         getOptions: () => ({ type: 'band', domain: ['A', 'B'] }),
       }
-    : { map: (value: number) => value / 10, getOptions: () => ({ type: 'linear' }) };
-  const yScale = { map: (value: number) => 1 - value / 10, getOptions: () => ({ type: 'linear' }) };
+    : {
+        map: (value: number) => value / 10,
+        invert: (value: number) => value * 10,
+        getOptions: () => ({ type: 'linear' }),
+      };
+  const yScale = {
+    map: (value: number) => 1 - value / 10,
+    invert: (value: number) => (1 - value) * 10,
+    getOptions: () => ({ type: 'linear' }),
+  };
   const coordinate = {
     map: ([x, y]: Point) => (transpose ? [(1 - y) * width, x * 100] : [x * width, y * 100]),
     invert: ([x, y]: Point) => (transpose ? [y / 100, 1 - x / width] : [x / width, y / 100]),
@@ -118,6 +126,257 @@ function setup(
 }
 
 describe('G2 native annotation adapter', () => {
+  it.each([false, true])(
+    'projects a marker only to the requested axes (transpose=%s)',
+    (transpose) => {
+      const data = [{ x: 3, y: 4, group: 'A' }];
+      const { chart, coordinate, draw, marks } = setup(data, { transpose });
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'scatter',
+        chart,
+        themeObject: theme,
+        mapping: { x: 'x', y: 'y', series: 'group', data },
+        annotations: [
+          { type: 'point', data: { group: 'A' }, dropTo: ['x', 'y', 'x'], label: 'Anchor' },
+        ],
+      });
+      const [toX, toY, marker] = draw();
+      const screen = (position: Point) =>
+        coordinate.map(position).map((value) => Math.round(value));
+      const anchor = screen([0.3, 0.6]);
+      expect(toX).toEqual([[anchor, screen([0.3, 1])]]);
+      expect(toY).toEqual([[anchor, screen([0, 0.6])]]);
+      expect(center(marker[0])).toEqual(anchor);
+      expect(
+        marks()
+          .slice(0, 2)
+          .every(({ labels }) => labels.length === 0),
+      ).toBe(true);
+      expect(draw([])).toEqual([[], [], []]);
+      expect(draw()).toEqual([toX, toY, marker]);
+    },
+  );
+
+  it('deduplicates visible event intersections, interpolates the value and rebuilds on filter changes', () => {
+    const data = [
+      { x: 0, y: 1 },
+      { x: 0, y: 3 },
+      { x: 0, y: 5 },
+    ];
+    const { chart, draw, marks } = setup(data, { shape: 'line' });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'event', data: [{ x: 5 }, { x: 5 }] }],
+    });
+    const points: Point[][] = [
+      [
+        [0, 90],
+        [50, 60],
+        [100, 10],
+      ],
+      [
+        [0, 30],
+        [50, 60],
+      ],
+      [
+        [0, 10],
+        [100, 30],
+      ],
+    ];
+    const render = (active: number[]) =>
+      draw(
+        active.map((i) => data[i]),
+        active.map((i) => points[i]),
+        undefined,
+        active.map((_, i) => [i]),
+      );
+    const [reference, intersections] = render([0, 1, 2]);
+    expect(reference).toHaveLength(1);
+    expect(intersections.map(center)).toEqual([
+      [50, 20],
+      [50, 60],
+    ]);
+    const marker = marks()[1];
+    expect(marker.data.map((datum: object) => marker.labels[0].text(datum))).toEqual(['8', '4']);
+    expect(render([1, 2])[1].map(center)).toEqual([
+      [50, 20],
+      [50, 60],
+    ]);
+    expect(render([2])[1].map(center)).toEqual([[50, 20]]);
+    expect(render([])).toEqual([reference, []]);
+    expect(render([0, 1, 2])[1]).toEqual(intersections);
+  });
+
+  it('draws bounded thresholds between X category centers without changing the default span', () => {
+    const { chart, draw } = setup([], { band: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data: [] as Row[] },
+      annotations: [
+        { type: 'thresholdY', threshold: 8, rangeX: ['A', 'B'] },
+        { type: 'thresholdY', threshold: 5 },
+      ],
+    });
+    expect(draw()).toEqual([
+      [
+        [
+          [20, 20],
+          [70, 20],
+        ],
+      ],
+      [
+        [
+          [0, 50],
+          [100, 50],
+        ],
+      ],
+    ]);
+  });
+
+  it('marks every horizontal event crossing but never bridges a missing line segment', () => {
+    const data = [{ x: 0, y: 0 }];
+    const { chart, draw } = setup(data, { shape: 'line' });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'event', data: { y: 5 }, axis: 'y' }],
+    });
+    const [, intersections] = draw(
+      data,
+      [
+        [
+          [0, 100],
+          [20, 0],
+          [40, 100],
+          [NaN, NaN],
+          [60, 0],
+          [70, 50],
+          [80, 50],
+          [90, 50],
+          [100, 0],
+        ],
+      ],
+      undefined,
+      [[0]],
+    );
+    expect(intersections.map(center)).toEqual([
+      [10, 50],
+      [30, 50],
+      [70, 50],
+      [90, 50],
+    ]);
+  });
+
+  it('labels a horizontal event only where its intersection has a real X category', () => {
+    const data = [
+      { x: 'A', y: 5 },
+      { x: 'B', y: 2 },
+    ];
+    const { chart, draw, marks } = setup(data, { band: true, shape: 'line' });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'event', axis: 'y', data: { y: 5 } }],
+    });
+    const [, intersections] = draw(
+      data,
+      [
+        [
+          [20, 50],
+          [70, 80],
+        ],
+        [
+          [20, 20],
+          [70, 80],
+        ],
+      ],
+      undefined,
+      [[0], [1]],
+    );
+    expect(intersections.map(center)).toEqual([
+      [20, 50],
+      [45, 50],
+    ]);
+    const [reference, marker] = marks();
+    expect(reference.labels[0].text()).toBe('Event: 5');
+    const { text, background, visibility } = marker.labels[0];
+    expect(marker.data.map(text)).toEqual(['A', '']);
+    expect(marker.data.map(background)).toEqual([true, false]);
+    expect(marker.data.map(visibility)).toEqual(['visible', 'hidden']);
+  });
+
+  it.each([
+    [undefined, 'transparent', '#178657'],
+    [{ fill: '#ddd', stroke: '#f00', size: 9 }, '#ddd', '#f00'],
+  ] as const)('respects hollow point paint and explicit overrides (%j)', (style, fill, stroke) => {
+    const data = [{ x: 4, y: 5 }];
+    const { chart, marks } = setup(data);
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: getThemeObject('line', 'default', {
+        mark: { point: { shape: 'hollowCircle', stroke: '#178657' } },
+      }),
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'point', data: data[0], style }],
+    });
+    const [marker] = marks();
+    expect(marker.style).toMatchObject({ shape: 'hollowCircle', fill, stroke });
+    expect(marker.encode.size).toBe(style?.size ?? 5);
+  });
+
+  it.each(['circle', 'hollowCircle'])(
+    'combines %s emphasis without changing source lines',
+    (shape) => {
+      const data = [
+        { x: 1, y: 2, group: 'A' },
+        { x: 4, y: 6, group: 'B' },
+        { x: 9, y: 3, group: 'C' },
+      ];
+      const { chart, draw } = setup(data, { view: true });
+      const options = chart.options() as Options;
+      options.children[0].style = { opacity: 0.9, lineWidth: 8, stroke: '#176' };
+      options.children[1].style = { opacity: () => 0.75 };
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'line',
+        chart,
+        annotations: [
+          { type: 'point', data: { group: 'A' } },
+          { type: 'thresholdY', threshold: 1 },
+          { type: 'point', data: { group: 'B' } },
+        ],
+        mapping: { x: 'x', y: 'y', series: 'group', data },
+        themeObject: getThemeObject('line', 'default', { mark: { point: { shape } } }),
+      });
+      const [line, dots] = (chart.options() as Options).children;
+      const paint = (rows: typeof data) => {
+        draw(rows);
+        return rows.map((row) => dots.style.opacity(row));
+      };
+      expect(line.style).toEqual({ opacity: 0.9, lineWidth: 8, stroke: '#176' });
+      const selected = shape === 'hollowCircle' ? 0 : 0.75;
+      expect(paint(data)).toEqual([selected, selected, 0.12]);
+      expect(paint(data.slice(1))).toEqual([selected, 0.12]);
+      expect(paint(data.slice(2))).toEqual([0.75]);
+      expect(paint(data)).toEqual([selected, selected, 0.12]);
+    },
+  );
   it('fills the complete quadrant plot and keeps region names inside their own bounds after resize', () => {
     const data = [
       { x: 0, y: 0 },
@@ -528,7 +787,8 @@ describe('G2 native annotation adapter', () => {
       expect(center(geometry[0][0])).toEqual([20, 55]);
       expect(marks()[0].style).toMatchObject({ shape: 'circle', stroke: '#00f', fillOpacity: 0.7 });
       const source = (chart.options() as Options).children[0];
-      expect(data.map((row) => source.style.opacity(row))).toEqual([1, 0.16, 0.16]);
+      if (chartType === 'line') expect(source.style?.opacity).toBeUndefined();
+      else expect(data.map((row) => source.style.opacity(row))).toEqual([1, 0.16, 0.16]);
     },
   );
 
@@ -1053,8 +1313,12 @@ describe('G2 native annotation adapter', () => {
       [80, 40],
     ]);
     const filtered = draw(data.slice(1), [], {
-      x: { map: (x) => x / 10, getOptions: () => ({ type: 'linear' }) },
-      y: { map: (y) => 1 - (y - 5) / 5, getOptions: () => ({ type: 'linear' }) },
+      x: { map: (x) => x / 10, invert: (x) => x * 10, getOptions: () => ({ type: 'linear' }) },
+      y: {
+        map: (y) => 1 - (y - 5) / 5,
+        invert: (y) => 10 - y * 5,
+        getOptions: () => ({ type: 'linear' }),
+      },
     });
     expect(filtered[0].map(center)).toEqual([[80, 80]]);
     expect(filtered[1].map(center)).toEqual([[20, 120]]);
@@ -1491,6 +1755,7 @@ describe('G2 native annotation adapter', () => {
     { chartType: 'scatter', type: 'point', pulse: false },
     { chartType: 'scatter', type: 'point', pulse: true },
     { chartType: 'scatter', type: 'point', pulse: undefined },
+    { chartType: 'line', type: 'event', pulse: undefined },
     { chartType: 'line', type: 'topN', pulse: undefined },
     { chartType: 'area', type: 'topN', pulse: undefined },
   ] as const)(
@@ -1526,7 +1791,7 @@ describe('G2 native annotation adapter', () => {
         },
         __removed__: false,
         isVisible: () => true,
-        getAttribute: () => undefined,
+        getAttribute: (key: string) => (key === 'fill' ? '#278648' : undefined),
         getLocalBounds: () => ({ halfExtents: [5, 5], min: [35, 45], max: [45, 55] }),
       };
       const scene = {
@@ -1542,7 +1807,9 @@ describe('G2 native annotation adapter', () => {
       const annotation: RendererAnnotation<Row, 'g2'> =
         type === 'point'
           ? { type, data: { x: 4, y: 5 }, pulse, style: { size: 5 } }
-          : { type, label: '', n: 1 };
+          : type === 'event'
+            ? { type, data: { x: 4 }, label: '', style: { stroke: '#123' } }
+            : { type, label: '', n: 1 };
       const cleanup = bindAnnotations({
         renderer: 'g2',
         chartType,
@@ -1551,11 +1818,31 @@ describe('G2 native annotation adapter', () => {
         mapping: { x: 'x', y: 'y', data },
         themeObject: theme,
       });
-      const [mark] = marks();
-      mark.type.props.shape.circle(mark.style, { document: scene, coordinate })(draw()[0][0], {
-        size: 5,
-      });
-      expect(active.style.fill).toBe('transparent');
+      const markIndex = type === 'event' ? 1 : 0;
+      const mark = marks()[markIndex];
+      if (chartType === 'line') expect(mark.style.fillOpacity).toBe(1);
+      const points =
+        type === 'event'
+          ? draw(
+              data,
+              [
+                [
+                  [40, 50],
+                  [80, 80],
+                ],
+                [],
+              ],
+              undefined,
+              [[0, 1], []],
+            )
+          : draw();
+      mark.type.props.shape.circle(mark.style, { document: scene, coordinate })(
+        points[markIndex][0],
+        { size: 5 },
+      );
+      expect(active.style.fill).toBe(
+        chartType === 'line' ? theme.theme.category10![0] : 'transparent',
+      );
       const update = (chart.options() as Options).labelTransform[0].type();
       const context = {
         coordinate,
@@ -1563,7 +1850,11 @@ describe('G2 native annotation adapter', () => {
         layout: { width: 100, height: 100 },
       };
       update([], context);
-      expect(active.style).toMatchObject({ fill: 'transparent', stroke: 'transparent' });
+      const coveredPaint =
+        chartType === 'line'
+          ? { fill: '#278648', stroke: theme.theme.view!.viewFill }
+          : { fill: 'transparent', stroke: 'transparent' };
+      expect(active.style).toMatchObject(coveredPaint);
       expect(parent.appendChild).toHaveBeenCalledOnce();
       expect(scene.createElement).toHaveBeenLastCalledWith(
         'circle',
@@ -1582,7 +1873,7 @@ describe('G2 native annotation adapter', () => {
       expect(parent.appendChild).toHaveBeenCalledTimes(2);
       original.__removed__ = false;
       update([], context);
-      expect(active.style).toMatchObject({ fill: 'transparent', stroke: 'transparent' });
+      expect(active.style).toMatchObject(coveredPaint);
       cleanup();
       expect(halo.destroy).toHaveBeenCalledTimes(3);
       update([], context);

@@ -115,7 +115,7 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 ## Selection, ranking, and peaks
 
 - `maxX/minX` require numeric or ISO-date X values, not arbitrary category names. `maxY/minY` operate on finite numeric values. All tied extrema are selected.
-- `first/last` use filtered input order, not coordinate order or selector-array order. Multiple series use the overall first/last candidate.
+- `first/last` use input order, not coordinate order or selector-array order. Without `data`, `last` skips missing and nonfinite values and marks the final valid observation of each visible series (or of the whole chart without a series field). In a grouped chart, the default label includes the series name. With `data`, it still selects the last matching row in input order.
 - `topN/bottomN` require a positive integer `n`; ties preserve input order and at most `n` items are selected. Multiple series rank together unless `data` selects a series first. Default labels show each rank, including inside pie sectors.
 - `peak/valley` work only on ordered line/area series. `minProminence` defaults to 0 in original value units; `minDistance` defaults to 1 observation, not time or pixels. Each series is detected separately using original values, not a stacked cumulative boundary. Missing/nonfinite values break sequences; endpoints are excluded. Flat plateaus use their midpoint, rounded toward the earlier observation. Detect first, then filter results with `data`.
 
@@ -130,7 +130,7 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 ## Thresholds and intervals
 
-`thresholdX/thresholdY` draw reference lines only. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
+`thresholdX/thresholdY` draw reference lines only. Set `rangeX: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 
 `rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
 
@@ -159,7 +159,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"` and accepts one/multiple axis positions or row selectors. A selector is skipped unless it matches exactly one row. It draws event lines and labels; it does not detect change points.
+`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with visible series; coincident intersections are drawn once. An intersection between categories has no intersection label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
 
 ```json
 [
@@ -214,13 +214,13 @@ Triangles use fixed green/red directional colors, adjusted for dark backgrounds.
 
 ## Drawing primitives
 
-These six capabilities draw caller-specified positions or emphasize existing content; they do not infer analysis results.
+These six capabilities draw caller-specified positions or emphasize existing content; they do not infer analysis results. On line charts, point emphasis preserves matched point colors and dims only ordinary points while an emphasized point is visible.
 
 | type        | Minimal configuration                                                   | Conditions                                                                  |
 | ----------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | `path`      | `{"type":"path","data":{"value":40}}`                                   | One axis value spans the plot; ordered arrays connect at least two anchors. |
 | `range`     | `{"type":"range","data":{"value":[20,60]}}`                             | Only axis fields; omitted axes span the plot.                               |
-| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | One or multiple independent markers; pulse defaults to animated.            |
+| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | One or multiple independent markers; pulse defaults to animated. In Cartesian charts, `dropTo: ["x", "y"]` adds dashed guides from each marker to the specified axes. |
 | `connector` | `{"type":"connector","data":[{"time":1},{"time":4}],"label":"Compare"}` | Exactly two anchors; shape line, curve, dimension, or bracket.              |
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label is required.                                                          |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |

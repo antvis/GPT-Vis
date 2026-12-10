@@ -58,6 +58,7 @@ export interface G2AnnotationContext<T extends object> {
   color(data: AnnotationData<T>): string;
   axisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number;
   tryAxisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number | undefined;
+  axisInvert(axis: 'x' | 'y', value: number, tolerance: number): unknown;
   bandWidth(axis: 'x' | 'y', value: unknown): number;
   onlyAxisFields(data: object): boolean;
   createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions;
@@ -69,6 +70,7 @@ export interface G2AnnotationContext<T extends object> {
   isVisible(data: AnnotationData<T>): boolean;
   getCoordinate(): View['coordinate'];
   getGeometry(data: T): { points: Point[]; y?: number; y1?: number } | undefined;
+  getSeriesGeometry(): { points: Point[]; color?: string }[];
 }
 
 interface G2MarkDefinition {
@@ -283,6 +285,10 @@ export function bindAnnotations<T extends object>(
     type.props = { ...native.props, defaultShape: shapeName, shape: { [shapeName]: themedShape } };
     const label = defaults.labels[annotation.type];
     const gap = label.gap + (definition.labelGap ?? 0);
+    const showLabel =
+      definition.label !== false &&
+      annotation.label !== '' &&
+      (annotation.label !== undefined || definition.label?.text !== undefined);
     return {
       type,
       data: Array.isArray(annotation.data) ? annotation.data : [annotation.data],
@@ -301,35 +307,34 @@ export function bindAnnotations<T extends object>(
       zIndex: definition.zIndex ?? 0,
       clip: definition.clip,
       style: { pointerEvents: 'none', ...style },
-      labels:
-        definition.label !== false && annotation.label !== undefined && annotation.label !== ''
-          ? [
-              {
-                text: () => annotation.label,
-                annotationLabel: annotation.type,
-                annotationGap: gap,
-                annotationPaddingX: label.padding[1],
-                ...getTextStyle(annotation),
-                position: 'top',
-                textAlign: 'center',
-                textBaseline: 'bottom',
-                dx: 0,
-                dy: -gap - label.padding[0],
-                background: true,
-                backgroundFill: label.background,
-                backgroundFillOpacity: label.backgroundOpacity,
-                backgroundStroke: label.border,
-                backgroundStrokeOpacity: label.borderOpacity,
-                backgroundLineWidth: 1,
-                backgroundPadding: label.padding,
-                backgroundRadius: label.radius,
-                connectorStroke: style.stroke,
-                connectorLineWidth: 1,
-                connectorFill: 'none',
-                ...definition.label,
-              },
-            ]
-          : [],
+      labels: showLabel
+        ? [
+            {
+              text: () => annotation.label,
+              annotationLabel: annotation.type,
+              annotationGap: gap,
+              annotationPaddingX: label.padding[1],
+              ...getTextStyle(annotation),
+              position: 'top',
+              textAlign: 'center',
+              textBaseline: 'bottom',
+              dx: 0,
+              dy: -gap - label.padding[0],
+              background: true,
+              backgroundFill: label.background,
+              backgroundFillOpacity: label.backgroundOpacity,
+              backgroundStroke: label.border,
+              backgroundStrokeOpacity: label.borderOpacity,
+              backgroundLineWidth: 1,
+              backgroundPadding: label.padding,
+              backgroundRadius: label.radius,
+              connectorStroke: style.stroke,
+              connectorLineWidth: 1,
+              connectorFill: 'none',
+              ...(definition.label || {}),
+            },
+          ]
+        : [],
     };
   }
 
@@ -384,6 +389,15 @@ export function bindAnnotations<T extends object>(
     onlyAxisFields,
     axisValue: (axis, value, center = true) => axisValue(sourceScale[axis], value, center),
     tryAxisValue: (axis, value, center = true) => tryAxisValue(sourceScale?.[axis], value, center),
+    axisInvert: (axis, value, tolerance) => {
+      const scale = sourceScale[axis];
+      const { type, domain } = scale.getOptions();
+      if (type === 'band' || type === 'point' || type === 'ordinal')
+        return domain.find(
+          (category: unknown) => Math.abs(axisValue(scale, category) - value) <= tolerance,
+        );
+      return scale.invert(value);
+    },
     bandWidth: (axis, value) => sourceScale[axis].getBandWidth?.(value) ?? 0,
     createMark,
     getTextStyle,
@@ -397,6 +411,17 @@ export function bindAnnotations<T extends object>(
       ),
     getCoordinate: () => coordinate,
     getGeometry: (row) => sourceGeometry.find((item) => item.data === row),
+    getSeriesGeometry: () =>
+      sourceGeometry.flatMap(({ points, seriesIndex, color }) =>
+        seriesIndex
+          ? [
+              {
+                points: source.type === 'area' ? points.slice(0, seriesIndex.length) : points,
+                color,
+              },
+            ]
+          : [],
+      ),
     getScene: () => chart.getContext().canvas!.document,
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
@@ -407,11 +432,13 @@ export function bindAnnotations<T extends object>(
     if (disposed) return labels;
     coordinate = context.coordinate;
     result.update?.();
+    // Legend updates can leave previously laid-out labels without measurable children.
     const annotationLabels = labels.filter(
       (label) =>
         label.getAttribute('annotationLabel') &&
         !label.getAttribute('annotationInside') &&
-        label.style.visibility !== 'hidden',
+        label.style.visibility !== 'hidden' &&
+        label.getElementById('background'),
     );
     // Native updates reuse labels; reset the previous leader before measuring the new layout.
     for (const label of annotationLabels) {
@@ -423,7 +450,8 @@ export function bindAnnotations<T extends object>(
         connector: false,
         connectorPoints: [],
       });
-      label.getElementById('connector')!.style.lineWidth = 0;
+      const connector = label.getElementById('connector');
+      if (connector) connector.style.lineWidth = 0;
       // Place point cards beside their source when there is horizontal room.
       if (!label.getAttribute('annotationPreferSide')) continue;
       const { min, max } = label.getElementById('background')!.getLocalBounds();
@@ -556,7 +584,7 @@ export function bindAnnotations<T extends object>(
         connectorPoints: [edge.slice(-2), edge.slice(-2)],
       });
       // Keep the native connector shape, using the route selected against measured obstacles.
-      label.getElementById('connector')!.setAttribute('d', relative);
+      label.getElementById('connector')?.setAttribute('d', relative);
       routes.forEach((route) =>
         route.slice(1).forEach((point, index) => segments.push([route[index], point])),
       );

@@ -115,7 +115,7 @@ const annotations: Annotation<Row>[] = [
 <h2 id="selection-ranking-and-peaks">极值、排名与峰谷</h2>
 
 - `maxX/minX` 要求 X 为数值或 ISO 日期，不能使用任意分类名称。`maxY/minY` 比较有限数值。并列极值全部选中。
-- `first/last` 使用筛选后的输入顺序，不按坐标或选择器数组排序。多系列时取整体候选的首尾。
+- `first/last` 使用输入顺序，不按坐标或选择器数组排序。省略 `data` 时，`last` 跳过空值和非有限数值，标出每个可见系列最后一个有效观测；没有系列字段时只标一个点。分组图的默认标签包含系列名。指定 `data` 时仍按输入顺序取最后一条匹配记录。
 - `topN/bottomN` 的 `n` 必须为正整数，最多选择 N 项，同值保留输入顺序。多系列整体排名；需要单系列排名时先用 `data` 限定。默认逐项显示名次，饼图显示在扇区内部。
 - `peak/valley` 只用于有序折线／面积序列。`minProminence` 默认 0，单位为原始数值；`minDistance` 默认 1，单位为观测位置，不是时间或像素。按系列原值分别检测，不检测堆叠后的累计边界。缺失或非有限值断开序列，端点不作为峰谷。平台取中间位置，偶数长度取靠前位置。先检测，再用 `data` 筛选结果。
 
@@ -130,7 +130,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="thresholds-and-intervals">阈值与区间</h2>
 
-`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
+`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `rangeX: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
 `rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
 
@@ -159,7 +159,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
-`event` 默认 `axis: "x"`，接受一个／多个轴位置或数据行选择器。选择器必须恰好匹配一行，否则跳过该事件线。它绘制事件线和说明，不检测变化点。
+`event` 默认 `axis: "x"`。在折线图和面积图中，只提供事件轴字段时，同时标出参考线与可见系列的交点；重合交点只标一次。交点落在两个类别之间时保留标记，不显示交点标签。完整坐标或唯一观测选择器只绘制参考线；未恰好匹配一行的选择器会被跳过。`label: ""` 隐藏文字，保留标记。`event` 不检测变化点。
 
 ```json
 [
@@ -214,13 +214,13 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="drawing-primitives">基础标注</h2>
 
-以下 6 种能力绘制调用方给定的位置或强调已有内容，不推断分析结论。
+以下 6 种能力绘制调用方给定的位置或强调已有内容，不推断分析结论。折线图的点强调保留命中原点的颜色，仅在强调点可见时淡化普通点。
 
 | type        | 最简配置                                                                | 限制                                                       |
 | ----------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `path`      | `{"type":"path","data":{"value":40}}`                                   | 单轴值贯穿绘图区；有序数组连接至少两个锚点。               |
 | `range`     | `{"type":"range","data":{"value":[20,60]}}`                             | 只接受轴字段，未限定的轴覆盖绘图区。                       |
-| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | 一个或多个独立标记，pulse 默认动画。                       |
+| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | 一个或多个独立标记，pulse 默认动画。直角坐标图可用 `dropTo: ["x", "y"]` 从标记向指定轴画虚线。 |
 | `connector` | `{"type":"connector","data":[{"time":1},{"time":4}],"label":"Compare"}` | 恰好两个锚点，shape 支持 line、curve、dimension、bracket。 |
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label 必填。                                               |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |

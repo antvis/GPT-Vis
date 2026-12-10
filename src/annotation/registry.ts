@@ -102,11 +102,19 @@ export interface AnnotationResult {
   cleanup?: () => void;
 }
 
+type DrawArgs<K extends AnnotationType, R extends AnnotationRenderer, T extends object> = [
+  annotations: Extract<RendererAnnotation<T, R>, { type: K }>[],
+  context: AnnotationContexts<T>[R],
+];
+
 export type AnnotationDraw<K extends AnnotationType, R extends AnnotationRenderer> = <
   T extends object,
 >(
-  annotations: Extract<RendererAnnotation<T, R>, { type: K }>[],
-  context: AnnotationContexts<T>[R],
+  ...args: DrawArgs<K, R, T>
+) => AnnotationResult;
+
+type PreparedDraw<K extends AnnotationType, R extends AnnotationRenderer, T extends object> = (
+  ...args: DrawArgs<K, R, T>
 ) => AnnotationResult;
 
 /** Components return configurations and/or deferred drawing, never drawing during preparation. */
@@ -117,7 +125,7 @@ export type AnnotationComponent<
   [P in R]: <T extends object>(
     annotations: Extract<RendererAnnotation<T, P>, { type: K }>[],
     context: AnnotationSources<T>[P],
-  ) => (RendererAnnotation<T, P> | AnnotationDraw<K, P>)[] | AnnotationDraw<K, P>;
+  ) => (RendererAnnotation<T, P> | PreparedDraw<K, P, T>)[] | PreparedDraw<K, P, T>;
 };
 
 type DrawingEntry<T extends object, R extends AnnotationRenderer> = AnnotationEntry<
