@@ -75,7 +75,10 @@ export type RendererAnnotation<
   : Extract<
       'line' extends C
         ? RendererAnnotationOptions<T, R>
-        : Exclude<RendererAnnotationOptions<T, R>, { type: 'rangeOutside'; lowerField: string }>,
+        : Exclude<
+            RendererAnnotationOptions<T, R>,
+            { type: 'range' | 'rangeInside' | 'rangeOutside'; lowerField: string }
+          >,
       { type: SupportedAnnotationType<Exclude<C, undefined>> }
     >;
 

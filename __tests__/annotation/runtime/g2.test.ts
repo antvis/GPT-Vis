@@ -939,70 +939,76 @@ describe('G2 native annotation adapter', () => {
     },
   );
 
-  it('sets a shared domain for fixed rangeOutside without changing source paint', () => {
-    const data = [
-      { x: 1, y: 835, group: 'history' },
-      { x: 2, y: 1016, group: 'history' },
-      { x: 3, y: 811, group: 'target' },
-    ];
-    const { chart, draw, marks } = setup(data, { view: true });
-    const original = chart.options() as Options;
-    const lineStyle = {
-      opacity: ([row]: Row[]) => (row.group === 'history' ? 0.62 : 0.78),
-      stroke: '#167564',
-    };
-    const pointStyle = { opacity: 0.53, fill: '#2a4d83' };
-    Object.assign(original.children[0], { style: lineStyle });
-    Object.assign(original.children[1], { style: pointStyle });
-    const cleanup = bindAnnotations({
-      renderer: 'g2',
-      chartType: 'line',
-      chart,
-      annotations: [
-        {
-          type: 'rangeOutside',
-          range: [876, 1068],
-          data: { group: 'target' },
-          style: {
-            stroke: '#912348',
-            lineWidth: 3,
-            fill: '#d55273',
-            fillOpacity: 0.7,
-            dimOpacity: 0.32,
+  it.each([
+    ['rangeInside', 876, 74.66666667, 'Inside range: 876'],
+    ['rangeOutside', 811, 96.33333333, 'Outside range: 811'],
+  ] as const)(
+    'sets a shared domain for fixed %s without changing source paint',
+    (type, value, y, label) => {
+      const data = [
+        { x: 1, y: 811, group: 'history' },
+        { x: 2, y: 1016, group: 'history' },
+        { x: 3, y: value, group: 'target' },
+      ];
+      const { chart, draw, marks } = setup(data, { view: true });
+      const original = chart.options() as Options;
+      const lineStyle = {
+        opacity: ([row]: Row[]) => (row.group === 'history' ? 0.62 : 0.78),
+        stroke: '#167564',
+      };
+      const pointStyle = { opacity: 0.53, fill: '#2a4d83' };
+      Object.assign(original.children[0], { style: lineStyle });
+      Object.assign(original.children[1], { style: pointStyle });
+      const cleanup = bindAnnotations({
+        renderer: 'g2',
+        chartType: 'line',
+        chart,
+        annotations: [
+          {
+            type,
+            range: [876, 1068],
+            data: { group: 'target' },
+            style: {
+              stroke: '#912348',
+              lineWidth: 3,
+              fill: '#d55273',
+              fillOpacity: 0.7,
+              dimOpacity: 0.32,
+            },
           },
-        },
-        { type: 'point', data: { x: 1, y: 5000 }, label: '', pulse: false },
-        { type: 'event', axis: 'y', data: { y: -5000 }, label: '' },
-      ],
-      mapping: { x: 'x', y: 'y', series: 'group', data },
-      themeObject: theme,
-    });
-    const options = chart.options() as Options;
-    for (const mark of options.children.slice(0, 2)) {
-      expect(mark.data).toBe(data);
-      expect(mark.scale.y).toMatchObject({ nice: true, domain: [811, 1068] });
-      expect(mark.scale.x).toBeUndefined();
-    }
-    expect(
-      marks().flatMap(({ labels }) => labels.map(({ text }: { text: () => string }) => text())),
-    ).toEqual(['Lower bound: 876', 'Upper bound: 1,068', 'Outside range: 811']);
-    const geometry = draw(data, [], {
-      x: { map: (value: number) => value / 10, getOptions: () => ({ type: 'linear' }) },
-      y: { map: (value: number) => (1100 - value) / 300, getOptions: () => ({ type: 'linear' }) },
-    });
-    expect(geometry[4].map(center)).toEqual([[30, 96.33333333]]);
-    expect(marks()[1].style).toMatchObject({ stroke: '#912348', lineWidth: 3 });
-    expect(marks()[4].style).toMatchObject({
-      stroke: '#912348',
-      lineWidth: 3,
-      fill: '#d55273',
-      fillOpacity: 0.7,
-    });
-    expect(options.children[0].style).toBe(lineStyle);
-    expect(options.children[1].style).toBe(pointStyle);
-    cleanup();
-    expect((chart.options() as Options).scale.y).toEqual({ nice: true });
-  });
+          { type: 'point', data: { x: 1, y: 5000 }, label: '', pulse: false },
+          { type: 'event', axis: 'y', data: { y: -5000 }, label: '' },
+        ],
+        mapping: { x: 'x', y: 'y', series: 'group', data },
+        themeObject: theme,
+      });
+      const options = chart.options() as Options;
+      for (const mark of options.children.slice(0, 2)) {
+        expect(mark.data).toBe(data);
+        expect(mark.scale.y).toMatchObject({ nice: true, domain: [811, 1068] });
+        expect(mark.scale.x).toBeUndefined();
+      }
+      expect(
+        marks().flatMap(({ labels }) => labels.map(({ text }: { text: () => string }) => text())),
+      ).toEqual(['Lower bound: 876', 'Upper bound: 1,068', label]);
+      const geometry = draw(data, [], {
+        x: { map: (value: number) => value / 10, getOptions: () => ({ type: 'linear' }) },
+        y: { map: (value: number) => (1100 - value) / 300, getOptions: () => ({ type: 'linear' }) },
+      });
+      expect(geometry[4].map(center)).toEqual([[30, y]]);
+      expect(marks()[1].style).toMatchObject({ stroke: '#912348', lineWidth: 3 });
+      expect(marks()[4].style).toMatchObject({
+        stroke: '#912348',
+        lineWidth: 3,
+        fill: '#d55273',
+        fillOpacity: 0.7,
+      });
+      expect(options.children[0].style).toBe(lineStyle);
+      expect(options.children[1].style).toBe(pointStyle);
+      cleanup();
+      expect((chart.options() as Options).scale.y).toEqual({ nice: true });
+    },
+  );
 
   it('does not let rangeOutside change the series selected by a separate highlight', () => {
     const data = [
@@ -1037,60 +1043,115 @@ describe('G2 native annotation adapter', () => {
     expect(draw().at(-1)?.map(center)).toEqual([[20, 80]]);
   });
 
-  it('draws native area runs on the source axes, skipping bad pairs and excluding endpoints', () => {
+  it.each([
+    ['range', []],
+    [
+      'rangeInside',
+      [
+        [0, 70],
+        [40, 20],
+      ],
+    ],
+    [
+      'rangeOutside',
+      [
+        [10, 10],
+        [30, 80],
+      ],
+    ],
+  ] as const)(
+    'draws the same dynamic band for %s and marks only matching rows',
+    (type, selected) => {
+      const data = [
+        { x: 0, y: 3, lower: 3, upper: 6, group: 'actual' },
+        { x: 1, y: 9, lower: 4, upper: 8, group: 'actual' },
+        { x: 2, y: 2, lower: 5, upper: NaN, group: 'actual' },
+        { x: 3, y: 2, lower: 3, upper: 12, group: 'actual' },
+        { x: 4, y: 8, lower: 5, upper: 8, group: 'actual' },
+        { x: 5, y: 4, lower: 99, upper: -99, group: 'actual' },
+        { x: 0, y: 5, lower: -30, upper: 50, group: 'other' },
+      ];
+      const { chart, draw, marks } = setup(data, { view: true });
+      const lineStyle = { opacity: 0.68, stroke: '#167564' };
+      (chart.options() as Options).children[0].style = lineStyle;
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'line',
+        chart,
+        annotations: [
+          {
+            type,
+            data: { group: 'actual' },
+            lowerField: 'lower',
+            upperField: 'upper',
+            label: '',
+          },
+        ],
+        mapping: { x: 'x', y: 'y', series: 'group', data },
+        themeObject: theme,
+      });
+      const options = chart.options() as Options;
+      expect(options.children[0].scale.y.domain).toEqual([2, 12]);
+      expect(options.children[0].data).toBe(data);
+      expect(options.children[0].style).toBe(lineStyle);
+      const [area, ...highlights] = draw();
+      expect(area).toEqual([
+        [
+          [0, 40],
+          [10, 20],
+          [0, 70],
+          [10, 60],
+        ],
+        [
+          [30, -20],
+          [40, 20],
+          [30, 70],
+          [40, 50],
+        ],
+      ]);
+      expect(highlights.flat().map(center)).toEqual(selected);
+      if (type === 'range') expect(marks()).toHaveLength(1);
+      expect(marks()[0]).toMatchObject({ zIndex: -1, clip: true, tooltip: false, legend: false });
+      expect(draw([data[6]]).flat()).toEqual([]);
+    },
+  );
+
+  it('takes dynamic range bounds from all rows when the selector is omitted', () => {
     const data = [
-      { x: 0, y: 3, lower: 3, upper: 6, group: 'actual' },
-      { x: 1, y: 9, lower: 4, upper: 8, group: 'actual' },
-      { x: 2, y: 2, lower: 5, upper: NaN, group: 'actual' },
-      { x: 3, y: 2, lower: 3, upper: 12, group: 'actual' },
-      { x: 4, y: 8, lower: 5, upper: 8, group: 'actual' },
-      { x: 5, y: 4, lower: 99, upper: -99, group: 'actual' },
-      { x: 0, y: 5, lower: -30, upper: 50, group: 'other' },
+      { x: 0, y: 5, lower: 2, upper: 11 },
+      { x: 1, y: 7, lower: 3, upper: 8 },
     ];
     const { chart, draw, marks } = setup(data, { view: true });
-    const lineStyle = { opacity: 0.68, stroke: '#167564' };
-    (chart.options() as Options).children[0].style = lineStyle;
     bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
       chart,
       annotations: [
         {
-          type: 'rangeOutside',
-          data: { group: 'actual' },
+          type: 'range',
           lowerField: 'lower',
           upperField: 'upper',
-          label: '',
+          label: 'Baseline',
+          style: { fillOpacity: 0.3 },
         },
       ],
-      mapping: { x: 'x', y: 'y', series: 'group', data },
+      mapping: { x: 'x', y: 'y', data },
       themeObject: theme,
     });
-    const options = chart.options() as Options;
-    expect(options.children[0].scale.y.domain).toEqual([2, 12]);
-    expect(options.children[0].data).toBe(data);
-    expect(options.children[0].style).toBe(lineStyle);
-    const [area, ...highlights] = draw();
-    expect(area).toEqual([
+    expect((chart.options() as Options).children[0].scale.y.domain).toEqual([2, 11]);
+    expect(marks()).toHaveLength(1);
+    expect(marks()[0].labels[0].text()).toBe('Baseline');
+    expect(marks()[0].style.fillOpacity).toBe(0.3);
+    expect(draw()).toEqual([
       [
-        [0, 40],
-        [10, 20],
-        [0, 70],
-        [10, 60],
-      ],
-      [
-        [30, -20],
-        [40, 20],
-        [30, 70],
-        [40, 50],
+        [
+          [0, -10],
+          [10, 20],
+          [0, 80],
+          [10, 70],
+        ],
       ],
     ]);
-    expect(highlights.flat().map(center)).toEqual([
-      [10, 10],
-      [30, 80],
-    ]);
-    expect(marks()[0]).toMatchObject({ zIndex: -1, clip: true, tooltip: false, legend: false });
-    expect(draw([data[6]]).flat()).toEqual([]);
   });
 
   it('combines numeric extents from several opted-in annotations', () => {
@@ -1104,7 +1165,7 @@ describe('G2 native annotation adapter', () => {
       chartType: 'line',
       chart,
       annotations: [
-        { type: 'rangeOutside', range: [0, 11], label: '' },
+        { type: 'rangeInside', range: [0, 11], label: '' },
         { type: 'rangeOutside', lowerField: 'lower', upperField: 'upper', label: '' },
       ],
       mapping: { x: 'x', y: 'y', data },

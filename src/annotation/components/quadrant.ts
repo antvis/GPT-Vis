@@ -1,4 +1,4 @@
-import type { Annotation } from '../../types/annotation';
+import type { AxisRangeData } from '../../types/annotation';
 import type { AnnotationComponent } from '../registry';
 import { axisPosition, finiteValue } from '../utils';
 import { path } from './path';
@@ -37,10 +37,9 @@ export const quadrant: AnnotationComponent<'quadrant'> = {
             ...(annotation.highlight === undefined || annotation.highlight === name
               ? range.create(
                   {
-                    data: { [mapping.x]: [x, x], [mapping.y]: [y, y] } as Extract<
-                      Annotation<(typeof mapping.data)[number]>,
-                      { type: 'range' }
-                    >['data'],
+                    data: { [mapping.x]: [x, x], [mapping.y]: [y, y] } as AxisRangeData<
+                      (typeof mapping.data)[number]
+                    >,
                     label: '',
                     style: {
                       fill: annotation.style?.fill ?? defaults.palette[i % defaults.palette.length],

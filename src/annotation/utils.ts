@@ -1,6 +1,6 @@
 import type { ShapeComponent } from '@antv/g2';
 import type { getAnnotationDefaults } from '../theme/annotation';
-import type { Annotation, AnnotationData } from '../types/annotation';
+import type { Annotation, AnnotationData, AxisRangeData } from '../types/annotation';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
@@ -113,26 +113,6 @@ export function selectRank<T extends object>(
   return numericRows(data, field)
     .sort((a, b) => (descending ? b.value - a.value : a.value - b.value))
     .slice(0, n)
-    .map(({ row }) => row);
-}
-
-export function selectRange<T extends object>(
-  data: T[],
-  field: keyof T & string,
-  range: [number, number],
-  outside: boolean,
-) {
-  if (
-    !Array.isArray(range) ||
-    range.length !== 2 ||
-    !range.every(Number.isFinite) ||
-    range[0] > range[1]
-  )
-    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
-  return numericRows(data, field)
-    .filter(({ value }) =>
-      outside ? value < range[0] || value > range[1] : value >= range[0] && value <= range[1],
-    )
     .map(({ row }) => row);
 }
 
@@ -272,7 +252,7 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
     throw new Error('Invalid annotation: range boundaries must have the same type.');
   if (typeof bounds[0] === 'number' && bounds[0] > bounds[1])
     throw new Error('Invalid annotation: numeric range bounds must be ordered.');
-  return { [field]: bounds } as Extract<Annotation<T>, { type: 'range' }>['data'];
+  return { [field]: bounds } as AxisRangeData<T>;
 }
 
 export function formatNumber(value: number) {

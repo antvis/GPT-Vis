@@ -60,10 +60,19 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
-type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> & {
-  /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
-  data: { [K in keyof T]?: [T[K], T[K]] };
-};
+/** @internal Original axis fields and their fixed bounds. */
+export type AxisRangeData<T extends object> = { [K in keyof T]?: [T[K], T[K]] };
+
+type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
+  (
+    | {
+        /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
+        data: AxisRangeData<T>;
+        lowerField?: never;
+        upperField?: never;
+      }
+    | (RowRangeBounds & { data?: Selection<T> })
+  );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
   /** Two anchors to connect or compare; labels and computed results come from the caller. */
@@ -116,21 +125,19 @@ type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
   range: [number, number] | [string, string];
 };
 
-type RangeHighlightOptions = AnnotationOptions<HighlightStyle> & {
+type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */
   range: [number, number];
+  lowerField?: never;
+  upperField?: never;
 };
 
-type RangeOutsideOptions = AnnotationOptions<HighlightStyle> &
-  (
-    | { range: [number, number]; lowerField?: never; upperField?: never }
-    | {
-        range?: never;
-        /** Line charts: field names for the two numeric bounds on each selected source row. */
-        lowerField: string;
-        upperField: string;
-      }
-  );
+type RowRangeBounds = {
+  range?: never;
+  /** Line charts: field names for the two numeric bounds on each selected source row. */
+  lowerField: string;
+  upperField: string;
+};
 
 type OutlierOptions = AnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
@@ -143,10 +150,16 @@ type GroupOptions = AnnotationOptions<HighlightStyle> & {
 };
 
 /** Charts use their existing mapping; tables require an explicit calculation field. */
-type CalculationDefinition<T extends object, Options> = {
-  g2: Options & { data?: Selection<T> };
-  table: Options & { data: TableMapping<T> };
+type CalculationDefinition<T extends object, ChartOptions, TableOptions = ChartOptions> = {
+  g2: ChartOptions & { data?: Selection<T> };
+  table: TableOptions & { data: TableMapping<T> };
 };
+
+type RangeHighlightDefinition<T extends object> = CalculationDefinition<
+  T,
+  AnnotationOptions<HighlightStyle> & (FixedRangeBounds | RowRangeBounds),
+  AnnotationOptions<HighlightStyle> & FixedRangeBounds
+>;
 
 type StatisticOptions<T extends object> = AnnotationOptions<LineStyle> & {
   /** Logical data axis, independent of chart transposition. Defaults to y. */
@@ -201,11 +214,8 @@ interface AnnotationDefinitions<T extends object> {
   topN: CalculationDefinition<T, RankOptions>;
   bottomN: CalculationDefinition<T, RankOptions>;
   thresholdHighlight: CalculationDefinition<T, ThresholdOptions>;
-  rangeInside: CalculationDefinition<T, RangeHighlightOptions>;
-  rangeOutside: {
-    g2: RangeOutsideOptions & { data?: Selection<T> };
-    table: RangeHighlightOptions & { data: TableMapping<T> };
-  };
+  rangeInside: RangeHighlightDefinition<T>;
+  rangeOutside: RangeHighlightDefinition<T>;
   outlier: CalculationDefinition<T, OutlierOptions>;
   contribution: {
     /** Selected values are summed and divided by the total of all input observations. */

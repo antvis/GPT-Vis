@@ -2,6 +2,7 @@ import type { Annotation } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
+import { selectRows } from '../utils';
 
 /** Axis bounds, including the full band at either end; omitted axes span the plot. */
 export const range: AnnotationComponent<'range', 'g2'> & {
@@ -18,42 +19,110 @@ export const range: AnnotationComponent<'range', 'g2'> & {
 type Bounds = (context: Pick<G2AnnotationContext<object>, 'axisValue'>) => [Point, Point];
 const positions = new WeakMap<object, Bounds>();
 const yExtents = new WeakMap<object, [number, number]>();
-export type BandSegment<T extends object = object> = {
+type BandSegment<T extends object = object> = {
   anchor: T;
   points: [x: string | number, lower: number, upper: number][];
 };
 const bands = new WeakMap<object, BandSegment[]>();
 
+type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' }>;
+type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField?: never }>;
+type RowRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField: string }>;
+
 function createRange<T extends object>(
-  options: Omit<Extract<Annotation<T>, { type: 'range' }>, 'type'>,
+  options: Omit<FixedRange<T>, 'type'>,
   bounds?: Bounds,
-): Extract<Annotation<T>, { type: 'range' }>[] {
+): FixedRange<T>[] {
   const annotation = { ...options, type: 'range' as const };
   if (bounds) positions.set(annotation, bounds);
   return [annotation];
 }
 
 function createScaledRange<T extends object>(
-  options: Omit<Extract<Annotation<T>, { type: 'range' }>, 'type'>,
+  options: Omit<FixedRange<T>, 'type'>,
   bounds: [number, number],
-): Extract<Annotation<T>, { type: 'range' }>[] {
+): FixedRange<T>[] {
   const [annotation] = createRange<T>(options);
   yExtents.set(annotation, bounds);
   return [annotation];
 }
 
 function createBand<T extends object>(
-  style: Extract<Annotation<T>, { type: 'range' }>['style'],
-  bounds: [number, number],
-  segments: BandSegment<T>[],
-): Extract<Annotation<T>, { type: 'range' }>[] {
-  const [annotation] = createScaledRange<T>({ data: {}, style }, bounds);
-  bands.set(annotation, segments);
-  return [annotation];
+  mapping: G2AnnotationContext<T>['mapping'],
+  rows: T[],
+  options: Omit<RowRange<T>, 'type' | 'data'>,
+): { reference: FixedRange<T>[]; pairs: Map<T, [number, number]> } {
+  const { lowerField, upperField, label, style } = options;
+  for (const field of [lowerField, upperField]) {
+    if (typeof field !== 'string' || !field.trim())
+      throw new Error('Invalid annotation: dynamic range needs both lowerField and upperField.');
+    if (mapping.data.length && !mapping.data.some((row) => Object.hasOwn(row, field)))
+      throw new Error(`Invalid annotation: unknown range bound field ${field}.`);
+  }
+
+  const pairs = new Map<T, [number, number]>();
+  const candidates = new Set(rows);
+  const runs = new Map<unknown, BandSegment<T>>();
+  const segments: BandSegment<T>[] = [];
+  let min = Infinity;
+  let max = -Infinity;
+  for (const row of mapping.data) {
+    const group = mapping.series && row[mapping.series];
+    const x = row[mapping.x];
+    const pair = [row[lowerField as keyof T], row[upperField as keyof T]];
+    if (
+      !candidates.has(row) ||
+      !isOrderedRange(pair) ||
+      (typeof x !== 'string' && (typeof x !== 'number' || !Number.isFinite(x)))
+    ) {
+      // A missing or invalid pair breaks only its own series; never bridge the gap.
+      runs.delete(group);
+      continue;
+    }
+    const [lower, upper] = pair;
+    pairs.set(row, pair);
+    min = Math.min(min, lower);
+    max = Math.max(max, upper);
+    let run = runs.get(group);
+    if (!run) {
+      run = { anchor: row, points: [] };
+      runs.set(group, run);
+      segments.push(run);
+    }
+    run.points.push([x, lower, upper]);
+  }
+
+  if (!pairs.size) return { reference: [], pairs };
+  const [annotation] = createScaledRange<T>({ data: {}, label, style }, [min, max]);
+  bands.set(
+    annotation,
+    segments.filter(({ points }) => points.length > 1),
+  );
+  return { reference: [annotation], pairs };
 }
 
-const drawG2: AnnotationDraw<'range', 'g2'> = (annotations, context) => {
-  const { mapping, defaults } = context;
+export function isOrderedRange(bounds: unknown): bounds is [number, number] {
+  return (
+    Array.isArray(bounds) &&
+    bounds.length === 2 &&
+    bounds.every(Number.isFinite) &&
+    bounds[0] <= bounds[1]
+  );
+}
+
+function hasRowBounds<T extends object>(annotation: RangeAnnotation<T>): annotation is RowRange<T> {
+  return annotation.lowerField !== undefined || annotation.upperField !== undefined;
+}
+
+const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
+  const { mapping, defaults, chartType } = context;
+  const annotations = input.flatMap((annotation) => {
+    if (!hasRowBounds(annotation)) return [annotation];
+    if (chartType !== 'line')
+      throw new Error('Invalid annotation: range bound fields require a line chart.');
+    const rows = selectRows(mapping.data, annotation.data);
+    return createBand(mapping, rows, annotation).reference;
+  });
   return {
     scaleExtents: annotations.flatMap((annotation) => {
       const bounds = yExtents.get(annotation);

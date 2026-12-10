@@ -335,28 +335,65 @@ it('accepts highlight semantics with renderer-specific fields and keeps coordina
   void [typo, pie];
 });
 
-it('accepts row bounds on line charts as an alternative to fixed bounds', () => {
+it('accepts direct dynamic bands only on line charts and keeps fixed rectangles', () => {
   const line: LineConfig = {
-    data: [{ time: 1, value: 20, baselineLow: 21, baselineHigh: 30 }],
+    data: [{ time: 1, value: 20, low: 21, high: 30 }],
     annotations: [
-      { type: 'rangeOutside', lowerField: 'baselineLow', upperField: 'baselineHigh' },
-      // @ts-expect-error Dynamic bounds must specify both fields.
-      { type: 'rangeOutside', lowerField: 'baselineLow' },
-      {
-        type: 'rangeOutside',
-        // @ts-expect-error Fixed and dynamic bounds are mutually exclusive.
-        range: [20, 80],
-        lowerField: 'baselineLow',
-        upperField: 'baselineHigh',
-      },
+      { type: 'range', lowerField: 'low', upperField: 'high' },
+      { type: 'range', lowerField: 'low', upperField: 'high', data: { time: 1 } },
+      // @ts-expect-error Both bound fields are required.
+      { type: 'range', lowerField: 'low' },
+      // @ts-expect-error Dynamic bands use data as a row selector, not fixed axis bounds.
+      { type: 'range', lowerField: 'low', upperField: 'high', data: { value: [0, 30] } },
     ],
   };
-  type BarAnnotation = NonNullable<BarConfig['annotations']>[number];
-  // @ts-expect-error Dynamic bound fields are only supported on line charts.
-  const bar: BarAnnotation = { type: 'rangeOutside', lowerField: 'lower', upperField: 'upper' };
+  type ScatterAnnotation = NonNullable<ScatterConfig['annotations']>[number];
+  const rectangle: ScatterAnnotation = { type: 'range', data: { x: [1, 2], y: [3, 4] } };
+  // @ts-expect-error Dynamic bands are limited to line charts.
+  const band: ScatterAnnotation = { type: 'range', lowerField: 'low', upperField: 'high' };
   expectTypeOf(line).toMatchTypeOf<LineConfig>();
-  void bar;
+  void [rectangle, band];
 });
+
+it.each(['rangeInside', 'rangeOutside'] as const)(
+  '%s shares the fixed and row bound contract',
+  (type) => {
+    const line: LineConfig = {
+      data: [{ time: 1, value: 20, baselineLow: 21, baselineHigh: 30 }],
+      annotations: [
+        { type, range: [20, 80] },
+        { type, lowerField: 'baselineLow', upperField: 'baselineHigh' },
+        // @ts-expect-error Dynamic bounds must specify both fields.
+        { type, lowerField: 'baselineLow' },
+        {
+          type,
+          // @ts-expect-error Fixed and dynamic bounds are mutually exclusive.
+          range: [20, 80],
+          lowerField: 'baselineLow',
+          upperField: 'baselineHigh',
+        },
+      ],
+    };
+    type BarAnnotation = NonNullable<BarConfig['annotations']>[number];
+    // @ts-expect-error Dynamic bound fields are only supported on line charts.
+    const bar: BarAnnotation = { type, lowerField: 'lower', upperField: 'upper' };
+    type TableRange = Extract<
+      RendererAnnotation<{ value: number }, 'table'>,
+      { type: typeof type }
+    >;
+    const table: TableRange = { type, range: [20, 80], data: { field: 'value' } };
+    const rowBounds = {
+      type,
+      lowerField: 'lower',
+      upperField: 'upper',
+      data: { field: 'value' as const },
+    };
+    // @ts-expect-error Table calculations accept fixed bounds only.
+    const dynamicTable: TableRange = rowBounds;
+    expectTypeOf(line).toMatchTypeOf<LineConfig>();
+    void [bar, table, dynamicTable];
+  },
+);
 
 it('derives chart capabilities from registration while preserving renderer-specific data', () => {
   type Item<C extends { annotations?: unknown[] }> = NonNullable<C['annotations']>[number];
