@@ -187,10 +187,11 @@ describe('G6 native annotation adapter', () => {
       annotations: [
         {
           type: 'highlight',
-          data: { name: 'A' },
+          data: [{ name: 'A' }, { name: 'missing' }],
           label: 'Selected node',
         },
         { type: 'point', data: { name: 'B' }, pulse: false },
+        { type: 'highlight', data: { name: 'missing' }, label: 'Omit', style: { dimOpacity: 0 } },
         {
           type: 'highlight',
           data: { source: 'A', target: 'B' },
@@ -226,8 +227,25 @@ describe('G6 native annotation adapter', () => {
     expect([...listeners.values()].flat()).toHaveLength(0);
   });
 
+  it('leaves graph styles unchanged and draws no label when all highlight targets miss', () => {
+    const { graph, nodes, edges, shapes, emit } = setup();
+    const before = structuredClone({ nodes, edges });
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      data,
+      edgeIds: ['internal-edge'],
+      defaults,
+      annotations: [{ type: 'highlight', data: { name: 'missing' }, label: 'Omit' }],
+    });
+    emit('afterrender');
+    expect({ nodes, edges }).toEqual(before);
+    expect(shapes()).toEqual([]);
+    cleanup();
+  });
+
   it.each([
-    { data: { name: 'missing' } },
+    { data: { unknown: 'A' } },
     { data: undefined },
     { data: { name: 'B' }, style: { dimOpacity: 2 } },
   ])('validates all native highlights before changing graph appearance: %j', (invalid) => {

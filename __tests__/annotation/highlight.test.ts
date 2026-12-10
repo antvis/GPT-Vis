@@ -74,8 +74,13 @@ describe('persistent highlights on chart elements', () => {
   it('unions nonconsecutive highlights and dims only unselected elements without replacing their colors', () => {
     const before = structuredClone(data);
     const { base, options } = bind([
-      { type: 'highlight', data: { category: 'B' }, style: { dimOpacity: 0.4 } },
+      {
+        type: 'highlight',
+        data: [{ category: 'B' }, { category: 'missing' }],
+        style: { dimOpacity: 0.4 },
+      },
       { type: 'path', data: { value: 20 } },
+      { type: 'highlight', data: { group: 'Missing' }, style: { dimOpacity: 0 } },
       { type: 'highlight', data: { group: 'South' }, style: { dimOpacity: 0.2 } },
     ]);
     expect(options.children as Mark[]).toHaveLength(2);
@@ -150,11 +155,56 @@ describe('persistent highlights on chart elements', () => {
     expect(explanation.labels![0].annotationLabel).toBe('highlight');
   });
 
+  it.each(['line', 'interval'] as const)(
+    'ignores unmatched %s targets without changing matching highlights or their dimming',
+    (type) => {
+      const { base, options } = bind(
+        [
+          {
+            type: 'highlight',
+            data: [{ group: 'Missing' }, { group: 'North' }],
+            label: 'Focus',
+            style: { dimOpacity: 0.5 },
+          },
+          {
+            type: 'highlight',
+            data: { group: 'Missing' },
+            label: 'Omit',
+            style: { dimOpacity: 0 },
+          },
+        ],
+        type,
+      );
+      expect(data.map((row) => base.style!.opacity(row))).toEqual([0.8, 0.8, 0.4]);
+      expect(options.children).toHaveLength(2);
+    },
+  );
+
+  it.each(['line', 'interval', 'pie'] as const)(
+    'leaves %s unchanged when every highlight target misses',
+    (type) => {
+      const { base, options } = bind(
+        [
+          {
+            type: 'highlight',
+            data: { group: 'Missing' },
+            label: 'Omit',
+            style: { dimOpacity: 0 },
+          },
+        ],
+        type === 'pie' ? 'interval' : type,
+        undefined,
+        type === 'pie' ? 'pie' : chartTypes[type],
+      );
+      expect(base.style!.opacity).toBe(0.8);
+      expect(options.children).toHaveLength(1);
+    },
+  );
+
   it.each([
     [{}, 'nonempty original-field selector'],
     [[], 'needs target data'],
     [{ missing: 'X' }, 'unknown field'],
-    [{ category: 'missing' }, 'matches no data'],
   ])('rejects invalid targets before changing chart options: %j', (target, message) => {
     expect(() => bind([{ type: 'highlight', data: target as Row }])).toThrow(message);
   });

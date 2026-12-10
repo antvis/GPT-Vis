@@ -2,11 +2,12 @@ import { Label, type Graph } from '@antv/g6';
 import type { getAnnotationDefaults } from '../../theme/annotation';
 import type { GraphData } from '../../types';
 import type { AnnotationData } from '../../types/annotation';
+import { selectHighlights } from '../components/highlight';
 import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../layout';
 import { mergeAnnotations, type AnnotationGroup } from '../merge';
 import type { RendererAnnotation } from '../registry';
 import { drawAnnotations, prepareAnnotations } from '../registry';
-import { createPointPulse, getDimOpacity, selectedRows, selectUniqueAnchor } from '../utils';
+import { createPointPulse, getDimOpacity, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type Scene = ReturnType<Graph['getCanvas']>['document'];
@@ -102,12 +103,12 @@ function bindHighlights(
   );
   if (!highlights.length) return () => {};
   const rows = [...data.nodes, ...data.edges];
-  const selections = highlights.map((annotation) => {
-    const selected = selectedRows(rows, annotation.data);
-    if (!selected.length) throw new Error('Invalid annotation: highlight matches no data.');
-    return { annotation, rows: selected };
-  });
-  const dim = getDimOpacity(highlights, defaults.highlight.dimOpacity);
+  const selections = selectHighlights(rows, highlights);
+  if (!selections.length) return () => {};
+  const dim = getDimOpacity(
+    selections.map(({ annotation }) => annotation),
+    defaults.highlight.dimOpacity,
+  );
   const restore: (() => void)[] = [];
   for (const [index, row] of rows.entries()) {
     const edge = index >= data.nodes.length;

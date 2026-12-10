@@ -231,6 +231,8 @@ For positions, complete axis fields specify independent coordinates; other selec
 
 Text and point markers are skipped if their selector matches zero or multiple rows, or if their coordinates cannot be mapped to the axes. Connected paths and connectors are skipped if a required anchor cannot be resolved. Reference lines and ranges are skipped if a required category is outside the axis domain.
 
+In charts and network graphs, `highlight` combines all matching targets and skips targets with no matches. A highlight with no matching targets has no effect, including no dimming.
+
 ## Table and summary targets
 
 For table `highlight`, `data.row` selects rows and `data.column` optionally limits emphasis to a column; column alone emphasizes the whole column. Calculation annotations require `data.field`, with optional candidate `row` and destination `column`. These are table mappings, not chart-wide field overrides. Contribution requires `row` and keeps all rows in its denominator.
