@@ -1,18 +1,24 @@
-import type { Annotation } from '../../types/annotation';
+import type { Annotation, NumericRangeBounds } from '../../types/annotation';
 import type { Point } from '../layout';
-import type { AnnotationComponent, AnnotationDraw } from '../registry';
+import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
-import { selectRows } from '../utils';
+import {
+  axisPosition,
+  axisRange,
+  formatNumber,
+  isOrderedRange,
+  selectRows,
+  type RangeBounds,
+} from '../utils';
+import { path } from './path';
 
 /** Axis bounds, including the full band at either end; omitted axes span the plot. */
 export const range: AnnotationComponent<'range', 'g2'> & {
   create: typeof createRange;
-  createScaled: typeof createScaledRange;
-  createBand: typeof createBand;
+  createReference: typeof createReference;
 } = {
   create: createRange,
-  createScaled: createScaledRange,
-  createBand,
+  createReference,
   g2: () => drawG2,
 };
 
@@ -28,6 +34,47 @@ const bands = new WeakMap<object, BandSegment[]>();
 type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' }>;
 type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField?: never }>;
 type RowRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField: string }>;
+
+/** Reference geometry for analysis; callers decide which observations to emphasize. */
+function createReference<T extends object>(
+  options: NumericRangeBounds & Pick<FixedRange<T>, 'label' | 'style'> & { type: string },
+  { mapping, chartType }: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
+  rows: T[],
+): { reference: RendererAnnotation<T, 'g2'>[]; bounds: RangeBounds<T> } {
+  const { type, label, style, range: bounds, lowerField, upperField } = options;
+  const fill = style?.fill ?? style?.stroke;
+  if (bounds === undefined) {
+    if (chartType !== 'line')
+      throw new Error(`Invalid annotation: ${type} bound fields require a line chart.`);
+    const band = createBand(mapping, rows, {
+      lowerField,
+      upperField,
+      style: { fill, fillOpacity: style?.fillOpacity },
+    });
+    return { reference: band.reference, bounds: band.pairs };
+  }
+  if (lowerField !== undefined || upperField !== undefined)
+    throw new Error(`Invalid annotation: ${type} accepts fixed bounds or bound fields, not both.`);
+  if (!isOrderedRange(bounds))
+    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
+
+  const data = axisRange<T>(mapping.y, bounds);
+  const reference = { data, style: { fill } };
+  if (chartType !== 'line') return { reference: createRange(reference), bounds };
+  return {
+    reference: [
+      ...createScaledRange(reference, bounds),
+      ...bounds.flatMap((value, i) =>
+        path.create({
+          data: axisPosition<T>(mapping.y, value),
+          label: label === '' ? '' : `${i === 0 ? 'Lower' : 'Upper'} bound: ${formatNumber(value)}`,
+          style: { lineDash: [4, 4], ...style },
+        }),
+      ),
+    ],
+    bounds,
+  };
+}
 
 function createRange<T extends object>(
   options: Omit<FixedRange<T>, 'type'>,
@@ -64,8 +111,6 @@ function createBand<T extends object>(
   const candidates = new Set(rows);
   const runs = new Map<unknown, BandSegment<T>>();
   const segments: BandSegment<T>[] = [];
-  let min = Infinity;
-  let max = -Infinity;
   for (const row of mapping.data) {
     const group = mapping.series && row[mapping.series];
     const x = row[mapping.x];
@@ -81,8 +126,6 @@ function createBand<T extends object>(
     }
     const [lower, upper] = pair;
     pairs.set(row, pair);
-    min = Math.min(min, lower);
-    max = Math.max(max, upper);
     let run = runs.get(group);
     if (!run) {
       run = { anchor: row, points: [] };
@@ -92,22 +135,20 @@ function createBand<T extends object>(
     run.points.push([x, lower, upper]);
   }
 
-  if (!pairs.size) return { reference: [], pairs };
+  // Isolated pairs can classify an observation, but only drawable runs contribute to the axis.
+  const drawable = segments.filter(({ points }) => points.some(([x]) => x !== points[0][0]));
+  if (!drawable.length) return { reference: [], pairs };
+  let min = Infinity;
+  let max = -Infinity;
+  for (const { points } of drawable) {
+    for (const [, lower, upper] of points) {
+      min = Math.min(min, lower);
+      max = Math.max(max, upper);
+    }
+  }
   const [annotation] = createScaledRange<T>({ data: {}, label, style }, [min, max]);
-  bands.set(
-    annotation,
-    segments.filter(({ points }) => points.length > 1),
-  );
+  bands.set(annotation, drawable);
   return { reference: [annotation], pairs };
-}
-
-export function isOrderedRange(bounds: unknown): bounds is [number, number] {
-  return (
-    Array.isArray(bounds) &&
-    bounds.length === 2 &&
-    bounds.every(Number.isFinite) &&
-    bounds[0] <= bounds[1]
-  );
 }
 
 function hasRowBounds<T extends object>(annotation: RangeAnnotation<T>): annotation is RowRange<T> {
@@ -152,6 +193,10 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
             }
           : undefined,
         clip: true,
+        // The selector runs per segment, but sample indices span all visible segments.
+        label: band
+          ? { selector: (labels: { index: number }[]) => labels.filter(({ index }) => index === 0) }
+          : undefined,
         decorate: (element) => element.setAttribute('annotationIgnoreObstacle', true),
         style: {
           stroke: annotation.style?.stroke ?? 'none',

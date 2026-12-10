@@ -134,7 +134,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
 
-在折线图中，`rangeInside` 和 `rangeOutside` 都可以传固定 `range`，也可以用 `lowerField` 和 `upperField` 从各选中行读取上下界，两种写法不能混用。有效上下界参与 Y 轴定标。固定区间绘制两条边界参考线；动态区间绘制区间带，在缺失或无效的上下界处断开，对应行不参与判定。标记选中的点时不改变源折线。其他图表及表格仍使用固定 `range`。
+在折线图中，`rangeInside` 和 `rangeOutside` 都可以传固定 `range`，也可以用 `lowerField` 和 `upperField` 从各选中行读取上下界，两种写法不能混用。固定区间绘制两条边界参考线；动态区间在缺失或无效的上下界处断开，只有可绘制的区间段参与 Y 轴定标。孤立的观测只要有有效上下界，仍可判定区间内外。标记选中的点时不改变源折线。其他图表及表格仍使用固定 `range`。
 
 ```json
 [
@@ -232,7 +232,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
 
-固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，用 `{"type":"range","lowerField":"low","upperField":"high"}`；此时 `data` 可选，用于筛选源数据行，有效上下界参与 Y 轴定标。需要同时标记符合条件的点时，用 `rangeInside` 或 `rangeOutside`。
+固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，用 `{"type":"range","lowerField":"low","upperField":"high"}`；此时 `data` 可选，用于筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴。`label` 为整条区间带显示一次。需要同时标记符合条件的点时，用 `rangeInside` 或 `rangeOutside`。
 
 定位时，完整轴字段表示独立坐标，其他选择器须唯一定位数据行。网络图锚点使用 `name` 等原始节点字段；边强调可使用原始 `source` 和 `target`。`connector.orientation` 为 `"horizontal"` 或 `"vertical"`，用于 dimension／bracket，控制比较跨度的方向。
 

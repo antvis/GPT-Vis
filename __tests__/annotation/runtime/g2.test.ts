@@ -1141,6 +1141,9 @@ describe('G2 native annotation adapter', () => {
     expect((chart.options() as Options).children[0].scale.y.domain).toEqual([2, 11]);
     expect(marks()).toHaveLength(1);
     expect(marks()[0].labels[0].text()).toBe('Baseline');
+    const { selector } = marks()[0].labels[0];
+    expect(selector([{ index: 0 }, { index: 1 }])).toEqual([{ index: 0 }]);
+    expect(selector([{ index: 2 }, { index: 3 }])).toEqual([]);
     expect(marks()[0].style.fillOpacity).toBe(0.3);
     expect(draw()).toEqual([
       [
@@ -1149,6 +1152,66 @@ describe('G2 native annotation adapter', () => {
           [10, 20],
           [0, 80],
           [10, 70],
+        ],
+      ],
+    ]);
+  });
+
+  it.each([
+    ['range', [], 100],
+    ['rangeInside', [[10, 50]], 100],
+    ['rangeOutside', [[10, 50]], 4],
+  ] as const)(
+    'does not draw or scale a singleton %s but still compares its value',
+    (type, selected, upper) => {
+      const data = [
+        { x: 0, y: 3, lower: 2, upper: 9 },
+        { x: 1, y: 5, lower: -50, upper },
+        { x: 2, y: 6, lower: 4, upper: 9 },
+      ];
+      const { chart, draw } = setup(data, { view: true });
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'line',
+        chart,
+        annotations: [
+          { type, lowerField: 'lower', upperField: 'upper', data: { x: 1 }, label: '' },
+        ],
+        mapping: { x: 'x', y: 'y', data },
+        themeObject: theme,
+      });
+      expect((chart.options() as Options).children[0].scale.y).toEqual({ nice: true });
+      expect(draw().flat().map(center)).toEqual(selected);
+    },
+  );
+
+  it('excludes isolated and zero-width runs from a dynamic band domain', () => {
+    const data = [
+      { x: 0, y: 4, lower: 3, upper: 7 },
+      { x: 1, y: 5, lower: 4, upper: 8 },
+      { x: 2, y: 3, lower: NaN, upper: 8 },
+      { x: 3, y: 6, lower: -70, upper: 100 },
+      { x: 4, y: 4, lower: NaN, upper: 8 },
+      { x: 5, y: 5, lower: -40, upper: 60 },
+      { x: 5, y: 6, lower: -30, upper: 60 },
+    ];
+    const { chart, draw } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      annotations: [{ type: 'range', lowerField: 'lower', upperField: 'upper' }],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    expect((chart.options() as Options).children[0].scale.y.domain).toEqual([3, 8]);
+    expect(draw()).toEqual([
+      [
+        [
+          [0, 30],
+          [10, 20],
+          [0, 70],
+          [10, 60],
         ],
       ],
     ]);

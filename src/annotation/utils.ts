@@ -116,6 +116,32 @@ export function selectRank<T extends object>(
     .map(({ row }) => row);
 }
 
+export type RangeBounds<T extends object> = [number, number] | Map<T, [number, number]>;
+
+export function isOrderedRange(bounds: unknown): bounds is [number, number] {
+  return (
+    Array.isArray(bounds) &&
+    bounds.length === 2 &&
+    bounds.every(Number.isFinite) &&
+    bounds[0] <= bounds[1]
+  );
+}
+
+export function selectRange<T extends object>(
+  rows: T[],
+  field: keyof T & string,
+  bounds: RangeBounds<T>,
+  matches: (value: number, bounds: [lower: number, upper: number]) => boolean,
+) {
+  const byRow = bounds instanceof Map;
+  if (!byRow && !isOrderedRange(bounds))
+    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
+  return numericRows(rows, field).flatMap(({ row, value }) => {
+    const pair = byRow ? bounds.get(row) : bounds;
+    return pair && matches(value, pair) ? [row] : [];
+  });
+}
+
 export function selectedRows<T extends object>(
   data: T[],
   selectors: AnnotationData<T> | AnnotationData<T>[],

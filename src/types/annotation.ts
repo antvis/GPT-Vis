@@ -139,6 +139,9 @@ type RowRangeBounds = {
   upperField: string;
 };
 
+/** @internal Shared fixed or per-row numeric bounds for analytical ranges. */
+export type NumericRangeBounds = FixedRangeBounds | RowRangeBounds;
+
 type OutlierOptions = AnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
   factor?: number;
@@ -157,7 +160,7 @@ type CalculationDefinition<T extends object, ChartOptions, TableOptions = ChartO
 
 type RangeHighlightDefinition<T extends object> = CalculationDefinition<
   T,
-  AnnotationOptions<HighlightStyle> & (FixedRangeBounds | RowRangeBounds),
+  AnnotationOptions<HighlightStyle> & NumericRangeBounds,
   AnnotationOptions<HighlightStyle> & FixedRangeBounds
 >;
 

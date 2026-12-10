@@ -73,7 +73,7 @@ path、range、connector、point、text 当前接入 line、area、column、bar�
 ]
 ```
 
-`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，配置 `{"type":"range","lowerField":"low","upperField":"high"}`；此时 `data` 可选，用来筛选源数据行，有效上下界参与 Y 轴定标。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
+`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，配置 `{"type":"range","lowerField":"low","upperField":"high"}`；此时 `data` 可选，用来筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
 ## 选择与强调（16 种分析标注）
 
@@ -125,7 +125,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 - range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
 - rangeInside / rangeOutside 在统计图中自动绘制原始区间背景作为参照，并强调符合条件的观测；表格只强调对应行或单元格。
 - 折线的固定区间自动显示上下界参考线；上下界与实际观测一起决定 Y 轴范围。`label: ''` 隐藏标注文字，不隐藏参考线。
-- 折线的动态区间用 `lowerField` 和 `upperField` 替代 `range`，读取各选中行上的有序有限数值。有效上下界参与 Y 轴定标并绘制同轴区间带；缺失或无效的上下界使区间带断开，该行既不算区间内也不算区间外。
+- 折线的动态区间用 `lowerField` 和 `upperField` 替代 `range`，读取各选中行上的有序有限数值。只有可绘制的区间段参与 Y 轴定标；孤立的观测有有效边界仍可判定内外。缺失或无效的上下界使区间带断开，该行不参与判定。
 - 折线的 rangeInside / rangeOutside 只标记符合条件的观测，不改变源折线的颜色、线宽或透明度。`style` 自定义的是标记和参考标注；`dimOpacity` 不作用于折线本身。
 - 统计图使用已有数值映射，表格通过 data.field 指定比较字段。
 
