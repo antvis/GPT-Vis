@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a6ac086e65330e6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"cNod-vebLeRbeVZftiv-o"}
+0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jJ8XL0WdjbRu3c4P3wPCu"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -43,7 +43,7 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 27:"static/chunks/1639-4132ab974ef60aba.js"
 28:"static/chunks/6128-050856e12f3ef98c.js"
 29:"static/chunks/2625-4c40e79a2f9c439b.js"
-2a:"static/chunks/8381-126b996cc04a5655.js"
+2a:"static/chunks/8381-90e019fa0f417ef9.js"
 2b:"static/chunks/8946-b7781a60e88d2c61.js"
 2c:"static/chunks/1964-f0693872d23e20b8.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-97d29346a4671317.js"
@@ -423,7 +423,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过 [28 种分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T4f24,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+37:T5100,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
 
 [查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -584,7 +584,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
-`event` 默认 `axis: "x"`，接受一个／多个轴位置，也可使用能唯一定位数据行的选择器。它绘制事件线和说明，不检测变化点。
+`event` 默认 `axis: "x"`，接受一个／多个轴位置或数据行选择器。选择器必须恰好匹配一行，否则跳过该事件线。它绘制事件线和说明，不检测变化点。
 
 ```json
 [
@@ -653,6 +653,10 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
 
 定位时，完整轴字段表示独立坐标，其他选择器须唯一定位数据行。网络图锚点使用 `name` 等原始节点字段；边强调可使用原始 `source` 和 `target`。`connector.orientation` 为 `"horizontal"` 或 `"vertical"`，用于 dimension／bracket，控制比较跨度的方向。
+
+选择器匹配不到数据或匹配到多行，或者坐标无法映射到轴上时，跳过对应的文字或点标记。连接路径或连接线缺少可定位的锚点时，整条不绘制。参考线和范围标注引用的分类不在轴域内时，也会跳过。
+
+图表和网络图的 `highlight` 取所有匹配目标的并集，跳过没有匹配项的目标。所有目标都失配的高亮不生效，也不压暗其他内容。
 
 <h2 id="table-and-summary-targets">表格与摘要的数据目标</h2>
 
