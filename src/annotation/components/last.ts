@@ -12,14 +12,11 @@ export const last: AnnotationComponent<'last', 'g2'> = {
         ? finalObservations(mapping)
         : selectRows(mapping.data, annotation.data).slice(-1);
       return targets.flatMap((row) =>
-        highlight.create(
-          {
-            data: [row],
-            label: annotation.label ?? `${automatic && series ? row[series] : 'Last'}: ${row[y]}`,
-            style: annotation.style,
-          },
-          'observation',
-        ),
+        highlight.create({
+          data: [row],
+          label: annotation.label ?? `${automatic && series ? row[series] : 'Last'}: ${row[y]}`,
+          style: annotation.style,
+        }),
       );
     }),
 };

@@ -147,7 +147,7 @@ describe('persistent highlights on chart elements', () => {
     expect((options.children as Mark[])[1].data).toEqual([data[1]]);
   });
 
-  it('treats a series covered by several highlights as fully selected', () => {
+  it('keeps separately selected observations as points even when they cover every series', () => {
     const { base, options } = bind(
       [
         { type: 'highlight', data: { category: 'A' } },
@@ -156,7 +156,59 @@ describe('persistent highlights on chart elements', () => {
       'line',
     );
     expect(base.style!.lineWidth).toBe(1.5);
-    expect(options.children as Mark[]).toHaveLength(1);
+    expect(base.style!.opacity).toBe(0.8);
+    expect((options.children as Mark[]).slice(1).flatMap((mark) => mark.data)).toEqual([
+      data[0],
+      data[2],
+      data[1],
+    ]);
+  });
+
+  it('keeps point settings independent of a group selection on the same line', () => {
+    const { base, options } = bind(
+      [
+        {
+          type: 'group',
+          data: { group: 'North' },
+          label: '',
+          style: { dimOpacity: 0.3, lineWidth: 6 },
+        },
+        {
+          type: 'highlight',
+          data: { group: 'North', category: 'B' },
+          style: { dimOpacity: 0.05, stroke: '#f00', lineWidth: 4 },
+        },
+      ],
+      'line',
+    );
+    expect(base.style!.opacity(data.slice(2))).toBe(0.24);
+    expect(base.style!.lineWidth(data.slice(0, 2))).toBe(6);
+    expect(base.style!.stroke).toBeUndefined();
+    const [, marker] = options.children as Mark[];
+    expect(marker.data).toEqual([data[1]]);
+    expect(marker.style).toMatchObject({ stroke: '#f00', lineWidth: 4 });
+  });
+
+  it('splits series and point selectors in the same highlight without splitting its label', () => {
+    const { base, options } = bind(
+      [{ type: 'highlight', data: [{ group: 'South' }, { category: 'B' }], label: 'Focus' }],
+      'line',
+    );
+    expect(base.style!.opacity(data.slice(0, 2))).toBe(0.128);
+    expect(base.style!.opacity(data.slice(2))).toBe(0.8);
+    const [, label, marker] = options.children as Mark[];
+    expect(label.labels![0].text()).toBe('Focus');
+    expect(marker.data).toEqual([data[1]]);
+  });
+
+  it('does not promote computed observation highlights even when all points are selected', () => {
+    const { base, options } = bind([{ type: 'topN', n: 3, label: '' }], 'line');
+    expect(base.style!.opacity).toBe(0.8);
+    expect((options.children as Mark[]).slice(1).flatMap((mark) => mark.data)).toEqual([
+      data[1],
+      data[2],
+      data[0],
+    ]);
   });
 
   it('supports theme defaults, explicit style overrides and disabling dimming', () => {
