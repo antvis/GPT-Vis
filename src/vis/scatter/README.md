@@ -24,12 +24,15 @@
 | data[n].x             | number            | 必填     | -         | 横轴数值                                            |
 | data[n].y             | number            | 必填     | -         | 纵轴数值                                            |
 | data[n].group         | string            | 选填     | -         | 分组名称，用于区分多组数据                          |
+| data[n].size          | number            | 选填     | -         | 人数等原始观测量，用于映射点面积，不是像素半径      |
 | title                 | string            | 选填     | -         | 图表标题                                            |
 | axisXTitle            | string            | 选填     | -         | X 轴标题                                            |
 | axisYTitle            | string            | 选填     | -         | Y 轴标题                                            |
 | theme                 | string            | 选填     | "default" | 图表主题，可选值为 "default" \| "academy" \| "dark" |
 | style.backgroundColor | string            | 选填     | -         | 背景颜色，合法颜色值                                |
 | style.palette         | string[]          | 选填     | -         | 颜色映射，合法颜色值数组                            |
+
+有效 `size` 值必须是有限正数；有不同的有效值时，点面积与观测量成正比。未填、无效值或所有有效值相同时，使用普通散点大小。`style.mark.point.size` 仍设置普通散点的像素大小；大小随数据变化时，最大点的半径为该值的两倍。
 
 ## 示例
 

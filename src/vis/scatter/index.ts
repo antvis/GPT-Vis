@@ -18,6 +18,8 @@ export type ScatterDataItem = {
   x: number;
   y: number;
   group?: string;
+  /** Optional positive observation value (e.g. population) for point area, not a pixel radius. */
+  size?: number;
 };
 
 /** Accept business fields without requiring caller interfaces to have an index signature. */
@@ -125,28 +127,20 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       autoFit: true,
     });
 
-    // Configure chart encode based on whether there's a group field
-    let encode: any = {};
+    const size = resolvePointSize(data, pointSize);
+    const hasAreaEncoding = typeof size === 'function';
+    const encode = {
+      x: 'x',
+      y: 'y',
+      ...(hasGroupField ? { color: 'group' } : {}),
+      size: size ?? pointSize,
+    };
     const scaleConfig: any = {
       y: { nice: true },
       x: { nice: true },
+      ...(hasGroupField ? { color: { range: colors } } : {}),
+      ...(hasAreaEncoding ? { size: { type: 'identity' } } : {}),
     };
-
-    if (hasGroupField) {
-      encode = {
-        x: 'x',
-        y: 'y',
-        color: 'group',
-        size: pointSize,
-      };
-      scaleConfig.color = { range: colors };
-    } else {
-      encode = {
-        x: 'x',
-        y: 'y',
-        size: pointSize,
-      };
-    }
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -157,7 +151,10 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode,
-      legend: getColorLegend(hasGroupField),
+      legend:
+        hasAreaEncoding && hasGroupField
+          ? { color: {}, size: false }
+          : getColorLegend(hasGroupField),
       scale: scaleConfig,
       axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'scatter' } }, rendererTheme).axis,
       style: {
@@ -213,3 +210,29 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     destroy,
   };
 };
+
+function isPositiveSize(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+function resolvePointSize(data: ScatterDataItem[], pointSize: unknown) {
+  let hasSize = false;
+  let min = Infinity;
+  let max = 0;
+  for (const { size } of data) {
+    if (size === undefined) continue;
+    hasSize = true;
+    if (!isPositiveSize(size)) continue;
+    min = Math.min(min, size);
+    max = Math.max(max, size);
+  }
+  if (!hasSize) return undefined;
+
+  const radius = isPositiveSize(pointSize) ? pointSize : CHART_STYLE_DEFAULTS.scatterPointSize;
+  if (min >= max) return radius;
+
+  // G2's size channel takes a radius, so its square must be proportional to the field.
+  const maxRoot = Math.sqrt(max);
+  return ({ size }: ScatterDataItem) =>
+    isPositiveSize(size) ? 2 * (Math.sqrt(size) / maxRoot) * radius : radius;
+}

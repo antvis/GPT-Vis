@@ -157,6 +157,63 @@ describe('G2 native annotation adapter', () => {
     assertRegions(200);
   });
 
+  it('fills only the selected quadrant without removing the labels or dividers', () => {
+    const data = [
+      { x: 0, y: 0 },
+      { x: 10, y: 10 },
+    ];
+    const { chart, draw, marks, resize } = setup(data);
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      annotations: [
+        {
+          type: 'quadrant',
+          data: { x: 4, y: 6 },
+          highlight: 'bottomRight',
+          labels: { bottomRight: 'Opportunity' },
+          style: { fill: '#a66000', fillOpacity: 0.12, stroke: '#888', lineDash: [4, 4] },
+        },
+      ],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    const assertRegions = (width: number) => {
+      const geometry = draw();
+      const backgrounds = marks().flatMap((mark, i) =>
+        mark.zIndex === -1 ? [{ style: mark.style, corners: geometry[i][0] }] : [],
+      );
+      expect(backgrounds).toMatchObject([
+        {
+          style: { fill: '#a66000', fillOpacity: 0.12 },
+          corners: expect.arrayContaining([
+            [width * 0.4, 40],
+            [width, 100],
+          ]),
+        },
+      ]);
+      const dividers = marks().flatMap((mark, i) =>
+        mark.style.stroke === '#888' ? [geometry[i][0]] : [],
+      );
+      expect(dividers).toEqual([
+        expect.arrayContaining([
+          [width * 0.4, 0],
+          [width * 0.4, 100],
+        ]),
+        expect.arrayContaining([
+          [0, 40],
+          [width, 40],
+        ]),
+      ]);
+      const labels = marks().flatMap((mark) => (mark.encode.text ? [mark.encode.text()] : []));
+      expect(labels).toEqual(['High x · High y', 'Low x · High y', 'Low x · Low y', 'Opportunity']);
+    };
+    assertRegions(100);
+    resize();
+    assertRegions(200);
+  });
+
   it('supplies native sizes and data for every dynamically resolved marker', () => {
     const data = [0, 8, 0, 8, 0].map((y, i) => ({ x: i * 2, y }));
     const { chart, draw, marks, channels } = setup(data, { shape: 'smooth' });

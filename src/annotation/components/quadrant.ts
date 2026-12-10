@@ -34,20 +34,22 @@ export const quadrant: AnnotationComponent<'quadrant'> = {
             : (annotation.labels?.[name] ??
               `${right ? 'High' : 'Low'} ${mapping.x} · ${top ? 'High' : 'Low'} ${mapping.y}`);
           return [
-            ...range.create(
-              {
-                data: { [mapping.x]: [x, x], [mapping.y]: [y, y] } as Extract<
-                  Annotation<(typeof mapping.data)[number]>,
-                  { type: 'range' }
-                >['data'],
-                label: '',
-                style: {
-                  fill: annotation.style?.fill ?? defaults.palette[i % defaults.palette.length],
-                  fillOpacity: annotation.style?.fillOpacity ?? 0.06,
-                },
-              },
-              bounds,
-            ),
+            ...(annotation.highlight === undefined || annotation.highlight === name
+              ? range.create(
+                  {
+                    data: { [mapping.x]: [x, x], [mapping.y]: [y, y] } as Extract<
+                      Annotation<(typeof mapping.data)[number]>,
+                      { type: 'range' }
+                    >['data'],
+                    label: '',
+                    style: {
+                      fill: annotation.style?.fill ?? defaults.palette[i % defaults.palette.length],
+                      fillOpacity: annotation.style?.fillOpacity ?? 0.06,
+                    },
+                  },
+                  bounds,
+                )
+              : []),
             ...(label
               ? text.create(
                   {

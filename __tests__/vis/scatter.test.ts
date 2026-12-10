@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ScatterConfig } from '../../src';
+import type { ScatterConfig, ScatterDataItem } from '../../src';
 import { bindAnnotations } from '../../src/annotation';
 import { parse } from '../../src/syntax/parser';
 import { Scatter } from '../../src/vis/scatter';
@@ -76,6 +76,25 @@ data
     ]);
   });
 
+  it('parses optional observation size on each row', () => {
+    expect(
+      parse(`
+vis scatter
+data
+  - x 10
+    y 20
+    size 3
+  - x 20
+    y 40
+      `),
+    ).toMatchObject({
+      data: [
+        { x: 10, y: 20, size: 3 },
+        { x: 20, y: 40 },
+      ],
+    });
+  });
+
   it('should parse scatter chart with theme', () => {
     const result = parse(`
 vis scatter
@@ -145,7 +164,8 @@ describe('render - scatter theme', () => {
     });
 
     expect(chartOptions.at(-1)).toMatchObject({
-      encode: { size: 10 },
+      encode: { x: 'x', y: 'y', color: 'group', size: 10 },
+      legend: { color: {} },
       style: {
         shape: 'diamond',
       },
@@ -158,5 +178,60 @@ describe('render - scatter theme', () => {
         },
       },
     });
+    expect(chartOptions.at(-1)?.scale).not.toHaveProperty('size');
+  });
+
+  it('keeps the fixed size and single color when rows have no size or group', () => {
+    Scatter(options).render({ data: [{ x: 1, y: 2, count: 100 }] });
+
+    expect(chartOptions.at(-1)?.encode).toEqual({ x: 'x', y: 'y', size: 5 });
+    expect(chartOptions.at(-1)?.legend).toBe(false);
+    expect(chartOptions.at(-1)?.scale).not.toHaveProperty('size');
+    expect(chartOptions.at(-1)?.style.fill).toBeTruthy();
+  });
+
+  it('binds area to size and color to group without changing the rows', () => {
+    const data = [1, 4, 9].map((size, x) => ({ x, y: 1, size, group: x === 1 ? 'B' : 'A' }));
+    const config: ScatterConfig = {
+      data,
+      style: { palette: ['#a66000', '#225ba7'], mark: { point: { size: 6 } } },
+    };
+    Scatter(options).render(config);
+
+    const spec = chartOptions.at(-1);
+    expect(spec?.data).toBe(data);
+    expect(spec?.encode.color).toBe('group');
+    expect(spec?.scale).toMatchObject({
+      size: { type: 'identity' },
+      color: { range: ['#a66000', '#225ba7'] },
+    });
+    expect(spec?.legend).toEqual({ color: {}, size: false });
+    const radii = data.map((row): number => spec?.encode.size(row));
+    expect(radii).toEqual([4, 8, 12]);
+    expect(radii.map((radius) => (radius / radii[0]) ** 2)).toEqual([1, 4, 9]);
+  });
+
+  it('keeps rows with missing or invalid sizes at the ordinary point size', () => {
+    const data = [undefined, 1, 100, null, '', '10', 0, -100, NaN, Infinity].map((size, x) =>
+      size === undefined ? { x, y: 1 } : { x, y: 1, size },
+    ) as ScatterDataItem[];
+    Scatter(options).render({ data });
+
+    const spec = chartOptions.at(-1);
+    expect(spec?.data).toBe(data);
+    expect(data.map(spec?.encode.size)).toEqual([5, 1, 10, 5, 5, 5, 5, 5, 5, 5]);
+  });
+
+  it.each([
+    [10, 10, undefined],
+    [10, 0, undefined],
+    [0, NaN, undefined],
+  ])('uses the ordinary point size for size values %s, %s and %s', (...sizes) => {
+    const data = sizes.map((size, x) => ({ x, y: 1, size }));
+    Scatter(options).render({ data, style: { mark: { point: { size: 6 } } } });
+
+    const spec = chartOptions.at(-1);
+    expect(spec?.encode.size).toBe(6);
+    expect(spec?.scale).not.toHaveProperty('size');
   });
 });
