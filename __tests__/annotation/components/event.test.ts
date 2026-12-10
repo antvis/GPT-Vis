@@ -24,8 +24,20 @@ describe('event', () => {
     expect(resolve({ data: { time: 2, group: 'A' }, axis: 'y' })).toMatchObject([
       { data: { revenue: 30 } },
     ]);
-    expect(() => resolve({ data: { group: 'A' } })).toThrow('expected one');
-    expect(() => resolve({ data: { group: 'Missing' } })).toThrow('matches no data');
+  });
+
+  it('skips missing and ambiguous event targets without removing valid events', () => {
+    expect(resolve({ data: { group: 'Missing' } })).toEqual([]);
+    expect(
+      resolve({
+        data: [
+          { time: 0, group: 'A' },
+          { group: 'Missing' },
+          { group: 'A' },
+          { time: 2, group: 'B' },
+        ],
+      }),
+    ).toMatchObject([{ data: { time: 0 } }, { data: { time: 2 } }]);
   });
 
   it('accepts explicit positions independently of observed values', () => {
@@ -39,5 +51,10 @@ describe('event', () => {
     expect(() => resolve({ data: [] })).toThrow('target data');
     expect(() => resolve({ data: {} })).toThrow('nonempty');
     expect(() => resolve({ data: { time: Infinity } })).toThrow('finite');
+  });
+
+  it('rejects unknown selector fields', () => {
+    // @ts-expect-error Exercise input from JavaScript or JSON.
+    expect(() => resolve({ data: { category: 'A' } })).toThrow('unknown field');
   });
 });

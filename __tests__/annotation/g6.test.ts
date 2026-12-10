@@ -187,10 +187,11 @@ describe('G6 native annotation adapter', () => {
       annotations: [
         {
           type: 'highlight',
-          data: { name: 'A' },
+          data: [{ name: 'A' }, { name: 'missing' }],
           label: 'Selected node',
         },
         { type: 'point', data: { name: 'B' }, pulse: false },
+        { type: 'highlight', data: { name: 'missing' }, label: 'Omit', style: { dimOpacity: 0 } },
         {
           type: 'highlight',
           data: { source: 'A', target: 'B' },
@@ -226,8 +227,25 @@ describe('G6 native annotation adapter', () => {
     expect([...listeners.values()].flat()).toHaveLength(0);
   });
 
+  it('leaves graph styles unchanged and draws no label when all highlight targets miss', () => {
+    const { graph, nodes, edges, shapes, emit } = setup();
+    const before = structuredClone({ nodes, edges });
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      data,
+      edgeIds: ['internal-edge'],
+      defaults,
+      annotations: [{ type: 'highlight', data: { name: 'missing' }, label: 'Omit' }],
+    });
+    emit('afterrender');
+    expect({ nodes, edges }).toEqual(before);
+    expect(shapes()).toEqual([]);
+    cleanup();
+  });
+
   it.each([
-    { data: { name: 'missing' } },
+    { data: { unknown: 'A' } },
     { data: undefined },
     { data: { name: 'B' }, style: { dimOpacity: 2 } },
   ])('validates all native highlights before changing graph appearance: %j', (invalid) => {
@@ -511,24 +529,48 @@ describe('G6 native annotation adapter', () => {
     expect(labels[2].position).toEqual([60, 120]);
   });
 
-  it('resolves node and edge selectors when drawing and rejects missing or ambiguous anchors', () => {
-    const cases: [{ name: string }, GraphData, number][] = [
-      [{ name: 'unknown' }, data, 0],
-      [{ name: 'A' }, { ...data, nodes: [...data.nodes, { name: 'A' }] }, 2],
+  it('skips missing graph anchors while retaining valid annotations', () => {
+    const { graph, shapes, emit } = setup();
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      annotations: [
+        { type: 'point', data: { name: 'unknown' } },
+        { type: 'connector', data: [{ name: 'A' }, { source: 'B', target: 'A' }] },
+        { type: 'text', data: { name: 'B' }, label: 'Valid' },
+      ],
+      data,
+      edgeIds: ['internal-edge'],
+      defaults,
+    });
+    emit('afterrender');
+    expect(shapes().map((shape) => [shape.tag, shape.attributes.text])).toEqual([
+      ['label', 'Valid'],
+    ]);
+    cleanup();
+  });
+
+  it('skips ambiguous graph anchors and invalid anchor counts while keeping valid annotations', () => {
+    const { graph, shapes, emit } = setup();
+    const annotations: NonNullable<NetworkGraphConfig['annotations']> = [
+      { type: 'point', data: { name: 'A' } },
+      { type: 'path', data: [{ name: 'B' }], label: 'Too short' },
+      // @ts-expect-error Exercise a connector with too many anchors from JavaScript or JSON.
+      { type: 'connector', data: [{ name: 'B' }, { name: 'A' }, { name: 'B' }] },
+      { type: 'text', data: { name: 'B' }, label: 'Valid' },
     ];
-    for (const [selector, source, count] of cases) {
-      const { graph, emit } = setup();
-      const cleanup = bindAnnotations({
-        renderer: 'g6',
-        graph,
-        annotations: [{ type: 'point', data: selector }],
-        data: source,
-        edgeIds: ['internal-edge'],
-        defaults,
-      });
-      expect(() => emit('afterrender')).toThrow(`matches ${count} objects`);
-      cleanup();
-    }
+    const cleanup = bindAnnotations({
+      renderer: 'g6',
+      graph,
+      annotations,
+      data: { ...data, nodes: [...data.nodes, { name: 'A' }] },
+      edgeIds: ['internal-edge'],
+      defaults,
+    });
+    emit('afterrender');
+    expect(shapes()).toHaveLength(1);
+    expect(shapes()[0].attributes.text).toBe('Valid');
+    cleanup();
   });
 
   it('rejects an unsupported type before drawing any annotation in the batch', () => {

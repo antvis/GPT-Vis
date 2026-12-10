@@ -4,10 +4,40 @@ import type { Annotation, AnnotationData } from '../types/annotation';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
+/** A drawing anchor must select one observation, never the first of several matches. */
+export function selectUniqueAnchor<T extends object>(data: T[], selector: AnnotationData<T>) {
+  const entries = Object.entries(selector);
+  if (!entries.length) return undefined;
+  let match: T | undefined;
+  for (const row of data) {
+    if (!entries.every(([key, value]) => row[key as keyof T] === value)) continue;
+    if (match !== undefined) return undefined;
+    match = row;
+  }
+  return match;
+}
+
+/** Connected marks are drawable only when every required anchor resolves. */
+export function resolveAnchors<T>(
+  selectors: readonly T[],
+  locate: (selector: T) => Point | undefined,
+  { min, max = Infinity }: { min: number; max?: number },
+): Point[] | undefined {
+  if (selectors.length < min || selectors.length > max) return undefined;
+  const points: Point[] = [];
+  for (const selector of selectors) {
+    const point = locate(selector);
+    if (!point) return undefined;
+    points.push(point);
+  }
+  return points;
+}
+
 /** Resolve original-field selectors without reordering or modifying business data. */
 export function selectRows<T extends object>(
   data: T[],
   selectors?: AnnotationData<T> | AnnotationData<T>[],
+  { allowUnmatched = false }: { allowUnmatched?: boolean } = {},
 ) {
   if (selectors === undefined) return data;
   const targets = Array.isArray(selectors) ? selectors : [selectors];
@@ -27,7 +57,7 @@ export function selectRows<T extends object>(
     const matches = data.filter((row) =>
       entries.every(([key, value]) => row[key as keyof T] === value),
     );
-    if (data.length && !matches.length)
+    if (!allowUnmatched && data.length && !matches.length)
       throw new Error('Invalid annotation: selection matches no data.');
     matches.forEach((row) => selected.add(row));
   }

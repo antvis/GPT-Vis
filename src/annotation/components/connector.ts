@@ -3,6 +3,9 @@ import type { Annotation } from '../../types/annotation';
 import type { Point, Segment } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { Scene } from '../runtime';
+import { resolveAnchors } from '../utils';
+
+const anchorCount = { min: 2, max: 2 };
 
 /** Connector geometry, arrows and label anchors are shared by the native G2 and G6 scenes. */
 export const connector: AnnotationComponent<'connector', 'g2' | 'g6'> & {
@@ -40,9 +43,13 @@ const drawG2: AnnotationDraw<'connector', 'g2'> = (annotations, context) => {
           position: 'inside',
         },
         geometry: (native) => (_index, scale, value, coordinate) => {
-          const points = annotation.data.map((datum) => context.position(datum, coordinate));
-          if (points.some((point) => !point)) return [[], []];
-          const [from, to] = points as Point[];
+          const points = resolveAnchors(
+            annotation.data,
+            (datum) => context.position(datum, coordinate),
+            anchorCount,
+          );
+          if (!points) return [[], []];
+          const [from, to] = points;
           geometry = getConnectorGeometry(
             coordinate.map(from) as Point,
             coordinate.map(to) as Point,
@@ -70,9 +77,9 @@ const drawG2: AnnotationDraw<'connector', 'g2'> = (annotations, context) => {
 
 const drawG6: AnnotationDraw<'connector', 'g6'> = (annotations, context) => {
   for (const annotation of annotations) {
-    const positions = annotation.data.map((datum) => context.position(datum));
-    if (positions.some((point) => !point)) continue;
-    const [a, b] = positions as Point[];
+    const points = resolveAnchors(annotation.data, context.position, anchorCount);
+    if (!points) continue;
+    const [a, b] = points;
     const { defaults } = context;
     const paint = getPaint(annotation.style, defaults);
     const geometry = getConnectorGeometry(a, b, annotation, context.size, defaults.connector);

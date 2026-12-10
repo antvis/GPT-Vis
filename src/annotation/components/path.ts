@@ -2,6 +2,9 @@ import type { Annotation } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
+import { resolveAnchors } from '../utils';
+
+const anchorCount = { min: 2 };
 
 /** One axis value spans a chart; multiple anchors form an ordered path. */
 export const path: AnnotationComponent<'path', 'g2' | 'g6'> & {
@@ -83,20 +86,18 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
           if (!Array.isArray(annotation.data)) {
             const x = annotation.data[mapping.x];
             const y = annotation.data[mapping.y];
-            return native(
-              [0],
-              scale,
-              {
-                ...value,
-                x: [x === undefined ? 0 : context.axisValue('x', x)],
-                y: [y === undefined ? 0 : context.axisValue('y', y)],
-              },
-              coordinate,
-            );
+            if (x === undefined && y === undefined) return [[], []];
+            const a = x === undefined ? 0 : context.tryAxisValue('x', x);
+            const b = y === undefined ? 0 : context.tryAxisValue('y', y);
+            if (a === undefined || b === undefined) return [[], []];
+            return native([0], scale, { ...value, x: [a], y: [b] }, coordinate);
           }
-          const positions = annotation.data.map((datum) => context.position(datum, coordinate));
-          if (positions.some((point) => !point)) return [[], []];
-          const points = positions as Point[];
+          const points = resolveAnchors(
+            annotation.data,
+            (datum) => context.position(datum, coordinate),
+            anchorCount,
+          );
+          if (!points) return [[], []];
           return native(
             points.map((_, i) => i),
             scale,
@@ -117,9 +118,8 @@ const drawG6: AnnotationDraw<'path', 'g6'> = (annotations, context) => {
   for (const annotation of annotations) {
     if (!Array.isArray(annotation.data))
       throw new Error('Invalid annotation: graph path needs an array of anchors.');
-    const positions = annotation.data.map((datum) => context.position(datum));
-    if (positions.some((point) => !point)) continue;
-    const points = positions as Point[];
+    const points = resolveAnchors(annotation.data, context.position, anchorCount);
+    if (!points) continue;
     points.slice(1).forEach((point, index) => context.segments.push([points[index], point]));
     context.add('path', {
       ...getStyle(annotation.style, context.defaults),

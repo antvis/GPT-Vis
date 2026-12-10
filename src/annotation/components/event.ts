@@ -15,6 +15,7 @@ export const event: AnnotationComponent<'event'> = {
           selector?.[field] !== undefined && Object.keys(selector).every((key) => key === field)
             ? selector
             : resolveAnchor(selector, mapping);
+        if (!anchor) return [];
         const value = anchor[field];
         return path.create({
           data: axisPosition(field, value),
@@ -28,7 +29,7 @@ export const event: AnnotationComponent<'event'> = {
 function resolveAnchor<T extends object>(
   selector: AnnotationData<T>,
   mapping: G2AnnotationContext<T>['mapping'],
-): AnnotationData<T> {
+): AnnotationData<T> | undefined {
   if (!selector || typeof selector !== 'object' || Array.isArray(selector))
     throw new Error('Invalid annotation: anchor needs an original-field selector or coordinates.');
   if (
@@ -40,10 +41,6 @@ function resolveAnchor<T extends object>(
     finiteValue(selector[mapping.y], mapping.y);
     return selector;
   }
-  const rows = selectRows(mapping.data, selector);
-  if (rows.length !== 1)
-    throw new Error(
-      `Invalid annotation: anchor matches ${rows.length} observations; expected one.`,
-    );
-  return rows[0];
+  const rows = selectRows(mapping.data, selector, { allowUnmatched: true });
+  return rows.length === 1 ? rows[0] : undefined;
 }

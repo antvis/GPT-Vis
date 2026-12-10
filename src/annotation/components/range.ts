@@ -56,13 +56,17 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (annotations, context) => {
             throw new Error('Invalid annotation: range only accepts axis fields.');
           const bounds = (values: unknown[] | undefined, axis: 'x' | 'y') => {
             if (!values) return [0, 1];
-            const a = context.axisValue(axis, values[0], false);
-            const b = context.axisValue(axis, values[1], false);
+            const a = context.tryAxisValue(axis, values[0], false);
+            const b = context.tryAxisValue(axis, values[1], false);
+            if (a === undefined || b === undefined) return undefined;
             const end = context.bandWidth(axis, values[a < b ? 1 : 0]);
             return [Math.min(a, b), Math.max(a, b) + end];
           };
-          const [x0, x1] = bounds(x, 'x');
-          const [y0, y1] = bounds(y, 'y');
+          const xBounds = bounds(x, 'x');
+          const yBounds = bounds(y, 'y');
+          if (!xBounds || !yBounds) return [[], []];
+          const [x0, x1] = xBounds;
+          const [y0, y1] = yBounds;
           return native([0], scale, { ...value, x: [x0], x1: [x1], y: [y0], y1: [y1] }, coordinate);
         },
       });

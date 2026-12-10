@@ -60,25 +60,23 @@ function createHighlight<T extends object>(
 
 const drawG2: AnnotationDraw<'highlight', 'g2'> = (annotations, context) => {
   const selections = selectHighlights(context.mapping.data, annotations);
+  if (!selections.length) return {};
   let labelSelections = selections;
   const results: AnnotationResult[] = [];
   switch (context.chartType) {
     case 'line':
     case 'area':
-      if (selections.length) applySeriesHighlights(selections, context);
+      applySeriesHighlights(selections, context);
       break;
     case 'bar':
     case 'column':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
       break;
     case 'scatter':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'point');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'point');
       break;
     case 'pie':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
       results.push(bindPieLabels(selections, context));
       labelSelections = selections.filter(({ annotation }) => !rankedLabels.has(annotation));
       break;
@@ -122,7 +120,16 @@ const drawSummary: AnnotationDraw<'highlight', 'summary'> = (annotations, contex
   cleanup: bindSummaryHighlights(context.container, context.content, annotations, context.defaults),
 });
 
-type Selection<T extends object> = ReturnType<typeof selectHighlights<T>>[number];
+type DataHighlight<T extends object> = Extract<
+  RendererAnnotation<T, 'g2' | 'g6'>,
+  { type: 'highlight' }
+>;
+
+type Selection<T extends object> = {
+  annotation: DataHighlight<T>;
+  rows: T[];
+  matches: (row: object) => boolean;
+};
 
 /** Preserve native paint and borders unless an annotation explicitly overrides them. */
 function applyNativeHighlights<T extends object>(
@@ -371,12 +378,12 @@ function createHighlightLabels<T extends object>(
 }
 
 /** Selection uses original fields and intentionally allows a selector to match a whole series. */
-function selectHighlights<T extends object>(
+export function selectHighlights<T extends object>(
   data: T[],
-  annotations: Extract<RendererAnnotation<T, 'g2'>, { type: 'highlight' }>[],
-) {
+  annotations: DataHighlight<T>[],
+): Selection<T>[] {
   const originals = new Set(data);
-  return annotations.map((annotation) => {
+  return annotations.flatMap((annotation) => {
     const targets = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
     if (!targets.length) throw new Error('Invalid annotation: highlight needs target data.');
     const selectors: ((row: object) => boolean)[] = [];
@@ -390,7 +397,7 @@ function selectHighlights<T extends object>(
       )
         throw new Error('Invalid annotation: highlight needs a nonempty original-field selector.');
       const entries = Object.entries(target);
-      if (entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
+      if (data.length && entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
         throw new Error('Invalid annotation: highlight contains an unknown field.');
       // Computed selections retain observation identity, including identical input rows.
       const exact = computedHighlights.has(annotation);
@@ -398,16 +405,19 @@ function selectHighlights<T extends object>(
         exact && originals.has(row as T)
           ? row === target
           : entries.every(([key, value]) => (row as Record<string, unknown>)[key] === value);
-      selectors.push(matchesRow);
       const matches = data.filter(matchesRow);
-      if (!matches.length) throw new Error('Invalid annotation: highlight matches no data.');
+      if (!matches.length) continue;
+      selectors.push(matchesRow);
       matches.forEach((row) => rows.add(row));
     }
-    return {
-      annotation,
-      rows: [...rows],
-      matches: (row: object) => selectors.some((matches) => matches(row)),
-    };
+    if (!rows.size) return [];
+    return [
+      {
+        annotation,
+        rows: [...rows],
+        matches: (row: object) => selectors.some((matches) => matches(row)),
+      },
+    ];
   });
 }
 
