@@ -195,7 +195,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 `event` 默认 `axis: "x"`。折线图和面积图仅指定事件轴字段时，自动标出可见系列的交点，同坐标只标一次。落在两个类别之间的交点不显示交点标签。完整坐标或唯一观测选择器仍只绘制参考线。`event` 不检测变化点。
 
-thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值，可用 `rangeX: [from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
+thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值，可用 `span: [from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
 
 rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同类型，数值有限且有序，字符串对应分类或时间。rangeInside/rangeOutside 则按数值选中观测并绘制参考背景。
 

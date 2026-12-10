@@ -130,12 +130,13 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 ## Thresholds and intervals
 
-`thresholdX/thresholdY` draw reference lines only. Set `rangeX: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
+`thresholdX/thresholdY` draw reference lines only. Set `span: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 
 `rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
 
 ```json
 [
+  { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
   { "type": "thresholdHighlight", "threshold": 40, "direction": "below", "inclusive": true },
   { "type": "rangeX", "range": [2, 4] }
 ]

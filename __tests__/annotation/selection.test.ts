@@ -145,23 +145,18 @@ describe('highlight selection semantics', () => {
       mapping: { x: 'time' as const, y: 'value' as const, data, series: 'group' as const },
       defaults,
     };
-    expect(resolve([{ type: 'thresholdY', threshold: 20, rangeX: [1, 3] }], context)).toMatchObject(
-      [
-        {
-          type: 'path',
-          data: [
-            { time: 1, value: 20 },
-            { time: 3, value: 20 },
-          ],
-        },
-      ],
-    );
-    for (const rangeX of [[3, 1], [1, Infinity], ['A', 1], [1], null])
+    expect(resolve([{ type: 'thresholdY', threshold: 20, span: [1, 3] }], context)).toMatchObject([
+      {
+        type: 'path',
+        data: [
+          { time: 1, value: 20 },
+          { time: 3, value: 20 },
+        ],
+      },
+    ]);
+    for (const span of [[3, 1], [1, Infinity], ['A', 1], [1], null])
       expect(() =>
-        resolve(
-          [{ type: 'thresholdY', threshold: 20, rangeX: rangeX as [number, number] }],
-          context,
-        ),
+        resolve([{ type: 'thresholdY', threshold: 20, span: span as [number, number] }], context),
       ).toThrow('Invalid annotation');
   });
 

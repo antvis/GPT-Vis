@@ -20,7 +20,7 @@ type Region = {
   fillOpacity: number;
   visible?: () => boolean;
   positions?: (
-    context: Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>,
+    context: Pick<G2AnnotationContext<object>, 'axisValue' | 'sampleLine'>,
     coordinate: Parameters<G2AnnotationContext<object>['position']>[1],
   ) => Point[][];
 };

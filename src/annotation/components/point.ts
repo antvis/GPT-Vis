@@ -7,7 +7,7 @@ import { createPointPulse } from '../utils';
 
 type PointContext = Pick<
   G2AnnotationContext<object>,
-  'library' | 'axisValue' | 'tryAxisValue' | 'axisInvert' | 'getScene' | 'getSeriesGeometry'
+  'tryAxisValue' | 'axisInvert' | 'getSeriesGeometry' | 'sampleLine'
 >;
 
 type ResolvedPoint = { position: Point; label?: string };

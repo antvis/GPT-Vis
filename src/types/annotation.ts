@@ -213,8 +213,8 @@ interface AnnotationDefinitions<T extends object> {
   thresholdY: {
     g2: AnnotationOptions<LineStyle> & {
       threshold: number;
-      /** Limit the line to these two X positions, inclusive. */
-      rangeX?: AxisRangeOptions['range'];
+      /** X-axis endpoints of the line. Omit to span the plot. */
+      span?: AxisRangeOptions['range'];
     };
   };
   target: {

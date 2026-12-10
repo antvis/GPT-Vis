@@ -125,6 +125,26 @@ function setup(
   };
 }
 
+function layoutLabel(attributes: Record<string, unknown>) {
+  return {
+    style: { x: 50, y: 50 },
+    children: [],
+    getRenderBounds() {
+      const { x, y } = this.style;
+      return { min: [x - 15, y - 10], max: [x + 15, y] };
+    },
+    getBounds() {
+      return this.getRenderBounds();
+    },
+    getAttribute: (name: string) => ({ annotationGap: 4, ...attributes })[name],
+    attr(values: Record<string, unknown>) {
+      Object.assign(this.style, values);
+    },
+    getElementById: (id: string) =>
+      id === 'background' ? { getLocalBounds: () => ({ min: [-15, -10], max: [15, 0] }) } : null,
+  };
+}
+
 describe('G2 native annotation adapter', () => {
   it.each([false, true])(
     'projects a marker only to the requested axes (transpose=%s)',
@@ -212,6 +232,37 @@ describe('G2 native annotation adapter', () => {
     expect(render([0, 1, 2])[1]).toEqual(intersections);
   });
 
+  it('places an event intersection on the native step instead of interpolating between observations', () => {
+    const data = [
+      { x: 0, y: 1 },
+      { x: 10, y: 9 },
+    ];
+    const { chart, draw, marks } = setup(data, { shape: 'hv' });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'event', data: { x: 5 } }],
+    });
+
+    const [, intersections] = draw(
+      data,
+      [
+        [
+          [0, 90],
+          [100, 10],
+        ],
+      ],
+      undefined,
+      [[0, 1]],
+    );
+    expect(intersections.map(center)).toEqual([[50, 90]]);
+    const marker = marks()[1];
+    expect(marker.data.map((datum: object) => marker.labels[0].text(datum))).toEqual(['1']);
+  });
+
   it('draws bounded thresholds between X category centers without changing the default span', () => {
     const { chart, draw } = setup([], { band: true });
     bindAnnotations({
@@ -221,7 +272,7 @@ describe('G2 native annotation adapter', () => {
       themeObject: theme,
       mapping: { x: 'x', y: 'y', data: [] as Row[] },
       annotations: [
-        { type: 'thresholdY', threshold: 8, rangeX: ['A', 'B'] },
+        { type: 'thresholdY', threshold: 8, span: ['A', 'B'] },
         { type: 'thresholdY', threshold: 5 },
       ],
     });
@@ -824,56 +875,83 @@ describe('G2 native annotation adapter', () => {
     },
   );
 
-  it.each([NaN, Infinity])('lays out labels across missing line values (%s)', (missing) => {
+  it('places reference-only labels without scanning scene elements', () => {
     const { chart, draw, coordinate } = setup([], { view: true });
+    const data: Row[] = [];
     bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
       chart,
       annotations: [{ type: 'path', data: { y: 5 }, label: 'Threshold' }],
-      mapping: { x: 'x', y: 'y', data: [] as Row[] },
+      mapping: { x: 'x', y: 'y', data },
       themeObject: theme,
     });
     draw();
-    const connector = { style: { lineWidth: 1 }, setAttribute: vi.fn() };
-    const background = { getLocalBounds: () => ({ min: [-15, -10], max: [15, 0] }) };
-    const label = {
-      style: { x: 50, y: 50 } as Record<string, unknown>,
-      children: [],
-      getRenderBounds() {
-        const x = Number(this.style.x),
-          y = Number(this.style.y);
-        return { min: [x - 15, y - 10], max: [x + 15, y] };
-      },
-      getBounds() {
-        return this.getRenderBounds();
-      },
-      getAttribute: (name: string) => ({ annotationLabel: 'path', annotationGap: 4 })[name],
-      attr(values: Record<string, unknown>) {
-        Object.assign(this.style, values);
-      },
-      getElementById: (id: string) => (id === 'connector' ? connector : background),
-    };
-    const points: Point[] = [
-      [0, 60],
-      [20, 40],
-      [40, missing],
-      [60, 60],
-      [100, 40],
-    ];
-    const element = {
-      nodeName: 'path',
-      __data__: { points },
-      getAttribute: () => undefined,
-    };
-    const update = (chart.options() as Options).labelTransform[0].type();
-    update([label], {
+    const label = layoutLabel({
+      annotationLabel: 'path',
+      annotationPath: [
+        [0, 50],
+        [100, 50],
+      ],
+    });
+    const querySelectorAll = vi.fn(() => []);
+    (chart.options() as Options).labelTransform[0].type()([label], {
       coordinate,
       layout: { width: 100, height: 100 },
-      canvas: { document: { querySelectorAll: () => [element] } },
+      canvas: { document: { querySelectorAll } },
     });
-    expect(Number.isFinite(label.style.x)).toBe(true);
-    expect(Number.isFinite(label.style.y)).toBe(true);
+    expect(label.style).toMatchObject({ x: 81, y: 46, connector: false });
+    expect(querySelectorAll).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    {
+      path: [
+        ['M', 0, 65],
+        ['L', 50, 65],
+        ['L', 50, 15],
+        ['L', 100, 15],
+      ],
+      gap: false,
+    },
+    {
+      path: [
+        ['M', 0, 45],
+        ['L', 20, 45],
+        ['M', 80, 45],
+        ['L', 100, 45],
+      ],
+      gap: true,
+    },
+  ])('places attached labels against the rendered line (gap=$gap)', ({ path, gap }) => {
+    const data: Row[] = [];
+    const { chart, draw, coordinate } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      annotations: [{ type: 'point', data: { x: 5, y: 5 }, label: 'Observation' }],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    draw();
+    const label = layoutLabel({ annotationLabel: 'point' });
+    const line = {
+      markType: 'line',
+      parsedStyle: { d: { absolutePath: path } },
+      getAttribute: () => undefined,
+    };
+    (chart.options() as Options).labelTransform[0].type()([label], {
+      coordinate,
+      layout: { width: 100, height: 100 },
+      canvas: { document: { querySelectorAll: () => [line] } },
+    });
+    if (gap) {
+      expect(label.style).toMatchObject({ x: 50, y: 50 });
+    } else {
+      const { min, max } = label.getBounds();
+      expect(max[0] < 50 || min[0] > 50 || max[1] < 15 || min[1] > 65).toBe(true);
+    }
   });
 
   it('anchors a computed highlight label to one of two identical observations', () => {

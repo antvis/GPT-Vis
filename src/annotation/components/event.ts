@@ -3,16 +3,14 @@ import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { annotationField, axisPosition, finiteValue, formatNumber, selectRows } from '../utils';
-import { linePaths } from './line-path';
 import { path } from './path';
 import { point } from './point';
 
 export const event: AnnotationComponent<'event'> = {
-  g2: (annotations, { chartType, mapping, sourceMarks }) =>
+  g2: (annotations, { chartType, mapping }) =>
     annotations.flatMap((annotation) => {
       const axis = annotation.axis ?? 'x';
       const field = annotationField(mapping, axis);
-      const line = sourceMarks?.find((mark) => mark.type === 'line');
       const targets = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
       if (!targets.length) throw new Error('Invalid annotation: event needs target data.');
       const seen = new Set<unknown>();
@@ -49,7 +47,7 @@ export const event: AnnotationComponent<'event'> = {
               if (at === undefined) return [];
               const paths = context
                 .getSeriesGeometry()
-                .flatMap(({ points }) => linePaths(points, context, coordinate, line?.style));
+                .flatMap(({ points }) => context.sampleLine(points, coordinate));
               return intersections(
                 paths.map((points) => points.map((p) => coordinate.invert(p) as Point)),
                 index,

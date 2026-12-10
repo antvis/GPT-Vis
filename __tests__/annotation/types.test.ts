@@ -277,6 +277,9 @@ it('accepts highlight semantics with renderer-specific fields and keeps coordina
       { type: 'topN', n: 3 },
       { type: 'bottomN', n: 1 },
       { type: 'thresholdHighlight', threshold: 80, direction: 'above' },
+      { type: 'thresholdY', threshold: 16, span: [1, 2] },
+      // @ts-expect-error Bounded threshold lines use span, not rangeX.
+      { type: 'thresholdY', threshold: 16, rangeX: [1, 2] },
       { type: 'rangeOutside', range: [20, 80] },
       { type: 'peak' },
       { type: 'valley', data: { time: 1 } },

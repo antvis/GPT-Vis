@@ -3,7 +3,6 @@ import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { axisPosition, finiteValue, formatNumber, selectRows } from '../utils';
-import { linePaths } from './line-path';
 import { path } from './path';
 import { point } from './point';
 
@@ -252,23 +251,22 @@ export const crossing: AnnotationComponent<'crossing'> = {
 type Sample = { x: string | number; y: number | null };
 type Compared = Sample & { other: number | null; difference: number | null };
 type Direction = 'up' | 'down';
-type GeometryContext = Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>;
+type GeometryContext = Pick<G2AnnotationContext<object>, 'axisValue' | 'sampleLine'>;
 type Coordinate = Parameters<G2AnnotationContext<object>['position']>[1];
 
-/** G2 owns the curve construction; crossing only reads and flattens its detached path. */
+/** Project native line samples back to the comparison coordinates. */
 function sampleCurve(
   type: string,
   samples: Sample[],
   context: GeometryContext,
   coordinate: Coordinate,
 ): Sample[] {
-  const paths = linePaths(
+  const paths = context.sampleLine(
     samples.map(({ x, y }) =>
       y === null
         ? [NaN, NaN]
         : (coordinate.map([context.axisValue('x', x), context.axisValue('y', y)]) as Point),
     ),
-    context,
     coordinate,
     { shape: type },
   );

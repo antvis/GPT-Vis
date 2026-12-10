@@ -130,12 +130,13 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="thresholds-and-intervals">阈值与区间</h2>
 
-`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `rangeX: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
+`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `span: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
 `rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
 
 ```json
 [
+  { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
   { "type": "thresholdHighlight", "threshold": 40, "direction": "below", "inclusive": true },
   { "type": "rangeX", "range": [2, 4] }
 ]
