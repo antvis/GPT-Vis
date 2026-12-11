@@ -8,7 +8,7 @@ export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
     const field = mapping.value ?? mapping.y;
     return annotations.flatMap((annotation) =>
       selectOutliers(
-        selectRows(mapping.data, annotation.data),
+        selectRows(mapping, annotation.data),
         field,
         annotation.factor,
         mapping.series,

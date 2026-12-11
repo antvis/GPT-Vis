@@ -6,7 +6,7 @@ import { highlight } from './highlight';
 export const topN: AnnotationComponent<'topN', 'g2' | 'table'> = {
   g2: (annotations, { mapping }) =>
     annotations.flatMap((annotation) => {
-      const rows = selectRows(mapping.data, annotation.data);
+      const rows = selectRows(mapping, annotation.data);
       const field = mapping.value ?? mapping.y;
       return selectRank(rows, field, annotation.n, true).flatMap((row, index) => {
         const highlights = highlight.create({

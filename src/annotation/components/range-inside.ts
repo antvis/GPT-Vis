@@ -10,7 +10,7 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
   g2: (annotations, context) =>
     annotations.flatMap((annotation) => {
       const { mapping } = context;
-      const rows = selectRows(mapping.data, annotation.data);
+      const rows = selectRows(mapping, annotation.data);
       const field = mapping.value ?? mapping.y;
       const { reference, getBounds } = range.createReference(annotation, context, rows);
       return [
