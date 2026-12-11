@@ -3,7 +3,7 @@ import { sameAnchor, type Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 
-type PointContext = Pick<
+type PointGeometryContext = Pick<
   G2AnnotationContext<object>,
   'axisValue' | 'tryAxisValue' | 'axisInvert' | 'getSeriesGeometry' | 'sampleLine'
 >;
@@ -29,7 +29,7 @@ type PointPreset = {
   halo?: boolean;
   visible?: () => boolean;
   resolve?: (
-    context: PointContext,
+    context: PointGeometryContext,
     coordinate: Parameters<G2AnnotationContext<object>['position']>[1],
   ) => ResolvedPoint[];
 };
@@ -57,9 +57,9 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
       const size = annotation.style?.size ?? defaults.size;
       const stroke = annotation.style?.stroke ?? defaults.stroke;
       const shape = preset?.shape ?? defaults.shape;
-      const paint = defaults.pointPaint(shape);
+      const { colorChannel, outline: defaultOutline } = defaults.getAnnotationPointStyle(shape);
       const fill = annotation.style?.fill;
-      const outline = preset?.outline ?? annotation.style?.stroke ?? paint.outline;
+      const outline = preset?.outline ?? annotation.style?.stroke ?? defaultOutline;
       const radius = size * (preset?.halo === false ? 1 : defaults.pulse.endScale);
       const data = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
       const positionsOf = (coordinate: Parameters<typeof context.position>[1]) =>
@@ -99,7 +99,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           size,
           radius,
           color: stroke,
-          colorChannel: paint.colorChannel,
+          colorChannel,
           sourceColor: useSourceGeometry ? () => context.color(data[0]) : undefined,
           fill,
           outline,
@@ -128,7 +128,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           shape,
           stroke: outline ?? stroke,
           lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.point,
-          fill: fill ?? (line && paint.colorChannel === 'fill' ? stroke : 'transparent'),
+          fill: fill ?? (line && colorChannel === 'fill' ? stroke : 'transparent'),
           fillOpacity: preset?.fillOpacity ?? (line ? 1 : undefined),
         },
         geometry: (native) => (_index, scale, value, coordinate) => {

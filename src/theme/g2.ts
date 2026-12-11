@@ -32,7 +32,7 @@ function getPointStyleRules(
         ...point,
       };
     },
-    annotationPaint(shape: string) {
+    getAnnotationPointStyle(shape: string) {
       const channel = colorChannel(shape);
       return {
         colorChannel: channel,

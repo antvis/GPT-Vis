@@ -13,11 +13,10 @@ import type { ChartType } from '../../types';
 import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
 import { drawLabelColors } from '../label';
-import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../layout';
+import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
-import { selectUniqueAnchor } from '../utils';
-import { createPointEffects, type G2PointEffect } from './g2-point';
+import { createPointPulse, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type View = NonNullable<G2Context['views']>[number];
@@ -34,7 +33,6 @@ type MarkAnnotation<T extends object> =
 const defaultMarkLayers: Partial<Record<MarkAnnotation<object>['type'], keyof typeof markLayers>> =
   {
     range: 'region',
-    path: 'reference',
     text: 'text',
   };
 export type MarkElement = Shape & {
@@ -88,6 +86,19 @@ export interface G2AnnotationContext<T extends object> {
   ): Point[][];
 }
 
+type PointEffect = {
+  size: number;
+  radius: number;
+  color: string;
+  sourceColor?: () => string;
+  colorChannel: 'fill' | 'stroke';
+  fill?: string;
+  outline?: string;
+  dimOpacity?: number;
+  pulse?: boolean;
+  halo: boolean;
+};
+
 interface G2MarkDefinition {
   nativeType: keyof ReturnType<typeof getThemeObject>['theme'];
   geometry(native: SingleMark): SingleMark;
@@ -99,7 +110,7 @@ interface G2MarkDefinition {
   label?: Record<string, unknown> | false;
   labelGap?: number;
   layer?: keyof typeof markLayers;
-  point?: G2PointEffect;
+  point?: PointEffect;
   clip?: boolean;
   /** Resolve annotation-only data after source scales and geometry are available. */
   data?: (coordinate: View['coordinate']) => object[];
@@ -309,12 +320,7 @@ export function bindAnnotations<T extends object>(
   /** Components describe each mark; the runtime binds native geometry and display layers. */
   function createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions {
     const { nativeType, style, point } = definition;
-    const effects = point
-      ? (pointEffects ??= createPointEffects(
-          context,
-          chartType === 'line' ? lineLayers.halo : undefined,
-        ))
-      : undefined;
+    const effects = point ? (pointEffects ??= createPointEffects(context)) : undefined;
     const layer =
       definition.layer ?? defaultMarkLayers[annotation.type] ?? (point ? 'point' : 'base');
     const native = library[`mark.${nativeType}`] as MarkComponent;
@@ -572,6 +578,203 @@ export function bindAnnotations<T extends object>(
   };
   chart.on('beforedestroy', cleanup);
   return cleanup;
+}
+
+type RenderedPoint = Omit<PointEffect, 'sourceColor'> & { anchor: Point; owner: symbol };
+type NativePoint = { anchor: Point; element: MarkElement };
+
+// Native curved paths round screen coordinates to thousandths of a pixel.
+const lineMatchTolerance = 0.002;
+const matchesLinePoint = (a: Point, b: Point) => sameAnchor(a, b, lineMatchTolerance);
+
+function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
+  const line = context.chartType === 'line';
+  const owner = Symbol('point');
+  const focused = new Map<PointEffect, { anchors: Point[]; dim: number }>();
+  let coordinate: View['coordinate'];
+  let pulse: ReturnType<typeof createPointPulse> | undefined;
+  let haloLayer: NonNullable<MarkElement['parentNode']> | undefined;
+  let disposed = false;
+
+  function bindSourcePoints() {
+    if (!line) return;
+    const { x, y } = context.mapping;
+    for (const mark of context.sourceMarks) {
+      if (mark.type !== 'point') continue;
+      const opacity = mark.style?.opacity;
+      mark.style = {
+        ...mark.style,
+        opacity: (...args: [T, ...unknown[]]) => {
+          const base = (typeof opacity === 'function' ? opacity(...args) : opacity) ?? 1;
+          if (!focused.size) return base;
+          const row = args[0];
+          const px = context.tryAxisValue('x', row[x]);
+          const py = context.tryAxisValue('y', row[y]);
+          if (px === undefined || py === undefined) return base;
+          const anchor = coordinate.map([px, py]) as Point;
+          let dim = 1;
+          let selected = false;
+          for (const [effect, focus] of focused) {
+            if (focus.anchors.some((point) => matchesLinePoint(point, anchor))) {
+              if (effect.colorChannel === 'stroke') return 0;
+              selected = true;
+            }
+            dim = Math.min(dim, focus.dim);
+          }
+          return selected ? base : Number(base) * dim;
+        },
+      };
+    }
+  }
+
+  function trackGeometry(effect: PointEffect, points: number[][][], current: View['coordinate']) {
+    if (!line) return;
+    coordinate = current;
+    const anchors = points
+      .map(pointCenter)
+      .filter((point) =>
+        current.invert(point).every((value) => value >= -1e-6 && value <= 1 + 1e-6),
+      );
+    if (anchors.length) {
+      focused.set(effect, {
+        anchors,
+        dim: effect.dimOpacity ?? context.defaults.highlight.dimOpacity,
+      });
+    } else {
+      focused.delete(effect);
+    }
+  }
+
+  function decorate(element: Shape, points: number[][], effect: PointEffect) {
+    const anchor = pointCenter(points);
+    const { radius } = effect;
+    element.setAttribute('annotationBounds', {
+      x: anchor[0] - radius,
+      y: anchor[1] - radius,
+      width: radius * 2,
+      height: radius * 2,
+    });
+    const { sourceColor, ...paint } = effect;
+    const color = sourceColor
+      ? (paint.fill ?? sourceColor())
+      : (solidColor(paint.fill) ?? paint.color);
+    element.setAttribute('annotationPoint', { ...paint, anchor, color, owner });
+  }
+
+  function update() {
+    if (disposed) return;
+    const scene = context.getScene();
+    // G2 copies attributes onto retained shapes and keeps exit shapes mounted during transitions.
+    const elements = (scene.querySelectorAll('.element') as MarkElement[]).filter(
+      (element) => !element.__removed__,
+    );
+    const points = elements.flatMap((element) => {
+      const paint = element.getAttribute('annotationPoint') as RenderedPoint | undefined;
+      return paint?.owner === owner ? [{ element, paint }] : [];
+    });
+    pulse?.clear();
+    if (!points.length) return;
+    const native = elements.flatMap((element) => {
+      if (element.markType !== 'point' || !element.isVisible()) return [];
+      const { halfExtents } = element.getLocalBounds();
+      if (!halfExtents[0] && !halfExtents[1]) return [];
+      return [{ anchor: pointCenter(element.__data__.points), element }];
+    });
+    const series = line ? context.getSeriesGeometry() : [];
+    for (const { element, paint } of points) {
+      const { anchor, size, color, pulse: animated, halo } = paint;
+      const { fill, stroke } = resolvePointColors(context, element, paint, native, series);
+      element.setAttribute('fill', fill);
+      element.setAttribute('stroke', stroke);
+      if (!halo) continue;
+      const plot = line ? element.parentNode?.parentNode : undefined;
+      if (plot && haloLayer?.parentNode !== plot) {
+        haloLayer?.destroy();
+        haloLayer = scene.createElement('g', {
+          style: { pointerEvents: 'none', zIndex: lineLayers.halo },
+        });
+        plot.appendChild(haloLayer);
+      }
+      pulse ??= createPointPulse(scene, context.defaults.pulse, update);
+      pulse.add(haloLayer ?? element.parentNode!, anchor, size, color, animated);
+    }
+  }
+
+  return {
+    bindSourcePoints,
+    trackGeometry,
+    decorate,
+    update,
+    destroy() {
+      disposed = true;
+      pulse?.destroy();
+      haloLayer?.destroy();
+      focused.clear();
+    },
+  };
+}
+
+function resolvePointColors<T extends object>(
+  context: G2AnnotationContext<T>,
+  element: MarkElement,
+  { anchor, color, fill, outline, colorChannel }: RenderedPoint,
+  native: NativePoint[],
+  series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
+) {
+  if (context.chartType !== 'line') {
+    const covered = fill === undefined && native.some((point) => sameAnchor(point.anchor, anchor));
+    return {
+      fill: fill ?? (covered ? 'transparent' : color),
+      stroke: covered ? 'transparent' : (outline ?? context.defaults.pointStroke),
+    };
+  }
+  const sourceColor = () =>
+    matchSourceColor(context, element, anchor, native, series, colorChannel) ?? color;
+  return colorChannel === 'stroke'
+    ? { fill: fill ?? 'transparent', stroke: outline ?? sourceColor() }
+    : { fill: fill ?? sourceColor(), stroke: outline ?? context.defaults.pointStroke };
+}
+
+function matchSourceColor<T extends object>(
+  context: G2AnnotationContext<T>,
+  target: MarkElement,
+  anchor: Point,
+  native: NativePoint[],
+  series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
+  channel: PointEffect['colorChannel'],
+) {
+  const selector = target.__data__.data as Partial<T> | undefined;
+  const scoped =
+    selector && context.mapping.series && Object.hasOwn(selector, context.mapping.series);
+  const hits = native.filter((point) => matchesLinePoint(point.anchor, anchor));
+  const match =
+    hits.findLast(({ element }) => {
+      const row = element.__data__.data as Record<string, unknown> | undefined;
+      return selector && Object.entries(selector).every(([key, value]) => row?.[key] === value);
+    }) ?? (scoped ? undefined : hits.at(-1));
+  if (match) {
+    const { element } = match;
+    const color =
+      solidColor(element.getAttribute(channel)) ??
+      (channel === 'fill' ? solidColor(element.getAttribute('stroke')) : undefined);
+    if (color) return color;
+  }
+  // Larger charts omit native point marks; keep the series color at an observed anchor.
+  if (scoped) return context.color(selector);
+  return series.findLast(({ points }) => points.some((point) => matchesLinePoint(point, anchor)))
+    ?.color;
+}
+
+function pointCenter(points: number[][]): Point {
+  const first = points[0];
+  const last = points.at(-1)!;
+  return [(first[0] + last[0]) / 2, (first[1] + last[1]) / 2];
+}
+
+function solidColor(paint: unknown) {
+  return typeof paint === 'string' && paint !== 'none' && paint !== 'transparent'
+    ? paint
+    : undefined;
 }
 
 type LabelObstacles = { boxes: Box[]; segments: Segment[] };
