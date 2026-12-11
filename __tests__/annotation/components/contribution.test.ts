@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { contribution } from '../../../src/annotation/components/contribution';
 import { labelConnectors } from '../../../src/annotation/label';
 import type { Point } from '../../../src/annotation/layout';
 import { prepareAnnotations } from '../../../src/annotation/registry';
@@ -62,4 +63,14 @@ describe('contribution connector composition', () => {
     expect(full.paths.flat(2).every(Number.isFinite)).toBe(true);
     expect(layout([0], [])).toBeUndefined();
   });
+});
+
+it('uses the full input total and counts overlapping selected rows only once', () => {
+  expect(
+    contribution.g2([{ type: 'contribution', data: [{ id: 0 }, { id: 2 }, { value: 10 }] }], {
+      chartType: 'line',
+      mapping: { x: 'id', y: 'value', data },
+      defaults: getAnnotationStyle(getThemeObject('line')),
+    }),
+  ).toMatchObject([{ data: [data[0], data[1], data[2]], label: 'Selected 3 items: 40%' }]);
 });
