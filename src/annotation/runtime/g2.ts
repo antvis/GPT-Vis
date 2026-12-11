@@ -16,6 +16,7 @@ import { drawLabelColors } from '../label';
 import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
+import { extendSourceScales } from '../scale';
 import { createPointPulse, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
@@ -477,6 +478,7 @@ export function bindAnnotations<T extends object>(
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
+  extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
 

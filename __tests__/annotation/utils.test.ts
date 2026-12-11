@@ -58,20 +58,16 @@ describe('selectRank', () => {
 });
 
 describe('selectRange', () => {
-  it('includes both endpoints inside and excludes them outside', () => {
-    const data = [10, 20, 30, 40, 50].map((value) => ({ value }));
-    expect(selectRange(data, 'value', [20, 40], false)).toEqual(data.slice(1, 4));
-    expect(selectRange(data, 'value', [20, 40], true)).toEqual([data[0], data[4]]);
-    expect(selectRange(data, 'value', [40, 40], false)).toEqual([data[3]]);
-  });
-
-  it.each([
-    [40, 20],
-    [20, Infinity],
-  ] as const)('rejects bounds %s to %s', (low, high) => {
-    expect(() => selectRange([{ value: 30 }], 'value', [low, high], false)).toThrow(
-      'ordered bounds',
-    );
+  it('uses the bounds for each row and skips rows without bounds', () => {
+    const data = [{ value: 20 }, { value: 20 }, { value: 20 }];
+    const bounds = new Map<(typeof data)[number], [number, number]>([
+      [data[0], [20, 40]],
+      [data[1], [21, 40]],
+    ]);
+    const inside = (value: number, [low, high]: [number, number]) => value >= low && value <= high;
+    const selected = selectRange(data, 'value', (row) => bounds.get(row), inside);
+    expect(selected).toHaveLength(1);
+    expect(selected[0]).toBe(data[0]);
   });
 });
 

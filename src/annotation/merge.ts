@@ -36,6 +36,7 @@ export function mergeResults(results: AnnotationResult[]): AnnotationResult {
   const cleanups = results.flatMap(({ cleanup }) => (cleanup ? [cleanup] : []));
   return {
     marks: results.flatMap(({ marks }) => marks ?? []),
+    scaleExtents: results.flatMap(({ scaleExtents }) => scaleExtents ?? []),
     update: updates.length ? () => updates.forEach((update) => update()) : undefined,
     cleanup: cleanups.length ? () => cleanups.forEach((cleanup) => cleanup()) : undefined,
   };

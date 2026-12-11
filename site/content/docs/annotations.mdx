@@ -134,6 +134,8 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 `rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
 
+On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of `[lower, upper]` or a dynamic `range` of `[[x, lower, upper], ...]`. Fixed bounds draw two reference lines. Dynamic bounds draw a band that breaks at missing or invalid pairs. Only drawable band segments contribute bounds to the Y-axis domain. A row with valid bounds can still be selected even if it has no adjacent row to form a band. Selected observations are marked, and `style.dimOpacity` controls the dimming of unselected points, not the source lines. Other charts and tables use fixed `range` bounds.
+
 ```json
 [
   { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
@@ -229,6 +231,20 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
+
+```json
+{
+  "type": "range",
+  "range": [
+    ["Mon", 876, 1068],
+    ["Tue", 890, 1090]
+  ]
+}
+```
+
+The first item of each sample is the original `time` value, not the row index. It matches exactly, without converting strings to numbers or dates. Do not repeat an X value within one annotation. Entries with no matching source row are ignored. Optional `data` selects source rows without changing their order. If series use different bounds at the same X, create one annotation per series with `data: { group: ... }`. A band segment needs at least two distinct X positions to draw or affect the Y-axis domain. Set `label` once to label the whole band. Use `rangeInside` or `rangeOutside` when you also need matching points marked.
 
 For positions, complete axis fields specify independent coordinates; other selectors must identify a unique row. Network anchors use original node fields such as `name`; edge highlights can select original `source` and `target` fields. `connector.orientation` is `"horizontal"` or `"vertical"` for dimension/bracket; it controls the comparison span.
 

@@ -60,10 +60,23 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
-type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> & {
-  /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
-  data: { [K in keyof T]?: [T[K], T[K]] };
+/** @internal The ordered numeric pair shared by range configuration and selection. */
+export type NumericBounds = [lower: number, upper: number];
+
+type BandOptions = {
+  /** Line charts: each sample gives the original X value and its ordered Y bounds. */
+  range: [x: string | number, ...NumericBounds][];
 };
+
+type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
+  (
+    | {
+        /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
+        data: { [K in keyof T]?: [T[K], T[K]] };
+        range?: never;
+      }
+    | (BandOptions & { data?: Selection<T> })
+  );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
   /** Two anchors to connect or compare; labels and computed results come from the caller. */
@@ -116,9 +129,14 @@ type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
   range: [number, number] | [string, string];
 };
 
-type RangeHighlightOptions = AnnotationOptions<HighlightStyle> & {
+type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */
-  range: [number, number];
+  range: NumericBounds;
+};
+
+type RangeHighlightDefinition<T extends object> = {
+  g2: SelectionOptions<T> & (FixedRangeBounds | BandOptions);
+  table: AnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
 };
 
 type OutlierOptions = AnnotationOptions<HighlightStyle> & {
@@ -190,8 +208,8 @@ interface AnnotationDefinitions<T extends object> {
   topN: CalculationDefinition<T, RankOptions>;
   bottomN: CalculationDefinition<T, RankOptions>;
   thresholdHighlight: CalculationDefinition<T, ThresholdOptions>;
-  rangeInside: CalculationDefinition<T, RangeHighlightOptions>;
-  rangeOutside: CalculationDefinition<T, RangeHighlightOptions>;
+  rangeInside: RangeHighlightDefinition<T>;
+  rangeOutside: RangeHighlightDefinition<T>;
   outlier: CalculationDefinition<T, OutlierOptions>;
   contribution: {
     /** Selected values are summed and divided by the total of all input observations. */

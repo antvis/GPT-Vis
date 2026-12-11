@@ -44,6 +44,7 @@ import type {
   SummaryContext,
   TableContext,
 } from './runtime';
+import type { AxisExtent } from './scale';
 
 interface AnnotationContexts<T extends object> {
   g2: G2AnnotationContext<T>;
@@ -72,7 +73,12 @@ export type RendererAnnotation<
 > = [C] extends [undefined]
   ? RendererAnnotationOptions<T, R>
   : Extract<
-      RendererAnnotationOptions<T, R>,
+      Extract<C, (typeof range.bandCharts)[number]> extends never
+        ? Exclude<
+            RendererAnnotationOptions<T, R>,
+            { type: 'range' | 'rangeInside' | 'rangeOutside'; range: unknown[][] }
+          >
+        : RendererAnnotationOptions<T, R>,
       { type: SupportedAnnotationType<Exclude<C, undefined>> }
     >;
 
@@ -93,6 +99,7 @@ interface AnnotationSources<T extends object> {
 
 export interface AnnotationResult {
   marks?: MarkOptions[];
+  scaleExtents?: AxisExtent[];
   update?: () => void;
   cleanup?: () => void;
 }

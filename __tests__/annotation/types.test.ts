@@ -356,6 +356,19 @@ it('derives chart capabilities from registration while preserving renderer-speci
   void [linePeak, areaValley, rankedPie, rankedTable, tableMappingOnPie];
 });
 
+it('exposes all three dynamic range annotations only to line charts', () => {
+  type DynamicRange<C extends { annotations?: unknown[] }> = Extract<
+    NonNullable<C['annotations']>[number],
+    { range: unknown[][] }
+  >;
+  expectTypeOf<DynamicRange<LineConfig>['type']>().toEqualTypeOf<
+    'range' | 'rangeInside' | 'rangeOutside'
+  >();
+  expectTypeOf<
+    DynamicRange<AreaConfig | BarConfig | ColumnConfig | ScatterConfig | TableConfig>
+  >().toBeNever();
+});
+
 it('keeps analysis rules outside data and removes implementation and external-result options', () => {
   type Row = { category: string; value: number };
   type Rank = Extract<Annotation<Row>, { type: 'topN' }>;
