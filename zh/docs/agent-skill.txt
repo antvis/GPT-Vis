@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a6ac086e65330e6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"s5JaPPSsVtpXp4wDKPf1v"}
+0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ketndwOiXRMagJz_1JEN6"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -41,9 +41,9 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 25:"static/chunks/6664-07269d8017539059.js"
 26:"static/chunks/5909-24fc44fd6e1d1965.js"
 27:"static/chunks/1639-4132ab974ef60aba.js"
-28:"static/chunks/6128-050856e12f3ef98c.js"
+28:"static/chunks/6128-3c8c7030f2eaab06.js"
 29:"static/chunks/2625-4c40e79a2f9c439b.js"
-2a:"static/chunks/8381-76753adbea4c2e9f.js"
+2a:"static/chunks/8381-045d7daf69b9a6df.js"
 2b:"static/chunks/8946-b7781a60e88d2c61.js"
 2c:"static/chunks/1964-f0693872d23e20b8.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-97d29346a4671317.js"
@@ -425,7 +425,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过 [28 种分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T5100,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+37:T55f0,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
 
 [查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -542,7 +542,7 @@ const annotations: Annotation<Row>[] = [
 <h2 id="selection-ranking-and-peaks">极值、排名与峰谷</h2>
 
 - `maxX/minX` 要求 X 为数值或 ISO 日期，不能使用任意分类名称。`maxY/minY` 比较有限数值。并列极值全部选中。
-- `first/last` 使用筛选后的输入顺序，不按坐标或选择器数组排序。多系列时取整体候选的首尾。
+- `first/last` 使用输入顺序，不按坐标或选择器数组排序。省略 `data` 时，`last` 跳过空值和非有限数值，标出每个可见系列最后一个有效观测；没有系列字段时只标一个点。分组图的默认标签包含系列名。指定 `data` 时仍按输入顺序取最后一条匹配记录。
 - `topN/bottomN` 的 `n` 必须为正整数，最多选择 N 项，同值保留输入顺序。多系列整体排名；需要单系列排名时先用 `data` 限定。默认逐项显示名次，饼图显示在扇区内部。
 - `peak/valley` 只用于有序折线／面积序列。`minProminence` 默认 0，单位为原始数值；`minDistance` 默认 1，单位为观测位置，不是时间或像素。按系列原值分别检测，不检测堆叠后的累计边界。缺失或非有限值断开序列，端点不作为峰谷。平台取中间位置，偶数长度取靠前位置。先检测，再用 `data` 筛选结果。
 
@@ -557,12 +557,13 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="thresholds-and-intervals">阈值与区间</h2>
 
-`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
+`thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `span: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
 `rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
 
 ```json
 [
+  { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
   { "type": "thresholdHighlight", "threshold": 40, "direction": "below", "inclusive": true },
   { "type": "rangeX", "range": [2, 4] }
 ]
@@ -573,6 +574,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 `outlier` 使用严格 IQR 围栏，选择 `[Q1 − factor × IQR, Q3 + factor × IQR]` 之外的值，四分位数采用 R-7 插值。`factor` 默认 1.5，须为正有限值。每个候选系列至少需要 4 个有限数值。散点只检测 Y 数值，不检测空间距离，也不识别季节性或上下文异常。外部算法已经判定的目标使用 `highlight`。
 
 `group` 只接受 `{ "group": "Actual" }` 或多个完整系列名称。图表必须已有系列映射，柱／条还需开启 `group: true` 或 `stack: true`。默认逐个显示所选系列的名称和色块，无引线；自定义 `label` 时改用一条共用说明，`label: ""` 隐藏说明。这不执行聚类；饼图／表格的多项选择、网络图节点／边应使用 `highlight`。
+
+在折线图中，`highlight` 按观测条件选中的点只强调点，即使合起来覆盖整条系列。要强调整条线，请用 `group`，或在 `highlight` 选择器中只指定系列字段。点和系列可以分别强调，互不改变对方的样式。
 
 `contribution` 对所选观测求和，重叠选择去重后，除以**全部输入观测**的总和，不以筛选子集为分母。数值须非负且可加总；总和为零时不绘制。无需传入 `total` 或 `share`。饼图单项贡献尽量复用可见的原生百分比，避免重复标签。
 
@@ -586,7 +589,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
-`event` 默认 `axis: "x"`，接受一个／多个轴位置或数据行选择器。选择器必须恰好匹配一行，否则跳过该事件线。它绘制事件线和说明，不检测变化点。
+`event` 默认 `axis: "x"`。在折线图和面积图中，只提供事件轴字段时，同时标出参考线与可见折线或面积数据边界的交点；重合交点只标一次。观测之间的标签是图上曲线读数，不是新观测。参考线与曲线重合成一段时只标两端，不给重合段显示单值；落在两个类别之间的交点也不显示标签。完整坐标或唯一观测选择器只绘制参考线；未恰好匹配一行的选择器会被跳过。`label: ""` 隐藏文字，保留标记。`event` 不检测变化点。
 
 ```json
 [
@@ -630,7 +633,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 只支持未堆叠的折线／面积。原生曲线形状支持 `line`／`linear`、`smooth`、`hv`、`vh`、`hvh`，其他形状会被拒绝。每个系列的 X 必须唯一，数值 X 须单调。数值系列只在共同定义域内求交，不外推；分类 X 使用穿越后的实际观测，不伪造中间分类。缺失值断开路径；接触后返回原侧不记为穿越，等值平台换侧时取首个等值位置。
 
-三角形保留绿色／红色的固定方向语义，并针对深色背景调整。面积图不会在原有面积上叠加另一层方向色填充。
+三角形保留绿色／红色的固定方向语义，并针对深色背景调整。交点默认不显示坐标或点标签；可传 `label` 添加说明。阈值参考线默认仍显示调用方提供的阈值。面积图不会在原有面积上叠加另一层方向色填充。
 
 ```json
 [
@@ -641,13 +644,13 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="drawing-primitives">基础标注</h2>
 
-以下 6 种能力绘制调用方给定的位置或强调已有内容，不推断分析结论。
+以下 6 种能力绘制调用方给定的位置或强调已有内容，不推断分析结论。折线图的点强调保留命中原点的颜色，仅在强调点可见时淡化普通点。
 
 | type        | 最简配置                                                                | 限制                                                       |
 | ----------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `path`      | `{"type":"path","data":{"value":40}}`                                   | 单轴值贯穿绘图区；有序数组连接至少两个锚点。               |
 | `range`     | `{"type":"range","data":{"value":[20,60]}}`                             | 只接受轴字段，未限定的轴覆盖绘图区。                       |
-| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | 一个或多个独立标记，pulse 默认动画。                       |
+| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | 一个或多个独立标记，pulse 默认动画。直角坐标图可用 `dropTo: ["x", "y"]` 从标记向指定轴画虚线。 |
 | `connector` | `{"type":"connector","data":[{"time":1},{"time":4}],"label":"Compare"}` | 恰好两个锚点，shape 支持 line、curve、dimension、bracket。 |
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label 必填。                                               |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
