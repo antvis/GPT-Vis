@@ -1,40 +1,46 @@
 import type { Annotation } from '../../types/annotation';
+import type { ChartType } from '../../types/theme';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { axisPosition, axisRange, formatNumber, selectRows } from '../utils';
 import { path } from './path';
 
+const bandCharts = ['line'] as const satisfies readonly ChartType[];
+
 /** Axis bounds, including the full band at either end; omitted axes span the plot. */
 export const range: AnnotationComponent<'range', 'g2'> & {
+  readonly bandCharts: typeof bandCharts;
   create: typeof createRange;
   createReference: typeof createReference;
   validateNumericBounds: typeof validateNumericBounds;
 } = {
+  bandCharts,
   create: createRange,
   createReference,
   validateNumericBounds,
   g2: () => drawG2,
 };
 
-type Bounds = (context: Pick<G2AnnotationContext<object>, 'axisValue'>) => [Point, Point];
-const positions = new WeakMap<object, Bounds>();
-const yExtents = new WeakMap<object, [number, number]>();
-type BandSegment<T extends object = object> = {
-  anchor: T;
-  points: [x: string | number, lower: number, upper: number][];
-};
-const bands = new WeakMap<object, BandSegment[]>();
-
 type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' }>;
 type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { range?: never }>;
 type Band<T extends object> = Exclude<RangeAnnotation<T>, FixedRange<T>>;
-type RangeAnalysis<T extends object> = Extract<
-  RendererAnnotation<T, 'g2'>,
-  { type: 'rangeInside' | 'rangeOutside' }
->;
+type BandSamples = Band<object>['range'];
+type NumericBounds = [lower: number, upper: number];
+type ReferenceOptions = Pick<FixedRange<object>, 'label' | 'style'> & {
+  range: NumericBounds | BandSamples;
+};
 
-function isOrderedNumericRange(bounds: unknown): bounds is [number, number] {
+type Bounds = (context: Pick<G2AnnotationContext<object>, 'axisValue'>) => [Point, Point];
+const positions = new WeakMap<object, Bounds>();
+const yExtents = new WeakMap<object, NumericBounds>();
+type BandSegment<T extends object = object> = {
+  anchor: T;
+  points: BandSamples;
+};
+const bands = new WeakMap<object, BandSegment[]>();
+
+function isOrderedNumericRange(bounds: unknown): bounds is NumericBounds {
   return (
     Array.isArray(bounds) &&
     bounds.length === 2 &&
@@ -50,25 +56,23 @@ function validateNumericBounds(bounds: unknown) {
   return bounds;
 }
 
-function isBandRange(value: unknown): value is Band<object>['range'] {
+function isBandRange(value: unknown): value is BandSamples {
   return Array.isArray(value) && (value.length === 0 || Array.isArray(value[0]));
 }
 
 /** Reference geometry for analysis; callers decide which observations to emphasize. */
 function createReference<T extends object>(
-  options: RangeAnalysis<T>,
-  { mapping, chartType }: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
+  { label, style, range: referenceRange }: ReferenceOptions,
+  context: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
   rows: T[],
 ): {
   reference: RendererAnnotation<T, 'g2'>[];
-  getBounds: (row: T) => [number, number] | undefined;
+  getBounds: (row: T) => NumericBounds | undefined;
 } {
-  const { type, label, style, range: referenceRange } = options;
+  const { mapping, chartType } = context;
   const fill = style?.fill ?? style?.stroke;
   if (isBandRange(referenceRange)) {
-    if (chartType !== 'line')
-      throw new Error(`Invalid annotation: ${type} dynamic bounds require a line chart.`);
-    const band = createBand(mapping, rows, {
+    const band = createBandReference(context, rows, {
       range: referenceRange,
       style: { fill, fillOpacity: style?.fillOpacity },
     });
@@ -105,7 +109,7 @@ function createRange<T extends object>(
 
 function createScaledRange<T extends object>(
   options: Omit<FixedRange<T>, 'type'>,
-  bounds: [number, number],
+  bounds: NumericBounds,
 ): FixedRange<T>[] {
   const [annotation] = createRange<T>(options);
   yExtents.set(annotation, bounds);
@@ -116,14 +120,15 @@ function isBandX(value: unknown): value is string | number {
   return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
 }
 
-function createBand<T extends object>(
-  mapping: G2AnnotationContext<T>['mapping'],
+/** Resolve bounds and drawable runs without creating marks or touching the source rows. */
+export function resolveBand<T extends object>(
+  mapping: Pick<G2AnnotationContext<T>['mapping'], 'data' | 'series' | 'x'>,
   rows: T[],
-  { range: samples, label, style }: Omit<Band<T>, 'type' | 'data'>,
-): { reference: FixedRange<T>[]; pairs: Map<T, [number, number]> } {
+  samples: BandSamples,
+): { pairs: Map<T, NumericBounds>; segments: BandSegment<T>[]; extent?: NumericBounds } {
   if (!Array.isArray(samples))
     throw new Error('Invalid annotation: dynamic range needs an array of samples.');
-  const byX = new Map<string | number, [number, number]>();
+  const byX = new Map<string | number, NumericBounds>();
   for (const sample of samples) {
     if (!Array.isArray(sample) || sample.length !== 3 || !isBandX(sample[0]))
       throw new Error('Invalid annotation: each range sample needs [x, lower, upper].');
@@ -132,7 +137,7 @@ function createBand<T extends object>(
     byX.set(x, [lower, upper]);
   }
 
-  const pairs = new Map<T, [number, number]>();
+  const pairs = new Map<T, NumericBounds>();
   const candidates = new Set(rows);
   const runs = new Map<unknown, BandSegment<T>>();
   const segments: BandSegment<T>[] = [];
@@ -158,7 +163,7 @@ function createBand<T extends object>(
 
   // Isolated pairs can classify an observation, but only drawable runs contribute to the axis.
   const drawable = segments.filter(({ points }) => points.some(([x]) => x !== points[0][0]));
-  if (!drawable.length) return { reference: [], pairs };
+  if (!drawable.length) return { pairs, segments: drawable };
   let min = Infinity;
   let max = -Infinity;
   for (const { points } of drawable) {
@@ -167,8 +172,20 @@ function createBand<T extends object>(
       max = Math.max(max, upper);
     }
   }
-  const [annotation] = createScaledRange<T>({ data: {}, label, style }, [min, max]);
-  bands.set(annotation, drawable);
+  return { pairs, segments: drawable, extent: [min, max] };
+}
+
+function createBandReference<T extends object>(
+  { mapping, chartType }: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
+  rows: T[],
+  { range: samples, label, style }: Omit<Band<T>, 'type' | 'data'>,
+): { reference: FixedRange<T>[]; pairs: Map<T, NumericBounds> } {
+  if (!bandCharts.some((type) => type === chartType))
+    throw new Error(`Invalid annotation: dynamic range is supported on: ${bandCharts.join(', ')}.`);
+  const { pairs, segments, extent } = resolveBand(mapping, rows, samples);
+  if (!extent) return { reference: [], pairs };
+  const [annotation] = createScaledRange<T>({ data: {}, label, style }, extent);
+  bands.set(annotation, segments);
   return { reference: [annotation], pairs };
 }
 
@@ -177,13 +194,11 @@ function hasBand<T extends object>(annotation: RangeAnnotation<T>): annotation i
 }
 
 const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
-  const { mapping, defaults, chartType } = context;
+  const { mapping, defaults } = context;
   const annotations = input.flatMap((annotation) => {
     if (!hasBand(annotation)) return [annotation];
-    if (chartType !== 'line')
-      throw new Error('Invalid annotation: range dynamic bounds require a line chart.');
     const rows = selectRows(mapping.data, annotation.data);
-    return createBand(mapping, rows, annotation).reference;
+    return createBandReference(context, rows, annotation).reference;
   });
   return {
     scaleExtents: annotations.flatMap((annotation) => {

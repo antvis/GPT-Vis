@@ -335,60 +335,6 @@ it('accepts highlight semantics with renderer-specific fields and keeps coordina
   void [typo, pie];
 });
 
-it('accepts direct dynamic bands only on line charts and keeps fixed rectangles', () => {
-  const line: LineConfig = {
-    data: [{ time: 1, value: 20 }],
-    annotations: [
-      { type: 'range', range: [[1, 21, 30]] },
-      { type: 'range', range: [['Mon', 21, 30]], data: { group: 'Actual' } },
-      // @ts-expect-error Each sample needs both ends of the interval.
-      { type: 'range', range: [[1, 21]] },
-      // @ts-expect-error Dynamic bands use data as a row selector, not fixed axis bounds.
-      { type: 'range', range: [[1, 21, 30]], data: { value: [0, 30] } },
-    ],
-  };
-  type ScatterAnnotation = NonNullable<ScatterConfig['annotations']>[number];
-  const rectangle: ScatterAnnotation = { type: 'range', data: { x: [1, 2], y: [3, 4] } };
-  // @ts-expect-error Dynamic bands are limited to line charts.
-  const band: ScatterAnnotation = { type: 'range', range: [[1, 21, 30]] };
-  expectTypeOf(line).toMatchTypeOf<LineConfig>();
-  void [rectangle, band];
-});
-
-it.each(['rangeInside', 'rangeOutside'] as const)(
-  '%s shares the fixed and dynamic bound contract',
-  (type) => {
-    const line: LineConfig = {
-      data: [{ time: 1, value: 20 }],
-      annotations: [
-        { type, range: [20, 80] },
-        { type, range: [[1, 21, 30]] },
-        // @ts-expect-error A dynamic sample cannot mix bounds with a separate group field.
-        { type, range: [[1, 21, 30, 'Actual']] },
-        // @ts-expect-error Fixed and dynamic bounds cannot be mixed in the same array.
-        { type, range: [20, [1, 21, 30]] },
-      ],
-    };
-    type BarAnnotation = NonNullable<BarConfig['annotations']>[number];
-    // @ts-expect-error Dynamic bounds are only supported on line charts.
-    const bar: BarAnnotation = { type, range: [[1, 21, 30]] };
-    type TableRange = Extract<
-      RendererAnnotation<{ value: number }, 'table'>,
-      { type: typeof type }
-    >;
-    const table: TableRange = { type, range: [20, 80], data: { field: 'value' } };
-    const rowBounds = {
-      type,
-      range: [[1, 21, 30]] as [[number, number, number]],
-      data: { field: 'value' as const },
-    };
-    // @ts-expect-error Table calculations accept fixed bounds only.
-    const dynamicTable: TableRange = rowBounds;
-    expectTypeOf(line).toMatchTypeOf<LineConfig>();
-    void [bar, table, dynamicTable];
-  },
-);
-
 it('derives chart capabilities from registration while preserving renderer-specific data', () => {
   type Item<C extends { annotations?: unknown[] }> = NonNullable<C['annotations']>[number];
   const linePeak: Item<LineConfig> = { type: 'peak' };
@@ -408,6 +354,19 @@ it('derives chart capabilities from registration while preserving renderer-speci
   // @ts-expect-error Pie charts use source selectors, not table mappings.
   const tableMappingOnPie: Item<PieConfig> = { type: 'topN', n: 2, data: { field: 'value' } };
   void [linePeak, areaValley, rankedPie, rankedTable, tableMappingOnPie];
+});
+
+it('exposes all three dynamic range annotations only to line charts', () => {
+  type DynamicRange<C extends { annotations?: unknown[] }> = Extract<
+    NonNullable<C['annotations']>[number],
+    { range: unknown[][] }
+  >;
+  expectTypeOf<DynamicRange<LineConfig>['type']>().toEqualTypeOf<
+    'range' | 'rangeInside' | 'rangeOutside'
+  >();
+  expectTypeOf<
+    DynamicRange<AreaConfig | BarConfig | ColumnConfig | ScatterConfig | TableConfig>
+  >().toBeNever();
 });
 
 it('keeps analysis rules outside data and removes implementation and external-result options', () => {

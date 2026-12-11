@@ -3,6 +3,7 @@ import type { G2AnnotationContext, MarkOptions } from './runtime';
 /** Opt-in numeric extents; drawing coordinates alone never affect the source scale. */
 export type AxisExtent = { axis: 'x' | 'y'; bounds: [number, number] };
 
+/** For a shared numeric axis that encodes source values directly, not stacked totals. */
 export function extendSourceScales<T extends object>(
   marks: MarkOptions[],
   mapping: G2AnnotationContext<T>['mapping'],

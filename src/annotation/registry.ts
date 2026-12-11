@@ -73,12 +73,12 @@ export type RendererAnnotation<
 > = [C] extends [undefined]
   ? RendererAnnotationOptions<T, R>
   : Extract<
-      'line' extends C
-        ? RendererAnnotationOptions<T, R>
-        : Exclude<
+      Extract<C, (typeof range.bandCharts)[number]> extends never
+        ? Exclude<
             RendererAnnotationOptions<T, R>,
             { type: 'range' | 'rangeInside' | 'rangeOutside'; range: unknown[][] }
-          >,
+          >
+        : RendererAnnotationOptions<T, R>,
       { type: SupportedAnnotationType<Exclude<C, undefined>> }
     >;
 
