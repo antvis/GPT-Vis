@@ -38,7 +38,7 @@ function setup(
     invert: ([x, y]: Point) => (transpose ? [y / 100, 1 - x / width] : [x / width, y / 100]),
     getSize: () => [width, 100],
     getCenter: () => [width / 2, 50],
-    getOptions: () => ({ x: 0, y: 0, transformations: [] }),
+    getOptions: () => ({ x: 0, y: 0, transformations: transpose ? [['transpose']] : [] }),
   } as unknown as Parameters<SingleMark>[3];
   const normalized = { map: (x: number) => x, getOptions: () => ({ type: 'linear' }) };
   const library = stdlib() as NonNullable<G2Context['library']>;
@@ -146,27 +146,40 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
-  it.each([false, true])(
-    'projects a marker only to the requested axes (transpose=%s)',
-    (transpose) => {
-      const data = [{ x: 3, y: 4, group: 'A' }];
+  it.each(['scatter', 'bar'] as const)(
+    'projects %s markers to the displayed axes without zero-length guides',
+    (chartType) => {
+      const transpose = chartType === 'bar';
+      const data = [
+        { x: 3, y: 4, group: 'A' },
+        { x: transpose ? 10 : 0, y: 6, group: 'Boundary' },
+      ];
       const { chart, coordinate, draw, marks } = setup(data, { transpose });
       bindAnnotations({
         renderer: 'g2',
-        chartType: 'scatter',
+        chartType,
         chart,
         themeObject: theme,
         mapping: { x: 'x', y: 'y', series: 'group', data },
         annotations: [
-          { type: 'point', data: { group: 'A' }, dropTo: ['x', 'y', 'x'], label: 'Anchor' },
+          {
+            type: 'point',
+            data: [{ group: 'A' }, { group: 'Boundary' }],
+            dropTo: ['x', 'y', 'x'],
+            label: 'Anchor',
+          },
         ],
       });
       const [toX, toY, marker] = draw();
       const screen = (position: Point) =>
         coordinate.map(position).map((value) => Math.round(value));
       const anchor = screen([0.3, 0.6]);
-      expect(toX).toEqual([[anchor, screen([0.3, 1])]]);
-      expect(toY).toEqual([[anchor, screen([0, 0.6])]]);
+      const boundary = screen([transpose ? 1 : 0, 0.4]);
+      expect(toX).toEqual([
+        [anchor, screen([0.3, 1])],
+        [boundary, screen([transpose ? 1 : 0, 1])],
+      ]);
+      expect(toY).toEqual([[anchor, transpose ? [40, 100] : [0, 60]]]);
       expect(center(marker[0])).toEqual(anchor);
       expect(
         marks()
@@ -263,8 +276,8 @@ describe('G2 native annotation adapter', () => {
     expect(marker.data.map((datum: object) => marker.labels[0].text(datum))).toEqual(['1']);
   });
 
-  it('draws bounded thresholds between X category centers without changing the default span', () => {
-    const { chart, draw } = setup([], { band: true });
+  it('bounds thresholds between X category centers without changing their default stroke', () => {
+    const { chart, draw, marks } = setup([], { band: true });
     bindAnnotations({
       renderer: 'g2',
       chartType: 'scatter',
@@ -274,6 +287,7 @@ describe('G2 native annotation adapter', () => {
       annotations: [
         { type: 'thresholdY', threshold: 8, span: ['A', 'B'] },
         { type: 'thresholdY', threshold: 5 },
+        { type: 'thresholdY', threshold: 2, span: ['A', 'B'], style: { stroke: '#f80' } },
       ],
     });
     expect(draw()).toEqual([
@@ -289,6 +303,17 @@ describe('G2 native annotation adapter', () => {
           [100, 50],
         ],
       ],
+      [
+        [
+          [20, 80],
+          [70, 80],
+        ],
+      ],
+    ]);
+    expect(marks().map(({ style }) => style.stroke)).toEqual([
+      theme.theme.label!.fill,
+      theme.theme.label!.fill,
+      '#f80',
     ]);
   });
 

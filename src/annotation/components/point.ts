@@ -75,14 +75,19 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           label: false,
           decorate: (element, points) => element.setAttribute('annotationSegments', [points]),
           geometry: () => (_index, _scale, _value, coordinate) => {
+            const transposed = coordinate
+              .getOptions()
+              .transformations?.some(([type]) => type === 'transpose');
+            // The logical Y axis is at the bottom after transpose, otherwise on the left.
+            const yAxisX = transposed ? 1 : 0;
             const indices: number[] = [];
             const segments: Point[][] = [];
             positionsOf(coordinate).forEach((position, index) => {
               if (!position?.every(Number.isFinite)) return;
               const [x, y] = position;
-              if (axis === 'x' ? y === 1 : x === 0) return;
+              const end: Point = axis === 'x' ? [x, 1] : [yAxisX, y];
+              if (sameAnchor(position, end)) return;
               indices.push(index);
-              const end: Point = axis === 'x' ? [x, 1] : [0, y];
               segments.push([coordinate.map(position) as Point, coordinate.map(end) as Point]);
             });
             return [indices, segments];
