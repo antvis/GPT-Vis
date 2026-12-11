@@ -85,6 +85,13 @@ export const waterfallChartData = {
             description: 'Y-axis title.',
           },
           {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description:
+              'By default, increases show + and decreases show −. The starting value and totals do not get a leading +. Use false to hide labels or set a D3 number format.',
+          },
+          {
             property: 'theme',
             type: 'optional',
             valueType: 'BuiltinThemeName | ThemeSpec',
@@ -135,25 +142,19 @@ export const waterfallChartData = {
     },
     {
       title: 'Positive and negative changes with a total',
-      description: 'Positive and negative changes with a total',
+      description: 'Receipts add to the opening cash balance, while payments reduce it.',
       json: {
         type: 'waterfall',
         data: [
-          { category: 'Labor Costs', value: 380 },
-          { category: 'R&D Investment', value: 250 },
-          { category: 'Marketing Expenses', value: -80 },
-          { category: 'Administrative Expenses', value: -45 },
-          { category: 'Equipment Procurement', value: 120 },
-          { category: 'Training Expenses', value: 60 },
-          { category: 'Travel Expenses', value: -35 },
-          { category: 'Other', value: 20 },
-          { category: 'Annual Total', isTotal: true },
+          { category: 'Opening', value: 120 },
+          { category: 'Receipts', value: 65 },
+          { category: 'Payments', value: -40 },
+          { category: 'Closing', isTotal: true },
         ],
-        title: 'Annual Expense Change Analysis',
-        axisXTitle: 'Expense Items',
-        axisYTitle: 'Amount (10K CNY)',
+        title: 'Cash Balance Changes',
+        axisYTitle: 'Amount (10k CNY)',
       },
-      dsl: 'vis waterfall\ndata\n  - category "Labor Costs"\n    value 380\n  - category "R&D Investment"\n    value 250\n  - category "Marketing Expenses"\n    value -80\n  - category "Administrative Expenses"\n    value -45\n  - category "Equipment Procurement"\n    value 120\n  - category "Training Expenses"\n    value 60\n  - category "Travel Expenses"\n    value -35\n  - category "Other"\n    value 20\n  - category "Annual Total"\n    isTotal true\ntitle "Annual Expense Change Analysis"\naxisXTitle "Expense Items"\naxisYTitle "Amount (10K CNY)"',
+      dsl: 'vis waterfall\ndata\n  - category Opening\n    value 120\n  - category Receipts\n    value 65\n  - category Payments\n    value -40\n  - category Closing\n    isTotal true\ntitle "Cash Balance Changes"\naxisYTitle "Amount (10k CNY)"',
     },
     {
       title: 'Multiple subtotals and a final total',
