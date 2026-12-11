@@ -103,7 +103,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
         point: {
           size,
           radius,
-          color: stroke,
+          fallbackColor: stroke,
           colorChannel,
           sourceColor: useSourceGeometry ? () => context.color(data[0]) : undefined,
           fill,

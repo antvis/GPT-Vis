@@ -27,19 +27,24 @@ export const highlight: AnnotationComponent<'highlight'> & {
 } = {
   create: createHighlight,
   g2: (annotations, context) => {
-    const selections = selectHighlights(context.mapping.data, annotations);
-    let series = selections;
-    let points: typeof selections = [];
-    if (context.chartType === 'line') {
-      ({ series, points } = splitLineHighlights(selections, getSeriesField(context)));
-    } else if (context.chartType === 'area') {
-      points = selectAreaPoints(selections, context.mapping.data, getSeriesField(context));
-    }
+    const { chartType, mapping } = context;
+    const selections = selectHighlights(mapping.data, annotations);
+    if (chartType !== 'line' && chartType !== 'area')
+      return (_annotations, drawContext) => drawG2(selections, drawContext);
+
+    const field = getSeriesField(context);
+    const { series, points } =
+      chartType === 'line'
+        ? splitLineHighlights(selections, field)
+        : { series: selections, points: selectAreaPoints(selections, mapping.data, field) };
     return [
-      (_annotations, drawContext) => drawG2(selections, series, drawContext),
+      (_annotations, drawContext) => {
+        if (series.length) applySeriesHighlights(series, drawContext);
+        return { marks: createHighlightLabels(selections, drawContext) };
+      },
       ...createPointMarkers(
         points,
-        context.chartType === 'line' ? context.defaults.highlight.dimOpacity : undefined,
+        chartType === 'line' ? context.defaults.highlight.dimOpacity : undefined,
       ),
     ];
   },
@@ -74,19 +79,11 @@ function createHighlight<T extends object>(
   return [annotation];
 }
 
-function drawG2<T extends object>(
-  selections: Selection<T>[],
-  seriesSelections: Selection<T>[],
-  context: G2AnnotationContext<T>,
-) {
+function drawG2<T extends object>(selections: Selection<T>[], context: G2AnnotationContext<T>) {
   if (!selections.length) return {};
   let labelSelections = selections;
   const results: AnnotationResult[] = [];
   switch (context.chartType) {
-    case 'line':
-    case 'area':
-      if (seriesSelections.length) applySeriesHighlights(seriesSelections, context);
-      break;
     case 'bar':
     case 'column':
       applyNativeHighlights(context.sourceMarks, selections, context, 'interval');

@@ -20,7 +20,8 @@ import { createPointPulse, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type View = NonNullable<G2Context['views']>[number];
-type LayoutLabel = Parameters<NonNullable<View['labelTransform']>>[0][number];
+type LabelTransform = NonNullable<View['labelTransform']>;
+type LayoutLabel = Parameters<LabelTransform>[0][number];
 export type MarkOptions = NonNullable<Parameters<MarkComponent>[0]>;
 export type Scene = NonNullable<Parameters<ShapeComponent>[1]>['document'];
 type Shape = ReturnType<ReturnType<ShapeComponent>>;
@@ -89,7 +90,7 @@ export interface G2AnnotationContext<T extends object> {
 type PointEffect = {
   size: number;
   radius: number;
-  color: string;
+  fallbackColor: string;
   sourceColor?: () => string;
   colorChannel: 'fill' | 'stroke';
   fill?: string;
@@ -480,11 +481,7 @@ export function bindAnnotations<T extends object>(
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
 
-  const layoutLabels = (): View['labelTransform'] => (labels, view) => {
-    if (disposed) return labels;
-    coordinate = view.coordinate;
-    result.update?.();
-    pointEffects?.update();
+  const layoutLabels: LabelTransform = (labels, view) => {
     if (chartType === 'line') {
       const labelLayer = labels[0]?.parentNode as Shape | undefined;
       labelLayer?.setAttribute('zIndex', lineLayers.label);
@@ -531,6 +528,15 @@ export function bindAnnotations<T extends object>(
     }
     return labels;
   };
+
+  const updateAnnotations = (): LabelTransform => (labels, view) => {
+    if (disposed) return labels;
+    coordinate = view.coordinate;
+    result.update?.();
+    pointEffects?.update();
+    return layoutLabels(labels, view);
+  };
+
   // Keep aggregate brackets and cards in the plot without compressing the source labels.
   if (
     marks.some((mark) =>
@@ -565,7 +571,7 @@ export function bindAnnotations<T extends object>(
     ...viewOptions,
     type: 'view',
     children: [...baseMarks, ...marks],
-    labelTransform: [...(options.labelTransform ?? []), { type: layoutLabels }],
+    labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
   } as G2Spec);
 
   const cleanup = () => {
@@ -580,7 +586,11 @@ export function bindAnnotations<T extends object>(
   return cleanup;
 }
 
-type RenderedPoint = Omit<PointEffect, 'sourceColor'> & { anchor: Point; owner: symbol };
+type RenderedPoint = Omit<PointEffect, 'sourceColor' | 'fallbackColor'> & {
+  anchor: Point;
+  baseColor: string;
+  owner: symbol;
+};
 type NativePoint = { anchor: Point; element: MarkElement };
 
 // Native curved paths round screen coordinates to thousandths of a pixel.
@@ -654,11 +664,11 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
       width: radius * 2,
       height: radius * 2,
     });
-    const { sourceColor, ...paint } = effect;
-    const color = sourceColor
-      ? (paint.fill ?? sourceColor())
-      : (solidColor(paint.fill) ?? paint.color);
-    element.setAttribute('annotationPoint', { ...paint, anchor, color, owner });
+    const { sourceColor, fallbackColor, ...style } = effect;
+    const baseColor = sourceColor
+      ? (style.fill ?? sourceColor())
+      : (solidColor(style.fill) ?? fallbackColor);
+    element.setAttribute('annotationPoint', { ...style, anchor, baseColor, owner });
   }
 
   function update() {
@@ -669,8 +679,8 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
       (element) => !element.__removed__,
     );
     const points = elements.flatMap((element) => {
-      const paint = element.getAttribute('annotationPoint') as RenderedPoint | undefined;
-      return paint?.owner === owner ? [{ element, paint }] : [];
+      const point = element.getAttribute('annotationPoint') as RenderedPoint | undefined;
+      return point?.owner === owner ? [{ element, point }] : [];
     });
     pulse?.clear();
     if (!points.length) return;
@@ -681,9 +691,9 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
       return [{ anchor: pointCenter(element.__data__.points), element }];
     });
     const series = line ? context.getSeriesGeometry() : [];
-    for (const { element, paint } of points) {
-      const { anchor, size, color, pulse: animated, halo } = paint;
-      const { fill, stroke } = resolvePointColors(context, element, paint, native, series);
+    for (const { element, point } of points) {
+      const { anchor, size, baseColor: haloColor, pulse: animated, halo } = point;
+      const { fill, stroke } = resolvePointColors(context, element, point, native, series);
       element.setAttribute('fill', fill);
       element.setAttribute('stroke', stroke);
       if (!halo) continue;
@@ -696,7 +706,7 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
         plot.appendChild(haloLayer);
       }
       pulse ??= createPointPulse(scene, context.defaults.pulse, update);
-      pulse.add(haloLayer ?? element.parentNode!, anchor, size, color, animated);
+      pulse.add(haloLayer ?? element.parentNode!, anchor, size, haloColor, animated);
     }
   }
 
@@ -717,22 +727,22 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
 function resolvePointColors<T extends object>(
   context: G2AnnotationContext<T>,
   element: MarkElement,
-  { anchor, color, fill, outline, colorChannel }: RenderedPoint,
+  { anchor, baseColor, fill, outline, colorChannel }: RenderedPoint,
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
   if (context.chartType !== 'line') {
     const covered = fill === undefined && native.some((point) => sameAnchor(point.anchor, anchor));
     return {
-      fill: fill ?? (covered ? 'transparent' : color),
+      fill: fill ?? (covered ? 'transparent' : baseColor),
       stroke: covered ? 'transparent' : (outline ?? context.defaults.pointStroke),
     };
   }
-  const sourceColor = () =>
-    matchSourceColor(context, element, anchor, native, series, colorChannel) ?? color;
-  return colorChannel === 'stroke'
-    ? { fill: fill ?? 'transparent', stroke: outline ?? sourceColor() }
-    : { fill: fill ?? sourceColor(), stroke: outline ?? context.defaults.pointStroke };
+  const pointColor = () =>
+    matchSourceColor(context, element, anchor, native, series, colorChannel) ?? baseColor;
+  if (colorChannel === 'stroke')
+    return { fill: fill ?? 'transparent', stroke: outline ?? pointColor() };
+  return { fill: fill ?? pointColor(), stroke: outline ?? context.defaults.pointStroke };
 }
 
 function matchSourceColor<T extends object>(
