@@ -12,7 +12,7 @@ import {
 
 const TOOLTIP_PADDING = [6, 9] as const;
 
-function getPointAppearance(
+function getPointStyleRules(
   type: ChartType,
   point: Record<string, unknown>,
   color: string,
@@ -543,7 +543,7 @@ export function getThemeObject(
 ): {
   theme: Theme & { type: 'light' | 'dark' | 'academy' };
   mark: Record<keyof NonNullable<ThemeStyle['mark']>, Record<string, any>>;
-  point: ReturnType<typeof getPointAppearance>;
+  point: ReturnType<typeof getPointStyleRules>;
   hasExplicitLabelFill: boolean;
 } {
   const { baseTheme, tokens, styles } = resolveTheme(type, theme, localStyle);
@@ -644,7 +644,7 @@ export function getThemeObject(
   return {
     theme: { ...rendererTheme, type: baseTheme },
     mark,
-    point: getPointAppearance(type, mark.point, colors[0], backgroundColor),
+    point: getPointStyleRules(type, mark.point, colors[0], backgroundColor),
     hasExplicitLabelFill: labelStyle.fill !== undefined,
   };
 }
