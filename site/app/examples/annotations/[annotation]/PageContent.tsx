@@ -28,7 +28,8 @@ import {
 
 const orderedTypes = annotationGroups.flatMap((group) => [...group.types]);
 const chartGuides = groupedExamplesData.flatMap((group) => group.charts);
-const chartGuideId = (chart: string) => (chart === 'table' ? 'table' : `${chart}-chart`);
+const chartGuideId = (chart: string) =>
+  chart === 'heatmap' || chart === 'table' ? chart : `${chart}-chart`;
 
 export function generateStaticParams() {
   return orderedTypes.map((annotation) => ({ annotation }));

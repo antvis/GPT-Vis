@@ -1,4 +1,4 @@
-import { access, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 
 const source = await readFile('app/lib/docs.ts', 'utf8');
 const entries = [
@@ -21,10 +21,13 @@ for (const locale of ['en', 'zh']) {
         throw new Error(`Broken documentation link in ${entry.slug}: ${match[1]}`);
     }
     for (const match of links.matchAll(/\]\(\/examples\/([^)#\s]+)(?:#[^)]*)?\)/g)) {
-      await access('app/examples/examplesData');
       // Example identifiers are checked against their source definitions.
-      const example = await readFile(`app/examples/examplesData/${match[1]}.ts`, 'utf8');
-      if (!example.includes(`id: '${match[1]}'`))
+      const [id, annotation, ...extra] = match[1].split('/');
+      const example = await readFile(`app/examples/examplesData/${id}.ts`, 'utf8');
+      const valid = annotation
+        ? id === 'annotations' && !extra.length && example.includes(`type: '${annotation}'`)
+        : example.includes(`id: '${id}'`);
+      if (!valid)
         throw new Error(`Unknown chart example: ${match[1]}`);
     }
   }

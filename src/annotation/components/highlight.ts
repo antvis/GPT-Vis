@@ -1,8 +1,10 @@
 import type { getAnnotationDefaults } from '../../theme/annotation';
 import type { Annotation } from '../../types/annotation';
 import {
+  bindHeatmapLabels,
   bindLabels,
   bindPieLabels,
+  cellEndpointLabels,
   getLabelColorWidth,
   groupLabels,
   labelConnectors,
@@ -91,6 +93,14 @@ function drawG2<T extends object>(selections: Selection<T>[], context: G2Annotat
     case 'scatter':
       applyNativeHighlights(context.sourceMarks, selections, context, 'point');
       break;
+    case 'heatmap': {
+      applyNativeHighlights(context.sourceMarks, selections, context, 'cell');
+      const cellLabel = ({ annotation }: { annotation: object }) =>
+        cellEndpointLabels.has(annotation) || rankedLabels.has(annotation);
+      results.push(bindHeatmapLabels(selections.filter(cellLabel), context));
+      labelSelections = selections.filter((selection) => !cellLabel(selection));
+      break;
+    }
     case 'pie':
       applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
       results.push(bindPieLabels(selections, context));
@@ -153,18 +163,21 @@ function applyNativeHighlights<T extends object>(
   marks: MarkOptions[],
   selections: Selection<T>[],
   context: G2AnnotationContext<T>,
-  outline: 'none' | 'series' | 'point' | 'interval',
+  outline: 'none' | 'series' | 'point' | 'interval' | 'cell',
 ) {
   const { defaults } = context;
   const annotations = selections.map(({ annotation }) => annotation);
+  const cell = outline === 'cell';
   const pie = context.chartType === 'pie';
   const dim = getDimOpacity(
     annotations,
-    pie
-      ? defaults.highlight.pieDimOpacity
-      : annotations.some((annotation) => labelConnectors.has(annotation))
-        ? defaults.highlight.contributionDimOpacity
-        : defaults.highlight.dimOpacity,
+    cell
+      ? 1
+      : pie
+        ? defaults.highlight.pieDimOpacity
+        : annotations.some((annotation) => labelConnectors.has(annotation))
+          ? defaults.highlight.contributionDimOpacity
+          : defaults.highlight.dimOpacity,
   );
   for (const mark of marks) {
     const style = { ...mark.style };
@@ -184,16 +197,25 @@ function applyNativeHighlights<T extends object>(
         );
       },
     };
+    // Neighbors share cell edges; their ordinary grid stroke must not cover the outline.
+    if (cell)
+      mark.style.zIndex = (...args: [object, ...unknown[]]) =>
+        Number(original('zIndex', 0, args)) +
+        (selections.some(({ matches }) => matches(args[0])) ? 1 : 0);
     // Closed areas retain their own fill and border; the companion line owns the contour.
     if (outline !== 'none')
       for (const key of ['stroke', 'lineWidth'] as const) {
-        if (!annotations.some((annotation) => annotation.style?.[key] !== undefined)) continue;
-        mark.style[key] = (...args: [object | object[], ...unknown[]]) =>
-          selectedAnnotations(args[0])
-            .map(({ annotation }) => annotation.style?.[key])
-            .filter((value) => value !== undefined)
-            .at(-1) ??
-          original(
+        if (!cell && !annotations.some((annotation) => annotation.style?.[key] !== undefined))
+          continue;
+        mark.style[key] = (...args: [object | object[], ...unknown[]]) => {
+          const selected = selectedAnnotations(args[0]);
+          const override = selected.findLast(
+            ({ annotation }) => annotation.style?.[key] !== undefined,
+          )?.annotation.style?.[key];
+          if (override !== undefined) return override;
+          if (cell && selected.length)
+            return key === 'stroke' ? defaults.labels.highlight.fill : defaults.highlight.lineWidth;
+          return original(
             key,
             key === 'lineWidth'
               ? outline === 'series'
@@ -201,11 +223,12 @@ function applyNativeHighlights<T extends object>(
                 : outline === 'point'
                   ? defaults.lineWidth.point
                   : 0
-              : outline === 'interval'
+              : outline === 'interval' || cell
                 ? 'none'
                 : context.color(Array.isArray(args[0]) ? args[0][0] : args[0]),
             args,
           );
+        };
       }
     for (const key of ['fill', 'fillOpacity'] as const) {
       if (!annotations.some((annotation) => annotation.style?.[key] !== undefined)) continue;

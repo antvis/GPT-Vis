@@ -7,6 +7,7 @@ export type ChartType =
   | 'fishbone-diagram'
   | 'flow-diagram'
   | 'funnel'
+  | 'heatmap'
   | 'histogram'
   | 'indented-tree'
   | 'line'

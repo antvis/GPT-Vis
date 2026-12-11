@@ -2,7 +2,7 @@ Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. 
 
 ## Base Component
 
-The `gpt-vis` component is the universal wrapper — render any of 26 chart types by passing a vis syntax string or config object to `content`. Ideal for LLM-generated visualizations and streaming.
+The `gpt-vis` component renders the chart types supported by the installed SDK. Pass a vis syntax string or config object to `content`, including `heatmap` when your SDK supports it.
 
 ### Installing
 
@@ -43,7 +43,7 @@ export default function MyChart() {
 
 ## Typed Chart Components
 
-Each of the 26 chart types has its own shadcn component with a typed `config` prop — the chart-specific config object without the `type` field. Every component bundles the base `gpt-vis` as a dependency, so you get both files installed automatically.
+Chart-specific shadcn components accept a typed `config` prop: the chart configuration without the `type` field. Every component bundles the base `gpt-vis` as a dependency, so you get both files installed automatically.
 
 ### Installing typed components
 
@@ -51,9 +51,10 @@ Install any chart component by name. The base component is automatically include
 
 ```bash
 npx shadcn@latest add @gpt-vis/line
+npx shadcn@latest add @gpt-vis/heatmap
 ```
 
-This installs both `line.tsx` and `gpt-vis.tsx` into `src/components/ui/`.
+Each command copies the chart component and the base `gpt-vis.tsx` into `src/components/ui/`. There is no separate npm package for the component. For `heatmap`, use a version of `@antv/gpt-vis` that includes `HeatmapConfig`.
 
 ### Using typed components
 
@@ -97,7 +98,7 @@ The key difference: typed components use `config` (JSON only, chart-specific typ
 <Mindmap config={{ data: { name: 'root', children: [...] } }} />
 ```
 
-### All 26 Chart Types
+<h3 id="all-26-chart-types">Available Chart Components</h3>
 
 Install name pattern: `@gpt-vis/<type>`
 
@@ -112,6 +113,8 @@ Install name pattern: `@gpt-vis/<type>`
 - `area` — Area under trends
 
 - `scatter` — Correlation & distribution
+
+- `heatmap` — Values in a row-column matrix
 
 - `radar` — Multi-dimension profiles
 

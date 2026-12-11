@@ -36,6 +36,7 @@ export const chartIcons: Record<string, LucideIcon> = {
   'fishbone-diagram': Fish,
   'flow-diagram': GitBranch,
   'funnel-chart': Filter,
+  heatmap: LayoutGrid,
   histogram: BarChart3,
   'indented-tree': List,
   'line-chart': LineChart,

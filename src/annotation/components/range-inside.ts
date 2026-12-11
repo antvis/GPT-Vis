@@ -5,11 +5,19 @@ import { highlight } from './highlight';
 import { range } from './range';
 
 export const rangeInside: AnnotationComponent<'rangeInside', 'g2' | 'table'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { mapping, chartType }) =>
     annotations.flatMap((annotation) => {
       const rows = selectRows(mapping.data, annotation.data);
-      const field = mapping.y;
+      const field = mapping.value ?? mapping.y;
       const selected = selectRange(rows, field, annotation.range, false);
+      const highlights = selected.flatMap((row) =>
+        highlight.create({
+          data: [row],
+          label: annotation.label ?? `Inside range: ${row[field]}`,
+          style: annotation.style,
+        }),
+      );
+      if (chartType === 'heatmap') return highlights;
       return [
         ...range.create({
           data: { [field]: annotation.range } as Extract<
@@ -20,13 +28,7 @@ export const rangeInside: AnnotationComponent<'rangeInside', 'g2' | 'table'> = {
             fill: annotation.style?.fill ?? annotation.style?.stroke,
           },
         }),
-        ...selected.flatMap((row) =>
-          highlight.create({
-            data: [row],
-            label: annotation.label ?? `Inside range: ${row[field]}`,
-            style: annotation.style,
-          }),
-        ),
+        ...highlights,
       ];
     }),
   table: (annotations, { data }) =>

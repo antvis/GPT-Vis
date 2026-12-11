@@ -11,13 +11,14 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
   g2: (annotations, { mapping, chartType }) =>
     annotations.flatMap((annotation) => {
       const rows = selectedRows(mapping.data, annotation.data);
-      const share = contributionShare(mapping.data, rows, mapping.y);
+      const share = contributionShare(mapping.data, rows, mapping.value ?? mapping.y);
       if (share === undefined) return [];
       const highlights = highlight.create({
         data: rows,
         label: getLabel(annotation.label, share, rows.length),
         style: annotation.style,
       });
+      if (chartType === 'heatmap') return highlights;
       highlights.forEach((highlight) =>
         labelConnectors.set(highlight, contributionConnector(chartType)),
       );

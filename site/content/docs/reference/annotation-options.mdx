@@ -61,4 +61,4 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
-Highlight preserves original series colors and borders unless explicitly overridden. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
+Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.

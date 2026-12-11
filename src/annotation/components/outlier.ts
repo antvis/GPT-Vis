@@ -4,21 +4,23 @@ import { highlight } from './highlight';
 
 /** Tukey's IQR fences, matching G2 boxplots; each series is analyzed independently. */
 export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
-  g2: (annotations, { mapping }) =>
-    annotations.flatMap((annotation) =>
+  g2: (annotations, { mapping }) => {
+    const field = mapping.value ?? mapping.y;
+    return annotations.flatMap((annotation) =>
       selectOutliers(
         selectRows(mapping.data, annotation.data),
-        mapping.y,
+        field,
         annotation.factor,
         mapping.series,
       ).flatMap((row) =>
         highlight.create({
           data: [row],
-          label: annotation.label ?? `Outlier: ${row[mapping.y]}`,
+          label: annotation.label ?? `Outlier: ${row[field]}`,
           style: annotation.style,
         }),
       ),
-    ),
+    );
+  },
   table: (annotations, { data }) =>
     annotations.flatMap((annotation) =>
       selectOutliers(

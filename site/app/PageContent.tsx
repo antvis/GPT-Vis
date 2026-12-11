@@ -11,15 +11,12 @@ import { IntegrationOptions } from './components/home/IntegrationOptions';
 import { Reveal } from './components/home/Reveal';
 import { ThemeGallery } from './components/home/ThemeGallery';
 import Link from './components/LocaleLink';
-import { groupedExamplesData } from './examples/examplesData';
 import { annotationsData } from './examples/examplesData/annotations';
 import styles from './home.module.css';
 import { getTranslator, type Locale } from './lib/i18n';
 import { pageMetadata } from './lib/page-metadata';
 import { releasePath, releases } from './releases/data';
-import { THEME_EXAMPLES } from './themes/examples';
 
-const chartCount = groupedExamplesData.flatMap((group) => group.charts).length;
 const analysisCount = annotationsData.examples.length;
 
 export const pageMetadataFor = (locale: Locale) =>
@@ -27,8 +24,7 @@ export const pageMetadataFor = (locale: Locale) =>
     locale,
     title: 'GPT-Vis — Turn AI answers into charts.',
     description: getTranslator(locale)(
-      'An open-source visualization library for AI agents and applications. Render {charts} chart types from JSON or Syntax, explain findings with {annotations} analysis capabilities, and customize themes.',
-      { charts: chartCount, annotations: analysisCount },
+      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, explain findings with analysis annotations, and customize themes.',
     ),
     path: '/',
   });
@@ -59,11 +55,7 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
           <p className={styles.heroDescription}>
             {t(
-              'Ask your assistant for a chart, or bring live visualizations into your app. Render',
-            )}{' '}
-            {THEME_EXAMPLES.length}{' '}
-            {t(
-              'visualization types as your model responds, from statistical charts to relationship graphs, tables, and summaries. Style them all with one theme.',
+              'Ask your assistant for a chart, or bring live visualizations into your app. Render charts, graphs, tables, and summaries as your model responds. Style them all with one theme.',
             )}{' '}
           </p>
           <div className={styles.actions}>
@@ -81,9 +73,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <HeroArtwork />
       </section>
       <div className={styles.proofStrip}>
-        <span>
-          <strong>{THEME_EXAMPLES.length}</strong> {t('chart types')}{' '}
-        </span>
+        <span>{t('Charts, graphs, and summaries')}</span>
         <span>
           <Braces className="size-4" aria-hidden="true" />
           Syntax & JSON
@@ -183,12 +173,7 @@ export default function Home({ locale }: { locale: Locale }) {
           </Reveal>
           <AnnotationShowcase />
           <div className={styles.analysisFooter}>
-            <span>
-              {t('{charts} visualizations. {annotations} ways to bring the findings into focus.', {
-                charts: chartCount,
-                annotations: analysisCount,
-              })}
-            </span>
+            <span>{t('Highlight the findings without changing the underlying data.')}</span>
             <Link href="/examples/annotations" className={styles.secondaryButton}>
               {t('Explore analysis capabilities')}{' '}
               <ArrowUpRight className="size-4" aria-hidden="true" />
