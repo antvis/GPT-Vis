@@ -55,6 +55,8 @@ export interface G2AnnotationContext<T extends object> {
   mapping: {
     x: keyof T & string;
     y: keyof T & string;
+    /** Quantitative mark value when the Y axis is a category rather than the measure. */
+    value?: keyof T & string;
     data: T[];
     interval?: boolean;
     series?: keyof T & string;

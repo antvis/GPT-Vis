@@ -22,7 +22,8 @@ type IntervalLayout = {
   type: 'bar' | 'column' | 'waterfall';
   grouped?: boolean;
 };
-type LabelLayout = IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'venn' };
+type LabelLayout =
+  IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'heatmap' | 'venn' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
@@ -107,10 +108,31 @@ function getLabelRules(layout: LabelLayout): LabelRules {
       return { ...getIntervalLabelRules(layout), formatter: formatWaterfallLabel };
     case 'pie':
       return getPieLabelRules(layout.count);
+    case 'heatmap':
+      return {
+        defaultVisible: true,
+        position: 'inside',
+        transforms: [{ type: keepFirstHeatmapLine }, { type: 'overflowHide' }],
+      };
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };
   }
+}
+
+function keepFirstHeatmapLine(): View['labelTransform'] {
+  return (labels) => {
+    for (const label of labels) {
+      const text = String(label.attr('text') ?? '');
+      const end = text.search(/[\r\n]/);
+      if (end <= 0) continue;
+      const ink = label.getElementById('text');
+      const mark = label.attr('dependentElement') as Label | undefined;
+      if (ink && mark && !containsLabel(bounds(ink.getBounds()), bounds(mark.getBounds())))
+        label.attr('text', text.slice(0, end));
+    }
+    return labels;
+  };
 }
 
 function getPieLabelRules(count: number): LabelRules {

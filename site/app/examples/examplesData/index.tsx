@@ -6,6 +6,7 @@ import { dualAxesData } from './dual-axes';
 import { fishboneDiagramData } from './fishbone-diagram';
 import { flowDiagramData } from './flow-diagram';
 import { funnelChartData } from './funnel-chart';
+import { heatmapData } from './heatmap';
 import { histogramData } from './histogram';
 import { indentedTreeData } from './indented-tree';
 import { lineChartData } from './line-chart';
@@ -33,6 +34,7 @@ export type ChartEntry =
   | typeof barChartData
   | typeof histogramData
   | typeof scatterChartData
+  | typeof heatmapData
   | typeof wordcloudData
   | typeof treemapData
   | typeof dualAxesData
@@ -65,6 +67,7 @@ export const groupedExamplesData = [
       barChartData,
       histogramData,
       scatterChartData,
+      heatmapData,
       wordcloudData,
       treemapData,
       dualAxesData,

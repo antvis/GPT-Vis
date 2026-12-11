@@ -11,13 +11,14 @@ export const rangeOutside: AnnotationComponent<'rangeOutside'> = {
     annotations.flatMap((annotation) => {
       const { mapping } = context;
       const rows = selectRows(mapping.data, annotation.data);
+      const field = mapping.value ?? mapping.y;
       const { reference, getBounds } = range.createReference(annotation, context, rows);
       return [
         ...reference,
-        ...selectRange(rows, mapping.y, getBounds, outside).flatMap((row) =>
+        ...selectRange(rows, field, getBounds, outside).flatMap((row) =>
           highlight.create({
             data: [row],
-            label: annotation.label ?? `Outside range: ${row[mapping.y]}`,
+            label: annotation.label ?? `Outside range: ${row[field]}`,
             style: annotation.style,
           }),
         ),

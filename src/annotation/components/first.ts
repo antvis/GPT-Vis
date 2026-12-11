@@ -1,17 +1,22 @@
+import { cellEndpointLabels } from '../label';
 import type { AnnotationComponent } from '../registry';
 import { selectRows } from '../utils';
 import { highlight } from './highlight';
 
 export const first: AnnotationComponent<'first', 'g2'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { chartType, mapping }) =>
     annotations.flatMap((annotation) => {
       const rows = selectRows(mapping.data, annotation.data);
-      return rows.slice(0, 1).flatMap((row) =>
-        highlight.create({
+      return rows.slice(0, 1).flatMap((row) => {
+        const highlights = highlight.create({
           data: [row],
-          label: annotation.label ?? `First: ${row[mapping.y]}`,
+          label:
+            annotation.label ??
+            (chartType === 'heatmap' ? 'First' : `First: ${row[mapping.value ?? mapping.y]}`),
           style: annotation.style,
-        }),
-      );
+        });
+        if (chartType === 'heatmap') highlights.forEach((item) => cellEndpointLabels.add(item));
+        return highlights;
+      });
     }),
 };

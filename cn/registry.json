@@ -7,7 +7,7 @@
       "name": "gpt-vis",
       "type": "registry:ui",
       "title": "GPT-Vis",
-      "description": "A React component wrapping the @antv/gpt-vis GPTVis class. Supports 26 chart types via vis syntax strings or config objects. Ideal for LLM-generated visualizations.",
+      "description": "A React component wrapping the @antv/gpt-vis GPTVis class. Renders the installed SDK's chart types via vis syntax strings or config objects. Ideal for LLM-generated visualizations.",
       "dependencies": ["@antv/gpt-vis", "clsx", "tailwind-merge"],
       "files": [
         {
@@ -128,6 +128,25 @@
           "path": "cn/block/gpt-vis/scatter.tsx",
           "type": "registry:ui",
           "target": "components/ui/scatter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "GPT-Vis Heatmap",
+      "description": "A heatmap component for @antv/gpt-vis. Show values by row and column with a continuous color scale.",
+      "dependencies": ["@antv/gpt-vis", "clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "cn/block/gpt-vis/gpt-vis.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gpt-vis.tsx"
+        },
+        {
+          "path": "cn/block/gpt-vis/heatmap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/heatmap.tsx"
         }
       ]
     },

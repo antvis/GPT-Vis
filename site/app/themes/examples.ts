@@ -21,6 +21,7 @@ const featuredCharts: [ChartType, number][] = [
   ['network-graph', 360],
   ['table', 330],
   ['scatter', 320],
+  ['heatmap', 340],
   ['treemap', 300],
   ['radar', 350],
   ['word-cloud', 280],
@@ -104,7 +105,7 @@ export const THEME_EXAMPLES: ThemeExample[] = featuredCharts.map(([type, height]
     name: entry.name.replace(' Chart', '').replace(' Diagram', ''),
     input:
       type === 'summary'
-        ? '# A little perspective\n\n[Great ideas](metric_name) reached [26 visual forms](metric_value, origin=26). One shared theme brings them together.\n\nCommunity contributions grew [38%](ratio_value, origin=0.38, assessment="positive"), making room for what comes next.'
+        ? '# A little perspective\n\nA [shared theme](metric_name) keeps charts and summaries in the same visual style.\n\nCommunity contributions grew [38%](ratio_value, origin=0.38, assessment="positive"), making room for what comes next.'
         : input,
     height,
     description: entry.description,

@@ -1,7 +1,7 @@
 import type { Annotation } from '../../../../src';
 
 const cartesian = ['line', 'area', 'column', 'bar', 'scatter'] as const;
-export type AnnotationChart = (typeof cartesian)[number] | 'pie' | 'table';
+export type AnnotationChart = (typeof cartesian)[number] | 'pie' | 'heatmap' | 'table';
 
 export type AnalysisExample = {
   type: Annotation['type'];
@@ -113,13 +113,13 @@ export const annotationsData = {
     {
       type: 'first',
       description: 'Select the first observation in input order, without sorting by X.',
-      charts: cartesian,
+      charts: [...cartesian, 'heatmap'],
       options: {},
     },
     {
       type: 'last',
       description: 'Select the last observation in input order, without sorting by X.',
-      charts: cartesian,
+      charts: [...cartesian, 'heatmap'],
       options: {},
     },
     {
@@ -139,37 +139,37 @@ export const annotationsData = {
     {
       type: 'topN',
       description: 'Rank candidates by value and label each selected item with its rank.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: { n: 2 },
     },
     {
       type: 'bottomN',
       description: 'Rank candidates from smallest to largest, preserving input order for ties.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: { n: 2 },
     },
     {
       type: 'thresholdHighlight',
       description: 'Draw a threshold reference and recolor the portion above or below it.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { threshold: 55 },
     },
     {
       type: 'rangeInside',
       description: 'Show a reference band and emphasize observations within the inclusive bounds.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { range: [30, 60] },
     },
     {
       type: 'rangeOutside',
       description: 'Show a reference band and emphasize observations strictly outside the bounds.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { range: [30, 60] },
     },
     {
       type: 'outlier',
       description: 'Detect value outliers with IQR fences; scatter detection uses Y only.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { factor: 1.5 },
     },
     {
@@ -182,7 +182,7 @@ export const annotationsData = {
     {
       type: 'contribution',
       description: 'Sum selected values and divide by the total of all input values.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: {},
     },
     {
@@ -307,6 +307,16 @@ export function annotationPreviewChart({ type }: { type: AnalysisType }): Annota
 
 const values = [24, 58, 31, 76, 29, 54, 36, 140];
 const tableValues = [24, 58, 31, 76, 29, 140];
+const heatmapRows = ['North', 'South', 'East', 'West'];
+const heatmapValues = [
+  [22, 24, 25, 23],
+  [30, 21, null, 24],
+  [18, 56, 26, 23],
+  [3, 17, 0, 26],
+];
+const heatmapCells = heatmapValues.flatMap((values, i) =>
+  values.map((value, j) => ({ row: heatmapRows[i], column: `W${j + 1}`, value })),
+);
 
 export type AnnotationVariant = {
   variant: string;
@@ -417,6 +427,25 @@ export function annotationExample(
   chart: AnnotationChart,
   variant = 'default',
 ): Record<string, unknown> {
+  if (chart === 'heatmap') {
+    const annotation: Record<string, unknown> = { type: example.type, ...example.options };
+    if (['thresholdHighlight', 'rangeInside', 'rangeOutside', 'outlier'].includes(example.type))
+      annotation.label = '';
+    if (example.type === 'rangeOutside') annotation.range = [17, 30];
+    if (example.type === 'contribution') annotation.data = { row: 'East' };
+    Object.assign(
+      annotation,
+      parameterVariants[example.type as AnalysisType].find((item) => item.variant === variant)
+        ?.options,
+    );
+    return {
+      type: chart,
+      data: heatmapCells,
+      axisXTitle: 'Week',
+      axisYTitle: 'Region',
+      annotations: [annotation],
+    };
+  }
   const xField =
     chart === 'scatter' ? 'x' : chart === 'line' || chart === 'area' ? 'time' : 'category';
   const yField = chart === 'scatter' ? 'y' : 'value';

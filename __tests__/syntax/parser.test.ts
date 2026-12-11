@@ -580,6 +580,26 @@ data
 });
 
 describe('parse - quoted string values', () => {
+  it('decodes explicit line breaks in quoted text without changing bare strings', () => {
+    const result = parse(String.raw`vis bar
+title "First line\nSecond line"
+subtitle Literal\ntext
+data
+  - category 'North\nAmerica'
+    value 1
+  - category "Literal \\n text"
+    value 2`);
+    expect(result).toEqual({
+      type: 'bar',
+      title: 'First line\nSecond line',
+      subtitle: String.raw`Literal\ntext`,
+      data: [
+        { category: 'North\nAmerica', value: 1 },
+        { category: String.raw`Literal \n text`, value: 2 },
+      ],
+    });
+  });
+
   it('should parse double-quoted simple array items with spaces', () => {
     const result = parse(`
 vis dual-axes

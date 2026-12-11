@@ -8,7 +8,7 @@ export const pageMetadataFor = (locale: Locale) =>
     locale,
     title: 'Theme Studio | GPT-Vis',
     description:
-      'Find your visual voice. Create, preview, and share one reusable theme across all 26 GPT-Vis chart types.',
+      'Find your visual voice. Create, preview, and share one reusable theme across all GPT-Vis chart types.',
     path: '/themes',
   });
 

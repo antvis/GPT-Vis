@@ -1,8 +1,8 @@
-Choose a chart for the relationship you want to show. GPT-Vis supports **26 visualization types**. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
-Bar, column, waterfall, funnel, pie, and liquid charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, funnel conversion annotations, axis ticks, and tooltips unchanged.
+Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
 
 See the live examples for [signed sales changes around zero](/examples/bar-chart#visual-examples), [default signs for waterfall changes](/examples/waterfall-chart#visual-examples), and [two-decimal shares in a donut chart](/examples/pie-chart#visual-examples).
 
@@ -23,6 +23,7 @@ See the live examples for [signed sales changes around zero](/examples/bar-chart
 | Stages and flows             | [Funnel](/examples/funnel-chart), [Sankey](/examples/sankey-diagram)                             |
 | Distribution                 | [Histogram](/examples/histogram), [Boxplot](/examples/boxplot), [Violin](/examples/violin-chart) |
 | Relationships between values | [Scatter](/examples/scatter-chart), [Venn](/examples/venn-diagram)                               |
+| Values in a row-column matrix | [Heatmap](/examples/heatmap) |
 | Progress or text frequency   | [Liquid](/examples/liquid-chart), [Word cloud](/examples/wordcloud)                              |
 
 ## Relationships and hierarchies

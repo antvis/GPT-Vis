@@ -4,7 +4,7 @@ import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## JSON configuration <a id="json-config" />
 
-A configuration must contain a `type` matching one of the [26 supported chart types](/docs/charts). Data fields depend on that type.
+A configuration must contain a `type` matching one of the [supported chart types](/docs/charts). Data fields depend on that type.
 
 ```typescript
 chart.render({
@@ -54,6 +54,7 @@ Pass the string directly to `chart.render(syntax)`. During streaming, send the f
 - Write a property as `key value` or `key: value`.
 - Use `-` for array items and indentation for their properties.
 - Quote text containing spaces. Quoted values stay strings, including `"2026"` and `"true"`.
+- Inside quotes, use `\n` for a line break and `\\` for a literal backslash. In a heatmap, `label "Orders\nz -3.5"` in a data row creates two lines of cell text.
 - Indent `children` under its parent item for hierarchical charts.
 - Put visual overrides under `style`; keep data and layout options at their documented level.
 
