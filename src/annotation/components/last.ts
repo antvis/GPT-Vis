@@ -25,11 +25,19 @@ export const last: AnnotationComponent<'last', 'g2'> = {
 function finalObservations<T extends object>({
   data,
   series,
+  x,
   y,
 }: G2AnnotationContext<T>['mapping']) {
   const ends = new Map<unknown, T>();
   for (const row of data) {
-    if (Number.isFinite(row[y])) ends.set(series ? row[series] : undefined, row);
+    const xValue = row[x];
+    if (
+      xValue == null ||
+      (typeof xValue === 'number' && !Number.isFinite(xValue)) ||
+      !Number.isFinite(row[y])
+    )
+      continue;
+    ends.set(series ? row[series] : undefined, row);
   }
   return [...ends.values()];
 }
