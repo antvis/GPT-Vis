@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a6ac086e65330e6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","integrations","ecosystem"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ketndwOiXRMagJz_1JEN6"}
+0:{"P":null,"c":["","zh","docs","integrations","ecosystem"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7cfSw36lMieQfTFjjb0t-"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -43,7 +43,7 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 27:"static/chunks/1639-4132ab974ef60aba.js"
 28:"static/chunks/6128-3c8c7030f2eaab06.js"
 29:"static/chunks/2625-4c40e79a2f9c439b.js"
-2a:"static/chunks/8381-045d7daf69b9a6df.js"
+2a:"static/chunks/8381-69cbda8e9a89491a.js"
 2b:"static/chunks/8946-b7781a60e88d2c61.js"
 2c:"static/chunks/1964-f0693872d23e20b8.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-97d29346a4671317.js"
@@ -426,7 +426,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过 [28 种分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T55f0,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+37:T5b5b,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
 
 [查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -562,6 +562,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
 
+在折线图中，`rangeInside` 和 `rangeOutside` 的 `range` 可以是固定的 `[下界, 上界]`，也可以是动态的 `[[横轴值, 下界, 上界], ...]`。固定区间绘制两条边界参考线；动态区间在缺失或无效的上下界处断开，只有可绘制的区间段参与 Y 轴定标。孤立的观测只要有有效上下界，仍可判定区间内外。标记选中的观测时，`style.dimOpacity` 只控制未选中的普通点，不改变源折线。其他图表及表格仍使用固定 `range`。
+
 ```json
 [
   { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
@@ -657,6 +659,20 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
+
+固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图要画动态区间带时，把边界留在标注里，不改图表的数据行：
+
+```json
+{
+  "type": "range",
+  "range": [
+    ["Mon", 876, 1068],
+    ["Tue", 890, 1090]
+  ]
+}
+```
+
+三元组第一项原样取自折线数据的 `time`，不是行号，也不做字符串、数值或日期转换。同一个标注内不能重复配置同一横轴值，未匹配源数据行的边界不生效。可选的 `data` 筛选源数据行，不改变顺序。如果不同系列在同一横轴位置有不同边界，就各写一个标注，用 `data: { group: ... }` 选择系列。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴。`label` 为整条区间带显示一次。需要同时标记符合条件的点时，用 `rangeInside` 或 `rangeOutside`。
 
 定位时，完整轴字段表示独立坐标，其他选择器须唯一定位数据行。网络图锚点使用 `name` 等原始节点字段；边强调可使用原始 `source` 和 `target`。`connector.orientation` 为 `"horizontal"` 或 `"vertical"`，用于 dimension／bracket，控制比较跨度的方向。
 

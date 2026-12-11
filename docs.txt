@@ -20,7 +20,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 19:"static/chunks/1639-4132ab974ef60aba.js"
 1a:"static/chunks/6128-3c8c7030f2eaab06.js"
 1b:"static/chunks/2625-4c40e79a2f9c439b.js"
-1c:"static/chunks/8381-045d7daf69b9a6df.js"
+1c:"static/chunks/8381-69cbda8e9a89491a.js"
 1d:"static/chunks/8946-b7781a60e88d2c61.js"
 1e:"static/chunks/1964-f0693872d23e20b8.js"
 1f:"static/chunks/app/(en)/docs/page-1bd559eb1e3c306f.js"
@@ -41,18 +41,19 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 11:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","$L21",null,{}],"$L22"],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bb878ce11e45ccf6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/3549bc05efc87380.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L23",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]]}],"p":false,"v":null}}]]
 f:[["children",{"s":"docs","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
 5:[["children",{"s":"(en)","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a6ac086e65330e6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L27",null,{"children":"$L28"}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":"$L2b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$2c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ketndwOiXRMagJz_1JEN6"}
+0:{"P":null,"c":["","docs"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L27",null,{"children":"$L28"}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":"$L2b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$2c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"7cfSw36lMieQfTFjjb0t-"}
 4:C
 28:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 2d:I[86869,[],"IconMark"]
 25:null
 2b:[["$","title","0",{"children":"Introduction | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Charts for AI agents and applications."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Charts for AI agents and applications."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"Introduction | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Charts for AI agents and applications."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2d","23",{}]]
-2e:I[90209,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","1964","$1e","4193","$1f"],"default"]
-2f:"static/chunks/6643-63ab7a419002ac9f.js"
-30:"static/chunks/app/(en)/docs/layout-b4cf596075de6be9.js"
-31:I[86699,["422","$6","2243","$8","6643","$2f","1058","$30"],"DocsNavigation"]
-43:I[96680,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","1964","$1e","4193","$1f"],"CopyAction"]
-32:T807,GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries.
+2e:"static/chunks/app/(en)/docs/%5B...slug%5D/page-d2c44a372d74808e.js"
+2f:I[90209,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","3259","$2e"],"default"]
+30:"static/chunks/6643-63ab7a419002ac9f.js"
+31:"static/chunks/app/(en)/docs/layout-b4cf596075de6be9.js"
+32:I[86699,["422","$6","2243","$8","6643","$30","1058","$31"],"DocsNavigation"]
+44:I[96680,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","3259","$2e"],"CopyAction"]
+33:T807,GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries.
 
 ## Choose a starting point
 
@@ -77,7 +78,7 @@ Your application supplies the data. GPT-Vis handles rendering, chart defaults, v
 ## Next steps
 
 [Install the Agent Skill](/docs/agent-skill), [start with the SDK](/docs/quickstart), or browse [all chart types](/docs/charts).
-33:T242e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+34:T242e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 The chart-visualization Skill teaches a compatible agent how to select charts, generate JSON or Syntax, write integration code, and create themes from brand references. It uses your agent’s existing model.
 
@@ -155,7 +156,7 @@ The terminal command installs a Skill through the third-party skills installer. 
 ## Ask for an analysis annotation
 
 The Skill includes a dedicated annotation reference covering all 28 implemented analysis types, six primitives, supported charts, and data targets. For example, ask for a mean reference on a line chart, Top N in a table, or threshold crossings. Confirm the SDK version includes the requested capability before using an npm or CDN build. [Read the annotation guide](/docs/annotations) and [explore examples](/examples/annotations).
-34:T91a,import { ChartPreview } from '@/app/components/ChartPreview';
+35:T91a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## Install
 
@@ -250,7 +251,7 @@ Each instance renders into one container. To show several charts at once, create
 Call `chart.destroy()` when the component unmounts or the visualization is no longer needed. For framework lifecycle examples, see [React and Vue](/docs/integrations/frameworks).
 
 Continue with the [API reference](/docs/reference/api), [Syntax guide](/docs/syntax), or [themes and styles](/docs/themes).
-35:Td58,import { ChartPreview } from '@/app/components/ChartPreview';
+36:Td58,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` accepts a JSON configuration object or a Syntax string. Both describe the chart type, data, and supported options. Use JSON for structured application data; use Syntax for readable model output and streaming.
 
@@ -374,7 +375,7 @@ annotations
   - type thresholdY
     threshold 40
 ```
-36:T1350,Choose a chart for the relationship you want to show. GPT-Vis supports **26 visualization types**. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+37:T1350,Choose a chart for the relationship you want to show. GPT-Vis supports **26 visualization types**. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
@@ -423,7 +424,7 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [28 analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-37:T5c1a,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
+38:T61ff,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
 
 [Explore all 28 live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -559,6 +560,8 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 `rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
 
+On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of `[lower, upper]` or a dynamic `range` of `[[x, lower, upper], ...]`. Fixed bounds draw two reference lines. Dynamic bounds draw a band that breaks at missing or invalid pairs. Only drawable band segments contribute bounds to the Y-axis domain. A row with valid bounds can still be selected even if it has no adjacent row to form a band. Selected observations are marked, and `style.dimOpacity` controls the dimming of unselected points, not the source lines. Other charts and tables use fixed `range` bounds.
+
 ```json
 [
   { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
@@ -655,6 +658,20 @@ These six capabilities draw caller-specified positions or emphasize existing con
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
 
+With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
+
+```json
+{
+  "type": "range",
+  "range": [
+    ["Mon", 876, 1068],
+    ["Tue", 890, 1090]
+  ]
+}
+```
+
+The first item of each sample is the original `time` value, not the row index. It matches exactly, without converting strings to numbers or dates. Do not repeat an X value within one annotation. Entries with no matching source row are ignored. Optional `data` selects source rows without changing their order. If series use different bounds at the same X, create one annotation per series with `data: { group: ... }`. A band segment needs at least two distinct X positions to draw or affect the Y-axis domain. Set `label` once to label the whole band. Use `rangeInside` or `rangeOutside` when you also need matching points marked.
+
 For positions, complete axis fields specify independent coordinates; other selectors must identify a unique row. Network anchors use original node fields such as `name`; edge highlights can select original `source` and `target` fields. `connector.orientation` is `"horizontal"` or `"vertical"` for dimension/bracket; it controls the comparison span.
 
 Text and point markers are skipped if their selector matches zero or multiple rows, or if their coordinates cannot be mapped to the axes. Connected paths and connectors are skipped if a required anchor cannot be resolved. Reference lines and ranges are skipped if a required category is outside the axis domain.
@@ -690,7 +707,7 @@ Summary accepts T8 text, or `{ type: "summary", text, annotations }` when extern
 ## Annotation styles
 
 See [Annotation configuration](/docs/reference/annotation-options) for the shared `label` contract, `AnnotationStyle<Type>` field definitions, supported types, and reusable TypeScript examples. Use [themes](/docs/themes) for report-wide appearance.
-38:T707,import { GenerationDemo } from '@/app/components/GenerationDemo';
+39:T707,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 When your model produces Syntax in chunks, call `render()` with the **entire accumulated buffer**. Keep one GPTVis instance for the container so it can update the chart as more data arrives.
 
@@ -728,7 +745,7 @@ A complete JSON configuration can go straight to `render()`. Incomplete JSON tex
 For a fast stream, batch updates at the application level so a large chart is not redrawn for every character. Always pass the accumulated result, rather than only the newest token. Stop the stream when the view closes, and call `destroy()` to release the chart.
 
 A theme belongs to the instance and is reused during updates. It does not need to be included in every token or render call.
-39:T15a1,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+3a:T15a1,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 A report can mix line charts, relationship graphs, tables, and text summaries. Use the `theme` option to share colors, typography, and visual details through a reusable JSON object. Supported from **@antv/gpt-vis 1.3.0**.
 
@@ -867,7 +884,7 @@ data
 ## Next steps
 
 See [Theme configuration reference](/docs/reference/theme-spec) for supported fields and [chart styling](/docs/styles) for per-chart overrides. Themes control appearance; data, layouts, and chart behavior stay in the chart configuration.
-3a:T961,import { ChartPreview } from '@/app/components/ChartPreview';
+3b:T961,import { ChartPreview } from '@/app/components/ChartPreview';
 
 Use the `theme` option for a report-wide appearance. Use the render configuration’s `style` when a single chart needs a different palette or supported mark settings.
 
@@ -936,7 +953,7 @@ Supported fields vary by chart. Follow the [chart examples](/examples) and [Them
 ## Keep node category colors
 
 A fixed `style.node.fill` takes priority over the palette, including under the theme’s `charts` overrides. Remove that fill when relationship nodes should keep different category colors. Shared stroke, radius, and label settings can still be used.
-3b:Ta25,GPTVis renders into a browser element. Create the instance after that element mounts, update it when the input changes, and destroy it when the view unmounts. Give the container a visible height.
+3c:Ta25,GPTVis renders into a browser element. Create the instance after that element mounts, update it when the input changes, and destroy it when the view unmounts. Give the container a visible height.
 
 ## React
 
@@ -1014,7 +1031,7 @@ Set `wrapper: true` in the constructor to include Chart / Code tabs and copy and
 Initialize the chart when its container is visible and has a measurable size. If a tab or dialog starts hidden, wait until it opens before rendering. Stop application streams and release the instance when the view closes.
 
 For components copied into your React project, see [shadcn/ui](/docs/integrations/shadcn). For chart code fences in chat or reports, see [Markdown](/docs/integrations/markdown).
-3c:Taed,Render visualization code fences through the browser SDK, while letting your Markdown renderer handle ordinary text and code. A visualization fence uses `vis` followed by the chart type.
+3d:Taed,Render visualization code fences through the browser SDK, while letting your Markdown renderer handle ordinary text and code. A visualization fence uses `vis` followed by the chart type.
 
 ## Author a visualization fence
 
@@ -1094,7 +1111,7 @@ MDX can import your chart component directly. In server-rendered frameworks, kee
 Pass the shared theme configuration when each chart instance is created. For streamed Markdown, preserve chart instances where possible and update them with the accumulated Syntax; repeatedly replacing the entire HTML also recreates the charts.
 
 See [streaming rendering](/docs/streaming) and the [Markdown ecosystem](/docs/integrations/ecosystem) for related adapters.
-3d:T10a1,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
+3e:T10a1,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
 
 ## Base Component
 
@@ -1248,7 +1265,7 @@ Install name pattern: `@gpt-vis/<type>`
 - `organization-chart` — Org hierarchy
 
 - `indented-tree` — Indented hierarchy
-3e:Te0f,## AVA
+3f:Te0f,## AVA
 
 [AVA](https://ava.antv.vision/) is AntV's framework for AI-driven data analysis. It connects to data, executes queries and calculations, and recommends visualizations. Its visualization workflow uses GPT-Vis to render chart configurations.
 
@@ -1298,7 +1315,7 @@ Have a plugin or integration? [Share it with us →](https://github.com/antvis/G
 ## Previous major version
 
 The React-oriented 0.x API has a separate [documentation website](https://gpt-vis-0.x-site.antv.vision/). This site describes the 1.x browser SDK.
-3f:Te66,Pass a theme configuration object through the `theme` option. Its `id` is metadata; it does not register a new theme name. The TypeScript type is `ThemeSpec`.
+40:Te66,Pass a theme configuration object through the `theme` option. Its `id` is metadata; it does not register a new theme name. The TypeScript type is `ThemeSpec`.
 
 ## Shape
 
@@ -1366,7 +1383,7 @@ Avoid a fixed node `fill` if categories should keep their palette colors. Fields
 ## Import and validate
 
 [Theme Studio](/themes) checks the shape of imported JSON and previews it across all 26 chart types. Inspect the charts you use before exporting. For TypeScript authoring, import `ThemeSpec` from `@antv/gpt-vis` and assign the object to that type.
-40:T17d3,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
+41:T17d3,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1430,7 +1447,7 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
 Highlight preserves original series colors and borders unless explicitly overridden. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
-41:T488,## Constructor
+42:T488,## Constructor
 
 ```js
 new GPTVis(options: VisualizationOptions)
@@ -1463,8 +1480,8 @@ gptVis.destroy(): void
 ```
 
 Destroys the GPTVis instance and cleans up all allocated resources.
-10:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L31",null,{"searchable":[{"slug":"introduction","text":"$32"},{"slug":"agent-skill","text":"$33"},{"slug":"quickstart","text":"$34"},{"slug":"syntax","text":"$35"},{"slug":"charts","text":"$36"},{"slug":"annotations","text":"$37"},{"slug":"streaming","text":"$38"},{"slug":"themes","text":"$39"},{"slug":"styles","text":"$3a"},{"slug":"integrations/frameworks","text":"$3b"},{"slug":"integrations/markdown","text":"$3c"},{"slug":"integrations/shadcn","text":"$3d"},{"slug":"integrations/ecosystem","text":"$3e"},{"slug":"reference/theme-spec","text":"$3f"},{"slug":"reference/annotation-options","text":"$40"},{"slug":"reference/api","text":"$41"}]}]]}],"$L42"]}]
-44:T83f,# Introduction
+10:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2f",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L2f",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L32",null,{"searchable":[{"slug":"introduction","text":"$33"},{"slug":"agent-skill","text":"$34"},{"slug":"quickstart","text":"$35"},{"slug":"syntax","text":"$36"},{"slug":"charts","text":"$37"},{"slug":"annotations","text":"$38"},{"slug":"streaming","text":"$39"},{"slug":"themes","text":"$3a"},{"slug":"styles","text":"$3b"},{"slug":"integrations/frameworks","text":"$3c"},{"slug":"integrations/markdown","text":"$3d"},{"slug":"integrations/shadcn","text":"$3e"},{"slug":"integrations/ecosystem","text":"$3f"},{"slug":"reference/theme-spec","text":"$40"},{"slug":"reference/annotation-options","text":"$41"},{"slug":"reference/api","text":"$42"}]}]]}],"$L43"]}]
+45:T83f,# Introduction
 
 Charts for AI agents and applications.
 
@@ -1493,24 +1510,24 @@ Your application supplies the data. GPT-Vis handles rendering, chart defaults, v
 ## Next steps
 
 [Install the Agent Skill](/docs/agent-skill), [start with the SDK](/docs/quickstart), or browse [all chart types](/docs/charts).
-22:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Get started"]}],["$","$L43",null,{"text":"$44","label":"Copy Markdown"}]]}],[["$","span","getting-started",{"id":"getting-started"}]],["$","h1",null,{"className":"site-page-title","children":"Introduction"}],["$","p",null,{"className":"docs-description text-pretty","children":"Charts for AI agents and applications."}]]}],["$","article",null,{"className":"docs-prose docs-introduction","children":[["$","p",null,{"children":"GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries."}],"\n",["$","h2",null,{"id":"choose-a-starting-point","children":"Choose a starting point"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["$L45"," install the ","$L46"," to choose charts, generate configurations, and create reusable themes."]}],"\n","$L47","\n","$L48","\n"]}],"\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51"]}],"$L52","$L53","$L54"]}],"$L55"]
-56:I[22243,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","1964","$1e","4193","$1f"],"default"]
-57:I[40042,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","1964","$1e","4193","$1f"],"DocsToc"]
-42:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L56",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$22:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L31",null,{"searchable":"$10:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$42:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-45:["$","strong",null,{"children":"Use an agent:"}]
-46:["$","$L56",null,{"href":"/docs/agent-skill","children":"chart-visualization Skill"}]
-47:["$","li",null,{"children":[["$","strong",null,{"children":"Build an application:"}]," follow the ",["$","$L56",null,{"href":"/docs/quickstart","children":"SDK quickstart"}]," to render your first chart in JavaScript or TypeScript."]}]
-48:["$","li",null,{"children":[["$","strong",null,{"children":"Explore the output:"}]," browse ",["$","$L56",null,{"href":"/examples","children":"chart examples"}]," or switch themes in the ",["$","$L56",null,{"href":"/#charts","children":"homepage gallery"}],"."]}]
-49:["$","h2",null,{"id":"one-theme-across-your-visualizations","children":"One theme across your visualizations"}]
-4a:["$","p",null,{"children":["The ",["$","code",null,{"children":"theme"}]," option accepts shared colors, typography, and supported style settings. Use the same object for statistical charts, relationship graphs, tables, and summaries. Explore the ",["$","$L56",null,{"href":"/themes","children":"theme gallery"}],", download its JSON, or ask your agent to create a theme from your brand references."]}]
-4b:["$","p",null,{"children":["Custom theme objects are available from ",["$","strong",null,{"children":"@antv/gpt-vis 1.3.0"}],". Use gallery presets by their built-in names, such as ",["$","code",null,{"children":"pop"}]," or ",["$","code",null,{"children":"midnight"}],". For a customized style, pass the complete JSON object. See ",["$","$L56",null,{"href":"/docs/themes","children":"themes and supported names"}],"."]}]
-4c:["$","h2",null,{"id":"model-output-rendered-as-it-arrives","children":"Model output, rendered as it arrives"}]
-4d:["$","p",null,{"children":["GPT-Vis accepts both ",["$","$L56",null,{"href":"/docs/syntax","children":"JSON and Syntax"}],". For streaming responses, pass the accumulated Syntax to the same instance as more text arrives. See ",["$","$L56",null,{"href":"/docs/streaming","children":"streaming rendering"}],"."]}]
-4e:["$","h2",null,{"id":"what-gpt-vis-handles","children":"What GPT-Vis handles"}]
-4f:["$","p",null,{"children":["Your application supplies the data. GPT-Vis handles rendering, chart defaults, visual styling, and supported chart interactions. Its ",["$","$L56",null,{"href":"/docs/annotations","children":"28 analysis annotations"}]," calculate supported summaries such as rankings, means, and crossings and display them in supported charts. Querying databases, forecasting, and explaining business causes belong in the agent or application that uses it."]}]
-50:["$","h2",null,{"id":"next-steps","children":"Next steps"}]
-51:["$","p",null,{"children":[["$","$L56",null,{"href":"/docs/agent-skill","children":"Install the Agent Skill"}],", ",["$","$L56",null,{"href":"/docs/quickstart","children":"start with the SDK"}],", or browse ",["$","$L56",null,{"href":"/docs/charts","children":"all chart types"}],"."]}]
-52:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
-53:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","span",null,{}],["$","$L56",null,{"href":"/docs/agent-skill","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"Agent Skill"}]]}]]}]
-54:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
-55:["$","$L57","introduction",{}]
+22:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2f",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Get started"]}],["$","$L44",null,{"text":"$45","label":"Copy Markdown"}]]}],[["$","span","getting-started",{"id":"getting-started"}]],["$","h1",null,{"className":"site-page-title","children":"Introduction"}],["$","p",null,{"className":"docs-description text-pretty","children":"Charts for AI agents and applications."}]]}],["$","article",null,{"className":"docs-prose docs-introduction","children":[["$","p",null,{"children":"GPT-Vis is an open-source visualization library for AI agents and applications. It renders 26 types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries."}],"\n",["$","h2",null,{"id":"choose-a-starting-point","children":"Choose a starting point"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["$L46"," install the ","$L47"," to choose charts, generate configurations, and create reusable themes."]}],"\n","$L48","\n","$L49","\n"]}],"\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52"]}],"$L53","$L54","$L55"]}],"$L56"]
+57:I[22243,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","3259","$2e"],"default"]
+58:I[40042,["9185","$12","1600","$13","7056","$14","4428","$15","422","$6","8409","$16","6664","$17","5909","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","8381","$1c","8946","$1d","3259","$2e"],"DocsToc"]
+43:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L57",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2f",null,{"ref":"$undefined","icon":"$22:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L32",null,{"searchable":"$10:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2f",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L2f",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L2f",null,{"ref":"$undefined","icon":"$43:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+46:["$","strong",null,{"children":"Use an agent:"}]
+47:["$","$L57",null,{"href":"/docs/agent-skill","children":"chart-visualization Skill"}]
+48:["$","li",null,{"children":[["$","strong",null,{"children":"Build an application:"}]," follow the ",["$","$L57",null,{"href":"/docs/quickstart","children":"SDK quickstart"}]," to render your first chart in JavaScript or TypeScript."]}]
+49:["$","li",null,{"children":[["$","strong",null,{"children":"Explore the output:"}]," browse ",["$","$L57",null,{"href":"/examples","children":"chart examples"}]," or switch themes in the ",["$","$L57",null,{"href":"/#charts","children":"homepage gallery"}],"."]}]
+4a:["$","h2",null,{"id":"one-theme-across-your-visualizations","children":"One theme across your visualizations"}]
+4b:["$","p",null,{"children":["The ",["$","code",null,{"children":"theme"}]," option accepts shared colors, typography, and supported style settings. Use the same object for statistical charts, relationship graphs, tables, and summaries. Explore the ",["$","$L57",null,{"href":"/themes","children":"theme gallery"}],", download its JSON, or ask your agent to create a theme from your brand references."]}]
+4c:["$","p",null,{"children":["Custom theme objects are available from ",["$","strong",null,{"children":"@antv/gpt-vis 1.3.0"}],". Use gallery presets by their built-in names, such as ",["$","code",null,{"children":"pop"}]," or ",["$","code",null,{"children":"midnight"}],". For a customized style, pass the complete JSON object. See ",["$","$L57",null,{"href":"/docs/themes","children":"themes and supported names"}],"."]}]
+4d:["$","h2",null,{"id":"model-output-rendered-as-it-arrives","children":"Model output, rendered as it arrives"}]
+4e:["$","p",null,{"children":["GPT-Vis accepts both ",["$","$L57",null,{"href":"/docs/syntax","children":"JSON and Syntax"}],". For streaming responses, pass the accumulated Syntax to the same instance as more text arrives. See ",["$","$L57",null,{"href":"/docs/streaming","children":"streaming rendering"}],"."]}]
+4f:["$","h2",null,{"id":"what-gpt-vis-handles","children":"What GPT-Vis handles"}]
+50:["$","p",null,{"children":["Your application supplies the data. GPT-Vis handles rendering, chart defaults, visual styling, and supported chart interactions. Its ",["$","$L57",null,{"href":"/docs/annotations","children":"28 analysis annotations"}]," calculate supported summaries such as rankings, means, and crossings and display them in supported charts. Querying databases, forecasting, and explaining business causes belong in the agent or application that uses it."]}]
+51:["$","h2",null,{"id":"next-steps","children":"Next steps"}]
+52:["$","p",null,{"children":[["$","$L57",null,{"href":"/docs/agent-skill","children":"Install the Agent Skill"}],", ",["$","$L57",null,{"href":"/docs/quickstart","children":"start with the SDK"}],", or browse ",["$","$L57",null,{"href":"/docs/charts","children":"all chart types"}],"."]}]
+53:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
+54:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","span",null,{}],["$","$L57",null,{"href":"/docs/agent-skill","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"Agent Skill"}]]}]]}]
+55:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
+56:["$","$L58","introduction",{}]
