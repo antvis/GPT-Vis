@@ -1,5 +1,79 @@
 import { describe, expect, it } from 'vitest';
-import { axisRange, quantileValue } from '../../src/annotation/utils';
+import {
+  axisRange,
+  numericRows,
+  quantileValue,
+  selectExtreme,
+  selectRange,
+  selectRank,
+  selectRows,
+} from '../../src/annotation/utils';
+
+describe('selectRows', () => {
+  it('deduplicates overlapping selectors in source order', () => {
+    const data = [
+      { id: 'a', group: 'North' },
+      { id: 'b', group: 'South' },
+      { id: 'c', group: 'North' },
+    ];
+    expect(selectRows(data, [{ id: 'c' }, { group: 'North' }])).toEqual([data[0], data[2]]);
+    expect(selectRows(data, { id: 'missing' }, { allowUnmatched: true })).toEqual([]);
+    expect(() => selectRows(data, { id: 'missing' })).toThrow('matches no data');
+  });
+});
+
+describe('numericRows', () => {
+  it('omits missing and nonfinite values but does not coerce numeric strings', () => {
+    const row = { value: 0 };
+    expect(
+      numericRows([row, { value: null }, { value: NaN }, { value: Infinity }], 'value'),
+    ).toEqual([{ row, value: 0 }]);
+    expect(() => numericRows([{ value: '10' }], 'value')).toThrow('finite numeric');
+  });
+});
+
+describe('selectExtreme', () => {
+  it('finds both ends of an unsorted ISO date field and preserves ties', () => {
+    const data = ['2026-01-03', '2026-01-01', '2026-01-04', '2026-01-04'].map((date, id) => ({
+      date,
+      id,
+    }));
+    expect(selectExtreme(data, 'date', true, true)).toEqual([data[2], data[3]]);
+    expect(selectExtreme(data, 'date', false, true)).toEqual([data[1]]);
+  });
+});
+
+describe('selectRank', () => {
+  it('breaks ties in source order without mutating input', () => {
+    const data = [20, 40, 40, 10].map((value, id) => ({ value, id }));
+    const original = [...data];
+    expect(selectRank(data, 'value', 1, true)).toEqual([data[1]]);
+    expect(selectRank(data, 'value', 99, false)).toEqual([data[3], data[0], data[1], data[2]]);
+    expect(data).toEqual(original);
+  });
+
+  it.each([0, 1.5, Infinity])('rejects invalid rank size %s', (n) => {
+    expect(() => selectRank([{ value: 10 }], 'value', n, true)).toThrow('positive integer');
+  });
+});
+
+describe('selectRange', () => {
+  it('includes both endpoints inside and excludes them outside', () => {
+    const data = [10, 20, 30, 40, 50].map((value) => ({ value }));
+    expect(selectRange(data, 'value', [20, 40], false)).toEqual(data.slice(1, 4));
+    expect(selectRange(data, 'value', [20, 40], true)).toEqual([data[0], data[4]]);
+    expect(selectRange(data, 'value', [40, 40], false)).toEqual([data[3]]);
+  });
+
+  it.each([
+    [40, 20],
+    [20, Infinity],
+  ] as const)('rejects bounds %s to %s', (low, high) => {
+    expect(() => selectRange([{ value: 30 }], 'value', [low, high], false)).toThrow(
+      'ordered bounds',
+    );
+  });
+});
 
 describe('quantileValue', () => {
   it.each([

@@ -45,7 +45,7 @@ function bind(
     chartType,
     chart,
     annotations,
-    mapping: { x: 'category', y: 'value', data, interval: true },
+    mapping: { x: 'category', y: 'value', series: 'group', data, interval: true },
     themeObject: theme,
   });
   return { base: (options.children as Mark[])[0], options, cleanup };
@@ -101,16 +101,53 @@ describe('persistent highlights on chart elements', () => {
     expect(base.style!.opacity(data[2])).toBe(0.128);
   });
 
-  it('preserves stroke weight for both partial and complete series selections', () => {
+  it('leaves lines unchanged for observation highlights and keeps complete series emphasis', () => {
     const { base } = bind([{ type: 'highlight', data: { category: 'B' } }], 'line');
     expect(base.style!.lineWidth).toBe(1.5);
-    expect(base.style!.opacity([data[2]])).toBe(0.128);
+    expect(base.style!.opacity).toBe(0.8);
     const full = bind([{ type: 'highlight', data: { group: 'North' } }], 'line').base;
     expect(full.style!.lineWidth).toBe(1.5);
     expect(full.style!.stroke).toBeUndefined();
+    expect(full.style!.opacity([data[0], data[1]])).toBe(0.8);
+    expect(full.style!.opacity([data[2]])).toBe(0.128);
   });
 
-  it('treats a series covered by several highlights as fully selected', () => {
+  it('keeps a styled last point independent of whole-series emphasis, even for a one-row series', () => {
+    const annotations: RendererAnnotation<Row, 'g2'>[] = [
+      { type: 'group', data: { group: 'North' }, style: { dimOpacity: 0.3, lineWidth: 6 } },
+      {
+        type: 'last',
+        data: { group: 'South' },
+        style: { dimOpacity: 0.05, stroke: '#f00', lineWidth: 4 },
+      },
+    ];
+    const { base, options } = bind(annotations, 'line');
+    expect(base.style!.opacity(data.slice(0, 2))).toBe(0.8);
+    expect(base.style!.opacity(data.slice(2))).toBe(0.24);
+    expect(base.style!.lineWidth(data.slice(0, 2))).toBe(6);
+    expect(base.style!.lineWidth(data.slice(2))).toBe(1.5);
+    expect(base.style!.stroke).toBeUndefined();
+    const [selected, last, marker] = (options.children as Mark[]).slice(1);
+    expect(selected.labels![0].text()).toBe('North');
+    expect(last.labels![0].text()).toBe('Last: 18');
+    expect(marker.data).toEqual([data[2]]);
+    expect(marker.style).toMatchObject({ stroke: '#f00', lineWidth: 4 });
+  });
+
+  it('does not let a partial highlight affect an unselected line alongside a whole series', () => {
+    const { base, options } = bind(
+      [
+        { type: 'highlight', data: { group: 'South' }, style: { dimOpacity: 0.3 } },
+        { type: 'highlight', data: { category: 'B' }, style: { dimOpacity: 0.05 } },
+      ],
+      'line',
+    );
+    expect(base.style!.opacity(data.slice(0, 2))).toBe(0.24);
+    expect(base.style!.opacity(data.slice(2))).toBe(0.8);
+    expect((options.children as Mark[])[1].data).toEqual([data[1]]);
+  });
+
+  it('keeps separately selected observations as points even when they cover every series', () => {
     const { base, options } = bind(
       [
         { type: 'highlight', data: { category: 'A' } },
@@ -119,7 +156,59 @@ describe('persistent highlights on chart elements', () => {
       'line',
     );
     expect(base.style!.lineWidth).toBe(1.5);
-    expect(options.children as Mark[]).toHaveLength(1);
+    expect(base.style!.opacity).toBe(0.8);
+    expect((options.children as Mark[]).slice(1).flatMap((mark) => mark.data)).toEqual([
+      data[0],
+      data[2],
+      data[1],
+    ]);
+  });
+
+  it('keeps point settings independent of a group selection on the same line', () => {
+    const { base, options } = bind(
+      [
+        {
+          type: 'group',
+          data: { group: 'North' },
+          label: '',
+          style: { dimOpacity: 0.3, lineWidth: 6 },
+        },
+        {
+          type: 'highlight',
+          data: { group: 'North', category: 'B' },
+          style: { dimOpacity: 0.05, stroke: '#f00', lineWidth: 4 },
+        },
+      ],
+      'line',
+    );
+    expect(base.style!.opacity(data.slice(2))).toBe(0.24);
+    expect(base.style!.lineWidth(data.slice(0, 2))).toBe(6);
+    expect(base.style!.stroke).toBeUndefined();
+    const [, marker] = options.children as Mark[];
+    expect(marker.data).toEqual([data[1]]);
+    expect(marker.style).toMatchObject({ stroke: '#f00', lineWidth: 4 });
+  });
+
+  it('splits series and point selectors in the same highlight without splitting its label', () => {
+    const { base, options } = bind(
+      [{ type: 'highlight', data: [{ group: 'South' }, { category: 'B' }], label: 'Focus' }],
+      'line',
+    );
+    expect(base.style!.opacity(data.slice(0, 2))).toBe(0.128);
+    expect(base.style!.opacity(data.slice(2))).toBe(0.8);
+    const [, label, marker] = options.children as Mark[];
+    expect(label.labels![0].text()).toBe('Focus');
+    expect(marker.data).toEqual([data[1]]);
+  });
+
+  it('does not promote computed observation highlights even when all points are selected', () => {
+    const { base, options } = bind([{ type: 'topN', n: 3, label: '' }], 'line');
+    expect(base.style!.opacity).toBe(0.8);
+    expect((options.children as Mark[]).slice(1).flatMap((mark) => mark.data)).toEqual([
+      data[1],
+      data[2],
+      data[0],
+    ]);
   });
 
   it('supports theme defaults, explicit style overrides and disabling dimming', () => {

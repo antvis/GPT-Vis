@@ -36,12 +36,7 @@ import {
   topN,
   valley,
 } from './components';
-import {
-  mergeAnnotations,
-  mergeResults,
-  type AnnotationEntry,
-  type AnnotationGroup,
-} from './merge';
+import { mergeAnnotations, mergeResults, type AnnotationGroup } from './merge';
 import type {
   G2AnnotationContext,
   G6AnnotationContext,
@@ -102,11 +97,19 @@ export interface AnnotationResult {
   cleanup?: () => void;
 }
 
+type DrawArgs<K extends AnnotationType, R extends AnnotationRenderer, T extends object> = [
+  annotations: Extract<RendererAnnotation<T, R>, { type: K }>[],
+  context: AnnotationContexts<T>[R],
+];
+
 export type AnnotationDraw<K extends AnnotationType, R extends AnnotationRenderer> = <
   T extends object,
 >(
-  annotations: Extract<RendererAnnotation<T, R>, { type: K }>[],
-  context: AnnotationContexts<T>[R],
+  ...args: DrawArgs<K, R, T>
+) => AnnotationResult;
+
+type DrawForRows<K extends AnnotationType, R extends AnnotationRenderer, T extends object> = (
+  ...args: DrawArgs<K, R, T>
 ) => AnnotationResult;
 
 /** Components return configurations and/or deferred drawing, never drawing during preparation. */
@@ -117,19 +120,22 @@ export type AnnotationComponent<
   [P in R]: <T extends object>(
     annotations: Extract<RendererAnnotation<T, P>, { type: K }>[],
     context: AnnotationSources<T>[P],
-  ) => (RendererAnnotation<T, P> | AnnotationDraw<K, P>)[] | AnnotationDraw<K, P>;
+  ) => PrepareResult<RendererAnnotation<T, P>, DrawForRows<K, P, T>>;
 };
 
-type DrawingEntry<T extends object, R extends AnnotationRenderer> = AnnotationEntry<
-  RendererAnnotation<T, R>,
-  AnnotationContexts<T>[R]
->;
+type PrepareResult<A, Draw> = (A | Draw)[] | Draw;
+type DrawingEntry<T extends object, R extends AnnotationRenderer> = {
+  annotation: RendererAnnotation<T, R>;
+  draw: AnnotationGroup<RendererAnnotation<T, R>, AnnotationContexts<T>[R]>['draw'];
+};
 
-type PreparationEntry<T extends object, R extends AnnotationRenderer> = AnnotationEntry<
-  RendererAnnotation<T, R>,
-  AnnotationSources<T>[R],
-  (RendererAnnotation<T, R> | DrawingEntry<T, R>['draw'])[] | DrawingEntry<T, R>['draw']
->;
+type PreparationEntry<T extends object, R extends AnnotationRenderer> = {
+  annotation: RendererAnnotation<T, R>;
+  prepare: (
+    annotations: RendererAnnotation<T, R>[],
+    context: AnnotationSources<T>[R],
+  ) => PrepareResult<RendererAnnotation<T, R>, DrawingEntry<T, R>['draw']>;
+};
 
 const drawingComponents = {
   path,
@@ -220,7 +226,7 @@ export function prepareAnnotations<T extends object, R extends AnnotationRendere
   const expanded = expandAnnotations<T, R>(renderer, annotations, context);
   // Group selections before deriving points; the final merge groups the resulting drawing tasks.
   const groups = mergeAnnotations(expanded);
-  return groups.flatMap(({ annotations, draw: prepare }) => {
+  return groups.flatMap(({ annotations, prepare }) => {
     const result = prepare(annotations, context);
     return (Array.isArray(result) ? result : [result]).flatMap((prepared): DrawingEntry<T, R>[] =>
       typeof prepared === 'function'
@@ -251,17 +257,18 @@ function expandAnnotations<T extends object, R extends AnnotationRenderer>(
     // The registry preserves the type/renderer pairing; erase it only at this dynamic lookup.
     const prepare = (registration &&
       (registration.component as Partial<AnnotationComponent<AnnotationType>>)[renderer]) as
-      PreparationEntry<T, R>['draw'] | undefined;
+      PreparationEntry<T, R>['prepare'] | undefined;
     if (
       !registration ||
       !prepare ||
       !(registration.charts as readonly ChartType[]).includes(context.chartType)
     )
       throw new Error(`Unsupported ${context.chartType} annotation type: ${annotation.type}.`);
-    return { annotation, draw: prepare };
+    return { annotation, prepare };
   });
-  return entries.flatMap(({ annotation, draw: prepare }) => {
-    if (Object.hasOwn(drawingComponents, annotation.type)) return [{ annotation, draw: prepare }];
+  return entries.flatMap((entry) => {
+    const { annotation, prepare } = entry;
+    if (Object.hasOwn(drawingComponents, annotation.type)) return [entry];
     const result = prepare([annotation], context);
     if (typeof result === 'function')
       throw new Error('Semantic annotations must return configurations.');

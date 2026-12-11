@@ -1,10 +1,15 @@
 import type { Annotation } from '../../types/annotation';
-import type { Point } from '../layout';
+import { sameAnchor, type Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
-import type { G2AnnotationContext, MarkElement } from '../runtime';
-import { createPointPulse } from '../utils';
+import type { G2AnnotationContext } from '../runtime';
 
-/** Mark geometry and point halos belong to the same capability on both rendering stacks. */
+type PointGeometryContext = Pick<
+  G2AnnotationContext<object>,
+  'axisValue' | 'tryAxisValue' | 'axisInvert' | 'getSeriesGeometry' | 'sampleLine'
+>;
+
+type ResolvedPoint = { position: Point; label?: string };
+
 export const point: AnnotationComponent<'point', 'g2' | 'g6'> & {
   create: typeof createPoint;
 } = {
@@ -17,15 +22,16 @@ type PointPreset = {
   /** Follow the source mark's position and series color. */
   useSourceGeometry?: boolean;
   fillOpacity?: number;
+  dimOpacity?: number;
   shape?: string;
   outline?: string;
-  zIndex?: number;
+  layer?: 'symbol';
   halo?: boolean;
   visible?: () => boolean;
-  positions?: (
-    context: Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>,
+  resolve?: (
+    context: PointGeometryContext,
     coordinate: Parameters<G2AnnotationContext<object>['position']>[1],
-  ) => Point[];
+  ) => ResolvedPoint[];
 };
 
 const presets = new WeakMap<object, PointPreset>();
@@ -43,122 +49,99 @@ function createPoint<T extends object>(
 
 const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
   const { defaults } = context;
-  // G2 copies attributes onto retained shapes when updating native marks.
-  const owner = Symbol('point');
-  let disposed = false;
-  let pulse: ReturnType<typeof createPointPulse> | undefined;
-  const update = () => {
-    if (disposed) return;
-    const scene = context.getScene();
-    // Native exit elements remain mounted until their transition cleanup finishes.
-    const elements = (scene.querySelectorAll('.element') as MarkElement[]).filter(
-      (element) => !element.__removed__,
-    );
-    const points = elements.filter(
-      (element) => element.getAttribute('annotationPoint')?.owner === owner,
-    );
-    pulse?.clear();
-    if (!points.length) return;
-    const centers = elements.flatMap((element): Point[] => {
-      if (element.markType !== 'point' || !element.isVisible()) return [];
-      const { halfExtents } = element.getLocalBounds();
-      if (!halfExtents[0] && !halfExtents[1]) return [];
-      const { points } = element.__data__;
-      const a = points[0],
-        b = points[points.length - 1];
-      return [[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]];
-    });
-    for (const element of points) {
-      const {
-        anchor,
-        size,
-        color,
-        fill,
-        stroke,
-        pulse: animated,
-        halo,
-      } = element.getAttribute('annotationPoint');
-      const covered = fill === undefined && hasPointAt(centers, anchor);
-      element.setAttribute('fill', fill ?? (covered ? 'transparent' : color));
-      element.setAttribute('stroke', covered ? 'transparent' : stroke);
-      if (halo) {
-        pulse ??= createPointPulse(scene, defaults.pulse, update);
-        pulse.add(element.parentNode!, anchor, size, color, animated);
-      }
-    }
-  };
+  const line = context.chartType === 'line';
   return {
-    update,
-    cleanup() {
-      disposed = true;
-      pulse?.destroy();
-    },
-    marks: annotations.map((annotation) => {
+    marks: annotations.flatMap((annotation) => {
       const preset = presets.get(annotation);
       const useSourceGeometry = preset?.useSourceGeometry;
       const size = annotation.style?.size ?? defaults.size;
       const stroke = annotation.style?.stroke ?? defaults.stroke;
-      const outline = preset?.outline ?? annotation.style?.stroke ?? defaults.pointStroke;
       const shape = preset?.shape ?? defaults.shape;
+      const { colorChannel, outline: defaultOutline } = defaults.getAnnotationPointStyle(shape);
+      const fill = annotation.style?.fill;
+      const outline = preset?.outline ?? annotation.style?.stroke ?? defaultOutline;
       const radius = size * (preset?.halo === false ? 1 : defaults.pulse.endScale);
-      let resolved: Point[] = [];
-      return context.createMark(annotation, {
+      const data = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
+      const positionsOf = (coordinate: Parameters<typeof context.position>[1]) =>
+        data.map((datum) => context.position(datum, coordinate, !!useSourceGeometry));
+      const axes = annotation.dropTo ?? [];
+      if (!Array.isArray(axes) || axes.some((axis) => axis !== 'x' && axis !== 'y'))
+        throw new Error('Invalid annotation: point dropTo needs an array of x or y axes.');
+      const guides = [...new Set(axes)].map((axis) =>
+        context.createMark(annotation, {
+          nativeType: 'line',
+          clip: true,
+          style: { stroke, lineWidth: defaults.lineWidth.path, lineDash: [4, 4] },
+          label: false,
+          decorate: (element, points) => element.setAttribute('annotationSegments', [points]),
+          geometry: () => (_index, _scale, _value, coordinate) => {
+            const transposed = coordinate
+              .getOptions()
+              .transformations?.some(([type]) => type === 'transpose');
+            // The logical Y axis is at the bottom after transpose, otherwise on the left.
+            const yAxisX = transposed ? 1 : 0;
+            const indices: number[] = [];
+            const segments: Point[][] = [];
+            positionsOf(coordinate).forEach((position, index) => {
+              if (!position?.every(Number.isFinite)) return;
+              const [x, y] = position;
+              const end: Point = axis === 'x' ? [x, 1] : [yAxisX, y];
+              if (sameAnchor(position, end)) return;
+              indices.push(index);
+              segments.push([coordinate.map(position) as Point, coordinate.map(end) as Point]);
+            });
+            return [indices, segments];
+          },
+        }),
+      );
+      const resolve = preset?.resolve;
+      let resolved: ResolvedPoint[] = [];
+      const marker = context.createMark(annotation, {
         nativeType: 'point',
         shape,
-        zIndex: preset?.zIndex,
+        layer: preset?.layer,
+        point: {
+          size,
+          radius,
+          fallbackColor: stroke,
+          colorChannel,
+          sourceColor: useSourceGeometry ? () => context.color(data[0]) : undefined,
+          fill,
+          outline,
+          dimOpacity: preset?.dimOpacity,
+          pulse: annotation.pulse,
+          halo: preset?.halo !== false,
+        },
         encode: { size },
-        data: preset?.positions
-          ? (coordinate) => {
-              resolved = preset.visible?.() === false ? [] : preset.positions!(context, coordinate);
-              return resolved.map((position) => ({ position }));
-            }
-          : undefined,
+        data:
+          resolve &&
+          ((coordinate) =>
+            (resolved = preset.visible?.() === false ? [] : resolve(context, coordinate))),
         labelGap: radius,
         label: {
           annotationPreferSide: true,
           connectorStroke: stroke,
+          ...(resolve &&
+            annotation.label === undefined && {
+              text: ({ label }: ResolvedPoint) => label ?? '',
+              background: ({ label }: ResolvedPoint) => label !== undefined,
+              visibility: ({ label }: ResolvedPoint) =>
+                label === undefined ? 'hidden' : 'visible',
+            }),
         },
         style: {
           shape,
-          stroke: outline,
+          stroke: outline ?? stroke,
           lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.point,
-          fill: annotation.style?.fill ?? 'transparent',
-          fillOpacity: preset?.fillOpacity,
-        },
-        decorate: (element, points) => {
-          const [a, b = a] = points;
-          const fill = annotation.style?.fill;
-          const anchor: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-          element.setAttribute('annotationBounds', {
-            x: anchor[0] - radius,
-            y: anchor[1] - radius,
-            width: radius * 2,
-            height: radius * 2,
-          });
-          element.setAttribute('annotationPoint', {
-            owner,
-            anchor,
-            size,
-            color: useSourceGeometry
-              ? (fill ??
-                context.color(
-                  Array.isArray(annotation.data) ? annotation.data[0] : annotation.data,
-                ))
-              : fill && fill !== 'none' && fill !== 'transparent'
-                ? fill
-                : stroke,
-            fill,
-            stroke: outline,
-            pulse: annotation.pulse,
-            halo: preset?.halo !== false,
-          });
+          fill: fill ?? (line && colorChannel === 'fill' ? stroke : 'transparent'),
+          fillOpacity: preset?.fillOpacity ?? (line ? 1 : undefined),
         },
         geometry: (native) => (_index, scale, value, coordinate) => {
-          if (preset?.visible?.() === false) return [[], []];
-          const data = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
-          const positions = preset?.positions
-            ? resolved
-            : data.map((datum) => context.position(datum, coordinate, !!useSourceGeometry));
+          const positions = resolve
+            ? resolved.map(({ position }) => position)
+            : preset?.visible?.() === false
+              ? []
+              : positionsOf(coordinate);
           // Resolved anchors are positions, even when the source view exposes interval ends.
           const channels = { ...value };
           for (const key of ['x1', 'y1', 'dx', 'dy']) delete channels[key];
@@ -174,6 +157,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           );
         },
       });
+      return [...guides, marker];
     }),
   };
 };
@@ -189,7 +173,9 @@ const drawG6: AnnotationDraw<'point', 'g6'> = (annotations, context) => {
       const halo = r * defaults.pulse.endScale;
       context.boxes.push({ x: x - halo, y: y - halo, width: halo * 2, height: halo * 2 });
       const stroke = annotation.style?.stroke ?? defaults.stroke;
-      const covered = annotation.style?.fill === undefined && hasPointAt(context.centers, anchor);
+      const covered =
+        annotation.style?.fill === undefined &&
+        context.centers.some((center) => sameAnchor(center, anchor));
       const paint = {
         lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.point,
         stroke: covered ? 'transparent' : (annotation.style?.stroke ?? defaults.pointStroke),
@@ -236,8 +222,3 @@ const drawG6: AnnotationDraw<'point', 'g6'> = (annotations, context) => {
   }
   return {};
 };
-
-/** Allow only floating-point differences between mapped renderer coordinates. */
-function hasPointAt(points: Point[], [x, y]: Point) {
-  return points.some(([px, py]) => Math.hypot(px - x, py - y) < 1e-6);
-}

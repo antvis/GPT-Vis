@@ -1,4 +1,3 @@
-import type { MarkComponent, ShapeComponent } from '@antv/g2';
 import type { AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
@@ -96,7 +95,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
         }) as AnnotationData<(typeof mapping.data)[number]>;
       const createMarker = (
         sample: Sample & { direction: Direction },
-        positions?: NonNullable<Parameters<typeof point.create>[1]>['positions'],
+        resolvePoint?: NonNullable<Parameters<typeof point.create>[1]>['resolve'],
       ) => {
         const color =
           annotation.style?.stroke ??
@@ -105,9 +104,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
         return point.create(
           {
             data: position(sample),
-            label:
-              annotation.label ??
-              `${sample.direction === 'up' ? 'Crosses above' : 'Crosses below'}${annotation.threshold === undefined ? '' : ` ${formatNumber(annotation.threshold)}`}`,
+            label: annotation.label ?? '',
             pulse: annotation.pulse ?? false,
             style: {
               ...annotation.style,
@@ -120,9 +117,9 @@ export const crossing: AnnotationComponent<'crossing'> = {
           {
             shape: sample.direction === 'up' ? 'triangle' : 'triangleDown',
             outline: annotation.style?.stroke ?? defaults.pointStroke,
-            zIndex: 2,
+            layer: 'symbol',
             visible,
-            positions,
+            resolve: resolvePoint,
           },
         );
       };
@@ -226,7 +223,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
         createMarker({ ...seed, direction: side }, (geometry, coordinate) =>
           intersections(resolve(geometry, coordinate))
             .filter((sample) => sample.direction === side)
-            .map((sample) => [Number(sample.x), -sample.y!] as Point),
+            .map((sample) => ({ position: [Number(sample.x), -sample.y!] })),
         ),
       );
       const bands =
@@ -252,66 +249,25 @@ export const crossing: AnnotationComponent<'crossing'> = {
 type Sample = { x: string | number; y: number | null };
 type Compared = Sample & { other: number | null; difference: number | null };
 type Direction = 'up' | 'down';
-type GeometryContext = Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>;
+type GeometryContext = Pick<G2AnnotationContext<object>, 'axisValue' | 'sampleLine'>;
 type Coordinate = Parameters<G2AnnotationContext<object>['position']>[1];
-type Command = [string, ...number[]];
 
-/** G2 owns the curve construction; crossing only reads and flattens its detached path. */
+/** Project native line samples back to the comparison coordinates. */
 function sampleCurve(
   type: string,
   samples: Sample[],
   context: GeometryContext,
   coordinate: Coordinate,
 ): Sample[] {
-  const library = context.library;
-  const line = library['mark.line'] as MarkComponent;
-  const shape = line.props!.shape![type];
-  const element = shape({}, { document: context.getScene(), coordinate } as NonNullable<
-    Parameters<ShapeComponent>[1]
-  >)(
+  const paths = context.sampleLine(
     samples.map(({ x, y }) =>
       y === null
         ? [NaN, NaN]
         : (coordinate.map([context.axisValue('x', x), context.axisValue('y', y)]) as Point),
     ),
-    {},
-    { color: 'none', lineWidth: 0 },
+    coordinate,
+    { shape: type },
   );
-  let commands: Command[];
-  try {
-    // Detached shapes have not run G's style parser yet; D3 emits only M/L/C/Z commands here.
-    const path = element.getAttribute('d');
-    commands =
-      typeof path === 'string'
-        ? Array.from(path.matchAll(/([MLCZ])([^MLCZ]*)/g), ([, command, values]) => [
-            command,
-            ...(values.match(/[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g) ?? []).map(Number),
-          ])
-        : [];
-  } finally {
-    element.destroy();
-  }
-  const paths: Point[][] = [];
-  for (const [command, ...values] of commands) {
-    const end: Point = [values.at(-2)!, values.at(-1)!];
-    switch (command) {
-      case 'M':
-        paths.push([end]);
-        break;
-      case 'L':
-        paths.at(-1)!.push(end);
-        break;
-      case 'C': {
-        const path = paths.at(-1)!;
-        flattenCubic(path.at(-1)!, [values[0], values[1]], [values[2], values[3]], end, path);
-        break;
-      }
-      case 'Z':
-        break; // G2 closes single-observation lines without introducing another observation.
-      default:
-        throw new Error(`Invalid annotation: unsupported crossing path command ${command}.`);
-    }
-  }
   const projected = paths.map((points) =>
     points.map((point): Sample => {
       const [x, y] = coordinate.invert(point);
@@ -329,28 +285,6 @@ function sampleCurve(
     result.push(...path);
   }
   return result;
-}
-
-/** Subdivide in screen pixels so marker and fill errors remain below a visible pixel. */
-function flattenCubic(a: Point, b: Point, c: Point, d: Point, points: Point[], depth = 0) {
-  const length = Math.hypot(d[0] - a[0], d[1] - a[1]);
-  const distance = (p: Point) =>
-    length
-      ? Math.abs((d[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (d[1] - a[1])) / length
-      : Math.hypot(p[0] - a[0], p[1] - a[1]);
-  if (depth >= 16 || Math.max(distance(b), distance(c)) <= 0.1) {
-    points.push(d);
-    return;
-  }
-  const middle = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const ab = middle(a, b),
-    bc = middle(b, c),
-    cd = middle(c, d);
-  const abc = middle(ab, bc),
-    bcd = middle(bc, cd),
-    center = middle(abc, bcd);
-  flattenCubic(a, ab, abc, center, points, depth + 1);
-  flattenCubic(center, bcd, cd, d, points, depth + 1);
 }
 
 /** Preserve both limits at a step's vertical edge; ordinary curves have identical limits. */

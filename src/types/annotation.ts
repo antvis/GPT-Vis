@@ -21,7 +21,7 @@ interface RangeStyle extends LineStyle {
 }
 
 interface PointStyle extends StrokeStyle {
-  /** Defaults to a ring at existing points, or a filled marker at empty positions. */
+  /** Line markers keep the original point color when matched. Other charts keep existing points visible. */
   fill?: string;
   /** Marker size in pixels, matching theme point sizing: circle radius; other shapes scale proportionally. */
   size?: number;
@@ -165,7 +165,13 @@ interface AnnotationDefinitions<T extends object> {
   };
   range: { g2: RangeOptions<T> };
   connector: { g2: ConnectorOptions<T>; g6: ConnectorOptions<T> };
-  point: { g2: PointOptions<T>; g6: PointOptions<T> };
+  point: {
+    g2: PointOptions<T> & {
+      /** Draw dashed guides from the marker to the specified logical axes. */
+      dropTo?: ('x' | 'y')[];
+    };
+    g6: PointOptions<T>;
+  };
   text: { g2: TextOptions<T>; g6: TextOptions<T> };
   highlight: {
     g2: AnnotationOptions<HighlightStyle> & { data: Selection<T> };
@@ -204,7 +210,13 @@ interface AnnotationDefinitions<T extends object> {
     };
   };
   thresholdX: { g2: AnnotationOptions<LineStyle> & { threshold: string | number } };
-  thresholdY: { g2: AnnotationOptions<LineStyle> & { threshold: number } };
+  thresholdY: {
+    g2: AnnotationOptions<LineStyle> & {
+      threshold: number;
+      /** X-axis endpoints of the line. Omit to span the plot. */
+      span?: AxisRangeOptions['range'];
+    };
+  };
   target: {
     g2: AnnotationOptions<LineStyle> & { axis?: 'x' | 'y' } & (
         { target: number; data?: never } | { target?: never; data: AnnotationData<T>[] }

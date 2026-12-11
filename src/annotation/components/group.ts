@@ -38,20 +38,20 @@ export const group: AnnotationComponent<'group', 'g2'> = {
       const available = new Set<unknown>(mapping.data.map((row) => row[field]));
       if (mapping.data.length && targets.some((target) => !available.has(target.group)))
         throw new Error('Invalid annotation: group matches no series.');
+      const createSeriesHighlight = (rows: typeof mapping.data, label: string) =>
+        highlight.create({ data: rows, label, style: annotation.style }, 'series');
       const highlights =
         annotation.label === undefined
           ? [...names].flatMap((name) =>
-              highlight.create({
-                data: mapping.data.filter((row) => row[field] === name),
-                label: String(name),
-                style: annotation.style,
-              }),
+              createSeriesHighlight(
+                mapping.data.filter((row) => row[field] === name),
+                String(name),
+              ),
             )
-          : highlight.create({
-              data: mapping.data.filter((row) => names.has(row[field])),
-              label: annotation.label,
-              style: annotation.style,
-            });
+          : createSeriesHighlight(
+              mapping.data.filter((row) => names.has(row[field])),
+              annotation.label,
+            );
       highlights.forEach((highlight) => groupLabels.add(highlight));
       return highlights;
     }),

@@ -31,7 +31,6 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (annotations, context) => {
       const y = annotation.data[mapping.y];
       return context.createMark(annotation, {
         nativeType: x && y ? 'range' : x !== undefined ? 'rangeX' : 'rangeY',
-        zIndex: -1,
         clip: true,
         decorate: (element) => element.setAttribute('annotationIgnoreObstacle', true),
         style: {

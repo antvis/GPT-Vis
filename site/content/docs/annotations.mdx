@@ -115,7 +115,7 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 ## Selection, ranking, and peaks
 
 - `maxX/minX` require numeric or ISO-date X values, not arbitrary category names. `maxY/minY` operate on finite numeric values. All tied extrema are selected.
-- `first/last` use filtered input order, not coordinate order or selector-array order. Multiple series use the overall first/last candidate.
+- `first/last` use input order, not coordinate order or selector-array order. Without `data`, `last` skips missing and nonfinite values and marks the final valid observation of each visible series (or of the whole chart without a series field). In a grouped chart, the default label includes the series name. With `data`, it still selects the last matching row in input order.
 - `topN/bottomN` require a positive integer `n`; ties preserve input order and at most `n` items are selected. Multiple series rank together unless `data` selects a series first. Default labels show each rank, including inside pie sectors.
 - `peak/valley` work only on ordered line/area series. `minProminence` defaults to 0 in original value units; `minDistance` defaults to 1 observation, not time or pixels. Each series is detected separately using original values, not a stacked cumulative boundary. Missing/nonfinite values break sequences; endpoints are excluded. Flat plateaus use their midpoint, rounded toward the earlier observation. Detect first, then filter results with `data`.
 
@@ -130,12 +130,13 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 ## Thresholds and intervals
 
-`thresholdX/thresholdY` draw reference lines only. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
+`thresholdX/thresholdY` draw reference lines only. Set `span: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 
 `rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
 
 ```json
 [
+  { "type": "thresholdY", "threshold": 16, "span": [2, 4] },
   { "type": "thresholdHighlight", "threshold": 40, "direction": "below", "inclusive": true },
   { "type": "rangeX", "range": [2, 4] }
 ]
@@ -146,6 +147,8 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 `outlier` uses strict IQR fences: values outside `[Q1 − factor × IQR, Q3 + factor × IQR]`, using R-7 quartiles. `factor` defaults to 1.5 and must be positive and finite. Each candidate series needs at least four finite values. Scatter checks Y only, not spatial distance; this is not seasonal or contextual anomaly detection. Use `highlight` when an external algorithm has already chosen the targets.
 
 `group` only accepts `{ "group": "Actual" }` or an array of complete series names. A series mapping must exist; column/bar also require `group: true` or `stack: true`. Each selected series gets its name and color swatch by default, without a leader. A custom `label` replaces these with one shared explanation; `label: ""` hides it. This does not cluster observations; use `highlight` for pie/table selections and network nodes/edges.
+
+On a line chart, `highlight` selectors that target observations emphasize only those points, even if they cover a whole series. To emphasize a line, use `group` or a `highlight` selector containing only the series field. Point and series emphasis can be combined without overriding each other's styles.
 
 `contribution` sums the selected observations, deduplicates overlapping selectors, and divides by the sum of **all input observations**, not the selected subset. Values must be nonnegative and additive; a zero total produces no annotation. Do not supply `total` or `share`. Pie reuses a visible native percentage for a single contribution item where possible, avoiding duplicate labels.
 
@@ -159,7 +162,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"` and accepts one/multiple axis positions or row selectors. A selector is skipped unless it matches exactly one row. It draws event lines and labels; it does not detect change points.
+`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
 
 ```json
 [
@@ -203,7 +206,7 @@ For a threshold, supply a finite `threshold` and optionally select one series wi
 
 Only unstacked line/area is supported. Native curve shapes may be `line`/`linear`, `smooth`, `hv`, `vh`, or `hvh`; other curve shapes are rejected. Every series needs unique X values and numeric X must be monotonic. Numeric series are compared in their shared domain without extrapolation; categorical X uses the actual observation following a crossing, not a fabricated intermediate category. Missing values break paths. Touching and returning to the same side is not a crossing; an equal-value plateau that switches sides uses its first equal observation.
 
-Triangles use fixed green/red directional colors, adjusted for dark backgrounds. On area charts, the annotation avoids an additional colored fill over the existing area.
+Triangles use fixed green/red directional colors, adjusted for dark backgrounds. Crossings have no coordinate readouts or marker labels by default; pass `label` to add an explanation. A threshold reference still shows the supplied threshold by default. On area charts, the annotation avoids an additional colored fill over the existing area.
 
 ```json
 [
@@ -214,13 +217,13 @@ Triangles use fixed green/red directional colors, adjusted for dark backgrounds.
 
 ## Drawing primitives
 
-These six capabilities draw caller-specified positions or emphasize existing content; they do not infer analysis results.
+These six capabilities draw caller-specified positions or emphasize existing content; they do not infer analysis results. On line charts, point emphasis preserves matched point colors and dims only ordinary points while an emphasized point is visible.
 
 | type        | Minimal configuration                                                   | Conditions                                                                  |
 | ----------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | `path`      | `{"type":"path","data":{"value":40}}`                                   | One axis value spans the plot; ordered arrays connect at least two anchors. |
 | `range`     | `{"type":"range","data":{"value":[20,60]}}`                             | Only axis fields; omitted axes span the plot.                               |
-| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | One or multiple independent markers; pulse defaults to animated.            |
+| `point`     | `{"type":"point","data":{"time":2,"value":50}}`                         | One or multiple independent markers; pulse defaults to animated. In Cartesian charts, `dropTo: ["x", "y"]` adds dashed guides from each marker to the specified axes. |
 | `connector` | `{"type":"connector","data":[{"time":1},{"time":4}],"label":"Compare"}` | Exactly two anchors; shape line, curve, dimension, or bracket.              |
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label is required.                                                          |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |

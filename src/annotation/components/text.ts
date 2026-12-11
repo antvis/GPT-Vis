@@ -32,7 +32,6 @@ const drawG2: AnnotationDraw<'text', 'g2'> = (annotations, context) => {
     marks: annotations.map((annotation) =>
       context.createMark(annotation, {
         nativeType: 'text',
-        zIndex: 1,
         encode: { text: () => annotation.label },
         label: false,
         style: {

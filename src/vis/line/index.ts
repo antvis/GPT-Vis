@@ -111,6 +111,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
+    const colors = rendererTheme.category10 as string[];
     const cartesianAxis = getAxis(
       { ...cartesianAxisOptions, chart: { type: 'line' } },
       rendererTheme,
@@ -121,15 +122,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
       lineJoin: 'round',
       ...appearance.mark.line,
     };
-    const pointStyle = {
-      shape: 'point',
-      size: CHART_STYLE_DEFAULTS.pointSize,
-      lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-      stroke: rendererTheme.view!.viewFill as string,
-      ...appearance.mark.point,
-    };
     const baseTheme = rendererTheme.type;
-    const colors = rendererTheme.category10 as string[];
 
     const tooltip = {
       items: [
@@ -175,7 +168,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     const showPoints = data.length <= (hasGroupField ? 36 : 24);
     if (showPoints) {
-      const { size: pointSize, ...pointMark } = pointStyle;
+      const { size: pointSize, ...pointMark } = appearance.point.markStyle(hasGroupField);
       children.push({
         type: 'point',
         encode: {
@@ -186,10 +179,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
         },
         animate: pointAnimation,
         tooltip: false,
-        style: {
-          ...pointMark,
-          ...(!hasGroupField ? { fill: colors[0] } : {}),
-        },
+        style: pointMark,
       });
     }
 

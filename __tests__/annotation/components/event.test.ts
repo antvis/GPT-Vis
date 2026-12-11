@@ -42,8 +42,24 @@ describe('event', () => {
 
   it('accepts explicit positions independently of observed values', () => {
     expect(resolve({ data: [{ time: 1 }, { time: 3 }] })).toMatchObject([
-      { data: { time: 1 } },
-      { data: { time: 3 } },
+      { type: 'path', data: { time: 1 } },
+      { type: 'point' },
+      { type: 'path', data: { time: 3 } },
+      { type: 'point' },
+    ]);
+  });
+
+  it('preserves the reference-only form for explicit coordinates and observation selectors', () => {
+    expect(
+      resolve({
+        data: [
+          { time: 2, revenue: 40 },
+          { time: 0, group: 'A' },
+        ],
+      }),
+    ).toMatchObject([
+      { type: 'path', data: { time: 2 } },
+      { type: 'path', data: { time: 0 } },
     ]);
   });
 

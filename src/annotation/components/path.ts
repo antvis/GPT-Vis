@@ -20,7 +20,7 @@ type Region = {
   fillOpacity: number;
   visible?: () => boolean;
   positions?: (
-    context: Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>,
+    context: Pick<G2AnnotationContext<object>, 'axisValue' | 'sampleLine'>,
     coordinate: Parameters<G2AnnotationContext<object>['position']>[1],
   ) => Point[][];
 };
@@ -62,7 +62,7 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
               return resolved.map((positions) => ({ positions }));
             }
           : undefined,
-        zIndex: region ? -1 : 1,
+        layer: region ? 'region' : 'reference',
         clip: !!region,
         label: {
           ...(connected ? { selector: 'last' } : {}),
