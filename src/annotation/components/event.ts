@@ -53,9 +53,11 @@ export const event: AnnotationComponent<'event'> = {
                 index,
                 at,
                 tolerance,
-              ).map((position) => ({
-                position,
-                label: intersectionLabel(context.axisInvert(other, position[1 - index], tolerance)),
+              ).map(({ value, overlap }) => ({
+                position: index === 0 ? [at, value] : [value, at],
+                label: overlap
+                  ? undefined
+                  : intersectionLabel(context.axisInvert(other, value, tolerance)),
               }));
             },
           },
@@ -75,31 +77,44 @@ function intersectionLabel(value: unknown) {
 /** Mark finite intersections, or just the endpoints of a run that lies on the reference. */
 function intersections(paths: Point[][], axis: 0 | 1, at: number, tolerance: number) {
   const other = 1 - axis;
-  const values: number[] = [];
+  const hits: { value: number; overlap: boolean }[] = [];
+  const side = (point: Point) => {
+    const distance = point[axis] - at;
+    return Math.abs(distance) <= tolerance ? 0 : Math.sign(distance);
+  };
   for (const points of paths) {
-    const side = (point: Point) => {
-      const distance = point[axis] - at;
-      return Math.abs(distance) <= tolerance ? 0 : Math.sign(distance);
-    };
-    for (const [i, point] of points.entries()) {
-      const prev = points[i - 1];
-      const next = points[i + 1];
+    for (let i = 0; i < points.length; i++) {
+      const point = points[i];
       const current = side(point);
       if (current === 0) {
-        if (!prev || side(prev) !== 0 || !next || side(next) !== 0) values.push(point[other]);
-      } else if (prev && side(prev) === -current) {
+        let min = point[other];
+        let max = min;
+        while (i + 1 < points.length && side(points[i + 1]) === 0) {
+          const value = points[++i][other];
+          min = Math.min(min, value);
+          max = Math.max(max, value);
+        }
+        const overlap = max - min > tolerance;
+        hits.push({ value: min, overlap });
+        if (overlap) hits.push({ value: max, overlap });
+        continue;
+      }
+      const prev = points[i - 1];
+      if (prev && side(prev) === -current) {
         const t = (at - prev[axis]) / (point[axis] - prev[axis]);
-        values.push(prev[other] * (1 - t) + point[other] * t);
+        hits.push({ value: prev[other] * (1 - t) + point[other] * t, overlap: false });
       }
     }
   }
-  values.sort((a, b) => a - b);
-  let previous = -Infinity;
-  return values.flatMap((value): Point[] => {
-    if (Math.abs(value - previous) <= tolerance) return [];
-    previous = value;
-    return [axis === 0 ? [at, value] : [value, at]];
-  });
+  const unique: typeof hits = [];
+  for (const hit of hits.sort((a, b) => a.value - b.value)) {
+    const previous = unique.at(-1);
+    if (previous && hit.value - previous.value <= tolerance) {
+      // A coincident isolated hit still has a value of its own.
+      previous.overlap &&= hit.overlap;
+    } else unique.push(hit);
+  }
+  return unique;
 }
 
 function resolveAnchor<T extends object>(

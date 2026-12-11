@@ -245,36 +245,51 @@ describe('G2 native annotation adapter', () => {
     expect(render([0, 1, 2])[1]).toEqual(intersections);
   });
 
-  it('places an event intersection on the native step instead of interpolating between observations', () => {
-    const data = [
-      { x: 0, y: 1 },
-      { x: 10, y: 9 },
-    ];
-    const { chart, draw, marks } = setup(data, { shape: 'hv' });
-    bindAnnotations({
-      renderer: 'g2',
+  it.each([
+    { chartType: 'line', x: 5, centers: [[50, 90]], labels: ['1'] },
+    {
       chartType: 'line',
-      chart,
-      themeObject: theme,
-      mapping: { x: 'x', y: 'y', data },
-      annotations: [{ type: 'event', data: { x: 5 } }],
-    });
-
-    const [, intersections] = draw(
-      data,
-      [
-        [
-          [0, 90],
-          [100, 10],
-        ],
+      x: 10,
+      centers: [
+        [100, 10],
+        [100, 90],
       ],
-      undefined,
-      [[0, 1]],
-    );
-    expect(intersections.map(center)).toEqual([[50, 90]]);
-    const marker = marks()[1];
-    expect(marker.data.map((datum: object) => marker.labels[0].text(datum))).toEqual(['1']);
-  });
+      labels: ['', ''],
+    },
+    { chartType: 'area', x: 5, centers: [[50, 90]], labels: ['1'] },
+  ] as const)(
+    'reads the stepped $chartType boundary at x=$x',
+    ({ chartType, x, centers, labels }) => {
+      const data = [
+        { x: 0, y: 1 },
+        { x: 10, y: 9 },
+      ];
+      const area = chartType === 'area';
+      const { chart, draw, marks } = setup(data, { shape: 'hv', view: area });
+      if (area) {
+        const options = chart.options() as Options;
+        options.children = [{ type: 'area', style: { shape: 'hv' } }, { type: 'line' }];
+      }
+      bindAnnotations({
+        renderer: 'g2',
+        chartType,
+        chart,
+        themeObject: theme,
+        mapping: { x: 'x', y: 'y', data },
+        annotations: [{ type: 'event', data: { x } }],
+      });
+
+      const boundary: Point[] = [
+        [0, 90],
+        [100, 10],
+      ];
+      if (area) boundary.push([0, 100], [100, 100]);
+      const [, intersections] = draw(data, [boundary], undefined, [[0, 1]]);
+      expect(intersections.map(center)).toEqual(centers);
+      const marker = marks()[1];
+      expect(marker.data.map((datum: object) => marker.labels[0].text(datum))).toEqual(labels);
+    },
+  );
 
   it('bounds thresholds between X category centers without changing their default stroke', () => {
     const { chart, draw, marks } = setup([], { band: true });

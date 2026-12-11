@@ -162,7 +162,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with visible series; coincident intersections are drawn once. An intersection between categories has no intersection label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
+`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
 
 ```json
 [
@@ -206,7 +206,7 @@ For a threshold, supply a finite `threshold` and optionally select one series wi
 
 Only unstacked line/area is supported. Native curve shapes may be `line`/`linear`, `smooth`, `hv`, `vh`, or `hvh`; other curve shapes are rejected. Every series needs unique X values and numeric X must be monotonic. Numeric series are compared in their shared domain without extrapolation; categorical X uses the actual observation following a crossing, not a fabricated intermediate category. Missing values break paths. Touching and returning to the same side is not a crossing; an equal-value plateau that switches sides uses its first equal observation.
 
-Triangles use fixed green/red directional colors, adjusted for dark backgrounds. On area charts, the annotation avoids an additional colored fill over the existing area.
+Triangles use fixed green/red directional colors, adjusted for dark backgrounds. Crossings have no coordinate readouts or marker labels by default; pass `label` to add an explanation. A threshold reference still shows the supplied threshold by default. On area charts, the annotation avoids an additional colored fill over the existing area.
 
 ```json
 [

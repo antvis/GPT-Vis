@@ -104,9 +104,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
         return point.create(
           {
             data: position(sample),
-            label:
-              annotation.label ??
-              `${sample.direction === 'up' ? 'Crosses above' : 'Crosses below'}${annotation.threshold === undefined ? '' : ` ${formatNumber(annotation.threshold)}`}`,
+            label: annotation.label ?? '',
             pulse: annotation.pulse ?? false,
             style: {
               ...annotation.style,

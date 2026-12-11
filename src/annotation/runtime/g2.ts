@@ -197,7 +197,6 @@ export function bindAnnotations<T extends object>(
   const options = chart.options() as MarkOptions;
   const { baseMarks, viewOptions } = splitSourceOptions(options);
   const [source] = baseMarks;
-  const sourceLine = baseMarks.find(({ type }) => type === 'line');
   const defaults = getAnnotationStyle(themeObject);
   const library = chart.getContext().library!;
   let disposed = false;
@@ -474,7 +473,7 @@ export function bindAnnotations<T extends object>(
           : [],
       ),
     getScene,
-    sampleLine: (points, coordinate, style = sourceLine?.style) =>
+    sampleLine: (points, coordinate, style = source.style) =>
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
