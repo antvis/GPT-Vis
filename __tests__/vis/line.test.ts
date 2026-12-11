@@ -231,4 +231,23 @@ describe('render - line theme', () => {
       expect(point.encode.color).toBe(grouped ? 'group' : undefined);
     },
   );
+
+  it.each(['circle', 'hollowCircle'])(
+    'preserves explicit point paint after resolving %s theme rules',
+    (shape) => {
+      Line(options).render({
+        data: [{ time: 'Jan', value: 10 }],
+        style: { mark: { point: { shape, stroke: '#176c74', lineWidth: 4, fillOpacity: 0.4 } } },
+      });
+      const point = chartOptions
+        .at(-1)
+        .children.find(({ type }: { type: string }) => type === 'point');
+      expect(point.style).toMatchObject({
+        shape,
+        stroke: '#176c74',
+        lineWidth: 4,
+        fillOpacity: 0.4,
+      });
+    },
+  );
 });

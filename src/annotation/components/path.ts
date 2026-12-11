@@ -62,7 +62,7 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
               return resolved.map((positions) => ({ positions }));
             }
           : undefined,
-        zIndex: region ? -1 : 1,
+        layer: region ? 'region' : undefined,
         clip: !!region,
         label: {
           ...(connected ? { selector: 'last' } : {}),

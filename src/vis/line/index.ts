@@ -1,7 +1,7 @@
 import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
-import { getThemeObject, isHollowPointShape } from '../../theme/g2';
+import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
 import {
   bindCrosshairAxisLabels,
@@ -122,19 +122,6 @@ export const Line = (options: VisualizationOptions): LineInstance => {
       lineJoin: 'round',
       ...appearance.mark.line,
     };
-    const hollow = isHollowPointShape(appearance.mark.point.shape);
-    const pointPaint = hollow
-      ? hasGroupField
-        ? {}
-        : { stroke: colors[0] }
-      : { stroke: rendererTheme.view!.viewFill, ...(hasGroupField ? {} : { fill: colors[0] }) };
-    const pointStyle = {
-      shape: 'point',
-      size: CHART_STYLE_DEFAULTS.pointSize,
-      lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-      ...pointPaint,
-      ...appearance.mark.point,
-    };
     const baseTheme = rendererTheme.type;
 
     const tooltip = {
@@ -181,7 +168,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     const showPoints = data.length <= (hasGroupField ? 36 : 24);
     if (showPoints) {
-      const { size: pointSize, ...pointMark } = pointStyle;
+      const { size: pointSize, ...pointMark } = appearance.point.markStyle(hasGroupField);
       children.push({
         type: 'point',
         encode: {

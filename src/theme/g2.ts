@@ -12,9 +12,35 @@ import {
 
 const TOOLTIP_PADDING = [6, 9] as const;
 
-/** G2 hollow point shapes render their series color in the stroke channel. */
-export function isHollowPointShape(shape: unknown) {
-  return typeof shape === 'string' && shape.startsWith('hollow');
+function getPointAppearance(
+  type: ChartType,
+  point: Record<string, unknown>,
+  color: string,
+  background: string,
+) {
+  const colorChannel = (shape: unknown): 'fill' | 'stroke' =>
+    type === 'line' && typeof shape === 'string' && shape.startsWith('hollow') ? 'stroke' : 'fill';
+  return {
+    markStyle(hasSeries: boolean) {
+      const channel = colorChannel(point.shape);
+      return {
+        shape: 'point',
+        size: CHART_STYLE_DEFAULTS.pointSize,
+        lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
+        ...(type === 'line' && channel === 'fill' ? { stroke: background } : {}),
+        ...(type === 'line' && !hasSeries ? { [channel]: color } : {}),
+        ...point,
+      };
+    },
+    annotationPaint(shape: string) {
+      const channel = colorChannel(shape);
+      return {
+        colorChannel: channel,
+        outline: (point.stroke ?? (channel === 'fill' ? background : undefined)) as
+          string | undefined,
+      };
+    },
+  };
 }
 
 const createTheme = (type: 'light' | 'dark' | 'academy'): Theme => {
@@ -517,6 +543,7 @@ export function getThemeObject(
 ): {
   theme: Theme & { type: 'light' | 'dark' | 'academy' };
   mark: Record<keyof NonNullable<ThemeStyle['mark']>, Record<string, any>>;
+  point: ReturnType<typeof getPointAppearance>;
   hasExplicitLabelFill: boolean;
 } {
   const { baseTheme, tokens, styles } = resolveTheme(type, theme, localStyle);
@@ -617,6 +644,7 @@ export function getThemeObject(
   return {
     theme: { ...rendererTheme, type: baseTheme },
     mark,
+    point: getPointAppearance(type, mark.point, colors[0], backgroundColor),
     hasExplicitLabelFill: labelStyle.fill !== undefined,
   };
 }

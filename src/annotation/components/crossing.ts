@@ -119,7 +119,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
           {
             shape: sample.direction === 'up' ? 'triangle' : 'triangleDown',
             outline: annotation.style?.stroke ?? defaults.pointStroke,
-            zIndex: 2,
+            layer: 'symbol',
             visible,
             resolve: resolvePoint,
           },

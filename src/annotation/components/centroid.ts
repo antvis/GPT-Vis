@@ -48,7 +48,7 @@ export const centroid: AnnotationComponent<'centroid'> = {
           shape: 'plus',
           outline: annotation.style?.stroke ?? defaults.stroke,
           halo: annotation.pulse === true,
-          zIndex: 2,
+          layer: 'symbol',
         },
       );
     }),

@@ -1,22 +1,16 @@
 import type { AnnotationResult } from './registry';
 
-export interface AnnotationEntry<A extends { type: string }, C, R = AnnotationResult> {
-  annotation: A;
-  draw: (annotations: A[], context: C) => R;
-}
-
-export interface AnnotationGroup<A extends { type: string }, C, R = AnnotationResult> {
+export interface AnnotationGroup<A extends { type: string }, C> {
   annotations: A[];
-  draw: AnnotationEntry<A, C, R>['draw'];
+  draw: (annotations: A[], context: C) => AnnotationResult;
 }
 
-/** Group configurations into shared drawing calls; components resolve the selected data. */
-export function mergeAnnotations<A extends { type: string }, C, R = AnnotationResult>(
-  entries: AnnotationEntry<A, C, R>[],
-): AnnotationGroup<A, C, R>[] {
-  const groups: AnnotationGroup<A, C, R>[] = [];
-  const shared = new Map<string, AnnotationGroup<A, C, R>>();
-  for (const { annotation, draw } of entries) {
+/** Group adjacent configurations, retaining their preparation or drawing callback. */
+export function mergeAnnotations<E extends { annotation: { type: string } }>(entries: E[]) {
+  type Group = Omit<E, 'annotation'> & { annotations: E['annotation'][] };
+  const groups: Group[] = [];
+  const shared = new Map<string, Group>();
+  for (const { annotation, ...operation } of entries) {
     const existing = shared.get(annotation.type);
     if (existing) {
       existing.annotations.push(annotation);
@@ -27,7 +21,7 @@ export function mergeAnnotations<A extends { type: string }, C, R = AnnotationRe
       previous.annotations.push(annotation);
       continue;
     }
-    const group = { annotations: [annotation], draw };
+    const group = { ...operation, annotations: [annotation] };
     groups.push(group);
     // Native appearance changes share a pass even when reference marks separate their configs.
     if (annotation.type === 'highlight' || annotation.type === 'thresholdHighlight')

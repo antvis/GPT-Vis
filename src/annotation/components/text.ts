@@ -2,7 +2,6 @@ import type { Annotation } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
-import { linePointLayers } from './point';
 
 /** Standalone text stays at the supplied anchor and participates as a fixed layout obstacle. */
 export const text: AnnotationComponent<'text', 'g2' | 'g6'> & {
@@ -33,7 +32,6 @@ const drawG2: AnnotationDraw<'text', 'g2'> = (annotations, context) => {
     marks: annotations.map((annotation) =>
       context.createMark(annotation, {
         nativeType: 'text',
-        zIndex: context.chartType === 'line' ? linePointLayers.label : 1,
         encode: { text: () => annotation.label },
         label: false,
         style: {

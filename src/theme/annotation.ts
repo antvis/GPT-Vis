@@ -121,7 +121,7 @@ export function getAnnotationDefaults(
 }
 
 /** Annotation defaults follow the resolved chart theme. */
-export function getAnnotationStyle({ theme, mark }: ReturnType<typeof getThemeObject>) {
+export function getAnnotationStyle({ theme, mark, point }: ReturnType<typeof getThemeObject>) {
   const shape = (mark.point.shape ?? 'point') as string;
   const palette = theme.category10 as string[];
   const visual = getChartVisualTokens(theme.type);
@@ -134,7 +134,7 @@ export function getAnnotationStyle({ theme, mark }: ReturnType<typeof getThemeOb
     },
     stroke: palette[0],
     pointStroke: (mark.point.stroke ?? theme.view!.viewFill) as string,
-    pointStrokeOverride: mark.point.stroke as string | undefined,
+    pointPaint: point.annotationPaint,
     lineWidth: {
       path: (mark.line.lineWidth ??
         theme.line?.line?.lineWidth ??

@@ -428,6 +428,30 @@ describe('G2 native annotation adapter', () => {
       expect(paint(data)).toEqual([selected, selected, 0.12]);
     },
   );
+
+  it.each(['line', 'scatter'] as const)(
+    'assigns drawing layers in the G2 runtime for %s annotations',
+    (chartType) => {
+      const data: Row[] = [];
+      const { chart, marks } = setup(data);
+      bindAnnotations({
+        renderer: 'g2',
+        chartType,
+        chart,
+        annotations: [
+          { type: 'text', data: { x: 3, y: 5 }, label: 'Note' },
+          { type: 'rangeY', range: [2, 4] },
+          { type: 'point', data: { x: 3, y: 5 }, dropTo: ['x'] },
+          { type: 'path', data: { y: 4 } },
+        ],
+        mapping: { x: 'x', y: 'y', data },
+        themeObject: getThemeObject(chartType),
+      });
+      expect(marks().map((mark) => mark.zIndex)).toEqual(
+        chartType === 'line' ? [4, -1, 0, 3, 1] : [1, -1, 0, 0, 1],
+      );
+    },
+  );
   it('fills the complete quadrant plot and keeps region names inside their own bounds after resize', () => {
     const data = [
       { x: 0, y: 0 },
@@ -1534,7 +1558,7 @@ describe('G2 native annotation adapter', () => {
       mapping: { x: 'x', y: 'y', data },
       themeObject: theme,
     });
-    expect(draw()).toEqual([[], [], [], [], [], [[[20, 80]]]]);
+    expect(draw()).toEqual([[], [], [], [], [], [], [[[20, 80]]]]);
   });
 
   it('skips nonfinite coordinates and incomplete paths without drawing default anchors', () => {

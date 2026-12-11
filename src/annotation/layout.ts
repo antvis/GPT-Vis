@@ -1,5 +1,9 @@
 export type Point = [number, number];
 
+export function sameAnchor([x, y]: Point, [px, py]: Point, tolerance = 1e-6) {
+  return Math.hypot(px - x, py - y) < tolerance;
+}
+
 export interface Box {
   x: number;
   y: number;

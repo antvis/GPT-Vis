@@ -17,6 +17,7 @@ import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
 import { selectUniqueAnchor } from '../utils';
+import { createPointEffects, type G2PointEffect } from './g2-point';
 import type { AnnotationBindingOptions } from './index';
 
 type View = NonNullable<G2Context['views']>[number];
@@ -24,10 +25,18 @@ type LayoutLabel = Parameters<NonNullable<View['labelTransform']>>[0][number];
 export type MarkOptions = NonNullable<Parameters<MarkComponent>[0]>;
 export type Scene = NonNullable<Parameters<ShapeComponent>[1]>['document'];
 type Shape = ReturnType<ReturnType<ShapeComponent>>;
+const markLayers = { region: -1, base: 0, reference: 1, point: 0, symbol: 2, text: 1 };
+const lineLayers = { ...markLayers, halo: 2, point: 3, symbol: 3, text: 4, label: 4 };
 /** Rendering stays independent of the growing set of public analysis configurations. */
 type MarkAnnotation<T extends object> =
   | Extract<Annotation<T>, { type: 'path' | 'range' | 'connector' | 'point' | 'text' }>
   | Extract<RendererAnnotation<T, 'g2'>, { type: 'highlight' }>;
+const defaultMarkLayers: Partial<Record<MarkAnnotation<object>['type'], keyof typeof markLayers>> =
+  {
+    range: 'region',
+    path: 'reference',
+    text: 'text',
+  };
 export type MarkElement = Shape & {
   markType: unknown;
   __data__: { points: Point[]; data?: object; seriesIndex?: number[] };
@@ -89,7 +98,8 @@ interface G2MarkDefinition {
   encode?: MarkOptions['encode'];
   label?: Record<string, unknown> | false;
   labelGap?: number;
-  zIndex?: number;
+  layer?: keyof typeof markLayers;
+  point?: G2PointEffect;
   clip?: boolean;
   /** Resolve annotation-only data after source scales and geometry are available. */
   data?: (coordinate: View['coordinate']) => object[];
@@ -293,9 +303,20 @@ export function bindAnnotations<T extends object>(
     };
   }
 
-  /** Native mark plumbing only; each annotation owns its geometry, paint and special labels. */
+  const layers = chartType === 'line' ? lineLayers : markLayers;
+  let pointEffects: ReturnType<typeof createPointEffects> | undefined;
+
+  /** Components describe each mark; the runtime binds native geometry and display layers. */
   function createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions {
-    const { nativeType, style } = definition;
+    const { nativeType, style, point } = definition;
+    const effects = point
+      ? (pointEffects ??= createPointEffects(
+          context,
+          chartType === 'line' ? lineLayers.halo : undefined,
+        ))
+      : undefined;
+    const layer =
+      definition.layer ?? defaultMarkLayers[annotation.type] ?? (point ? 'point' : 'base');
     const native = library[`mark.${nativeType}`] as MarkComponent;
     const type: MarkComponent = (options) => {
       const geometry = definition.geometry(native(options) as SingleMark);
@@ -312,7 +333,9 @@ export function bindAnnotations<T extends object>(
           for (const [channel, values] of Object.entries(value))
             value[channel] = data.map(() => values[0] ?? definition.encode?.[channel]);
         }
-        return geometry(index, scale, value, coordinate);
+        const resolved = geometry(index, scale, value, coordinate);
+        if (point) effects?.trackGeometry(point, resolved[1], coordinate);
+        return resolved;
       };
     };
     const shapeName = definition.shape ?? native.props!.defaultShape!;
@@ -328,6 +351,7 @@ export function bindAnnotations<T extends object>(
                 themeObject.theme[nativeType]?.[native.props!.defaultShape!]),
             });
         element.setAttribute('annotationKind', annotation.type);
+        if (point) effects?.decorate(element, points, point);
         definition.decorate?.(element, points);
         return element;
       };
@@ -355,7 +379,7 @@ export function bindAnnotations<T extends object>(
       legend: false,
       tooltip: false,
       animate: false,
-      zIndex: definition.zIndex ?? 0,
+      zIndex: layers[layer],
       clip: definition.clip,
       style: { pointerEvents: 'none', ...style },
       labels: showLabel
@@ -448,11 +472,17 @@ export function bindAnnotations<T extends object>(
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
   const marks = result.marks ?? [];
+  pointEffects?.bindSourcePoints();
 
   const layoutLabels = (): View['labelTransform'] => (labels, view) => {
     if (disposed) return labels;
     coordinate = view.coordinate;
     result.update?.();
+    pointEffects?.update();
+    if (chartType === 'line') {
+      const labelLayer = labels[0]?.parentNode as Shape | undefined;
+      labelLayer?.setAttribute('zIndex', lineLayers.label);
+    }
     const height = plotHeight || view.coordinate.getSize()[1];
     const obstacles: LabelObstacles = { boxes: [], segments: [] };
     const cards: LabelCard[] = [];
@@ -537,6 +567,7 @@ export function bindAnnotations<T extends object>(
     disposed = true;
     chart.off('beforedestroy', cleanup);
     result.cleanup?.();
+    pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);
   };
   chart.on('beforedestroy', cleanup);
