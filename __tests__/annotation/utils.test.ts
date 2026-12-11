@@ -58,14 +58,16 @@ describe('selectRank', () => {
 });
 
 describe('selectRange', () => {
-  it('uses each row’s own bounds and skips rows without bounds', () => {
+  it('uses the bounds for each row and skips rows without bounds', () => {
     const data = [{ value: 20 }, { value: 20 }, { value: 20 }];
     const bounds = new Map<(typeof data)[number], [number, number]>([
       [data[0], [20, 40]],
       [data[1], [21, 40]],
     ]);
     const inside = (value: number, [low, high]: [number, number]) => value >= low && value <= high;
-    expect(selectRange(data, 'value', (row) => bounds.get(row), inside)).toEqual([data[0]]);
+    const selected = selectRange(data, 'value', (row) => bounds.get(row), inside);
+    expect(selected).toHaveLength(1);
+    expect(selected[0]).toBe(data[0]);
   });
 });
 

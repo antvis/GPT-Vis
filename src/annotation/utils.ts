@@ -1,6 +1,6 @@
 import type { ShapeComponent } from '@antv/g2';
 import type { getAnnotationDefaults } from '../theme/annotation';
-import type { Annotation, AnnotationData } from '../types/annotation';
+import type { Annotation, AnnotationData, NumericBounds } from '../types/annotation';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
@@ -119,8 +119,8 @@ export function selectRank<T extends object>(
 export function selectRange<T extends object>(
   rows: T[],
   field: keyof T & string,
-  getBounds: (row: T) => [lower: number, upper: number] | undefined,
-  matches: (value: number, bounds: [lower: number, upper: number]) => boolean,
+  getBounds: (row: T) => NumericBounds | undefined,
+  matches: (value: number, bounds: NumericBounds) => boolean,
 ) {
   return numericRows(rows, field).flatMap(({ row, value }) => {
     const pair = getBounds(row);

@@ -1,10 +1,10 @@
+import type { NumericBounds } from '../../types/annotation';
 import type { AnnotationComponent } from '../registry';
 import { selectRange, selectRows } from '../utils';
 import { highlight } from './highlight';
 import { range } from './range';
 
-const inside = (value: number, [lower, upper]: [number, number]) =>
-  value >= lower && value <= upper;
+const inside = (value: number, [lower, upper]: NumericBounds) => value >= lower && value <= upper;
 
 export const rangeInside: AnnotationComponent<'rangeInside'> = {
   g2: (annotations, context) =>

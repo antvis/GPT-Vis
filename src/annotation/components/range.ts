@@ -1,4 +1,4 @@
-import type { Annotation } from '../../types/annotation';
+import type { Annotation, NumericBounds } from '../../types/annotation';
 import type { ChartType } from '../../types/theme';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
@@ -26,7 +26,6 @@ type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' 
 type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { range?: never }>;
 type Band<T extends object> = Exclude<RangeAnnotation<T>, FixedRange<T>>;
 type BandSamples = Band<object>['range'];
-type NumericBounds = [lower: number, upper: number];
 type ReferenceOptions = Pick<FixedRange<object>, 'label' | 'style'> & {
   range: NumericBounds | BandSamples;
 };

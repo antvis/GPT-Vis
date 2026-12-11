@@ -60,9 +60,12 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
+/** @internal The ordered numeric pair shared by range configuration and selection. */
+export type NumericBounds = [lower: number, upper: number];
+
 type BandOptions = {
   /** Line charts: each sample gives the original X value and its ordered Y bounds. */
-  range: [x: string | number, lower: number, upper: number][];
+  range: [x: string | number, ...NumericBounds][];
 };
 
 type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
@@ -128,7 +131,7 @@ type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
 
 type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */
-  range: [number, number];
+  range: NumericBounds;
 };
 
 type RangeHighlightDefinition<T extends object> = {
