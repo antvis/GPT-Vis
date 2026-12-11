@@ -79,6 +79,7 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
     if (example.json.type !== 'summary') {
       const parsed = parse(example.dsl);
       assert.equal(parsed.type, example.json.type);
+      assert.deepEqual(parsed.label, example.json.label, `${chart.id}: JSON/Syntax label`);
       for (const key of [
         'data',
         'stack',

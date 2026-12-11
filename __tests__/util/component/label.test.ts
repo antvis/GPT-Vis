@@ -99,12 +99,12 @@ describe('getLabels', () => {
       outlined: false,
     },
     {
-      name: 'across the same red mark and the canvas',
+      name: 'against the same red mark used as an outline',
       markFill: '#EF6A6A',
       backgroundColor: '#FFFFFF',
       fillOpacity: 0.96,
       height: 14,
-      fill: '#333333',
+      fill: '#000000',
       outlined: true,
     },
     {
@@ -114,8 +114,18 @@ describe('getLabels', () => {
       outlined: false,
     },
     { name: 'mostly inside a bright mark', height: 14, fill: '#333333', outlined: true },
-    { name: 'mostly over the dark canvas', height: 7, fill: '#FFFFFF', outlined: true },
-    { name: 'fully over the dark canvas', height: 4, fill: '#FFFFFF', outlined: true },
+    {
+      name: 'mostly over the dark canvas with a bright outline',
+      height: 7,
+      fill: '#333333',
+      outlined: true,
+    },
+    {
+      name: 'fully over the dark canvas with a bright outline',
+      height: 4,
+      fill: '#333333',
+      outlined: true,
+    },
     {
       name: 'inside a nearly transparent mark',
       height: 20,
@@ -124,10 +134,28 @@ describe('getLabels', () => {
       outlined: false,
     },
     {
-      name: 'across two dark surfaces',
-      markFill: '#2055c9',
+      name: 'against a dark automatic outline on a light canvas',
+      markFill: '#20395E',
+      backgroundColor: '#FFFFFF',
       height: 7,
       fill: '#FFFFFF',
+      outlined: true,
+    },
+    {
+      name: 'against the light canvas with the automatic outline disabled',
+      markFill: '#20395E',
+      backgroundColor: '#FFFFFF',
+      height: 7,
+      outlineWidth: 0,
+      fill: '#333333',
+      outlined: false,
+    },
+    {
+      name: 'against a translucent outline blended onto a light canvas',
+      markFill: 'rgba(32, 57, 94, 0.05)',
+      backgroundColor: '#FFFFFF',
+      height: 7,
+      fill: '#333333',
       outlined: true,
     },
     {
@@ -138,11 +166,11 @@ describe('getLabels', () => {
       outlined: true,
     },
     {
-      name: 'with an explicit white override on a bright mark',
+      name: 'with an explicit white override and a bright outline',
       explicitFill: '#FFFFFF',
-      height: 20,
+      height: 7,
       fill: '#FFFFFF',
-      outlined: false,
+      outlined: true,
     },
   ])(
     'chooses the label fill $name',
@@ -153,6 +181,7 @@ describe('getLabels', () => {
       opacity = 1,
       fillOpacity = 1,
       explicitFill,
+      outlineWidth,
       fill,
       outlined,
     }) => {
@@ -167,14 +196,14 @@ describe('getLabels', () => {
 
       const { theme, hasExplicitLabelFill } = getThemeObject('bar', 'dark', {
         backgroundColor,
-        ...(explicitFill ? { label: { fill: explicitFill } } : {}),
+        label: { fill: explicitFill, lineWidth: outlineWidth },
       });
       const [options] = getLabels(theme, {
         type: 'bar',
         text: 'value',
         hasExplicitLabelFill,
       })!;
-      label.attr({ fill: options.fill, dependentElement: mark });
+      label.attr({ fill: options.fill, stroke: options.stroke ?? 'none', dependentElement: mark });
       const transforms = options.transform as { type: () => (labels: (typeof label)[]) => void }[];
       const styleLabel = transforms.at(-1)!.type();
 

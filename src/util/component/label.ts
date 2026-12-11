@@ -217,17 +217,26 @@ function styleInsideLabel({
       const markBox = bounds(mark.getBounds());
       const markFill = mark.attr('fill');
       const contained = containsLabel(textBox, markBox);
+      const outline = autoStroke && !contained && solidColor(markFill);
       if (autoContrast) {
-        const coverage = contained ? 1 : getMarkCoverage(textBox, markBox);
-        const opacity = Number(mark.attr('opacity') ?? 1) * Number(mark.attr('fillOpacity') ?? 1);
+        const opacity = outline
+          ? 1
+          : Number(mark.attr('opacity') ?? 1) * Number(mark.attr('fillOpacity') ?? 1);
         const surface = getMarkSurface(markFill, opacity, canvasFill);
+        const surfaceLuminance = surface && luminance(surface);
+        // An outline touches the glyphs even where the label extends onto the canvas.
         const fill =
-          chooseInsideLabelFill(coverage, surface && luminance(surface), canvasLuminance) ??
-          fallbackFill;
+          outline && surfaceLuminance !== undefined
+            ? contrastingFill(surfaceLuminance, true)
+            : (chooseInsideLabelFill(
+                contained ? 1 : getMarkCoverage(textBox, markBox),
+                surfaceLuminance,
+                canvasLuminance,
+              ) ?? fallbackFill);
         if (fill !== undefined) label.attr('fill', fill);
       }
       if (autoStroke) {
-        label.attr('stroke', !contained && solidColor(markFill) ? markFill : 'none');
+        label.attr('stroke', outline ? markFill : 'none');
       }
     }
     return labels;

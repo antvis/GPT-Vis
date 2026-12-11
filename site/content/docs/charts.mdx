@@ -4,6 +4,8 @@ By default, labels showing raw values use up to four significant digits and trim
 
 Bar, column, waterfall, funnel, pie, and liquid charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, funnel conversion annotations, axis ticks, and tooltips unchanged.
 
+See the live examples for [signed sales changes around zero](/examples/bar-chart#visual-examples), [default signs for waterfall changes](/examples/waterfall-chart#visual-examples), and [two-decimal shares in a donut chart](/examples/pie-chart#visual-examples).
+
 ## Trends and comparisons
 
 | Goal                    | Chart types                                                                                  |
