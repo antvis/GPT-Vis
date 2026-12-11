@@ -7,6 +7,11 @@ on:
     paths:
       - 'src/**'
       - 'bindings/**'
+      - 'site/app/examples/examplesData/**'
+      - '__tests__/visual/**'
+      - 'package.json'
+      - '.fatherrc.ts'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches:
       - '**'
@@ -16,6 +21,11 @@ on:
       - 'knowledges/**'
       - 'docs/**'
       - 'bindings/**'
+      - 'site/app/examples/examplesData/**'
+      - '__tests__/visual/**'
+      - 'package.json'
+      - '.fatherrc.ts'
+      - '.github/workflows/ci.yml'
 
 permissions:
   contents: read # to fetch code (actions/checkout)
@@ -48,8 +58,22 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x]
+    env:
+      CAPTURE_VISUAL: >-
+        ${{ secrets.VISUALCI_TOKEN != '' && github.repository == 'antvis/GPT-Vis' &&
+          github.actor != 'dependabot[bot]' &&
+          github.triggering_actor != 'dependabot[bot]' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/ai') ||
+            (github.event_name == 'pull_request' && github.base_ref == 'ai' &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.event.pull_request.user.login != 'dependabot[bot]' &&
+             contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association))) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CAPTURE_VISUAL == 'true' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: ${{ env.CAPTURE_VISUAL == 'true' && '0' || '1' }} # VisualCI uses commit ancestry.
+          persist-credentials: false
       - name: Install dependencies
         uses: ./.github/actions/prepare-install
         with:
@@ -58,6 +82,21 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Capture Chromium sheets for VisualCI
+        if: env.CAPTURE_VISUAL == 'true'
+        run: |
+          mkdir -p test-results
+          docker run --rm --init --ipc=host --network none --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/work:ro" -v "$GITHUB_WORKSPACE/test-results:/output" \
+            -w /work -e HOME=/tmp -e VISUAL_OUTPUT_DIR=/output/visualci \
+            mcr.microsoft.com/playwright:v1.60.0-noble@sha256:9bd26ad900bb5e0f4dee75839e957a89ae89c2b7ab1e76050e559790e946b948 \
+            node --import tsx __tests__/visual/capture.ts
+      - name: Upload Chromium screenshots to VisualCI
+        if: env.CAPTURE_VISUAL == 'true'
+        uses: DocSpring/visualci-action@7b781c43762b6f13579b977fdd076def10bf4398 # CLI v0.2.85
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: test-results/visualci --platform chromium-linux --threshold 0.1
 
   ssr-test:
     runs-on: ubuntu-latest
