@@ -1,16 +1,24 @@
 import assert from 'node:assert/strict';
-import { groupedExamplesData } from '../../site/app/examples/examplesData';
-import {
-  annotationExample,
-  annotationPreviewChart,
-  annotationVariants,
-  annotationsData,
-  type AnalysisType,
-} from '../../site/app/examples/examplesData/annotations';
-import { flowDiagramData } from '../../site/app/examples/examplesData/flow-diagram';
-import { indentedTreeData } from '../../site/app/examples/examplesData/indented-tree';
-import { networkGraphData } from '../../site/app/examples/examplesData/network-graph';
+import { createRequire } from 'node:module';
+import type * as GalleryFixtures from '../../site/app/examples/examplesData';
+import type * as AnnotationFixtures from '../../site/app/examples/examplesData/annotations';
+import type * as FlowFixtures from '../../site/app/examples/examplesData/flow-diagram';
+import type * as TreeFixtures from '../../site/app/examples/examplesData/indented-tree';
+import type * as GraphFixtures from '../../site/app/examples/examplesData/network-graph';
 import type { ChartType } from '../../src/types/theme';
+
+// The site is a separate package without "type": "module"; tsx loads its fixtures as CommonJS.
+const require = createRequire(import.meta.url);
+const { groupedExamplesData } =
+  require('../../site/app/examples/examplesData/index.tsx') as typeof GalleryFixtures;
+const { annotationExample, annotationPreviewChart, annotationVariants, annotationsData } =
+  require('../../site/app/examples/examplesData/annotations.ts') as typeof AnnotationFixtures;
+const { flowDiagramData } =
+  require('../../site/app/examples/examplesData/flow-diagram.ts') as typeof FlowFixtures;
+const { indentedTreeData } =
+  require('../../site/app/examples/examplesData/indented-tree.ts') as typeof TreeFixtures;
+const { networkGraphData } =
+  require('../../site/app/examples/examplesData/network-graph.ts') as typeof GraphFixtures;
 
 type Config = Record<string, unknown> & { type: ChartType };
 export type VisualCase = {
@@ -46,7 +54,7 @@ function chart(
   };
 }
 
-function analysis(type: AnalysisType, variant = 'default'): VisualCase {
+function analysis(type: AnnotationFixtures.AnalysisType, variant = 'default'): VisualCase {
   const example = annotationsData.examples.find((item) => item.type === type);
   assert.ok(example, `Missing site annotation fixture: ${type}`);
   const parameter = annotationVariants(example).find((item) => item.variant === variant);
