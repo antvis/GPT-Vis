@@ -26,8 +26,7 @@ export type LineDataItem = {
  */
 export interface LineConfig {
   type?: 'line';
-  /** Accept inline bound fields without requiring an index signature on caller interfaces. */
-  data: (LineDataItem | (LineDataItem & Record<string, unknown>))[];
+  data: LineDataItem[];
   title?: string;
   subtitle?: string;
   axisXTitle?: string;

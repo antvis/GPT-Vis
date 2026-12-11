@@ -77,7 +77,7 @@ export type RendererAnnotation<
         ? RendererAnnotationOptions<T, R>
         : Exclude<
             RendererAnnotationOptions<T, R>,
-            { type: 'range' | 'rangeInside' | 'rangeOutside'; lowerField: string }
+            { type: 'range' | 'rangeInside' | 'rangeOutside'; range: unknown[][] }
           >,
       { type: SupportedAnnotationType<Exclude<C, undefined>> }
     >;

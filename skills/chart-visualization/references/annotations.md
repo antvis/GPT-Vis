@@ -73,22 +73,22 @@ path、range、connector、point、text 当前接入 line、area、column、bar�
 ]
 ```
 
-`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，配置 `{"type":"range","lowerField":"low","upperField":"high"}`；此时 `data` 可选，用来筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
+`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
 ## 选择与强调（16 种分析标注）
 
-| type                       | 专有参数                                    | 支持的图表                                                |
-| -------------------------- | ------------------------------------------- | --------------------------------------------------------- |
-| maxX / minX                | 无                                          | line、area、column、bar、scatter；x 必须是数值或 ISO 日期 |
-| maxY / minY                | 无                                          | line、area、column、bar、scatter                          |
-| first / last               | 无                                          | line、area、column、bar、scatter；输入必须有业务顺序      |
-| peak / valley              | minProminence、minDistance                  | line、area                                                |
-| topN / bottomN             | n 必填                                      | line、area、column、bar、scatter、pie、table              |
-| thresholdHighlight         | threshold 必填，direction、inclusive 可选   | line、area、column、bar、scatter、table                   |
-| rangeInside / rangeOutside | range；line 也可改用 lowerField、upperField | line、area、column、bar、scatter、table                   |
-| outlier                    | factor 可选，默认 1.5                       | line、area、column、bar、scatter、table                   |
-| group                      | 无；data 必填                               | line、area、column、bar、scatter                          |
-| contribution               | 无；data 必填                               | line、area、column、bar、scatter、pie、table              |
+| type                       | 专有参数                                  | 支持的图表                                                |
+| -------------------------- | ----------------------------------------- | --------------------------------------------------------- |
+| maxX / minX                | 无                                        | line、area、column、bar、scatter；x 必须是数值或 ISO 日期 |
+| maxY / minY                | 无                                        | line、area、column、bar、scatter                          |
+| first / last               | 无                                        | line、area、column、bar、scatter；输入必须有业务顺序      |
+| peak / valley              | minProminence、minDistance                | line、area                                                |
+| topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、table              |
+| thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、table                   |
+| rangeInside / rangeOutside | range；line 也接受二维 range              | line、area、column、bar、scatter、table                   |
+| outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、table                   |
+| group                      | 无；data 必填                             | line、area、column、bar、scatter                          |
+| contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、table              |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
@@ -122,11 +122,12 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 - thresholdHighlight 自动组合虚线阈值参考线和强调效果。折线改变越界线段颜色；面积、柱条改变越界部分填充；散点、表格强调符合条件的对象。
 - thresholdHighlight 的 style 支持 fill、stroke、lineWidth、labelFill、labelFontSize，不提供 fillOpacity、dimOpacity；强调保留图表主题的填充效果，不额外配置透明度。
 - 折线和面积的阈值 data 只能选择完整系列，不能选择一个系列的零散观测来改变整条路径。
-- range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
+- 固定 range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
 - rangeInside / rangeOutside 在统计图中自动绘制原始区间背景作为参照，并强调符合条件的观测；表格只强调对应行或单元格。
 - 折线的固定区间自动显示上下界参考线；上下界与实际观测一起决定 Y 轴范围。`label: ''` 隐藏标注文字，不隐藏参考线。
-- 折线的动态区间用 `lowerField` 和 `upperField` 替代 `range`，读取各选中行上的有序有限数值。只有可绘制的区间段参与 Y 轴定标；孤立的观测有有效边界仍可判定内外。缺失或无效的上下界使区间带断开，该行不参与判定。
-- 折线的 rangeInside / rangeOutside 只标记符合条件的观测，不改变源折线的颜色、线宽或透明度。`style` 自定义的是标记和参考标注；`dimOpacity` 不作用于折线本身。
+- 折线的动态区间也用 `range`，格式为 `[[原始横轴值, 下界, 上界], ...]`。生成配置时保留图表 `data` 中的实测行，把分析结果按三元组写进标注。三元组第一项原样取自折线的 `time`，不是行号，也不转换值的类型。同一标注中不能重复配置横轴值；未匹配源行的边界不生效。不同系列在同一位置有不同边界时，分别配置标注，用 `data: { group: ... }` 选择系列。
+- 只有可绘制的区间段参与 Y 轴定标；孤立的观测有有效边界仍可判定内外。缺失或无效的上下界使区间带断开，该行不参与判定。
+- 折线的 rangeInside / rangeOutside 标记符合条件的观测，并沿用点强调规则淡化未选中的普通点。`style.dimOpacity` 只控制这些普通点，不改变源折线的颜色、线宽或透明度。
 - 统计图使用已有数值映射，表格通过 data.field 指定比较字段。
 
 ```json
@@ -136,13 +137,24 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 ]
 ```
 
+动态区间请使用 JSON 配置，实测与参考边界分开传：
+
 ```json
 {
-  "type": "rangeOutside",
-  "data": { "group": "Actual" },
-  "lowerField": "lower",
-  "upperField": "upper",
-  "label": ""
+  "type": "line",
+  "data": [
+    { "time": "Mon", "value": 811 },
+    { "time": "Tue", "value": 940 }
+  ],
+  "annotations": [
+    {
+      "type": "rangeOutside",
+      "range": [
+        ["Mon", 876, 1068],
+        ["Tue", 890, 1090]
+      ]
+    }
+  ]
 }
 ```
 

@@ -943,7 +943,7 @@ describe('G2 native annotation adapter', () => {
     ['rangeInside', 876, 74.66666667, 'Inside range: 876'],
     ['rangeOutside', 811, 96.33333333, 'Outside range: 811'],
   ] as const)(
-    'sets a shared domain for fixed %s without changing source paint',
+    'sets a shared domain for fixed %s and dims only the ordinary points',
     (type, value, y, label) => {
       const data = [
         { x: 1, y: 811, group: 'history' },
@@ -992,8 +992,16 @@ describe('G2 native annotation adapter', () => {
         marks().flatMap(({ labels }) => labels.map(({ text }: { text: () => string }) => text())),
       ).toEqual(['Lower bound: 876', 'Upper bound: 1,068', label]);
       const geometry = draw(data, [], {
-        x: { map: (value: number) => value / 10, getOptions: () => ({ type: 'linear' }) },
-        y: { map: (value: number) => (1100 - value) / 300, getOptions: () => ({ type: 'linear' }) },
+        x: {
+          map: (value: number) => value / 10,
+          invert: (value: number) => value * 10,
+          getOptions: () => ({ type: 'linear' }),
+        },
+        y: {
+          map: (value: number) => (1100 - value) / 300,
+          invert: (value: number) => 1100 - value * 300,
+          getOptions: () => ({ type: 'linear' }),
+        },
       });
       expect(geometry[4].map(center)).toEqual([[30, y]]);
       expect(marks()[1].style).toMatchObject({ stroke: '#912348', lineWidth: 3 });
@@ -1004,7 +1012,13 @@ describe('G2 native annotation adapter', () => {
         fillOpacity: 0.7,
       });
       expect(options.children[0].style).toBe(lineStyle);
-      expect(options.children[1].style).toBe(pointStyle);
+      const { style: nativePoints } = options.children[1];
+      expect(nativePoints.fill).toBe(pointStyle.fill);
+      expect(data.map((row) => nativePoints.opacity(row))).toEqual([
+        pointStyle.opacity * 0.32,
+        pointStyle.opacity * 0.32,
+        pointStyle.opacity,
+      ]);
       cleanup();
       expect((chart.options() as Options).scale.y).toEqual({ nice: true });
     },
@@ -1063,13 +1077,13 @@ describe('G2 native annotation adapter', () => {
     'draws the same dynamic band for %s and marks only matching rows',
     (type, selected) => {
       const data = [
-        { x: 0, y: 3, lower: 3, upper: 6, group: 'actual' },
-        { x: 1, y: 9, lower: 4, upper: 8, group: 'actual' },
-        { x: 2, y: 2, lower: 5, upper: NaN, group: 'actual' },
-        { x: 3, y: 2, lower: 3, upper: 12, group: 'actual' },
-        { x: 4, y: 8, lower: 5, upper: 8, group: 'actual' },
-        { x: 5, y: 4, lower: 99, upper: -99, group: 'actual' },
-        { x: 0, y: 5, lower: -30, upper: 50, group: 'other' },
+        { x: 0, y: 3, group: 'actual' },
+        { x: 1, y: 9, group: 'actual' },
+        { x: 2, y: 2, group: 'actual' },
+        { x: 3, y: 2, group: 'actual' },
+        { x: 4, y: 8, group: 'actual' },
+        { x: 5, y: 4, group: 'actual' },
+        { x: 0, y: 5, group: 'other' },
       ];
       const { chart, draw, marks } = setup(data, { view: true });
       const lineStyle = { opacity: 0.68, stroke: '#167564' };
@@ -1082,8 +1096,13 @@ describe('G2 native annotation adapter', () => {
           {
             type,
             data: { group: 'actual' },
-            lowerField: 'lower',
-            upperField: 'upper',
+            range: [
+              [0, 3, 6],
+              [1, 4, 8],
+              [3, 3, 12],
+              [4, 5, 8],
+              [5, 99, -99],
+            ],
             label: '',
           },
         ],
@@ -1116,10 +1135,10 @@ describe('G2 native annotation adapter', () => {
     },
   );
 
-  it('takes dynamic range bounds from all rows when the selector is omitted', () => {
+  it('matches annotation bounds by X without reordering the source rows', () => {
     const data = [
-      { x: 0, y: 5, lower: 2, upper: 11 },
-      { x: 1, y: 7, lower: 3, upper: 8 },
+      { x: 0, y: 5 },
+      { x: 1, y: 7 },
     ];
     const { chart, draw, marks } = setup(data, { view: true });
     bindAnnotations({
@@ -1129,8 +1148,11 @@ describe('G2 native annotation adapter', () => {
       annotations: [
         {
           type: 'range',
-          lowerField: 'lower',
-          upperField: 'upper',
+          range: [
+            [1, 3, 8],
+            [0, 2, 11],
+            ['0', -50, 50],
+          ],
           label: 'Baseline',
           style: { fillOpacity: 0.3 },
         },
@@ -1157,6 +1179,73 @@ describe('G2 native annotation adapter', () => {
     ]);
   });
 
+  it('uses a separate range for each series selected by data', () => {
+    const data = [
+      { x: 0, y: 5, group: 'A' },
+      { x: 0, y: 6, group: 'B' },
+      { x: 1, y: 5, group: 'A' },
+      { x: 1, y: 7, group: 'B' },
+      { x: 2, y: 5, group: 'A' },
+      { x: 2, y: 3, group: 'B' },
+    ];
+    const { chart, draw } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      annotations: [
+        {
+          type: 'rangeOutside',
+          data: { group: 'A' },
+          range: [
+            [0, 4, 8],
+            [1, 4, 8],
+            [2, 4, 8],
+          ],
+          label: '',
+        },
+        {
+          type: 'rangeOutside',
+          data: { group: 'B' },
+          range: [
+            [0, 9, 11],
+            [1, 4, 8],
+          ],
+          label: '',
+        },
+      ],
+      mapping: { x: 'x', y: 'y', series: 'group', data },
+      themeObject: theme,
+    });
+    expect((chart.options() as Options).children[0].scale.y.domain).toEqual([3, 11]);
+    const [first, second, ...highlights] = draw();
+    expect([first[0].length, second[0].length]).toEqual([6, 4]);
+    expect(highlights.flat().map(center)).toEqual([[0, 40]]);
+  });
+
+  it('rejects ambiguous band samples with the same X', () => {
+    const data = [{ x: 0, y: 5 }];
+    const { chart } = setup(data, { view: true });
+    expect(() =>
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'line',
+        chart,
+        annotations: [
+          {
+            type: 'range',
+            range: [
+              [0, 1, 2],
+              [0, 3, 4],
+            ],
+          },
+        ],
+        mapping: { x: 'x', y: 'y', data },
+        themeObject: theme,
+      }),
+    ).toThrow('duplicate range bounds');
+  });
+
   it.each([
     ['range', [], 100],
     ['rangeInside', [[10, 50]], 100],
@@ -1165,18 +1254,16 @@ describe('G2 native annotation adapter', () => {
     'does not draw or scale a singleton %s but still compares its value',
     (type, selected, upper) => {
       const data = [
-        { x: 0, y: 3, lower: 2, upper: 9 },
-        { x: 1, y: 5, lower: -50, upper },
-        { x: 2, y: 6, lower: 4, upper: 9 },
+        { x: 0, y: 3 },
+        { x: 1, y: 5 },
+        { x: 2, y: 6 },
       ];
       const { chart, draw } = setup(data, { view: true });
       bindAnnotations({
         renderer: 'g2',
         chartType: 'line',
         chart,
-        annotations: [
-          { type, lowerField: 'lower', upperField: 'upper', data: { x: 1 }, label: '' },
-        ],
+        annotations: [{ type, range: [[1, -50, upper]], data: { x: 1 }, label: '' }],
         mapping: { x: 'x', y: 'y', data },
         themeObject: theme,
       });
@@ -1187,20 +1274,31 @@ describe('G2 native annotation adapter', () => {
 
   it('excludes isolated and zero-width runs from a dynamic band domain', () => {
     const data = [
-      { x: 0, y: 4, lower: 3, upper: 7 },
-      { x: 1, y: 5, lower: 4, upper: 8 },
-      { x: 2, y: 3, lower: NaN, upper: 8 },
-      { x: 3, y: 6, lower: -70, upper: 100 },
-      { x: 4, y: 4, lower: NaN, upper: 8 },
-      { x: 5, y: 5, lower: -40, upper: 60 },
-      { x: 5, y: 6, lower: -30, upper: 60 },
+      { x: 0, y: 4 },
+      { x: 1, y: 5 },
+      { x: 2, y: 3 },
+      { x: 3, y: 6 },
+      { x: 4, y: 4 },
+      { x: 5, y: 5 },
+      { x: 5, y: 6 },
     ];
     const { chart, draw } = setup(data, { view: true });
     bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
       chart,
-      annotations: [{ type: 'range', lowerField: 'lower', upperField: 'upper' }],
+      annotations: [
+        {
+          type: 'range',
+          range: [
+            [0, 3, 7],
+            [1, 4, 8],
+            [2, NaN, 8],
+            [3, -70, 100],
+            [5, -40, 60],
+          ],
+        },
+      ],
       mapping: { x: 'x', y: 'y', data },
       themeObject: theme,
     });
@@ -1219,8 +1317,8 @@ describe('G2 native annotation adapter', () => {
 
   it('combines numeric extents from several opted-in annotations', () => {
     const data = [
-      { x: 1, y: 5, lower: -2, upper: 8 },
-      { x: 2, y: 9, lower: 1, upper: 10 },
+      { x: 1, y: 5 },
+      { x: 2, y: 9 },
     ];
     const { chart } = setup(data, { view: true });
     bindAnnotations({
@@ -1229,7 +1327,14 @@ describe('G2 native annotation adapter', () => {
       chart,
       annotations: [
         { type: 'rangeInside', range: [0, 11], label: '' },
-        { type: 'rangeOutside', lowerField: 'lower', upperField: 'upper', label: '' },
+        {
+          type: 'rangeOutside',
+          range: [
+            [1, -2, 8],
+            [2, 1, 10],
+          ],
+          label: '',
+        },
       ],
       mapping: { x: 'x', y: 'y', data },
       themeObject: theme,

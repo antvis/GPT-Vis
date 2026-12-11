@@ -60,10 +60,9 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
-type RangeFields = {
-  /** Line charts: field names for the two numeric bounds on each selected source row. */
-  lowerField: string;
-  upperField: string;
+type BandOptions = {
+  /** Line charts: each sample gives the original X value and its ordered Y bounds. */
+  range: [x: string | number, lower: number, upper: number][];
 };
 
 type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
@@ -71,10 +70,9 @@ type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
     | {
         /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
         data: { [K in keyof T]?: [T[K], T[K]] };
-        lowerField?: never;
-        upperField?: never;
+        range?: never;
       }
-    | (RangeFields & { range?: never; data?: Selection<T> })
+    | (BandOptions & { data?: Selection<T> })
   );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
@@ -131,12 +129,10 @@ type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
 type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */
   range: [number, number];
-  lowerField?: never;
-  upperField?: never;
 };
 
 type RangeHighlightDefinition<T extends object> = {
-  g2: SelectionOptions<T> & (FixedRangeBounds | (RangeFields & { range?: never }));
+  g2: SelectionOptions<T> & (FixedRangeBounds | BandOptions);
   table: AnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
 };
 

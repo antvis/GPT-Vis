@@ -27,8 +27,8 @@ type BandSegment<T extends object = object> = {
 const bands = new WeakMap<object, BandSegment[]>();
 
 type RangeAnnotation<T extends object> = Extract<Annotation<T>, { type: 'range' }>;
-type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField?: never }>;
-type RowRange<T extends object> = Extract<RangeAnnotation<T>, { lowerField: string }>;
+type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { range?: never }>;
+type Band<T extends object> = Exclude<RangeAnnotation<T>, FixedRange<T>>;
 type RangeAnalysis<T extends object> = Extract<
   RendererAnnotation<T, 'g2'>,
   { type: 'rangeInside' | 'rangeOutside' }
@@ -50,6 +50,10 @@ function validateNumericBounds(bounds: unknown) {
   return bounds;
 }
 
+function isBandRange(value: unknown): value is Band<object>['range'] {
+  return Array.isArray(value) && (value.length === 0 || Array.isArray(value[0]));
+}
+
 /** Reference geometry for analysis; callers decide which observations to emphasize. */
 function createReference<T extends object>(
   options: RangeAnalysis<T>,
@@ -59,22 +63,18 @@ function createReference<T extends object>(
   reference: RendererAnnotation<T, 'g2'>[];
   getBounds: (row: T) => [number, number] | undefined;
 } {
-  const { type, label, style, range: fixed, lowerField, upperField } = options;
+  const { type, label, style, range: referenceRange } = options;
   const fill = style?.fill ?? style?.stroke;
-  if (fixed === undefined) {
+  if (isBandRange(referenceRange)) {
     if (chartType !== 'line')
-      throw new Error(`Invalid annotation: ${type} bound fields require a line chart.`);
+      throw new Error(`Invalid annotation: ${type} dynamic bounds require a line chart.`);
     const band = createBand(mapping, rows, {
-      lowerField,
-      upperField,
+      range: referenceRange,
       style: { fill, fillOpacity: style?.fillOpacity },
     });
     return { reference: band.reference, getBounds: (row) => band.pairs.get(row) };
   }
-  if (lowerField !== undefined || upperField !== undefined)
-    throw new Error(`Invalid annotation: ${type} accepts fixed bounds or bound fields, not both.`);
-
-  const bounds = validateNumericBounds(fixed);
+  const bounds = validateNumericBounds(referenceRange);
   const getBounds = () => bounds;
   const data = axisRange<T>(mapping.y, bounds);
   const reference = { data, style: { fill } };
@@ -112,17 +112,24 @@ function createScaledRange<T extends object>(
   return [annotation];
 }
 
+function isBandX(value: unknown): value is string | number {
+  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
+}
+
 function createBand<T extends object>(
   mapping: G2AnnotationContext<T>['mapping'],
   rows: T[],
-  options: Omit<RowRange<T>, 'type' | 'data'>,
+  { range: samples, label, style }: Omit<Band<T>, 'type' | 'data'>,
 ): { reference: FixedRange<T>[]; pairs: Map<T, [number, number]> } {
-  const { lowerField, upperField, label, style } = options;
-  for (const field of [lowerField, upperField]) {
-    if (typeof field !== 'string' || !field.trim())
-      throw new Error('Invalid annotation: dynamic range needs both lowerField and upperField.');
-    if (mapping.data.length && !mapping.data.some((row) => Object.hasOwn(row, field)))
-      throw new Error(`Invalid annotation: unknown range bound field ${field}.`);
+  if (!Array.isArray(samples))
+    throw new Error('Invalid annotation: dynamic range needs an array of samples.');
+  const byX = new Map<string | number, [number, number]>();
+  for (const sample of samples) {
+    if (!Array.isArray(sample) || sample.length !== 3 || !isBandX(sample[0]))
+      throw new Error('Invalid annotation: each range sample needs [x, lower, upper].');
+    const [x, lower, upper] = sample;
+    if (byX.has(x)) throw new Error('Invalid annotation: duplicate range bounds for the same X.');
+    byX.set(x, [lower, upper]);
   }
 
   const pairs = new Map<T, [number, number]>();
@@ -132,12 +139,8 @@ function createBand<T extends object>(
   for (const row of mapping.data) {
     const group = mapping.series && row[mapping.series];
     const x = row[mapping.x];
-    const pair = [row[lowerField as keyof T], row[upperField as keyof T]];
-    if (
-      !candidates.has(row) ||
-      !isOrderedNumericRange(pair) ||
-      (typeof x !== 'string' && (typeof x !== 'number' || !Number.isFinite(x)))
-    ) {
+    const pair = isBandX(x) ? byX.get(x) : undefined;
+    if (!candidates.has(row) || !isBandX(x) || !isOrderedNumericRange(pair)) {
       // A missing or invalid pair breaks only its own series; never bridge the gap.
       runs.delete(group);
       continue;
@@ -169,16 +172,16 @@ function createBand<T extends object>(
   return { reference: [annotation], pairs };
 }
 
-function hasRowBounds<T extends object>(annotation: RangeAnnotation<T>): annotation is RowRange<T> {
-  return annotation.lowerField !== undefined || annotation.upperField !== undefined;
+function hasBand<T extends object>(annotation: RangeAnnotation<T>): annotation is Band<T> {
+  return annotation.range !== undefined;
 }
 
 const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
   const { mapping, defaults, chartType } = context;
   const annotations = input.flatMap((annotation) => {
-    if (!hasRowBounds(annotation)) return [annotation];
+    if (!hasBand(annotation)) return [annotation];
     if (chartType !== 'line')
-      throw new Error('Invalid annotation: range bound fields require a line chart.');
+      throw new Error('Invalid annotation: range dynamic bounds require a line chart.');
     const rows = selectRows(mapping.data, annotation.data);
     return createBand(mapping, rows, annotation).reference;
   });

@@ -264,10 +264,7 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
     throw new Error('Invalid annotation: range boundaries must have the same type.');
   if (typeof bounds[0] === 'number' && bounds[0] > bounds[1])
     throw new Error('Invalid annotation: numeric range bounds must be ordered.');
-  return { [field]: bounds } as Extract<
-    Annotation<T>,
-    { type: 'range'; lowerField?: never }
-  >['data'];
+  return { [field]: bounds } as Extract<Annotation<T>, { type: 'range'; range?: never }>['data'];
 }
 
 export function formatNumber(value: number) {
