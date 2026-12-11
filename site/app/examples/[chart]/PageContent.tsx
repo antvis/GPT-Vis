@@ -64,6 +64,7 @@ export default function ChartDocContent({
     'bar-chart': 'bar',
     'scatter-chart': 'scatter',
     'pie-chart': 'pie',
+    heatmap: 'heatmap',
     table: 'table',
   };
   const annotationChart = annotationCharts[chart];

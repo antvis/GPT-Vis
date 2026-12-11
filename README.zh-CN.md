@@ -18,7 +18,7 @@
 [官网](https://gpt-vis.antv.vision/zh/) · [文档](https://gpt-vis.antv.vision/zh/docs) · [示例](https://gpt-vis.antv.vision/zh/examples) · [主题工作台](https://gpt-vis.antv.vision/zh/themes) · [Agent Skill](https://gpt-vis.antv.vision/zh/docs/agent-skill)
 
 <a href="https://gpt-vis.antv.vision/zh/">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*kvnpTJBzpr4AAAAAcdAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis：让 AI 的洞察跃然图上。26 种可视化、分析标注、主题定制与 Agent Skill。点击访问中文官网。" />
+  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*kvnpTJBzpr4AAAAAcdAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis：让 AI 的洞察跃然图上。支持分析标注、主题定制与 Agent Skill。点击访问中文官网。" />
 </a>
 
 </div>
@@ -29,7 +29,7 @@
 - ✍️ **类 Markdown 语法** — LLM 可以直接生成的简洁语法，易学易用
 - 🌊 **流式渲染** — 原生支持 AI 模型流式输出，边生成边渲染
 - 🛡️ **高容错** — 优雅处理不完整、格式异常的数据，适配 AI 生成内容的不确定性
-- 📊 **26 种图表** — 统计图表、关系图表、文本可视化，覆盖主流场景
+- 📊 **图表、关系图与摘要** — 用 JSON 或 Syntax 呈现数据、关系和分析发现
 - 🎨 **可复用主题** — 一份 ThemeSpec 应用于所有图表，在 Theme Studio 预览微调，也可通过 AI Skill 创建
 - **28 种分析能力** — 在图表中标出极值、排名、均值、目标、区间和交点，由 SDK 计算统计参考
 - **Agent Skill** — 为 AI 助手提供选图、配置生成、框架集成与主题创建指南
@@ -373,7 +373,7 @@ chart.render({
 
 ### 可复用的自定义主题
 
-向构造函数的 `theme` 传入 `ThemeSpec` 对象，即可让全部 26 种图表共享颜色、字体、间距和 Mark 样式，包括关系图、Table 和 Summary：
+向构造函数的 `theme` 传入 `ThemeSpec` 对象，可让统计图、关系图、表格和摘要共享颜色、字体、间距和 Mark 样式：
 
 ```typescript
 import { GPTVis, type ThemeSpec } from '@antv/gpt-vis';
@@ -396,9 +396,7 @@ const chart = new GPTVis({ container: '#chart', theme });
 
 ## 图表类型
 
-支持 26 种图表，覆盖统计分析、关系网络、文本可视化三大类。
-
-### 统计图表（18 种）
+### 统计图表
 
 | 图表     | 类型标识     |
 | -------- | ------------ |
@@ -408,6 +406,7 @@ const chart = new GPTVis({ container: '#chart', theme });
 | 条形图   | `bar`        |
 | 饼图     | `pie`        |
 | 散点图   | `scatter`    |
+| 热力图   | `heatmap`    |
 | 雷达图   | `radar`      |
 | 漏斗图   | `funnel`     |
 | 瀑布图   | `waterfall`  |
@@ -421,7 +420,9 @@ const chart = new GPTVis({ container: '#chart', theme });
 | 词云     | `word-cloud` |
 | 水波图   | `liquid`     |
 
-### 关系图表（6 种）
+矩阵数据、标签和标注的配置见[热力图指南](src/vis/heatmap/README.md)。
+
+### 关系图表
 
 | 图表       | 类型标识             |
 | ---------- | -------------------- |
@@ -432,7 +433,7 @@ const chart = new GPTVis({ container: '#chart', theme });
 | 组织架构图 | `organization-chart` |
 | 鱼骨图     | `fishbone-diagram`   |
 
-### 文本可视化（2 种）
+### 文本可视化
 
 | 图表     | 类型标识  |
 | -------- | --------- |
@@ -617,7 +618,7 @@ document.getElementById('content').innerHTML = marked.parse(markdown);
 
 ### 基础组件
 
-通用的 `GPTVis` 组件，支持全部 26 种图表类型的 vis 语法字符串或 JSON 配置对象：
+通用的 `GPTVis` 组件接受已安装 SDK 支持的 Syntax 字符串或 JSON 配置对象；支持热力图的 SDK 可直接渲染 `heatmap`：
 
 ```bash
 npx shadcn@latest add @gpt-vis/gpt-vis
@@ -642,7 +643,7 @@ title 销售趋势`}
 
 ### 类型化图表组件
 
-每种图表类型都有独立的组件，提供类型安全的 `config` 属性 — 仅支持 JSON，带 TypeScript 类型校验：
+组件仓库提供图表专用组件，使用仅支持 JSON 的 `config` 属性，并提供 TypeScript 类型校验：
 
 ```bash
 npx shadcn@latest add @gpt-vis/line
@@ -665,11 +666,12 @@ import { Line } from '@/components/ui/line';
 />;
 ```
 
-全部 26 种图表类型均可用，按名称安装即可：
+可按名称安装已有的专用组件：
 
 ```bash
 npx shadcn@latest add @gpt-vis/pie
 npx shadcn@latest add @gpt-vis/bar
+npx shadcn@latest add @gpt-vis/heatmap
 npx shadcn@latest add @gpt-vis/mindmap
 # ...等等
 ```

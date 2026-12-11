@@ -78,6 +78,26 @@ describe('getLabels', () => {
     expect(label.attr('fontSize')).toBe(0);
   });
 
+  it('keeps the first heatmap label line when the full text does not fit', () => {
+    const selection = new Selection([]);
+    const mark = selection.createElement('rect');
+    const label = selection.createElement('g');
+    const ink = selection.createElement('rect');
+    ink.id = 'text';
+    label.appendChild(ink);
+    ink.attr({ width: 40, height: 35 });
+    mark.attr({ width: 80, height: 40 });
+    label.attr({ dependentElement: mark, text: '0.70\nn = 250' });
+
+    const [spec] = getLabels({}, { type: 'heatmap', text: 'label' })!;
+    const [fit] = spec.transform as { type: () => (labels: (typeof label)[]) => void }[];
+    fit.type()([label]);
+    expect(label.attr('text')).toBe('0.70\nn = 250');
+    mark.attr('height', 25);
+    fit.type()([label]);
+    expect(label.attr('text')).toBe('0.70');
+  });
+
   it.each([
     { name: 'fully inside a bright mark', height: 20, fill: '#333333', outlined: false },
     {

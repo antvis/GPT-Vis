@@ -9,6 +9,7 @@ on:
     branches:
       - ai
     paths:
+      - 'cn/**'
       - 'site/**'
       - 'src/**'
       - 'package.json'

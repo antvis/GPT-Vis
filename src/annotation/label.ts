@@ -21,6 +21,8 @@ export const labelConnectors = new WeakMap<object, LabelConnector>();
 /** Ranks from one analysis annotation share a native label configuration. */
 export const rankedLabels = new WeakMap<object, object>();
 
+export const cellEndpointLabels = new WeakSet<object>();
+
 /** Group explanations identify their selected native colors without adding public options. */
 export const groupLabels = new WeakSet<object>();
 
@@ -374,7 +376,100 @@ function bindRankLabels<T extends object>(
   ];
 }
 
-// Native interval labels do not support selectors; remove empty candidates before layout.
+/** Heatmap selections use a quiet in-cell label rather than a floating callout. */
+export function bindHeatmapLabels<T extends object>(
+  selections: {
+    annotation: Extract<RendererAnnotation<T, 'g2'>, { type: 'highlight' }>;
+    rows: T[];
+  }[],
+  context: G2AnnotationContext<T>,
+): AnnotationResult {
+  const { defaults } = context;
+  const tags = new Map<T, { text: string; fill?: string; fontSize?: number }>();
+  for (const { annotation, rows } of selections) {
+    if (!annotation.label) continue;
+    const { labelFill: fill, labelFontSize: fontSize } = annotation.style ?? {};
+    for (const row of rows) tags.set(row, { text: annotation.label, fill, fontSize });
+  }
+  if (!tags.size) return {};
+  const mark = context.sourceMarks[0];
+  const contrastModes = new Set([...tags.values()].map(({ fill }) => fill === undefined));
+  mark.labels = [
+    ...(mark.labels ?? []),
+    ...[...contrastModes].map((autoContrast) => ({
+      text: (row: T) => {
+        const tag = tags.get(row);
+        return tag && (tag.fill === undefined) === autoContrast ? tag.text : '';
+      },
+      fill: (row: T) => tags.get(row)?.fill ?? defaults.labels.highlight.fill,
+      fontSize: (row: T) => tags.get(row)?.fontSize ?? Math.min(defaults.labelFontSize, 11),
+      fontFamily: defaults.fontFamily,
+      fontWeight: 500,
+      stroke: 'none',
+      opacity: 1,
+      fillOpacity: 1,
+      position: 'top-left',
+      x: 7,
+      y: 5,
+      annotationLabel: 'highlight',
+      annotationInside: true,
+      annotationHeatmapTag: true,
+      background: false,
+      connector: false,
+      pointerEvents: 'none',
+      transform: [
+        { type: () => removeEmptyLabels },
+        ...(autoContrast ? [{ type: 'contrastReverse' }] : []),
+      ],
+    })),
+  ];
+  return {
+    update: () => {
+      const labels = context.getScene().querySelectorAll('.label') as LabelElement[];
+      layoutHeatmapLabels(labels);
+    },
+  };
+}
+
+/** Measure after G2 has laid out the centered text, including multiline fallback and hiding. */
+export function layoutHeatmapLabels(labels: LabelElement[]) {
+  const centers = new Map<LabelElement['__data__']['dependentElement'], LabelElement>();
+  for (const label of labels) {
+    if (
+      !label.getAttribute('annotationLabel') &&
+      label.getAttribute('text') &&
+      label.style.visibility !== 'hidden'
+    )
+      centers.set(label.__data__?.dependentElement, label);
+  }
+  for (const label of labels) {
+    if (!label.getAttribute('annotationHeatmapTag')) continue;
+    const mark = label.__data__?.dependentElement;
+    const text = label.getElementById('text');
+    if (!mark || !text) continue;
+    const {
+      min: [left, top],
+      max: [right, bottom],
+    } = text.getBounds();
+    const {
+      min: [x0, y0],
+      max: [x1, y1],
+    } = mark.getBounds();
+    const value = centers.get(mark)?.getElementById('text')?.getBounds();
+    const gap = 3;
+    const contained =
+      left >= x0 + gap && top >= y0 + gap && right <= x1 - gap && bottom <= y1 - gap;
+    const overlaps =
+      value &&
+      left < value.max[0] + gap &&
+      right > value.min[0] - gap &&
+      top < value.max[1] + gap &&
+      bottom > value.min[1] - gap;
+    label.attr('visibility', contained && !overlaps ? 'visible' : 'hidden');
+  }
+}
+
+// Native labels do not support selectors; remove empty candidates before layout.
 function removeEmptyLabels(labels: LabelElement[]) {
   return labels.filter((label) => {
     if (label.getAttribute('text')) return true;

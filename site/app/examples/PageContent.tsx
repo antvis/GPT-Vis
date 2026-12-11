@@ -15,7 +15,7 @@ export const pageMetadataFor = (locale: Locale) =>
     locale,
     title: 'Chart examples | GPT-Vis',
     description:
-      'Explore all 26 chart types with live previews, JSON and Syntax examples, and configuration guides.',
+      'Explore chart types with live previews, JSON and Syntax examples, and configuration guides.',
     path: '/examples',
   });
 

@@ -6,7 +6,7 @@ import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="json-configuration">JSON 配置</h2>
 
-配置必须包含 `type`，取值为 [26 种图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
+配置必须包含 `type`，取值为[支持的图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
 
 ```typescript
 chart.render({
@@ -56,6 +56,7 @@ data
 - 属性可写成 `key value` 或 `key: value`。
 - 数组项使用 `-`，其属性通过缩进表示。
 - 包含空格的文本使用引号。引号中的值保持字符串类型，例如 `"2026"` 和 `"true"`。
+- 引号内用 `\n` 换行，用 `\\` 表示一个反斜杠。例如，热力图数据项中的 `label "订单量\nz -3.5"` 会生成两行单元格文字。
 - 层级图中的 `children` 缩进到父项下方。
 - 视觉覆盖配置放在 `style` 中，数据和布局选项保留在文档规定的层级。
 

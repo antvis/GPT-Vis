@@ -81,41 +81,43 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 
 A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. Unlisted chart types currently have no annotation integration.
 
-| type                 | line | area | column | bar | scatter | pie | table |
-| -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: |
-| `maxX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `minX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `maxY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `minY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `first`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `last`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `peak`               |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
-| `valley`             |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
-| `topN`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `bottomN`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `thresholdHighlight` |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `rangeInside`        |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `rangeOutside`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `thresholdX`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `thresholdY`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `target`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `event`              |  ✓   |  ✓   |   ✓    |  ✓  |    —    |  —  |   —   |
-| `rangeX`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |
-| `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |
-| `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
+| type                 | line | area | column | bar | scatter | pie | table | heatmap |
+| -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
+| `maxX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `minX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `maxY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `minY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `first`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    ✓    |
+| `last`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    ✓    |
+| `peak`               |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
+| `valley`             |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
+| `topN`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `bottomN`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `thresholdHighlight` |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `rangeInside`        |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `rangeOutside`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `thresholdX`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `thresholdY`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `target`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `event`              |  ✓   |  ✓   |   ✓    |  ✓  |    —    |  —  |   —   |    —    |
+| `rangeX`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
 
 ## Selection, ranking, and peaks
 
+On heatmaps, selection uses the original `row` and `column` fields, and calculations use the cell's `value`. Missing cells are excluded. The supported analyses outline matching cells without adding axis lines or bands. First, Last, Top N, and Bottom N show a small text label in the cell's upper-left corner when it fits without overlapping the value; otherwise only the outline remains. See [Top N on a heatmap](/examples/annotations/topN#chart-example-heatmap).
+
 - `maxX/minX` require numeric or ISO-date X values, not arbitrary category names. `maxY/minY` operate on finite numeric values. All tied extrema are selected.
-- `first/last` use input order, not coordinate order or selector-array order. Without `data`, `last` skips missing and nonfinite values and marks the final valid observation of each visible series (or of the whole chart without a series field). In a grouped chart, the default label includes the series name. With `data`, it still selects the last matching row in input order.
+- `first/last` use input order, not coordinate order or selector-array order. Without `data`, `last` skips missing and nonfinite values and marks the final valid observation of each visible series (or of the whole chart without a series field). In a grouped chart, the default label includes the series name. With `data`, it still selects the last matching row in input order. A heatmap selects the last valid matching cell, not the last cell per row or column.
 - `topN/bottomN` require a positive integer `n`; ties preserve input order and at most `n` items are selected. Multiple series rank together unless `data` selects a series first. Default labels show each rank, including inside pie sectors.
 - `peak/valley` work only on ordered line/area series. `minProminence` defaults to 0 in original value units; `minDistance` defaults to 1 observation, not time or pixels. Each series is detected separately using original values, not a stacked cumulative boundary. Missing/nonfinite values break sequences; endpoints are excluded. Flat plateaus use their midpoint, rounded toward the earlier observation. Detect first, then filter results with `data`.
 
@@ -132,7 +134,7 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 `thresholdX/thresholdY` draw reference lines only. Set `span: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 
-`rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` also select observations by their numeric values: inside includes endpoints and outside is strict. Statistical charts include the reference band; tables only emphasize selected rows/cells.
+`rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` select observations by their numeric values: inside includes endpoints and outside is strict. Heatmaps and tables emphasize the selected cells or rows without a reference band.
 
 ```json
 [
@@ -153,6 +155,8 @@ On a line chart, `highlight` selectors that target observations emphasize only t
 `contribution` sums the selected observations, deduplicates overlapping selectors, and divides by the sum of **all input observations**, not the selected subset. Values must be nonnegative and additive; a zero total produces no annotation. Do not supply `total` or `share`. Pie reuses a visible native percentage for a single contribution item where possible, avoiding duplicate labels.
 
 Contribution uses one aggregate bracket and one combined label: above columns, lines, areas, and scatter selections; to the right of bars and selected table rows. The bracket spans the first to last visible selected item without individual leaders. Statistical charts dim unselected observations to 16% of their original opacity; `style.dimOpacity` overrides this. Multiple emphasis annotations keep the union of their targets at their original opacity and lay out their labels together.
+
+Heatmap contribution outlines selected cells and shows one combined label without a bracket. Unselected cells keep their opacity by default.
 
 Pie contributions use outer arc brackets: adjacent selected slices merge, while separated selections keep separate arcs and share one combined explanation. Unselected slices are never included in an arc. Highlight preserves original colors and borders by default, with unselected items at 16% of their original opacity. Explicit `style.stroke`, `style.lineWidth`, and `style.dimOpacity` still apply. Data label outlines remain independent of shape emphasis.
 
@@ -228,13 +232,15 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label is required.                                                          |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
-All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
 
 For positions, complete axis fields specify independent coordinates; other selectors must identify a unique row. Network anchors use original node fields such as `name`; edge highlights can select original `source` and `target` fields. `connector.orientation` is `"horizontal"` or `"vertical"` for dimension/bracket; it controls the comparison span.
 
 Text and point markers are skipped if their selector matches zero or multiple rows, or if their coordinates cannot be mapped to the axes. Connected paths and connectors are skipped if a required anchor cannot be resolved. Reference lines and ranges are skipped if a required category is outside the axis domain.
 
 In charts and network graphs, `highlight` combines all matching targets and skips targets with no matches. A highlight with no matching targets has no effect, including no dimming.
+
+In a heatmap, select a cell with `{"type":"highlight","data":{"row":"East","column":"W2"}}`. The outline uses the theme's annotation text color unless `style.stroke` is set. It preserves the cell's fill and does not dim neighboring cells by default.
 
 ## Table and summary targets
 

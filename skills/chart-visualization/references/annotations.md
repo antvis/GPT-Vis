@@ -60,6 +60,8 @@ annotations
 
 path、range、connector、point、text 当前接入 line、area、column、bar、scatter；关系图 network-graph 接入除 range 外的基础标注。pie 当前仅支持 highlight 和下表列出的分析能力。表格和摘要仅使用自身支持的强调及分析能力。
 
+heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默认仅画描边，不改变色标或其他单元格的透明度。
+
 ```json
 [
   { "type": "path", "data": { "value": 40 }, "label": "参考值" },
@@ -75,26 +77,27 @@ path、range、connector、point、text 当前接入 line、area、column、bar�
 
 ## 选择与强调（16 种分析标注）
 
-| type                       | 专有参数                                  | 支持的图表                                                |
-| -------------------------- | ----------------------------------------- | --------------------------------------------------------- |
-| maxX / minX                | 无                                        | line、area、column、bar、scatter；x 必须是数值或 ISO 日期 |
-| maxY / minY                | 无                                        | line、area、column、bar、scatter                          |
-| first / last               | 无                                        | line、area、column、bar、scatter；输入必须有业务顺序      |
-| peak / valley              | minProminence、minDistance                | line、area                                                |
-| topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、table              |
-| thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、table                   |
-| rangeInside / rangeOutside | range 必填                                | line、area、column、bar、scatter、table                   |
-| outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、table                   |
-| group                      | 无；data 必填                             | line、area、column、bar、scatter                          |
-| contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、table              |
+| type                       | 专有参数                                  | 支持的图表                                                    |
+| -------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
+| maxX / minX                | 无                                        | line、area、column、bar、scatter；x 必须是数值或 ISO 日期     |
+| maxY / minY                | 无                                        | line、area、column、bar、scatter                              |
+| first / last               | 无                                        | line、area、column、bar、scatter、heatmap；输入必须有业务顺序 |
+| peak / valley              | minProminence、minDistance                | line、area                                                    |
+| topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、heatmap、table         |
+| thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、heatmap、table              |
+| rangeInside / rangeOutside | range 必填                                | line、area、column、bar、scatter、heatmap、table              |
+| outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、heatmap、table              |
+| group                      | 无；data 必填                             | line、area、column、bar、scatter                              |
+| contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、heatmap、table         |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
 ### 极值、首尾与排名
 
 - maxX/minX、maxY/minY 选择并列极值的所有观测。X/Y 表示数据映射的逻辑轴，不是图表转置后的屏幕方向。
-- first/last 按原始业务顺序选首尾，不按坐标或选择器数组重排。last 省略 data 时跳过空值和非有限数值，标出每个可见系列的最后一个有效观测；没有系列字段时只标一个点。指定 data 时仍按输入顺序取最后一条匹配记录。
+- first/last 按原始业务顺序选首尾，不按坐标或选择器数组重排。last 省略 data 时跳过空值和非有限数值，标出每个可见系列的最后一个有效观测；没有系列字段时只标一个点。指定 data 时仍按输入顺序取最后一条匹配记录。热力图始终取最后一个有效的匹配格，不逐行或逐列选择。
 - topN/bottomN 在候选数据中按图表已有数值映射排名：散点为 y，其他已接入统计图为 value。不要额外传 data.field 覆盖统计图映射。
+- 热力图通过 `row` / `column` 限定候选格，按 `value` 计算，跳过缺失格。命中格默认使用主题文字色描边，不淡化其他格。`first`、`last`、`topN`、`bottomN` 的说明放在格内左上角（如 `First`、`Last`、`Top 1`），不替代居中数值；放不下时只保留描边。
 - n 是正整数，最多选择 n 项；同值保持输入顺序。当前多系列整体排名，不自动逐系列排名。
 - 每项默认展示 Top 1、Top 2 或 Bottom 1 等名次；自定义 label 对每项完整覆盖。饼图排名文字位于扇区内部。
 
@@ -117,11 +120,11 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 ### 阈值与区间
 
 - threshold 是有限数值，direction 默认 above，也可为 below；inclusive 默认 false，表示严格大于或小于阈值。
-- thresholdHighlight 自动组合虚线阈值参考线和强调效果。折线改变越界线段颜色；面积、柱条改变越界部分填充；散点、表格强调符合条件的对象。
+- thresholdHighlight 在笛卡尔统计图中组合阈值参考线和强调效果。折线改变越界线段颜色；面积、柱条改变越界部分填充；散点强调符合条件的对象。表格和热力图只强调目标，不绘制参考线。
 - thresholdHighlight 的 style 支持 fill、stroke、lineWidth、labelFill、labelFontSize，不提供 fillOpacity、dimOpacity；强调保留图表主题的填充效果，不额外配置透明度。
 - 折线和面积的阈值 data 只能选择完整系列，不能选择一个系列的零散观测来改变整条路径。
 - range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
-- rangeInside / rangeOutside 在统计图中自动绘制原始区间背景作为参照，并强调符合条件的观测；表格只强调对应行或单元格。
+- rangeInside / rangeOutside 在笛卡尔统计图中绘制区间背景，并强调符合条件的观测；表格和热力图只强调对应行或单元格。
 - 统计图使用已有数值映射，表格通过 data.field 指定比较字段。
 
 ```json
@@ -163,7 +166,8 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 - 统计图复用已有数值映射，表格明确指定计算字段；只对非负、可加总的数值使用此分析。
 - 总和为 0 时不生成占比标注。不要传 total/share，也不需要预先计算百分比。
 - 默认文字包含计算后的百分比；自定义 label 覆盖完整说明。饼图单个贡献项优先复用可见的原生百分比，避免重复；原生文字不可见时保留标注说明。
-- 贡献说明使用汇总括线，合计比例只展示一次。柱、折线、面积、散点使用上方括线，条图和表格使用右侧括线，从第一个可见选中项括到最后一个，不逐项连接。统计图未选中项默认使用原透明度的 16%，style.dimOpacity 可覆盖；多个强调标注保留所选目标并集的原透明度，说明共同避让。
+- 贡献说明使用汇总括线，合计比例只展示一次。柱、折线、面积、散点使用上方括线，条图和表格使用右侧括线，从第一个可见选中项括到最后一个，不逐项连接。带坐标轴的统计图（热力图除外）未选中项默认使用原透明度的 16%，style.dimOpacity 可覆盖；多个强调标注保留所选目标并集的原透明度，说明共同避让。
+- 热力图贡献以所有有效格子的合计为分母，描边强调所选格、显示一条合计说明，不绘制括线或淡化其他格。
 - 饼图贡献使用外侧弧形括线，连续选中扇区合并，不连续选中扇区分段括起、共用说明，不包含未选中扇区。highlight 保留原色和原边框，不额外增加默认描边；显式 style.stroke、style.lineWidth 仍生效。数据标签文字描边独立保留。
 
 ```json

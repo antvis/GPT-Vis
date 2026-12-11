@@ -10,9 +10,18 @@ import { path } from './path';
 export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' | 'table'> = {
   g2: (annotations, context) => {
     const { mapping, chartType } = context;
+    const field = mapping.value ?? mapping.y;
+    if (chartType === 'heatmap')
+      return annotations.flatMap((annotation) =>
+        highlight.create({
+          data: selectThreshold(selectRows(mapping, annotation.data), field, annotation),
+          label: annotation.label ?? thresholdLabel(annotation),
+          style: annotation.style,
+        }),
+      );
     const selections = annotations.map((annotation) => ({
       annotation,
-      rows: selectThreshold(selectRows(mapping.data, annotation.data), mapping.y, annotation),
+      rows: selectThreshold(selectRows(mapping.data, annotation.data), field, annotation),
       color: getColor(annotation, context),
     }));
     const references = selections.flatMap(({ annotation }) =>
@@ -20,9 +29,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         data: { [mapping.y]: annotation.threshold } as AnnotationData<
           (typeof mapping.data)[number]
         >,
-        label:
-          annotation.label ??
-          `${annotation.direction === 'below' ? 'Below' : 'Above'} threshold: ${annotation.threshold}`,
+        label: annotation.label ?? thresholdLabel(annotation),
         style: {
           stroke: annotation.style?.stroke,
           lineDash: [4, 4],
@@ -57,13 +64,15 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
       const color = annotation.style?.fill ?? annotation.style?.stroke ?? defaults.highlight.color;
       return highlight.create({
         data: rows.map((row) => ({ row, column: annotation.data.column })),
-        label:
-          annotation.label ??
-          `${annotation.direction === 'below' ? 'Below' : 'Above'} threshold: ${annotation.threshold}`,
+        label: annotation.label ?? thresholdLabel(annotation),
         style: { fill: color, stroke: color, ...annotation.style },
       });
     }),
 };
+
+function thresholdLabel({ direction, threshold }: { direction?: string; threshold: number }) {
+  return `${direction === 'below' ? 'Below' : 'Above'} threshold: ${threshold}`;
+}
 
 /** Paint original native elements after G2 resolves scales, stacking and coordinate transforms. */
 const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context) => {

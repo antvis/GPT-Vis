@@ -189,7 +189,7 @@ export function ThemeGallery() {
             <p style={{ fontFamily: swatch.fontFamily }}>
               {swatch.fontFamily.split(',')[0].replaceAll('"', '')}
             </p>
-            <footer>{t('One file. All 26 chart types.')}</footer>
+            <footer>{t('One file. All chart types.')}</footer>
           </div>
           <p className={styles.authoringHint}>
             {t(
@@ -247,7 +247,7 @@ export function ThemeGallery() {
       <div className={styles.actions}>
         <div className={styles.actionCopy}>
           <p className={styles.actionTitle}>
-            {t('Use')} {themeName} {t('across all 26 chart types.')}
+            {t('Use')} {themeName} {t('across all chart types.')}
           </p>
           <p className={styles.actionDescription}>
             {t('Set')} <code>{`theme: '${theme.id}'`}</code>

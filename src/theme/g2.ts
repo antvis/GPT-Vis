@@ -545,6 +545,8 @@ export function getThemeObject(
   mark: Record<keyof NonNullable<ThemeStyle['mark']>, Record<string, any>>;
   point: ReturnType<typeof getPointStyleRules>;
   hasExplicitLabelFill: boolean;
+  tokens: ThemeTokens;
+  palette?: readonly string[];
 } {
   const { baseTheme, tokens, styles } = resolveTheme(type, theme, localStyle);
   // Existing Line/Area/Radar shorthand is normalized before higher-priority styles merge.
@@ -646,5 +648,7 @@ export function getThemeObject(
     mark,
     point: getPointStyleRules(type, mark.point, colors[0], backgroundColor),
     hasExplicitLabelFill: labelStyle.fill !== undefined,
+    tokens,
+    palette: style.palette?.length ? colors : undefined,
   };
 }

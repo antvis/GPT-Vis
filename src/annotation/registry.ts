@@ -170,7 +170,7 @@ const components = {
   },
   highlight: {
     component: highlight as AnnotationComponent<'highlight'>,
-    charts: [...cartesianCharts, 'pie', 'network-graph', 'table', 'summary'],
+    charts: [...cartesianCharts, 'pie', 'heatmap', 'network-graph', 'table', 'summary'],
   },
   mean: { component: mean, charts: cartesianCharts },
   median: { component: median, charts: cartesianCharts },
@@ -188,18 +188,24 @@ const components = {
   minX: { component: minX, charts: cartesianCharts },
   maxY: { component: maxY, charts: cartesianCharts },
   minY: { component: minY, charts: cartesianCharts },
-  first: { component: first, charts: cartesianCharts },
-  last: { component: last, charts: cartesianCharts },
+  first: { component: first, charts: [...cartesianCharts, 'heatmap'] },
+  last: { component: last, charts: [...cartesianCharts, 'heatmap'] },
   peak: { component: peak, charts: ['line', 'area'] },
   valley: { component: valley, charts: ['line', 'area'] },
-  topN: { component: topN, charts: [...cartesianCharts, 'pie', 'table'] },
-  bottomN: { component: bottomN, charts: [...cartesianCharts, 'pie', 'table'] },
-  thresholdHighlight: { component: thresholdHighlight, charts: [...cartesianCharts, 'table'] },
-  rangeInside: { component: rangeInside, charts: [...cartesianCharts, 'table'] },
-  rangeOutside: { component: rangeOutside, charts: [...cartesianCharts, 'table'] },
-  outlier: { component: outlier, charts: [...cartesianCharts, 'table'] },
+  topN: { component: topN, charts: [...cartesianCharts, 'pie', 'heatmap', 'table'] },
+  bottomN: { component: bottomN, charts: [...cartesianCharts, 'pie', 'heatmap', 'table'] },
+  thresholdHighlight: {
+    component: thresholdHighlight,
+    charts: [...cartesianCharts, 'heatmap', 'table'],
+  },
+  rangeInside: { component: rangeInside, charts: [...cartesianCharts, 'heatmap', 'table'] },
+  rangeOutside: { component: rangeOutside, charts: [...cartesianCharts, 'heatmap', 'table'] },
+  outlier: { component: outlier, charts: [...cartesianCharts, 'heatmap', 'table'] },
   group: { component: group, charts: cartesianCharts },
-  contribution: { component: contribution, charts: [...cartesianCharts, 'pie', 'table'] },
+  contribution: {
+    component: contribution,
+    charts: [...cartesianCharts, 'pie', 'heatmap', 'table'],
+  },
 } as const satisfies {
   [K in AnnotationType]: {
     component: AnnotationComponent<K>;
