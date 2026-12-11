@@ -57,6 +57,8 @@ export interface G2AnnotationContext<T extends object> {
     /** Quantitative mark value when the Y axis is a category rather than the measure. */
     value?: keyof T & string;
     data: T[];
+    /** Optional input rows used to resolve selectors before restricting them to drawable data. */
+    selectorData?: T[];
     interval?: boolean;
     series?: keyof T & string;
   };

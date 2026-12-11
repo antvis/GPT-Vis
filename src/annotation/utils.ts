@@ -33,12 +33,15 @@ export function resolveAnchors<T>(
   return points;
 }
 
+type SelectionSource<T extends object> = T[] | { data: T[]; selectorData?: T[] };
+
 /** Resolve original-field selectors without reordering or modifying business data. */
 export function selectRows<T extends object>(
-  data: T[],
+  source: SelectionSource<T>,
   selectors?: AnnotationData<T> | AnnotationData<T>[],
   { allowUnmatched = false }: { allowUnmatched?: boolean } = {},
 ) {
+  const { data, selectorData = data } = Array.isArray(source) ? { data: source } : source;
   if (selectors === undefined) return data;
   const targets = Array.isArray(selectors) ? selectors : [selectors];
   if (!targets.length) throw new Error('Invalid annotation: selection needs target data.');
@@ -52,12 +55,15 @@ export function selectRows<T extends object>(
     )
       throw new Error('Invalid annotation: selection needs a nonempty original-field selector.');
     const entries = Object.entries(target);
-    if (data.length && entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
+    if (
+      selectorData.length &&
+      entries.some(([key]) => !selectorData.some((row) => Object.hasOwn(row, key)))
+    )
       throw new Error('Invalid annotation: selection contains an unknown field.');
-    const matches = data.filter((row) =>
+    const matches = selectorData.filter((row) =>
       entries.every(([key, value]) => row[key as keyof T] === value),
     );
-    if (!allowUnmatched && data.length && !matches.length)
+    if (!allowUnmatched && selectorData.length && !matches.length)
       throw new Error('Invalid annotation: selection matches no data.');
     matches.forEach((row) => selected.add(row));
   }
@@ -137,11 +143,11 @@ export function selectRange<T extends object>(
 }
 
 export function selectedRows<T extends object>(
-  data: T[],
+  source: SelectionSource<T>,
   selectors: AnnotationData<T> | AnnotationData<T>[],
 ) {
   if (selectors === undefined) throw new Error('Invalid annotation: selection needs target data.');
-  return selectRows(data, selectors);
+  return selectRows(source, selectors);
 }
 
 /** Compare neighbours within each series in business order. Missing values break sequences. */

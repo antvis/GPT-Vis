@@ -1,9 +1,9 @@
+import { Chart } from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HeatmapConfig, HeatmapDataItem } from '../../src';
 import { GPTVis, Heatmap, parse } from '../../src';
 import { layoutHeatmapLabels } from '../../src/annotation/label';
 import type { LabelElement } from '../../src/annotation/runtime/g2';
-import { sampleValue } from '../../src/vis/heatmap/interaction';
 import { chartOptions, createContainer, MockChart } from '../helpers/renderers';
 
 vi.mock('@antv/component', async (original) => ({
@@ -12,12 +12,15 @@ vi.mock('@antv/component', async (original) => ({
 }));
 vi.mock('@antv/g2', async () => {
   const { MockChart } = await import('../helpers/renderers');
+  class HeatmapChart extends MockChart {
+    getContext() {
+      return { library: {} };
+    }
+  }
   return {
-    Chart: class extends MockChart {
-      getContext() {
-        return { library: {} };
-      }
-    },
+    Chart: vi.fn(function () {
+      return new HeatmapChart();
+    }),
   };
 });
 vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
@@ -290,6 +293,55 @@ data
     },
   );
 
+  const missingRow = { row: 'A' };
+  it.each([
+    { type: 'first', data: missingRow },
+    { type: 'last', data: missingRow },
+    { type: 'topN', n: 1, data: missingRow },
+    { type: 'bottomN', n: 1, data: missingRow },
+    { type: 'thresholdHighlight', threshold: 0, data: missingRow },
+    { type: 'rangeInside', range: [0, 1], data: missingRow },
+    { type: 'rangeOutside', range: [0, 1], data: missingRow },
+    { type: 'outlier', data: missingRow },
+    { type: 'contribution', data: missingRow },
+  ] satisfies NonNullable<HeatmapConfig['annotations']>)(
+    'skips %j targeting an all-missing row without aborting the chart',
+    (annotation) => {
+      const missing = { row: 'A', column: 'X', value: null };
+      const observed = { row: 'B', column: 'X', value: 1 };
+      Heatmap(options).render({
+        data: [missing, observed],
+        annotations: [annotation],
+      });
+      const spec = chartOptions.at(-1);
+      expect(spec.children).toHaveLength(1);
+      const [cell] = spec.children;
+      expect(cell.scale.y.domain).toEqual(['A', 'B']);
+      expect(cell.data).toEqual([observed]);
+      expect(cell.style.lineWidth).toBe(0);
+      expect(cell.labels).toHaveLength(1);
+    },
+  );
+
+  it('ranks real zeroes in a mixed selection and still rejects an unknown target', () => {
+    const chart = Heatmap(options);
+    const data = [
+      { row: 'A', column: 'X', value: null },
+      { row: 'B', column: 'X', value: 0 },
+      { row: 'C', column: 'X', value: 2 },
+    ];
+    chart.render({
+      data,
+      annotations: [{ type: 'topN', n: 1, data: [{ row: 'A' }, { row: 'B' }] }],
+    });
+    const [cell] = chartOptions.at(-1).children;
+    expect(cell.data.map(cell.labels[1].text)).toEqual(['Top 1', '']);
+    expect(cell.data.map(cell.style.lineWidth)).toEqual([2, 0]);
+    expect(() =>
+      chart.render({ data, annotations: [{ type: 'topN', n: 1, data: { row: 'Typo' } }] }),
+    ).toThrow('selection matches no data');
+  });
+
   it('respects custom annotation text and paint, independently of chart-level labels', () => {
     const data = [
       { row: 'A', column: 'B', value: 42 },
@@ -356,13 +408,204 @@ data
     chart.destroy();
     expect(destroy).toHaveBeenCalledTimes(2);
   });
+});
 
-  it('samples only nearby values within the current legend selection', () => {
-    const values = [-2, 0, 0.125, 0.25, 2];
-    expect(sampleValue(values, 0.1875, [0, 2], 0.125)).toBe(0.125);
-    expect(sampleValue(values, 0.1875, [0.15, 2], 0.125)).toBe(0.25);
-    expect(sampleValue(values, 0, [-2, 2], 0.125)).toBe(0);
-    expect(sampleValue(values, 1, [0, 2], 0.125)).toBeUndefined();
-    expect(sampleValue(values, 0.19, [0.2, 2], 0.125)).toBeUndefined();
+const paint = { zIndex: 2, shadowColor: 'rgba(0, 0, 0, 0.48)', shadowBlur: 12, shadowOffsetY: 3 };
+
+function fakeCell(heatmapValue: number, zIndex: number) {
+  const original = { heatmapValue, zIndex, shadowColor: '#123', shadowBlur: 2, shadowOffsetY: 1 };
+  const attributes: Record<string, unknown> = { ...original };
+  return {
+    original,
+    attributes,
+    getAttribute: (key: string) => attributes[key],
+    setAttribute: (key: string, value: unknown) => (attributes[key] = value),
+  };
+}
+
+function fakeLegend() {
+  const events = new EventTarget();
+  const indicator = { style: { visibility: 'hidden' } };
+  const startFill = vi.fn();
+  const endFill = vi.fn();
+  const nodes = {
+    '.legend-indicator': indicator,
+    '.legend-start-handle': { querySelector: () => ({ setAttribute: startFill }) },
+    '.legend-end-handle': { querySelector: () => ({ setAttribute: endFill }) },
+  };
+  return {
+    selection: [0, 100] as [number, number],
+    indicator,
+    startFill,
+    endFill,
+    querySelector: (name: keyof typeof nodes) => nodes[name],
+    showIndicator: vi.fn(() => (indicator.style.visibility = 'visible')),
+    addEventListener: vi.fn((type: string, listener: EventListener, capture = false) => {
+      events.addEventListener(type, listener, { capture });
+    }),
+    removeEventListener: vi.fn((type: string, listener: EventListener, capture = false) => {
+      events.removeEventListener(type, listener, { capture });
+    }),
+    emit(type: string, detail?: { value: number }) {
+      events.dispatchEvent(Object.assign(new Event(type), { detail }));
+    },
+  };
+}
+
+function setupLegend() {
+  const owner = new EventTarget();
+  const removeDocumentListener = vi.spyOn(owner, 'removeEventListener');
+  const events = new EventTarget();
+  const render = () => events.dispatchEvent(new Event('afterrender'));
+  const chart = {
+    options: vi.fn(),
+    render: vi.fn(render),
+    destroy: vi.fn(),
+    on: vi.fn(events.addEventListener.bind(events)),
+    off: vi.fn(events.removeEventListener.bind(events)),
+    getContext: () => ({ canvas: { document: scene } }),
+    getScaleByChannel: () => ({ map: (value: number) => `rgb(${value}, 0, 0)` }),
+  };
+  const legend = fakeLegend();
+  const low = fakeCell(20, 1);
+  const sameValue = fakeCell(20, 0);
+  const high = fakeCell(60, 0);
+  const scene = {
+    querySelector: vi.fn(() => legend),
+    getElementsByClassName: vi.fn(() => [low, sameValue, high]),
+  };
+  vi.mocked(Chart).mockImplementationOnce(function () {
+    return chart as unknown as Chart;
+  });
+  const container = Object.assign(createContainer(), { ownerDocument: owner });
+  const heatmap = Heatmap({ container });
+  heatmap.render({
+    data: [0, 20, 20, 60, 100].map((value, i) => ({ row: 'A', column: String(i), value })),
+  });
+  return {
+    chart,
+    owner,
+    removeDocumentListener,
+    render,
+    destroy: heatmap.destroy,
+    legend,
+    scene,
+    low,
+    sameValue,
+    high,
+  };
+}
+
+describe('heatmap legend probe', () => {
+  it('samples nearby cells within the selection, including zero and ties', () => {
+    const { legend, scene, destroy } = setupLegend();
+    scene.getElementsByClassName.mockReturnValue([
+      fakeCell(23, 0),
+      fakeCell(21, 0),
+      fakeCell(0, 0),
+    ]);
+    legend.emit('indicate', { value: 22 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(21, '21');
+    legend.emit('indicate', { value: 0 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(0, '0');
+    legend.selection = [22, 100];
+    legend.emit('valuechange');
+    legend.emit('indicate', { value: 22 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(23, '23');
+
+    legend.emit('indicate', { value: 21 });
+    legend.emit('indicate', { value: 50 });
+    expect(legend.showIndicator).toHaveBeenCalledTimes(3);
+    expect(legend.indicator.style.visibility).toBe('hidden');
+    destroy();
+  });
+
+  it('restores original cell paint when a probe changes or leaves', () => {
+    const { legend, low, sameValue, high, destroy } = setupLegend();
+    legend.emit('indicate', { value: 21 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(20, '20');
+    expect(low.attributes).toMatchObject(paint);
+    expect(sameValue.attributes).toMatchObject(paint);
+    expect(high.attributes).toEqual(high.original);
+
+    legend.emit('indicate', { value: 60 });
+    expect(low.attributes).toEqual(low.original);
+    expect(sameValue.attributes).toEqual(sameValue.original);
+    expect(high.attributes).toMatchObject(paint);
+    legend.emit('pointerout');
+    expect(high.attributes).toEqual(high.original);
+    expect(legend.indicator.style.visibility).toBe('hidden');
+    destroy();
+  });
+
+  it('clears stale probes and repaints handles when the selection changes', () => {
+    const { legend, scene, low, high, destroy } = setupLegend();
+    legend.emit('indicate', { value: 20 });
+    legend.selection = [30, 80];
+    scene.getElementsByClassName.mockReturnValue([high]);
+    legend.emit('valuechange');
+    expect(low.attributes).toEqual(low.original);
+    expect(legend.indicator.style.visibility).toBe('hidden');
+    expect(legend.startFill).toHaveBeenLastCalledWith('fill', 'rgb(30, 0, 0)');
+    expect(legend.endFill).toHaveBeenLastCalledWith('fill', 'rgb(80, 0, 0)');
+
+    legend.emit('indicate', { value: 20 });
+    expect(legend.showIndicator).toHaveBeenCalledTimes(1);
+    legend.emit('indicate', { value: 60 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(60, '60');
+    expect(scene.getElementsByClassName).toHaveBeenCalledTimes(2);
+    destroy();
+    expect(high.attributes).toEqual(high.original);
+  });
+
+  it.each(['pointerup', 'pointercancel'])('suppresses probes during drag until %s', (release) => {
+    const { legend, owner, low, high, removeDocumentListener, destroy } = setupLegend();
+    legend.emit('indicate', { value: 20 });
+    legend.emit('pointerdown');
+    legend.emit('indicate', { value: 60 });
+    expect(low.attributes).toEqual(low.original);
+    expect(high.attributes).toEqual(high.original);
+    expect(legend.indicator.style.visibility).toBe('hidden');
+    expect(legend.showIndicator).toHaveBeenCalledTimes(1);
+
+    owner.dispatchEvent(new Event(release));
+    expect(removeDocumentListener.mock.calls.map(([type]) => type)).toEqual([
+      'pointerup',
+      'pointercancel',
+    ]);
+    legend.emit('indicate', { value: 60 });
+    expect(legend.showIndicator).toHaveBeenLastCalledWith(60, '60');
+    expect(high.attributes).toMatchObject(paint);
+    destroy();
+  });
+
+  it('detaches a replaced legend and removes chart, legend, and document listeners on disposal', () => {
+    const { chart, legend, owner, scene, low, removeDocumentListener, render, destroy } =
+      setupLegend();
+    const current = fakeLegend();
+    scene.querySelector.mockReturnValue(current);
+    render();
+    expect(legend.removeEventListener.mock.calls).toEqual(legend.addEventListener.mock.calls);
+    legend.emit('indicate', { value: 20 });
+    expect(legend.showIndicator).not.toHaveBeenCalled();
+    current.emit('indicate', { value: 20 });
+    expect(low.attributes).toMatchObject(paint);
+    current.emit('pointerdown');
+
+    destroy();
+    expect(chart.off.mock.calls).toEqual(chart.on.mock.calls);
+    expect(chart.destroy).toHaveBeenCalledOnce();
+    expect(current.removeEventListener.mock.calls).toEqual(current.addEventListener.mock.calls);
+    expect(removeDocumentListener.mock.calls.map(([type]) => type)).toEqual([
+      'pointerup',
+      'pointercancel',
+    ]);
+    owner.dispatchEvent(new Event('pointercancel'));
+    current.emit('indicate', { value: 20 });
+    render();
+    expect(removeDocumentListener).toHaveBeenCalledTimes(2);
+    expect(scene.querySelector).toHaveBeenCalledTimes(2);
+    expect(current.showIndicator).toHaveBeenCalledTimes(1);
+    expect(low.attributes).toEqual(low.original);
   });
 });

@@ -7,7 +7,7 @@ import { range } from './range';
 export const rangeInside: AnnotationComponent<'rangeInside', 'g2' | 'table'> = {
   g2: (annotations, { mapping, chartType }) =>
     annotations.flatMap((annotation) => {
-      const rows = selectRows(mapping.data, annotation.data);
+      const rows = selectRows(mapping, annotation.data);
       const field = mapping.value ?? mapping.y;
       const selected = selectRange(rows, field, annotation.range, false);
       const highlights = selected.flatMap((row) =>

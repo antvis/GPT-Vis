@@ -6,7 +6,7 @@ import { highlight } from './highlight';
 export const first: AnnotationComponent<'first', 'g2'> = {
   g2: (annotations, { chartType, mapping }) =>
     annotations.flatMap((annotation) => {
-      const rows = selectRows(mapping.data, annotation.data);
+      const rows = selectRows(mapping, annotation.data);
       return rows.slice(0, 1).flatMap((row) => {
         const highlights = highlight.create({
           data: [row],

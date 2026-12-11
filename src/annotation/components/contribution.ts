@@ -10,7 +10,8 @@ import { highlight } from './highlight';
 export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> = {
   g2: (annotations, { mapping, chartType }) =>
     annotations.flatMap((annotation) => {
-      const rows = selectedRows(mapping.data, annotation.data);
+      const rows = selectedRows(mapping, annotation.data);
+      if (chartType === 'heatmap' && !rows.length) return [];
       const share = contributionShare(mapping.data, rows, mapping.value ?? mapping.y);
       if (share === undefined) return [];
       const highlights = highlight.create({

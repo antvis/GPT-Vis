@@ -13,7 +13,7 @@ export const last: AnnotationComponent<'last', 'g2'> = {
       const targets =
         automatic && !heatmap
           ? finalObservations(mapping)
-          : selectRows(mapping.data, annotation.data).slice(-1);
+          : selectRows(mapping, annotation.data).slice(-1);
       return targets.flatMap((row) => {
         const highlights = highlight.create({
           data: [row],

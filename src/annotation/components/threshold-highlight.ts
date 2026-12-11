@@ -14,7 +14,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
     if (chartType === 'heatmap')
       return annotations.flatMap((annotation) =>
         highlight.create({
-          data: selectThreshold(selectRows(mapping.data, annotation.data), field, annotation),
+          data: selectThreshold(selectRows(mapping, annotation.data), field, annotation),
           label: annotation.label ?? thresholdLabel(annotation),
           style: annotation.style,
         }),
