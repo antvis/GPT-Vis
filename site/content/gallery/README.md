@@ -29,18 +29,19 @@ export default function Gallery() {
 
 Metadata is read at build time without executing the work. Use literal values, not imported values, spreads, or function calls. Both server components and single-file `'use client'` components with hooks are supported. For charts that access `window` or `document`, initialize them in a client effect and destroy them on cleanup. The shared `LiveChart` component handles this lifecycle; use `translateInput={false}` to preserve your original labels and findings.
 
-| Field               | Required | Purpose                                                                   |
-| ------------------- | -------- | ------------------------------------------------------------------------- |
-| `title`             | Yes      | Non-empty work title; detail heading, discovery, and SEO.                 |
-| `description`       | Yes      | Non-empty plain-text introduction; detail header, cards, search, and SEO. |
-| `locale`            | No       | Work language: `zh` (default) or `en`. No translation is required.        |
-| `author.name`       | Yes      | Non-empty public author credit.                                           |
-| `author.url`        | No       | Absolute HTTP(S) author link; otherwise the credit is plain text.         |
-| `tags`              | No       | Free-form, non-empty strings for search and filtering.                    |
-| `sources`           | Yes      | At least one attribution, including for synthetic or self-authored data.  |
-| `sources[].label`   | Yes      | Non-empty source name or explanation.                                     |
-| `sources[].url`     | No       | Absolute HTTP(S) source link; otherwise the label is plain text.          |
-| `sources[].license` | No       | Non-empty license text, when supplied.                                    |
+| Field               | Required | Purpose                                                                                        |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `title`             | Yes      | Non-empty work title; detail heading, discovery, and SEO.                                      |
+| `description`       | Yes      | Non-empty plain-text introduction; detail header, cards, search, and SEO.                      |
+| `locale`            | No       | Work language: `zh` (default) or `en`. No translation is required.                             |
+| `author.name`       | Yes      | Non-empty public author credit.                                                                |
+| `author.url`        | No       | Absolute HTTP(S) author link; otherwise the credit is plain text.                              |
+| `showByline`        | No       | Set to `false` to hide the detail header's source link and creator credit. Defaults to `true`. |
+| `tags`              | No       | Free-form, non-empty strings for search and filtering.                                         |
+| `sources`           | Yes      | At least one attribution, including for synthetic or self-authored data.                       |
+| `sources[].label`   | Yes      | Non-empty source name or explanation.                                                          |
+| `sources[].url`     | No       | Absolute HTTP(S) source link; otherwise the label is plain text.                               |
+| `sources[].license` | No       | Non-empty license text, when supplied.                                                         |
 
 There is no `type` enumeration, `id`, or `schemaVersion`. The site does not infer a layout from metadata. Keep the entry's metadata on the server: if the work needs `'use client'`, put the interactive component in a separate file and re-export it as the entry's default, as in the retail dashboard.
 

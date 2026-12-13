@@ -89,15 +89,17 @@ export default function Content({ slug, locale }: { slug: string; locale: Locale
         <p className={styles.detailDescription} lang={contentLocale}>
           {entry.description}
         </p>
-        <div className={styles.detailByline}>
-          <a href={caseSourceHref(slug)} className="site-button site-button-secondary">
-            <Code2 size={14} aria-hidden="true" />
-            {t('View source')}
-          </a>
-          <span className={styles.detailCreator}>
-            {entry.author.url ? <a href={entry.author.url}>{creator}</a> : creator}
-          </span>
-        </div>
+        {entry.showByline !== false && (
+          <div className={styles.detailByline}>
+            <a href={caseSourceHref(slug)} className="site-button site-button-secondary">
+              <Code2 size={14} aria-hidden="true" />
+              {t('View source')}
+            </a>
+            <span className={styles.detailCreator}>
+              {entry.author.url ? <a href={entry.author.url}>{creator}</a> : creator}
+            </span>
+          </div>
+        )}
       </header>
       <div className={styles.workContent} data-gallery-work={slug}>
         <Work locale={locale} />
