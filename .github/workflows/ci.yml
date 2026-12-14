@@ -7,6 +7,8 @@ on:
     paths:
       - 'src/**'
       - 'bindings/**'
+      - 'site/app/examples/examplesData/**'
+      - '__tests__/visual/**'
   pull_request:
     branches:
       - '**'
@@ -16,6 +18,8 @@ on:
       - 'knowledges/**'
       - 'docs/**'
       - 'bindings/**'
+      - 'site/app/examples/examplesData/**'
+      - '__tests__/visual/**'
 
 permissions:
   contents: read # to fetch code (actions/checkout)
@@ -48,16 +52,35 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x]
+    env:
+      CAPTURE_VISUAL: >-
+        ${{ !github.event.repository.fork && github.actor != 'dependabot[bot]' &&
+          ((github.event_name == 'pull_request' && github.base_ref == 'ai' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           github.ref == 'refs/heads/ai') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0 # VisualCI uses commit ancestry.
+          persist-credentials: false
       - name: Install dependencies
         uses: ./.github/actions/prepare-install
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Run unit tests
-        run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Install Chromium
+        if: env.CAPTURE_VISUAL == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Test with coverage
+        run: pnpm test:coverage
+      - name: Upload Chromium screenshots to VisualCI
+        if: env.CAPTURE_VISUAL == 'true'
+        uses: DocSpring/visualci-action@v1
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: test-results/visualci --platform chromium-linux --threshold 0.1
 
   ssr-test:
     runs-on: ubuntu-latest

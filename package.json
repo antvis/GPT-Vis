@@ -38,6 +38,7 @@
     "lint:ts": "eslint src/**",
     "lint:ts-fix": "pnpm lint:ts --fix",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "publish-package": "pnpm build && pnpm publish",
     "registry:build": "rm -rf site/public/r && npx shadcn@latest build cn/registry.json --output site/public/r"
@@ -56,6 +57,7 @@
     "@commitlint/config-conventional": "^19.8.1",
     "@eslint/js": "^9.37.0",
     "@types/webpack-bundle-analyzer": "^4.7.0",
+    "@vitest/coverage-v8": "^4.0.18",
     "eslint": "^9.37.0",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -67,6 +69,7 @@
     "limit-size": "^0.1.4",
     "lint-staged": "^15.5.2",
     "npm-run-all": "^4.1.5",
+    "playwright": "^1.65.2",
     "prettier": "^3.8.1",
     "prettier-plugin-organize-imports": "^4.3.0",
     "ts-node": "^10.9.2",
