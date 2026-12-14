@@ -79,11 +79,11 @@ jobs:
           docker run --rm --init --ipc=host --network none --user "$(id -u):$(id -g)" \
             -v "$GITHUB_WORKSPACE:/work:ro" -v "$GITHUB_WORKSPACE/test-results:/output" \
             -w /work -e HOME=/tmp -e VISUAL_OUTPUT_DIR=/output/visualci \
-            mcr.microsoft.com/playwright:v1.60.0-noble@sha256:9bd26ad900bb5e0f4dee75839e957a89ae89c2b7ab1e76050e559790e946b948 \
+            mcr.microsoft.com/playwright:v1.60.0-noble \
             node --import tsx __tests__/visual/capture.ts
       - name: Upload Chromium screenshots to VisualCI
         if: env.CAPTURE_VISUAL == 'true'
-        uses: DocSpring/visualci-action@7b781c43762b6f13579b977fdd076def10bf4398 # CLI v0.2.85
+        uses: DocSpring/visualci-action@v1
         with:
           token: ${{ secrets.VISUALCI_TOKEN }}
           upload: test-results/visualci --platform chromium-linux --threshold 0.1
