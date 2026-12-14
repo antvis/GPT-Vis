@@ -105,7 +105,7 @@ export const THEME_EXAMPLES: ThemeExample[] = featuredCharts.map(([type, height]
     name: entry.name.replace(' Chart', '').replace(' Diagram', ''),
     input:
       type === 'summary'
-        ? '# A little perspective\n\nA [shared theme](metric_name) keeps charts and summaries in the same visual style.\n\nCommunity contributions grew [38%](ratio_value, origin=0.38, assessment="positive"), making room for what comes next.'
+        ? '# A little perspective\n\nGreat ideas take many visual forms. One shared theme brings them together.\n\nCommunity contributions grew [38%](ratio_value, origin=0.38, assessment="positive"), making room for what comes next.'
         : input,
     height,
     description: entry.description,

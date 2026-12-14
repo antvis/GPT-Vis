@@ -24,7 +24,8 @@ export const pageMetadataFor = (locale: Locale) =>
     locale,
     title: 'GPT-Vis — Turn AI answers into charts.',
     description: getTranslator(locale)(
-      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, explain findings with analysis annotations, and customize themes.',
+      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, explain findings with {annotations} analysis capabilities, and customize themes.',
+      { annotations: analysisCount },
     ),
     path: '/',
   });
@@ -55,7 +56,7 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
           <p className={styles.heroDescription}>
             {t(
-              'Ask your assistant for a chart, or bring live visualizations into your app. Render charts, graphs, tables, and summaries as your model responds. Style them all with one theme.',
+              'Ask your assistant for a chart, or bring live visualizations into your app. Render multiple visualization types as your model responds, from statistical charts to relationship graphs, tables, and summaries. Style them all with one theme.',
             )}{' '}
           </p>
           <div className={styles.actions}>
@@ -73,7 +74,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <HeroArtwork />
       </section>
       <div className={styles.proofStrip}>
-        <span>{t('Charts, graphs, and summaries')}</span>
+        <span>{t('Multiple chart types')}</span>
         <span>
           <Braces className="size-4" aria-hidden="true" />
           Syntax & JSON
@@ -173,7 +174,11 @@ export default function Home({ locale }: { locale: Locale }) {
           </Reveal>
           <AnnotationShowcase />
           <div className={styles.analysisFooter}>
-            <span>{t('Highlight the findings without changing the underlying data.')}</span>
+            <span>
+              {t('Multiple visualizations. {annotations} ways to bring the findings into focus.', {
+                annotations: analysisCount,
+              })}
+            </span>
             <Link href="/examples/annotations" className={styles.secondaryButton}>
               {t('Explore analysis capabilities')}{' '}
               <ArrowUpRight className="size-4" aria-hidden="true" />

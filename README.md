@@ -18,7 +18,7 @@ Render charts from JSON or Syntax, add analysis annotations, and reuse your them
 [Website](https://gpt-vis.antv.vision/) · [Documentation](https://gpt-vis.antv.vision/docs) · [Examples](https://gpt-vis.antv.vision/examples) · [Theme Studio](https://gpt-vis.antv.vision/themes) · [Agent Skill](https://gpt-vis.antv.vision/docs/agent-skill)
 
 <a href="https://gpt-vis.antv.vision/">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*VNswTozYmrAAAAAAcvAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis: turn AI answers into charts with analysis annotations, reusable themes, and an Agent Skill. Visit the English website." />
+  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*VNswTozYmrAAAAAAcvAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis: turn AI answers into charts with multiple visualization types, analysis annotations, reusable themes, and an Agent Skill. Visit the English website." />
 </a>
 
 </div>
@@ -29,7 +29,7 @@ Render charts from JSON or Syntax, add analysis annotations, and reuse your them
 - ✍️ **Markdown-like Syntax** — Simple syntax that LLMs can generate directly, easy to learn and use
 - 🌊 **Streaming Rendering** — Native support for AI model streaming output, renders as it generates
 - 🛡️ **Fault Tolerant** — Gracefully handles incomplete or malformed data, adapts to the uncertainty of AI-generated content
-- 📊 **Charts, Graphs, and Summaries** — Visualize data, relationships, and findings from JSON or Syntax
+- 📊 **Multiple Chart Types** — Statistical charts, relationship graphs, and text visualizations covering mainstream scenarios
 - 🎨 **Reusable Themes** — Share one ThemeSpec across all chart types; preview and refine it in Theme Studio, or create it with an AI skill
 - **28 Analysis Capabilities** — Mark extremes, ranks, means, targets, regions, and crossings, with statistical references computed by the SDK
 - **Agent Skill** — Give AI assistants guidance for chart selection, configuration, framework integration, and theme creation
@@ -373,7 +373,7 @@ chart.render({
 
 ### Reusable custom themes
 
-Pass a `ThemeSpec` object to the constructor's `theme` option to share colors, typography, spacing, and mark styles across charts, graphs, Table, and Summary:
+Pass a `ThemeSpec` object to the constructor's `theme` option to share colors, typography, spacing, and mark styles across all chart types, including graphs, Table, and Summary:
 
 ```typescript
 import { GPTVis, type ThemeSpec } from '@antv/gpt-vis';
@@ -395,6 +395,8 @@ Unchanged Studio presets can be used by their built-in names. After customizatio
 Use a chart’s `style` to override theme colors and mark styles, as shown in the object configuration and Syntax examples above.
 
 ## Chart Types
+
+Multiple chart types covering statistical analysis, relationship networks, and text visualization.
 
 ### Statistical Charts
 
@@ -618,7 +620,7 @@ Copy GPT-Vis React components directly into your project via shadcn CLI — full
 
 ### Base Component
 
-The universal `GPTVis` component accepts vis syntax strings or config objects for the chart types supported by the installed SDK, including `heatmap` when available:
+The universal `GPTVis` component accepts vis syntax strings or config objects for the chart types supported by the installed SDK:
 
 ```bash
 npx shadcn@latest add @gpt-vis/gpt-vis
@@ -643,7 +645,7 @@ title Sales Trend`}
 
 ### Typed Chart Components
 
-The registry offers chart-specific components with a typed `config` prop — JSON only, chart-specific TypeScript validation:
+Each chart type has its own component with a typed `config` prop — JSON only, chart-specific TypeScript validation:
 
 ```bash
 npx shadcn@latest add @gpt-vis/line
@@ -666,7 +668,7 @@ import { Line } from '@/components/ui/line';
 />;
 ```
 
-Install an available chart component by name:
+Install any chart component by name:
 
 ```bash
 npx shadcn@latest add @gpt-vis/pie

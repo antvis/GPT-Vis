@@ -2,7 +2,7 @@ Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. 
 
 ## Base Component
 
-The `gpt-vis` component renders the chart types supported by the installed SDK. Pass a vis syntax string or config object to `content`, including `heatmap` when your SDK supports it.
+The `gpt-vis` component is the universal wrapper — render any chart type supported by the installed SDK by passing a vis syntax string or config object to `content`. Ideal for LLM-generated visualizations and streaming.
 
 ### Installing
 
@@ -43,7 +43,7 @@ export default function MyChart() {
 
 ## Typed Chart Components
 
-Chart-specific shadcn components accept a typed `config` prop: the chart configuration without the `type` field. Every component bundles the base `gpt-vis` as a dependency, so you get both files installed automatically.
+Each chart type has its own shadcn component with a typed `config` prop — the chart-specific config object without the `type` field. Every component bundles the base `gpt-vis` as a dependency, so you get both files installed automatically.
 
 ### Installing typed components
 

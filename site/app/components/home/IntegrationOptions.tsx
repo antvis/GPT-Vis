@@ -210,8 +210,8 @@ export function IntegrationOptions() {
                 </footer>
               </div>
               <span className={styles.skillSticker}>
-                {t('One shared')} <br />
-                {t('theme.')}
+                {t('Many ways')} <br />
+                {t('to show it.')}
               </span>
             </div>
             <FirstReportPreview />

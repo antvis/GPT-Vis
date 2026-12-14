@@ -2,7 +2,7 @@
 
 <h2 id="base-component">基础组件</h2>
 
-`gpt-vis` 是通用封装，通过 `content` 传入 Syntax 字符串或配置对象，即可绘制已安装 SDK 支持的图表。SDK 支持热力图时，可直接传入 `heatmap` 配置。
+`gpt-vis` 是通用封装，通过 `content` 传入 Syntax 字符串或配置对象，即可绘制已安装 SDK 支持的图表，适合模型生成和流式场景。
 
 <h3 id="installing">安装</h3>
 
@@ -43,7 +43,7 @@ export default function MyChart() {
 
 <h2 id="typed-chart-components">带类型的图表组件</h2>
 
-专用 shadcn 组件通过 `config` 接受不含 `type` 的图表配置，并提供类型校验。安装时会自动包含基础 `gpt-vis` 组件。
+每种图表都有独立的 shadcn 组件，通过 `config` 接受不含 `type` 的专用配置。每个组件都依赖基础 `gpt-vis`，安装时会自动包含两个文件。
 
 <h3 id="installing-typed-components">安装单图表组件</h3>
 
