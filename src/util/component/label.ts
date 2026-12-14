@@ -112,27 +112,12 @@ function getLabelRules(layout: LabelLayout): LabelRules {
       return {
         defaultVisible: true,
         position: 'inside',
-        transforms: [{ type: keepFirstHeatmapLine }, { type: 'overflowHide' }],
+        transforms: [{ type: 'overflowHide' }],
       };
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };
   }
-}
-
-function keepFirstHeatmapLine(): View['labelTransform'] {
-  return (labels) => {
-    for (const label of labels) {
-      const text = String(label.attr('text') ?? '');
-      const end = text.search(/[\r\n]/);
-      if (end <= 0) continue;
-      const ink = label.getElementById('text');
-      const mark = label.attr('dependentElement') as Label | undefined;
-      if (ink && mark && !containsLabel(bounds(ink.getBounds()), bounds(mark.getBounds())))
-        label.attr('text', text.slice(0, end));
-    }
-    return labels;
-  };
 }
 
 function getPieLabelRules(count: number): LabelRules {
