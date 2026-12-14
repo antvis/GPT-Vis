@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/422-5e06573876741438.js"
 7:"static/chunks/3439-0476c531d1a78853.js"
-8:"static/chunks/2243-638d4ef2c9554235.js"
+8:"static/chunks/2243-fe28a1fe1260fa12.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-2c535e1f77089df1.js"
 b:I[64790,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -17,7 +17,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 1b:"MetadataBoundary"
 1c:I[90484,[],"$1b"]
 1e:I[27123,[],"default",1]
-:HL["/_next/static/css/a6ac086e65330e6b.css","style"]
+:HL["/_next/static/css/0f3063c62891233d.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/3549bc05efc87380.css","style"]
@@ -26,8 +26,8 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 12:[["children",{"s":{"n":"slug","t":"c","k":"integrations/markdown","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q13"}]]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
-5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a6ac086e65330e6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","integrations","markdown"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"gG8gwVr37IQ-wp2VzmQTD"}
+5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","zh","docs","integrations","markdown"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_0_h1Pd8ZmmWvW35M9bfZ"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -38,21 +38,21 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 22:"static/chunks/22b8f64a-75dad41dabd2a765.js"
 23:"static/chunks/6f999969-7df24d2d39ad9245.js"
 24:"static/chunks/8409-dd6fe13bd71068cc.js"
-25:"static/chunks/6977-16833fe112cd385f.js"
+25:"static/chunks/3765-266ec90eaf54f444.js"
 26:"static/chunks/5661-9709cf0b20a83857.js"
 27:"static/chunks/1639-4132ab974ef60aba.js"
-28:"static/chunks/6128-3c8c7030f2eaab06.js"
-29:"static/chunks/2625-4c40e79a2f9c439b.js"
-2a:"static/chunks/8381-a4ea6abfabc5267f.js"
-2b:"static/chunks/8946-caeb7095f33ddeb7.js"
-2c:"static/chunks/1964-f0693872d23e20b8.js"
-2d:"static/chunks/app/(zh)/zh/docs/page-dbc22548edb23a2f.js"
-2e:I[90209,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","6977","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","8381","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
+28:"static/chunks/6128-851d4f207e922d27.js"
+29:"static/chunks/2625-f5c2ac31abd4c968.js"
+2a:"static/chunks/193-995462cde41800e2.js"
+2b:"static/chunks/8946-007ba43cc8370b33.js"
+2c:"static/chunks/1964-1fd8f1f3fc2e993b.js"
+2d:"static/chunks/app/(zh)/zh/docs/page-05d467dda7280b95.js"
+2e:I[90209,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
 2f:"static/chunks/6643-63ab7a419002ac9f.js"
 30:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
 31:I[86699,["422","$6","2243","$8","6643","$2f","7858","$30"],"DocsNavigation"]
-42:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","6977","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","8381","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
-32:T7bb,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制 26 种可视化类型，包括统计图、关系图、表格和文字摘要。
+42:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
+32:T7ba,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
 
@@ -250,7 +250,7 @@ chart.render({ type: 'table', data });
 组件卸载或不再需要图表时，调用 `chart.destroy()`。框架生命周期示例参见 [React 和 Vue](/zh/docs/integrations/frameworks)。
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
-35:Td8b,import { ChartPreview } from '@/app/components/ChartPreview';
+35:Te2b,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
 
@@ -258,7 +258,7 @@ chart.render({ type: 'table', data });
 
 <h2 id="json-configuration">JSON 配置</h2>
 
-配置必须包含 `type`，取值为 [26 种图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
+配置必须包含 `type`，取值为[支持的图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
 
 ```typescript
 chart.render({
@@ -308,6 +308,7 @@ data
 - 属性可写成 `key value` 或 `key: value`。
 - 数组项使用 `-`，其属性通过缩进表示。
 - 包含空格的文本使用引号。引号中的值保持字符串类型，例如 `"2026"` 和 `"true"`。
+- 引号内用 `\n` 换行，用 `\\` 表示一个反斜杠。例如，热力图数据项中的 `label "订单量\nz -3.5"` 会生成两行单元格文字。
 - 层级图中的 `children` 缩进到父项下方。
 - 视觉覆盖配置放在 `style` 中，数据和布局选项保留在文档规定的层级。
 
@@ -376,11 +377,11 @@ annotations
   - type thresholdY
     threshold 40
 ```
-36:T1382,根据要表达的数据关系选择图表。GPT-Vis 支持 **26 种可视化类型**，每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+36:T13c5,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
-条形图、柱状图、瀑布图、漏斗图、饼图和水波图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、漏斗转化率标注、坐标轴刻度或 Tooltip。
+条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
 查看交互示例：[以零为基线的地区销售额变化](/zh/examples/bar-chart#visual-examples)、[瀑布图增减量的默认符号](/zh/examples/waterfall-chart#visual-examples)和[保留两位小数的环形图占比](/zh/examples/pie-chart#visual-examples)。
 
@@ -401,6 +402,7 @@ annotations
 | 阶段与流向   | [漏斗图](/zh/examples/funnel-chart)、[桑基图](/zh/examples/sankey-diagram)                              |
 | 数据分布     | [直方图](/zh/examples/histogram)、[箱线图](/zh/examples/boxplot)、[小提琴图](/zh/examples/violin-chart) |
 | 数值间的关系 | [散点图](/zh/examples/scatter-chart)、[韦恩图](/zh/examples/venn-diagram)                               |
+| 行列矩阵数值 | [热力图](/zh/examples/heatmap) |
 | 进度与词频   | [水波图](/zh/examples/liquid-chart)、[词云](/zh/examples/wordcloud)                                     |
 
 <h2 id="relationships-and-hierarchies">关系与层级</h2>
@@ -425,7 +427,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过 [28 种分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T5b5b,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+37:T6027,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
 
 [查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -508,41 +510,43 @@ const annotations: Annotation<Row>[] = [
 
 ✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。未列出的图表类型当前尚未接入标注。
 
-| type                 | line | area | column | bar | scatter | pie | table |
-| -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: |
-| `maxX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `minX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `maxY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `minY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `first`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `last`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `peak`               |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
-| `valley`             |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
-| `topN`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `bottomN`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `thresholdHighlight` |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `rangeInside`        |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `rangeOutside`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |
-| `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |
-| `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `thresholdX`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `thresholdY`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `target`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `event`              |  ✓   |  ✓   |   ✓    |  ✓  |    —    |  —  |   —   |
-| `rangeX`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |
-| `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |
-| `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |
-| `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |
+| type                 | line | area | column | bar | scatter | pie | table | heatmap |
+| -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
+| `maxX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `minX`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `maxY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `minY`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `first`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    ✓    |
+| `last`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    ✓    |
+| `peak`               |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
+| `valley`             |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
+| `topN`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `bottomN`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `thresholdHighlight` |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `rangeInside`        |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `rangeOutside`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
+| `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `thresholdX`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `thresholdY`         |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `target`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `event`              |  ✓   |  ✓   |   ✓    |  ✓  |    —    |  —  |   —   |    —    |
+| `rangeX`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
+| `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
 
 <h2 id="selection-ranking-and-peaks">极值、排名与峰谷</h2>
 
+热力图用原始 `row`、`column` 字段限定候选格，计算使用单元格 `value`，缺失格不参与。接入的分析标注描边强调命中格，不在行列轴上绘制参考线或区间带。First、Last、Top N 和 Bottom N 的文字放在单元格左上角；空间不足或会挡住数值时，只保留描边。参见[热力图 Top N 示例](/examples/annotations/topN#chart-example-heatmap)。
+
 - `maxX/minX` 要求 X 为数值或 ISO 日期，不能使用任意分类名称。`maxY/minY` 比较有限数值。并列极值全部选中。
-- `first/last` 使用输入顺序，不按坐标或选择器数组排序。省略 `data` 时，`last` 跳过空值和非有限数值，标出每个可见系列最后一个有效观测；没有系列字段时只标一个点。分组图的默认标签包含系列名。指定 `data` 时仍按输入顺序取最后一条匹配记录。
+- `first/last` 使用输入顺序，不按坐标或选择器数组排序。省略 `data` 时，`last` 跳过空值和非有限数值，标出每个可见系列最后一个有效观测；没有系列字段时只标一个点。分组图的默认标签包含系列名。指定 `data` 时仍按输入顺序取最后一条匹配记录。热力图取最后一个有效的匹配格，不逐行或逐列选择。
 - `topN/bottomN` 的 `n` 必须为正整数，最多选择 N 项，同值保留输入顺序。多系列整体排名；需要单系列排名时先用 `data` 限定。默认逐项显示名次，饼图显示在扇区内部。
 - `peak/valley` 只用于有序折线／面积序列。`minProminence` 默认 0，单位为原始数值；`minDistance` 默认 1，单位为观测位置，不是时间或像素。按系列原值分别检测，不检测堆叠后的累计边界。缺失或非有限值断开序列，端点不作为峰谷。平台取中间位置，偶数长度取靠前位置。先检测，再用 `data` 筛选结果。
 
@@ -559,7 +563,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `span: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
-`rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 还按数值选择观测：区间内包含端点，区间外严格排除端点。统计图包含参考区间背景，表格只强调对应行／单元格。
+`rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 按数值选择观测：区间内包含端点，区间外严格排除端点。热力图和表格只强调对应行或单元格，不绘制参考区间。
 
 在折线图中，`rangeInside` 和 `rangeOutside` 的 `range` 可以是固定的 `[下界, 上界]`，也可以是动态的 `[[横轴值, 下界, 上界], ...]`。固定区间绘制两条边界参考线；动态区间在缺失或无效的上下界处断开，只有可绘制的区间段参与 Y 轴定标。孤立的观测只要有有效上下界，仍可判定区间内外。标记选中的观测时，`style.dimOpacity` 只控制未选中的普通点，不改变源折线。其他图表及表格仍使用固定 `range`。
 
@@ -582,6 +586,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 `contribution` 对所选观测求和，重叠选择去重后，除以**全部输入观测**的总和，不以筛选子集为分母。数值须非负且可加总；总和为零时不绘制。无需传入 `total` 或 `share`。饼图单项贡献尽量复用可见的原生百分比，避免重复标签。
 
 贡献说明使用汇总括线和一条合计标签：柱、折线、面积、散点放在选中项上方，条图和表格放在右侧。从第一个可见选中项括到最后一个，不再逐项连接引线。统计图中未选中观测默认降至原透明度的 16%，可用 `style.dimOpacity` 覆盖。多个强调标注保留所选目标并集的原透明度，说明标签共同参与避让。
+
+热力图贡献描边强调选中的单元格，只显示一条合计说明，不使用括线，默认不淡化未选中的格子。
 
 饼图贡献使用外侧弧形括线：连续的选中扇区合并，不连续的选中扇区分段括起，共用一条合计说明，不把未选中的扇区括入范围。highlight 默认保留图形原色和原有边框，未选中项降至原透明度的 16%；显式配置的 `style.stroke`、`style.lineWidth` 和 `style.dimOpacity` 仍然生效。数据文字描边独立保留。
 
@@ -657,7 +663,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 | `text`      | `{"type":"text","data":{"time":2,"value":50},"label":"Note"}`           | label 必填。                                               |
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
 
-6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
+6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、热力图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
 
 固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图要画动态区间带时，把边界留在标注里，不改图表的数据行：
 
@@ -678,6 +684,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 选择器匹配不到数据或匹配到多行，或者坐标无法映射到轴上时，跳过对应的文字或点标记。连接路径或连接线缺少可定位的锚点时，整条不绘制。参考线和范围标注引用的分类不在轴域内时，也会跳过。
 
 图表和网络图的 `highlight` 取所有匹配目标的并集，跳过没有匹配项的目标。所有目标都失配的高亮不生效，也不压暗其他内容。
+
+热力图可用 `{"type":"highlight","data":{"row":"东部","column":"W2"}}` 选中单元格。描边默认采用主题的标注文字色，也可用 `style.stroke` 覆盖。描边保留格子原有的着色，默认不淡化相邻格子。
 
 <h2 id="table-and-summary-targets">表格与摘要的数据目标</h2>
 
@@ -746,7 +754,7 @@ function onToken(token: string) {
 输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。
 
 主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。
-39:T162e,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+39:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 一份报告可以包含折线图、关系图、表格和文字摘要。通过 `theme` 传入可复用的 JSON 对象，统一颜色、字体和视觉细节。自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。
 
@@ -865,6 +873,8 @@ const theme: ThemeSpec = {
 嵌套对象会合并，数组会整体替换。渲染配置中的 `theme` 优先于构造函数中的主题，便于单张图表使用不同外观。Summary 使用构造函数主题渲染 T8 文本，没有单次渲染的 style 对象。
 
 关系图中，固定的 `style.node.fill` 或 `charts['network-graph'].style.node.fill` 会覆盖分类颜色。需要沿用调色板时，不要设置固定的节点填充色。
+
+非负热力图使用解析后的调色板首色作为高值端。正负热力图优先使用 `colorNegative` 和 `colorPositive`。零值用 `colorNeutral` 和图表背景混合后的浅色表示，缺失格仍然留空。
 
 <span id="themes" />
 
@@ -1118,11 +1128,11 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 每个图表实例创建时传入统一主题。处理流式 Markdown 时，尽量保留实例，使用累积 Syntax 更新；反复替换整个 HTML 会导致图表重复创建。
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
-3d:T1036,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
+3d:T1119,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
 
 <h2 id="base-component">基础组件</h2>
 
-`gpt-vis` 是通用封装，通过 `content` 传入 Syntax 字符串或配置对象，即可绘制 26 种图表，适合模型生成和流式场景。
+`gpt-vis` 是通用封装，通过 `content` 传入 Syntax 字符串或配置对象，即可绘制已安装 SDK 支持的图表，适合模型生成和流式场景。
 
 <h3 id="installing">安装</h3>
 
@@ -1163,7 +1173,7 @@ export default function MyChart() {
 
 <h2 id="typed-chart-components">带类型的图表组件</h2>
 
-26 种图表都有独立的 shadcn 组件，通过 `config` 接受不含 `type` 的专用配置。每个组件都依赖基础 `gpt-vis`，安装时会自动包含两个文件。
+每种图表都有独立的 shadcn 组件，通过 `config` 接受不含 `type` 的专用配置。每个组件都依赖基础 `gpt-vis`，安装时会自动包含两个文件。
 
 <h3 id="installing-typed-components">安装单图表组件</h3>
 
@@ -1171,9 +1181,10 @@ export default function MyChart() {
 
 ```bash
 npx shadcn@latest add @gpt-vis/line
+npx shadcn@latest add @gpt-vis/heatmap
 ```
 
-该命令将 `line.tsx` 和 `gpt-vis.tsx` 安装到 `src/components/ui/`。
+每条命令会把对应组件和基础 `gpt-vis.tsx` 复制到 `src/components/ui/`，无需安装独立的组件 npm 包。使用热力图时，`@antv/gpt-vis` 必须是包含 `HeatmapConfig` 的版本。
 
 <h3 id="using-typed-components">使用单图表组件</h3>
 
@@ -1217,7 +1228,7 @@ export default function MyChart() {
 <Mindmap config={{ data: { name: 'root', children: [...] } }} />
 ```
 
-<h3 id="all-26-chart-types">全部 26 种图表</h3>
+<h3 id="all-26-chart-types">可安装的图表组件</h3>
 
 安装名称格式：`@gpt-vis/<type>`
 
@@ -1232,6 +1243,8 @@ export default function MyChart() {
 - `area` — 趋势下的面积
 
 - `scatter` — 相关性与分布
+
+- `heatmap` — 行列矩阵数值
 
 - `radar` — 多维比较
 
@@ -1322,7 +1335,7 @@ GPT-Vis 提供 [28 种分析标注](/zh/docs/annotations)，包括排名、统�
 <h2 id="previous-major-version">旧版文档</h2>
 
 基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-3f:Tc67,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
+3f:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
 
 <h2 id="shape">配置结构</h2>
 
@@ -1389,8 +1402,8 @@ interface ThemeSpec {
 
 <h2 id="import-and-validate">导入与校验</h2>
 
-[主题工作台](/zh/themes)会检查导入 JSON 的结构，并在全部 26 种图表中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-40:T16bb,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+[主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
+40:T1724,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1453,7 +1466,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
-Highlight 默认保留原始系列颜色和边框，显式配置时才覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
+Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
 11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L31",null,{"searchable":[{"slug":"introduction","text":"$32"},{"slug":"agent-skill","text":"$33"},{"slug":"quickstart","text":"$34"},{"slug":"syntax","text":"$35"},{"slug":"charts","text":"$36"},{"slug":"annotations","text":"$37"},{"slug":"streaming","text":"$38"},{"slug":"themes","text":"$39"},{"slug":"styles","text":"$3a"},{"slug":"integrations/frameworks","text":"$3b"},{"slug":"integrations/markdown","text":"$3c"},{"slug":"integrations/shadcn","text":"$3d"},{"slug":"integrations/ecosystem","text":"$3e"},{"slug":"reference/theme-spec","text":"$3f"},{"slug":"reference/annotation-options","text":"$40"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L41"]}]
 43:Ta38,# Markdown
 
@@ -1540,9 +1553,9 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
 14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"集成"]}],["$","$L42",null,{"text":"$43","label":"复制 Markdown"}]]}],[["$","span","markdown-integration",{"id":"markdown-integration"}]],["$","h1",null,{"className":"site-page-title","children":"Markdown"}],["$","p",null,{"className":"docs-description text-pretty","children":"在 Markdown 中渲染可视化代码块。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":["通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 ",["$","code",null,{"children":"vis"}]," 加图表类型作为语言标识。"]}],"\n",["$","h2",null,{"id":"author-a-visualization-fence","children":"编写图表代码块"}],"\n","$L44","\n",["$","p",null,{"children":["将代码块语言（如 ",["$","code",null,{"children":"vis line"}],"）与正文组合后传给 ",["$","code",null,{"children":"render()"}],"，不包含外围反引号。"]}],"\n",["$","h2",null,{"id":"integrate-with-marked","children":"接入 Marked"}],"\n",["$","p",null,{"children":"安装 SDK 和 Markdown 渲染器："}],"\n","$L45","\n",["$","p",null,{"children":"下面的浏览器示例为图表代码块创建自定义元素，每个元素管理自己的图表实例，并在移出文档时释放。"}],"\n","$L46","\n",["$","p",null,{"children":"示例假定 Markdown 来源可信。插入 HTML 前，请净化不可信内容，仅保留应用需要的自定义元素和属性。如需代码高亮，可另行添加。"}],"\n",["$","h2",null,{"id":"react-markdown-and-mdx","children":"React Markdown 与 MDX"}],"\n",["$","p",null,{"children":["在 React Markdown 渲染器的代码组件中识别图表代码块，再渲染 GPTVis 的 React 封装。挂载后创建实例，卸载时销毁，参见 ","$L47","。"]}],"\n","$L48","\n","$L49","\n","$L4a","\n","$L4b"]}],"$L4c","$L4d","$L4e"]}],"$L4f"]
-50:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","6977","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","8381","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
-51:I[40042,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","6977","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","8381","$2a","8946","$2b","1964","$2c","6337","$2d"],"DocsToc"]
-52:I[40126,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","6977","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","8381","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyButton"]
+50:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
+51:I[40042,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"DocsToc"]
+52:I[40126,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyButton"]
 41:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L50",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L31",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$41:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 47:["$","$L50",null,{"href":"/zh/docs/integrations/frameworks","children":"React 和 Vue"}]
 48:["$","p",null,{"children":"MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初始化需放在客户端组件内，确保只在浏览器运行。"}]

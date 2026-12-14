@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gpt-vis",
   "title": "GPT-Vis",
-  "description": "A React component wrapping the @antv/gpt-vis GPTVis class. Supports 26 chart types via vis syntax strings or config objects. Ideal for LLM-generated visualizations.",
+  "description": "A React component wrapping the @antv/gpt-vis GPTVis class. Renders the installed SDK's chart types via vis syntax strings or config objects. Ideal for LLM-generated visualizations.",
   "dependencies": [
     "@antv/gpt-vis",
     "clsx",

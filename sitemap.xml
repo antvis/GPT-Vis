@@ -813,6 +813,20 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/examples/heatmap</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/heatmap" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/heatmap" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/examples/heatmap</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/heatmap" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/heatmap" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/examples/wordcloud</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/wordcloud" />
 <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/wordcloud" />
