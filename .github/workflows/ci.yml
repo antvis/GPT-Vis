@@ -9,9 +9,6 @@ on:
       - 'bindings/**'
       - 'site/app/examples/examplesData/**'
       - '__tests__/visual/**'
-      - 'package.json'
-      - '.fatherrc.ts'
-      - '.github/workflows/ci.yml'
   pull_request:
     branches:
       - '**'
@@ -23,9 +20,6 @@ on:
       - 'bindings/**'
       - 'site/app/examples/examplesData/**'
       - '__tests__/visual/**'
-      - 'package.json'
-      - '.fatherrc.ts'
-      - '.github/workflows/ci.yml'
 
 permissions:
   contents: read # to fetch code (actions/checkout)
