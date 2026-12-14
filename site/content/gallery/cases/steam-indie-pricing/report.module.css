@@ -134,19 +134,6 @@
   letter-spacing: -2px;
   color: var(--mint);
 }
-.coverage {
-  margin-top: 25px;
-  display: flex;
-  gap: 18px;
-  font-size: 11px;
-}
-.coverage > span {
-  color: var(--muted);
-}
-.coverage b {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
 .heroAside p {
   margin-top: 15px;
   color: var(--muted);
@@ -177,6 +164,18 @@
 .scope strong {
   font-weight: 500;
   color: var(--ink);
+}
+.sampleNotice {
+  margin-top: 14px !important;
+  padding: 13px 16px;
+  border-left: 2px solid #efbb74;
+  background: #efbb7410;
+  color: #efcfaa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.sampleNotice strong {
+  font-weight: 550;
 }
 .takeaways {
   display: grid;
@@ -681,12 +680,6 @@
   }
   .heroAside > strong {
     font-size: 40px;
-  }
-  .coverage {
-    margin-top: 15px;
-  }
-  .coverage br {
-    display: none;
   }
   .chapterNav {
     gap: 12px;

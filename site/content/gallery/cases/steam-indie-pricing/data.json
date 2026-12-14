@@ -46,7 +46,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 5024,
           "medianReviews": 47.0,
           "meanRating": 76.2,
@@ -60,7 +60,7 @@
           "eaRatingGap": 7.651770399228866,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 532,
               "medianReviews": 45.5,
@@ -74,7 +74,7 @@
               "hitShare": 0.75
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 4492,
               "medianReviews": 48.0,
@@ -485,7 +485,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 456,
           "medianReviews": 43.0,
           "meanRating": 76.75,
@@ -499,7 +499,7 @@
           "eaRatingGap": 9.47885035073918,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 41,
               "medianReviews": 32,
@@ -513,7 +513,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 415,
               "medianReviews": 43,
@@ -924,7 +924,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 2178,
           "medianReviews": 29.0,
           "meanRating": 79.24,
@@ -938,7 +938,7 @@
           "eaRatingGap": 5.918390132567126,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 212,
               "medianReviews": 28.0,
@@ -952,7 +952,7 @@
               "hitShare": 0.94
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 1966,
               "medianReviews": 29.0,
@@ -1363,7 +1363,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 210,
           "medianReviews": 23.0,
           "meanRating": 80.59,
@@ -1377,7 +1377,7 @@
           "eaRatingGap": 2.123386242126273,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 14,
               "medianReviews": 15.5,
@@ -1391,7 +1391,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 196,
               "medianReviews": 23.5,
@@ -1802,7 +1802,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 3620,
           "medianReviews": 97.0,
           "meanRating": 76.24,
@@ -1816,7 +1816,7 @@
           "eaRatingGap": 9.013515140289527,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 378,
               "medianReviews": 86.5,
@@ -1830,7 +1830,7 @@
               "hitShare": 1.06
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 3242,
               "medianReviews": 99.0,
@@ -2241,7 +2241,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 316,
           "medianReviews": 101.0,
           "meanRating": 76.13,
@@ -2255,7 +2255,7 @@
           "eaRatingGap": 11.498992392264597,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 27,
               "medianReviews": 78,
@@ -2269,7 +2269,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 289,
               "medianReviews": 102,
@@ -2680,7 +2680,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 1318,
           "medianReviews": 71.0,
           "meanRating": 79.2,
@@ -2694,7 +2694,7 @@
           "eaRatingGap": 8.900154703466512,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 126,
               "medianReviews": 67.5,
@@ -2708,7 +2708,7 @@
               "hitShare": 1.59
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 1192,
               "medianReviews": 72.0,
@@ -3119,7 +3119,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 117,
           "medianReviews": 78,
           "meanRating": 79.61,
@@ -3133,7 +3133,7 @@
           "eaRatingGap": 5.485049535749056,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 6,
               "medianReviews": 109.5,
@@ -3147,7 +3147,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 111,
               "medianReviews": 72,
@@ -3539,7 +3539,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 2464,
           "medianReviews": 206.0,
           "meanRating": 77.37,
@@ -3553,7 +3553,7 @@
           "eaRatingGap": 10.269474076743194,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 253,
               "medianReviews": 154,
@@ -3567,7 +3567,7 @@
               "hitShare": 1.58
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 2211,
               "medianReviews": 213,
@@ -3978,7 +3978,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 217,
           "medianReviews": 223,
           "meanRating": 76.13,
@@ -3992,7 +3992,7 @@
           "eaRatingGap": 9.404002423005394,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 18,
               "medianReviews": 139.0,
@@ -4006,7 +4006,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 199,
               "medianReviews": 241,
@@ -4417,7 +4417,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 808,
           "medianReviews": 155.0,
           "meanRating": 80.72,
@@ -4431,7 +4431,7 @@
           "eaRatingGap": 8.92493244710495,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 78,
               "medianReviews": 131.0,
@@ -4445,7 +4445,7 @@
               "hitShare": 2.56
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 730,
               "medianReviews": 159.5,
@@ -4856,7 +4856,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 72,
           "medianReviews": 156.0,
           "meanRating": 79.59,
@@ -4870,7 +4870,7 @@
           "eaRatingGap": 5.906499329680855,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 5,
               "medianReviews": 132,
@@ -4884,7 +4884,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 67,
               "medianReviews": 165,
@@ -5276,7 +5276,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 1788,
           "medianReviews": 377.0,
           "meanRating": 78.68,
@@ -5290,7 +5290,7 @@
           "eaRatingGap": 11.596436897500297,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 169,
               "medianReviews": 281,
@@ -5304,7 +5304,7 @@
               "hitShare": 2.37
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 1619,
               "medianReviews": 386,
@@ -5715,7 +5715,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 160,
           "medianReviews": 435.5,
           "meanRating": 77.81,
@@ -5729,7 +5729,7 @@
           "eaRatingGap": 10.028392291006384,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 12,
               "medianReviews": 330.5,
@@ -5743,7 +5743,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 148,
               "medianReviews": 445.0,
@@ -6135,7 +6135,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 560,
           "medianReviews": 303.5,
           "meanRating": 82.55,
@@ -6149,7 +6149,7 @@
           "eaRatingGap": 8.781812746053191,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 47,
               "medianReviews": 271,
@@ -6163,7 +6163,7 @@
               "hitShare": 4.26
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 513,
               "medianReviews": 312,
@@ -6574,7 +6574,7 @@
       },
       "bands": [
         {
-          "label": "零价格*",
+          "label": "价格为0",
           "count": 52,
           "medianReviews": 308.0,
           "meanRating": 81.39,
@@ -6588,7 +6588,7 @@
           "eaRatingGap": 12.045155218408198,
           "ea": [
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "带 EA 标记",
               "count": 3,
               "medianReviews": 156,
@@ -6602,7 +6602,7 @@
               "hitShare": 0.0
             },
             {
-              "label": "零价格*",
+              "label": "价格为0",
               "group": "无 EA 标记",
               "count": 49,
               "medianReviews": 311,

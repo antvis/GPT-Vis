@@ -6,8 +6,6 @@ export interface GalleryMetadata {
   description: string;
   locale?: Locale;
   author: { name: string; url?: string };
-  /** Show the detail header's source link and creator credit. Defaults to true. */
-  showByline?: boolean;
   tags?: string[];
   sources: { label: string; url?: string; license?: string }[];
 }

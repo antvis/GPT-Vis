@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { LiveChart } from '../../../../app/components/LiveChart';
+import { eaComparison, eaEmptyMessage, priceComparison, type PriceMetric } from './analysis';
 import data from './data.json';
 import styles from './report.module.css';
 import { chartTheme } from './theme';
@@ -70,15 +71,18 @@ export default function SteamIndieReport() {
   const [cohort, setCohort] = useState('all');
   const [priceMode, setPriceMode] = useState('price');
   const [eaMetric, setEaMetric] = useState('rating');
+  const [priceMetric, setPriceMetric] = useState<PriceMetric>('count');
   const view =
     data.views.find(
       (item) => item.minimum === minimum && item.cohort === cohort && item.priceMode === priceMode,
     ) ?? data.views[0];
   const paidBands = view.bands.slice(1);
   const comparable = paidBands.filter((band) => band.count >= 30);
-  const bestReputation = [...comparable].sort(
-    (left, right) => (right.highShare ?? 0) - (left.highShare ?? 0),
-  )[0];
+  const countComparison = priceComparison(view, 'count');
+  const rateComparison = priceComparison(view, 'rate');
+  const selectedComparison = priceMetric === 'count' ? countComparison : rateComparison;
+  const mostHighCount = countComparison.winner;
+  const bestReputation = rateComparison.winner;
   const mostReviewed = [...comparable].sort(
     (left, right) => (right.medianReviews ?? 0) - (left.medianReviews ?? 0),
   )[0];
@@ -91,20 +95,14 @@ export default function SteamIndieReport() {
     middleBand.highShare !== null
       ? middleBand.highShare / lowBand.highShare
       : null;
-  const priceHeadline =
-    priceRatio === null
-      ? '看看高口碑作品集中在哪一档'
-      : priceRatio >= 1
-        ? `$10–20 档的高口碑比例，是低价档的 ${priceRatio.toFixed(1)} 倍`
-        : '$5 以下的高口碑比例更高';
-  const eaComparisons = paidBands.filter((band) => band.ea.every((row) => row.count >= 30));
-  const eaFocus = eaComparisons.find((band) => band.label === '$10–20') ?? eaComparisons[0];
+  const ea = eaComparison(view);
+  const eaFocus = ea.focus;
   const eaGroup = eaFocus?.ea.find((row) => row.group === '带 EA 标记');
   const otherGroup = eaFocus?.ea.find((row) => row.group === '无 EA 标记');
   const ratingGap = eaFocus?.eaRatingGap ?? null;
   const eaHeadline =
     ratingGap === null
-      ? '看看各价格带的 EA 表现'
+      ? '当前筛选下暂无可比的 EA 价格档'
       : Math.abs(ratingGap) < 0.05
         ? `${eaFocus.label} 档，两组平均好评率接近`
         : `${eaFocus.label} 档，EA 组好评率${ratingGap > 0 ? '低' : '高'} ${Math.abs(ratingGap).toFixed(1)} 个百分点`;
@@ -121,14 +119,11 @@ export default function SteamIndieReport() {
   const tagHeadline = bestTag
     ? `${tagNames[bestTag.tag]}标签，高分率达到 ${percent(bestTag.positive90Share)}`
     : '看看六类游戏的价格与口碑';
-  const eaRows = paidBands.flatMap((band) => band.ea);
-  const eaChart = eaRows
-    .filter((row) => row.count >= 30)
-    .map((row) => ({
-      category: row.label,
-      group: row.group,
-      value: (eaMetric === 'rating' ? row.meanRating : row.hitShare) ?? 0,
-    }));
+  const eaChart = ea.chartRows.map((row) => ({
+    category: row.label,
+    group: row.group,
+    value: (eaMetric === 'rating' ? row.meanRating : row.hitShare) ?? 0,
+  }));
   const tagPoints = view.tags.flatMap((tag) =>
     tag.count >= 30 && tag.medianPrice !== null && tag.positive90Share !== null
       ? [{ x: tag.medianPrice, y: tag.positive90Share, group: tagNames[tag.tag], size: tag.count }]
@@ -139,6 +134,7 @@ export default function SteamIndieReport() {
     setCohort('all');
     setPriceMode('price');
     setEaMetric('rating');
+    setPriceMetric('count');
   };
 
   return (
@@ -148,7 +144,7 @@ export default function SteamIndieReport() {
           <span>
             <i aria-hidden="true" /> INDIE / PRICE / RECEPTION
           </span>
-          <span>STEAM 数据观察 · 01</span>
+          <span>STEAM 独立游戏 · 01</span>
         </div>
         <div className={styles.heroGrid}>
           <div>
@@ -164,20 +160,19 @@ export default function SteamIndieReport() {
             </p>
           </div>
           <aside className={styles.heroAside}>
-            <span className={styles.heroLabel}>$10–20 vs $5 以下 · 高口碑占比</span>
-            <strong>
-              {priceRatio === null ? percent(middleBand.highShare) : `${priceRatio.toFixed(1)}×`}
-            </strong>
+            <span className={styles.heroLabel}>高口碑作品数量最多的付费价格档</span>
+            <strong>{mostHighCount?.label ?? '无数据'}</strong>
             <span className={styles.heroLabel}>
-              {percent(middleBand.highShare)} 对 {percent(lowBand.highShare)} · 随当前筛选更新
+              {mostHighCount
+                ? `${count(mostHighCount.highCount)} 款达标 / ${count(mostHighCount.count)} 款作品`
+                : '当前没有付费价格档'}
             </span>
-            <div className={styles.coverage}>
-              <span>数据快照</span>
-              <b>
-                {data.provenance.updatedFrom.slice(0, 10)} 至<br />
-                {data.provenance.updatedTo.slice(0, 10)}
-              </b>
-            </div>
+            {bestReputation && (
+              <p>
+                达标率最高：{bestReputation.label} 档，{percent(bestReputation.highShare)}，即{' '}
+                {bestReputation.highCount}/{bestReputation.count}。比较范围为至少 30 款的付费档。
+              </p>
+            )}
             <p>美元售价 · 累计评测 · FronkonGames 数据集</p>
           </aside>
         </div>
@@ -243,31 +238,44 @@ export default function SteamIndieReport() {
           {minimum} · {cohort === 'all' ? '全部发行年份' : '2020–2026 年发行'}
           {view.missingPrice > 0 ? ` · 缺价 ${count(view.missingPrice)} 款` : ''}
         </p>
+        {priceMode === 'base' && (
+          <p className={styles.sampleNotice} role="note" data-steam-base-sample>
+            折前价格使用另一子样本：
+            <strong>
+              {count(view.summary.count)} / {count(view.eligible)} 款
+            </strong>
+            ，占同评测门槛和发行年份样本的{' '}
+            {percent(view.eligible > 0 ? (100 * view.summary.count) / view.eligible : 0)}。 其中{' '}
+            {count(view.missingPrice)}{' '}
+            款缺少折前价格记录；切换价格口径时，比较的游戏集合也随之改变。
+          </p>
+        )}
         <section className={styles.takeaways} aria-label="当前样本的三个发现" data-steam-takeaways>
           <a href="#steam-price">
             <span>01 / 价格带</span>
             <h3>
-              {priceRatio === null
-                ? '高口碑集中在哪？'
-                : priceRatio >= 1
-                  ? '$10–20 的高口碑比例更高'
-                  : '$5 以下的高口碑比例更高'}
+              {mostHighCount ? `${mostHighCount.label} 档的达标数量最多` : '当前没有付费价格档'}
             </h3>
             <p>
-              $10–20 档为 <strong>{percent(middleBand.highShare)}</strong>，$5 以下为{' '}
-              {percent(lowBand.highShare)}。
+              {mostHighCount && <>{count(mostHighCount.highCount)} 款达标。</>}
+              {bestReputation && (
+                <>
+                  达标率最高的是 <strong>{bestReputation.label}</strong> 档，
+                  {percent(bestReputation.highShare)}。
+                </>
+              )}
             </p>
           </a>
           <a href="#steam-ea">
             <span>02 / 抢先体验</span>
             <h3>
               {ratingGap === null
-                ? '换个范围看看 EA'
+                ? '当前没有可比的 EA 价格档'
                 : `EA 组平均好评率${ratingGap > 0 ? '更低' : '更高'}`}
             </h3>
             <p>
               {ratingGap === null ? (
-                '选择全部年份，查看两组的对照。'
+                eaEmptyMessage
               ) : (
                 <>
                   {eaFocus.label} 档，两组相差{' '}
@@ -298,14 +306,24 @@ export default function SteamIndieReport() {
             <div>
               <p className={styles.kicker}>价格与回响</p>
               <h3 id="steam-price-heading" data-steam-price-finding>
-                {priceHeadline}
+                {selectedComparison.headline}
               </h3>
             </div>
           </div>
           <p className={styles.sectionIntro}>
-            好评率达到 95%、评测数达到 500 条，就计为一款高口碑作品。 当前样本中，$10–20 档每 100
-            款约有 {Math.round(middleBand.highShare ?? 0)} 款达到这一标准，$5 以下约有{' '}
-            {Math.round(lowBand.highShare ?? 0)} 款。
+            好评率达到 95%、评测数达到 500 条，就计为一款高口碑作品。
+            {mostHighCount && (
+              <>
+                数量最多的是 {mostHighCount.label} 档，共 {count(mostHighCount.highCount)} 款。
+              </>
+            )}
+            {bestReputation && (
+              <>
+                在至少 30 款的付费档中，达标率最高的是 {bestReputation.label}，
+                {bestReputation.highCount}/{bestReputation.count}，即{' '}
+                {percent(bestReputation.highShare)}。
+              </>
+            )}
           </p>
           <div className={styles.chartGrid}>
             <figure className={styles.panel}>
@@ -329,38 +347,35 @@ export default function SteamIndieReport() {
                 label="各价格带每款游戏累计评测数的中位数，具体数值见下方数据表"
               />
             </figure>
-            <figure className={styles.panel}>
+            <figure className={styles.panel} data-steam-price-comparison>
               <figcaption>
-                <h4>高口碑覆盖</h4>
-                <span>高口碑作品数 / 档内作品数 · %</span>
+                <h4>{priceMetric === 'count' ? '高口碑作品数量' : '高口碑达标率'}</h4>
+                <span>
+                  {priceMetric === 'count' ? '高口碑作品数 · 款' : '高口碑作品数 / 档内作品数 · %'}
+                </span>
               </figcaption>
+              <div className={styles.segmented} role="group" aria-label="价格带结论指标">
+                <button
+                  type="button"
+                  aria-pressed={priceMetric === 'count'}
+                  onClick={() => setPriceMetric('count')}
+                >
+                  达标数量
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={priceMetric === 'rate'}
+                  onClick={() => setPriceMetric('rate')}
+                >
+                  达标率
+                </button>
+              </div>
               <LiveChart
-                input={{
-                  type: 'column',
-                  label: false,
-                  data: view.bands.flatMap((band) =>
-                    band.highShare === null
-                      ? []
-                      : [{ category: band.label, value: band.highShare }],
-                  ),
-                  annotations:
-                    comparable.length > 0
-                      ? [
-                          {
-                            type: 'highlight',
-                            data: {
-                              category:
-                                middleBand.count >= 30 ? middleBand.label : bestReputation.label,
-                            },
-                            style: { dimOpacity: 0.4 },
-                          },
-                        ]
-                      : [],
-                }}
+                input={selectedComparison.chart}
                 theme={chartTheme}
                 height={260}
                 translateInput={false}
-                label="各价格带高口碑作品的占比，定义为好评率至少95%且总评测至少500条"
+                label={`各价格带的高口碑${priceMetric === 'count' ? '作品数量' : '达标率'}，高亮${selectedComparison.winner?.label ?? '无'}档，与章节结论对应`}
               />
             </figure>
           </div>
@@ -379,6 +394,12 @@ export default function SteamIndieReport() {
               )}
             </p>
           </aside>
+          {priceRatio !== null && (
+            <p className={styles.footnote}>
+              补充比较：$10–20 档的达标率为 {percent(middleBand.highShare)}，$5 以下为{' '}
+              {percent(lowBand.highShare)}，前者约为后者的 {priceRatio.toFixed(1)} 倍。
+            </p>
+          )}
           <GameExamples games={view.spotlights.price} />
           <details className={styles.details}>
             <summary>查看价格带样本量与好评率分布</summary>
@@ -418,7 +439,8 @@ export default function SteamIndieReport() {
             </div>
           </details>
           <p className={styles.footnote}>
-            $0–5 指大于 $0、低于 $5，其余价格带包含下限。零价格包含免费与缺价记录，单列展示。
+            $0–5 指大于 $0、低于 $5，其余价格带包含下限。“价格为0”只表示所选价格字段等于
+            0；价格缺失的记录单独排除。
           </p>
         </section>
 
@@ -441,14 +463,14 @@ export default function SteamIndieReport() {
                 再切换到万评作品率，看看累计评测突破一万条的游戏各占多少。
               </>
             ) : (
-              '选择全部年份，可以查看各价格带的 EA 分组表现。'
+              eaEmptyMessage
             )}
           </p>
           <div className={styles.eaLayout}>
             <figure className={styles.panel}>
               <figcaption>
                 <h4>付费价格带内的 EA 对照</h4>
-                <span>每组至少 30 款才绘图</span>
+                <span>同一档的两组均达到 30 款才绘图</span>
               </figcaption>
               <div className={styles.segmented} role="group" aria-label="EA 对比指标">
                 <button
@@ -478,10 +500,12 @@ export default function SteamIndieReport() {
                   theme={chartTheme}
                   height={300}
                   translateInput={false}
-                  label={`按付费价格带比较带EA标记与无EA标记作品的${eaMetric === 'rating' ? '平均好评率' : '万评作品率'}，样本不足30款的组不绘图`}
+                  label={`按付费价格带比较带EA标记与无EA标记作品的${eaMetric === 'rating' ? '平均好评率' : '万评作品率'}，只展示同档两组均达到30款的价格档`}
                 />
               ) : (
-                <p className={styles.empty}>选择全部年份，查看更多游戏。</p>
+                <p className={styles.empty} role="status">
+                  {eaEmptyMessage}分组作品数保留在下方表格中。
+                </p>
               )}
             </figure>
             <aside className={styles.context}>
@@ -502,10 +526,13 @@ export default function SteamIndieReport() {
                   </p>
                 </>
               ) : (
-                <p>选择全部年份，看看口碑和评测热度分别落在哪一组。</p>
+                <p>{eaEmptyMessage}</p>
               )}
             </aside>
           </div>
+          <p className={styles.footnote}>
+            EA 分组依据采集时的 Early Access 标记；已退出抢先体验的作品可能归入“无 EA 标记”组。
+          </p>
           <GameExamples games={view.spotlights.ea} />
           <details className={styles.details}>
             <summary>查看 EA 分组样本与万评作品数</summary>
@@ -516,7 +543,9 @@ export default function SteamIndieReport() {
               aria-label="EA分组统计数据"
             >
               <table>
-                <caption>每组达到 30 款时显示比率。</caption>
+                <caption>
+                  保留全部分组作品数和万评作品数；同档两组均达到 30 款时显示好评率与万评率。
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">价格带</th>
@@ -528,14 +557,14 @@ export default function SteamIndieReport() {
                   </tr>
                 </thead>
                 <tbody>
-                  {eaRows.map((row) => (
+                  {ea.tableRows.map((row) => (
                     <tr key={`${row.label}-${row.group}`}>
                       <th scope="row">{row.label}</th>
                       <td>{row.group}</td>
                       <td>{count(row.count)}</td>
-                      <td>{row.count < 30 ? '—' : percent(row.meanRating)}</td>
+                      <td>{row.canCompare ? percent(row.meanRating) : '—'}</td>
                       <td>{row.hitCount}</td>
-                      <td>{row.count < 30 ? '—' : percent(row.hitShare)}</td>
+                      <td>{row.canCompare ? percent(row.hitShare) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -571,6 +600,10 @@ export default function SteamIndieReport() {
               <figcaption>
                 <h4>价格 × 高分覆盖</h4>
                 <span>每个气泡代表一个标签</span>
+                <p className={styles.footnote} data-steam-tag-scope>
+                  范围：所选{priceMode === 'base' ? '折前价格' : '快照售价'} &gt; $0
+                  的作品。各标签独立计数，同一款游戏可以同时计入多个标签。
+                </p>
               </figcaption>
               {tagPoints.length > 0 ? (
                 <LiveChart
@@ -635,11 +668,13 @@ export default function SteamIndieReport() {
               ≥90% 的作品占比；万评率指总评测 ≥10,000 条的作品占比。
             </p>
             <p>
-              价格使用采集时的美元售价，包含当时折扣；折前价格视图使用有折前价格记录的游戏。评测数为累计记录，EA
-              分组依据采集时的 Early Access 标记。平均好评率按游戏等权计算。
+              价格使用采集时的美元售价，包含当时折扣；折前价格视图使用另一个有折前价格记录的子样本。零价格项只表示所选字段等于
+              0，缺失值单独排除。评测数为累计记录，EA 分组表示采集时的 Early Access
+              标记，平均好评率按游戏等权计算。
             </p>
             <p>
-              文字比较采用至少 30 款作品的分组。来源为{' '}
+              达标数量比较使用全部非空付费档；达标率和标签比较要求分组至少 30 款，EA
+              对照要求同档两组均至少 30 款。来源为{' '}
               <a
                 href={`${data.provenance.source}/tree/${data.provenance.revision}`}
                 target="_blank"

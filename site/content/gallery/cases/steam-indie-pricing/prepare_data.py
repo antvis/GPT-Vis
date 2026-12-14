@@ -19,7 +19,7 @@ TAGS = ["Rogue-like", "Pixel Graphics", "Simulation", "Puzzle", "Horror", "Story
 SOFTWARE_GENRES = {"Accounting", "Animation & Modeling", "Audio Production", "Design & Illustration",
                    "Education", "Game Development", "Photo Editing", "Software Training",
                    "Utilities", "Video Production", "Web Publishing"}
-BANDS = ["零价格*", "$0–5", "$5–10", "$10–20", "$20–30", "$30+"]
+BANDS = ["价格为0", "$0–5", "$5–10", "$10–20", "$20–30", "$30+"]
 SNAPSHOT = DIRECTORY / "snapshot.json.gz"
 
 
@@ -179,7 +179,7 @@ def build(snapshot):
                         {"label": label, "group": "带 EA 标记" if ea else "无 EA 标记",
                          **summarize([row for row in group if row["ea"] == ea])}
                         for ea in [True, False]]})
-                # Free/unknown-price entries do not participate in paid tag price comparisons.
+                # Tag comparisons use a strictly positive selected price.
                 paid = [row for row in selected if row[price_mode] > 0]
                 tags = []
                 for tag in TAGS:

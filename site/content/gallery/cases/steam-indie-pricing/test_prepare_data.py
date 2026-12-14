@@ -38,6 +38,7 @@ class AnalysisDefinitions(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result["price"], 0)
         self.assertIsNone(result["base"])
+        self.assertIsNone(normalize({**row, "Price": None})["price"])
         self.assertTrue(result["ea"])
         self.assertEqual(result["tags"], ["Horror"])
         self.assertIsNone(normalize({**row, "Tags": "Indie-like,Horror"}))
