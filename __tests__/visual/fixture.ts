@@ -1,28 +1,39 @@
-import type { ChartType } from '../../src/types/theme';
+import type { Annotation, ChartType, VisualizationTheme } from '../../src/types';
 
-export type Config = Record<string, unknown> & { type: ChartType };
-
-export type VisualCase = {
-  id: string;
-  chart: ChartType;
-  input: Config | string;
-  theme?: 'dark' | 'academy';
-  narrow?: boolean;
-  wrapper?: boolean;
+export type AnnotationType = Annotation['type'];
+export type Config = Record<string, unknown> & {
+  type: ChartType;
+  annotations?: ({ type: AnnotationType } & Record<string, unknown>)[];
 };
 
+export type VisualFixture = {
+  chart: ChartType;
+  input: Config | string;
+  theme?: VisualizationTheme;
+  narrow?: boolean;
+  wrapper?: boolean;
+  tooltipAt?: { x: number; y: number };
+};
+
+export type VisualCase = VisualFixture & { id: string };
+
+export const slug = (value: string) =>
+  value
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 export function fixture(
-  id: string,
-  input: VisualCase['input'],
-  options?: Pick<VisualCase, 'theme' | 'narrow' | 'wrapper'>,
-): VisualCase {
-  return { id, chart: typeof input === 'string' ? 'summary' : input.type, input, ...options };
+  input: VisualFixture['input'],
+  options?: Pick<VisualFixture, 'theme' | 'narrow' | 'wrapper' | 'tooltipAt'>,
+): VisualFixture {
+  return { chart: typeof input === 'string' ? 'summary' : input.type, input, ...options };
 }
 
 export function annotated(
-  id: string,
   input: Config,
-  annotation: Record<string, unknown>,
-): VisualCase {
-  return fixture(id, { ...input, annotations: [annotation] });
+  annotation: NonNullable<Config['annotations']>[number],
+): VisualFixture {
+  return fixture({ ...input, annotations: [annotation] });
 }

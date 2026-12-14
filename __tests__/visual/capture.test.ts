@@ -179,6 +179,13 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
       await content.locator('canvas:visible, svg:visible').first().waitFor({ state: 'visible' });
     }
     const chart = await stableScreenshot(page, errors, frozen);
+    if (spec.tooltipAt) {
+      await page.mouse.move(spec.tooltipAt.x, spec.tooltipAt.y);
+      const tooltip = tile.locator('.g2-tooltip');
+      await tooltip.waitFor({ state: 'visible' });
+      assert.ok((await tooltip.innerText()).trim(), 'Tooltip needs rendered content');
+      return await stableScreenshot(page, errors);
+    }
     if (!spec.wrapper) return chart;
 
     // Exercise the wrapper's DOM as well as the chart beneath it.
@@ -204,11 +211,7 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
   }
 }
 
-async function writeSheet(
-  page: Page,
-  slots: ({ id: string; image: Buffer } | null)[],
-  path: string,
-) {
+async function writeSheet(page: Page, slots: { id: string; image: Buffer }[], path: string) {
   await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
     body { margin: ${GAP}px; background: #e3e8ec; color: #283645; font: 14px Arial, sans-serif; }
     main { display: grid; grid-template-columns: repeat(2, ${TILE.width}px); gap: ${GAP}px; }
@@ -220,17 +223,15 @@ async function writeSheet(
     (slots) => {
       for (const slot of slots) {
         const article = document.createElement('article');
-        if (slot) {
-          const header = document.createElement('header');
-          header.textContent = slot.id;
-          const image = document.createElement('img');
-          image.src = `data:image/png;base64,${slot.data}`;
-          article.append(header, image);
-        }
+        const header = document.createElement('header');
+        header.textContent = slot.id;
+        const image = document.createElement('img');
+        image.src = `data:image/png;base64,${slot.data}`;
+        article.append(header, image);
         document.querySelector('main')!.append(article);
       }
     },
-    slots.map((slot) => slot && { id: slot.id, data: slot.image.toString('base64') }),
+    slots.map(({ id, image }) => ({ id, data: image.toString('base64') })),
   );
   await page.evaluate(() => Promise.all(Array.from(document.images, (img) => img.decode())));
   await nextPaint(page);
@@ -241,6 +242,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
   let browser: Browser | undefined;
   let context: BrowserContext;
   let contactSheet: Page;
+  const controls = new Map<string, Buffer>();
 
   beforeAll(async () => {
     accessSync(bundle);
@@ -254,22 +256,29 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     await browser?.close();
   });
 
-  it.each([...sheets])(
+  it.each(sheets)(
     'renders %s',
     async (name, cases) => {
-      assert.match(name, /^(charts|annotations)-[a-z-]+-\d{2}$/);
-      assert.ok(cases.length > 0 && cases.length <= 6, `${name} must have 1 to 6 slots`);
       const slots = [];
       for (const spec of cases) {
         try {
-          slots.push(spec && { id: spec.id, image: await renderCase(context, spec) });
+          const image = await renderCase(context, spec);
+          if (name.startsWith('annotation-') && typeof spec.input !== 'string') {
+            const { id, ...control } = { ...spec, input: { ...spec.input } };
+            delete control.input.annotations;
+            const key = JSON.stringify(control);
+            let baseline = controls.get(key);
+            if (!baseline) {
+              baseline = await renderCase(context, { id, ...control });
+              controls.set(key, baseline);
+            }
+            assert.ok(!image.equals(baseline), 'Annotation did not change the rendered chart');
+          }
+          slots.push({ id: spec.id, image });
         } catch (error) {
-          throw new Error(
-            `${name}/${spec?.id}: ${error instanceof Error ? error.message : error}`,
-            {
-              cause: error,
-            },
-          );
+          throw new Error(`${name}/${spec.id}: ${error instanceof Error ? error.message : error}`, {
+            cause: error,
+          });
         }
       }
       await writeSheet(contactSheet, slots, join(output, `${name}.png`));

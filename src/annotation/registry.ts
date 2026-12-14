@@ -214,6 +214,11 @@ const components = {
   };
 };
 
+/** @internal Read the registered chart support without exposing component implementations. */
+export function getAnnotationSupport() {
+  return Object.entries(components).map(([type, { charts }]) => ({ type, charts }));
+}
+
 export function renderAnnotations<T extends object, R extends AnnotationRenderer>(
   renderer: R,
   annotations: RendererAnnotation<T, R>[],
