@@ -54,19 +54,15 @@ jobs:
         node-version: [20.x]
     env:
       CAPTURE_VISUAL: >-
-        ${{ secrets.VISUALCI_TOKEN != '' && github.repository == 'antvis/GPT-Vis' &&
-          github.actor != 'dependabot[bot]' &&
-          github.triggering_actor != 'dependabot[bot]' &&
-          ((github.event_name == 'push' && github.ref == 'refs/heads/ai') ||
-            (github.event_name == 'pull_request' && github.base_ref == 'ai' &&
-             github.event.pull_request.head.repo.full_name == github.repository &&
-             github.event.pull_request.user.login != 'dependabot[bot]' &&
-             contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association))) }}
+        ${{ !github.event.repository.fork && github.actor != 'dependabot[bot]' &&
+          ((github.event_name == 'pull_request' && github.base_ref == 'ai' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           github.ref == 'refs/heads/ai') }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.CAPTURE_VISUAL == 'true' && github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: ${{ env.CAPTURE_VISUAL == 'true' && '0' || '1' }} # VisualCI uses commit ancestry.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0 # VisualCI uses commit ancestry.
           persist-credentials: false
       - name: Install dependencies
         uses: ./.github/actions/prepare-install
