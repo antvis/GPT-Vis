@@ -1,25 +1,31 @@
 import assert from 'node:assert/strict';
-import { slug, type VisualCase } from './fixture';
+import { slug, type VisualCase, type VisualFixture } from './fixture';
 
 export type { VisualCase } from './fixture';
 
 export const SLOTS_PER_SHEET = 6;
 
-function fixtureGroups(kind: 'charts' | 'annotations', files: Record<string, VisualCase>) {
+function fixtureGroups(kind: 'charts' | 'annotations', files: Record<string, VisualFixture>) {
   const groups = new Map<string, VisualCase[]>();
-  const slots = new Set<string>();
-  // Numbered filenames preserve comparison order. Appending a file keeps existing tiles in place.
+  // The source filename is also the tile caption and determines its order in the group.
   for (const path of Object.keys(files).sort()) {
-    const match = /^\.\/(charts|annotations)\/([a-z][a-z0-9-]*)\/(\d{2})-[a-z0-9-]+\.ts$/.exec(
-      path,
+    const match =
+      /^\.\/(charts|annotations)\/([a-z][a-z0-9-]*)\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\.ts$/.exec(
+        path,
+      );
+    assert.ok(
+      match && match[1] === kind,
+      `Expected a semantic fixture name under ${kind}/<type>: ${path}`,
     );
-    assert.ok(match && match[1] === kind, `Expected ${kind}/<type>/NN-example.ts: ${path}`);
-    const [, , type, number] = match;
-    const slot = `${type}/${number}`;
-    assert.ok(!slots.has(slot), `Duplicate VisualCI slot: ${kind}/${slot}`);
-    slots.add(slot);
+    const [, , type, id] = match;
 
     const spec = files[path];
+    const prefix = kind === 'charts' ? `chart-${type}` : `annotation-${spec.chart}-${type}`;
+    const semantic = id.startsWith(`${prefix}-`) && /^[a-z]/.test(id.slice(prefix.length + 1));
+    assert.ok(
+      semantic || (kind === 'annotations' && id === prefix),
+      `Expected ${prefix}-<semantic>: ${path}`,
+    );
     if (kind === 'charts') {
       assert.equal(spec.chart, type, `${path} must render a ${type} chart`);
     } else {
@@ -30,33 +36,30 @@ function fixtureGroups(kind: 'charts' | 'annotations', files: Record<string, Vis
       );
     }
     const cases = groups.get(type) ?? [];
-    cases.push(spec);
+    cases.push({ id, ...spec });
     groups.set(type, cases);
   }
   return groups;
 }
 
-export const chartFiles = import.meta.glob<VisualCase>('./charts/**/*.ts', {
+export const chartFiles = import.meta.glob<VisualFixture>('./charts/**/*.ts', {
   eager: true,
   import: 'default',
 });
-export const annotationFiles = import.meta.glob<VisualCase>('./annotations/**/*.ts', {
+export const annotationFiles = import.meta.glob<VisualFixture>('./annotations/**/*.ts', {
   eager: true,
   import: 'default',
 });
 export const chartGroups = fixtureGroups('charts', chartFiles);
 export const annotationGroups = fixtureGroups('annotations', annotationFiles);
 
-export function paginate(name: string, cases: VisualCase[]): [string, VisualCase[]][] {
+export function paginate(cases: VisualCase[]): [string, VisualCase[]][] {
   const pages: [string, VisualCase[]][] = [];
   for (let i = 0; i < cases.length; i += SLOTS_PER_SHEET) {
-    const number = String(pages.length + 1).padStart(2, '0');
-    pages.push([i ? `${name}-${number}` : name, cases.slice(i, i + SLOTS_PER_SHEET)]);
+    const page = cases.slice(i, i + SLOTS_PER_SHEET);
+    pages.push([page[0].id, page]);
   }
   return pages;
 }
 
-export const sheets = [
-  ...[...chartGroups].flatMap(([chart, cases]) => paginate(chart, cases)),
-  ...[...annotationGroups].flatMap(([type, cases]) => paginate(`annotation-${type}`, cases)),
-];
+export const sheets = [...chartGroups.values(), ...annotationGroups.values()].flatMap(paginate);

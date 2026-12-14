@@ -6,8 +6,7 @@ export type Config = Record<string, unknown> & {
   annotations?: ({ type: AnnotationType } & Record<string, unknown>)[];
 };
 
-export type VisualCase = {
-  id: string;
+export type VisualFixture = {
   chart: ChartType;
   input: Config | string;
   theme?: VisualizationTheme;
@@ -15,6 +14,8 @@ export type VisualCase = {
   wrapper?: boolean;
   tooltipAt?: { x: number; y: number };
 };
+
+export type VisualCase = VisualFixture & { id: string };
 
 export const slug = (value: string) =>
   value
@@ -24,17 +25,15 @@ export const slug = (value: string) =>
     .replace(/^-|-$/g, '');
 
 export function fixture(
-  id: string,
-  input: VisualCase['input'],
-  options?: Pick<VisualCase, 'theme' | 'narrow' | 'wrapper' | 'tooltipAt'>,
-): VisualCase {
-  return { id, chart: typeof input === 'string' ? 'summary' : input.type, input, ...options };
+  input: VisualFixture['input'],
+  options?: Pick<VisualFixture, 'theme' | 'narrow' | 'wrapper' | 'tooltipAt'>,
+): VisualFixture {
+  return { chart: typeof input === 'string' ? 'summary' : input.type, input, ...options };
 }
 
 export function annotated(
-  id: string,
   input: Config,
   annotation: NonNullable<Config['annotations']>[number],
-): VisualCase {
-  return fixture(id, { ...input, annotations: [annotation] });
+): VisualFixture {
+  return fixture({ ...input, annotations: [annotation] });
 }
