@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-GPT-Vis is an AI-native, framework-agnostic visualization library for LLM applications. It provides a markdown-like syntax that LLMs can generate to render 26 chart types. Built on @antv/g2 v5 (statistical charts) and @antv/g6 v5 (graph charts). Published as `@antv/gpt-vis` on npm.
+GPT-Vis is an AI-native, framework-agnostic visualization library for LLM applications. It provides a markdown-like syntax that LLMs can generate to render a variety of chart types. Built on @antv/g2 v5 (statistical charts) and @antv/g6 v5 (graph charts). Published as `@antv/gpt-vis` on npm.
 
 ## Commands
 
@@ -61,7 +61,7 @@ src/
 ├── types/             # Shared TypeScript interfaces
 ├── theme/             # Theme resolution, merging, and renderer adapters
 ├── util/              # Shared chart, interaction, and container utilities
-├── vis/               # Individual chart components (26 types)
+├── vis/               # Individual chart components
 └── vis-wrapper/       # Optional UI wrapper with tabs/download/copy/zoom
 ```
 

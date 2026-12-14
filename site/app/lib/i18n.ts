@@ -47,7 +47,7 @@ export function localizeSample<T>(value: T, locale: Locale): T {
         .split('\n')
         .map((line) =>
           line.replace(
-            /^(\s*(?:-\s*)?(?:title|axisXTitle|axisYTitle|name|description|category|group|time|source|target)\s+)(.+)$/,
+            /^(\s*(?:-\s*)?(?:title|axisXTitle|axisYTitle|name|description|category|group|time|source|target|row|column)\s+)(.+)$/,
             (_, prefix: string, raw: string) => {
               const label = raw.replace(/^"(.*)"$/, '$1');
               const translated = t(label);

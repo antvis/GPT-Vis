@@ -18,6 +18,8 @@ import type { FlowDiagramConfig, FlowDiagramInstance } from '../vis/flow-diagram
 import { FlowDiagram } from '../vis/flow-diagram';
 import type { FunnelConfig, FunnelInstance } from '../vis/funnel';
 import { Funnel } from '../vis/funnel';
+import type { HeatmapConfig, HeatmapInstance } from '../vis/heatmap';
+import { Heatmap } from '../vis/heatmap';
 import type { HistogramConfig, HistogramInstance } from '../vis/histogram';
 import { Histogram } from '../vis/histogram';
 import type { IndentedTreeConfig, IndentedTreeInstance } from '../vis/indented-tree';
@@ -66,6 +68,7 @@ export type GPTVisConfig =
   | DualAxesConfig
   | FlowDiagramConfig
   | FunnelConfig
+  | HeatmapConfig
   | HistogramConfig
   | IndentedTreeConfig
   | LineConfig
@@ -97,6 +100,7 @@ type ChartInstance =
   | DualAxesInstance
   | FlowDiagramInstance
   | FunnelInstance
+  | HeatmapInstance
   | HistogramInstance
   | IndentedTreeInstance
   | LineInstance
@@ -177,6 +181,7 @@ export class GPTVis {
     'dual-axes': DualAxes,
     'flow-diagram': FlowDiagram,
     funnel: Funnel,
+    heatmap: Heatmap,
     histogram: Histogram,
     'indented-tree': IndentedTree,
     line: Line,

@@ -27,6 +27,21 @@ const { annotationsData, annotationVariants, annotationExample, annotationPrevie
 const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName } = require(
   join(site, 'app/themes/presets.ts'),
 );
+const { THEME_EXAMPLES } = require(join(site, 'app/themes/examples.ts'));
+const galleryTypes = new Set(
+  groupedExamplesData.flatMap(({ charts }) => charts.map(({ galleryJson }) => galleryJson.type)),
+);
+assert.deepEqual(
+  new Set(THEME_EXAMPLES.map(({ type }) => type)),
+  galleryTypes,
+  'Theme Studio must cover every chart type in the example gallery',
+);
+const { items: registryItems } = require(join(site, '../cn/registry.json'));
+assert.deepEqual(
+  new Set(registryItems.filter(({ name }) => name !== 'gpt-vis').map(({ name }) => name)),
+  galleryTypes,
+  'The shadcn registry must cover every chart type in the example gallery',
+);
 const { getThemeObject } = require(join(site, '../src/theme/g2.ts'));
 const { exampleCode } = require(join(site, 'app/examples/example-code.ts'));
 const { localizeSample } = require(join(site, 'app/lib/i18n.ts'));
@@ -76,6 +91,15 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
     assert.doesNotMatch(example.dsl, /^theme\s/m);
+    if (example.json.type === 'heatmap') {
+      for (const locale of ['en', 'zh']) {
+        assert.deepEqual(
+          parse(localizeSample(example.dsl, locale)),
+          localizeSample(example.json, locale),
+          `Heatmap JSON/Syntax mismatch: ${example.title} (${locale})`,
+        );
+      }
+    }
     if (example.json.type !== 'summary') {
       const parsed = parse(example.dsl);
       assert.equal(parsed.type, example.json.type);

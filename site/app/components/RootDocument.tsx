@@ -12,7 +12,7 @@ export const siteMetadata = (locale: Locale): Metadata => ({
     locale,
     title: 'GPT-Vis — Turn AI answers into charts.',
     description:
-      'An open-source visualization library for AI agents and applications. Render 26 chart types from JSON or Syntax, stream model output, and customize chart styles with theme configuration.',
+      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, stream model output, and customize chart styles with theme configuration.',
     path: '/',
   }),
   keywords: ['GPT-Vis', 'AI visualization', 'LLM', 'charts', 'data visualization', 'AI-native'],

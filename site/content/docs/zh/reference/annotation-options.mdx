@@ -61,4 +61,4 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
-Highlight 默认保留原始系列颜色和边框，显式配置时才覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
+Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。

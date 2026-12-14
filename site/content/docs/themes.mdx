@@ -116,6 +116,8 @@ Nested objects merge; arrays replace. A `theme` in the render configuration take
 
 For relationship graphs, a fixed `style.node.fill` or `charts['network-graph'].style.node.fill` overrides category colors. Leave fixed node fills out when nodes should use the shared palette.
 
+Heatmaps with nonnegative values use the first resolved palette color as the high end. Signed scales use `colorNegative` and `colorPositive` when available. The zero color uses a subtle tint of `colorNeutral` against the chart background; missing cells stay empty.
+
 ## Use a base theme <a id="themes" />
 
 The original `default`, `dark`, and `academy` themes remain available:

@@ -1,6 +1,6 @@
 ---
 name: chart-visualization
-description: 当用户需要根据数据和分析目标生成可视化、明确要求使用 AntV GPT-Vis，或创建和调整其主题时，使用此 Skill。支持折线图、面积图、柱状图、条形图、饼图与环形图、散点图、雷达图、漏斗图、瀑布图、双轴图、直方图、箱线图、小提琴图、韦恩图、桑基图、矩形树图、词云、水波图、流程图、网络关系图、思维导图、缩进树图、组织架构图、鱼骨图、表格和摘要卡片。可生成 JSON 配置、流式 Syntax 或可运行的集成代码，为已接入图表配置分析标注，也可根据品牌规范、网站、图片等参考创建或调整可复用的 ThemeSpec 自定义主题。
+description: 当用户需要根据数据和分析目标生成可视化、明确要求使用 AntV GPT-Vis，或创建和调整其主题时，使用此 Skill。支持折线图、面积图、柱状图、条形图、饼图与环形图、散点图、热力图、雷达图、漏斗图、瀑布图、双轴图、直方图、箱线图、小提琴图、韦恩图、桑基图、矩形树图、词云、水波图、流程图、网络关系图、思维导图、缩进树图、组织架构图、鱼骨图、表格和摘要卡片。可生成 JSON 配置、流式 Syntax 或可运行的集成代码，为已接入图表配置分析标注，也可根据品牌规范、网站、图片等参考创建或调整可复用的 ThemeSpec 自定义主题。
 ---
 
 # GPT-Vis 图表、分析标注与主题生成
@@ -22,12 +22,12 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | 趋势与比较 | `line` 时间趋势；`area` 趋势与总量；`column` 分类比较；`bar` 长标签或较多分类；`dual-axes` 共享分类轴的不同量纲序列                                                                                | [趋势与比较](references/trend-comparison.md)      |
 | 占比与阶段 | `pie` 少量类别的整体占比；`funnel` 阶段转化；`waterfall` 累计增减；`liquid` 单个比例或进度                                                                                                         | [占比与阶段](references/composition-stage.md)     |
-| 分布与关系 | `scatter` 两个数值变量关系；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                                                             | [分布与关系](references/distribution-relation.md) |
+| 分布与关系 | `scatter` 两个数值变量关系；`heatmap` 行列矩阵；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                                         | [分布与关系](references/distribution-relation.md) |
 | 层级与流向 | `treemap` 层级占比；`sankey` 带权流向；`flow-diagram` 流程依赖；`network-graph` 实体关联；`mindmap` 知识结构；`indented-tree` 目录层级；`organization-chart` 组织层级；`fishbone-diagram` 根因分析 | [层级与流向](references/hierarchy-flow.md)        |
 | 文本与表格 | `word-cloud` 词频概览；`table` 精确数据查阅                                                                                                                                                        | [文本与表格](references/text-table.md)            |
 | 数据叙事   | `summary` 带语义标注与行内可视化的文字摘要                                                                                                                                                         | [T8 Summary](references/summary.md)               |
 
-当前支持以上 26 种类型。无法准确表达时说明限制，选择合适的替代方案，不编造 `type`。
+无法用上表中的图表准确表达时，说明限制并选择合适的替代方案，不编造 `type`。
 
 - 无序分类比较用 `column` / `bar`，时间趋势用 `line` / `area`。
 - `pie` 用于同一整体的构成，通常不超过 5 类；类别多时考虑 `bar` 或 `treemap`。
@@ -71,9 +71,9 @@ type CommonConfig = {
 
 `ChartType` 是上表的类型集合。`ThemeStyle` 提供 `backgroundColor`、`palette`、`title`、`axis`、`legend`、`label`、`mark`、`node`、`edge`、`table`、`summary`、`texture` 等命名空间，各图表只消费支持的字段。需要精确样式字段时查看 [Theme Creator 的配置表](references/theme-creator.md#style-namespaces-style-and-chartstypestyle)。
 
-数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`waterfall`、`funnel`、`pie` 和 `liquid`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例（例如 `.2%` 将 `0.375` 显示为 `37.50%`）。不影响坐标轴、Tooltip、文本标签或标注；外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
+数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例（例如 `.2%` 将 `0.375` 显示为 `37.50%`）。数值格式不影响坐标轴、Tooltip、文本标签或标注；外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
 
-支持标注的图表通过 `annotations` 数组配置，公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有 26 种图表都已接入标注，生成前读取标注参考。
+支持标注的图表通过 `annotations` 数组配置，公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有图表都已接入标注，生成前读取标注参考。
 
 `render()` 接收 JSON 配置对象、以 `vis <type>` 开头的 Syntax 字符串，或 Summary 的 T8 文本。同类型重复渲染复用图表实例，切换类型时销毁旧图表。页面或组件卸载时调用 `destroy()`。
 
@@ -167,7 +167,7 @@ style
 
 - 属性写作 `key value`，每行一个；用缩进表达嵌套对象。
 - 数组项写作 `- value`；对象数组后续字段与首字段对齐，树形数据通过 `children` 递归缩进。
-- 含空格的字符串加引号；数值、布尔值保持对应类型。
+- 含空格的字符串加引号；引号内用 `\n` 表示换行、`\\` 表示一个反斜杠。数值、布尔值保持对应类型。
 - 需要复杂 ThemeSpec 时优先使用 JSON 或在构造函数中传入主题对象。
 
 按照 README 的 Markdown 集成方式，代码块标记为 `vis <type>`，正文省略该首行；宿主将语言标记与正文拼接后调用 `render()`：

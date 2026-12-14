@@ -1,8 +1,8 @@
-根据要表达的数据关系选择图表。GPT-Vis 支持 **26 种可视化类型**，每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
-条形图、柱状图、瀑布图、漏斗图、饼图和水波图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、漏斗转化率标注、坐标轴刻度或 Tooltip。
+条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
 查看交互示例：[以零为基线的地区销售额变化](/zh/examples/bar-chart#visual-examples)、[瀑布图增减量的默认符号](/zh/examples/waterfall-chart#visual-examples)和[保留两位小数的环形图占比](/zh/examples/pie-chart#visual-examples)。
 
@@ -23,6 +23,7 @@
 | 阶段与流向   | [漏斗图](/zh/examples/funnel-chart)、[桑基图](/zh/examples/sankey-diagram)                              |
 | 数据分布     | [直方图](/zh/examples/histogram)、[箱线图](/zh/examples/boxplot)、[小提琴图](/zh/examples/violin-chart) |
 | 数值间的关系 | [散点图](/zh/examples/scatter-chart)、[韦恩图](/zh/examples/venn-diagram)                               |
+| 行列矩阵数值 | [热力图](/zh/examples/heatmap) |
 | 进度与词频   | [水波图](/zh/examples/liquid-chart)、[词云](/zh/examples/wordcloud)                                     |
 
 <h2 id="relationships-and-hierarchies">关系与层级</h2>

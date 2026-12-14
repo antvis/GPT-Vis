@@ -614,7 +614,7 @@ export default function ThemeStudio({ examples }: { examples: ThemeExample[] }) 
                 </span>
               </div>
               <p className="text-xs text-slate-500">
-                <span className="font-mono tabular-nums">26</span>{' '}
+                <span className="font-mono tabular-nums">{examples.length}</span>{' '}
                 {t('chart types · shared theme')}{' '}
               </p>
             </div>

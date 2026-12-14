@@ -10,14 +10,15 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
   g2: (annotations, context) =>
     annotations.flatMap((annotation) => {
       const { mapping } = context;
-      const rows = selectRows(mapping.data, annotation.data);
+      const rows = selectRows(mapping, annotation.data);
+      const field = mapping.value ?? mapping.y;
       const { reference, getBounds } = range.createReference(annotation, context, rows);
       return [
         ...reference,
-        ...selectRange(rows, mapping.y, getBounds, inside).flatMap((row) =>
+        ...selectRange(rows, field, getBounds, inside).flatMap((row) =>
           highlight.create({
             data: [row],
-            label: annotation.label ?? `Inside range: ${row[mapping.y]}`,
+            label: annotation.label ?? `Inside range: ${row[field]}`,
             style: annotation.style,
           }),
         ),

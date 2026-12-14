@@ -11,6 +11,7 @@
  * - `  - "value with spaces"` - Quoted string item; single or double quotes both supported.
  *                               Quotes are required when the value contains spaces; optional otherwise.
  *                               Quoted values are never coerced to numbers or booleans.
+ *                               Use `\n` for a newline and `\\` for a literal backslash.
  * - `key: value` or `key value` - Top-level key-value pair
  * - `style` - Starts a style object section
  * - `palette` inside `style` uses array syntax with dash-prefixed items
@@ -99,9 +100,11 @@ function parseValue(value: string): unknown {
     return '';
   }
 
-  // Quoted string — strip quotes and return as-is, skipping numeric/boolean coercion
+  // Decode quoted text without coercing it to a number or boolean.
   if (isQuotedString(trimmed)) {
-    return trimmed.slice(1, -1);
+    return trimmed
+      .slice(1, -1)
+      .replace(/\\([\\n])/g, (_, escape) => (escape === 'n' ? '\n' : '\\'));
   }
 
   // Boolean values

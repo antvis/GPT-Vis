@@ -78,6 +78,14 @@ describe('getLabels', () => {
     expect(label.attr('fontSize')).toBe(0);
   });
 
+  it('uses only the native overflow transform for heatmap label layout', () => {
+    const [spec] = getLabels(
+      { innerLabel: { lineWidth: 0 } },
+      { type: 'heatmap', text: 'label', hasExplicitLabelFill: true },
+    )!;
+    expect(spec.transform).toEqual([{ type: 'overflowHide' }]);
+  });
+
   it.each([
     { name: 'fully inside a bright mark', height: 20, fill: '#333333', outlined: false },
     {

@@ -22,7 +22,8 @@ type IntervalLayout = {
   type: 'bar' | 'column' | 'waterfall';
   grouped?: boolean;
 };
-type LabelLayout = IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'venn' };
+type LabelLayout =
+  IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'heatmap' | 'venn' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
@@ -107,6 +108,12 @@ function getLabelRules(layout: LabelLayout): LabelRules {
       return { ...getIntervalLabelRules(layout), formatter: formatWaterfallLabel };
     case 'pie':
       return getPieLabelRules(layout.count);
+    case 'heatmap':
+      return {
+        defaultVisible: true,
+        position: 'inside',
+        transforms: [{ type: 'overflowHide' }],
+      };
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };

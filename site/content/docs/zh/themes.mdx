@@ -118,6 +118,8 @@ const theme: ThemeSpec = {
 
 关系图中，固定的 `style.node.fill` 或 `charts['network-graph'].style.node.fill` 会覆盖分类颜色。需要沿用调色板时，不要设置固定的节点填充色。
 
+非负热力图使用解析后的调色板首色作为高值端。正负热力图优先使用 `colorNegative` 和 `colorPositive`。零值用 `colorNeutral` 和图表背景混合后的浅色表示，缺失格仍然留空。
+
 <span id="themes" />
 
 <h2 id="use-a-base-theme">使用基础主题</h2>

@@ -79,6 +79,7 @@ function createReference<T extends object>(
   }
   const bounds = validateNumericBounds(referenceRange);
   const getBounds = () => bounds;
+  if (chartType === 'heatmap') return { reference: [], getBounds };
   const data = axisRange<T>(mapping.y, bounds);
   const reference = { data, style: { fill } };
   if (chartType !== 'line') return { reference: createRange(reference), getBounds };
