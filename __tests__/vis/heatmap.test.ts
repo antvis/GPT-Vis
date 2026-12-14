@@ -141,6 +141,8 @@ data
     const dark = chartOptions.at(-1).legend.color;
     for (const style of [light, dark]) {
       expect(style).toMatchObject({
+        position: 'top',
+        layout: { justifyContent: 'flex-end' },
         labelFill: expect.any(String),
         handleMarkerStroke: style.labelFill,
         handleShape: 'basic',
@@ -423,13 +425,14 @@ function fakeCell(heatmapValue: number, zIndex: number) {
   };
 }
 
-function fakeLegend() {
+function fakeLegend(ribbon?: { getBounds: () => { max: number[] } }) {
   const events = new EventTarget();
   const indicator = { style: { visibility: 'hidden' } };
   const startFill = vi.fn();
   const endFill = vi.fn();
   const nodes = {
     '.legend-indicator': indicator,
+    '.legend-ribbon-group': ribbon,
     '.legend-start-handle': { querySelector: () => ({ setAttribute: startFill }) },
     '.legend-end-handle': { querySelector: () => ({ setAttribute: endFill }) },
   };
@@ -439,6 +442,9 @@ function fakeLegend() {
     startFill,
     endFill,
     querySelector: (name: keyof typeof nodes) => nodes[name],
+    getBounds: vi.fn<() => { min: number[]; max: number[] }>(),
+    getLocalPosition: vi.fn(() => [16, 20, 0]),
+    setLocalPosition: vi.fn<(x: number, y: number, z: number) => void>(),
     showIndicator: vi.fn(() => (indicator.style.visibility = 'visible')),
     addEventListener: vi.fn((type: string, listener: EventListener, capture = false) => {
       events.addEventListener(type, listener, { capture });
@@ -452,7 +458,16 @@ function fakeLegend() {
   };
 }
 
-function setupLegend() {
+function setupLegend(
+  legend = fakeLegend(),
+  layout?: {
+    x: number;
+    width: number;
+    marginRight: number;
+    paddingRight: number;
+    insetRight: number;
+  },
+) {
   const owner = new EventTarget();
   const removeDocumentListener = vi.spyOn(owner, 'removeEventListener');
   const events = new EventTarget();
@@ -463,10 +478,9 @@ function setupLegend() {
     destroy: vi.fn(),
     on: vi.fn(events.addEventListener.bind(events)),
     off: vi.fn(events.removeEventListener.bind(events)),
-    getContext: () => ({ canvas: { document: scene } }),
+    getContext: () => ({ canvas: { document: scene }, views: layout ? [{ layout }] : undefined }),
     getScaleByChannel: () => ({ map: (value: number) => `rgb(${value}, 0, 0)` }),
   };
-  const legend = fakeLegend();
   const low = fakeCell(20, 1);
   const sameValue = fakeCell(20, 0);
   const high = fakeCell(60, 0);
@@ -497,6 +511,35 @@ function setupLegend() {
 }
 
 describe('heatmap legend probe', () => {
+  it('aligns the ribbon as far as its labels fit, without resizing the plot', () => {
+    let legendX = 16;
+    let legendRight = 282;
+    const layout = { x: 0, width: 316, marginRight: 16, paddingRight: 0, insetRight: 0 };
+    const ribbon = { getBounds: () => ({ max: [legendX + 274] }) };
+    const legend = fakeLegend(ribbon);
+    legend.getBounds.mockImplementation(() => ({ min: [legendX], max: [legendX + legendRight] }));
+    legend.getLocalPosition.mockImplementation(() => [legendX, 20, 0]);
+    legend.setLocalPosition.mockImplementation((x) => {
+      legendX = x;
+    });
+
+    const { chart, render, destroy } = setupLegend(legend, layout);
+    expect(chart.options.mock.lastCall?.[0]).not.toHaveProperty('marginRight');
+    expect(legend.setLocalPosition).toHaveBeenLastCalledWith(26, 20, 0);
+    render();
+    expect(legend.setLocalPosition).toHaveBeenCalledTimes(1);
+    layout.width = 296;
+    render();
+    expect(legend.setLocalPosition).toHaveBeenLastCalledWith(6, 20, 0);
+    legendRight = 294;
+    render();
+    expect(legend.setLocalPosition).toHaveBeenLastCalledWith(2, 20, 0);
+    legendRight = 304;
+    render();
+    expect(legend.setLocalPosition).toHaveBeenCalledTimes(3);
+    destroy();
+  });
+
   it('samples nearby cells within the selection, including zero and ties', () => {
     const { legend, scene, destroy } = setupLegend();
     scene.getElementsByClassName.mockReturnValue([

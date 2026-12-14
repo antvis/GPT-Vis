@@ -224,6 +224,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
               color: {
                 position: 'top',
                 orientation: 'horizontal',
+                layout: { justifyContent: 'flex-end' },
                 title: false,
                 labelFill: legendInk,
                 labelFillOpacity: 1,
@@ -301,7 +302,14 @@ type Scene = NonNullable<G2Context['canvas']>['document'];
 type Cell = ReturnType<Scene['getElementsByClassName']>[number];
 type Legend = Pick<
   Continuous,
-  'showIndicator' | 'querySelector' | 'selection' | 'addEventListener' | 'removeEventListener'
+  | 'showIndicator'
+  | 'querySelector'
+  | 'selection'
+  | 'addEventListener'
+  | 'removeEventListener'
+  | 'getBounds'
+  | 'getLocalPosition'
+  | 'setLocalPosition'
 >;
 type HoverPaint = {
   zIndex: number;
@@ -431,6 +439,24 @@ function bindLegendProbe(chart: Chart, ownerDocument: Document, span: number, pa
     legend?.removeEventListener('pointerdown', startDrag, true);
     legend?.removeEventListener('valuechange', onSelectionChange);
   };
+  const alignRibbon = () => {
+    const ribbon = legend?.querySelector('.legend-ribbon-group');
+    const layout = chart.getContext().views?.[0]?.layout;
+    if (!legend || !ribbon || !layout) return;
+    const { x: left = 0, width, marginRight = 0, paddingRight = 0, insetRight = 0 } = layout;
+    if (width === undefined) return;
+    const right = left + width;
+    const plotRight = right - marginRight - paddingRight - insetRight;
+    // Align the ribbon without moving its labels outside the canvas or shrinking the plot.
+    const { min, max } = legend.getBounds();
+    const minOffset = left - min[0];
+    const maxOffset = right - max[0];
+    if (minOffset > maxOffset) return;
+    const offset = Math.min(Math.max(plotRight - ribbon.getBounds().max[0], minOffset), maxOffset);
+    if (!Number.isFinite(offset) || Math.abs(offset) < 0.01) return;
+    const [x, y, z] = legend.getLocalPosition();
+    legend.setLocalPosition(x + offset, y, z);
+  };
   const sync = () => {
     invalidate();
     const current = scene()?.querySelector('.legend-continuous') as Legend | null | undefined;
@@ -442,6 +468,7 @@ function bindLegendProbe(chart: Chart, ownerDocument: Document, span: number, pa
       legend?.addEventListener('pointerdown', startDrag, true);
       legend?.addEventListener('valuechange', onSelectionChange);
     }
+    alignRibbon();
     paintHandles();
   };
   const showCellValue = (event: {
