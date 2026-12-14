@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { accessSync, mkdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   chromium,
   type Browser,
@@ -8,6 +8,7 @@ import {
   type BrowserContextOptions,
   type Page,
 } from 'playwright';
+import { afterAll, beforeAll, describe, it } from 'vitest';
 import type { GPTVis as GPTVisConstructor } from '../../src';
 import { sheets, type VisualCase } from './cases';
 
@@ -236,29 +237,43 @@ async function writeSheet(
   await page.screenshot({ ...screenshotOptions, path });
 }
 
-accessSync(bundle);
-mkdirSync(dirname(output), { recursive: true });
-mkdirSync(output);
-const browser = await chromium.launch({ args: ['--disable-lcd-text'] });
-try {
-  const context = await newVisualContext(browser);
-  const contactSheet = await context.newPage();
-  for (const [name, cases] of sheets) {
-    assert.match(name, /^(charts|annotations)-[a-z-]+-\d{2}$/);
-    assert.ok(cases.length > 0 && cases.length <= 6, `${name} must have 1 to 6 slots`);
-    const slots = [];
-    for (const spec of cases) {
-      try {
-        slots.push(spec && { id: spec.id, image: await renderCase(context, spec) });
-      } catch (error) {
-        throw new Error(`${name}/${spec?.id}: ${error instanceof Error ? error.message : error}`, {
-          cause: error,
-        });
+describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', () => {
+  let browser: Browser | undefined;
+  let context: BrowserContext;
+  let contactSheet: Page;
+
+  beforeAll(async () => {
+    accessSync(bundle);
+    mkdirSync(output, { recursive: true });
+    browser = await chromium.launch({ args: ['--disable-lcd-text'] });
+    context = await newVisualContext(browser);
+    contactSheet = await context.newPage();
+  }, 30_000);
+
+  afterAll(async () => {
+    await browser?.close();
+  });
+
+  it.each([...sheets])(
+    'renders %s',
+    async (name, cases) => {
+      assert.match(name, /^(charts|annotations)-[a-z-]+-\d{2}$/);
+      assert.ok(cases.length > 0 && cases.length <= 6, `${name} must have 1 to 6 slots`);
+      const slots = [];
+      for (const spec of cases) {
+        try {
+          slots.push(spec && { id: spec.id, image: await renderCase(context, spec) });
+        } catch (error) {
+          throw new Error(
+            `${name}/${spec?.id}: ${error instanceof Error ? error.message : error}`,
+            {
+              cause: error,
+            },
+          );
+        }
       }
-    }
-    await writeSheet(contactSheet, slots, join(output, `${name}.png`));
-    console.log(`Captured ${name}`);
-  }
-} finally {
-  await browser.close();
-}
+      await writeSheet(contactSheet, slots, join(output, `${name}.png`));
+    },
+    150_000,
+  );
+});

@@ -68,19 +68,13 @@ jobs:
         uses: ./.github/actions/prepare-install
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Run unit tests
-        run: pnpm test
       - name: Build
         run: pnpm build
-      - name: Capture Chromium sheets for VisualCI
+      - name: Install Chromium
         if: env.CAPTURE_VISUAL == 'true'
-        run: |
-          mkdir -p test-results
-          docker run --rm --init --ipc=host --network none --user "$(id -u):$(id -g)" \
-            -v "$GITHUB_WORKSPACE:/work:ro" -v "$GITHUB_WORKSPACE/test-results:/output" \
-            -w /work -e HOME=/tmp -e VISUAL_OUTPUT_DIR=/output/visualci \
-            mcr.microsoft.com/playwright:v1.60.0-noble \
-            node --import tsx __tests__/visual/capture.ts
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Test with coverage
+        run: pnpm test:coverage
       - name: Upload Chromium screenshots to VisualCI
         if: env.CAPTURE_VISUAL == 'true'
         uses: DocSpring/visualci-action@v1
