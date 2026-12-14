@@ -28,6 +28,15 @@ export const categoryValues = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((cate
 export const scatterValues = annotationValues.map((y, index) => ({ x: index + 1, y }));
 export const bubbleValues = scatterValues.map((row) => ({ ...row, size: row.x * 10 }));
 export const tableValues = [...categoryValues.slice(0, 5), { category: 'F', value: 140 }];
+const heatmapRows = ['North', 'South', 'East', 'West'];
+export const heatmapValues = [
+  [22, 24, 25, 23],
+  [30, 21, null, 24],
+  [18, 56, 26, 23],
+  [3, 17, 0, 26],
+].flatMap((values, i) =>
+  values.map((value, j) => ({ row: heatmapRows[i], column: `W${j + 1}`, value })),
+);
 export const crossingValues = [25, 45, 75, 65, 35, 20].map((value, index) => ({
   time: index + 1,
   value,
