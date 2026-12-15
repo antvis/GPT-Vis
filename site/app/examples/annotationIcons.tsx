@@ -49,6 +49,7 @@ export const annotationIcons = {
   bottomN: ArrowUpWideNarrow,
   group: Layers,
   contribution: ChartPie,
+  pareto: ChartSpline,
   mean: Sigma,
   median: AlignVerticalJustifyCenter,
   quantile: ChartCandlestick,

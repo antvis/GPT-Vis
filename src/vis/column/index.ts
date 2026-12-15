@@ -80,7 +80,7 @@ export interface ColumnInstance {
  * ```
  */
 export const Column = (options: VisualizationOptions): ColumnInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -220,6 +220,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       renderer: 'g2',
       chartType: 'column',
       chart,
+      locale,
       annotations: config.annotations,
       mapping: {
         x: 'category',

@@ -1,6 +1,6 @@
 # 图形标注与分析标注
 
-当前源码提供 **28 种分析标注**和 6 种基础标注。使用 npm/CDN 前确认所选版本包含需要的能力；不要假定安装 Skill 会升级 SDK，也不要编造最低支持版本。旧版未包含时，使用已支持的发布版本或包含实现的源码构建。
+当前源码提供 **29 种分析标注**和 6 种基础标注。使用 npm/CDN 前确认所选版本包含需要的能力；不要假定安装 Skill 会升级 SDK，也不要编造最低支持版本。旧版未包含时，使用已支持的发布版本或包含实现的源码构建。
 
 ## 配置职责
 
@@ -81,7 +81,7 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 
 `range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
-## 选择与强调（16 种分析标注）
+## 选择与强调（17 种分析标注）
 
 | type                       | 专有参数                                  | 支持的图表                                                    |
 | -------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
@@ -95,6 +95,7 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 | outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、heatmap、table              |
 | group                      | 无；data 必填                             | line、area、column、bar、scatter                              |
 | contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、heatmap、table         |
+| pareto                     | threshold 必填                            | column（单系列、不分组）                                      |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
@@ -203,6 +204,25 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ```json
 { "type": "contribution", "data": [{ "category": "A" }, { "category": "B" }] }
+```
+
+### 帕累托
+
+- 在 `column.annotations` 中添加一项 `pareto`，不要加透明柱或用 `path` 模拟累计线。该标注生成累计线、共轴定标、水平门槛虚线、首个达标点、排名轴投影和柱强调。
+- `column.data[].value` 是相对于**完整总体**的 `[0, 1]` 占比，类目唯一，按排名传入。GPT-Vis 按展示顺序累加，不排序、不归一化。AVA 返回 0–100 百分数时除以 100，保留原精度。非零占比须合计为 `1`，不能截取；类目过多时可将剩余占比合并为「其他」。
+- 阈值为 `[0, 1]`，包含等于阈值的观测。空数据或全零数据没有达标标注。总量为零时传零，不传 `NaN`。有正值时阈值 `0` 取第一个显示点，阈值 `1` 取首个达到 100% 的点。
+- 单项占比（柱）和累计占比（线）各有图例入口，可独立显隐；达标点和投影跟随累计线，水平门槛线保持显示。`label` 只控制达标点文字。
+
+```json
+{
+  "type": "column",
+  "data": [
+    { "category": "1", "value": 0.6 },
+    { "category": "2", "value": 0.28 },
+    { "category": "3", "value": 0.12 }
+  ],
+  "annotations": [{ "type": "pareto", "threshold": 0.8 }]
+}
 ```
 
 ## 统计参考与空间分析（12 种分析标注）

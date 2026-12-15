@@ -34,7 +34,7 @@ export const docs = [
     title: 'Analysis annotations',
     group: 'Chart configuration',
     description:
-      'Use 28 analysis annotations and drawing primitives to show findings in supported charts.',
+      'Use analysis annotations and drawing primitives to show findings in supported charts.',
   },
   {
     slug: 'streaming',

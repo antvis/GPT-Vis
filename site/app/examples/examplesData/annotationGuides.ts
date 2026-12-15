@@ -318,6 +318,21 @@ export const annotationGuides = {
       },
     ],
   },
+  pareto: {
+    useCases: ['Show which ranked causes account for a target share of the total.'],
+    notes: [
+      'Pass ranked column shares that sum to 1. GPT-Vis adds them in display order to draw the cumulative line.',
+      'The first cumulative observation at or above the threshold is marked. Hiding the cumulative line also hides its marker and guide.',
+    ],
+    options: [
+      {
+        property: 'threshold',
+        valueType: 'number',
+        type: 'required',
+        description: 'Inclusive cutoff from 0 to 1.',
+      },
+    ],
+  },
   mean: {
     useCases: [
       'Put individual measurements in statistical context.',

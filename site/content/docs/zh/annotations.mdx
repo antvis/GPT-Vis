@@ -1,6 +1,6 @@
-GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
-[查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
+[查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
 本页对应当前源码。使用 npm 或 CDN 构建前，请确认所选版本包含需要的标注；安装 Skill 不会给旧版 SDK 增加能力。
 
@@ -44,7 +44,7 @@ const annotations: Annotation<Row>[] = [
 ];
 ```
 
-<h2 id="all-28-analysis-annotations">28 种分析标注</h2>
+<h2 id="all-28-analysis-annotations">分析标注</h2>
 
 下表配置是 `annotations` 中的一项，不是完整图表。示例使用折线的 `time/value` 或散点的 `x/y` 字段；按实际图表调整选择器。表格需使用下文的字段映射。
 
@@ -66,6 +66,7 @@ const annotations: Annotation<Row>[] = [
 | `outlier`            | 使用 IQR 围栏自动检测数值异常。                | `{"type":"outlier"}`                           |
 | `group`              | 选择完整命名系列。                             | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | 所选值求和后除以全部输入值的总和。             | `{"type":"contribution","data":{"time":3}}`    |
+| `pareto`             | 显示累计份额和首个达标排名。                   | [柱图帕累托配置](#pareto)                      |
 | `mean`               | 自动计算均值并绘制虚线参考。                   | `{"type":"mean"}`                              |
 | `median`             | 自动计算中位数并绘制虚线参考。                 | `{"type":"median"}`                            |
 | `quantile`           | 使用 R-7 插值计算分位数。                      | `{"type":"quantile","p":0.9}`                  |
@@ -101,6 +102,7 @@ const annotations: Annotation<Row>[] = [
 | `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -147,6 +149,36 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
   { "type": "rangeX", "range": [2, 4] }
 ]
 ```
+
+<h2 id="pareto">帕累托</h2>
+
+在未分组的 `column` 图表中添加一个 `pareto` 标注。按排名传入不重复的类目，`data[].value` 是 `[0, 1]` 内的有限占比。若 AVA 返回 0–100 的百分数，绑定时除以 100。GPT-Vis 按展示顺序累加柱值来画累计线，不排序，也不重新归一化。
+
+```json
+{
+  "type": "column",
+  "axisXTitle": "Cause rank",
+  "axisYTitle": "Share of returns",
+  "data": [
+    { "category": "1", "value": 0.35 },
+    { "category": "2", "value": 0.24 },
+    { "category": "3", "value": 0.16 },
+    { "category": "4", "value": 0.09 },
+    { "category": "5", "value": 0.07 },
+    { "category": "6", "value": 0.05 },
+    { "category": "7", "value": 0.04 }
+  ],
+  "annotations": [
+    { "type": "pareto", "threshold": 0.8 }
+  ]
+}
+```
+
+非零数据必须覆盖**完整总体**，所有占比相加等于 `1`，不接受截断的排名。想少展示几类时，把剩余占比合并为「其他」，不要删掉。请传未经过展示舍入的占比，避免因为四舍五入导致总和不对。
+
+水平虚线表示 `threshold`。首个达到或超过阈值的累计观测点会显示标记并向排名轴投影，截至该排名的柱得到强调。「单项占比」和「累计占比」各有独立图例。隐藏累计线会同时隐藏达标点和投影，但保留水平门槛线；隐藏柱子则保留累计线和它的标记。`label` 覆盖达标点文字，`""` 只隐藏达标点文字。
+
+空数据或全零数据不显示达标标注。总量为零时传 `0`，不要传 `NaN`。其余情况下，阈值 `0` 选中首个显示点，阈值 `1` 选中首个达到 100% 的点。在[排名与贡献示例](/zh/examples/annotations#ranking)中查看帕累托。
 
 <h2 id="outliers-series-and-contribution">异常值、系列与贡献</h2>
 

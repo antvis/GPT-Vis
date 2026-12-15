@@ -218,6 +218,12 @@ interface AnnotationDefinitions<T extends object> {
       data: TableMapping<T> & { row: Selection<T> };
     };
   };
+  pareto: {
+    g2: AnnotationOptions<StrokeStyle> & {
+      /** Inclusive cutoff in [0, 1]. The ranked column shares must cover the full total. */
+      threshold: number;
+    };
+  };
   group: { g2: GroupOptions };
   mean: { g2: StatisticOptions<T> };
   median: { g2: StatisticOptions<T> };

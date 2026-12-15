@@ -49,6 +49,7 @@ export type LabelElement = Shape & {
 
 export interface G2AnnotationContext<T extends object> {
   chartType: ChartType;
+  locale?: string;
   defaults: ReturnType<typeof getAnnotationStyle>;
   sourceMarks: MarkOptions[];
   /** Original fields and data remain internal to the chart runtime. */
@@ -75,6 +76,7 @@ export interface G2AnnotationContext<T extends object> {
   bandWidth(axis: 'x' | 'y', value: unknown): number;
   onlyAxisFields(data: object): boolean;
   createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions;
+  formatValueAxis(labelFormatter: (value: number) => string): void;
   getTextStyle(
     annotation: MarkAnnotation<T>,
   ): Record<string, unknown> & { wordWrapWidth(): number };
@@ -187,6 +189,7 @@ export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
   chartType: ChartType;
   chart: Chart;
+  locale?: string;
   annotations?: RendererAnnotation<T, 'g2'>[];
   mapping: G2AnnotationContext<T>['mapping'];
   themeObject: ReturnType<typeof getThemeObject>;
@@ -197,7 +200,7 @@ export function bindAnnotations<T extends object>(
   binding: AnnotationBindingOptions<T>,
 ): (() => void) | undefined {
   if (binding.renderer !== 'g2') return;
-  const { chart, chartType, annotations, mapping, themeObject } = binding;
+  const { chart, chartType, locale, annotations, mapping, themeObject } = binding;
   if (!annotations?.length) return () => {};
   const options = chart.options() as MarkOptions;
   const { baseMarks, viewOptions } = splitSourceOptions(options);
@@ -427,6 +430,7 @@ export function bindAnnotations<T extends object>(
   const getScene = () => chart.getContext().canvas!.document;
   const context: G2AnnotationContext<T> = {
     chartType,
+    locale,
     defaults,
     sourceMarks: baseMarks,
     mapping,
@@ -455,6 +459,11 @@ export function bindAnnotations<T extends object>(
     },
     bandWidth: (axis, value) => scaleFor(axis).getBandWidth?.(value) ?? 0,
     createMark,
+    formatValueAxis: (labelFormatter) => {
+      const axis = viewOptions.axis;
+      if (axis === false || axis?.y === false) return;
+      viewOptions.axis = { ...axis, y: { ...axis?.y, labelFormatter } };
+    },
     getTextStyle,
     getSourceData: (element) =>
       element.__data__.seriesIndex
@@ -575,6 +584,8 @@ export function bindAnnotations<T extends object>(
   replaceOptions(chart, {
     ...viewOptions,
     type: 'view',
+    // Derived native series can opt into a legend even when their base chart has none.
+    ...(viewOptions.legend === false && marks.some(({ legend }) => legend) && { legend: {} }),
     children: [...baseMarks, ...marks],
     labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
   } as G2Spec);

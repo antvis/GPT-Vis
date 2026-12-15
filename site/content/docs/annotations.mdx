@@ -1,6 +1,6 @@
-GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
+GPT-Vis provides **29 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
-[Explore all 28 live examples](/examples/annotations), try supported chart types, and copy complete configurations.
+[Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
 
@@ -44,7 +44,9 @@ const annotations: Annotation<Row>[] = [
 ];
 ```
 
-## All 28 analysis annotations
+<span id="all-28-analysis-annotations"></span>
+
+## Analysis annotations
 
 Each configuration below is one item in `annotations`, rather than a full chart. Data examples use line fields `time/value` or scatter fields `x/y`; adapt selectors to the actual chart. Tables require the field mapping described below.
 
@@ -66,6 +68,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 | `outlier`            | Detect value outliers using IQR fences.                               | `{"type":"outlier"}`                           |
 | `group`              | Select a complete named series.                                       | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | Sum selected values and divide by the total of all input values.      | `{"type":"contribution","data":{"time":3}}`    |
+| `pareto`             | Show cumulative coverage and the first rank to meet a cutoff.        | [Column Pareto configuration](#pareto)         |
 | `mean`               | Compute an arithmetic mean and draw a dashed reference.               | `{"type":"mean"}`                              |
 | `median`             | Compute the median and draw a dashed reference.                       | `{"type":"median"}`                            |
 | `quantile`           | Compute a quantile using R-7 interpolation.                           | `{"type":"quantile","p":0.9}`                  |
@@ -101,6 +104,7 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 | `outlier`            |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   ✓   |    ✓    |
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
+| `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -147,6 +151,36 @@ On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of 
   { "type": "rangeX", "range": [2, 4] }
 ]
 ```
+
+## Pareto
+
+Add one `pareto` annotation to an ungrouped `column` chart. Pass unique categories in rank order, with each `data[].value` as a finite share in `[0, 1]`. Divide AVA percentages on a 0–100 scale by 100. GPT-Vis adds the column shares in display order to draw the cumulative line; it does not sort or renormalize the data.
+
+```json
+{
+  "type": "column",
+  "axisXTitle": "Cause rank",
+  "axisYTitle": "Share of returns",
+  "data": [
+    { "category": "1", "value": 0.35 },
+    { "category": "2", "value": 0.24 },
+    { "category": "3", "value": 0.16 },
+    { "category": "4", "value": 0.09 },
+    { "category": "5", "value": 0.07 },
+    { "category": "6", "value": 0.05 },
+    { "category": "7", "value": 0.04 }
+  ],
+  "annotations": [
+    { "type": "pareto", "threshold": 0.8 }
+  ]
+}
+```
+
+Nonzero shares must cover the **full population** and sum to `1`. A truncated ranking is not accepted. To show fewer categories, combine the remaining shares into one “Other” category instead of dropping them. Use unrounded shares to avoid rounding away part of the total.
+
+A horizontal dashed line shows the `threshold`. The first displayed cumulative observation at or above it gets a marker and a projection to the ranking axis. Columns through that rank are emphasized. The two series have separate legend items: hiding the cumulative line also hides its marker and projection, while the threshold remains visible. Hiding the columns leaves the cumulative line and its marks visible. `label` replaces the cutoff marker's text; `""` hides that text alone.
+
+Empty and all-zero data have no cutoff. For a zero total, supply zeros, not `NaN`. Otherwise `threshold: 0` selects the first displayed observation, and `threshold: 1` marks the first point to reach 100%. See Pareto under [ranking examples](/examples/annotations#ranking).
 
 ## Outliers, series, and contribution
 

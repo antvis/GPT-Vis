@@ -20,10 +20,14 @@ function fixtureGroups(kind: 'charts' | 'annotations', files: Record<string, Vis
     const [, , type, id] = match;
 
     const spec = files[path];
-    const prefix = kind === 'charts' ? `chart-${type}` : `annotation-${spec.chart}-${type}`;
-    const semantic = id.startsWith(`${prefix}-`) && /^[a-z]/.test(id.slice(prefix.length + 1));
+    const prefix = kind === 'charts' ? `chart-${type}` : `annotation-${type}`;
+    const hasSemanticSuffix = (prefix: string) =>
+      id.startsWith(`${prefix}-`) && /^[a-z]/.test(id.slice(prefix.length + 1));
+    // Keep existing chart-qualified annotations' screenshot identifiers stable.
+    const qualified = `annotation-${spec.chart}-${type}`;
     assert.ok(
-      semantic || (kind === 'annotations' && id === prefix),
+      hasSemanticSuffix(prefix) ||
+        (kind === 'annotations' && (id === qualified || hasSemanticSuffix(qualified))),
       `Expected ${prefix}-<semantic>: ${path}`,
     );
     if (kind === 'charts') {

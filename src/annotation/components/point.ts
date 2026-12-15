@@ -1,4 +1,4 @@
-import type { Annotation } from '../../types/annotation';
+import type { RendererAnnotationOptions } from '../../types/annotation';
 import { sameAnchor, type Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
@@ -35,12 +35,13 @@ type PointPreset = {
 };
 
 const presets = new WeakMap<object, PointPreset>();
+type G2Point<T extends object> = Extract<RendererAnnotationOptions<T, 'g2'>, { type: 'point' }>;
 
 /** Internal presets preserve native observations or specialize semantic markers without public options. */
 function createPoint<T extends object>(
-  options: Omit<Extract<Annotation<T>, { type: 'point' }>, 'type'>,
+  options: Omit<G2Point<T>, 'type'>,
   preset?: PointPreset,
-): Extract<Annotation<T>, { type: 'point' }>[] {
+): G2Point<T>[] {
   if (Array.isArray(options.data) && !options.data.length) return [];
   const annotation = { ...options, type: 'point' as const };
   if (preset) presets.set(annotation, preset);
@@ -63,7 +64,9 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
       const radius = size * (preset?.halo === false ? 1 : defaults.pulse.endScale);
       const data = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
       const positionsOf = (coordinate: Parameters<typeof context.position>[1]) =>
-        data.map((datum) => context.position(datum, coordinate, !!useSourceGeometry));
+        preset?.visible?.() === false
+          ? []
+          : data.map((datum) => context.position(datum, coordinate, !!useSourceGeometry));
       const axes = annotation.dropTo ?? [];
       if (!Array.isArray(axes) || axes.some((axis) => axis !== 'x' && axis !== 'y'))
         throw new Error('Invalid annotation: point dropTo needs an array of x or y axes.');
@@ -139,9 +142,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
         geometry: (native) => (_index, scale, value, coordinate) => {
           const positions = resolve
             ? resolved.map(({ position }) => position)
-            : preset?.visible?.() === false
-              ? []
-              : positionsOf(coordinate);
+            : positionsOf(coordinate);
           // Resolved anchors are positions, even when the source view exposes interval ends.
           const channels = { ...value };
           for (const key of ['x1', 'y1', 'dx', 'dy']) delete channels[key];

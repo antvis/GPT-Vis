@@ -15,6 +15,7 @@ export { median } from './median';
 export { minX } from './min-x';
 export { minY } from './min-y';
 export { outlier } from './outlier';
+export { pareto } from './pareto';
 export { path } from './path';
 export { peak } from './peak';
 export { point } from './point';
