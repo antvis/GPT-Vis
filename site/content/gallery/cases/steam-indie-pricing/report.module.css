@@ -434,6 +434,10 @@
 .panel > .segmented {
   margin: 4px 7px 8px;
 }
+.priceLeader {
+  padding: 0 7px 8px;
+  font-size: 13px;
+}
 .finding {
   display: grid;
   grid-template-columns: 125px 1fr;

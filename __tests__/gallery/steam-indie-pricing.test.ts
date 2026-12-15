@@ -36,6 +36,11 @@ describe('Steam price findings', () => {
         const candidates = view.bands
           .slice(1)
           .filter((band) => band.count >= (metric === 'rate' ? 30 : 1));
+        if (metric === 'rate') {
+          expect(result.chart.data).toEqual(
+            candidates.map((band) => ({ category: band.label, value: band.highShare })),
+          );
+        }
         const values = candidates.map((band) =>
           metric === 'count' ? band.highCount : band.highCount / band.count,
         );

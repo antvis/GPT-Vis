@@ -81,6 +81,7 @@ export default function SteamIndieReport() {
   const countComparison = priceComparison(view, 'count');
   const rateComparison = priceComparison(view, 'rate');
   const selectedComparison = priceMetric === 'count' ? countComparison : rateComparison;
+  const leader = selectedComparison.winner;
   const mostHighCount = countComparison.winner;
   const bestReputation = rateComparison.winner;
   const mostReviewed = [...comparable].sort(
@@ -351,7 +352,7 @@ export default function SteamIndieReport() {
               <figcaption>
                 <h4>{priceMetric === 'count' ? '高口碑作品数量' : '高口碑达标率'}</h4>
                 <span>
-                  {priceMetric === 'count' ? '高口碑作品数 · 款' : '高口碑作品数 / 档内作品数 · %'}
+                  {priceMetric === 'count' ? '高口碑作品数 · 款' : '仅比较至少 30 款的付费档 · %'}
                 </span>
               </figcaption>
               <div className={styles.segmented} role="group" aria-label="价格带结论指标">
@@ -370,12 +371,21 @@ export default function SteamIndieReport() {
                   达标率
                 </button>
               </div>
+              {leader && (
+                <p className={styles.priceLeader} role="status">
+                  {priceMetric === 'count' ? '达标数量最多' : '达标率最高'}：
+                  <strong>{leader.label}</strong> 档{' '}
+                  {priceMetric === 'count'
+                    ? `${count(leader.highCount)} 款`
+                    : `${percent(leader.highShare)}（${count(leader.highCount)}/${count(leader.count)}）`}
+                </p>
+              )}
               <LiveChart
                 input={selectedComparison.chart}
                 theme={chartTheme}
                 height={260}
                 translateInput={false}
-                label={`各价格带的高口碑${priceMetric === 'count' ? '作品数量' : '达标率'}，高亮${selectedComparison.winner?.label ?? '无'}档，与章节结论对应`}
+                label={`各价格带的高口碑${priceMetric === 'count' ? '作品数量' : '达标率'}，高亮${leader?.label ?? '无'}档，与章节结论对应`}
               />
             </figure>
           </div>

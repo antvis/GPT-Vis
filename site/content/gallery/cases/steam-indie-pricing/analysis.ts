@@ -7,6 +7,7 @@ export type PriceMetric = 'count' | 'rate';
 export function priceComparison(view: View, metric: PriceMetric) {
   const paid = view.bands.slice(1);
   const candidates = paid.filter((band) => band.count >= (metric === 'rate' ? 30 : 1));
+  const chartBands = metric === 'rate' ? candidates : view.bands;
   const winner = [...candidates].sort((left, right) =>
     metric === 'count'
       ? right.highCount - left.highCount
@@ -20,7 +21,7 @@ export function priceComparison(view: View, metric: PriceMetric) {
     chart: {
       type: 'column',
       label: false,
-      data: view.bands.flatMap((band) => {
+      data: chartBands.flatMap((band) => {
         const value = metric === 'count' ? band.highCount : band.highShare;
         return band.count === 0 || value === null ? [] : [{ category: band.label, value }];
       }),
