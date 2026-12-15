@@ -1,0 +1,27 @@
+src/annotation/components/event.ts
+  s_0c453611c316d3::t_78f00871a235ee 54
+__tests__/annotation/runtime/g2.test.ts
+  s_0c453611c316d3::t_4249e07771cd37 312-330
+src/annotation/runtime/g2.ts
+  s_0c453611c316d3::t_78f00871a235ee 646
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9a820604acde731177ccb29e6850527299e6b68c",
+  "prompts": {},
+  "sessions": {
+    "s_0c453611c316d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2777c-667f-7e03-91f8-2073903c210b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4249e07771cd37": 10,
+    "t_78f00871a235ee": 10
+  }
+}
