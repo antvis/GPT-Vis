@@ -100,6 +100,7 @@ type PointEffect = {
   colorChannel: 'fill' | 'stroke';
   fill?: string;
   outline?: string;
+  focus: boolean;
   dimOpacity?: number;
   pulse?: boolean;
   halo: boolean;
@@ -643,7 +644,7 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
   }
 
   function trackGeometry(effect: PointEffect, points: number[][][], current: View['coordinate']) {
-    if (!line) return;
+    if (!line || !effect.focus) return;
     coordinate = current;
     const anchors = points
       .map(pointCenter)

@@ -210,10 +210,13 @@ for (const type of ['rangeInside', 'rangeOutside']) {
   );
 }
 const eventWithIntersections = variantConfig('event', 'intersections');
-const eventReferenceOnly = variantConfig('event', 'reference-only');
-assert.deepEqual(eventWithIntersections.data, eventReferenceOnly.data);
+const eventCoordinate = variantConfig('event', 'coordinate');
+const eventObservation = variantConfig('event', 'observation');
+assert.deepEqual(eventWithIntersections.data, eventCoordinate.data);
+assert.deepEqual(eventWithIntersections.data, eventObservation.data);
 assert.deepEqual(eventWithIntersections.annotations[0].data, { time: 4 });
-assert.deepEqual(eventReferenceOnly.annotations[0].data, { time: 4, value: 76 });
+assert.deepEqual(eventCoordinate.annotations[0].data, { time: 4, value: 68 });
+assert.deepEqual(eventObservation.annotations[0].data, { time: 4, group: 'Actual' });
 assert.equal(variantConfig('quadrant', 'single-region').annotations[0].highlight, 'topRight');
 assert.deepEqual(variantConfig('thresholdY', 'numeric-span').annotations[0].span, [2, 6]);
 assert.deepEqual(variantConfig('thresholdY', 'category-span').annotations[0].span, ['B', 'F']);

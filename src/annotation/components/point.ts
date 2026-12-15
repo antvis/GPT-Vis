@@ -22,6 +22,8 @@ type PointPreset = {
   /** Follow the source mark's position and series color. */
   useSourceGeometry?: boolean;
   fillOpacity?: number;
+  /** Whether the marker participates in line point emphasis. */
+  focus?: boolean;
   dimOpacity?: number;
   shape?: string;
   outline?: string;
@@ -108,6 +110,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           sourceColor: useSourceGeometry ? () => context.color(data[0]) : undefined,
           fill,
           outline,
+          focus: preset?.focus !== false,
           dimOpacity: preset?.dimOpacity,
           pulse: annotation.pulse,
           halo: preset?.halo !== false,

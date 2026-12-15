@@ -245,6 +245,70 @@ describe('G2 native annotation adapter', () => {
     expect(render([0, 1, 2])[1]).toEqual(intersections);
   });
 
+  it('marks explicit event coordinates and only visible selected rows without dimming other points', () => {
+    const data = [
+      { x: 2, y: 4, group: 'Actual' },
+      { x: 2, y: 8, group: 'Budget' },
+      { x: 7, y: 5, group: 'Actual' },
+    ];
+    const { chart, draw, marks } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', series: 'group', data },
+      annotations: [
+        {
+          type: 'event',
+          label: 'Launch',
+          data: [
+            { x: 2, y: 6 },
+            { x: 2, group: 'Actual' },
+          ],
+        },
+      ],
+    });
+
+    const [, coordinate, observation] = draw();
+    expect(coordinate.map(center)).toEqual([[20, 40]]);
+    expect(observation.map(center)).toEqual([[20, 60]]);
+    expect(marks()[0].labels).toHaveLength(1);
+    expect(
+      marks()
+        .slice(1)
+        .every((mark) => !mark.labels?.length),
+    ).toBe(true);
+    const sourcePoint = (chart.options() as Options).children[1];
+    expect(data.map((row) => sourcePoint.style.opacity(row))).toEqual([1, 1, 1]);
+    const [, remainingCoordinate, missingObservation] = draw([data[1]]);
+    expect(remainingCoordinate).toEqual(coordinate);
+    expect(missingObservation).toEqual([]);
+  });
+
+  it('places a selected bar event marker at the native interval endpoint', () => {
+    const data = [{ x: 'B', y: 5, group: 'Actual' }];
+    const { chart, draw } = setup(data, { band: true, transpose: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bar',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', series: 'group', interval: true, data },
+      annotations: [{ type: 'event', data: { x: 'B', group: 'Actual' } }],
+    });
+    const [reference, points] = draw(data, [
+      [
+        [50, 52],
+        [50, 68],
+        [0, 68],
+        [0, 52],
+      ],
+    ]);
+    expect(reference).toHaveLength(1);
+    expect(points.map(center)).toEqual([[50, 60]]);
+  });
+
   it.each([
     { chartType: 'line', x: 5, centers: [[50, 90]], labels: ['1'] },
     {

@@ -630,14 +630,15 @@ export const annotationGuides = {
     notes: [
       'Events are supplied by the caller, not detected. Unresolved or ambiguous observation selectors are skipped.',
       'On line and area charts, supplying only the event-axis position marks the line and reads each series where it intersects that line.',
-      'A full coordinate or unique observation selector is an anchor for the reference line, not a point to emphasize. Use point to mark a specific observation.',
+      'A full coordinate marks the supplied point without snapping it to a series. A unique observation selector marks the visible source point.',
+      'Explicit points replace automatic intersections on the same event line. For only a reference line, use path; for only a point, use point.',
     ],
     options: [
       {
         property: 'data',
         valueType: 'Selection',
         type: 'required',
-        description: 'Event positions or unique original-data selectors.',
+        description: 'Axis positions, complete coordinates, or unique original-data selectors.',
       },
       {
         property: 'axis',

@@ -427,7 +427,16 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   event: [
     { variant: 'multiple', title: 'Multiple event positions' },
     { variant: 'intersections', title: 'Event time only: line and series readouts', chart: 'line' },
-    { variant: 'reference-only', title: 'Full coordinate: event line only', chart: 'line' },
+    {
+      variant: 'coordinate',
+      title: 'Full coordinate: mark only the supplied point',
+      chart: 'line',
+    },
+    {
+      variant: 'observation',
+      title: 'Observation selector: mark only the matching point',
+      chart: 'line',
+    },
   ],
   rangeX: [{ variant: 'wide', title: 'Wider X interval' }],
   rangeY: [{ variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } }],
@@ -547,13 +556,17 @@ export function annotationExample(
   if (example.type === 'event') annotation.data = { [xField]: xValue(3) };
   if (example.type === 'event' && variant === 'multiple')
     annotation.data = [{ [xField]: xValue(1) }, { [xField]: xValue(5) }];
-  if (example.type === 'event' && (variant === 'intersections' || variant === 'reference-only')) {
+  if (
+    example.type === 'event' &&
+    (variant === 'intersections' || variant === 'coordinate' || variant === 'observation')
+  ) {
     data = data.flatMap((row) => [
       { ...row, group: 'Actual' },
-      { ...row, [yField]: Number(row[yField]) * 0.7, group: 'Budget' },
+      { ...row, [yField]: Number((Number(row[yField]) * 0.7).toFixed(1)), group: 'Budget' },
     ]);
-    if (variant === 'reference-only')
-      annotation.data = { [xField]: xValue(3), [yField]: sampleValues[3] };
+    annotation.label = 'Campaign launch';
+    if (variant === 'coordinate') annotation.data = { [xField]: xValue(3), [yField]: 68 };
+    if (variant === 'observation') annotation.data = { [xField]: xValue(3), group: 'Actual' };
   }
   if (example.type === 'contribution')
     annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(data.length - 1) }];

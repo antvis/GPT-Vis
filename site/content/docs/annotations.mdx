@@ -4,7 +4,7 @@ GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put the
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
 
-For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event intersection behaviors described below.
+For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event marker behaviors described below.
 
 ## Start with one annotation
 
@@ -170,9 +170,15 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
+`event` defaults to `axis: "x"`. It always draws a reference line at the event position. The shape of `data` determines which points are marked:
 
-For example, `{ "time": 4 }` places the event line at `time: 4` and shows the intersecting series values. `{ "time": 4, "value": 76 }` places the same event line; it does not mark the point `(4, 76)`. Use `point` if you want to mark that observation. Compare the [two event examples](/examples/annotations/event#visual-examples).
+- **Axis position**, such as `{ "time": 4 }`: line and area charts mark intersections with the visible curves or area boundaries. Bar and column charts draw the reference line only. Coincident intersections are drawn once. Values between observations are curve readouts, not new data. If the reference overlaps a segment, only its endpoints are marked without a readout; intersections between categories also have no readout.
+- **Complete coordinate**, such as `{ "time": 4, "value": 68 }`: the line is at `time: 4` and only `(4, 68)` is marked, even if that coordinate is not on a curve.
+- **Unique observation selector**, such as `{ "time": 4, "group": "Actual" }`: only the selected point is marked while it is visible. A selector matching zero or multiple observations is skipped.
+
+Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. The explicit markers are static, do not dim other points, and do not repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
+
+**Migrating from `1.5.0`:** A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use `path` and pass only the resolved event-axis value. For example, replace an event at `(4, 76)` with `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`. For a point without a reference line, use `point`.
 
 ```json
 [
