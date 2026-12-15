@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/422-5e06573876741438.js"
 7:"static/chunks/3439-0476c531d1a78853.js"
-8:"static/chunks/2243-fe28a1fe1260fa12.js"
+8:"static/chunks/2243-6fbcd52f51125adc.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-2c535e1f77089df1.js"
 b:I[64790,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -26,7 +26,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 11:[["children",{"s":{"n":"slug","t":"c","k":"themes","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q12"}]]
 f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
 5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs","themes"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_0_h1Pd8ZmmWvW35M9bfZ"}
+0:{"P":null,"c":["","docs","themes"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ltBfNRPjV7avH3qcXG096"}
 4:C
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1e:I[86869,[],"IconMark"]
@@ -42,7 +42,7 @@ f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$",
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
 28:"static/chunks/2625-f5c2ac31abd4c968.js"
-29:"static/chunks/193-995462cde41800e2.js"
+29:"static/chunks/193-31ee2ef6a38b36cc.js"
 2a:"static/chunks/8946-007ba43cc8370b33.js"
 2b:"static/chunks/app/(en)/docs/%5B...slug%5D/page-24427fa1166e541a.js"
 2c:I[90209,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"default"]
@@ -373,13 +373,21 @@ annotations
   - type thresholdY
     threshold 40
 ```
-34:T1387,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+34:T17e1,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+
+The website previews the current source. The npm and CDN builds of `1.5.0` do not include heatmaps or bubble sizing via `scatter.data[].size`. Use a release that includes those features, or build from source.
 
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
 Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
 
-See the live examples for [signed sales changes around zero](/examples/bar-chart#visual-examples), [default signs for waterfall changes](/examples/waterfall-chart#visual-examples), and [two-decimal shares in a donut chart](/examples/pie-chart#visual-examples).
+See live label examples for [bar](/examples/bar-chart#visual-examples), [column](/examples/column-chart#visual-examples), [waterfall](/examples/waterfall-chart#visual-examples), [funnel](/examples/funnel-chart#visual-examples), [pie](/examples/pie-chart#visual-examples), and [liquid](/examples/liquid-chart#visual-examples).
+
+<h2 id="bubble-scatter">Bubble scatter plots</h2>
+
+Add a finite positive `size` to each scatter observation to encode a third variable, such as population. Pass the original value, not a radius: when valid sizes differ, bubble **area** is proportional to that value. Missing or invalid sizes fall back to ordinary dots, as do equal valid sizes. `style.mark.point.size` controls the ordinary dot radius in pixels; the largest bubble uses twice that radius. A style size of `0` hides the points while keeping axes and annotations. See the [scatter examples](/examples/scatter-chart#visual-examples).
+
+The bubble example uses 119 complete 2009 observations from [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). Bill and flipper lengths set the coordinates, body mass sets the bubble area, and species sets the color.
 
 ## Trends and comparisons
 
@@ -423,11 +431,13 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [28 analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-35:T670f,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
+35:T6e24,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
 
 [Explore all 28 live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
+
+For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event marker behaviors described below.
 
 ## Start with one annotation
 
@@ -593,7 +603,15 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
+`event` defaults to `axis: "x"`. It always draws a reference line at the event position. The shape of `data` determines which points are marked:
+
+- **Axis position**, such as `{ "time": 4 }`: line and area charts mark intersections with the visible curves or area boundaries. Bar and column charts draw the reference line only. Coincident intersections are drawn once. Values between observations are curve readouts, not new data. If the reference overlaps a segment, only its endpoints are marked without a readout; intersections between categories also have no readout.
+- **Complete coordinate**, such as `{ "time": 4, "value": 68 }`: the line is at `time: 4` and only `(4, 68)` is marked, even if that coordinate is not on a curve.
+- **Unique observation selector**, such as `{ "time": 4, "group": "Actual" }`: only the selected point is marked while it is visible. A selector matching zero or multiple observations is skipped.
+
+Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. Both use the same default pulsing halo. Explicit markers do not dim other points or repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
+
+**Migrating from `1.5.0`:** A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use `path` and pass only the resolved event-axis value. For example, replace an event at `(4, 76)` with `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`. For a point without a reference line, use `point`.
 
 ```json
 [
@@ -613,6 +631,8 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `quadrant` requires both numeric axis dividers in `data`. `labels` overrides `topRight`, `topLeft`, `bottomLeft`, and `bottomRight`; set a name to `""` to hide it. `label` controls the two divider labels; `label: ""` hides all text.
 
+Set `highlight` to one of those four region names, such as `"topRight"`, to shade only that region. The two dividers and region labels remain. Omit `highlight` to shade all four regions. This does not select scatter points; use a separate `type: "highlight"` annotation for that. See the [interactive quadrant examples](/examples/annotations/quadrant#visual-examples).
+
 `centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with no halo by default; `pulse: true` opts into one.
 
 ```json
@@ -620,6 +640,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -660,6 +681,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
 With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
 

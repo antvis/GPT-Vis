@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/422-5e06573876741438.js"
 7:"static/chunks/3439-0476c531d1a78853.js"
-8:"static/chunks/2243-fe28a1fe1260fa12.js"
+8:"static/chunks/2243-6fbcd52f51125adc.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-2c535e1f77089df1.js"
 b:I[64790,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","reference","annotation-options"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_0_h1Pd8ZmmWvW35M9bfZ"}
+0:{"P":null,"c":["","zh","docs","reference","annotation-options"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ltBfNRPjV7avH3qcXG096"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -43,7 +43,7 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 27:"static/chunks/1639-4132ab974ef60aba.js"
 28:"static/chunks/6128-851d4f207e922d27.js"
 29:"static/chunks/2625-f5c2ac31abd4c968.js"
-2a:"static/chunks/193-995462cde41800e2.js"
+2a:"static/chunks/193-31ee2ef6a38b36cc.js"
 2b:"static/chunks/8946-007ba43cc8370b33.js"
 2c:"static/chunks/1964-1fd8f1f3fc2e993b.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-05d467dda7280b95.js"
@@ -377,13 +377,21 @@ annotations
   - type thresholdY
     threshold 40
 ```
-36:T13c5,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+36:T17d8,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+
+官网预览使用当前源码。npm 和 CDN 的 `1.5.0` 不包含热力图，也不支持用 `scatter.data[].size` 设置气泡面积。请使用包含这些功能的发布版本，或从源码构建。
 
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
 条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
-查看交互示例：[以零为基线的地区销售额变化](/zh/examples/bar-chart#visual-examples)、[瀑布图增减量的默认符号](/zh/examples/waterfall-chart#visual-examples)和[保留两位小数的环形图占比](/zh/examples/pie-chart#visual-examples)。
+查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
+
+<h2 id="bubble-scatter">气泡散点图</h2>
+
+在散点数据行中用有限正数 `size` 表达第三个变量，例如人口。传原始数值，不要先转为半径：有效值不同时，气泡**面积**与原始数值成正比。缺失、无效或所有有效值相同时使用普通散点大小。`style.mark.point.size` 控制普通点的像素半径，最大气泡的半径是它的两倍。样式尺寸设为 `0` 会隐藏散点，保留坐标轴和标注。参见[散点图交互示例](/zh/examples/scatter-chart#visual-examples)。
+
+气泡示例使用 [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/)（CC0）中 2009 年的 119 条完整观测。喙长和鳍肢长决定位置，体重决定气泡面积，颜色区分物种。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 
@@ -427,11 +435,13 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过 [28 种分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T6027,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
+37:T667e,GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。分析标注计算选择结果或位置，再复用基础标注完成绘制。
 
 [查看全部 28 种交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
 本页对应当前源码。使用 npm 或 CDN 构建前，请确认所选版本包含需要的标注；安装 Skill 不会给旧版 SDK 增加能力。
+
+例如，`1.5.0` 不支持 `quadrant.highlight`、折线动态区间带、`thresholdY.span`、`point.dropTo` 或热力图标注，也没有下文的逐系列 `last` 和事件点标记行为。
 
 <h2 id="start-with-one-annotation">从一个标注开始</h2>
 
@@ -597,7 +607,15 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
-`event` 默认 `axis: "x"`。在折线图和面积图中，只提供事件轴字段时，同时标出参考线与可见折线或面积数据边界的交点；重合交点只标一次。观测之间的标签是图上曲线读数，不是新观测。参考线与曲线重合成一段时只标两端，不给重合段显示单值；落在两个类别之间的交点也不显示标签。完整坐标或唯一观测选择器只绘制参考线；未恰好匹配一行的选择器会被跳过。`label: ""` 隐藏文字，保留标记。`event` 不检测变化点。
+`event` 默认 `axis: "x"`，在事件位置绘制参考线。`data` 的写法决定标出哪些点：
+
+- **轴位置**，如 `{ "time": 4 }`：折线图、面积图标出参考线与可见折线或面积边界的交点，柱状图和条形图只画线。重合的交点只标一次。观测之间显示的是曲线读数，不是新观测。参考线与曲线重合成一段时，只标两端，不显示读数；落在两个类别之间的交点也不显示读数。
+- **完整坐标**，如 `{ "time": 4, "value": 68 }`：在 `time: 4` 画线，只标出 `(4, 68)`；即使点不在曲线上，也不吸附到曲线。
+- **唯一观测选择器**，如 `{ "time": 4, "group": "Actual" }`：只标出匹配的可见观测。匹配不到或匹配多条时跳过。
+
+同一个标注内，同一条事件线同时收到轴位置和指定点时，只标指定点。指定点和自动交点默认使用相同的脉冲光晕。指定点不淡化其他点，也不重复显示事件文字。`label: ""` 只隐藏文字，不隐藏标记。`event` 不检测变化点。参见[事件标注对照示例](/zh/examples/annotations/event#visual-examples)。
+
+**从 `1.5.0` 迁移：** 完整坐标或观测选择器以前只画参考线。要保持旧效果，改用 `path`，只传解析后的事件轴位置。例如，把 `(4, 76)` 的事件改为 `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`。只标点、不画线则用 `point`。
 
 ```json
 [
@@ -617,6 +635,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `quadrant` 的 `data` 必须包含两个数值轴的分界值。`labels` 分别覆盖 `topRight`、`topLeft`、`bottomLeft`、`bottomRight`，单个名称设为 `""` 隐藏该名称。`label` 控制两条分界线说明，`label: ""` 隐藏全部文字。
 
+`highlight` 可取上述四个区域名之一，例如 `"topRight"` 只填充右上区域，仍保留两条分界线和各区域标签。省略时填充四个区域。这个参数不选择散点；需要强调观测点时另用 `type: "highlight"`。参见[象限交互示例](/zh/examples/annotations/quadrant#visual-examples)。
+
 `centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用十字标记、无光晕；`pulse: true` 可开启。
 
 ```json
@@ -624,6 +644,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -664,6 +685,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、热力图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
+
+在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
 固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图要画动态区间带时，把边界留在标注里，不改图表的数据行：
 

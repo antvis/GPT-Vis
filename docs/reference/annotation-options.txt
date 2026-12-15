@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/422-5e06573876741438.js"
 7:"static/chunks/3439-0476c531d1a78853.js"
-8:"static/chunks/2243-fe28a1fe1260fa12.js"
+8:"static/chunks/2243-6fbcd52f51125adc.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-2c535e1f77089df1.js"
 b:I[64790,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -26,7 +26,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 11:[["children",{"s":{"n":"slug","t":"c","k":"reference/annotation-options","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q12"}]]
 f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
 5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs","reference","annotation-options"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_0_h1Pd8ZmmWvW35M9bfZ"}
+0:{"P":null,"c":["","docs","reference","annotation-options"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ltBfNRPjV7avH3qcXG096"}
 4:C
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1e:I[86869,[],"IconMark"]
@@ -42,15 +42,84 @@ f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$",
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
 28:"static/chunks/2625-f5c2ac31abd4c968.js"
-29:"static/chunks/193-995462cde41800e2.js"
+29:"static/chunks/193-31ee2ef6a38b36cc.js"
 2a:"static/chunks/8946-007ba43cc8370b33.js"
 2b:"static/chunks/app/(en)/docs/%5B...slug%5D/page-24427fa1166e541a.js"
 2c:I[90209,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"default"]
-2d:"static/chunks/6643-63ab7a419002ac9f.js"
-2e:"static/chunks/app/(en)/docs/layout-b4cf596075de6be9.js"
-2f:I[86699,["422","$6","2243","$8","6643","$2d","1058","$2e"],"DocsNavigation"]
-41:I[96680,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"CopyAction"]
-30:T80d,GPT-Vis is an open-source visualization library for AI agents and applications. It renders multiple types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries.
+2d:I[96680,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"CopyAction"]
+36:"static/chunks/6643-63ab7a419002ac9f.js"
+37:"static/chunks/app/(en)/docs/layout-b4cf596075de6be9.js"
+38:I[86699,["422","$6","2243","$8","6643","$36","1058","$37"],"DocsNavigation"]
+2e:T18af,# Annotation configuration
+
+Shared label rules and style fields for each annotation type.
+
+`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
+
+```typescript
+import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
+
+const emphasis: AnnotationStyle<'topN'> = {
+  labelFill: '#176b68',
+  labelFontSize: 12,
+  dimOpacity: 0.16,
+};
+
+const options: AnnotationOptions<AnnotationStyle<'topN'>> = {
+  label: 'Key result',
+  style: emphasis,
+};
+
+const annotations: Annotation<{ category: string; value: number }>[] = [
+  { type: 'topN', n: 2, ...options },
+  { type: 'bottomN', n: 1, style: emphasis },
+];
+```
+
+The options remain flat: `label` contains the text and `style` controls appearance. Reuse an object across annotations that support its fields. Each annotation type retains its own field checks; a reference line does not accept `dimOpacity`, for example.
+
+## Label
+
+| Value    | Result                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Omitted  | Analysis annotations generate their default text. Drawing primitives have no generated label; `text` requires `label`. |
+| A string | Replace the generated text with the complete string.                                                                   |
+| `""`     | Hide the annotation label.                                                                                             |
+
+`label` is always a string, not a style object or a template. Placeholders such as `{rank}` and `{value}` are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. `group` uses one shared explanation for a custom label; `contribution` uses one combined explanation. `quadrant.labels` names the four regions separately, while `label: ""` hides all quadrant text.
+
+## Annotation style
+
+`AnnotationStyle<Type>` derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting `Type` produces the union of the style contracts.
+
+| Field           | Type       | Meaning                                                                  |
+| --------------- | ---------- | ------------------------------------------------------------------------ |
+| `labelFill`     | `string`   | Label text color. Defaults to the annotation theme.                      |
+| `labelFontSize` | `number`   | Label font size in pixels.                                               |
+| `stroke`        | `string`   | Line, outline, or leader color where supported.                          |
+| `lineWidth`     | `number`   | Stroke width in pixels.                                                  |
+| `lineDash`      | `number[]` | Alternating dash and gap lengths in pixels.                              |
+| `fill`          | `string`   | Region, marker, or selected-geometry color where supported.              |
+| `fillOpacity`   | `number`   | Fill opacity from 0 to 1.                                                |
+| `dimOpacity`    | `number`   | Opacity multiplier for unselected chart geometry; defaults to 0.16.      |
+| `size`          | `number`   | Marker size in pixels: circle radius; other shapes scale proportionally. |
+
+Color fields accept CSS color strings. Every type accepts `labelFill` and `labelFontSize`. Additional fields depend on the annotation:
+
+| Annotation types                                                                                                                                                     | Additional style fields                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `text`                                                                                                                                                               | None                                                       |
+| `path`, `connector`, `mean`, `median`, `quantile`, `thresholdX`, `thresholdY`, `target`, `event`                                                                     | `stroke`, `lineWidth`, `lineDash`                          |
+| `range`, `rangeX`, `rangeY`, `quadrant`                                                                                                                              | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `lineDash`   |
+| `point`, `centroid`, `crossing`                                                                                                                                      | `fill`, `stroke`, `lineWidth`, `size`                      |
+| `highlight`, `maxX`, `minX`, `maxY`, `minY`, `first`, `last`, `peak`, `valley`, `topN`, `bottomN`, `rangeInside`, `rangeOutside`, `outlier`, `group`, `contribution` | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `dimOpacity` |
+| `thresholdHighlight`                                                                                                                                                 | `fill`, `stroke`, `lineWidth`                              |
+
+Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
+
+Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
+13:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Reference"]}],["$","$L2d",null,{"text":"$2e","label":"Copy Markdown"}]]}],[],"$L2f","$L30"]}],"$L31","$L32","$L33","$L34"]}],"$L35"]
+39:T80d,GPT-Vis is an open-source visualization library for AI agents and applications. It renders multiple types of visualization from a small JSON configuration or readable Syntax, including statistical charts, relationship graphs, tables, and text summaries.
 
 ## Choose a starting point
 
@@ -75,7 +144,7 @@ Your application supplies the data. GPT-Vis handles rendering, chart defaults, v
 ## Next steps
 
 [Install the Agent Skill](/docs/agent-skill), [start with the SDK](/docs/quickstart), or browse [all chart types](/docs/charts).
-31:T242e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+3a:T242e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 The chart-visualization Skill teaches a compatible agent how to select charts, generate JSON or Syntax, write integration code, and create themes from brand references. It uses your agent’s existing model.
 
@@ -153,7 +222,7 @@ The terminal command installs a Skill through the third-party skills installer. 
 ## Ask for an analysis annotation
 
 The Skill includes a dedicated annotation reference covering all 28 implemented analysis types, six primitives, supported charts, and data targets. For example, ask for a mean reference on a line chart, Top N in a table, or threshold crossings. Confirm the SDK version includes the requested capability before using an npm or CDN build. [Read the annotation guide](/docs/annotations) and [explore examples](/examples/annotations).
-32:T91a,import { ChartPreview } from '@/app/components/ChartPreview';
+3b:T91a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## Install
 
@@ -248,7 +317,7 @@ Each instance renders into one container. To show several charts at once, create
 Call `chart.destroy()` when the component unmounts or the visualization is no longer needed. For framework lifecycle examples, see [React and Vue](/docs/integrations/frameworks).
 
 Continue with the [API reference](/docs/reference/api), [Syntax guide](/docs/syntax), or [themes and styles](/docs/themes).
-33:Tdf7,import { ChartPreview } from '@/app/components/ChartPreview';
+3c:Tdf7,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` accepts a JSON configuration object or a Syntax string. Both describe the chart type, data, and supported options. Use JSON for structured application data; use Syntax for readable model output and streaming.
 
@@ -373,13 +442,21 @@ annotations
   - type thresholdY
     threshold 40
 ```
-34:T1387,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+3d:T17e1,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+
+The website previews the current source. The npm and CDN builds of `1.5.0` do not include heatmaps or bubble sizing via `scatter.data[].size`. Use a release that includes those features, or build from source.
 
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
 Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
 
-See the live examples for [signed sales changes around zero](/examples/bar-chart#visual-examples), [default signs for waterfall changes](/examples/waterfall-chart#visual-examples), and [two-decimal shares in a donut chart](/examples/pie-chart#visual-examples).
+See live label examples for [bar](/examples/bar-chart#visual-examples), [column](/examples/column-chart#visual-examples), [waterfall](/examples/waterfall-chart#visual-examples), [funnel](/examples/funnel-chart#visual-examples), [pie](/examples/pie-chart#visual-examples), and [liquid](/examples/liquid-chart#visual-examples).
+
+<h2 id="bubble-scatter">Bubble scatter plots</h2>
+
+Add a finite positive `size` to each scatter observation to encode a third variable, such as population. Pass the original value, not a radius: when valid sizes differ, bubble **area** is proportional to that value. Missing or invalid sizes fall back to ordinary dots, as do equal valid sizes. `style.mark.point.size` controls the ordinary dot radius in pixels; the largest bubble uses twice that radius. A style size of `0` hides the points while keeping axes and annotations. See the [scatter examples](/examples/scatter-chart#visual-examples).
+
+The bubble example uses 119 complete 2009 observations from [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). Bill and flipper lengths set the coordinates, body mass sets the bubble area, and species sets the color.
 
 ## Trends and comparisons
 
@@ -423,11 +500,13 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [28 analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-35:T670f,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
+3e:T6e24,GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. Analysis annotations compute selections or positions, then reuse primitives to render them.
 
 [Explore all 28 live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
+
+For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event marker behaviors described below.
 
 ## Start with one annotation
 
@@ -593,7 +672,15 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
+`event` defaults to `axis: "x"`. It always draws a reference line at the event position. The shape of `data` determines which points are marked:
+
+- **Axis position**, such as `{ "time": 4 }`: line and area charts mark intersections with the visible curves or area boundaries. Bar and column charts draw the reference line only. Coincident intersections are drawn once. Values between observations are curve readouts, not new data. If the reference overlaps a segment, only its endpoints are marked without a readout; intersections between categories also have no readout.
+- **Complete coordinate**, such as `{ "time": 4, "value": 68 }`: the line is at `time: 4` and only `(4, 68)` is marked, even if that coordinate is not on a curve.
+- **Unique observation selector**, such as `{ "time": 4, "group": "Actual" }`: only the selected point is marked while it is visible. A selector matching zero or multiple observations is skipped.
+
+Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. Both use the same default pulsing halo. Explicit markers do not dim other points or repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
+
+**Migrating from `1.5.0`:** A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use `path` and pass only the resolved event-axis value. For example, replace an event at `(4, 76)` with `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`. For a point without a reference line, use `point`.
 
 ```json
 [
@@ -613,6 +700,8 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `quadrant` requires both numeric axis dividers in `data`. `labels` overrides `topRight`, `topLeft`, `bottomLeft`, and `bottomRight`; set a name to `""` to hide it. `label` controls the two divider labels; `label: ""` hides all text.
 
+Set `highlight` to one of those four region names, such as `"topRight"`, to shade only that region. The two dividers and region labels remain. Omit `highlight` to shade all four regions. This does not select scatter points; use a separate `type: "highlight"` annotation for that. See the [interactive quadrant examples](/examples/annotations/quadrant#visual-examples).
+
 `centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with no halo by default; `pulse: true` opts into one.
 
 ```json
@@ -620,6 +709,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -660,6 +750,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
 With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
 
@@ -712,7 +804,7 @@ Summary accepts T8 text, or `{ type: "summary", text, annotations }` when extern
 ## Annotation styles
 
 See [Annotation configuration](/docs/reference/annotation-options) for the shared `label` contract, `AnnotationStyle<Type>` field definitions, supported types, and reusable TypeScript examples. Use [themes](/docs/themes) for report-wide appearance.
-36:T707,import { GenerationDemo } from '@/app/components/GenerationDemo';
+3f:T707,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 When your model produces Syntax in chunks, call `render()` with the **entire accumulated buffer**. Keep one GPTVis instance for the container so it can update the chart as more data arrives.
 
@@ -750,7 +842,7 @@ A complete JSON configuration can go straight to `render()`. Incomplete JSON tex
 For a fast stream, batch updates at the application level so a large chart is not redrawn for every character. Always pass the accumulated result, rather than only the newest token. Stop the stream when the view closes, and call `destroy()` to release the chart.
 
 A theme belongs to the instance and is reused during updates. It does not need to be included in every token or render call.
-37:T16ab,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+40:T16ab,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 A report can mix line charts, relationship graphs, tables, and text summaries. Use the `theme` option to share colors, typography, and visual details through a reusable JSON object. Supported from **@antv/gpt-vis 1.3.0**.
 
@@ -891,7 +983,7 @@ data
 ## Next steps
 
 See [Theme configuration reference](/docs/reference/theme-spec) for supported fields and [chart styling](/docs/styles) for per-chart overrides. Themes control appearance; data, layouts, and chart behavior stay in the chart configuration.
-38:T961,import { ChartPreview } from '@/app/components/ChartPreview';
+41:T961,import { ChartPreview } from '@/app/components/ChartPreview';
 
 Use the `theme` option for a report-wide appearance. Use the render configuration’s `style` when a single chart needs a different palette or supported mark settings.
 
@@ -960,7 +1052,7 @@ Supported fields vary by chart. Follow the [chart examples](/examples) and [Them
 ## Keep node category colors
 
 A fixed `style.node.fill` takes priority over the palette, including under the theme’s `charts` overrides. Remove that fill when relationship nodes should keep different category colors. Shared stroke, radius, and label settings can still be used.
-39:Ta25,GPTVis renders into a browser element. Create the instance after that element mounts, update it when the input changes, and destroy it when the view unmounts. Give the container a visible height.
+42:Ta25,GPTVis renders into a browser element. Create the instance after that element mounts, update it when the input changes, and destroy it when the view unmounts. Give the container a visible height.
 
 ## React
 
@@ -1038,7 +1130,7 @@ Set `wrapper: true` in the constructor to include Chart / Code tabs and copy and
 Initialize the chart when its container is visible and has a measurable size. If a tab or dialog starts hidden, wait until it opens before rendering. Stop application streams and release the instance when the view closes.
 
 For components copied into your React project, see [shadcn/ui](/docs/integrations/shadcn). For chart code fences in chat or reports, see [Markdown](/docs/integrations/markdown).
-3a:Taed,Render visualization code fences through the browser SDK, while letting your Markdown renderer handle ordinary text and code. A visualization fence uses `vis` followed by the chart type.
+43:Taed,Render visualization code fences through the browser SDK, while letting your Markdown renderer handle ordinary text and code. A visualization fence uses `vis` followed by the chart type.
 
 ## Author a visualization fence
 
@@ -1118,7 +1210,7 @@ MDX can import your chart component directly. In server-rendered frameworks, kee
 Pass the shared theme configuration when each chart instance is created. For streamed Markdown, preserve chart instances where possible and update them with the accumulated Syntax; repeatedly replacing the entire HTML also recreates the charts.
 
 See [streaming rendering](/docs/streaming) and the [Markdown ecosystem](/docs/integrations/ecosystem) for related adapters.
-3b:T11bf,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
+44:T11bf,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
 
 ## Base Component
 
@@ -1275,7 +1367,7 @@ Install name pattern: `@gpt-vis/<type>`
 - `organization-chart` — Org hierarchy
 
 - `indented-tree` — Indented hierarchy
-3c:Te0f,## AVA
+45:Te0f,## AVA
 
 [AVA](https://ava.antv.vision/) is AntV's framework for AI-driven data analysis. It connects to data, executes queries and calculations, and recommends visualizations. Its visualization workflow uses GPT-Vis to render chart configurations.
 
@@ -1325,7 +1417,7 @@ Have a plugin or integration? [Share it with us →](https://github.com/antvis/G
 ## Previous major version
 
 The React-oriented 0.x API has a separate [documentation website](https://gpt-vis-0.x-site.antv.vision/). This site describes the 1.x browser SDK.
-3d:Te63,Pass a theme configuration object through the `theme` option. Its `id` is metadata; it does not register a new theme name. The TypeScript type is `ThemeSpec`.
+46:Te63,Pass a theme configuration object through the `theme` option. Its `id` is metadata; it does not register a new theme name. The TypeScript type is `ThemeSpec`.
 
 ## Shape
 
@@ -1393,7 +1485,7 @@ Avoid a fixed node `fill` if categories should keep their palette colors. Fields
 ## Import and validate
 
 [Theme Studio](/themes) checks the shape of imported JSON and previews it across all chart types. Inspect the charts you use before exporting. For TypeScript authoring, import `ThemeSpec` from `@antv/gpt-vis` and assign the object to that type.
-3e:T1854,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
+47:T1854,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1457,7 +1549,7 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
 Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
-3f:T488,## Constructor
+48:T488,## Constructor
 
 ```js
 new GPTVis(options: VisualizationOptions)
@@ -1490,95 +1582,26 @@ gptVis.destroy(): void
 ```
 
 Destroys the GPTVis instance and cleans up all allocated resources.
-10:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L2c",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L2f",null,{"searchable":[{"slug":"introduction","text":"$30"},{"slug":"agent-skill","text":"$31"},{"slug":"quickstart","text":"$32"},{"slug":"syntax","text":"$33"},{"slug":"charts","text":"$34"},{"slug":"annotations","text":"$35"},{"slug":"streaming","text":"$36"},{"slug":"themes","text":"$37"},{"slug":"styles","text":"$38"},{"slug":"integrations/frameworks","text":"$39"},{"slug":"integrations/markdown","text":"$3a"},{"slug":"integrations/shadcn","text":"$3b"},{"slug":"integrations/ecosystem","text":"$3c"},{"slug":"reference/theme-spec","text":"$3d"},{"slug":"reference/annotation-options","text":"$3e"},{"slug":"reference/api","text":"$3f"}]}]]}],"$L40"]}]
-42:T18af,# Annotation configuration
-
-Shared label rules and style fields for each annotation type.
-
-`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
-
-```typescript
-import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
-
-const emphasis: AnnotationStyle<'topN'> = {
-  labelFill: '#176b68',
-  labelFontSize: 12,
-  dimOpacity: 0.16,
-};
-
-const options: AnnotationOptions<AnnotationStyle<'topN'>> = {
-  label: 'Key result',
-  style: emphasis,
-};
-
-const annotations: Annotation<{ category: string; value: number }>[] = [
-  { type: 'topN', n: 2, ...options },
-  { type: 'bottomN', n: 1, style: emphasis },
-];
-```
-
-The options remain flat: `label` contains the text and `style` controls appearance. Reuse an object across annotations that support its fields. Each annotation type retains its own field checks; a reference line does not accept `dimOpacity`, for example.
-
-## Label
-
-| Value    | Result                                                                                                                 |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Omitted  | Analysis annotations generate their default text. Drawing primitives have no generated label; `text` requires `label`. |
-| A string | Replace the generated text with the complete string.                                                                   |
-| `""`     | Hide the annotation label.                                                                                             |
-
-`label` is always a string, not a style object or a template. Placeholders such as `{rank}` and `{value}` are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. `group` uses one shared explanation for a custom label; `contribution` uses one combined explanation. `quadrant.labels` names the four regions separately, while `label: ""` hides all quadrant text.
-
-## Annotation style
-
-`AnnotationStyle<Type>` derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting `Type` produces the union of the style contracts.
-
-| Field           | Type       | Meaning                                                                  |
-| --------------- | ---------- | ------------------------------------------------------------------------ |
-| `labelFill`     | `string`   | Label text color. Defaults to the annotation theme.                      |
-| `labelFontSize` | `number`   | Label font size in pixels.                                               |
-| `stroke`        | `string`   | Line, outline, or leader color where supported.                          |
-| `lineWidth`     | `number`   | Stroke width in pixels.                                                  |
-| `lineDash`      | `number[]` | Alternating dash and gap lengths in pixels.                              |
-| `fill`          | `string`   | Region, marker, or selected-geometry color where supported.              |
-| `fillOpacity`   | `number`   | Fill opacity from 0 to 1.                                                |
-| `dimOpacity`    | `number`   | Opacity multiplier for unselected chart geometry; defaults to 0.16.      |
-| `size`          | `number`   | Marker size in pixels: circle radius; other shapes scale proportionally. |
-
-Color fields accept CSS color strings. Every type accepts `labelFill` and `labelFontSize`. Additional fields depend on the annotation:
-
-| Annotation types                                                                                                                                                     | Additional style fields                                    |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `text`                                                                                                                                                               | None                                                       |
-| `path`, `connector`, `mean`, `median`, `quantile`, `thresholdX`, `thresholdY`, `target`, `event`                                                                     | `stroke`, `lineWidth`, `lineDash`                          |
-| `range`, `rangeX`, `rangeY`, `quadrant`                                                                                                                              | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `lineDash`   |
-| `point`, `centroid`, `crossing`                                                                                                                                      | `fill`, `stroke`, `lineWidth`, `size`                      |
-| `highlight`, `maxX`, `minX`, `maxY`, `minY`, `first`, `last`, `peak`, `valley`, `topN`, `bottomN`, `rangeInside`, `rangeOutside`, `outlier`, `group`, `contribution` | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `dimOpacity` |
-| `thresholdHighlight`                                                                                                                                                 | `fill`, `stroke`, `lineWidth`                              |
-
-Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
-
-Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
-13:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"Reference"]}],["$","$L41",null,{"text":"$42","label":"Copy Markdown"}]]}],[],"$L43","$L44"]}],"$L45","$L46","$L47","$L48"]}],"$L49"]
-4a:I[22243,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"default"]
+10:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L2c",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L38",null,{"searchable":[{"slug":"introduction","text":"$39"},{"slug":"agent-skill","text":"$3a"},{"slug":"quickstart","text":"$3b"},{"slug":"syntax","text":"$3c"},{"slug":"charts","text":"$3d"},{"slug":"annotations","text":"$3e"},{"slug":"streaming","text":"$3f"},{"slug":"themes","text":"$40"},{"slug":"styles","text":"$41"},{"slug":"integrations/frameworks","text":"$42"},{"slug":"integrations/markdown","text":"$43"},{"slug":"integrations/shadcn","text":"$44"},{"slug":"integrations/ecosystem","text":"$45"},{"slug":"reference/theme-spec","text":"$46"},{"slug":"reference/annotation-options","text":"$47"},{"slug":"reference/api","text":"$48"}]}]]}],"$L49"]}]
+52:I[22243,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"default"]
 53:I[40042,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"DocsToc"]
-40:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L4a",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2c",null,{"ref":"$undefined","icon":"$13:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L2f",null,{"searchable":"$10:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L2c",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L2c",null,{"ref":"$undefined","icon":"$40:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-43:["$","h1",null,{"className":"site-page-title","children":"Annotation configuration"}]
-44:["$","p",null,{"className":"docs-description text-pretty","children":"Shared label rules and style fields for each annotation type."}]
-45:["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":[["$","code",null,{"children":"label"}]," and ",["$","code",null,{"children":"style"}]," are shared options at the top level of each annotation. The TypeScript contract is ",["$","code",null,{"children":"AnnotationOptions<TStyle>"}],"; ",["$","code",null,{"children":"AnnotationStyle<'topN'>"}],", for example, selects the style fields supported by ",["$","code",null,{"children":"topN"}],"."]}],"\n","$L4b","\n",["$","p",null,{"children":["The options remain flat: ",["$","code",null,{"children":"label"}]," contains the text and ",["$","code",null,{"children":"style"}]," controls appearance. Reuse an object across annotations that support its fields. Each annotation type retains its own field checks; a reference line does not accept ",["$","code",null,{"children":"dimOpacity"}],", for example."]}],"\n",["$","h2",null,{"id":"label","children":"Label"}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Value"}],["$","th",null,{"children":"Result"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"Omitted"}],["$","td",null,{"children":["Analysis annotations generate their default text. Drawing primitives have no generated label; ",["$","code",null,{"children":"text"}]," requires ",["$","code",null,{"children":"label"}],"."]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"A string"}],["$","td",null,{"children":"Replace the generated text with the complete string."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"\"\""}]}],["$","td",null,{"children":"Hide the annotation label."}]]}]]}]]}]}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"label"}]," is always a string, not a style object or a template. Placeholders such as ",["$","code",null,{"children":"{rank}"}]," and ",["$","code",null,{"children":"{value}"}]," are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. ",["$","code",null,{"children":"group"}]," uses one shared explanation for a custom label; ",["$","code",null,{"children":"contribution"}]," uses one combined explanation. ",["$","code",null,{"children":"quadrant.labels"}]," names the four regions separately, while ",["$","code",null,{"children":"label: \"\""}]," hides all quadrant text."]}],"\n",["$","h2",null,{"id":"annotation-style","children":"Annotation style"}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"AnnotationStyle<Type>"}]," derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting ",["$","code",null,{"children":"Type"}]," produces the union of the style contracts."]}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Field"}],["$","th",null,{"children":"Type"}],["$","th",null,{"children":"Meaning"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"labelFill"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Label text color. Defaults to the annotation theme."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"labelFontSize"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Label font size in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"stroke"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Line, outline, or leader color where supported."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"lineWidth"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Stroke width in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"lineDash"}]}],["$","td",null,{"children":["$","code",null,{"children":"number[]"}]}],["$","td",null,{"children":"Alternating dash and gap lengths in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"fill"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Region, marker, or selected-geometry color where supported."}]]}],"$L4c","$L4d","$L4e"]}]]}]}],"\n","$L4f","\n","$L50","\n","$L51","\n","$L52"]}]
-46:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
-47:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","$L4a",null,{"href":"/docs/reference/theme-spec","children":[["$","span",null,{"children":"← Previous"}],["$","strong",null,{"children":"Theme configuration"}]]}],["$","$L4a",null,{"href":"/docs/reference/api","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"GPTVis API"}]]}]]}]
-48:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
-49:["$","$L53","reference/annotation-options",{}]
+2f:["$","h1",null,{"className":"site-page-title","children":"Annotation configuration"}]
+30:["$","p",null,{"className":"docs-description text-pretty","children":"Shared label rules and style fields for each annotation type."}]
+31:["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":[["$","code",null,{"children":"label"}]," and ",["$","code",null,{"children":"style"}]," are shared options at the top level of each annotation. The TypeScript contract is ",["$","code",null,{"children":"AnnotationOptions<TStyle>"}],"; ",["$","code",null,{"children":"AnnotationStyle<'topN'>"}],", for example, selects the style fields supported by ",["$","code",null,{"children":"topN"}],"."]}],"\n","$L4a","\n",["$","p",null,{"children":["The options remain flat: ",["$","code",null,{"children":"label"}]," contains the text and ",["$","code",null,{"children":"style"}]," controls appearance. Reuse an object across annotations that support its fields. Each annotation type retains its own field checks; a reference line does not accept ",["$","code",null,{"children":"dimOpacity"}],", for example."]}],"\n",["$","h2",null,{"id":"label","children":"Label"}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Value"}],["$","th",null,{"children":"Result"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"Omitted"}],["$","td",null,{"children":["Analysis annotations generate their default text. Drawing primitives have no generated label; ",["$","code",null,{"children":"text"}]," requires ",["$","code",null,{"children":"label"}],"."]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"A string"}],["$","td",null,{"children":"Replace the generated text with the complete string."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"\"\""}]}],["$","td",null,{"children":"Hide the annotation label."}]]}]]}]]}]}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"label"}]," is always a string, not a style object or a template. Placeholders such as ",["$","code",null,{"children":"{rank}"}]," and ",["$","code",null,{"children":"{value}"}]," are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. ",["$","code",null,{"children":"group"}]," uses one shared explanation for a custom label; ",["$","code",null,{"children":"contribution"}]," uses one combined explanation. ",["$","code",null,{"children":"quadrant.labels"}]," names the four regions separately, while ",["$","code",null,{"children":"label: \"\""}]," hides all quadrant text."]}],"\n",["$","h2",null,{"id":"annotation-style","children":"Annotation style"}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"AnnotationStyle<Type>"}]," derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting ",["$","code",null,{"children":"Type"}]," produces the union of the style contracts."]}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Field"}],["$","th",null,{"children":"Type"}],["$","th",null,{"children":"Meaning"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"labelFill"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Label text color. Defaults to the annotation theme."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"labelFontSize"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Label font size in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"stroke"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Line, outline, or leader color where supported."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"lineWidth"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Stroke width in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"lineDash"}]}],["$","td",null,{"children":["$","code",null,{"children":"number[]"}]}],["$","td",null,{"children":"Alternating dash and gap lengths in pixels."}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"fill"}]}],["$","td",null,{"children":["$","code",null,{"children":"string"}]}],["$","td",null,{"children":"Region, marker, or selected-geometry color where supported."}]]}],"$L4b","$L4c","$L4d"]}]]}]}],"\n","$L4e","\n","$L4f","\n","$L50","\n","$L51"]}]
+32:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["Report a documentation issue ↗"," "]}]}]
+33:["$","nav",null,{"className":"docs-pagination","aria-label":"Chapter navigation","children":[["$","$L52",null,{"href":"/docs/reference/theme-spec","children":[["$","span",null,{"children":"← Previous"}],["$","strong",null,{"children":"Theme configuration"}]]}],["$","$L52",null,{"href":"/docs/reference/api","children":[["$","span",null,{"children":"Next →"}],["$","strong",null,{"children":"GPTVis API"}]]}]]}]
+34:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · An AntV project · MIT licensed"}]
+35:["$","$L53","reference/annotation-options",{}]
+49:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L52",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2c",null,{"ref":"$undefined","icon":"$13:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L38",null,{"searchable":"$10:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L2c",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L2c",null,{"ref":"$undefined","icon":"$49:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 54:I[40126,["9185","$1f","1600","$20","7056","$21","4428","$22","422","$6","8409","$23","3765","$24","5661","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","3259","$2b"],"CopyButton"]
-4c:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"fillOpacity"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Fill opacity from 0 to 1."}]]}]
-4d:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"dimOpacity"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Opacity multiplier for unselected chart geometry; defaults to 0.16."}]]}]
-4e:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"size"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Marker size in pixels: circle radius; other shapes scale proportionally."}]]}]
-4f:["$","p",null,{"children":["Color fields accept CSS color strings. Every type accepts ",["$","code",null,{"children":"labelFill"}]," and ",["$","code",null,{"children":"labelFontSize"}],". Additional fields depend on the annotation:"]}]
-50:["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Annotation types"}],["$","th",null,{"children":"Additional style fields"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"text"}]}],["$","td",null,{"children":"None"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"path"}],", ",["$","code",null,{"children":"connector"}],", ",["$","code",null,{"children":"mean"}],", ",["$","code",null,{"children":"median"}],", ",["$","code",null,{"children":"quantile"}],", ",["$","code",null,{"children":"thresholdX"}],", ",["$","code",null,{"children":"thresholdY"}],", ",["$","code",null,{"children":"target"}],", ",["$","code",null,{"children":"event"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"lineDash"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"range"}],", ",["$","code",null,{"children":"rangeX"}],", ",["$","code",null,{"children":"rangeY"}],", ",["$","code",null,{"children":"quadrant"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"fillOpacity"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"lineDash"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"point"}],", ",["$","code",null,{"children":"centroid"}],", ",["$","code",null,{"children":"crossing"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"size"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"highlight"}],", ",["$","code",null,{"children":"maxX"}],", ",["$","code",null,{"children":"minX"}],", ",["$","code",null,{"children":"maxY"}],", ",["$","code",null,{"children":"minY"}],", ",["$","code",null,{"children":"first"}],", ",["$","code",null,{"children":"last"}],", ",["$","code",null,{"children":"peak"}],", ",["$","code",null,{"children":"valley"}],", ",["$","code",null,{"children":"topN"}],", ",["$","code",null,{"children":"bottomN"}],", ",["$","code",null,{"children":"rangeInside"}],", ",["$","code",null,{"children":"rangeOutside"}],", ",["$","code",null,{"children":"outlier"}],", ",["$","code",null,{"children":"group"}],", ",["$","code",null,{"children":"contribution"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"fillOpacity"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"dimOpacity"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"thresholdHighlight"}]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}]]}]]}]]}]]}]}]
-51:["$","p",null,{"children":"Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default."}]
-52:["$","p",null,{"children":["Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use ",["$","code",null,{"children":"style.stroke"}]," and ",["$","code",null,{"children":"style.dimOpacity"}]," to override these defaults. Data label outlines are independent of annotation shape strokes. Use ",["$","$L4a",null,{"href":"/docs/themes","children":"themes"}]," for shared chart appearance, and ",["$","$L4a",null,{"href":"/examples/annotations","children":"annotation examples"}]," to inspect individual results."]}]
-4b:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L54",null,{"text":"import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';\n\nconst emphasis: AnnotationStyle<'topN'> = {\n  labelFill: '#176b68',\n  labelFontSize: 12,\n  dimOpacity: 0.16,\n};\n\nconst options: AnnotationOptions<AnnotationStyle<'topN'>> = {\n  label: 'Key result',\n  style: emphasis,\n};\n\nconst annotations: Annotation<{ category: string; value: number }>[] = [\n  { type: 'topN', n: 2, ...options },\n  { type: 'bottomN', n: 1, style: emphasis },\n];","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"type"}],["$","span","3",{"style":{"color":"#24292E"},"children":" { Annotation, AnnotationOptions, AnnotationStyle } "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","7",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"emphasis"}],["$","span","3",{"style":{"color":"#D73A49"},"children":":"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"AnnotationStyle"}],["$","span","6",{"style":{"color":"#24292E"},"children":"<"}],["$","span","7",{"style":{"color":"#032F62"},"children":"'topN'"}],["$","span","8",{"style":{"color":"#24292E"},"children":"> "}],["$","span","9",{"style":{"color":"#D73A49"},"children":"="}],["$","span","10",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  labelFill: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'#176b68'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  labelFontSize: "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"12"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  dimOpacity: "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"0.16"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"};"}]],"\n"]}],["$","span","7",{"children":[[],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"options"}],["$","span","3",{"style":{"color":"#D73A49"},"children":":"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"AnnotationOptions"}],["$","span","6",{"style":{"color":"#24292E"},"children":"<"}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"AnnotationStyle"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#032F62"},"children":"'topN'"}],["$","span","10",{"style":{"color":"#24292E"},"children":">> "}],["$","span","11",{"style":{"color":"#D73A49"},"children":"="}],["$","span","12",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}],["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  label: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Key result'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  style: emphasis,"}]],"\n"]}],["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"};"}]],"\n"]}],["$","span","12",{"children":[[],"\n"]}],["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"annotations"}],"$L55","$L56","$L57","$L58","$L59","$L5a","$L5b","$L5c","$L5d","$L5e","$L5f","$L60","$L61","$L62","$L63","$L64"],"\n"]}],"$L65","$L66","$L67"]}]}]}]]}]
+4b:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"fillOpacity"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Fill opacity from 0 to 1."}]]}]
+4c:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"dimOpacity"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Opacity multiplier for unselected chart geometry; defaults to 0.16."}]]}]
+4d:["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"size"}]}],["$","td",null,{"children":["$","code",null,{"children":"number"}]}],["$","td",null,{"children":"Marker size in pixels: circle radius; other shapes scale proportionally."}]]}]
+4e:["$","p",null,{"children":["Color fields accept CSS color strings. Every type accepts ",["$","code",null,{"children":"labelFill"}]," and ",["$","code",null,{"children":"labelFontSize"}],". Additional fields depend on the annotation:"]}]
+4f:["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"Annotation types"}],["$","th",null,{"children":"Additional style fields"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"text"}]}],["$","td",null,{"children":"None"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"path"}],", ",["$","code",null,{"children":"connector"}],", ",["$","code",null,{"children":"mean"}],", ",["$","code",null,{"children":"median"}],", ",["$","code",null,{"children":"quantile"}],", ",["$","code",null,{"children":"thresholdX"}],", ",["$","code",null,{"children":"thresholdY"}],", ",["$","code",null,{"children":"target"}],", ",["$","code",null,{"children":"event"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"lineDash"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"range"}],", ",["$","code",null,{"children":"rangeX"}],", ",["$","code",null,{"children":"rangeY"}],", ",["$","code",null,{"children":"quadrant"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"fillOpacity"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"lineDash"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"point"}],", ",["$","code",null,{"children":"centroid"}],", ",["$","code",null,{"children":"crossing"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"size"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":[["$","code",null,{"children":"highlight"}],", ",["$","code",null,{"children":"maxX"}],", ",["$","code",null,{"children":"minX"}],", ",["$","code",null,{"children":"maxY"}],", ",["$","code",null,{"children":"minY"}],", ",["$","code",null,{"children":"first"}],", ",["$","code",null,{"children":"last"}],", ",["$","code",null,{"children":"peak"}],", ",["$","code",null,{"children":"valley"}],", ",["$","code",null,{"children":"topN"}],", ",["$","code",null,{"children":"bottomN"}],", ",["$","code",null,{"children":"rangeInside"}],", ",["$","code",null,{"children":"rangeOutside"}],", ",["$","code",null,{"children":"outlier"}],", ",["$","code",null,{"children":"group"}],", ",["$","code",null,{"children":"contribution"}]]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"fillOpacity"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}],", ",["$","code",null,{"children":"dimOpacity"}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","code",null,{"children":"thresholdHighlight"}]}],["$","td",null,{"children":[["$","code",null,{"children":"fill"}],", ",["$","code",null,{"children":"stroke"}],", ",["$","code",null,{"children":"lineWidth"}]]}]]}]]}]]}]}]
+50:["$","p",null,{"children":"Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default."}]
+51:["$","p",null,{"children":["Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use ",["$","code",null,{"children":"style.stroke"}]," and ",["$","code",null,{"children":"style.dimOpacity"}]," to override these defaults. Data label outlines are independent of annotation shape strokes. Use ",["$","$L52",null,{"href":"/docs/themes","children":"themes"}]," for shared chart appearance, and ",["$","$L52",null,{"href":"/examples/annotations","children":"annotation examples"}]," to inspect individual results."]}]
+4a:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L54",null,{"text":"import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';\n\nconst emphasis: AnnotationStyle<'topN'> = {\n  labelFill: '#176b68',\n  labelFontSize: 12,\n  dimOpacity: 0.16,\n};\n\nconst options: AnnotationOptions<AnnotationStyle<'topN'>> = {\n  label: 'Key result',\n  style: emphasis,\n};\n\nconst annotations: Annotation<{ category: string; value: number }>[] = [\n  { type: 'topN', n: 2, ...options },\n  { type: 'bottomN', n: 1, style: emphasis },\n];","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"type"}],["$","span","3",{"style":{"color":"#24292E"},"children":" { Annotation, AnnotationOptions, AnnotationStyle } "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","7",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"emphasis"}],["$","span","3",{"style":{"color":"#D73A49"},"children":":"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"AnnotationStyle"}],["$","span","6",{"style":{"color":"#24292E"},"children":"<"}],["$","span","7",{"style":{"color":"#032F62"},"children":"'topN'"}],["$","span","8",{"style":{"color":"#24292E"},"children":"> "}],["$","span","9",{"style":{"color":"#D73A49"},"children":"="}],["$","span","10",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  labelFill: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'#176b68'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  labelFontSize: "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"12"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  dimOpacity: "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"0.16"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"};"}]],"\n"]}],["$","span","7",{"children":[[],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"options"}],["$","span","3",{"style":{"color":"#D73A49"},"children":":"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"AnnotationOptions"}],["$","span","6",{"style":{"color":"#24292E"},"children":"<"}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"AnnotationStyle"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#032F62"},"children":"'topN'"}],["$","span","10",{"style":{"color":"#24292E"},"children":">> "}],["$","span","11",{"style":{"color":"#D73A49"},"children":"="}],["$","span","12",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}],["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  label: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Key result'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  style: emphasis,"}]],"\n"]}],["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"};"}]],"\n"]}],["$","span","12",{"children":[[],"\n"]}],["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"annotations"}],"$L55","$L56","$L57","$L58","$L59","$L5a","$L5b","$L5c","$L5d","$L5e","$L5f","$L60","$L61","$L62","$L63","$L64"],"\n"]}],"$L65","$L66","$L67"]}]}]}]]}]
 55:["$","span","3",{"style":{"color":"#D73A49"},"children":":"}]
 56:["$","span","4",{"style":{"color":"#24292E"},"children":" "}]
 57:["$","span","5",{"style":{"color":"#6F42C1"},"children":"Annotation"}]
