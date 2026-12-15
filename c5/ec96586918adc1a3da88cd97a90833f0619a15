@@ -1,0 +1,32 @@
+__tests__/annotation/components/event.test.ts
+  s_0c453611c316d3::t_f49383050b3778 26,68,70,88-89
+__tests__/annotation/runtime/g2.test.ts
+  s_0c453611c316d3::t_f49383050b3778 1983-1985,1989-1991,1993,2039
+site/content/docs/annotations.mdx
+  s_0c453611c316d3::t_f49383050b3778 179
+site/content/docs/zh/annotations.mdx
+  s_0c453611c316d3::t_f49383050b3778 179
+skills/chart-visualization/references/annotations.md
+  s_0c453611c316d3::t_f49383050b3778 231
+src/annotation/components/event.ts
+  s_0c453611c316d3::t_f49383050b3778 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c5ec96586918adc1a3da88cd97a90833f0619a15",
+  "prompts": {},
+  "sessions": {
+    "s_0c453611c316d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2777c-667f-7e03-91f8-2073903c210b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f49383050b3778": 13
+  }
+}
