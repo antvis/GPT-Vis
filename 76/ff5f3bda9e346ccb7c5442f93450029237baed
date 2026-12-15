@@ -1,0 +1,39 @@
+site/app/examples/examplesData/palmer-penguins.ts
+  s_0c453611c316d3::t_98caa4a1494f0d 1-133
+site/app/examples/examplesData/scatter-chart.ts
+  s_0c453611c316d3::t_98caa4a1494f0d 1-2,717-718,721-726,728
+site/content/docs/zh/annotations.mdx
+  s_0c453611c316d3::t_0d124150878d2e 175-176
+site/content/docs/charts.mdx
+  s_0c453611c316d3::t_0d124150878d2e 15-16
+site/app/examples/examplesData/annotations.ts
+  s_0c453611c316d3::t_0d124150878d2e 429-430
+site/messages/zh.json
+  s_0c453611c316d3::t_0d124150878d2e 1784-1787,1796-1803
+site/app/examples/examplesData/annotationGuides.ts
+  s_0c453611c316d3::t_0d124150878d2e 632-633
+site/content/docs/annotations.mdx
+  s_0c453611c316d3::t_0d124150878d2e 175-176
+site/content/docs/zh/charts.mdx
+  s_0c453611c316d3::t_0d124150878d2e 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "76ff5f3bda9e346ccb7c5442f93450029237baed",
+  "prompts": {},
+  "sessions": {
+    "s_0c453611c316d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2777c-667f-7e03-91f8-2073903c210b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d124150878d2e": 5,
+    "t_98caa4a1494f0d": 5
+  }
+}
