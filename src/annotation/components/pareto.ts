@@ -138,7 +138,7 @@ function accumulate(shares: unknown[], threshold: number) {
   cumulative.fill(1, lastPositive);
   const cutoff =
     threshold === 1
-      ? lastPositive
+      ? cumulative.findIndex((value) => value === 1)
       : cumulative.findIndex(
           (value) => value >= threshold || (value > 0 && threshold - value <= SHARE_EPSILON),
         );

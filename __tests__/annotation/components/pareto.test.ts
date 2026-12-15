@@ -84,11 +84,24 @@ describe('column Pareto annotation', () => {
     expect(children.at(-1).data).toEqual([{ value: threshold }]);
   });
 
-  it('marks the first actual 100% observation on a plateau', () => {
-    const data = rows.map((row, index) => ({ ...row, value: [0.55, 0.45, 0][index] }));
+  it.each([0, 1e-20])(
+    'marks the first point to reach 100 percent with a tail share of %s',
+    (tail) => {
+      const data = rows.map((row, index) => ({ ...row, value: [0.6, 0.4, tail][index] }));
+      const { children } = render(data, 1);
+      expect(children[1].data.map(({ share }: { share: number }) => share)).toEqual([0.6, 1, 1]);
+      expect(children[3].data).toEqual([{ category: '10', value: 1 }]);
+      expect(children[0].style.opacity(data[2])).toBeLessThan(1);
+    },
+  );
+
+  it('does not count a cumulative share just below 1 as reaching 100 percent', () => {
+    const data = [
+      { category: 'A', value: 1 - 5e-13 },
+      { category: 'B', value: 5e-13 },
+    ];
     const { children } = render(data, 1);
-    expect(children[1].data.map(({ share }: { share: number }) => share)).toEqual([0.55, 1, 1]);
-    expect(children[3].data).toEqual([{ category: '10', value: 1 }]);
+    expect(children[3].data).toEqual([{ category: 'B', value: 1 }]);
   });
 
   it('tolerates floating-point noise when testing the total and an inclusive cutoff', () => {
