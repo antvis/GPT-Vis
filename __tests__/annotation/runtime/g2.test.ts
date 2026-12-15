@@ -99,18 +99,20 @@ function setup(
       { innerWidth: width },
     );
     channels.length = 0;
-    return marks().map((mark) => {
-      const value = { size: mark.data.map(() => mark.encode.size) };
-      channels.push(value);
-      return (mark.type(mark) as SingleMark)(
-        mark.data.map((_: Row, i: number) => i),
-        { x: normalized, y: normalized } as unknown as Parameters<SingleMark>[1],
-        value,
-        coordinate,
-      )[1].map((points) =>
-        points.map((point) => point.map((v) => Math.round(v * 1e8) / 1e8) as Point),
-      );
-    });
+    return marks()
+      .filter((mark) => typeof mark.type === 'function')
+      .map((mark) => {
+        const value = { size: mark.data.map(() => mark.encode.size) };
+        channels.push(value);
+        return (mark.type(mark) as SingleMark)(
+          mark.data.map((_: Row, i: number) => i),
+          { x: normalized, y: normalized } as unknown as Parameters<SingleMark>[1],
+          value,
+          coordinate,
+        )[1].map((points) =>
+          points.map((point) => point.map((v) => Math.round(v * 1e8) / 1e8) as Point),
+        );
+      });
   };
   return {
     chart,
@@ -146,6 +148,49 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
+  it('clears only the Pareto marker and its guide when its native line is filtered', () => {
+    const data = [
+      { x: 'A', y: 0.4 },
+      { x: 'B', y: 0.6 },
+    ];
+    const { chart, draw } = setup(data, { band: true });
+    chart.options({ type: 'interval', data, encode: { x: 'x', y: 'y' }, legend: false });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'column',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data, interval: true },
+      annotations: [
+        { type: 'pareto', threshold: 0.75 },
+        { type: 'point', data: { x: 'A', y: 0.4 } },
+      ],
+    });
+    const line = (chart.options() as Options).children[1];
+    const toggle = (enabled: boolean) => {
+      line.children(enabled ? [{}] : []);
+      return draw();
+    };
+    const [guide, marker, threshold, unrelated] = toggle(true);
+    expect(guide).toEqual([
+      [
+        [70, 90],
+        [70, 100],
+      ],
+    ]);
+    expect(center(marker[0])).toEqual([70, 90]);
+    expect(threshold).toEqual([
+      [
+        [0, 92.5],
+        [100, 92.5],
+      ],
+    ]);
+    expect(center(unrelated[0])).toEqual([20, 96]);
+    expect(toggle(false)).toEqual([[], [], threshold, unrelated]);
+    expect(toggle(true)).toEqual([guide, marker, threshold, unrelated]);
+    expect(draw([])).toEqual([guide, marker, threshold, unrelated]);
+  });
+
   it.each(['scatter', 'bar'] as const)(
     'projects %s markers to the displayed axes without zero-length guides',
     (chartType) => {

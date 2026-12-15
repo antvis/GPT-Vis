@@ -68,3 +68,5 @@
 每个 `series[].data.length` 必须等于 `categories.length`。适合不同量纲，不用于仅仅颜色不同的同量纲系列。
 
 `style.startAtZero` 仅用于上述支持它的图表的单图配置，控制数值轴是否从零开始；不属于 ThemeSpec 的视觉样式字段。
+
+帕累托使用 `column` 的 [`pareto` 标注](annotations.md#帕累托)，不用 `dual-axes`。

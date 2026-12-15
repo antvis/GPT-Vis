@@ -30,7 +30,7 @@ export const annotationGroups = [
     headline: ['See what leads.', 'Know its share.'],
     preview: 'topN',
     chart: 'column',
-    types: ['topN', 'bottomN', 'group', 'contribution'],
+    types: ['topN', 'bottomN', 'group', 'contribution', 'pareto'],
   },
   {
     id: 'statistics',
@@ -186,6 +186,12 @@ export const annotationsData = {
       options: {},
     },
     {
+      type: 'pareto',
+      description: 'Show the cumulative share and the first rank that reaches a cutoff.',
+      charts: ['column'],
+      options: { threshold: 0.8, name: 'Cumulative share' },
+    },
+    {
       type: 'mean',
       description: 'Compute an arithmetic mean and draw a dashed axis reference.',
       charts: cartesian,
@@ -283,6 +289,7 @@ const previewCharts = {
   bottomN: 'table',
   group: 'column',
   contribution: 'pie',
+  pareto: 'column',
   mean: 'column',
   median: 'bar',
   quantile: 'line',
@@ -390,6 +397,7 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   outlier: [{ variant: 'factor', title: 'Wider IQR fences', options: { factor: 3 } }],
   group: [{ variant: 'stacked', title: 'Highlight a stacked series' }],
   contribution: [{ variant: 'single', title: 'Contribution of one observation' }],
+  pareto: [],
   mean: [
     {
       variant: 'x-axis',
@@ -572,6 +580,14 @@ export function annotationExample(
     annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(data.length - 1) }];
   if (example.type === 'contribution' && variant === 'single')
     annotation.data = { [xField]: xValue(3) };
+  if (example.type === 'pareto') {
+    data = [0.35, 0.24, 0.16, 0.09, 0.07, 0.05, 0.04].map((value, index) => ({
+      category: String(index + 1),
+      value,
+    }));
+    options.axisXTitle = 'Cause rank';
+    options.axisYTitle = 'Share of returns';
+  }
   if (example.type === 'thresholdX') annotation.threshold = xValue(3);
   if (example.type === 'rangeX') annotation.range = [xValue(1), xValue(4)];
   if (example.type === 'rangeX' && variant === 'wide') annotation.range = [xValue(0), xValue(6)];

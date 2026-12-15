@@ -18,6 +18,7 @@ import {
   minX,
   minY,
   outlier,
+  pareto,
   path,
   peak,
   point,
@@ -90,7 +91,7 @@ type SupportedAnnotationType<C extends ChartType> = {
 
 /** Expansion reads source data and defaults; only deferred drawing can change a scene. */
 interface AnnotationSources<T extends object> {
-  g2: Pick<G2AnnotationContext<T>, 'mapping' | 'defaults' | 'chartType'> &
+  g2: Pick<G2AnnotationContext<T>, 'mapping' | 'defaults' | 'chartType' | 'locale'> &
     Partial<Pick<G2AnnotationContext<T>, 'sourceMarks' | 'isVisible'>>;
   g6: Pick<G6AnnotationContext<T>, 'chartType' | 'data'>;
   table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults'>;
@@ -152,6 +153,7 @@ const drawingComponents = {
   text,
   highlight,
   thresholdHighlight,
+  pareto,
 };
 
 const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
@@ -213,6 +215,7 @@ const components = {
     component: contribution,
     charts: [...cartesianCharts, 'pie', 'heatmap', 'table'],
   },
+  pareto: { component: pareto, charts: ['column'] },
 } as const satisfies {
   [K in AnnotationType]: {
     component: AnnotationComponent<K>;
