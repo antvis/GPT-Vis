@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.5.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","integrations","ecosystem"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jzXNpHBtuWe4BgEHCEyKQ"}
+0:{"P":null,"c":["","zh","docs","integrations","ecosystem"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"NbT6cDT4h9EGDKNHqXAOx"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -48,12 +48,67 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 2c:"static/chunks/1964-429fb8bcf35c3ca8.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-05d467dda7280b95.js"
 2e:I[90209,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
-2f:"static/chunks/6643-85ac7d88358fdb23.js"
-30:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
-31:I[86699,["422","$6","2243","$8","6643","$2f","7858","$30"],"DocsNavigation"]
-42:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
-44:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
-32:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
+2f:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
+31:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
+44:"static/chunks/6643-85ac7d88358fdb23.js"
+45:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
+46:I[86699,["422","$6","2243","$8","6643","$44","7858","$45"],"DocsNavigation"]
+30:Tcbb,# MCP 与生态
+
+连接图表工具，了解相关生态包。
+
+## AVA
+
+[AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
+
+分析和渲染可以保留在同一个应用中。已有 AVA 和 GPT-Vis 实例时：
+
+```typescript
+const result = await ava.analyze('Which region brings in the most revenue?');
+const visualization = await ava.visualize(result);
+
+if (visualization) {
+  chart.render(visualization.config);
+}
+```
+
+能够生成可视化时，AVA 的 `visualize()` 返回图表类型、GPT-Vis 配置和独立 HTML。可以在自己的界面中渲染配置、保存后续使用，或通过 GPT-Vis 实例应用自己的主题。
+
+- 在 [AVA 分析界面](https://ava.antv.vision/ai/)中使用自己的数据和模型配置。
+- [AVA 可视化指南](https://ava.antv.vision/documentation/visualization/overview/)介绍 `visualize()`、`recommend()` 和 `viz()`。
+- [查看首页示例](/zh/#analysis)：切换排名、趋势和分组比较，查看源数据或复制图表 JSON。这些示例使用固定数据和预设结论。
+
+### 分析表达能力
+
+GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。[查看交互示例](/zh/examples/annotations)。误差线、分面和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。
+
+## MCP
+
+[AntV 图表 MCP 服务](https://github.com/antvis/mcp-server-chart)向兼容的 MCP 客户端提供图表工具。安装方式与工具列表请以该项目为准，其版本和能力独立于 GPT-Vis 浏览器 SDK 维护。
+
+## Markdown 生态
+
+以下包将 GPT-Vis 接入 Markdown 渲染器。使用前请检查各包的当前版本与支持的 API。
+
+| 包                                                                                                | 生态             | 说明                                       |
+| ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------ |
+| [rehype-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/rehype)           | Unified / rehype | 适用于 react-markdown、MDX 等 Unified 生态 |
+| [markdown-it-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/markdown-it) | markdown-it      | 适用于 VitePress、VuePress 等              |
+| [marked-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/marked)           | Marked           | 适用于 Hexo、GitBook 等                    |
+
+有插件或集成方案？[欢迎分享 →](https://github.com/antvis/GPT-Vis/issues)
+
+## 框架与组件
+
+- [React 和 Vue 生命周期示例](/zh/docs/integrations/frameworks)。
+- 将 [shadcn/ui 组件](/zh/docs/integrations/shadcn)复制到应用中。
+- [自定义 Markdown 渲染](/zh/docs/integrations/markdown)。
+
+## 旧版文档
+
+基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
+14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"集成"]}],["$","$L2f",null,{"text":"$30","label":"复制 Markdown"}]]}],[["$","span","ecosystem",{"id":"ecosystem"}]],["$","h1",null,{"className":"site-page-title","children":"MCP 与生态"}],["$","p",null,{"className":"docs-description text-pretty","children":"连接图表工具，了解相关生态包。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","h2",null,{"id":"ava","children":"AVA"}],"\n",["$","p",null,{"children":[["$","$L31",null,{"href":"https://ava.antv.vision/","children":"AVA"}]," 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。"]}],"\n",["$","p",null,{"children":"分析和渲染可以保留在同一个应用中。已有 AVA 和 GPT-Vis 实例时："}],"\n","$L32","\n",["$","p",null,{"children":["能够生成可视化时，AVA 的 ",["$","code",null,{"children":"visualize()"}]," 返回图表类型、GPT-Vis 配置和独立 HTML。可以在自己的界面中渲染配置、保存后续使用，或通过 GPT-Vis 实例应用自己的主题。"]}],"\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f"]}],"$L40","$L41","$L42"]}],"$L43"]
+47:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
 
@@ -78,7 +133,7 @@ GPT-Vis 支持 [JSON 和 Syntax](/zh/docs/syntax)。处理流式响应时，随�
 <h2 id="next-steps">下一步</h2>
 
 [安装 Agent Skill](/zh/docs/agent-skill)、[通过 SDK 开始](/zh/docs/quickstart)，或浏览[全部图表类型](/zh/docs/charts)。
-33:T1eaf,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+48:T1eaf,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
 
@@ -156,7 +211,7 @@ Use a shared theme configuration for the chart and table. Create report.html tha
 <h2 id="ask-for-an-analysis-annotation">生成分析标注</h2>
 
 Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
-34:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
+49:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="install">安装</h2>
 
@@ -251,7 +306,7 @@ chart.render({ type: 'table', data });
 组件卸载或不再需要图表时，调用 `chart.destroy()`。框架生命周期示例参见 [React 和 Vue](/zh/docs/integrations/frameworks)。
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
-35:Te2b,import { ChartPreview } from '@/app/components/ChartPreview';
+4a:Te2b,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
 
@@ -378,7 +433,7 @@ annotations
   - type thresholdY
     threshold 40
 ```
-36:T1844,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+4b:T1844,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 官网预览使用当前源码。npm 和 CDN 的 `1.5.0` 不包含热力图，也不支持用 `scatter.data[].size` 设置气泡面积。请使用包含这些功能的发布版本，或从源码构建。
 
@@ -438,7 +493,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-37:T6e28,GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+4c:T6e28,GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -774,7 +829,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 <h2 id="annotation-styles">标注样式</h2>
 
 共享的 `label` 规则、`AnnotationStyle<Type>` 字段定义、各类型支持范围和 TypeScript 复用示例统一见[标注配置参考](/docs/reference/annotation-options)。报告整体外观使用[主题](/docs/themes)。
-38:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
+4d:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。
 
@@ -812,7 +867,7 @@ function onToken(token: string) {
 输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。
 
 主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。
-39:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+4e:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 一份报告可以包含折线图、关系图、表格和文字摘要。通过 `theme` 传入可复用的 JSON 对象，统一颜色、字体和视觉细节。自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。
 
@@ -957,7 +1012,7 @@ data
 <h2 id="next-steps">下一步</h2>
 
 受支持的字段请看[主题配置参考](/zh/docs/reference/theme-spec)，单张图表的覆盖方式请看[图表样式](/zh/docs/styles)。主题控制外观，数据、布局和图表行为仍由图表配置控制。
-3a:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
+4f:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
 
 使用 `theme` 统一整份报告的外观。如果某张图表需要不同的配色或图形样式，在渲染配置中设置 `style`。
 
@@ -1028,7 +1083,7 @@ style
 <h2 id="keep-node-category-colors">保留节点分类配色</h2>
 
 固定的 `style.node.fill` 优先于调色板，主题 `charts` 中的覆盖配置也是如此。如果希望关系图中的节点保持不同的分类颜色，请移除固定填充色；仍可统一设置描边、圆角和标签。
-3b:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+50:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
 
 <h2 id="react">React</h2>
 
@@ -1106,7 +1161,7 @@ onBeforeUnmount(() => chart?.destroy());
 容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
 
 需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
-3c:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
+51:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
 
 <h2 id="author-a-visualization-fence">编写图表代码块</h2>
 
@@ -1186,7 +1241,7 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 每个图表实例创建时传入统一主题。处理流式 Markdown 时，尽量保留实例，使用累积 Syntax 更新；反复替换整个 HTML 会导致图表重复创建。
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
-3d:T1119,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
+52:T1119,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
 
 <h2 id="base-component">基础组件</h2>
 
@@ -1343,7 +1398,7 @@ export default function MyChart() {
 - `organization-chart` — 组织层级
 
 - `indented-tree` — 缩进层级
-3e:Td1e,<h2 id="ava">AVA</h2>
+53:Td1e,<h2 id="ava">AVA</h2>
 
 [AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
 
@@ -1393,7 +1448,7 @@ GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考
 <h2 id="previous-major-version">旧版文档</h2>
 
 基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-3f:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
+54:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
 
 <h2 id="shape">配置结构</h2>
 
@@ -1461,7 +1516,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-40:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+55:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1526,80 +1581,25 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
 Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
-11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L31",null,{"searchable":[{"slug":"introduction","text":"$32"},{"slug":"agent-skill","text":"$33"},{"slug":"quickstart","text":"$34"},{"slug":"syntax","text":"$35"},{"slug":"charts","text":"$36"},{"slug":"annotations","text":"$37"},{"slug":"streaming","text":"$38"},{"slug":"themes","text":"$39"},{"slug":"styles","text":"$3a"},{"slug":"integrations/frameworks","text":"$3b"},{"slug":"integrations/markdown","text":"$3c"},{"slug":"integrations/shadcn","text":"$3d"},{"slug":"integrations/ecosystem","text":"$3e"},{"slug":"reference/theme-spec","text":"$3f"},{"slug":"reference/annotation-options","text":"$40"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L41"]}]
-43:Tcbb,# MCP 与生态
-
-连接图表工具，了解相关生态包。
-
-## AVA
-
-[AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
-
-分析和渲染可以保留在同一个应用中。已有 AVA 和 GPT-Vis 实例时：
-
-```typescript
-const result = await ava.analyze('Which region brings in the most revenue?');
-const visualization = await ava.visualize(result);
-
-if (visualization) {
-  chart.render(visualization.config);
-}
-```
-
-能够生成可视化时，AVA 的 `visualize()` 返回图表类型、GPT-Vis 配置和独立 HTML。可以在自己的界面中渲染配置、保存后续使用，或通过 GPT-Vis 实例应用自己的主题。
-
-- 在 [AVA 分析界面](https://ava.antv.vision/ai/)中使用自己的数据和模型配置。
-- [AVA 可视化指南](https://ava.antv.vision/documentation/visualization/overview/)介绍 `visualize()`、`recommend()` 和 `viz()`。
-- [查看首页示例](/zh/#analysis)：切换排名、趋势和分组比较，查看源数据或复制图表 JSON。这些示例使用固定数据和预设结论。
-
-### 分析表达能力
-
-GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。[查看交互示例](/zh/examples/annotations)。误差线、分面和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。
-
-## MCP
-
-[AntV 图表 MCP 服务](https://github.com/antvis/mcp-server-chart)向兼容的 MCP 客户端提供图表工具。安装方式与工具列表请以该项目为准，其版本和能力独立于 GPT-Vis 浏览器 SDK 维护。
-
-## Markdown 生态
-
-以下包将 GPT-Vis 接入 Markdown 渲染器。使用前请检查各包的当前版本与支持的 API。
-
-| 包                                                                                                | 生态             | 说明                                       |
-| ------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------ |
-| [rehype-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/rehype)           | Unified / rehype | 适用于 react-markdown、MDX 等 Unified 生态 |
-| [markdown-it-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/markdown-it) | markdown-it      | 适用于 VitePress、VuePress 等              |
-| [marked-gpt-vis](https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/marked)           | Marked           | 适用于 Hexo、GitBook 等                    |
-
-有插件或集成方案？[欢迎分享 →](https://github.com/antvis/GPT-Vis/issues)
-
-## 框架与组件
-
-- [React 和 Vue 生命周期示例](/zh/docs/integrations/frameworks)。
-- 将 [shadcn/ui 组件](/zh/docs/integrations/shadcn)复制到应用中。
-- [自定义 Markdown 渲染](/zh/docs/integrations/markdown)。
-
-## 旧版文档
-
-基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"集成"]}],["$","$L42",null,{"text":"$43","label":"复制 Markdown"}]]}],[["$","span","ecosystem",{"id":"ecosystem"}]],["$","h1",null,{"className":"site-page-title","children":"MCP 与生态"}],["$","p",null,{"className":"docs-description text-pretty","children":"连接图表工具，了解相关生态包。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","h2",null,{"id":"ava","children":"AVA"}],"\n",["$","p",null,{"children":[["$","$L44",null,{"href":"https://ava.antv.vision/","children":"AVA"}]," 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。"]}],"\n",["$","p",null,{"children":"分析和渲染可以保留在同一个应用中。已有 AVA 和 GPT-Vis 实例时："}],"\n","$L45","\n",["$","p",null,{"children":["能够生成可视化时，AVA 的 ",["$","code",null,{"children":"visualize()"}]," 返回图表类型、GPT-Vis 配置和独立 HTML。可以在自己的界面中渲染配置、保存后续使用，或通过 GPT-Vis 实例应用自己的主题。"]}],"\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52"]}],"$L53","$L54","$L55"]}],"$L56"]
+11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L46",null,{"searchable":[{"slug":"introduction","text":"$47"},{"slug":"agent-skill","text":"$48"},{"slug":"quickstart","text":"$49"},{"slug":"syntax","text":"$4a"},{"slug":"charts","text":"$4b"},{"slug":"annotations","text":"$4c"},{"slug":"streaming","text":"$4d"},{"slug":"themes","text":"$4e"},{"slug":"styles","text":"$4f"},{"slug":"integrations/frameworks","text":"$50"},{"slug":"integrations/markdown","text":"$51"},{"slug":"integrations/shadcn","text":"$52"},{"slug":"integrations/ecosystem","text":"$53"},{"slug":"reference/theme-spec","text":"$54"},{"slug":"reference/annotation-options","text":"$55"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L56"]}]
 57:I[40042,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"DocsToc"]
 58:I[40126,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","5661","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyButton"]
-41:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L44",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L31",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$41:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-46:["$","ul",null,{"children":["\n",["$","li",null,{"children":["在 ",["$","$L44",null,{"href":"https://ava.antv.vision/ai/","children":"AVA 分析界面"}],"中使用自己的数据和模型配置。"]}],"\n",["$","li",null,{"children":[["$","$L44",null,{"href":"https://ava.antv.vision/documentation/visualization/overview/","children":"AVA 可视化指南"}],"介绍 ",["$","code",null,{"children":"visualize()"}],"、",["$","code",null,{"children":"recommend()"}]," 和 ",["$","code",null,{"children":"viz()"}],"。"]}],"\n",["$","li",null,{"children":[["$","$L44",null,{"href":"/zh/#analysis","children":"查看首页示例"}],"：切换排名、趋势和分组比较，查看源数据或复制图表 JSON。这些示例使用固定数据和预设结论。"]}],"\n"]}]
-47:["$","h3",null,{"id":"analytical-expression","children":"分析表达能力"}]
-48:["$","p",null,{"children":["GPT-Vis 提供",["$","$L44",null,{"href":"/zh/docs/annotations","children":"分析标注"}],"，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。",["$","$L44",null,{"href":"/zh/examples/annotations","children":"查看交互示例"}],"。误差线、分面和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。"]}]
-49:["$","h2",null,{"id":"mcp","children":"MCP"}]
-4a:["$","p",null,{"children":[["$","$L44",null,{"href":"https://github.com/antvis/mcp-server-chart","children":"AntV 图表 MCP 服务"}],"向兼容的 MCP 客户端提供图表工具。安装方式与工具列表请以该项目为准，其版本和能力独立于 GPT-Vis 浏览器 SDK 维护。"]}]
-4b:["$","h2",null,{"id":"markdown-ecosystem","children":"Markdown 生态"}]
-4c:["$","p",null,{"children":"以下包将 GPT-Vis 接入 Markdown 渲染器。使用前请检查各包的当前版本与支持的 API。"}]
-4d:["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"包"}],["$","th",null,{"children":"生态"}],["$","th",null,{"children":"说明"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","$L44",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/rehype","children":"rehype-gpt-vis"}]}],["$","td",null,{"children":"Unified / rehype"}],["$","td",null,{"children":"适用于 react-markdown、MDX 等 Unified 生态"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","$L44",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/markdown-it","children":"markdown-it-gpt-vis"}]}],["$","td",null,{"children":"markdown-it"}],["$","td",null,{"children":"适用于 VitePress、VuePress 等"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","$L44",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/marked","children":"marked-gpt-vis"}]}],["$","td",null,{"children":"Marked"}],["$","td",null,{"children":"适用于 Hexo、GitBook 等"}]]}]]}]]}]}]
-4e:["$","p",null,{"children":["有插件或集成方案？",["$","$L44",null,{"href":"https://github.com/antvis/GPT-Vis/issues","children":"欢迎分享 →"}]]}]
-4f:["$","h2",null,{"id":"frameworks-and-components","children":"框架与组件"}]
-50:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","$L44",null,{"href":"/zh/docs/integrations/frameworks","children":"React 和 Vue 生命周期示例"}],"。"]}],"\n",["$","li",null,{"children":["将 ",["$","$L44",null,{"href":"/zh/docs/integrations/shadcn","children":"shadcn/ui 组件"}],"复制到应用中。"]}],"\n",["$","li",null,{"children":[["$","$L44",null,{"href":"/zh/docs/integrations/markdown","children":"自定义 Markdown 渲染"}],"。"]}],"\n"]}]
-51:["$","h2",null,{"id":"previous-major-version","children":"旧版文档"}]
-52:["$","p",null,{"children":["基于 React 的 0.x API 有独立的",["$","$L44",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":"文档网站"}],"，当前网站介绍的是 1.x 浏览器 SDK。"]}]
-53:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
-54:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L44",null,{"href":"/docs/integrations/shadcn","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"shadcn/ui"}]]}],["$","$L44",null,{"href":"/docs/reference/theme-spec","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"主题配置"}]]}]]}]
-55:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
-56:["$","$L57","integrations/ecosystem",{}]
-45:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L58",null,{"text":"const result = await ava.analyze('Which region brings in the most revenue?');\nconst visualization = await ava.visualize(result);\n\nif (visualization) {\n  chart.render(visualization.config);\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"result"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"await"}],["$","span","7",{"style":{"color":"#24292E"},"children":" ava."}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"analyze"}],["$","span","9",{"style":{"color":"#24292E"},"children":"("}],["$","span","10",{"style":{"color":"#032F62"},"children":"'Which region brings in the most revenue?'"}],["$","span","11",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"visualization"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"await"}],["$","span","7",{"style":{"color":"#24292E"},"children":" ava."}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"visualize"}],["$","span","9",{"style":{"color":"#24292E"},"children":"(result);"}]],"\n"]}],["$","span","2",{"children":[[],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","1",{"style":{"color":"#24292E"},"children":" (visualization) {"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  chart."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(visualization.config);"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]]}]}]}]]}]
+33:["$","ul",null,{"children":["\n",["$","li",null,{"children":["在 ",["$","$L31",null,{"href":"https://ava.antv.vision/ai/","children":"AVA 分析界面"}],"中使用自己的数据和模型配置。"]}],"\n",["$","li",null,{"children":[["$","$L31",null,{"href":"https://ava.antv.vision/documentation/visualization/overview/","children":"AVA 可视化指南"}],"介绍 ",["$","code",null,{"children":"visualize()"}],"、",["$","code",null,{"children":"recommend()"}]," 和 ",["$","code",null,{"children":"viz()"}],"。"]}],"\n",["$","li",null,{"children":[["$","$L31",null,{"href":"/zh/#analysis","children":"查看首页示例"}],"：切换排名、趋势和分组比较，查看源数据或复制图表 JSON。这些示例使用固定数据和预设结论。"]}],"\n"]}]
+34:["$","h3",null,{"id":"analytical-expression","children":"分析表达能力"}]
+35:["$","p",null,{"children":["GPT-Vis 提供",["$","$L31",null,{"href":"/zh/docs/annotations","children":"分析标注"}],"，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。",["$","$L31",null,{"href":"/zh/examples/annotations","children":"查看交互示例"}],"。误差线、分面和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。"]}]
+36:["$","h2",null,{"id":"mcp","children":"MCP"}]
+37:["$","p",null,{"children":[["$","$L31",null,{"href":"https://github.com/antvis/mcp-server-chart","children":"AntV 图表 MCP 服务"}],"向兼容的 MCP 客户端提供图表工具。安装方式与工具列表请以该项目为准，其版本和能力独立于 GPT-Vis 浏览器 SDK 维护。"]}]
+38:["$","h2",null,{"id":"markdown-ecosystem","children":"Markdown 生态"}]
+39:["$","p",null,{"children":"以下包将 GPT-Vis 接入 Markdown 渲染器。使用前请检查各包的当前版本与支持的 API。"}]
+3a:["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"包"}],["$","th",null,{"children":"生态"}],["$","th",null,{"children":"说明"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":["$","$L31",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/rehype","children":"rehype-gpt-vis"}]}],["$","td",null,{"children":"Unified / rehype"}],["$","td",null,{"children":"适用于 react-markdown、MDX 等 Unified 生态"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","$L31",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/markdown-it","children":"markdown-it-gpt-vis"}]}],["$","td",null,{"children":"markdown-it"}],["$","td",null,{"children":"适用于 VitePress、VuePress 等"}]]}],["$","tr",null,{"children":[["$","td",null,{"children":["$","$L31",null,{"href":"https://github.com/Orcish-Y/gpt-vis-plugins/tree/main/packages/marked","children":"marked-gpt-vis"}]}],["$","td",null,{"children":"Marked"}],["$","td",null,{"children":"适用于 Hexo、GitBook 等"}]]}]]}]]}]}]
+3b:["$","p",null,{"children":["有插件或集成方案？",["$","$L31",null,{"href":"https://github.com/antvis/GPT-Vis/issues","children":"欢迎分享 →"}]]}]
+3c:["$","h2",null,{"id":"frameworks-and-components","children":"框架与组件"}]
+3d:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","$L31",null,{"href":"/zh/docs/integrations/frameworks","children":"React 和 Vue 生命周期示例"}],"。"]}],"\n",["$","li",null,{"children":["将 ",["$","$L31",null,{"href":"/zh/docs/integrations/shadcn","children":"shadcn/ui 组件"}],"复制到应用中。"]}],"\n",["$","li",null,{"children":[["$","$L31",null,{"href":"/zh/docs/integrations/markdown","children":"自定义 Markdown 渲染"}],"。"]}],"\n"]}]
+3e:["$","h2",null,{"id":"previous-major-version","children":"旧版文档"}]
+3f:["$","p",null,{"children":["基于 React 的 0.x API 有独立的",["$","$L31",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":"文档网站"}],"，当前网站介绍的是 1.x 浏览器 SDK。"]}]
+40:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
+41:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L31",null,{"href":"/docs/integrations/shadcn","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"shadcn/ui"}]]}],["$","$L31",null,{"href":"/docs/reference/theme-spec","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"主题配置"}]]}]]}]
+42:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
+43:["$","$L57","integrations/ecosystem",{}]
+56:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L31",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L46",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$56:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+32:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L58",null,{"text":"const result = await ava.analyze('Which region brings in the most revenue?');\nconst visualization = await ava.visualize(result);\n\nif (visualization) {\n  chart.render(visualization.config);\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"result"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"await"}],["$","span","7",{"style":{"color":"#24292E"},"children":" ava."}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"analyze"}],["$","span","9",{"style":{"color":"#24292E"},"children":"("}],["$","span","10",{"style":{"color":"#032F62"},"children":"'Which region brings in the most revenue?'"}],["$","span","11",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"visualization"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"await"}],["$","span","7",{"style":{"color":"#24292E"},"children":" ava."}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"visualize"}],["$","span","9",{"style":{"color":"#24292E"},"children":"(result);"}]],"\n"]}],["$","span","2",{"children":[[],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","1",{"style":{"color":"#24292E"},"children":" (visualization) {"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  chart."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(visualization.config);"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]]}]}]}]]}]
