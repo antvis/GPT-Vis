@@ -1,0 +1,28 @@
+__tests__/visual/cases.ts
+  s_efb7a554a05395::t_ee9312342b2858 23-27,29-30
+__tests__/visual/annotations/pareto/annotation-pareto-ranked-returns-cutoff.ts
+  s_efb7a554a05395::t_ee9312342b2858 1-15
+__tests__/annotation/components/pareto.test.ts
+  s_efb7a554a05395::t_ee9312342b2858 1-165
+__tests__/visual/annotations/pareto/annotation-pareto-single-category.ts
+  s_efb7a554a05395::t_ee9312342b2858 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6726290e7f88ce56855498eaa13221936ced7f8a",
+  "prompts": {},
+  "sessions": {
+    "s_efb7a554a05395": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-8092-7580-9a73-f40f0e21aefc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_c12ff048d239c9": 31
+  }
+}
