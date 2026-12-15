@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Column, type ColumnConfig } from '../../src/vis/column';
-import { chartOptions } from '../helpers/renderers';
+import { Column, type ColumnConfig } from '../../../src/vis/column';
+import { chartOptions } from '../../helpers/renderers';
 
 vi.mock('@antv/g2', async (importOriginal) => {
   const original = await importOriginal<typeof import('@antv/g2')>();
-  const { MockChart } = await import('../helpers/renderers');
+  const { MockChart } = await import('../../helpers/renderers');
   return {
     ...original,
     Chart: class extends MockChart {
