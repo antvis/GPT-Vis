@@ -1,0 +1,26 @@
+site/content/releases/1.6.0.json
+  s_39d83b61da36ce::t_0c67e304a98d87 1-58,63-124,133-157,161-164,169-172,177-186
+  s_39d83b61da36ce::t_4c4046d94a4431 59-62,125-132,158-160,165-168,173-176
+package.json
+  s_39d83b61da36ce::t_0c67e304a98d87 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "be24790afa98b8afc82ba268c46f049e506eb793",
+  "prompts": {},
+  "sessions": {
+    "s_39d83b61da36ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278f3-6e6b-70b0-8697-33a1410152a7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c67e304a98d87": 6,
+    "t_4c4046d94a4431": 6
+  }
+}
