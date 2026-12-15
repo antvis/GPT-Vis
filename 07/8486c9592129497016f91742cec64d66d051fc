@@ -1,0 +1,56 @@
+src/annotation/components/point.ts
+  s_0c453611c316d3::t_2d4d9ac5d5e2d4 25-26,113
+src/types/annotation.ts
+  s_0c453611c316d3::t_2d4d9ac5d5e2d4 243-249
+site/content/docs/annotations.mdx
+  s_0c453611c316d3::t_e66d3e4a77f39f 7,173,175-181
+skills/chart-visualization/references/annotations.md
+  s_0c453611c316d3::t_e66d3e4a77f39f 231-233
+src/annotation/runtime/g2.ts
+  s_0c453611c316d3::t_2d4d9ac5d5e2d4 103,647
+__tests__/annotation/components/event.test.ts
+  s_0c453611c316d3::t_d7fdf96c3b5ab9 25-26,41-46,58,62,68,70-74,87-89
+  s_0c453611c316d3::t_6e4b7f1483af4f 75-86
+site/app/examples/examplesData/annotations.ts
+  s_0c453611c316d3::t_ed7c51bea00cb1 565,567
+  s_0c453611c316d3::t_e66d3e4a77f39f 568-569
+  s_0c453611c316d3::t_6e4b7f1483af4f 430-439,559-562
+site/app/examples/examplesData/annotationGuides.ts
+  s_0c453611c316d3::t_e66d3e4a77f39f 633-634,641
+site/content/docs/zh/annotations.mdx
+  s_0c453611c316d3::t_e66d3e4a77f39f 7,173,175-181
+src/annotation/components/event.ts
+  s_0c453611c316d3::t_2d4d9ac5d5e2d4 9-10,16-17,20-21,24-26,31-36,43-59,150,160,163
+  s_0c453611c316d3::t_6e4b7f1483af4f 27-30
+__tests__/annotation/runtime/g2.test.ts
+  s_0c453611c316d3::t_d7fdf96c3b5ab9 248-260,271-276,282-299,308-311
+  s_0c453611c316d3::t_6e4b7f1483af4f 261-270,277-281,300-307
+site/messages/zh.json
+  s_0c453611c316d3::t_ed7c51bea00cb1 1789
+  s_0c453611c316d3::t_e66d3e4a77f39f 1785-1787,1790-1791
+site/scripts/check-examples.mjs
+  s_0c453611c316d3::t_e66d3e4a77f39f 213-216,218-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "078486c9592129497016f91742cec64d66d051fc",
+  "prompts": {},
+  "sessions": {
+    "s_0c453611c316d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2777c-667f-7e03-91f8-2073903c210b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2d4d9ac5d5e2d4": 7,
+    "t_6e4b7f1483af4f": 7,
+    "t_d7fdf96c3b5ab9": 7,
+    "t_e66d3e4a77f39f": 7,
+    "t_ed7c51bea00cb1": 7
+  }
+}
