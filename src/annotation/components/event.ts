@@ -6,31 +6,55 @@ import { annotationField, axisPosition, finiteValue, formatNumber, selectRows } 
 import { path } from './path';
 import { point } from './point';
 
+type EventAnchor<T extends object> = { data: AnnotationData<T>; useSourceGeometry: boolean };
+
 export const event: AnnotationComponent<'event'> = {
   g2: (annotations, { chartType, mapping }) =>
     annotations.flatMap((annotation) => {
       const axis = annotation.axis ?? 'x';
       const field = annotationField(mapping, axis);
+      const other = axis === 'x' ? 'y' : 'x';
+      const otherField = annotationField(mapping, other);
       const targets = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
       if (!targets.length) throw new Error('Invalid annotation: event needs target data.');
-      const seen = new Set<unknown>();
-      return targets.flatMap((selector) => {
+      const positions = new Map<unknown, EventAnchor<(typeof mapping.data)[number]>[]>();
+      for (const selector of targets) {
         const axisOnly =
           selector?.[field] !== undefined && Object.keys(selector).every((key) => key === field);
-        const anchor = axisOnly ? selector : resolveAnchor(selector, mapping);
-        if (!anchor) return [];
-        const value = anchor[field];
+        const anchor = axisOnly ? undefined : resolveAnchor(selector, mapping);
+        if (!axisOnly && !anchor) continue;
+        const value = (anchor?.data ?? selector)[field];
+        if (
+          anchor?.useSourceGeometry &&
+          (value == null || (typeof value === 'number' && !Number.isFinite(value)))
+        )
+          continue;
+        const anchors = positions.get(value) ?? [];
+        if (anchor) anchors.push(anchor);
+        positions.set(value, anchors);
+      }
+      return [...positions].flatMap(([value, anchors]) => {
         const data = axisPosition(field, value);
         const reference = path.create({
           data,
           label: annotation.label ?? `Event: ${value}`,
           style: { lineDash: [4, 4], ...annotation.style },
         });
-        if (!axisOnly || (chartType !== 'line' && chartType !== 'area')) return reference;
-        if (seen.has(value)) return [];
-        seen.add(value);
+        if (anchors.length) {
+          // Explicit points take precedence over automatic intersections on the same line.
+          const seen = new Set<unknown>();
+          return [
+            ...reference,
+            ...anchors.flatMap(({ data, useSourceGeometry }) => {
+              const key = useSourceGeometry ? data : data[otherField];
+              if (seen.has(key)) return [];
+              seen.add(key);
+              return point.create({ data, label: '' }, { useSourceGeometry, dimOpacity: 1 });
+            }),
+          ];
+        }
+        if (chartType !== 'line' && chartType !== 'area') return reference;
         const index = axis === 'x' ? 0 : 1;
-        const other = axis === 'x' ? 'y' : 'x';
         const markers = point.create(
           {
             data,
@@ -120,7 +144,7 @@ function intersections(paths: Point[][], axis: 0 | 1, at: number, tolerance: num
 function resolveAnchor<T extends object>(
   selector: AnnotationData<T>,
   mapping: G2AnnotationContext<T>['mapping'],
-): AnnotationData<T> | undefined {
+): EventAnchor<T> | undefined {
   if (!selector || typeof selector !== 'object' || Array.isArray(selector))
     throw new Error('Invalid annotation: anchor needs an original-field selector or coordinates.');
   if (
@@ -130,8 +154,8 @@ function resolveAnchor<T extends object>(
   ) {
     axisPosition(mapping.x, selector[mapping.x]);
     finiteValue(selector[mapping.y], mapping.y);
-    return selector;
+    return { data: selector, useSourceGeometry: false };
   }
   const rows = selectRows(mapping.data, selector, { allowUnmatched: true });
-  return rows.length === 1 ? rows[0] : undefined;
+  return rows.length === 1 ? { data: rows[0], useSourceGeometry: true } : undefined;
 }

@@ -4,6 +4,8 @@ GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put the
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
 
+For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event marker behaviors described below.
+
 ## Start with one annotation
 
 ```json
@@ -168,7 +170,15 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
-`event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
+`event` defaults to `axis: "x"`. It always draws a reference line at the event position. The shape of `data` determines which points are marked:
+
+- **Axis position**, such as `{ "time": 4 }`: line and area charts mark intersections with the visible curves or area boundaries. Bar and column charts draw the reference line only. Coincident intersections are drawn once. Values between observations are curve readouts, not new data. If the reference overlaps a segment, only its endpoints are marked without a readout; intersections between categories also have no readout.
+- **Complete coordinate**, such as `{ "time": 4, "value": 68 }`: the line is at `time: 4` and only `(4, 68)` is marked, even if that coordinate is not on a curve.
+- **Unique observation selector**, such as `{ "time": 4, "group": "Actual" }`: only the selected point is marked while it is visible. A selector matching zero or multiple observations is skipped.
+
+Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. Both use the same default pulsing halo. Explicit markers do not dim other points or repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
+
+**Migrating from `1.5.0`:** A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use `path` and pass only the resolved event-axis value. For example, replace an event at `(4, 76)` with `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`. For a point without a reference line, use `point`.
 
 ```json
 [
@@ -188,6 +198,8 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `quadrant` requires both numeric axis dividers in `data`. `labels` overrides `topRight`, `topLeft`, `bottomLeft`, and `bottomRight`; set a name to `""` to hide it. `label` controls the two divider labels; `label: ""` hides all text.
 
+Set `highlight` to one of those four region names, such as `"topRight"`, to shade only that region. The two dividers and region labels remain. Omit `highlight` to shade all four regions. This does not select scatter points; use a separate `type: "highlight"` annotation for that. See the [interactive quadrant examples](/examples/annotations/quadrant#visual-examples).
+
 `centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with no halo by default; `pulse: true` opts into one.
 
 ```json
@@ -195,6 +207,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -235,6 +248,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
 With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
 

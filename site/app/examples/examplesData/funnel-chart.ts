@@ -76,6 +76,13 @@ export const funnelChartData = {
             description: 'Custom label used for stage and overall conversion-rate annotations.',
           },
           {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Show, hide, or format the stage values. This does not change conversion-rate annotations.',
+          },
+          {
             property: 'style',
             type: 'optional',
             valueType: 'Object',
@@ -147,6 +154,20 @@ export const funnelChartData = {
         title: 'Asset Size Distribution',
       },
       dsl: 'vis funnel\ndata\n  - category "<50m"\n    value 7\n  - category "50-100m"\n    value 16\n  - category "100-200m"\n    value 59\n  - category "200-300m"\n    value 53\n  - category ">300m"\n    value 312\ntitle "Asset Size Distribution"',
+    },
+    {
+      title: 'Full stage counts with thousands separators',
+      description: 'Full stage counts with thousands separators',
+      json: {
+        type: 'funnel',
+        data: [
+          { category: 'Visits', value: 12500 },
+          { category: 'Signups', value: 4250 },
+          { category: 'Purchases', value: 1875 },
+        ],
+        label: { format: ',.0f' },
+      },
+      dsl: 'vis funnel\ndata\n  - category Visits\n    value 12500\n  - category Signups\n    value 4250\n  - category Purchases\n    value 1875\nlabel\n  format ",.0f"',
     },
   ],
 };

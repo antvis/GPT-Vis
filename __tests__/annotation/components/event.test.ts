@@ -22,7 +22,8 @@ function resolve(options: Omit<Extract<Annotation<Row>, { type: 'event' }>, 'typ
 describe('event', () => {
   it('resolves a unique business selector onto the requested axis', () => {
     expect(resolve({ data: { time: 2, group: 'A' }, axis: 'y' })).toMatchObject([
-      { data: { revenue: 30 } },
+      { type: 'path', data: { revenue: 30 } },
+      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '' },
     ]);
   });
 
@@ -37,7 +38,12 @@ describe('event', () => {
           { time: 2, group: 'B' },
         ],
       }),
-    ).toMatchObject([{ data: { time: 0 } }, { data: { time: 2 } }]);
+    ).toMatchObject([
+      { type: 'path', data: { time: 0 } },
+      { type: 'point', data: { time: 0, group: 'A' } },
+      { type: 'path', data: { time: 2 } },
+      { type: 'point', data: { time: 2, group: 'B' } },
+    ]);
   });
 
   it('accepts explicit positions independently of observed values', () => {
@@ -49,17 +55,38 @@ describe('event', () => {
     ]);
   });
 
-  it('preserves the reference-only form for explicit coordinates and observation selectors', () => {
+  it('marks both an independent coordinate and a uniquely selected observation', () => {
     expect(
       resolve({
         data: [
-          { time: 2, revenue: 40 },
+          { time: 2, revenue: 42 },
           { time: 0, group: 'A' },
         ],
       }),
     ).toMatchObject([
       { type: 'path', data: { time: 2 } },
+      { type: 'point', data: { time: 2, revenue: 42 }, label: '' },
       { type: 'path', data: { time: 0 } },
+      { type: 'point', data: { time: 0, group: 'A' }, label: '' },
+    ]);
+  });
+
+  it('draws one line and prefers explicit points over its automatic intersections', () => {
+    expect(
+      resolve({
+        data: [
+          { time: 2 },
+          { time: 2, revenue: 42 },
+          { time: 2, group: 'A' },
+          { time: 2, revenue: 42 },
+          { group: 'A', time: 2 },
+        ],
+        label: 'Launch',
+      }),
+    ).toMatchObject([
+      { type: 'path', data: { time: 2 }, label: 'Launch' },
+      { type: 'point', data: { time: 2, revenue: 42 }, label: '' },
+      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '' },
     ]);
   });
 

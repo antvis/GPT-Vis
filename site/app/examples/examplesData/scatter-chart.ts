@@ -1,3 +1,5 @@
+import { palmerPenguins } from './palmer-penguins';
+
 export const scatterChartData = {
   id: 'scatter-chart',
   name: 'Scatter Chart',
@@ -64,6 +66,13 @@ export const scatterChartData = {
             type: 'optional',
             valueType: 'string',
             description: 'Group name.',
+          },
+          {
+            property: 'data.size',
+            type: 'optional',
+            valueType: 'number',
+            description:
+              'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
           },
           {
             property: 'title',
@@ -703,6 +712,20 @@ export const scatterChartData = {
         axisYTitle: 'Conversion Rate (%)',
       },
       dsl: 'vis scatter\ndata\n  - x 18\n    y 3.2\n    group "New Customers"\n  - x 26\n    y 4.1\n    group "New Customers"\n  - x 34\n    y 4.8\n    group "New Customers"\n  - x 43\n    y 5.5\n    group "New Customers"\n  - x 55\n    y 5.9\n    group "New Customers"\n  - x 16\n    y 4.4\n    group "Returning Customers"\n  - x 24\n    y 5.3\n    group "Returning Customers"\n  - x 32\n    y 6.1\n    group "Returning Customers"\n  - x 41\n    y 6.8\n    group "Returning Customers"\n  - x 52\n    y 7.4\n    group "Returning Customers"\n  - x 20\n    y 5.8\n    group "VIP Customers"\n  - x 29\n    y 6.9\n    group "VIP Customers"\n  - x 38\n    y 7.8\n    group "VIP Customers"\n  - x 47\n    y 8.6\n    group "VIP Customers"\n  - x 58\n    y 9.1\n    group "VIP Customers"\ntitle "Campaign Efficiency by Audience Segment"\naxisXTitle "Cost per Acquisition (USD)"\naxisYTitle "Conversion Rate (%)"',
+    },
+    {
+      title: 'Palmer penguins: bubble area shows body mass',
+      description: 'Palmer penguins: bubble area shows body mass',
+      json: {
+        type: 'scatter',
+        data: palmerPenguins,
+        title: 'Palmer penguins (2009)',
+        subtitle: 'Bubble area: body mass (g)',
+        axisXTitle: 'Bill length (mm)',
+        axisYTitle: 'Flipper length (mm)',
+        style: { mark: { point: { size: 4, fillOpacity: 0.55 } } },
+      },
+      dsl: undefined,
     },
   ],
 };

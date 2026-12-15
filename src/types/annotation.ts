@@ -240,7 +240,13 @@ interface AnnotationDefinitions<T extends object> {
         { target: number; data?: never } | { target?: never; data: AnnotationData<T>[] }
       );
   };
-  event: { g2: AnnotationOptions<LineStyle> & { data: Selection<T>; axis?: 'x' | 'y' } };
+  event: {
+    g2: AnnotationOptions<LineStyle> & {
+      /** An axis position, a complete coordinate, or a unique observation selector. */
+      data: Selection<T>;
+      axis?: 'x' | 'y';
+    };
+  };
   rangeX: { g2: AxisRangeOptions };
   rangeY: { g2: AxisRangeOptions };
   quadrant: {

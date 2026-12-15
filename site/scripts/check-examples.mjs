@@ -90,7 +90,7 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
     chartCases++;
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
-    assert.doesNotMatch(example.dsl, /^theme\s/m);
+    if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
     if (example.json.type === 'heatmap') {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
@@ -100,7 +100,7 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
         );
       }
     }
-    if (example.json.type !== 'summary') {
+    if (example.dsl && example.json.type !== 'summary') {
       const parsed = parse(example.dsl);
       assert.equal(parsed.type, example.json.type);
       assert.deepEqual(parsed.label, example.json.label, `${chart.id}: JSON/Syntax label`);
@@ -110,6 +110,7 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
         'group',
         'innerRadius',
         'shape',
+        'percent',
         'binNumber',
         'layout',
         'direction',
@@ -121,7 +122,8 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
       }
     }
     for (const theme of [DEFAULT_THEME, custom]) {
-      const inputs = example.json.type === 'summary' ? [example.dsl] : [example.json, example.dsl];
+      const inputs = example.json.type === 'summary' ? [example.dsl] : [example.json];
+      if (example.json.type !== 'summary' && example.dsl) inputs.push(example.dsl);
       for (const input of inputs) checkCode(localizeSample(input, 'zh'), theme);
     }
   }
@@ -178,6 +180,46 @@ for (const example of annotationsData.examples) {
     if (chart !== annotationPreviewChart(example)) annotationCases++;
   }
 }
+
+function variantConfig(type, id) {
+  const example = annotationsData.examples.find((example) => example.type === type);
+  const variant = annotationVariants(example).find((variant) => variant.variant === id);
+  assert.ok(variant, `Missing ${type}/${id} example`);
+  return annotationExample(example, variant.chart ?? annotationPreviewChart(example), id);
+}
+
+for (const type of ['rangeInside', 'rangeOutside']) {
+  const {
+    type: chart,
+    data,
+    annotations: [annotation],
+  } = variantConfig(type, 'dynamic');
+  assert.equal(chart, 'line');
+  const sourceX = new Set(data.map(({ time }) => time));
+  assert.ok(annotation.range.length >= 2 && annotation.range.length < sourceX.size);
+  assert.ok(annotation.range.every(([x, lower, upper]) => sourceX.has(x) && lower < upper));
+  assert.ok(
+    data.some(({ time, value }) =>
+      annotation.range.some(([x, lo, hi]) => x === time && lo <= value && value <= hi),
+    ),
+  );
+  assert.ok(
+    data.some(({ time, value }) =>
+      annotation.range.some(([x, lo, hi]) => x === time && (value < lo || value > hi)),
+    ),
+  );
+}
+const eventWithIntersections = variantConfig('event', 'intersections');
+const eventCoordinate = variantConfig('event', 'coordinate');
+const eventObservation = variantConfig('event', 'observation');
+assert.deepEqual(eventWithIntersections.data, eventCoordinate.data);
+assert.deepEqual(eventWithIntersections.data, eventObservation.data);
+assert.deepEqual(eventWithIntersections.annotations[0].data, { time: 4 });
+assert.deepEqual(eventCoordinate.annotations[0].data, { time: 4, value: 68 });
+assert.deepEqual(eventObservation.annotations[0].data, { time: 4, group: 'Actual' });
+assert.equal(variantConfig('quadrant', 'single-region').annotations[0].highlight, 'topRight');
+assert.deepEqual(variantConfig('thresholdY', 'numeric-span').annotations[0].span, [2, 6]);
+assert.deepEqual(variantConfig('thresholdY', 'category-span').annotations[0].span, ['B', 'F']);
 
 const storage = new Map();
 globalThis.localStorage = {
