@@ -1,0 +1,27 @@
+__tests__/annotation/components/pareto.test.ts
+  s_efb7a554a05395::t_e948f359753dc4 87-96
+  s_efb7a554a05395::t_1324ceacaedb6a 97-102,104
+src/annotation/components/pareto.ts
+  s_efb7a554a05395::t_1324ceacaedb6a 141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "11d9c9116877a5276ed5bd2bd3f5da3e6d611cfb",
+  "prompts": {},
+  "sessions": {
+    "s_efb7a554a05395": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-8092-7580-9a73-f40f0e21aefc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1324ceacaedb6a": 34,
+    "t_5b9840e2851de1": 34,
+    "t_e948f359753dc4": 34
+  }
+}
