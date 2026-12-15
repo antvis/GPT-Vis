@@ -181,6 +181,6 @@
       "en": "In quoted GPT-Vis Syntax text, backslash-n now produces a newline. Double the backslash to keep it literal. Scatter now reads data[].size as a bubble area value; omit or rename an existing business field called size to keep uniformly sized points. For an event that should draw only a reference line, use path with the event-axis value and an explicit label and dash style.",
       "zh": "GPT-Vis Syntax 的带引号文本现在会把反斜杠加 n 解析为换行。要保留反斜杠原文，请把它写成两个反斜杠。散点图现在会读取 data[].size 来设置气泡面积；如果旧数据里的 size 只是业务字段，可以移除或重命名它，让圆点保持同样大小。如果事件只需画参考线，请改用 path，传入事件轴位置，并显式设置标签和虚线样式。"
     },
-    "code": "const syntax = String.raw`type line\ntitle \"C:\\\\new\\\\notes.txt\"`;\n\nconst scatterData = rows.map(({ size: originalSize, ...row }) => ({\n  ...row,\n  originalSize,\n}));\n\nconst reference = {\n  type: 'path',\n  data: { time: 4 },\n  label: 'Event: 4',\n  style: { lineDash: [4, 4] },\n} as const;"
+    "code": "const syntax = String.raw`vis line\ntitle \"C:\\\\new\\\\notes.txt\"\ndata\n  - time 1\n    value 20\n  - time 2\n    value 50`;\n\nconst scatterData = rows.map(({ size: originalSize, ...row }) => ({\n  ...row,\n  originalSize,\n}));\n\nconst reference = {\n  type: 'path',\n  data: { time: 4 },\n  label: 'Event: 4',\n  style: { lineDash: [4, 4] },\n} as const;"
   }
 }
