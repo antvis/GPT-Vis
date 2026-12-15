@@ -172,6 +172,8 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `event` defaults to `axis: "x"`. In line and area charts, a position with only the event axis field also marks intersections with the rendered line or area data boundary; coincident intersections are drawn once. Labels between observations are readings from the drawn curve, not new observations. If the reference coincides with a segment, only its endpoints are marked, with no single-value label for the overlap. An intersection between categories also has no label. A full coordinate or unique row selector draws only a reference line; selectors that do not match exactly one row are skipped. `label: ""` hides the text without hiding the marks. `event` does not detect change points.
 
+For example, `{ "time": 4 }` places the event line at `time: 4` and shows the intersecting series values. `{ "time": 4, "value": 76 }` places the same event line; it does not mark the point `(4, 76)`. Use `point` if you want to mark that observation. Compare the [two event examples](/examples/annotations/event#visual-examples).
+
 ```json
 [
   { "type": "quantile", "p": 0.95, "data": { "group": "Actual" } },

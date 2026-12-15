@@ -426,8 +426,8 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   target: [{ variant: 'path', title: 'Changing target baseline' }],
   event: [
     { variant: 'multiple', title: 'Multiple event positions' },
-    { variant: 'intersections', title: 'Event line with curve intersections', chart: 'line' },
-    { variant: 'reference-only', title: 'Event line without intersection markers', chart: 'line' },
+    { variant: 'intersections', title: 'Event time only: line and series readouts', chart: 'line' },
+    { variant: 'reference-only', title: 'Full coordinate: event line only', chart: 'line' },
   ],
   rangeX: [{ variant: 'wide', title: 'Wider X interval' }],
   rangeY: [{ variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } }],
