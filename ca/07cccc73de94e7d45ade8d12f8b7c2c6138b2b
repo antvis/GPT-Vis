@@ -1,0 +1,137 @@
+site/app/examples/examplesData/annotationGuides.ts
+  s_efb7a554a05395::t_bbaf247c35a9fd 292
+  s_efb7a554a05395::t_332a1b6ccd5a1a 289-291,293-303
+site/messages/zh.json
+  s_efb7a554a05395::t_332a1b6ccd5a1a 1409,1703-1707,1709-1710
+  s_efb7a554a05395::t_bbaf247c35a9fd 1708
+site/content/docs/zh/integrations/ecosystem.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 24
+src/annotation/runtime/g2.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 52,192,203,433,587-588
+  s_efb7a554a05395::t_5ef6e4c4bf69ce 79,462-466
+__tests__/visual/annotations/pareto/annotation-column-pareto-default.ts
+  s_efb7a554a05395::t_bbaf247c35a9fd 9,14
+  s_efb7a554a05395::t_41b20994db30af 1-8,10-13,15
+src/vis/column/index.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 83,223
+site/content/docs/introduction.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 21
+skills/chart-visualization/references/annotations.md
+  s_efb7a554a05395::t_092528d0c4feb4 210
+  s_efb7a554a05395::t_332a1b6ccd5a1a 3,80,205-207,211-216,219,221
+  s_efb7a554a05395::t_bbaf247c35a9fd 94,208-209,217-218,220
+  s_efb7a554a05395::t_6af4b9f752c08c 222-223
+site/app/examples/examplesData/annotations.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 33,188-193,292,376,504,506-511
+  s_efb7a554a05395::t_bbaf247c35a9fd 505
+site/content/docs/annotations.mdx
+  s_efb7a554a05395::t_092528d0c4feb4 179
+  s_efb7a554a05395::t_332a1b6ccd5a1a 1,3,45-47,69,153-154,156-167,170-171,173-176,178,180
+  s_efb7a554a05395::t_41b20994db30af 105
+  s_efb7a554a05395::t_bbaf247c35a9fd 155,168-169,172,177,181
+  s_efb7a554a05395::t_12afdfce89cf22 182
+site/content/docs/reference/annotation-options.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 57
+site/app/examples/annotationIcons.tsx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 52
+site/content/docs/zh/agent-skill.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 78
+site/public/llms.txt
+  s_efb7a554a05395::t_332a1b6ccd5a1a 11,20,34
+src/annotation/components/index.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 18
+src/types/annotation.ts
+  s_efb7a554a05395::t_ab97aac7d4b2a4 223
+  s_efb7a554a05395::t_332a1b6ccd5a1a 221-222,224-226
+site/content/docs/zh/introduction.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 21
+skills/chart-visualization/SKILL.md
+  s_efb7a554a05395::t_332a1b6ccd5a1a 15
+src/annotation/components/point.ts
+  s_efb7a554a05395::t_6bb3a52408ceb7 1,38,42,44
+  s_efb7a554a05395::t_332a1b6ccd5a1a 67-69,145
+skills/chart-visualization/references/trend-comparison.md
+  s_efb7a554a05395::t_332a1b6ccd5a1a 71-72
+__tests__/annotation/runtime/g2.test.ts
+  s_efb7a554a05395::t_ab97aac7d4b2a4 154,165,177,181
+  s_efb7a554a05395::t_14d6cf5b7106b6 171
+  s_efb7a554a05395::t_332a1b6ccd5a1a 102-115,151-153,155-164,166-170,172-176,178-180,182-193
+site/content/docs/zh/charts.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 18-19,52
+src/annotation/merge.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 27
+site/content/docs/charts.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 18-19,52
+site/app/lib/docs.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 37
+site/content/docs/zh/reference/annotation-options.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 57
+__tests__/vis/pareto.test.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 1-21,23-24,26-27,29-38,41-44,50-53,55-79,81,84-87,91-93,102,105-107,109-111,114-115,117-118,127-129,131,133-137,140,142-143,153-157,159-165
+  s_efb7a554a05395::t_ec2c223e684704 22,25,28,39-40,45-49,80,82-83,88-90,94-101,103-104,112-113,116,119-123,130,132,139,141,158
+  s_efb7a554a05395::t_14d6cf5b7106b6 108
+  s_efb7a554a05395::t_fca23635bcea4b 124-126
+  s_efb7a554a05395::t_5ef6e4c4bf69ce 54
+  s_efb7a554a05395::t_092528d0c4feb4 138,144-152
+site/content/docs/integrations/ecosystem.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 24
+src/annotation/registry.ts
+  s_efb7a554a05395::t_332a1b6ccd5a1a 21,94,156
+  s_efb7a554a05395::t_41b20994db30af 218
+src/annotation/components/pareto.ts
+  s_efb7a554a05395::t_a271b27d8dce80 91
+  s_efb7a554a05395::t_6bb3a52408ceb7 5-6,18,31-35,42-49,52-57,59-73,75,77-83,87-90,92-97,99,112
+  s_efb7a554a05395::t_0e2b5295beeb31 1-4,7-17,19-25,27-30,36-37,74,76,98,122-150
+  s_efb7a554a05395::t_5ef6e4c4bf69ce 38-41,58
+  s_efb7a554a05395::t_37066b0653c45b 50-51,84-86,100-111,113-121
+  s_efb7a554a05395::t_d10d65096556a1 26
+site/content/docs/zh/annotations.mdx
+  s_efb7a554a05395::t_332a1b6ccd5a1a 1,3,45,67,151-152,154-165,168-169,171-174,176,178
+  s_efb7a554a05395::t_bbaf247c35a9fd 153,166-167,170,175,179
+  s_efb7a554a05395::t_092528d0c4feb4 177
+  s_efb7a554a05395::t_41b20994db30af 103
+  s_efb7a554a05395::t_fe9dd7aabe70cc 180
+__tests__/visual/annotations/pareto/annotation-column-pareto-single-observation.ts
+  s_efb7a554a05395::t_41b20994db30af 1-3,10
+  s_efb7a554a05395::t_e207100166e991 4-5,8
+  s_efb7a554a05395::t_bbaf247c35a9fd 6-7,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ca07cccc73de94e7d45ade8d12f8b7c2c6138b2b",
+  "prompts": {},
+  "sessions": {
+    "s_efb7a554a05395": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-8092-7580-9a73-f40f0e21aefc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_092528d0c4feb4": 21,
+    "t_0e2b5295beeb31": 26,
+    "t_14d6cf5b7106b6": 26,
+    "t_27e463b70e4169": 26,
+    "t_332a1b6ccd5a1a": 15,
+    "t_37066b0653c45b": 26,
+    "t_41b20994db30af": 15,
+    "t_5ef6e4c4bf69ce": 26,
+    "t_66a2f169181e98": 15,
+    "t_6bb3a52408ceb7": 26,
+    "t_6ff4b62a5bf616": 15,
+    "t_9ad9688b8ab65b": 15,
+    "t_a271b27d8dce80": 26,
+    "t_ab97aac7d4b2a4": 24,
+    "t_b5e0b2d17a4855": 21,
+    "t_bbaf247c35a9fd": 24,
+    "t_c60d206cfc2ca6": 26,
+    "t_e207100166e991": 15,
+    "t_e8cae0b101ec1b": 26,
+    "t_ec2c223e684704": 24,
+    "t_fca23635bcea4b": 24
+  }
+}
