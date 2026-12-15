@@ -1,0 +1,80 @@
+site/content/docs/zh/annotations.mdx
+  s_0c453611c316d3::t_ba13f5f6f00f41 193-194,244
+  s_0c453611c316d3::t_abbe718e961130 202
+  s_0c453611c316d3::t_afcd13ac02e826 7-8
+  s_0c453611c316d3::t_f2ef739f84f7ce 245
+site/app/examples/examplesData/annotations.ts
+  s_0c453611c316d3::t_2fe5e907704b1c 329-337,344-347,411-412,425,427-431,447-451,541-546,550-557
+  s_0c453611c316d3::t_60b643e260f487 374-379,383-388,413-424,458-462
+site/app/examples/examplesData/funnel-chart.ts
+  s_0c453611c316d3::t_60b643e260f487 82-83
+  s_0c453611c316d3::t_e83c032bcbc5c0 79-81,84,158-170
+  s_0c453611c316d3::t_9b4fc5373fbb10 78,171
+site/app/examples/examplesData/column-chart.ts
+  s_0c453611c316d3::t_e83c032bcbc5c0 82-84,87,238-251
+  s_0c453611c316d3::t_60b643e260f487 85-86
+  s_0c453611c316d3::t_ad20762320be89 81,252
+site/content/docs/zh/charts.mdx
+  s_0c453611c316d3::t_afcd13ac02e826 3-4
+  s_0c453611c316d3::t_ba13f5f6f00f41 9-13
+site/scripts/check-examples.mjs
+  s_0c453611c316d3::t_60b643e260f487 192-196,201-210
+  s_0c453611c316d3::t_07b8f6e5aa9cd6 93,103,113,125-126,184-191,197-200,211-219
+  s_0c453611c316d3::t_2c4006dab0cc38 220
+site/content/docs/charts.mdx
+  s_0c453611c316d3::t_ba13f5f6f00f41 9-13
+  s_0c453611c316d3::t_afcd13ac02e826 3-4
+site/app/examples/examplesData/annotationGuides.ts
+  s_0c453611c316d3::t_2b95651172d3f5 28-42,45-52,58,154-155,158-159,487-492,593-594,616-619,631-632,658
+  s_0c453611c316d3::t_60b643e260f487 43-44,53-57,620-621
+  s_0c453611c316d3::t_2e59c32f4cb57d 622
+site/app/examples/annotations/[annotation]/PageContent.tsx
+  s_0c453611c316d3::t_afcd13ac02e826 114
+skills/chart-visualization/references/annotations.md
+  s_0c453611c316d3::t_ba13f5f6f00f41 78-81,235-236,243-244,255
+site/app/examples/examplesData/scatter-chart.ts
+  s_0c453611c316d3::t_e83c032bcbc5c0 69-71,74,714-730
+  s_0c453611c316d3::t_60b643e260f487 72-73
+  s_0c453611c316d3::t_1e70d683d326a2 68,731
+site/messages/zh.json
+  s_0c453611c316d3::t_afcd13ac02e826 1767-1807
+site/app/examples/[chart]/PageContent.tsx
+  s_0c453611c316d3::t_60b643e260f487 125-127
+site/app/examples/examplesData/line-chart.ts
+  s_0c453611c316d3::t_60b643e260f487 263-269,275-281
+  s_0c453611c316d3::t_e83c032bcbc5c0 1-16,257-262,270-274,282-293
+site/app/examples/examplesData/liquid-chart.ts
+  s_0c453611c316d3::t_e83c032bcbc5c0 38-40,43,108-119
+  s_0c453611c316d3::t_60b643e260f487 41-42
+  s_0c453611c316d3::t_e168476814835b 37
+site/content/docs/annotations.mdx
+  s_0c453611c316d3::t_afcd13ac02e826 7-8
+  s_0c453611c316d3::t_ba13f5f6f00f41 193-194,202,244
+  s_0c453611c316d3::t_79b2c2bce84405 245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e0fe8abdaaa4fd0892daf61c99b838fb611443ab",
+  "prompts": {},
+  "sessions": {
+    "s_0c453611c316d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2777c-667f-7e03-91f8-2073903c210b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_07b8f6e5aa9cd6": 2,
+    "t_2b95651172d3f5": 2,
+    "t_2fe5e907704b1c": 2,
+    "t_60b643e260f487": 2,
+    "t_abbe718e961130": 2,
+    "t_afcd13ac02e826": 2,
+    "t_ba13f5f6f00f41": 2,
+    "t_e83c032bcbc5c0": 2
+  }
+}
