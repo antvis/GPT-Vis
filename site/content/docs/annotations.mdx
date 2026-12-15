@@ -4,6 +4,8 @@ GPT-Vis provides **28 analysis annotations** and six drawing primitives. Put the
 
 This guide describes the current source. Before using an npm or CDN build, verify that the chosen release includes the required annotations; an older build does not gain these capabilities by installing the Skill.
 
+For example, `1.5.0` does not support `quadrant.highlight`, dynamic line bands, `thresholdY.span`, `point.dropTo`, or heatmap annotations. It also predates the per-series `last` and event intersection behaviors described below.
+
 ## Start with one annotation
 
 ```json
@@ -188,6 +190,8 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 `quadrant` requires both numeric axis dividers in `data`. `labels` overrides `topRight`, `topLeft`, `bottomLeft`, and `bottomRight`; set a name to `""` to hide it. `label` controls the two divider labels; `label: ""` hides all text.
 
+Set `highlight` to one of those four region names, such as `"topRight"`, to shade only that region. The two dividers and region labels remain. Omit `highlight` to shade all four regions. This does not select scatter points; use a separate `type: "highlight"` annotation for that. See the [interactive quadrant examples](/examples/annotations/quadrant#visual-examples).
+
 `centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with no halo by default; `pulse: true` opts into one.
 
 ```json
@@ -195,6 +199,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -235,6 +240,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
 With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. For a dynamic band on a line chart, keep the bounds on the annotation, not in the chart's data rows:
 

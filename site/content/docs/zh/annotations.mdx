@@ -4,6 +4,8 @@ GPT-Vis 提供 **28 种分析标注**和 6 种基础标注，通过图表配置�
 
 本页对应当前源码。使用 npm 或 CDN 构建前，请确认所选版本包含需要的标注；安装 Skill 不会给旧版 SDK 增加能力。
 
+例如，`1.5.0` 不支持 `quadrant.highlight`、折线动态区间带、`thresholdY.span`、`point.dropTo` 或热力图标注，也没有下文的逐系列 `last` 和事件交点行为。
+
 <h2 id="start-with-one-annotation">从一个标注开始</h2>
 
 ```json
@@ -188,6 +190,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `quadrant` 的 `data` 必须包含两个数值轴的分界值。`labels` 分别覆盖 `topRight`、`topLeft`、`bottomLeft`、`bottomRight`，单个名称设为 `""` 隐藏该名称。`label` 控制两条分界线说明，`label: ""` 隐藏全部文字。
 
+`highlight` 可取上述四个区域名之一，例如 `"topRight"` 只填充右上区域，仍保留两条分界线和各区域标签。省略时填充四个区域。这个参数不选择散点；需要强调观测点时另用 `type: "highlight"`。参见[象限交互示例](/zh/examples/annotations/quadrant#visual-examples)。
+
 `centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用十字标记、无光晕；`pulse: true` 可开启。
 
 ```json
@@ -195,6 +199,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
   {
     "type": "quadrant",
     "data": { "x": 3, "y": 40 },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High investment / high return",
       "topLeft": "Low investment / high return",
@@ -235,6 +240,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、热力图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
+
+在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
 固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线图要画动态区间带时，把边界留在标注里，不改图表的数据行：
 

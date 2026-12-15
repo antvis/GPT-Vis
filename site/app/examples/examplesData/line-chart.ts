@@ -1,3 +1,19 @@
+import type { Annotation } from '../../../../src';
+
+const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
+  time: index + 1,
+  value,
+}));
+type LineRow = (typeof dailyRequests)[number] & { group?: string };
+
+function lineAnnotationExample(
+  title: string,
+  annotations: Annotation<LineRow>[],
+  data: LineRow[] = dailyRequests,
+) {
+  return { title, description: title, dsl: undefined, json: { type: 'line', data, annotations } };
+}
+
 export const lineChartData = {
   id: 'line-chart',
   name: 'Line Chart',
@@ -238,5 +254,42 @@ export const lineChartData = {
       },
       dsl: 'vis line\ndata\n  - time 2026-01\n    value 42.8\n    group Organic\n  - time 2026-02\n    value 45.6\n    group Organic\n  - time 2026-03\n    value 48.1\n    group Organic\n  - time 2026-04\n    value 51.4\n    group Organic\n  - time 2026-05\n    value 54.2\n    group Organic\n  - time 2026-06\n    value 58.7\n    group Organic\n  - time 2026-07\n    value 61.5\n    group Organic\n  - time 2026-08\n    value 64.9\n    group Organic\n  - time 2026-09\n    value 68.3\n    group Organic\n  - time 2026-10\n    value 72.1\n    group Organic\n  - time 2026-11\n    value 75.8\n    group Organic\n  - time 2026-12\n    value 79.4\n    group Organic\n  - time 2026-01\n    value 31.2\n    group Paid\n  - time 2026-02\n    value 34.5\n    group Paid\n  - time 2026-03\n    value 39.8\n    group Paid\n  - time 2026-04\n    value 43.1\n    group Paid\n  - time 2026-05\n    value 47.6\n    group Paid\n  - time 2026-06\n    value 52.3\n    group Paid\n  - time 2026-07\n    value 49.7\n    group Paid\n  - time 2026-08\n    value 55.4\n    group Paid\n  - time 2026-09\n    value 59.2\n    group Paid\n  - time 2026-10\n    value 63.8\n    group Paid\n  - time 2026-11\n    value 67.1\n    group Paid\n  - time 2026-12\n    value 70.6\n    group Paid\ntitle "Monthly Traffic by Channel"\naxisXTitle Month\naxisYTitle "Visits (10K)"',
     },
+    lineAnnotationExample('Point guides to both axes', [
+      { type: 'point', data: { time: 4 }, dropTo: ['x', 'y'], pulse: false },
+    ]),
+    lineAnnotationExample('Changing reference band without point selection', [
+      {
+        type: 'range',
+        range: [
+          [1, 26, 49],
+          [2, 32, 58],
+          [3, 34, 70],
+          [5, 48, 77],
+          [6, 54, 92],
+        ],
+      },
+    ]),
+    lineAnnotationExample(
+      'Emphasize two points and a separate series',
+      [
+        {
+          type: 'highlight',
+          data: [
+            { time: 2, group: 'Actual' },
+            { time: 4, group: 'Actual' },
+          ],
+        },
+        { type: 'group', data: { group: 'Budget' } },
+      ],
+      dailyRequests.flatMap((row, index) => [
+        { ...row, group: 'Actual' },
+        { ...row, value: 32 + index * 6, group: 'Budget' },
+      ]),
+    ),
+    lineAnnotationExample('Keep valid targets when an anchor is missing', [
+      { type: 'highlight', data: [{ time: 3 }, { time: 9 }] },
+      { type: 'point', data: [{ time: 5 }, { time: 9 }], pulse: false },
+      { type: 'connector', data: [{ time: 3 }, { time: 9 }], label: 'Comparison' },
+    ]),
   ],
 };

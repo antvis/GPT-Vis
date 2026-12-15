@@ -1,10 +1,16 @@
 根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
+官网预览使用当前源码。npm 和 CDN 的 `1.5.0` 不包含热力图，也不支持用 `scatter.data[].size` 设置气泡面积。请使用包含这些功能的发布版本，或从源码构建。
+
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
 条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
-查看交互示例：[以零为基线的地区销售额变化](/zh/examples/bar-chart#visual-examples)、[瀑布图增减量的默认符号](/zh/examples/waterfall-chart#visual-examples)和[保留两位小数的环形图占比](/zh/examples/pie-chart#visual-examples)。
+查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
+
+<h2 id="bubble-scatter">气泡散点图</h2>
+
+在散点数据行中用有限正数 `size` 表达第三个变量，例如人口。传原始数值，不要先转为半径：有效值不同时，气泡**面积**与原始数值成正比。缺失、无效或所有有效值相同时使用普通散点大小。`style.mark.point.size` 控制普通点的像素半径，最大气泡的半径是它的两倍。样式尺寸设为 `0` 会隐藏散点，保留坐标轴和标注。参见[散点图交互示例](/zh/examples/scatter-chart#visual-examples)。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 

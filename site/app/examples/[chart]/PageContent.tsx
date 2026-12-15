@@ -122,7 +122,9 @@ export default function ChartDocContent({
           id="visual-examples-heading"
           eyebrow={t('01 / EXPLORE')}
           title={t('See it in action.')}
-          description={t('Switch to Code to copy an example.')}
+          description={t(
+            'Previews use the current source. Use an SDK release that supports the configuration you copy.',
+          )}
         />
         <div className="example-live-list">
           {chartData.examples.map((example, exampleIndex) => (

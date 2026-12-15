@@ -35,6 +35,13 @@ export const liquidChartData = {
             description: 'Chart shape, default is "circle".',
           },
           {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Use false to hide the center label, or a D3 percentage format such as .2% to show two decimal places.',
+          },
+          {
             property: 'title',
             type: 'optional',
             valueType: 'string',
@@ -97,6 +104,18 @@ export const liquidChartData = {
         title: 'System Availability',
       },
       dsl: 'vis liquid\npercent 0.999\nshape rect\ntitle "System Availability"',
+    },
+    {
+      title: 'Fill level with a two-decimal percentage',
+      description: 'Fill level with a two-decimal percentage',
+      json: { type: 'liquid', percent: 0.375, label: { format: '.2%' } },
+      dsl: 'vis liquid\npercent 0.375\nlabel\n  format ".2%"',
+    },
+    {
+      title: 'Fill level without a center label',
+      description: 'Fill level without a center label',
+      json: { type: 'liquid', percent: 0.375, label: false },
+      dsl: 'vis liquid\npercent 0.375\nlabel false',
     },
   ],
 };

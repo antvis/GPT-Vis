@@ -1,10 +1,16 @@
 Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
+The website previews the current source. The npm and CDN builds of `1.5.0` do not include heatmaps or bubble sizing via `scatter.data[].size`. Use a release that includes those features, or build from source.
+
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
 Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
 
-See the live examples for [signed sales changes around zero](/examples/bar-chart#visual-examples), [default signs for waterfall changes](/examples/waterfall-chart#visual-examples), and [two-decimal shares in a donut chart](/examples/pie-chart#visual-examples).
+See live label examples for [bar](/examples/bar-chart#visual-examples), [column](/examples/column-chart#visual-examples), [waterfall](/examples/waterfall-chart#visual-examples), [funnel](/examples/funnel-chart#visual-examples), [pie](/examples/pie-chart#visual-examples), and [liquid](/examples/liquid-chart#visual-examples).
+
+<h2 id="bubble-scatter">Bubble scatter plots</h2>
+
+Add a finite positive `size` to each scatter observation to encode a third variable, such as population. Pass the original value, not a radius: when valid sizes differ, bubble **area** is proportional to that value. Missing or invalid sizes fall back to ordinary dots, as do equal valid sizes. `style.mark.point.size` controls the ordinary dot radius in pixels; the largest bubble uses twice that radius. A style size of `0` hides the points while keeping axes and annotations. See the [scatter examples](/examples/scatter-chart#visual-examples).
 
 ## Trends and comparisons
 

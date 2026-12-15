@@ -75,6 +75,10 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 ]
 ```
 
+折线的 `highlight` 按观测条件选择时只强调点，即使选中同一系列的所有点；要强调整条线，用 `group` 或只包含系列字段的 `highlight` 选择器。点和系列可以同时强调，样式互不覆盖。
+
+选择器匹配零行或多行、或坐标无法映射时，`text`、`point` 跳过对应标记；`path` 或 `connector` 缺少必需锚点时跳过整条连接。统计图和网络图的 `highlight` 保留所有匹配目标，忽略失配项；若全部失配，不会淡化原图。
+
 `range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
 ## 选择与强调（16 种分析标注）
@@ -228,11 +232,15 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值，可用 `span: [from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
 
+`event` 用来定位观测的选择器若匹配不到或匹配多行，会被跳过；只提供事件轴字段时不要求唯一匹配观测。
+
 rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同类型，数值有限且有序，字符串对应分类或时间。rangeInside/rangeOutside 则按数值选中观测并绘制参考背景。
 
 ### 象限与中心
 
 `quadrant` 的 `data` 必须包含两个数值轴的分界值。`labels` 分别覆盖 `topRight`、`topLeft`、`bottomLeft`、`bottomRight`，单个名称设为 `""` 隐藏该名称。`label` 控制两条分界线说明，`label: ""` 隐藏全部文字。
+
+`highlight` 可取上述四个区域名之一，例如 `highlight: "topRight"` 只填充右上区域。两条分界线和各区域标签仍保留；省略 `highlight` 时填充所有四个区域。这个参数不选择散点，按观测强调点应另用 `type: "highlight"`。
 
 `centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用十字标记、无光晕；`pulse: true` 可开启。
 
@@ -244,6 +252,7 @@ rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同
       "x": 3,
       "y": 40
     },
+    "highlight": "topRight",
     "labels": {
       "topRight": "High return",
       "bottomLeft": "Low return"

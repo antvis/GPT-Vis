@@ -326,13 +326,25 @@ export type AnnotationVariant = {
 };
 
 const selectedObservations = [{ variant: 'selected', title: 'Analyze selected observations' }];
+const dynamicBand = [
+  [1, 20, 42],
+  [2, 23, 46],
+  [3, 26, 49],
+  [5, 30, 56],
+  [6, 34, 64],
+  [7, 41, 73],
+  [8, 49, 87],
+];
 const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   maxX: selectedObservations,
   minX: selectedObservations,
   maxY: selectedObservations,
   minY: selectedObservations,
   first: selectedObservations,
-  last: selectedObservations,
+  last: [
+    ...selectedObservations,
+    { variant: 'per-series', title: 'Last valid observation per series', chart: 'line' },
+  ],
   peak: [
     {
       variant: 'prominent',
@@ -359,9 +371,21 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   ],
   rangeInside: [
     { variant: 'narrow', title: 'Narrower value interval', options: { range: [40, 55] } },
+    {
+      variant: 'dynamic',
+      title: 'Inside a changing band',
+      chart: 'line',
+      options: { range: dynamicBand },
+    },
   ],
   rangeOutside: [
     { variant: 'narrow', title: 'Narrower value interval', options: { range: [40, 55] } },
+    {
+      variant: 'dynamic',
+      title: 'Outside a changing band',
+      chart: 'line',
+      options: { range: dynamicBand },
+    },
   ],
   outlier: [{ variant: 'factor', title: 'Wider IQR fences', options: { factor: 3 } }],
   group: [{ variant: 'stacked', title: 'Highlight a stacked series' }],
@@ -384,9 +408,27 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   ],
   quantile: [{ variant: 'lower', title: 'Lower quartile', options: { p: 0.25 } }],
   thresholdX: [{ variant: 'position', title: 'Move the X reference' }],
-  thresholdY: [{ variant: 'higher', title: 'Higher Y threshold', options: { threshold: 90 } }],
+  thresholdY: [
+    { variant: 'higher', title: 'Higher Y threshold', options: { threshold: 90 } },
+    {
+      variant: 'numeric-span',
+      title: 'Threshold over part of the time axis',
+      chart: 'line',
+      options: { span: [2, 6] },
+    },
+    {
+      variant: 'category-span',
+      title: 'Threshold across selected categories',
+      chart: 'bar',
+      options: { span: ['B', 'F'] },
+    },
+  ],
   target: [{ variant: 'path', title: 'Changing target baseline' }],
-  event: [{ variant: 'multiple', title: 'Multiple event positions' }],
+  event: [
+    { variant: 'multiple', title: 'Multiple event positions' },
+    { variant: 'intersections', title: 'Event line with curve intersections', chart: 'line' },
+    { variant: 'reference-only', title: 'Event line without intersection markers', chart: 'line' },
+  ],
   rangeX: [{ variant: 'wide', title: 'Wider X interval' }],
   rangeY: [{ variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } }],
   quadrant: [
@@ -402,12 +444,22 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
         },
       },
     },
+    {
+      variant: 'single-region',
+      title: 'Shade only the upper-right quadrant',
+      options: { highlight: 'topRight', style: { fillOpacity: 0.18 } },
+    },
   ],
   centroid: [{ variant: 'weighted', title: 'Weighted center' }],
   crossing: [
     { variant: 'series', title: 'Two-series intersections' },
     { variant: 'up', title: 'Upward crossings only', options: { direction: 'up' } },
     { variant: 'down', title: 'Downward crossings only', options: { direction: 'down' } },
+    {
+      variant: 'label',
+      title: 'Name an upward crossing',
+      options: { direction: 'up', label: 'Target reached' },
+    },
   ],
 };
 
@@ -486,9 +538,23 @@ export function annotationExample(
       options.stack = true;
     }
   }
+  if (example.type === 'last' && variant === 'per-series') {
+    data = data.flatMap((row, index) => [
+      { ...row, group: 'Actual' },
+      ...(index < 6 ? [{ ...row, [yField]: Number(row[yField]) * 0.7, group: 'Budget' }] : []),
+    ]);
+  }
   if (example.type === 'event') annotation.data = { [xField]: xValue(3) };
   if (example.type === 'event' && variant === 'multiple')
     annotation.data = [{ [xField]: xValue(1) }, { [xField]: xValue(5) }];
+  if (example.type === 'event' && (variant === 'intersections' || variant === 'reference-only')) {
+    data = data.flatMap((row) => [
+      { ...row, group: 'Actual' },
+      { ...row, [yField]: Number(row[yField]) * 0.7, group: 'Budget' },
+    ]);
+    if (variant === 'reference-only')
+      annotation.data = { [xField]: xValue(3), [yField]: sampleValues[3] };
+  }
   if (example.type === 'contribution')
     annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(data.length - 1) }];
   if (example.type === 'contribution' && variant === 'single')

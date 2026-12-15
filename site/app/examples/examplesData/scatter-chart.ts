@@ -66,6 +66,13 @@ export const scatterChartData = {
             description: 'Group name.',
           },
           {
+            property: 'data.size',
+            type: 'optional',
+            valueType: 'number',
+            description:
+              'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
+          },
+          {
             property: 'title',
             type: 'optional',
             valueType: 'string',
@@ -703,6 +710,24 @@ export const scatterChartData = {
         axisYTitle: 'Conversion Rate (%)',
       },
       dsl: 'vis scatter\ndata\n  - x 18\n    y 3.2\n    group "New Customers"\n  - x 26\n    y 4.1\n    group "New Customers"\n  - x 34\n    y 4.8\n    group "New Customers"\n  - x 43\n    y 5.5\n    group "New Customers"\n  - x 55\n    y 5.9\n    group "New Customers"\n  - x 16\n    y 4.4\n    group "Returning Customers"\n  - x 24\n    y 5.3\n    group "Returning Customers"\n  - x 32\n    y 6.1\n    group "Returning Customers"\n  - x 41\n    y 6.8\n    group "Returning Customers"\n  - x 52\n    y 7.4\n    group "Returning Customers"\n  - x 20\n    y 5.8\n    group "VIP Customers"\n  - x 29\n    y 6.9\n    group "VIP Customers"\n  - x 38\n    y 7.8\n    group "VIP Customers"\n  - x 47\n    y 8.6\n    group "VIP Customers"\n  - x 58\n    y 9.1\n    group "VIP Customers"\ntitle "Campaign Efficiency by Audience Segment"\naxisXTitle "Cost per Acquisition (USD)"\naxisYTitle "Conversion Rate (%)"',
+    },
+    {
+      title: 'Bubble area shows store traffic',
+      description: 'Bubble area shows store traffic',
+      json: {
+        type: 'scatter',
+        data: [
+          { x: 11, y: 4.2, size: 300 },
+          { x: 19, y: 7.6, size: 750 },
+          { x: 24, y: 5.1, size: 1250 },
+          { x: 31, y: 8.8, size: 2100 },
+          { x: 38, y: 6.2 },
+          { x: 45, y: 9.4, size: 1500 },
+        ],
+        axisXTitle: 'Average order value (USD)',
+        axisYTitle: 'Conversion rate (%)',
+      },
+      dsl: 'vis scatter\ndata\n  - x 11\n    y 4.2\n    size 300\n  - x 19\n    y 7.6\n    size 750\n  - x 24\n    y 5.1\n    size 1250\n  - x 31\n    y 8.8\n    size 2100\n  - x 38\n    y 6.2\n  - x 45\n    y 9.4\n    size 1500\naxisXTitle "Average order value (USD)"\naxisYTitle "Conversion rate (%)"',
     },
   ],
 };

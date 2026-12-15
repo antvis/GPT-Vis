@@ -25,6 +25,37 @@ export function getAnnotationOptions(type: AnalysisType): readonly ExampleOption
   );
 }
 
+const intervalGuide = {
+  useCases: [
+    'Emphasize values within or beyond a reference interval.',
+    'Keep the bounds visible while highlighting observations.',
+  ],
+  notes: [
+    'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Heatmaps and tables highlight cells without a reference band.',
+    'Dynamic bands are line-only. Missing bounds break the band, and dimOpacity affects unselected points, not the source line.',
+    'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
+  ],
+  options: [
+    {
+      property: 'range',
+      valueType: '[number, number] | [string | number, number, number][]',
+      type: 'required',
+      description:
+        'Use fixed [lower, upper] bounds, or on line charts pass [x, lower, upper] samples. Match the exact source X values.',
+    },
+    {
+      property: 'data',
+      valueType: 'Selection | TableMapping',
+      type: 'optional',
+      description: 'Optional chart selection; tables require a calculation mapping.',
+    },
+  ],
+} satisfies {
+  useCases: readonly string[];
+  notes: readonly string[];
+  options: readonly ExampleOption[];
+};
+
 export const annotationGuides = {
   maxX: {
     useCases: [
@@ -120,11 +151,12 @@ export const annotationGuides = {
   },
   last: {
     useCases: [
-      'Mark the start or end of the input sequence.',
-      'Explain the first or last observation after selection.',
+      'Mark the latest available observation in each series.',
+      'Explain the final observation in a filtered selection.',
     ],
     notes: [
-      'Uses filtered input order, without sorting by X. Across multiple series, selection is overall rather than per series.',
+      'Without data, selects each visible series’ last valid observation in input order. Heatmaps select one final valid cell, not one per row or column.',
+      'With data, selects only the last matching observation in input order across all series. No X sorting is applied.',
     ],
     options: [
       {
@@ -452,6 +484,12 @@ export const annotationGuides = {
         type: 'required',
         description: 'Finite numeric reference value.',
       },
+      {
+        property: 'span',
+        valueType: '[number, number] | [string, string]',
+        type: 'optional',
+        description: 'Logical X-axis endpoints of the line. Omit to span the plot.',
+      },
     ],
   },
   target: {
@@ -552,54 +590,8 @@ export const annotationGuides = {
       },
     ],
   },
-  rangeInside: {
-    useCases: [
-      'Emphasize values within or beyond a reference interval.',
-      'Keep the bounds visible while highlighting observations.',
-    ],
-    notes: [
-      'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Tables highlight cells without a reference band.',
-      'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
-    ],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number]',
-        type: 'required',
-        description: 'Ordered finite numeric bounds.',
-      },
-      {
-        property: 'data',
-        valueType: 'Selection | TableMapping',
-        type: 'optional',
-        description: 'Optional chart selection; tables require a calculation mapping.',
-      },
-    ],
-  },
-  rangeOutside: {
-    useCases: [
-      'Emphasize values within or beyond a reference interval.',
-      'Keep the bounds visible while highlighting observations.',
-    ],
-    notes: [
-      'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Tables highlight cells without a reference band.',
-      'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
-    ],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number]',
-        type: 'required',
-        description: 'Ordered finite numeric bounds.',
-      },
-      {
-        property: 'data',
-        valueType: 'Selection | TableMapping',
-        type: 'optional',
-        description: 'Optional chart selection; tables require a calculation mapping.',
-      },
-    ],
-  },
+  rangeInside: intervalGuide,
+  rangeOutside: intervalGuide,
   quadrant: {
     useCases: [
       'Divide a scatter plot into four decision regions.',
@@ -621,6 +613,13 @@ export const annotationGuides = {
         type: 'optional',
         description: 'Names for topRight, topLeft, bottomLeft, and bottomRight.',
       },
+      {
+        property: 'highlight',
+        valueType: "'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight'",
+        type: 'optional',
+        description:
+          'Shade one region and keep the dividers and labels. Omit to shade all four regions.',
+      },
     ],
   },
   event: {
@@ -629,7 +628,8 @@ export const annotationGuides = {
       'Align a supplied event position with a trend.',
     ],
     notes: [
-      'Events are supplied by the caller, not detected. Use positions or selectors that identify a unique observation.',
+      'Events are supplied by the caller, not detected. Unresolved or ambiguous observation selectors are skipped.',
+      'On line and area charts, an axis-only position marks the intersections as well as the reference line. A full coordinate or unique observation selector draws only the reference line.',
     ],
     options: [
       {
@@ -655,6 +655,7 @@ export const annotationGuides = {
     notes: [
       'Line and area only, with unstacked series. Use either a finite threshold or exactly two source-series selectors.',
       'Missing observations break crossings. Direction compares the first selected series against the second.',
+      'Crossing markers have no coordinate readouts or labels by default. Set label to add an explanation.',
     ],
     options: [
       {
