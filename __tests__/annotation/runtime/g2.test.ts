@@ -1980,14 +1980,17 @@ describe('G2 native annotation adapter', () => {
     { chartType: 'scatter', type: 'point', pulse: false },
     { chartType: 'scatter', type: 'point', pulse: true },
     { chartType: 'scatter', type: 'point', pulse: undefined },
-    { chartType: 'line', type: 'event', pulse: undefined },
+    { chartType: 'line', type: 'event', pulse: undefined, eventData: { x: 4 } },
+    { chartType: 'line', type: 'event', pulse: undefined, eventData: { x: 4, y: 5 } },
+    { chartType: 'line', type: 'event', pulse: undefined, eventData: { x: 4, group: 'Actual' } },
     { chartType: 'line', type: 'topN', pulse: undefined },
     { chartType: 'area', type: 'topN', pulse: undefined },
   ] as const)(
-    'updates and cleans native point halos for $chartType $type (pulse=$pulse)',
-    ({ chartType, type, pulse }) => {
+    'updates and cleans native point halos for $chartType $type (case %#)',
+    (testCase) => {
+      const { chartType, type, pulse } = testCase;
       const data: Row[] = [
-        { x: 4, y: 5 },
+        { x: 4, y: 5, group: 'Actual' },
         { x: 8, y: 2 },
       ];
       const { chart, library, draw, marks, coordinate } = setup(data);
@@ -2033,7 +2036,7 @@ describe('G2 native annotation adapter', () => {
         type === 'point'
           ? { type, data: { x: 4, y: 5 }, pulse, style: { size: 5 } }
           : type === 'event'
-            ? { type, data: { x: 4 }, label: '', style: { stroke: '#123' } }
+            ? { type, data: testCase.eventData, label: '', style: { stroke: '#123' } }
             : { type, label: '', n: 1 };
       const cleanup = bindAnnotations({
         renderer: 'g2',

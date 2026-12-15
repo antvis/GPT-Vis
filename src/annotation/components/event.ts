@@ -49,10 +49,7 @@ export const event: AnnotationComponent<'event'> = {
               const key = useSourceGeometry ? data : data[otherField];
               if (seen.has(key)) return [];
               seen.add(key);
-              return point.create(
-                { data, label: '', pulse: false },
-                { useSourceGeometry, halo: false, dimOpacity: 1 },
-              );
+              return point.create({ data, label: '' }, { useSourceGeometry, dimOpacity: 1 });
             }),
           ];
         }

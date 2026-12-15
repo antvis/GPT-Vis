@@ -176,7 +176,7 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 - **Complete coordinate**, such as `{ "time": 4, "value": 68 }`: the line is at `time: 4` and only `(4, 68)` is marked, even if that coordinate is not on a curve.
 - **Unique observation selector**, such as `{ "time": 4, "group": "Actual" }`: only the selected point is marked while it is visible. A selector matching zero or multiple observations is skipped.
 
-Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. The explicit markers are static, do not dim other points, and do not repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
+Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. Both use the same default pulsing halo. Explicit markers do not dim other points or repeat the event label. `label: ""` hides the text, not the marks. `event` does not detect change points. Compare the [interactive event examples](/examples/annotations/event#visual-examples).
 
 **Migrating from `1.5.0`:** A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use `path` and pass only the resolved event-axis value. For example, replace an event at `(4, 76)` with `{"type":"path","data":{"time":4},"label":"Event: 4","style":{"lineDash":[4,4]}}`. For a point without a reference line, use `point`.
 

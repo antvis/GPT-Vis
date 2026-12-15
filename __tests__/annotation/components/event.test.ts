@@ -23,7 +23,7 @@ describe('event', () => {
   it('resolves a unique business selector onto the requested axis', () => {
     expect(resolve({ data: { time: 2, group: 'A' }, axis: 'y' })).toMatchObject([
       { type: 'path', data: { revenue: 30 } },
-      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '', pulse: false },
+      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '' },
     ]);
   });
 
@@ -65,9 +65,9 @@ describe('event', () => {
       }),
     ).toMatchObject([
       { type: 'path', data: { time: 2 } },
-      { type: 'point', data: { time: 2, revenue: 42 }, label: '', pulse: false },
+      { type: 'point', data: { time: 2, revenue: 42 }, label: '' },
       { type: 'path', data: { time: 0 } },
-      { type: 'point', data: { time: 0, group: 'A' }, label: '', pulse: false },
+      { type: 'point', data: { time: 0, group: 'A' }, label: '' },
     ]);
   });
 
@@ -85,8 +85,8 @@ describe('event', () => {
       }),
     ).toMatchObject([
       { type: 'path', data: { time: 2 }, label: 'Launch' },
-      { type: 'point', data: { time: 2, revenue: 42 }, label: '', pulse: false },
-      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '', pulse: false },
+      { type: 'point', data: { time: 2, revenue: 42 }, label: '' },
+      { type: 'point', data: { time: 2, revenue: 30, group: 'A' }, label: '' },
     ]);
   });
 
