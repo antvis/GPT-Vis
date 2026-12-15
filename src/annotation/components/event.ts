@@ -51,7 +51,7 @@ export const event: AnnotationComponent<'event'> = {
               seen.add(key);
               return point.create(
                 { data, label: '', pulse: false },
-                { useSourceGeometry, halo: false, focus: false },
+                { useSourceGeometry, halo: false, dimOpacity: 1 },
               );
             }),
           ];

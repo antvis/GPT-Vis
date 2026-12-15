@@ -309,6 +309,25 @@ describe('G2 native annotation adapter', () => {
     expect(points.map(center)).toEqual([[50, 60]]);
   });
 
+  it('keeps unselected source points at full opacity with a hollow event marker', () => {
+    const data = [
+      { x: 2, y: 4 },
+      { x: 7, y: 5 },
+    ];
+    const { chart, draw } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: getThemeObject('line', 'default', { mark: { point: { shape: 'hollow' } } }),
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'event', data: { x: 2, y: 4 } }],
+    });
+    expect(draw()[1].map(center)).toEqual([[20, 60]]);
+    const sourcePoint = (chart.options() as Options).children[1];
+    expect(sourcePoint.style.opacity(data[1])).toBe(1);
+  });
+
   it.each([
     { chartType: 'line', x: 5, centers: [[50, 90]], labels: ['1'] },
     {
