@@ -3,6 +3,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
+import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -175,6 +177,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
