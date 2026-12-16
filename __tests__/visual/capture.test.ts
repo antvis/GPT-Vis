@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { accessSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   chromium,
   type Browser,
@@ -213,6 +213,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
 
   beforeAll(async () => {
     accessSync(bundle);
+    mkdirSync(output, { recursive: true });
     browser = await chromium.launch({ args: ['--disable-lcd-text'] });
     context = await newVisualContext(browser);
   }, 30_000);
@@ -235,9 +236,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         }
         assert.ok(!image.equals(baseline), 'Annotation did not change the rendered chart');
       }
-      const path = join(output, `${id}.png`);
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileSync(path, image);
+      writeFileSync(join(output, `${id}.png`), image);
     }, 45_000);
   }
 });
