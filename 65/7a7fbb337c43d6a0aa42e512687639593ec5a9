@@ -1,0 +1,162 @@
+__tests__/visual/charts/histogram/chart-histogram-zero-label-narrow.ts
+  s_4de510cb5361fb::t_1b0b55a6e2593a 1-3,5-6
+  s_4de510cb5361fb::t_8214da1bd8cb18 4
+src/syntax/parser.ts
+  s_4de510cb5361fb::t_0f1dd1b006d1ae 80-86
+  s_4de510cb5361fb::t_3e8e4b9e996f0e 90
+  s_4de510cb5361fb::t_ddcfb871394c0a 79,87
+site/scripts/check-examples.mjs
+  s_4de510cb5361fb::t_b9f568161cdd59 94,99
+site/content/docs/charts.mdx
+  s_4de510cb5361fb::t_69bf0559550f50 45
+  s_4de510cb5361fb::t_68933ebb1d24fa 41,43,46,50,53-55,58-59,64
+  s_4de510cb5361fb::t_4e26fb44ff1510 39-40,42,44,47-49,51-52,56-57,60-63,65
+__tests__/visual/charts/histogram/chart-histogram-zero-label-negative.ts
+  s_4de510cb5361fb::t_1b0b55a6e2593a 1-11
+src/annotation/runtime/g2.ts
+  s_4de510cb5361fb::t_0bf84bd86c49fa 74-79,132-137,154,472-473
+  s_4de510cb5361fb::t_bddbf30a2d8742 143-153
+__tests__/visual/charts/histogram/chart-histogram-automatic-bins-with-range-colors.ts
+  s_4de510cb5361fb::t_444dfc7a0aed15 4-5,7-13
+  s_4de510cb5361fb::t_8214da1bd8cb18 6
+  s_4de510cb5361fb::t_aaee76b9442c39 1-3
+site/content/docs/zh/charts.mdx
+  s_4de510cb5361fb::t_4e26fb44ff1510 39-40,42,44,47-49,51-52,56-57,60-63,65
+  s_4de510cb5361fb::t_69bf0559550f50 45
+  s_4de510cb5361fb::t_68933ebb1d24fa 41,43,46,50,53-55,58-59,64
+src/vis/histogram/zero-label.ts
+  s_4de510cb5361fb::t_1b0b55a6e2593a 71,85-88
+  s_4de510cb5361fb::t_c0bbdb814ea118 1-70,72-84,89-92
+__tests__/vis/histogram.test.ts
+  s_4de510cb5361fb::t_68933ebb1d24fa 4
+  s_4de510cb5361fb::t_92d739cca2633a 174,176-177,477,503
+  s_4de510cb5361fb::t_69bf0559550f50 237,239-244,246-251,253-260,263-264,267
+  s_4de510cb5361fb::t_0f1dd1b006d1ae 157-163,166,212-213,215-229,233-235,327-328,330-336,338-339,480-488
+  s_4de510cb5361fb::t_6344fc2977c68c 434
+  s_4de510cb5361fb::t_1b0b55a6e2593a 5,119,252,261,265-266,517-543
+  s_4de510cb5361fb::t_054847b0d2b49b 154-155
+  s_4de510cb5361fb::t_641bd1da8e6ae8 270-274,284-302
+  s_4de510cb5361fb::t_be6f92e777de01 118,310-324,430-433,435-447,491-502,504-516
+  s_4de510cb5361fb::t_bd2e2e3e900e36 165,171,201,209,214,230,232,303,307,329,337
+  s_4de510cb5361fb::t_444dfc7a0aed15 122-123,140-141,371-374,398-406,412-416,422-425,458-463
+  s_4de510cb5361fb::t_80cdb633d7dc61 1,8-20,98-117,151,153,164,172,178,200,202-208,210-211,236,238,268-269,304-306,308-309,325-326,340-343,345,464-476,478-479,489-490
+  s_4de510cb5361fb::t_85390a5bf78455 120-121,124-139,142-148,152,156,167-170,346-370,375-397,407-411,417-421,426-429,448-457
+  s_4de510cb5361fb::t_3a30378d696510 276-280
+  s_4de510cb5361fb::t_281e6bf08c0dce 275,281-283
+  s_4de510cb5361fb::t_bddbf30a2d8742 175
+  s_4de510cb5361fb::t_19cbf37f3883a5 344
+  s_4de510cb5361fb::t_97b11a79b979eb 173,231,245,262
+site/content/docs/zh/annotations.mdx
+  s_4de510cb5361fb::t_4e26fb44ff1510 85,139
+  s_4de510cb5361fb::t_043b11c2e159e0 140
+site/messages/zh.json
+  s_4de510cb5361fb::t_4e26fb44ff1510 824-825,830-832
+  s_4de510cb5361fb::t_aaee76b9442c39 826-827
+  s_4de510cb5361fb::t_8214da1bd8cb18 828-829
+src/vis/histogram/bins.ts
+  s_4de510cb5361fb::t_85390a5bf78455 52-53
+  s_4de510cb5361fb::t_0bf84bd86c49fa 2,11,13-18,21-34,79-81,87-96,123
+  s_4de510cb5361fb::t_6344fc2977c68c 82-86
+  s_4de510cb5361fb::t_3e8e4b9e996f0e 1,3-10,12,19-20,35-51,54-63,71-78,97-98,109-122,124-128
+  s_4de510cb5361fb::t_444dfc7a0aed15 64-70,99-108
+src/vis/histogram/index.ts
+  s_4de510cb5361fb::t_3e8e4b9e996f0e 7,23-26,70,88-89,95-96,111-112,119,131,133,137-140,147-149,213
+  s_4de510cb5361fb::t_c0bbdb814ea118 9,194,197,206
+  s_4de510cb5361fb::t_641bd1da8e6ae8 6,100,158-161,176,186
+  s_4de510cb5361fb::t_69bf0559550f50 71-73,157,162-175,177-185,187-189,193,195,199-203
+  s_4de510cb5361fb::t_36437486e509d8 156
+  s_4de510cb5361fb::t_be98a9182ec299 2-3,11-14,27-30,90-91,108-110,127,129-130,141,143,154-155,204-205,207-208,219-226
+  s_4de510cb5361fb::t_0bf84bd86c49fa 8,113-117
+  s_4de510cb5361fb::t_444dfc7a0aed15 209-212
+  s_4de510cb5361fb::t_152b59ed54b88f 10,190-192,196,198
+__tests__/visual/annotations/threshold-x/annotation-histogram-threshold-x-constant-data.ts
+  s_4de510cb5361fb::t_be6f92e777de01 1-11
+skills/chart-visualization/references/annotations.md
+  s_4de510cb5361fb::t_4e26fb44ff1510 235,257
+  s_4de510cb5361fb::t_0f1dd1b006d1ae 230-234,236-243
+  s_4de510cb5361fb::t_13373283ef602d 258
+src/annotation/components/path.ts
+  s_4de510cb5361fb::t_0bf84bd86c49fa 90-93
+  s_4de510cb5361fb::t_be98a9182ec299 14,39
+__tests__/visual/charts/histogram/chart-histogram-zero-label-all-zero.ts
+  s_4de510cb5361fb::t_1b0b55a6e2593a 1-6
+site/app/examples/examplesData/histogram.ts
+  s_4de510cb5361fb::t_c02cba7e2d621f 4-5,28-31,66-69
+  s_4de510cb5361fb::t_74ee7f1db8ac64 1-3,6-27,32-36,39-65,70-72,204
+  s_4de510cb5361fb::t_8214da1bd8cb18 37-38
+  s_4de510cb5361fb::t_aaee76b9442c39 131-133,136-140,143-144
+  s_4de510cb5361fb::t_444dfc7a0aed15 134-135,141-142
+  s_4de510cb5361fb::t_4e26fb44ff1510 130,145-155
+src/annotation/components/threshold-x.ts
+  s_4de510cb5361fb::t_0f1dd1b006d1ae 6-7
+  s_4de510cb5361fb::t_ddcfb871394c0a 8,10-17,19
+  s_4de510cb5361fb::t_be98a9182ec299 3,9,18
+__tests__/visual/annotations/threshold-x/annotation-histogram-threshold-x-zero-count.ts
+  s_4de510cb5361fb::t_4e26fb44ff1510 1-3
+  s_4de510cb5361fb::t_8214da1bd8cb18 4
+skills/chart-visualization/references/distribution-relation.md
+  s_4de510cb5361fb::t_68933ebb1d24fa 25-26,34,36-39,46-47
+  s_4de510cb5361fb::t_4e26fb44ff1510 27-28,35,40-45,48-54
+site/app/lib/i18n.ts
+  s_4de510cb5361fb::t_b9f568161cdd59 50
+src/annotation/registry.ts
+  s_4de510cb5361fb::t_be98a9182ec299 188
+  s_4de510cb5361fb::t_ddcfb871394c0a 157
+site/content/docs/annotations.mdx
+  s_4de510cb5361fb::t_4e26fb44ff1510 87,141
+  s_4de510cb5361fb::t_3247c19e192397 142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "657a7fbb337c43d6a0aa42e512687639593ec5a9",
+  "prompts": {},
+  "sessions": {
+    "s_4de510cb5361fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278eb-4a21-71b1-9b0b-473b75744570",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_054847b0d2b49b": 2,
+    "t_0bf84bd86c49fa": 29,
+    "t_0f1dd1b006d1ae": 2,
+    "t_19cbf37f3883a5": 29,
+    "t_1b0b55a6e2593a": 21,
+    "t_281e6bf08c0dce": 26,
+    "t_36437486e509d8": 14,
+    "t_3a30378d696510": 26,
+    "t_3b21dc4b1ac0e5": 38,
+    "t_3e8e4b9e996f0e": 12,
+    "t_444dfc7a0aed15": 12,
+    "t_4e26fb44ff1510": 2,
+    "t_6344fc2977c68c": 29,
+    "t_641bd1da8e6ae8": 26,
+    "t_68933ebb1d24fa": 12,
+    "t_6970db02c8ef71": 18,
+    "t_69bf0559550f50": 14,
+    "t_74ee7f1db8ac64": 23,
+    "t_80cdb633d7dc61": 2,
+    "t_8214da1bd8cb18": 27,
+    "t_85390a5bf78455": 12,
+    "t_8862435e275c2c": 18,
+    "t_92d739cca2633a": 29,
+    "t_aaee76b9442c39": 12,
+    "t_b9f568161cdd59": 2,
+    "t_bd2e2e3e900e36": 2,
+    "t_bddbf30a2d8742": 29,
+    "t_be6f92e777de01": 29,
+    "t_be98a9182ec299": 2,
+    "t_c02cba7e2d621f": 23,
+    "t_c0bbdb814ea118": 21,
+    "t_c73cb92574f71f": 18,
+    "t_cfb7e4c4b42e0a": 38,
+    "t_ddcfb871394c0a": 2,
+    "t_f7926ba5640a8c": 15,
+    "t_f79c07b5f36d14": 18
+  }
+}
