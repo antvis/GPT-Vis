@@ -39,7 +39,7 @@ export const group: AnnotationComponent<'group', 'g2'> = {
       if (mapping.data.length && targets.some((target) => !available.has(target.group)))
         throw new Error('Invalid annotation: group matches no series.');
       const createSeriesHighlight = (rows: typeof mapping.data, label: string) =>
-        highlight.create({ data: rows, label, style: annotation.style }, 'series');
+        highlight.create({ scope: 'series', data: rows, label, style: annotation.style });
       const highlights =
         annotation.label === undefined
           ? [...names].flatMap((name) =>

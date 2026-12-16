@@ -105,7 +105,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
           {
             data: position(sample),
             label: annotation.label ?? '',
-            pulse: annotation.pulse ?? false,
+            pulse: annotation.pulse,
             style: {
               ...annotation.style,
               size: annotation.style?.size ?? Math.max(defaults.size, 7),

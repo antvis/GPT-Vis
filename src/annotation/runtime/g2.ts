@@ -98,7 +98,8 @@ type PointEffect = {
   size: number;
   radius: number;
   fallbackColor: string;
-  sourceColor?: () => string;
+  sourceColor?: (index: number) => string;
+  nativePoint?: 'reuse' | ReadonlySet<object>;
   colorChannel: 'fill' | 'stroke';
   fill?: string;
   outline?: string;
@@ -270,6 +271,13 @@ export function bindAnnotations<T extends object>(
         : Object.entries(row).every(([key, value]) => datum[key as keyof T] === value);
     if (!visibleData.some(same)) return undefined;
     if (!mapping.interval && source.type !== 'interval') {
+      if (useSourceGeometry && source.type === 'point') {
+        const points = sourceGeometry.find(({ data }) => same(data))?.points;
+        if (points?.length) {
+          const position = coordinate.invert(pointCenter(points)) as Point;
+          return position.every(Number.isFinite) ? position : undefined;
+        }
+      }
       const index = sourceRows.findIndex(same);
       const series = sourceGeometry.find((item) => item.seriesIndex?.includes(index));
       if (series) {
@@ -365,7 +373,7 @@ export function bindAnnotations<T extends object>(
                 themeObject.theme[nativeType]?.[native.props!.defaultShape!]),
             });
         element.setAttribute('annotationKind', annotation.type);
-        if (point) effects?.decorate(element, points, point);
+        if (point) effects?.decorate(element, points, point, value.index ?? 0);
         definition.decorate?.(element, points);
         return element;
       };
@@ -602,9 +610,10 @@ export function bindAnnotations<T extends object>(
   return cleanup;
 }
 
-type RenderedPoint = Omit<PointEffect, 'sourceColor' | 'fallbackColor'> & {
+type RenderedPoint = Omit<PointEffect, 'sourceColor' | 'fallbackColor' | 'nativePoint'> & {
   anchor: Point;
   baseColor: string;
+  reuseNative: boolean;
   owner: symbol;
 };
 type NativePoint = { anchor: Point; element: MarkElement };
@@ -642,8 +651,13 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
           let selected = false;
           for (const [effect, focus] of focused) {
             if (focus.anchors.some((point) => matchesLinePoint(point, anchor))) {
-              if (effect.colorChannel === 'stroke') return 0;
-              selected = true;
+              if (typeof effect.nativePoint === 'object') {
+                // Only replace the matching observation, not other series at the same coordinate.
+                if (effect.nativePoint.has(row)) return 0;
+              } else {
+                if (effect.colorChannel === 'stroke') return 0;
+                selected = true;
+              }
             }
             dim = Math.min(dim, focus.dim);
           }
@@ -671,7 +685,7 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
     }
   }
 
-  function decorate(element: Shape, points: number[][], effect: PointEffect) {
+  function decorate(element: Shape, points: number[][], effect: PointEffect, index: number) {
     const anchor = pointCenter(points);
     const { radius } = effect;
     element.setAttribute('annotationBounds', {
@@ -680,11 +694,15 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
       width: radius * 2,
       height: radius * 2,
     });
-    const { sourceColor, fallbackColor, ...style } = effect;
-    const baseColor = sourceColor
-      ? (style.fill ?? sourceColor())
-      : (solidColor(style.fill) ?? fallbackColor);
-    element.setAttribute('annotationPoint', { ...style, anchor, baseColor, owner });
+    const { sourceColor, fallbackColor, nativePoint, ...style } = effect;
+    const baseColor = solidColor(style.fill) ?? sourceColor?.(index) ?? fallbackColor;
+    element.setAttribute('annotationPoint', {
+      ...style,
+      anchor,
+      baseColor,
+      reuseNative: nativePoint === 'reuse',
+      owner,
+    });
   }
 
   function update() {
@@ -701,7 +719,12 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
     pulse?.clear();
     if (!points.length) return;
     const native = elements.flatMap((element) => {
-      if (element.markType !== 'point' || !element.isVisible()) return [];
+      if (
+        element.markType !== 'point' ||
+        element.getAttribute('annotationKind') ||
+        !element.isVisible()
+      )
+        return [];
       const { halfExtents } = element.getLocalBounds();
       if (!halfExtents[0] && !halfExtents[1]) return [];
       return [{ anchor: pointCenter(element.__data__.points), element }];
@@ -743,14 +766,16 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
 function resolvePointColors<T extends object>(
   context: G2AnnotationContext<T>,
   element: MarkElement,
-  { anchor, baseColor, fill, outline, colorChannel }: RenderedPoint,
+  { anchor, baseColor, fill, outline, colorChannel, reuseNative }: RenderedPoint,
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
   if (context.chartType !== 'line') {
-    const covered = fill === undefined && native.some((point) => sameAnchor(point.anchor, anchor));
+    const covered =
+      (reuseNative || fill === undefined) &&
+      native.some((point) => sameAnchor(point.anchor, anchor));
     return {
-      fill: fill ?? (covered ? 'transparent' : baseColor),
+      fill: covered ? 'transparent' : (fill ?? baseColor),
       stroke: covered ? 'transparent' : (outline ?? context.defaults.pointStroke),
     };
   }
