@@ -5,8 +5,7 @@ export default fixture(
   {
     ...chartExample('histogram', 'Request latency distribution'),
     separateZero: false,
-    bin: undefined,
-    binNumber: 12,
+    bin: { mode: 'targetCount', count: 12 },
     annotations: undefined,
   },
   { narrow: true },

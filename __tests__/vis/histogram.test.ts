@@ -1,12 +1,15 @@
+import type * as G2Module from '@antv/g2';
 import { stdlib } from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GPTVis } from '../../src/gpt-vis';
 import { parse } from '../../src/syntax/parser';
 import { Histogram, type HistogramConfig } from '../../src/vis/histogram';
 import { ZERO_LABEL_INSET, zeroLabelPosition } from '../../src/vis/histogram/zero-label';
-import { chartOptions } from '../helpers/renderers';
+import { chartOptions, MockChart } from '../helpers/renderers';
 
+vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
 vi.mock('@antv/g2', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@antv/g2')>();
+  const actual = await importOriginal<typeof G2Module>();
   const { MockChart } = await import('../helpers/renderers');
   return {
     ...actual,
@@ -96,7 +99,7 @@ style
     });
   });
 
-  it('parses zero separation and numeric reference lines from Syntax', () => {
+  it('parses zero separation from Syntax', () => {
     expect(
       parse(`
 vis histogram
@@ -105,20 +108,15 @@ data
   - 1
   - 4
 separateZero true
-annotations
-  - type thresholdX
-    threshold 1.5
-    label Mean
 `),
     ).toEqual({
       type: 'histogram',
       data: [0, 1, 4],
       separateZero: true,
-      annotations: [{ type: 'thresholdX', threshold: 1.5, label: 'Mean' }],
     });
   });
 
-  it('parses bin options and threshold colors from Syntax', () => {
+  it('parses target-count binning from Syntax', () => {
     expect(
       parse(`
 vis histogram
@@ -126,7 +124,22 @@ data
   - -5
   - 12
 bin
-  step 20
+  mode targetCount
+  count 4
+`),
+    ).toMatchObject({ bin: { mode: 'targetCount', count: 4 } });
+  });
+
+  it('parses fixed-width binning and threshold colors from Syntax', () => {
+    expect(
+      parse(`
+vis histogram
+data
+  - -5
+  - 12
+bin
+  mode fixedWidth
+  width 20
   boundary 5
 binColor
   thresholds
@@ -141,10 +154,24 @@ style
     ).toEqual({
       type: 'histogram',
       data: [-5, 12],
-      bin: { step: 20, boundary: 5 },
+      bin: { mode: 'fixedWidth', width: 20, boundary: 5 },
       binColor: { thresholds: [0, 20] },
       style: { palette: ['#aabbcc', '#ccddaa', '#88aa22'] },
     });
+  });
+
+  it('still parses legacy fixed-width binning from Syntax', () => {
+    expect(
+      parse(`
+vis histogram
+data
+  - -5
+  - 12
+bin
+  step 20
+  boundary 5
+`),
+    ).toMatchObject({ bin: { step: 20, boundary: 5 } });
   });
 });
 
@@ -209,11 +236,49 @@ describe('render - histogram', () => {
     expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(4);
   });
 
+  it('uses the same G2 bins for targetCount and legacy binNumber', async () => {
+    const data = [-3, 0, 0, 1, 1, 2, 5];
+    const histogram = Histogram(options);
+    histogram.render({ data, binNumber: 3 });
+    const legacy = chartOptions.at(-1);
+    histogram.render({ data, bin: { mode: 'targetCount', count: 3 } });
+    const current = chartOptions.at(-1);
+    expect(legacy.type).toBe('interval');
+    expect(current).toMatchObject({
+      type: 'rect',
+      scale: { x: { type: 'linear' } },
+      transform: [{ type: 'binX', y: 'count', thresholds: 3 }],
+    });
+    expect(await automaticBins(current)).toEqual(await automaticBins(legacy));
+  });
+
+  it.each([1, 1_000])('counts all observations at the targetCount limit %d', async (count) => {
+    const data = [0, 0, 0.5, 1];
+    Histogram(options).render({ data, bin: { mode: 'targetCount', count } });
+    const mark = chartOptions.at(-1);
+    expect(mark.transform).toEqual([{ type: 'binX', y: 'count', thresholds: count }]);
+    expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(
+      data.length,
+    );
+  });
+
+  it('preserves the legacy binNumber path above the targetCount limit', () => {
+    Histogram(options).render({ data: [0, 1], binNumber: 1_001 });
+    expect(chartOptions.at(-1)).toMatchObject({
+      type: 'interval',
+      transform: [{ type: 'binX', y: 'count', thresholds: 1_001 }],
+    });
+  });
+
   it.each([undefined, 3])(
     'partitions mixed-sign observations exactly once (%s bins)',
-    async (binNumber) => {
+    async (count) => {
       const data = [-3, -0, -0.1, 0, 0.1, 0, 1, 1, 5];
-      Histogram(options).render({ data, binNumber, separateZero: true });
+      Histogram(options).render({
+        data,
+        bin: count === undefined ? undefined : { mode: 'targetCount', count },
+        separateZero: true,
+      });
       const {
         children: [bins, zeros],
       } = chartOptions.at(-1);
@@ -253,7 +318,7 @@ describe('render - histogram', () => {
     Histogram({ ...options, locale: 'zh-CN' }).render({
       data: [-20, -5, 0, 0, 0],
       separateZero: true,
-      bin: { step: 10 },
+      bin: { mode: 'fixedWidth', width: 10 },
       theme: 'dark',
     });
     const {
@@ -289,7 +354,7 @@ describe('render - histogram', () => {
         data: [0, 4, 20],
         theme,
         separateZero: true,
-        bin: { step: 5 },
+        bin: { mode: 'fixedWidth', width: 5 },
         binColor: { thresholds: [10] },
         style: { palette },
       });
@@ -322,7 +387,9 @@ describe('render - histogram', () => {
     expect(await binCounts(mark)).toEqual([3]);
   });
 
-  const invalid = [undefined, NaN, Infinity, -Infinity, , null, '0', false];
+  const invalid = [undefined, NaN, Infinity, -Infinity, null, '0', false].concat(
+    new Array<undefined>(1),
+  );
 
   it.each([{ data: [] }, { data: invalid }])(
     'draws no marks for empty or invalid-only input %#',
@@ -349,7 +416,7 @@ describe('render - histogram', () => {
     Histogram(options).render({
       data: [-16, -15, -1, 0, -0, 5, 24.99, 25, 5_000_000_005],
       separateZero: true,
-      bin: { step: 20, boundary: 5 },
+      bin: { mode: 'fixedWidth', width: 20, boundary: 5 },
     });
     const [bins, zeros] = chartOptions.at(-1).children;
     expect(bins).toMatchObject({
@@ -367,10 +434,20 @@ describe('render - histogram', () => {
     expect(zeros.data).toEqual([{ value: 0, count: 2 }]);
   });
 
+  it.each([undefined, 5])('keeps legacy step aligned with fixedWidth (boundary %s)', (boundary) => {
+    const data = [-15, -1, 0, 5, 24.99, 25];
+    const histogram = Histogram(options);
+    histogram.render({ data, bin: { step: 20, boundary } });
+    const legacy = chartOptions.at(-1);
+    histogram.render({ data, bin: { mode: 'fixedWidth', width: 20, boundary } });
+    const current = chartOptions.at(-1);
+    expect(legacy).toMatchObject({ type: 'rect', data: current.data });
+  });
+
   it('uses decimal edges without rounding samples across them', () => {
     Histogram(options).render({
       data: [-0.1, -Number.EPSILON, 0.29999999999999993, 0.3],
-      bin: { step: 0.1 },
+      bin: { mode: 'fixedWidth', width: 0.1 },
     });
     expect(chartOptions.at(-1).data).toEqual([
       { x: -0.1, x1: 0, count: 2 },
@@ -382,7 +459,7 @@ describe('render - histogram', () => {
   it('assigns a whole bin to a color by its center, with equality in the upper range', () => {
     Histogram({ ...options, locale: 'zh-CN' }).render({
       data: [2, 4, 8, 22, 34, 45],
-      bin: { step: 20 },
+      bin: { mode: 'fixedWidth', width: 20 },
       binColor: { thresholds: [10, 40] },
       style: { palette: ['#c15745', '#189058', '#2266bb'] },
     });
@@ -411,7 +488,7 @@ describe('render - histogram', () => {
   it('applies threshold colors after automatic binning without changing the bins', async () => {
     Histogram(options).render({
       data: [0, 1, 3, 17, 17, 23],
-      binNumber: 4,
+      bin: { mode: 'targetCount', count: 4 },
       binColor: { thresholds: [10] },
     });
     const mark = chartOptions.at(-1);
@@ -432,8 +509,12 @@ describe('render - histogram', () => {
     [6.5e-10, 1e-10, [6.5e-10], '>= 6.5e-10'],
   ] satisfies [number, number, number[], string][])(
     'classifies a decimal bin center at %s without snapping nearby breakpoints',
-    (sample, step, thresholds, expected) => {
-      Histogram(options).render({ data: [sample], bin: { step }, binColor: { thresholds } });
+    (sample, width, thresholds, expected) => {
+      Histogram(options).render({
+        data: [sample],
+        bin: { mode: 'fixedWidth', width },
+        binColor: { thresholds },
+      });
       const { data, transform } = chartOptions.at(-1);
       const [{ x, x1 }] = data;
       const [, colored] = transform[0].type()([0], {
@@ -446,19 +527,37 @@ describe('render - histogram', () => {
 
   it.each([
     [{ bin: { step: 20 }, binNumber: 4 }, 'cannot be used together'],
-    [{ bin: { step: 0 } }, 'bin.step'],
-    [{ bin: { step: Infinity } }, 'bin.step'],
-    [{ bin: { step: 20, boundary: NaN } }, 'bin.boundary'],
-    [{ bin: { step: 1e-20 } }, 'distinct finite edges'],
+    [{ bin: { mode: 'targetCount', count: 5 }, binNumber: 4 }, 'cannot be used together'],
+    [{ bin: { mode: 'targetCount', count: 4, width: 20 } }, 'bin.width is not allowed'],
+    [{ bin: { mode: 'targetCount', count: 4, boundary: 5 } }, 'bin.boundary is not allowed'],
+    [{ bin: { mode: 'fixedWidth', width: 20, count: 4 } }, 'bin.count is not allowed'],
+    [{ bin: { mode: 'fixedWidth', width: 20, step: 20 } }, 'bin.step is not allowed'],
+    [{ bin: { mode: 'auto' } }, 'bin.mode'],
+    [{ bin: { width: 20 } }, 'bin.mode'],
+    [{ bin: null }, 'bin must be an object'],
+    [{ bin: [] }, 'bin must be an object'],
+    [{ bin: { mode: 'targetCount' } }, 'bin.count'],
+    [{ bin: { mode: 'targetCount', count: 0 } }, 'bin.count'],
+    [{ bin: { mode: 'targetCount', count: 2.5 } }, 'bin.count'],
+    [{ bin: { mode: 'targetCount', count: Infinity } }, 'bin.count'],
+    [{ bin: { mode: 'targetCount', count: 1_001 } }, 'integer between 1 and 1000'],
+    [{ bin: { mode: 'targetCount', count: 10_000_000_000 } }, 'integer between 1 and 1000'],
+    [{ bin: { mode: 'fixedWidth' } }, 'bin.width'],
+    [{ bin: { mode: 'fixedWidth', width: 0 } }, 'bin.width'],
+    [{ bin: { mode: 'fixedWidth', width: Infinity } }, 'bin.width'],
+    [{ bin: { mode: 'fixedWidth', width: 20, boundary: NaN } }, 'bin.boundary'],
+    [{ bin: { mode: 'fixedWidth', width: 1e-20 } }, 'distinct finite edges'],
     [{ binColor: { thresholds: [] } }, 'strictly increasing'],
     [{ binColor: { thresholds: [5, 5] } }, 'strictly increasing'],
     [{ binColor: { thresholds: [10, 5] } }, 'strictly increasing'],
     [{ binColor: { thresholds: [NaN] } }, 'strictly increasing'],
     [{ binColor: { thresholds: [5] }, style: { palette: ['#f00'] } }, 'at least 2 palette colors'],
-  ] satisfies [Partial<HistogramConfig>, string][])(
+  ] satisfies [object, string][])(
     'rejects invalid bin or color configuration %j',
     (config, error) => {
-      expect(() => Histogram(options).render({ data: [1, 2, 3], ...config })).toThrow(error);
+      expect(() =>
+        Histogram(options).render({ data: [1, 2, 3], ...config } as unknown as HistogramConfig),
+      ).toThrow(error);
     },
   );
 
@@ -488,6 +587,37 @@ describe('render - histogram', () => {
     ]);
     expect(geometry(outside)).toEqual([[], []]);
     expect(invalid).toEqual([]);
+  });
+
+  it.each([
+    ['Histogram', () => Histogram(options)],
+    ['GPTVis', () => new GPTVis(options)],
+  ] as const)('preserves the previous %s chart when annotation types are rejected', (_, create) => {
+    const destroy = vi.spyOn(MockChart.prototype, 'destroy');
+    const chart = create();
+    try {
+      chart.render({ type: 'histogram', data: [1, 2, 3] });
+      const previousOptions = chartOptions.at(-1);
+
+      for (const type of ['unknown', 'mean']) {
+        const invalid = JSON.parse(
+          `{"type":"histogram","data":[4,5,6],"annotations":[{"type":"${type}"}]}`,
+        );
+        expect(() => chart.render(invalid)).toThrow(
+          `Unsupported histogram annotation type: ${type}.`,
+        );
+      }
+
+      expect(destroy).not.toHaveBeenCalled();
+      expect(chartOptions).toEqual([previousOptions]);
+
+      chart.render({ type: 'histogram', data: [4, 5, 6] });
+      expect(destroy).toHaveBeenCalledTimes(1);
+      expect(chartOptions.at(-1)).toMatchObject({ data: [4, 5, 6] });
+    } finally {
+      chart.destroy();
+      destroy.mockRestore();
+    }
   });
 
   it('rejects thresholds outside the actual domain even if the scale maps them inside', () => {

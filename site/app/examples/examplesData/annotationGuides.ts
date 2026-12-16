@@ -503,6 +503,7 @@ export const annotationGuides = {
         property: 'span',
         valueType: '[number, number] | [string, string]',
         type: 'optional',
+        sdkAvailability: '1.6.0',
         description: 'Logical X-axis endpoints of the line. Omit to span the plot.',
       },
     ],
@@ -632,6 +633,7 @@ export const annotationGuides = {
         property: 'highlight',
         valueType: "'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight'",
         type: 'optional',
+        sdkAvailability: '1.6.0',
         description:
           'Shade one region and keep the dividers and labels. Omit to shade all four regions.',
       },

@@ -1,12 +1,70 @@
 import type { BinX } from '@antv/g2';
 import { bisector } from '@antv/vendor/d3-array';
 
-export interface HistogramBins {
+type TargetCount = {
+  mode: 'targetCount';
+  count: number;
+  width?: never;
+  boundary?: never;
+  step?: never;
+};
+type FixedWidth = {
+  mode: 'fixedWidth';
+  width: number;
+  boundary?: number;
+  count?: never;
+  step?: never;
+};
+type LegacyFixedWidth = {
+  mode?: never;
   step: number;
   boundary?: number;
-}
+  count?: never;
+  width?: never;
+};
+
+export type HistogramBinning = TargetCount | FixedWidth;
+export type HistogramBinInput = HistogramBinning | LegacyFixedWidth;
 
 type Bin = { x: number; x1: number; count: number };
+
+// G2 allocates the requested bin grid before discarding empty bins.
+const MAX_TARGET_COUNT = 1000;
+
+function checkFields(bin: HistogramBinInput, allowed: string[]) {
+  const field = Object.keys(bin).find((key) => !allowed.includes(key));
+  if (field !== undefined)
+    throw new Error(
+      `Histogram bin.${field} is not allowed in ${bin.mode ?? 'legacy fixed-width'} mode.`,
+    );
+}
+
+export function normalizeBin(bin: HistogramBinInput | undefined): HistogramBinning | undefined {
+  if (bin === undefined) return undefined;
+  if (!bin || typeof bin !== 'object' || Array.isArray(bin))
+    throw new Error('Histogram bin must be an object.');
+
+  switch (bin.mode) {
+    case 'targetCount':
+      checkFields(bin, ['mode', 'count']);
+      if (!Number.isInteger(bin.count) || bin.count < 1 || bin.count > MAX_TARGET_COUNT)
+        throw new Error(
+          `Histogram bin.count must be an integer between 1 and ${MAX_TARGET_COUNT}.`,
+        );
+      return bin;
+    case 'fixedWidth':
+      checkFields(bin, ['mode', 'width', 'boundary']);
+      return bin;
+    case undefined:
+      if (bin.step !== undefined) {
+        checkFields(bin, ['mode', 'step', 'boundary']);
+        return { mode: 'fixedWidth', width: bin.step, boundary: bin.boundary };
+      }
+      throw new Error('Histogram bin.mode must be targetCount or fixedWidth.');
+    default:
+      throw new Error('Histogram bin.mode must be targetCount or fixedWidth.');
+  }
+}
 
 function decimalParts(value: number) {
   const [mantissa, exponent = '0'] = String(value).split('e');
@@ -32,10 +90,10 @@ export function constantBin(samples: number[]): Bin[] | undefined {
   ];
 }
 
-export function fixedBins(samples: number[], options: HistogramBins): Bin[] {
-  const { step, boundary = 0 } = options;
+export function fixedBins(samples: number[], options: FixedWidth): Bin[] {
+  const { width: step, boundary = 0 } = options;
   if (!Number.isFinite(step) || step <= 0)
-    throw new Error('Histogram bin.step must be a positive finite number.');
+    throw new Error('Histogram bin.width must be a positive finite number.');
   if (!Number.isFinite(boundary))
     throw new Error('Histogram bin.boundary must be a finite number.');
 
@@ -68,7 +126,7 @@ export function fixedBins(samples: number[], options: HistogramBins): Bin[] {
       !Number.isFinite(x1) ||
       !(x <= sample && sample < x1)
     ) {
-      throw new Error('Histogram bin.step cannot represent distinct finite edges for the data.');
+      throw new Error('Histogram bin.width cannot represent distinct finite edges for the data.');
     }
     const bin = bins.get(index);
     if (bin) bin.count++;
@@ -89,10 +147,11 @@ const bisectBin = bisector((threshold: number, [left, right]: [number, number]) 
   const parts = [threshold, left, right].map(decimalParts);
   const commonExponent = Math.min(...parts.map(({ exponent }) => exponent));
   const [cut, start, end] = parts.map(
-    ({ digits, exponent }) => BigInt(digits) * 10n ** BigInt(exponent - commonExponent),
+    ({ digits, exponent }) => BigInt(digits) * BigInt(10) ** BigInt(exponent - commonExponent),
   );
-  const difference = 2n * cut - start - end;
-  return difference === 0n ? 0 : difference < 0n ? -1 : 1;
+  const difference = BigInt(2) * cut - start - end;
+  const zero = BigInt(0);
+  return difference === zero ? 0 : difference < zero ? -1 : 1;
 }).right;
 
 export function binColors(thresholds: number[], palette: string[]) {

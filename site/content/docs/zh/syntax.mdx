@@ -109,19 +109,16 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 
 <h2 id="annotations">分析标注</h2>
 
-已接入的图表支持 JSON 的 `annotations` 数组或等价的嵌套 Syntax。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。需要文字强调时，Summary 也接受 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
+需要给图表加标注时，请使用 JSON 配置的 `annotations` 数组，图表 Syntax 不支持该数组。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。Summary 的文字强调使用 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
 
-```text
-vis line
-data
-  - time 1
-    value 20
-  - time 2
-    value 50
-  - time 3
-    value 30
-annotations
-  - type mean
-  - type thresholdY
-    threshold 40
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": 1, "value": 20 },
+    { "time": 2, "value": 50 },
+    { "time": 3, "value": 30 }
+  ],
+  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
+}
 ```

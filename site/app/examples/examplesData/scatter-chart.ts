@@ -71,6 +71,7 @@ export const scatterChartData = {
             property: 'data.size',
             type: 'optional',
             valueType: 'number',
+            sdkAvailability: '1.6.0' as const,
             description:
               'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
           },

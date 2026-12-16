@@ -110,9 +110,6 @@ export default async function Content({ params, locale }: Props & { locale: Loca
           id="visual-examples-heading"
           eyebrow={t('01 / EXPLORE')}
           title={t('See it in action.')}
-          description={t(
-            'Previews use the current source. Use an SDK release that supports the configuration you copy.',
-          )}
         />
         <div className="example-live-list">
           {variants.map(({ variant, title, chart: variantChart }) => (
@@ -145,6 +142,7 @@ export default async function Content({ params, locale }: Props & { locale: Loca
                   type: 'required',
                   description:
                     'Exact annotation type; keep the spelling and capitalization shown here.',
+                  ...(example.type === 'pareto' && { sdkAvailability: '1.6.0' }),
                 },
                 ...guide.options,
                 ...getAnnotationOptions(example.type),

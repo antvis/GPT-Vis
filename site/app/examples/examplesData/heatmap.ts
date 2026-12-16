@@ -144,6 +144,7 @@ export const heatmapData = {
             type: 'required',
             valueType: 'string',
             description: 'Value must be "heatmap".',
+            sdkAvailability: '1.6.0' as const,
           },
           {
             property: 'data',

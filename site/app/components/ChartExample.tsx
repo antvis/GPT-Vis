@@ -4,6 +4,7 @@ import { useLocale, useTranslation } from './I18nProvider';
 
 import { useMemo, useState } from 'react';
 import { exampleCode, presetThemeId } from '../examples/example-code';
+import { exampleSdkAvailability, sdkAvailabilityLabel } from '../examples/sdk-availability';
 import { localizeSample } from '../lib/i18n';
 import { useExampleTheme } from '../themes/active-theme';
 import { DEFAULT_THEME } from '../themes/presets';
@@ -34,6 +35,7 @@ export function ChartExample({ title, dsl, json, chartId }: ChartExampleProps) {
     [input, locale, theme],
   );
   const syntaxLabel = !supportsJson || !presetThemeId(theme) ? 'Syntax + JavaScript' : 'Syntax';
+  const availability = exampleSdkAvailability(json);
 
   return (
     <div className="example-live-card">
@@ -65,6 +67,9 @@ export function ChartExample({ title, dsl, json, chartId }: ChartExampleProps) {
         </div>
         {showCode && <CopyButton text={code} theme="light" />}
       </div>
+      {showCode && availability && (
+        <p className="example-sdk-note">{sdkAvailabilityLabel(availability, t)}</p>
+      )}
       <div className="example-live-preview">
         {showCode && (
           <pre tabIndex={0} aria-label={t('Example code')} className="example-live-code">
