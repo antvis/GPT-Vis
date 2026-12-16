@@ -29,6 +29,8 @@ src/index.ts
   },
   "trace_turns": {
     "t_26e1467846dfbc": 39,
-    "t_ca029486f6c4b0": 39
+    "t_7bdc227cfda499": 46,
+    "t_ca029486f6c4b0": 39,
+    "t_ebb1fc2f68220b": 46
   }
 }
