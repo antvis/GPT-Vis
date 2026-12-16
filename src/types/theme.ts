@@ -2,6 +2,7 @@ export type ChartType =
   | 'area'
   | 'bar'
   | 'boxplot'
+  | 'bullet'
   | 'column'
   | 'dual-axes'
   | 'fishbone-diagram'

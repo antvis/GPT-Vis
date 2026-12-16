@@ -28,7 +28,9 @@ GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置�
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
 
-逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点为 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
+逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点无论是否有类目轴都用 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
+
+类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。`sideColumns` 可用于类目散点、子弹图和条／柱图，详见[类目附列示例](/zh/docs/charts#bullet-charts)。
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';

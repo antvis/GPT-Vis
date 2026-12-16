@@ -4,6 +4,10 @@ import type { Annotation, AnnotationData, NumericBounds } from '../types/annotat
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
+export function getOwnField(row: object, field: string): unknown {
+  return Object.hasOwn(row, field) ? (row as Record<string, unknown>)[field] : undefined;
+}
+
 /** A drawing anchor must select one observation, never the first of several matches. */
 export function selectUniqueAnchor<T extends object>(data: T[], selector: AnnotationData<T>) {
   const entries = Object.entries(selector);

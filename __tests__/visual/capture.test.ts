@@ -92,6 +92,31 @@ async function stableScreenshot(page: Page, errors: string[], frozen = false): P
   throw new Error('Chart did not paint stable, non-empty content');
 }
 
+async function countColor(
+  page: Page,
+  png: Buffer,
+  color: [number, number, number],
+  tolerance = 20,
+) {
+  return page.evaluate(
+    async ({ encoded, color, tolerance }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${encoded}`;
+      await image.decode();
+      const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      ctx.drawImage(image, 0, 0);
+      const { data } = ctx.getImageData(0, 0, image.width, image.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (color.every((channel, offset) => Math.abs(channel - data[i + offset]) < tolerance))
+          count++;
+      }
+      return count;
+    },
+    { encoded: png.toString('base64'), color, tolerance },
+  );
+}
+
 async function renderCase(context: BrowserContext, spec: VisualFixture) {
   // Playwright's clock affects a whole browser context, not just its calling page.
   const frozen = spec.chart === 'liquid';
@@ -221,6 +246,247 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
   afterAll(async () => {
     await browser?.close();
   });
+
+  it('shows a bullet row beyond the measure and keeps its tooltip open after a tap', async () => {
+    const touch = await browser!.newContext({
+      ...browserOptions,
+      hasTouch: true,
+      viewport: { width: 320, height: 370 },
+    });
+    try {
+      const page = await touch.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.setDefaultTimeout(5_000);
+      await page.setContent(
+        '<style>body{margin:0}#chart{width:320px;height:320px}</style><div id="chart"></div><button>Outside</button>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const { GPTVis } = (window as unknown as { GPTVis: { GPTVis: typeof GPTVisConstructor } })
+          .GPTVis;
+        new GPTVis({ container: '#chart' }).render({
+          type: 'bullet',
+          data: [
+            {
+              category: 'North',
+              measures: [15],
+              targets: [68],
+              ranges: [25, 80, 100],
+              extra: '112 users',
+            },
+          ],
+          annotations: [{ type: 'sideColumns', columns: [{ field: 'extra', title: 'Gain' }] }],
+          style: { palette: ['#12636d'] },
+        });
+      });
+      await stableScreenshot(page, errors);
+      const track = { x: 213, y: 160 };
+      const tip = page.locator('#chart .g2-tooltip');
+      await page.mouse.move(track.x, track.y);
+      await tip.waitFor({ state: 'visible' });
+      const text = (await tip.innerText()).replace(/\s+/g, ' ');
+      assert.match(
+        text,
+        /North Actual 15 Target 68 Range 1 0 - 25 Range 2 25 - 80 Range 3 80 - 100 Gain 112 users/,
+      );
+      await page.getByRole('button', { name: 'Outside' }).hover();
+      await tip.waitFor({ state: 'hidden' });
+      await page.touchscreen.tap(track.x, track.y);
+      await tip.waitFor({ state: 'visible' });
+      await page.getByRole('button', { name: 'Outside' }).tap();
+      await tip.waitFor({ state: 'hidden' });
+    } finally {
+      await touch.close();
+    }
+  }, 20_000);
+
+  it('aligns category details after sorting, filtering, and auto-fit', async () => {
+    const page = await context!.newPage();
+    try {
+      await page.setViewportSize({ width: 480, height: 320 });
+      await page.setContent(
+        '<style>body{margin:0}#chart{width:100vw;height:320px}</style><div id="chart"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const host = window as unknown as { GPTVis: { GPTVis: typeof GPTVisConstructor } } & {
+          glyphs: Record<string, { x: number; y: number }>;
+          renderRows: (rows: { y: string; x: number; count: string }[]) => void;
+        };
+        host.glyphs = {};
+        const { fillText } = CanvasRenderingContext2D.prototype;
+        CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
+          if (this.canvas.closest('#chart')) {
+            const point = this.getTransform().transformPoint({ x, y });
+            host.glyphs[text] = { x: point.x, y: point.y };
+          }
+          return fillText.call(this, text, x, y, maxWidth);
+        };
+        const chart = new host.GPTVis.GPTVis({ container: '#chart' });
+        host.renderRows = (data) => {
+          chart.render({
+            type: 'scatter',
+            data,
+            annotations: [{ type: 'sideColumns', columns: [{ field: 'count', title: 'Count' }] }],
+          });
+        };
+      });
+      const north = { y: 'North', x: 21, count: '1,234' };
+      const south = { y: 'South', x: 37, count: '4,321' };
+      const west = { y: 'West', x: 40, count: '987' };
+      const draw = (rows: (typeof north)[]) =>
+        page.evaluate((data) => {
+          (window as any).glyphs = {};
+          (window as any).renderRows(data);
+        }, rows);
+      const glyphs = () =>
+        page.evaluate(() => (window as any).glyphs as Record<string, { x: number; y: number }>);
+
+      await draw([north, west, south]);
+      await page.waitForFunction(() => (window as any).glyphs['4,321']);
+      const first = await glyphs();
+      assert.ok(first.North.y < first.South.y);
+      assert.ok(first['1,234'].x > 320, 'The details are outside the value plot, on its right');
+      assert.ok(Math.abs(first.North.y - first['1,234'].y) < 10);
+      assert.ok(Math.abs(first.South.y - first['4,321'].y) < 10);
+
+      await draw([south, north]);
+      await page.waitForFunction(() => (window as any).glyphs['1,234']);
+      const sorted = await glyphs();
+      assert.ok(sorted.South.y < sorted.North.y);
+      assert.ok(Math.abs(sorted.South.y - sorted['4,321'].y) < 10);
+      assert.ok(Math.abs(sorted.North.y - sorted['1,234'].y) < 10);
+      assert.equal(sorted.West, undefined);
+      assert.equal(sorted['987'], undefined);
+
+      await page.evaluate(() => {
+        (window as any).glyphs = {};
+      });
+      await page.setViewportSize({ width: 320, height: 320 });
+      await page.waitForFunction(
+        () => (window as any).glyphs.South && document.querySelector('canvas')?.width === 320,
+      );
+      const narrow = await glyphs();
+      assert.equal(narrow.Count, undefined);
+      assert.equal(narrow['1,234'], undefined);
+      assert.ok(narrow.South.y < narrow.North.y);
+    } finally {
+      await page.close();
+    }
+  }, 20_000);
+
+  it('keeps the second bullet measure visible in a dense plot', async () => {
+    const page = await context!.newPage();
+    try {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setViewportSize({ width: 600, height: 240 });
+      await page.setContent(
+        '<style>body{margin:0}#chart{width:600px;height:240px}</style><div id="chart"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const { GPTVis } = (window as unknown as { GPTVis: { GPTVis: typeof GPTVisConstructor } })
+          .GPTVis;
+        new GPTVis({ container: '#chart' }).render({
+          type: 'bullet',
+          label: false,
+          style: { palette: ['#006633', '#ff0000'] },
+          data: Array.from({ length: 20 }, (_, i) => ({
+            category: `Row ${i + 1}`,
+            measures: [80, 45],
+            ranges: [100],
+          })),
+        });
+      });
+      await stableScreenshot(page, errors);
+      // Exclude the legend; both series must still be distinguishable on the plot itself.
+      const plot = await page.screenshot({ clip: { x: 70, y: 55, width: 440, height: 140 } });
+      assert.ok((await countColor(page, plot, [0, 102, 51])) > 1_000);
+      // The edges of the wider back measure are antialiased against both the band and the front measure.
+      assert.ok((await countColor(page, plot, [255, 0, 0], 65)) > 1_000);
+    } finally {
+      await page.close();
+    }
+  }, 15_000);
+
+  it.each(['scatter', 'bar', 'column'])(
+    'keeps visible %s side columns aligned after legend filtering',
+    async (type) => {
+      const page = await context!.newPage();
+      try {
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.setViewportSize({ width: 550, height: 320 });
+        await page.setContent(
+          '<style>body{margin:0}#chart{width:550px;height:320px}</style><div id="chart"></div>',
+        );
+        await page.addScriptTag({ path: bundle });
+        await page.evaluate((type) => {
+          const host = window as unknown as {
+            GPTVis: { GPTVis: typeof GPTVisConstructor };
+            legend?: { x: number; y: number };
+            details: string[];
+          };
+          host.details = [];
+          const { fillText } = CanvasRenderingContext2D.prototype;
+          CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
+            // G's canvas renderer can paint a legend label one glyph at a time.
+            if (text === 'Alpha' || text === 'p') {
+              const point = this.getTransform().transformPoint({ x, y });
+              host.legend = { x: point.x + 2, y: point.y };
+            }
+            if (text.includes('1529') || text.includes('7891')) host.details.push(text);
+            return fillText.call(this, text, x, y, maxWidth);
+          };
+          const rows = [
+            { category: 'West', value: 1, group: 'Alpha', sample: 1529 },
+            { category: 'West', value: 10, group: 'Beta' },
+            { category: 'East', value: 5, group: 'Alpha', sample: 7891 },
+          ];
+          const side = { type: 'sideColumns', columns: [{ field: 'sample' }] };
+          const chart = new host.GPTVis.GPTVis({ container: '#chart' });
+          chart.render(
+            type === 'scatter'
+              ? {
+                  type,
+                  data: rows.map(({ category, value, ...fields }) => ({
+                    y: category,
+                    x: value,
+                    ...fields,
+                  })),
+                  annotations: [
+                    { type: 'dumbbell', style: { stroke: '#cc1188', lineWidth: 3 } },
+                    side,
+                  ],
+                }
+              : { type, data: rows, group: true, annotations: [side] },
+          );
+        }, type);
+        const details = () =>
+          page.evaluate(() => (window as unknown as { details: string[] }).details.join(' '));
+        const before = await stableScreenshot(page, errors);
+        assert.match(await details(), /1529/);
+        assert.match(await details(), /7891/);
+        if (type === 'scatter') assert.ok((await countColor(page, before, [204, 17, 136])) > 100);
+        const legend = await page.evaluate(
+          () => (window as unknown as { legend: { x: number; y: number } }).legend,
+        );
+        await page.evaluate(() => {
+          (window as unknown as { details: string[] }).details = [];
+        });
+        await page.mouse.click(legend.x, legend.y);
+        const after = await stableScreenshot(page, errors);
+        assert.match(await details(), /1529/);
+        assert.doesNotMatch(await details(), /7891/);
+        if (type === 'scatter') assert.equal(await countColor(page, after, [204, 17, 136]), 0);
+      } finally {
+        await page.close();
+      }
+    },
+    15_000,
+  );
 
   for (const { id, annotation, ...spec } of visualCases) {
     it(`renders ${id}`, async () => {

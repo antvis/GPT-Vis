@@ -235,7 +235,7 @@ describe('Cartesian axis label policy', () => {
     expect(config.axis.x.labelTextAlign({}, 0, [{}, {}])).toBe('left');
     expect(config.axis.x.labelTextAlign({}, 1, [{}, {}])).toBe('right');
     expect(config.axis.y.labelFormatter).toBeUndefined();
-    expect(config.scale.x).toEqual({ nice: true });
+    expect(config.scale.x).toEqual({ type: 'linear', nice: true });
     expect(config.data[0]).toEqual({ x: 1000000, y: 0.125 });
   });
 

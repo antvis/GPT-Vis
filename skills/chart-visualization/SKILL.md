@@ -20,9 +20,9 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 
 | 分析意图   | 图表与适用场景                                                                                                                                                                                     | 配置参考                                          |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 趋势与比较 | `line` 时间趋势；`area` 趋势与总量；`column` 分类比较；`bar` 长标签或较多分类；`dual-axes` 共享分类轴的不同量纲序列                                                                                | [趋势与比较](references/trend-comparison.md)      |
+| 趋势与比较 | `line` 时间趋势；`area` 趋势与总量；`column` 分类比较；`bar` 长标签或较多分类；`bullet` 实绩与逐类目标、绩效区间；`dual-axes` 共享类目轴的不同量纲序列                                             | [趋势与比较](references/trend-comparison.md)      |
 | 占比与阶段 | `pie` 少量类别的整体占比；`funnel` 阶段转化；`waterfall` 累计增减；`liquid` 单个比例或进度                                                                                                         | [占比与阶段](references/composition-stage.md)     |
-| 分布与关系 | `scatter` 两个数值变量关系；`heatmap` 行列矩阵；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                                         | [分布与关系](references/distribution-relation.md) |
+| 分布与关系 | `scatter` 数值关系、类目点图或哑铃图；`heatmap` 行列矩阵；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                               | [分布与关系](references/distribution-relation.md) |
 | 层级与流向 | `treemap` 层级占比；`sankey` 带权流向；`flow-diagram` 流程依赖；`network-graph` 实体关联；`mindmap` 知识结构；`indented-tree` 目录层级；`organization-chart` 组织层级；`fishbone-diagram` 根因分析 | [层级与流向](references/hierarchy-flow.md)        |
 | 文本与表格 | `word-cloud` 词频概览；`table` 精确数据查阅                                                                                                                                                        | [文本与表格](references/text-table.md)            |
 | 数据叙事   | `summary` 带语义标注与行内可视化的文字摘要                                                                                                                                                         | [T8 Summary](references/summary.md)               |
@@ -30,6 +30,7 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 无法用上表中的图表准确表达时，说明限制并选择合适的替代方案，不编造 `type`。
 
 - 无序分类比较用 `column` / `bar`，时间趋势用 `line` / `area`。
+- 比较类目内的两个观测点时，用类目散点加 `dumbbell` 标注；对照实际值、逐类目标和绩效区间用 `bullet`。样本数、相对变化、判定等行级信息用 `sideColumns` 标注，不需要用透明条形借轴，也不需要逐点手写标注。
 - `pie` 用于同一整体的构成，通常不超过 5 类；类别多时考虑 `bar` 或 `treemap`。
 - 连续原始样本的分布用 `histogram`，多组分布比较用 `boxplot` / `violin`。
 - 有权重的流向用 `sankey`，步骤与依赖用 `flow-diagram`。
@@ -169,6 +170,7 @@ style
 - 数组项写作 `- value`；对象数组后续字段与首字段对齐，树形数据通过 `children` 递归缩进。
 - 含空格的字符串加引号；引号内用 `\n` 表示换行、`\\` 表示一个反斜杠。数值、布尔值保持对应类型。
 - 需要复杂 ThemeSpec 时优先使用 JSON 或在构造函数中传入主题对象。
+- 类目轴的附列、哑铃连线和逐类目标刻线用 JSON 表达。
 
 按照 README 的 Markdown 集成方式，代码块标记为 `vis <type>`，正文省略该首行；宿主将语言标记与正文拼接后调用 `render()`：
 

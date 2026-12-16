@@ -1,5 +1,5 @@
 import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, getCategoryDetails } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -31,7 +31,7 @@ export type BarDataItem = {
  */
 export interface BarConfig {
   type?: 'bar';
-  data: BarDataItem[];
+  data: (BarDataItem | (BarDataItem & Record<string, unknown>))[];
   group?: boolean;
   stack?: boolean;
   title?: string;
@@ -108,6 +108,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const layout = { grouped: hasGroupField && group && !stack, stacked: hasGroupField && stack };
     const appearance = getThemeObject('bar', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const intervalMark = {
@@ -147,11 +148,13 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       encode = { x: 'category', y: 'value' };
     }
 
-    const layout = {
-      grouped: hasGroupField && group && !stack,
-      stacked: hasGroupField && stack,
-    };
     const showLabel = label !== false;
+    const details = getCategoryDetails(
+      data,
+      config.annotations,
+      { transposed: true, container, chartWidth: width, chartHeight: height },
+      rendererTheme,
+    );
     const cartesianAxis = getAxis(
       {
         chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel },
@@ -186,16 +189,16 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
             name: hasGroupField ? d.group : axisYTitle || d.category,
             value: d.value,
           }),
+          ...details.tooltipItems,
         ],
       },
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
-    const { referenceMarks } = cartesianAxis;
+    const extraMarks = [...cartesianAxis.referenceMarks, ...details.marks];
     const chartOptions: any = {
-      ...(referenceMarks.length
-        ? { type: 'view', children: [interval, ...referenceMarks] }
-        : interval),
+      ...(extraMarks.length ? { type: 'view', children: [interval, ...extraMarks] } : interval),
+      ...details.view,
       title: title ? { title, subtitle } : '',
       coordinate: { transform: [{ type: 'transpose' }] },
       scale: {
@@ -213,7 +216,9 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     };
 
     chart.options(chartOptions);
+    details.bind?.(chart);
     cleanupAnnotations = bindAnnotations({
+      onVisibleData: details.onVisibleData,
       renderer: 'g2',
       chartType: 'bar',
       chart,

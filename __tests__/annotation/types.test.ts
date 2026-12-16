@@ -11,6 +11,7 @@ import type {
   NetworkGraphConfig,
   PieConfig,
   ScatterConfig,
+  ScatterDataItem,
   Summary,
   SummaryConfig,
   TableConfig,
@@ -521,4 +522,25 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
     annotations: [{ type: 'centroid', weight: 'populaton' }],
   };
   void [scatter, weighted, unified, missingCoordinate, missingWeight, invalidSelector, invalid];
+});
+
+it('allows numeric annotations to infer X on categorical scatter', () => {
+  const category: ScatterConfig<ScatterDataItem<string>> = {
+    data: [{ x: 1, y: 'A' }],
+    annotations: [
+      { type: 'mean' },
+      { type: 'target', target: 3 },
+      // @ts-expect-error Y cannot be used for a numeric statistic in categorical scatter.
+      { type: 'mean', axis: 'y' },
+      {
+        type: 'target',
+        // @ts-expect-error A target path requires numeric Y values.
+        data: [
+          { x: 1, y: 'A' },
+          { x: 2, y: 'B' },
+        ],
+      },
+    ],
+  };
+  void category;
 });

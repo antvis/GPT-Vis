@@ -3,6 +3,7 @@ export { centroid } from './centroid';
 export { connector } from './connector';
 export { contribution } from './contribution';
 export { crossing } from './crossing';
+export { dumbbell } from './dumbbell';
 export { event } from './event';
 export { first } from './first';
 export { group } from './group';

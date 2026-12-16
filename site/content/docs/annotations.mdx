@@ -28,7 +28,9 @@ The mean uses the chart’s existing `value` mapping. It draws a dashed referenc
 - [`style`](/docs/reference/annotation-options#annotation-style) uses `AnnotationStyle<Type>` for the fields supported by that annotation. Defaults follow the chart theme; crossing arrows preserve green/red directional meaning. Do not pass internal `shape` or `halo` to point or highlight.
 - Prefer one primary emphasis such as `topN`, `group`, or `thresholdHighlight` per chart, optionally combined with reference lines or ranges. Style precedence between different emphasis types on the same marks is not a supported contract.
 
-Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y`. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
+Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y` even when one axis contains categories. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
+
+Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/docs/charts#bullet-charts) works on categorical scatter, bullet, bar, and column charts.
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';

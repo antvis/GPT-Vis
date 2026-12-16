@@ -14,6 +14,66 @@
 
 气泡示例使用 [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/)（CC0）中 2009 年的 119 条完整观测。喙长和鳍肢长决定位置，体重决定气泡面积，颜色区分物种。
 
+<h2 id="category-dots-and-dumbbells">类目散点和哑铃图</h2>
+
+`scatter` 统一使用 `{ x, y }`。`x` 必须是有限数字；数值散点的 `y` 也是数字，类目散点的 `y` 则是字符串，类目沿纵轴逐行排列。`"2025"` 保持为类目标签；`y` 混用数字与字符串会报错。`axisXTitle` 对应横轴，`axisYTitle` 对应纵轴。需要连接成对的点时，加 `dumbbell` 标注：
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.34, "y": "App", "group": "调整前", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "调整后" },
+    { "x": 0.3, "y": "网页", "group": "调整前", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "网页", "group": "调整后" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    {
+      "type": "sideColumns",
+      "columns": [
+        { "field": "sample", "title": "样本数" },
+        { "field": "change", "title": "变化" }
+      ]
+    }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或数值；省略时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
+
+标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string }>` 标注类型。
+
+<h2 id="bullet-charts">子弹图</h2>
+
+用 `type: 'bullet'` 对照实际值、逐类目标和绩效区间。每个类目一行；只有一个实际值和目标时，也用同一套数组配置：
+
+```json
+{
+  "type": "bullet",
+  "data": [
+    {
+      "category": "成都",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "extra": "+112 人"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "潜在增量" }] }
+  ],
+  "axisYTitle": "激活率（%）"
+}
+```
+
+`measures`、`targets`、`ranges` 都是数字数组。实绩从零起画，可叠放多条；首项是主实绩，画在上层且默认显示数值，可用 `label: false` 关闭。目标画成独立刻线。无效实绩或目标不画，其余项的顺序和主次不变。`ranges` 填严格递增的连续区间边界，不是每段长度；例如 `[25, 36, 50]` 从零开始，`[-10, 0, 36]` 从 `-10` 开始。没有业务档位时省略 `ranges`，使用中性轨道；边界无效时既不画分段，也不补画中性轨道。只有目标或区间时可省略 `measures`。实际绘制的值共用数值轴并参与定标。同一类目有多条可绘制的记录时，跳过该类目。
+
+类目默认纵向排列，`orientation: 'vertical'` 将类目放在底部。悬停或轻点绘图区的一行，可以一起查阅实绩、目标、区间和附列。轻点图外或按 Escape 可关闭提示。图例只识别系列，不隐藏数据。
+
+`sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，图例筛选后仍与有可见数据的类目对齐；窄屏时可在 Tooltip 查阅。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
+
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 
 | 分析目标     | 图表类型                                                                                                  |

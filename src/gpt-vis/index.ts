@@ -8,6 +8,8 @@ import type { BarConfig, BarInstance } from '../vis/bar';
 import { Bar } from '../vis/bar';
 import type { BoxplotConfig, BoxplotInstance } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
+import type { BulletConfig, BulletInstance } from '../vis/bullet';
+import { Bullet } from '../vis/bullet';
 import type { ColumnConfig, ColumnInstance } from '../vis/column';
 import { Column } from '../vis/column';
 import type { DualAxesConfig, DualAxesInstance } from '../vis/dual-axes';
@@ -40,7 +42,7 @@ import type { RadarConfig, RadarInstance } from '../vis/radar';
 import { Radar } from '../vis/radar';
 import type { SankeyConfig, SankeyInstance } from '../vis/sankey';
 import { Sankey } from '../vis/sankey';
-import type { ScatterConfig, ScatterInstance } from '../vis/scatter';
+import type { ScatterInput, ScatterInstance } from '../vis/scatter';
 import { Scatter } from '../vis/scatter';
 import type { SummaryConfig, SummaryInstance } from '../vis/summary';
 import { Summary } from '../vis/summary';
@@ -64,6 +66,7 @@ export type GPTVisConfig =
   | AreaConfig
   | BarConfig
   | BoxplotConfig
+  | BulletConfig
   | ColumnConfig
   | DualAxesConfig
   | FlowDiagramConfig
@@ -79,7 +82,7 @@ export type GPTVisConfig =
   | PieConfig
   | RadarConfig
   | SankeyConfig
-  | ScatterConfig
+  | ScatterInput
   | SummaryConfig
   | TableConfig
   | TreemapConfig
@@ -96,6 +99,7 @@ type ChartInstance =
   | AreaInstance
   | BarInstance
   | BoxplotInstance
+  | BulletInstance
   | ColumnInstance
   | DualAxesInstance
   | FlowDiagramInstance
@@ -177,6 +181,7 @@ export class GPTVis {
     area: Area,
     bar: Bar,
     boxplot: Boxplot,
+    bullet: Bullet,
     column: Column,
     'dual-axes': DualAxes,
     'flow-diagram': FlowDiagram,
@@ -238,7 +243,7 @@ export class GPTVis {
    * `);
    * ```
    */
-  render(config: string | Record<string, unknown>): void {
+  render(config: GPTVisConfig | Record<string, unknown> | string): void {
     let type = '';
     let chartConfig: any;
     // If config is a string, parse it as syntax

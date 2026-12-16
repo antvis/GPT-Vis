@@ -6,6 +6,7 @@ import {
   connector,
   contribution,
   crossing,
+  dumbbell,
   event,
   first,
   group,
@@ -168,6 +169,11 @@ const components = {
   connector: {
     component: connector as AnnotationComponent<'connector', 'g2' | 'g6'>,
     charts: [...cartesianCharts, 'network-graph'],
+  },
+  dumbbell: { component: dumbbell, charts: ['scatter'] },
+  sideColumns: {
+    component: { g2: () => [] } as AnnotationComponent<'sideColumns'>,
+    charts: ['bar', 'column', 'scatter', 'bullet'],
   },
   point: {
     component: point as AnnotationComponent<'point', 'g2' | 'g6'>,

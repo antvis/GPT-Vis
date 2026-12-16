@@ -14,6 +14,66 @@ Add a finite positive `size` to each scatter observation to encode a third varia
 
 The bubble example uses 119 complete 2009 observations from [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). Bill and flipper lengths set the coordinates, body mass sets the bubble area, and species sets the color.
 
+## Category dots and dumbbells
+
+Scatter always uses `{ x, y }`. `x` must be a finite number. Use numbers for `y` in ordinary scatter plots, or use strings for `y` to list categories down the page. Strings like `"2025"` stay labels, and mixing numbers and strings on `y` is an error. `axisXTitle` names the horizontal axis and `axisYTitle` the vertical axis. Add a `dumbbell` annotation to connect pairs:
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.34, "y": "App", "group": "Before", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "After" },
+    { "x": 0.3, "y": "Web", "group": "Before", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "Web", "group": "After" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    {
+      "type": "sideColumns",
+      "columns": [
+        { "field": "sample", "title": "Sample" },
+        { "field": "change", "title": "Change" }
+      ]
+    }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+The annotation connects a category only when it has exactly two observations with different `group` values. Incomplete or ambiguous pairs remain as points. Equal endpoints are separated within their category band without a connecting line or changing either value. Scatter labels are off by default. Enable them with `label: true` or `label: { format: '.0%' }`. Each point can supply a string or number in `data[].label`; if omitted, the label uses `x` for categorical scatter or `y` for numeric scatter. Use an empty string to skip a point's label. `format` applies only to numeric labels, and overlapping labels may be hidden. `sideColumns` shows the supplied values, such as `change`, without calculating them. It aligns details to the right of each row and falls back to tooltips when space is limited.
+
+Axis-specific annotations refer to the same `x` and `y`. With categories on `y`, `{ "type": "mean" }` uses `x`, the only numeric axis; a fixed `target`, `median`, and `quantile` behave the same way. If you explicitly select `y` for one of these annotations, it is skipped. Numeric scatter still defaults to `y`. In TypeScript, the default `ScatterDataItem` and `ScatterConfig` still describe numeric scatter. For the example above, use `ScatterConfig<ScatterDataItem<string> & { sample?: string }>`.
+
+## Bullet charts
+
+Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
+
+```json
+{
+  "type": "bullet",
+  "data": [
+    {
+      "category": "Chengdu",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "extra": "+112 users"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "Potential gain" }] }
+  ],
+  "axisYTitle": "Activation (%)"
+}
+```
+
+`measures`, `targets`, and `ranges` are number arrays. Measures start at zero and overlay one another; put the primary measure first. It is drawn on top and labeled unless you disable `label`. Targets draw separate ticks. Invalid measure or target values are skipped without changing the positions of the others. `ranges` lists strictly increasing boundaries for contiguous bands, not segment lengths. For example, `[25, 36, 50]` starts at zero, and `[-10, 0, 36]` starts at `-10`. Omit `ranges` when there are no meaningful performance bands; a neutral track is used instead. Invalid boundaries draw neither bands nor a substitute track. Omit `measures` for a row with only targets or bands. All drawn values contribute to the scale. When multiple usable rows supply the same category, that category is not drawn.
+
+Categories run down the page by default. Use `orientation: 'vertical'` for categories along the bottom. Hover or tap a plot row to see its measures, targets, ranges, and details together. Tap outside the chart or press Escape to dismiss the tooltip. The legend identifies series without hiding them.
+
+The `sideColumns` annotation works on bullet, categorical scatter, bar, and column charts. A missing `title` uses the field name. A cell is shown only if the category has one distinct non-empty text or finite number for that field. Repeated identical values are fine; conflicting values leave the cell empty. Details do not affect numeric limits, remain aligned for categories with visible data after legend filtering, and stay in tooltips on narrow charts. Sort or filter `data` before calling `render()` again. Use JSON for these annotation options.
+
 ## Trends and comparisons
 
 | Goal                    | Chart types                                                                                  |

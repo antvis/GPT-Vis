@@ -6,7 +6,10 @@ import { Scatter } from '../../src/vis/scatter';
 import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
-vi.mock('../../src/annotation', () => ({ bindAnnotations: vi.fn(() => vi.fn()) }));
+vi.mock('../../src/annotation', async (original) => ({
+  ...(await original<Record<string, unknown>>()),
+  bindAnnotations: vi.fn(() => vi.fn()),
+}));
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
 
