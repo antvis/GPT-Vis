@@ -1,64 +1,38 @@
 import type { getTranslator } from '../lib/i18n';
 
 export type SdkAvailability = 'unreleased' | `${number}.${number}.${number}`;
-export const HISTOGRAM_OPTIONS_SDK = 'unreleased' as const;
+const CONTINUOUS_HISTOGRAM_SDK = 'unreleased';
 
-function isConfig(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
+export const SDK_AVAILABILITY = {
+  histogramBin: CONTINUOUS_HISTOGRAM_SDK,
+  histogramBinColor: CONTINUOUS_HISTOGRAM_SDK,
+  histogramSeparateZero: CONTINUOUS_HISTOGRAM_SDK,
+  histogramAnnotations: CONTINUOUS_HISTOGRAM_SDK,
+  heatmap: '1.6.0',
+  scatterSize: '1.6.0',
+  pareto: '1.6.0',
+  lastObservation: '1.6.0',
+  bandRanges: '1.6.0',
+  thresholdYSpan: '1.6.0',
+  quadrantHighlight: '1.6.0',
+  eventAnchors: '1.6.0',
+  pointDropTo: '1.6.0',
+} as const satisfies Record<string, SdkAvailability>;
 
-/** SDK availability for the capabilities used by the example, not for the page as a whole. */
-export function exampleSdkAvailability(
-  config?: Record<string, unknown>,
+export type SdkCapability = keyof typeof SDK_AVAILABILITY;
+
+/** The newest requirement determines the minimum SDK for the whole example. */
+export function requiredSdkAvailability(
+  ...capabilities: (SdkCapability | undefined)[]
 ): SdkAvailability | undefined {
-  if (!config) return;
-  const { type, data } = config;
-  const annotations = Array.isArray(config.annotations) ? config.annotations.filter(isConfig) : [];
-
-  if (
-    type === 'histogram' &&
-    (config.bin !== undefined ||
-      config.binColor !== undefined ||
-      config.separateZero === true ||
-      annotations.some((annotation) => annotation.type === 'thresholdX'))
-  )
-    return HISTOGRAM_OPTIONS_SDK;
-
-  if (
-    type === 'heatmap' ||
-    (type === 'scatter' &&
-      Array.isArray(data) &&
-      data.some((row) => isConfig(row) && row.size !== undefined)) ||
-    annotations.some(({ type: annotation, range, ...options }) => {
-      switch (annotation) {
-        case 'pareto':
-          return true;
-        case 'quadrant':
-          return options.highlight !== undefined;
-        case 'thresholdY':
-          return options.span !== undefined;
-        case 'point':
-          return options.dropTo !== undefined;
-        case 'range':
-        case 'rangeInside':
-        case 'rangeOutside':
-          return type === 'line' && Array.isArray(range) && Array.isArray(range[0]);
-        case 'last':
-          return options.data === undefined;
-        case 'event': {
-          const targets = Array.isArray(options.data) ? options.data : [options.data];
-          return (
-            type === 'line' ||
-            type === 'area' ||
-            targets.some((target) => isConfig(target) && Object.keys(target).length > 1)
-          );
-        }
-        default:
-          return false;
-      }
-    })
-  )
-    return '1.6.0';
+  let latest: Exclude<SdkAvailability, 'unreleased'> | undefined;
+  for (const capability of capabilities) {
+    if (capability === undefined) continue;
+    const version = SDK_AVAILABILITY[capability];
+    if (version === 'unreleased') return version;
+    if (!latest || version.localeCompare(latest, 'en', { numeric: true }) > 0) latest = version;
+  }
+  return latest;
 }
 
 export function sdkAvailabilityLabel(

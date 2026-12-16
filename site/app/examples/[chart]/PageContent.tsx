@@ -16,6 +16,7 @@ import {
 import { chartIcons } from '../exampleIcons';
 import { groupedExamplesData } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
+import { requiredSdkAvailability } from '../sdk-availability';
 
 const allCharts = groupedExamplesData.flatMap((group) => group.charts);
 
@@ -131,6 +132,11 @@ export default function ChartDocContent({
               dsl={example.dsl}
               json={example.json}
               chartId={`${chart}-${exampleIndex}`}
+              sdkAvailability={
+                'sdkCapabilities' in example
+                  ? requiredSdkAvailability(...(example.sdkCapabilities ?? []))
+                  : undefined
+              }
             />
           ))}
         </div>

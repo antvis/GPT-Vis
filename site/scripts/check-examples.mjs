@@ -21,9 +21,13 @@ for (const extension of ['.ts', '.tsx']) {
   };
 }
 const { groupedExamplesData } = require(join(site, 'app/examples/examplesData/index.tsx'));
-const { annotationsData, annotationVariants, annotationExample, annotationPreviewChart } = require(
-  join(site, 'app/examples/examplesData/annotations.ts'),
-);
+const {
+  annotationsData,
+  annotationVariants,
+  annotationExample,
+  annotationExampleSdkAvailability,
+  annotationPreviewChart,
+} = require(join(site, 'app/examples/examplesData/annotations.ts'));
 const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName } = require(
   join(site, 'app/themes/presets.ts'),
 );
@@ -44,7 +48,9 @@ assert.deepEqual(
 );
 const { getThemeObject } = require(join(site, '../src/theme/g2.ts'));
 const { exampleCode } = require(join(site, 'app/examples/example-code.ts'));
-const { exampleSdkAvailability } = require(join(site, 'app/examples/sdk-availability.ts'));
+const { SDK_AVAILABILITY, requiredSdkAvailability } = require(
+  join(site, 'app/examples/sdk-availability.ts'),
+);
 const { localizeSample } = require(join(site, 'app/lib/i18n.ts'));
 const { parse } = require(join(site, '../src/syntax/parser.ts'));
 const messages = JSON.parse(readFileSync(join(site, 'messages/zh.json'), 'utf8'));
@@ -54,28 +60,52 @@ const custom = {
   tokens: { ...DEFAULT_THEME.tokens, colorDefault: '#123456' },
 };
 
-assert.equal(exampleSdkAvailability({ type: 'histogram', binNumber: 10 }), undefined);
-assert.equal(
-  exampleSdkAvailability({ type: 'histogram', bin: { mode: 'targetCount', count: 10 } }),
-  'unreleased',
+assert.equal(requiredSdkAvailability(), undefined);
+assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), SDK_AVAILABILITY.histogramBin);
+const charts = groupedExamplesData.flatMap((group) => group.charts);
+const histogram = charts.find(({ id }) => id === 'histogram');
+const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
+assert.ok(
+  histogram.examples.every((example) => availability(example) === SDK_AVAILABILITY.histogramBin),
 );
-assert.equal(exampleSdkAvailability({ type: 'histogram', separateZero: true }), 'unreleased');
 assert.equal(
-  exampleSdkAvailability({ type: 'histogram', binColor: { thresholds: [1] } }),
-  'unreleased',
+  histogram.knowledge.config
+    .flatMap(({ config }) => config)
+    .find(({ property }) => property === 'bin').sdkAvailability,
+  availability(histogram.examples.find(({ title }) => title === 'Exam scores (target: 10 bins)')),
 );
-assert.equal(exampleSdkAvailability({ type: 'heatmap' }), '1.6.0');
-assert.equal(exampleSdkAvailability({ type: 'scatter', data: [{ x: 1, y: 2, size: 3 }] }), '1.6.0');
-assert.equal(exampleSdkAvailability({ type: 'scatter', data: [{ x: 1, y: 2 }] }), undefined);
-for (const [config, expected] of [
-  [{ type: 'histogram', annotations: [{ type: 'thresholdX', threshold: 1 }] }, 'unreleased'],
-  [{ type: 'line', annotations: [{ type: 'thresholdX', threshold: 1 }] }, undefined],
-  [{ type: 'line', annotations: [{ type: 'thresholdY', threshold: 1 }] }, undefined],
-  [{ type: 'line', annotations: [{ type: 'thresholdY', threshold: 1, span: [1, 2] }] }, '1.6.0'],
-  [{ type: 'line', annotations: [{ type: 'rangeInside', range: [1, 2] }] }, undefined],
-  [{ type: 'line', annotations: [{ type: 'rangeInside', range: [[1, 2, 3]] }] }, '1.6.0'],
+assert.ok(
+  charts
+    .find(({ id }) => id === 'heatmap')
+    .examples.every((example) => availability(example) === SDK_AVAILABILITY.heatmap),
+);
+const scatter = charts.find(({ id }) => id === 'scatter-chart');
+assert.equal(availability(scatter.examples[0]), undefined);
+assert.equal(
+  availability(scatter.examples.find(({ title }) => title.startsWith('Palmer penguins:'))),
+  SDK_AVAILABILITY.scatterSize,
+);
+
+for (const [type, chart, variant, expected] of [
+  ['thresholdX', 'line', 'default', undefined],
+  ['thresholdY', 'line', 'default', undefined],
+  ['thresholdY', 'line', 'numeric-span', SDK_AVAILABILITY.thresholdYSpan],
+  ['rangeInside', 'line', 'default', undefined],
+  ['rangeInside', 'line', 'dynamic', SDK_AVAILABILITY.bandRanges],
+  ['last', 'line', 'selected', undefined],
+  ['last', 'line', 'per-series', SDK_AVAILABILITY.lastObservation],
+  ['event', 'line', 'default', SDK_AVAILABILITY.eventAnchors],
+  ['event', 'column', 'default', undefined],
+  ['pareto', 'column', 'default', SDK_AVAILABILITY.pareto],
 ])
-  assert.equal(exampleSdkAvailability(config), expected);
+  assert.equal(
+    annotationExampleSdkAvailability(
+      annotationsData.examples.find((example) => example.type === type),
+      chart,
+      variant,
+    ),
+    expected,
+  );
 
 function checkCode(input, theme) {
   const code = exampleCode(input, theme);
@@ -108,12 +138,17 @@ function checkCode(input, theme) {
 }
 
 let chartCases = 0;
-for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
+for (const chart of charts) {
   assert.ok(chart.examples.length, `${chart.id} needs a functional example`);
   for (const example of chart.examples) {
     chartCases++;
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
+    for (const capability of example.sdkCapabilities ?? [])
+      assert.ok(
+        Object.hasOwn(SDK_AVAILABILITY, capability),
+        `${example.title}: unknown SDK capability`,
+      );
     if (example.json.annotations?.length)
       assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);

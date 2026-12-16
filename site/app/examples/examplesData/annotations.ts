@@ -1,4 +1,5 @@
 import type { Annotation } from '../../../../src';
+import { requiredSdkAvailability, type SdkCapability } from '../sdk-availability';
 
 const cartesian = ['line', 'area', 'column', 'bar', 'scatter'] as const;
 export type AnnotationChart = (typeof cartesian)[number] | 'pie' | 'heatmap' | 'table';
@@ -8,6 +9,9 @@ export type AnalysisExample = {
   description: string;
   charts: readonly AnnotationChart[];
   options: Record<string, unknown>;
+  sdkCapability?: SdkCapability;
+  defaultSdkCapability?: SdkCapability;
+  sdkCapabilityByChart?: Partial<Record<AnnotationChart, SdkCapability>>;
 };
 
 /** One shared taxonomy for the homepage, gallery, and chart guides. */
@@ -118,6 +122,7 @@ export const annotationsData = {
     },
     {
       type: 'last',
+      defaultSdkCapability: 'lastObservation',
       description: 'Select the last observation in input order, without sorting by X.',
       charts: [...cartesian, 'heatmap'],
       options: {},
@@ -187,6 +192,7 @@ export const annotationsData = {
     },
     {
       type: 'pareto',
+      sdkCapability: 'pareto',
       description: 'Show the cumulative share and the first rank that reaches a cutoff.',
       charts: ['column'],
       options: { threshold: 0.8, name: 'Cumulative share' },
@@ -229,6 +235,7 @@ export const annotationsData = {
     },
     {
       type: 'event',
+      sdkCapabilityByChart: { line: 'eventAnchors', area: 'eventAnchors' },
       description: 'Mark one or more event positions with an axis line and a label.',
       charts: ['line', 'area', 'column', 'bar'],
       options: {},
@@ -330,6 +337,7 @@ export type AnnotationVariant = {
   title: string;
   chart?: AnnotationChart;
   options?: Record<string, unknown>;
+  sdkCapability?: SdkCapability;
 };
 
 const selectedObservations = [{ variant: 'selected', title: 'Analyze selected observations' }];
@@ -350,7 +358,12 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   first: selectedObservations,
   last: [
     ...selectedObservations,
-    { variant: 'per-series', title: 'Last valid observation per series', chart: 'line' },
+    {
+      variant: 'per-series',
+      title: 'Last valid observation per series',
+      chart: 'line',
+      sdkCapability: 'lastObservation',
+    },
   ],
   peak: [
     {
@@ -382,6 +395,7 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
       variant: 'dynamic',
       title: 'Inside a changing band',
       chart: 'line',
+      sdkCapability: 'bandRanges',
       options: { range: dynamicBand },
     },
   ],
@@ -391,6 +405,7 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
       variant: 'dynamic',
       title: 'Outside a changing band',
       chart: 'line',
+      sdkCapability: 'bandRanges',
       options: { range: dynamicBand },
     },
   ],
@@ -422,12 +437,14 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
       variant: 'numeric-span',
       title: 'Threshold over part of the time axis',
       chart: 'line',
+      sdkCapability: 'thresholdYSpan',
       options: { span: [2, 6] },
     },
     {
       variant: 'category-span',
       title: 'Threshold across selected categories',
       chart: 'bar',
+      sdkCapability: 'thresholdYSpan',
       options: { span: ['B', 'F'] },
     },
   ],
@@ -464,6 +481,7 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
     {
       variant: 'single-region',
       title: 'Shade only the upper-right quadrant',
+      sdkCapability: 'quadrantHighlight',
       options: { highlight: 'topRight', style: { fillOpacity: 0.18 } },
     },
   ],
@@ -488,6 +506,22 @@ export function annotationVariants(example: AnalysisExample): AnnotationVariant[
     },
     ...parameterVariants[example.type as AnalysisType],
   ];
+}
+
+export function annotationExampleSdkAvailability(
+  example: AnalysisExample,
+  chart: AnnotationChart,
+  variant = 'default',
+) {
+  return requiredSdkAvailability(
+    chart === 'heatmap' ? 'heatmap' : undefined,
+    example.sdkCapability,
+    example.sdkCapabilityByChart?.[chart],
+    variant === 'default'
+      ? example.defaultSdkCapability
+      : parameterVariants[example.type as AnalysisType].find((item) => item.variant === variant)
+          ?.sdkCapability,
+  );
 }
 
 /** Keep examples in the public data shapes; annotations use those same original fields. */

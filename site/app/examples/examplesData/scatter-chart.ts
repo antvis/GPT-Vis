@@ -1,3 +1,4 @@
+import { SDK_AVAILABILITY } from '../sdk-availability';
 import { palmerPenguins } from './palmer-penguins';
 
 export const scatterChartData = {
@@ -71,7 +72,7 @@ export const scatterChartData = {
             property: 'data.size',
             type: 'optional',
             valueType: 'number',
-            sdkAvailability: '1.6.0' as const,
+            sdkAvailability: SDK_AVAILABILITY.scatterSize,
             description:
               'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
           },
@@ -716,6 +717,7 @@ export const scatterChartData = {
     },
     {
       title: 'Palmer penguins: bubble area shows body mass',
+      sdkCapabilities: ['scatterSize'] as const,
       description: 'Palmer penguins: bubble area shows body mass',
       json: {
         type: 'scatter',

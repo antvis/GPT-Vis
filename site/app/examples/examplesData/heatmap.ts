@@ -1,3 +1,5 @@
+import { SDK_AVAILABILITY } from '../sdk-availability';
+
 type Cell = { row: string; column: string; value: number; label?: string };
 type Options = { axisXTitle: string; axisYTitle: string; label?: false };
 
@@ -19,6 +21,7 @@ function matrix(
 function example(title: string, data: Cell[], options: Options) {
   return {
     title,
+    sdkCapabilities: ['heatmap'] as const,
     description: title,
     json: { type: 'heatmap' as const, ...options, data },
     dsl: [
@@ -144,7 +147,7 @@ export const heatmapData = {
             type: 'required',
             valueType: 'string',
             description: 'Value must be "heatmap".',
-            sdkAvailability: '1.6.0' as const,
+            sdkAvailability: SDK_AVAILABILITY.heatmap,
           },
           {
             property: 'data',

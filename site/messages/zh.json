@@ -821,7 +821,7 @@
   "Identify central regions and extreme values in data, helping analyze data variability and centrality.": "识别数据集中的区域和极端值，分析集中程度与波动。",
   "Process continuous data by dividing it into multiple intervals and counting the frequency of each interval.": "将连续数据分箱，统计各区间的频数。",
   "Show exact zeros as a separate count at x = 0. Defaults to false.": "在 x = 0 处单独显示精确零值的频数。默认关闭。",
-  "Use thresholdX with a finite numeric threshold for each reference line.": "每条参考线使用一条 thresholdX 标注，threshold 必须是有限数值。",
+  "Use thresholdX for numeric references, or path for value and count coordinates.": "使用 thresholdX 绘制数值参考线，或使用 path 按数值（value）与频数（count）定位。",
   "Choose targetCount with an integer count from 1 to 1000, or fixedWidth with width and optional boundary (default 0).": "选择 targetCount 并设置 1 到 1000 的整数 count，或选择 fixedWidth 并设置 width 和可选的 boundary（默认 0）。",
   "Use thresholds to map bin centers to palette colors without changing counts.": "用 thresholds 按箱中心分段取色，不改变频数。",
   "Request latency distribution": "请求耗时分布",

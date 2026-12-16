@@ -1,4 +1,4 @@
-import { HISTOGRAM_OPTIONS_SDK } from '../sdk-availability';
+import { SDK_AVAILABILITY } from '../sdk-availability';
 
 const latencyBinWidth = 20;
 // Bin counts read from AVA's distribution-pattern example, not the original request log.
@@ -37,6 +37,12 @@ const latencyReferences = [
 
 const latencyExample = {
   title: 'Request latency distribution',
+  sdkCapabilities: [
+    'histogramBin',
+    'histogramBinColor',
+    'histogramSeparateZero',
+    'histogramAnnotations',
+  ] as const,
   description:
     '800 sample requests with 96 zero values and a bimodal distribution with a long tail.',
   json: {
@@ -108,7 +114,7 @@ export const histogramData = {
             property: 'bin',
             type: 'optional',
             valueType: 'Object',
-            sdkAvailability: HISTOGRAM_OPTIONS_SDK,
+            sdkAvailability: SDK_AVAILABILITY.histogramBin,
             description:
               'Choose targetCount with an integer count from 1 to 1000, or fixedWidth with width and optional boundary (default 0).',
           },
@@ -116,7 +122,7 @@ export const histogramData = {
             property: 'binColor',
             type: 'optional',
             valueType: 'Object',
-            sdkAvailability: HISTOGRAM_OPTIONS_SDK,
+            sdkAvailability: SDK_AVAILABILITY.histogramBinColor,
             description:
               'Use thresholds to map bin centers to palette colors without changing counts.',
           },
@@ -124,15 +130,16 @@ export const histogramData = {
             property: 'separateZero',
             type: 'optional',
             valueType: 'boolean',
-            sdkAvailability: HISTOGRAM_OPTIONS_SDK,
+            sdkAvailability: SDK_AVAILABILITY.histogramSeparateZero,
             description: 'Show exact zeros as a separate count at x = 0. Defaults to false.',
           },
           {
             property: 'annotations',
             type: 'optional',
             valueType: 'Array',
-            sdkAvailability: HISTOGRAM_OPTIONS_SDK,
-            description: 'Use thresholdX with a finite numeric threshold for each reference line.',
+            sdkAvailability: SDK_AVAILABILITY.histogramAnnotations,
+            description:
+              'Use thresholdX for numeric references, or path for value and count coordinates.',
           },
           {
             property: 'title',
@@ -185,6 +192,7 @@ export const histogramData = {
     latencyExample,
     {
       title: 'Exam scores (target: 10 bins)',
+      sdkCapabilities: ['histogramBin'] as const,
       description: 'Exam scores (target: 10 bins)',
       json: {
         type: 'histogram',
@@ -210,6 +218,7 @@ export const histogramData = {
     },
     {
       title: 'Product weights (target: 15 bins)',
+      sdkCapabilities: ['histogramBin'] as const,
       description: 'Product weights (target: 15 bins)',
       json: {
         type: 'histogram',
@@ -238,6 +247,7 @@ export const histogramData = {
     },
     {
       title: 'Bimodal distribution (target: 20 bins)',
+      sdkCapabilities: ['histogramBin'] as const,
       description: 'Bimodal distribution (target: 20 bins)',
       json: {
         type: 'histogram',

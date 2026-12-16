@@ -1,4 +1,5 @@
 import type { ExampleOption } from '../components/ExampleGuide';
+import { SDK_AVAILABILITY } from '../sdk-availability';
 import type { AnalysisType } from './annotations';
 
 export const commonAnnotationOptions = [
@@ -503,7 +504,7 @@ export const annotationGuides = {
         property: 'span',
         valueType: '[number, number] | [string, string]',
         type: 'optional',
-        sdkAvailability: '1.6.0',
+        sdkAvailability: SDK_AVAILABILITY.thresholdYSpan,
         description: 'Logical X-axis endpoints of the line. Omit to span the plot.',
       },
     ],
@@ -633,7 +634,7 @@ export const annotationGuides = {
         property: 'highlight',
         valueType: "'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight'",
         type: 'optional',
-        sdkAvailability: '1.6.0',
+        sdkAvailability: SDK_AVAILABILITY.quadrantHighlight,
         description:
           'Shade one region and keep the dividers and labels. Omit to shade all four regions.',
       },
