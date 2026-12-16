@@ -1,0 +1,83 @@
+src/annotation/components/outlier.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 17,33
+__tests__/annotation/runtime/g2.test.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 84,376-396,1261-1273,1918,1928,2067-2068,2121-2123,2132,2154,2171,2178-2179,2193-2306
+  s_1bf131a8047df6::t_aab4ae021e210f 2307
+__tests__/annotation/registry.test.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 47,57-58
+src/annotation/components/threshold-highlight.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 17,49,68
+src/annotation/components/last.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 19
+src/annotation/components/bottom-n.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 13,28
+src/annotation/components/first.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 12
+src/annotation/components/centroid.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 39
+src/annotation/components/range-outside.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 20,35
+site/content/docs/annotations.mdx
+  s_1bf131a8047df6::t_e4f1fe0ffe0f55 120
+  s_1bf131a8047df6::t_3c0dfde3988e8e 119,197,241,266
+src/types/annotation.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 168,274
+src/annotation/components/min-x.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 11
+site/app/examples/examplesData/annotationGuides.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 467,706
+src/annotation/components/max-y.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 11
+src/annotation/components/peak.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 13
+src/annotation/components/valley.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 13
+src/annotation/components/min-y.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 11
+src/annotation/components/top-n.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 13,28
+src/annotation/components/crossing.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 108
+site/content/docs/zh/annotations.mdx
+  s_1bf131a8047df6::t_3c0dfde3988e8e 117,195,239,264
+  s_1bf131a8047df6::t_e4f1fe0ffe0f55 118
+skills/chart-visualization/references/annotations.md
+  s_1bf131a8047df6::t_3c0dfde3988e8e 89,183,257,286
+src/annotation/components/contribution.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 17-27,29-36,55
+src/annotation/components/max-x.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 11
+src/annotation/components/range-inside.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 20,35
+src/annotation/runtime/g2.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 106-107,296-302,398,636,639,677-683,711,720-728,745-750,792,797-799,801
+src/annotation/components/highlight.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 34-42,56,66-74,85,94,289,292,294-297,312-323,328-332,337,348-351,356-372
+__tests__/annotation/highlight.test.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 54-59,220-264
+  s_1bf131a8047df6::t_8fdbd7043e8ad8 265-266
+src/annotation/components/group.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 42
+src/annotation/components/point.ts
+  s_1bf131a8047df6::t_3c0dfde3988e8e 24-25,113-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "addb2e400cc28df9b725a8c63fc637942542bedf",
+  "prompts": {},
+  "sessions": {
+    "s_1bf131a8047df6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f41-e7ce-7943-b15e-ed04214d7e16",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3c0dfde3988e8e": 1,
+    "t_e4f1fe0ffe0f55": 1
+  }
+}
