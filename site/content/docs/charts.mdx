@@ -74,6 +74,8 @@ Categories run down the page by default. Use `orientation: 'vertical'` for categ
 
 The `sideColumns` annotation works on bullet, categorical scatter, bar, and column charts. A missing `title` uses the field name. A cell is shown only if the category has one distinct non-empty text or finite number for that field. Repeated identical values are fine; conflicting values leave the cell empty. Details do not affect numeric limits, remain aligned for categories with visible data after legend filtering, and stay in tooltips on narrow charts. Sort or filter `data` before calling `render()` again. Use JSON for these annotation options.
 
+For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ container }).render(config)`. The same options apply, and `type` can be omitted with this entry point.
+
 ## Trends and comparisons
 
 | Goal                    | Chart types                                                                                  |

@@ -74,6 +74,8 @@
 
 `sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，图例筛选后仍与有可见数据的类目对齐；窄屏时可在 Tooltip 查阅。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
 
+单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
+
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 
 | 分析目标     | 图表类型                                                                                                  |

@@ -9,7 +9,7 @@ import {
   type Page,
 } from 'playwright';
 import { afterAll, beforeAll, describe, it } from 'vitest';
-import type { GPTVis as GPTVisConstructor } from '../../src';
+import type { Bullet as BulletFactory, GPTVis as GPTVisConstructor } from '../../src';
 import { visualCases } from './cases';
 import type { VisualFixture } from './fixture';
 
@@ -310,10 +310,9 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       );
       await page.addScriptTag({ path: bundle });
       await page.evaluate(() => {
-        const { GPTVis } = (window as unknown as { GPTVis: { GPTVis: typeof GPTVisConstructor } })
+        const { Bullet } = (window as unknown as { GPTVis: { Bullet: typeof BulletFactory } })
           .GPTVis;
-        new GPTVis({ container: '#chart' }).render({
-          type: 'bullet',
+        Bullet({ container: '#chart' }).render({
           data: [
             {
               category: 'North',

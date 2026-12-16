@@ -11,7 +11,7 @@ it.skipIf(!existsSync(declarations))(
     // Check the emitted declaration rather than resolving the project source via tsconfig paths.
     const entry = resolve('gpt-vis-consumer.ts');
     const source = `
-    import { type GPTVis, type Scatter, type ScatterConfig, type ScatterDataItem,
+    import { Bullet, type GPTVis, type Scatter, type ScatterConfig, type ScatterDataItem,
       type BarConfig, type LineConfig, type BulletConfig } from './dist/esm';
 
     function forward<T extends ScatterDataItem>(chart: ReturnType<typeof Scatter>, config: ScatterConfig<T>) {
@@ -25,6 +25,10 @@ it.skipIf(!existsSync(declarations))(
       chart.render(bullet);
       chart.render(scatter);
     }
+
+    const bullet = Bullet({ container: '#chart' });
+    bullet.render({ data: [{ category: 'Chengdu', measures: [28], targets: [36] }] });
+    bullet.destroy();
 
     const categorical: ScatterConfig<ScatterDataItem<string> & { change: string }> = {
       type: 'scatter',

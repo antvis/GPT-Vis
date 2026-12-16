@@ -15,6 +15,7 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import { getAxis, getLabels } from '../../util';
+import { resolveContainer } from '../../util/container';
 import { formatCompactNumber } from '../../util/number-format';
 import { prepareBulletRows } from './rows';
 
@@ -50,12 +51,13 @@ export interface BulletInstance {
 }
 
 export const Bullet = ({
-  container,
+  container: target,
   width,
   height,
   theme,
   locale,
 }: VisualizationOptions): BulletInstance => {
+  const container = resolveContainer(target);
   let chart: Chart | undefined;
 
   return {
