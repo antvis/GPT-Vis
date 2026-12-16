@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { accessSync, mkdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { accessSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import {
   chromium,
   type Browser,
@@ -10,18 +10,13 @@ import {
 } from 'playwright';
 import { afterAll, beforeAll, describe, it } from 'vitest';
 import type { GPTVis as GPTVisConstructor } from '../../src';
-import { sheets, type VisualCase } from './cases';
+import { visualCases } from './cases';
+import type { VisualFixture } from './fixture';
 
-const TILE = { width: 480, height: 320 };
+const VIEWPORT = { width: 480, height: 320 };
 const NARROW = 320;
-const GAP = 12;
-const CAPTION = 26;
-const SHEET = {
-  width: 2 * TILE.width + 3 * GAP,
-  height: 3 * (TILE.height + CAPTION) + 4 * GAP,
-};
 const browserOptions: BrowserContextOptions = {
-  viewport: SHEET,
+  viewport: VIEWPORT,
   deviceScaleFactor: 1,
   locale: 'en-US',
   timezoneId: 'UTC',
@@ -97,7 +92,7 @@ async function stableScreenshot(page: Page, errors: string[], frozen = false): P
   throw new Error('Chart did not paint stable, non-empty content');
 }
 
-async function renderCase(context: BrowserContext, spec: VisualCase) {
+async function renderCase(context: BrowserContext, spec: VisualFixture) {
   // Playwright's clock affects a whole browser context, not just its calling page.
   const frozen = spec.chart === 'liquid';
   const isolated = frozen ? await newVisualContext(context.browser()!) : undefined;
@@ -113,17 +108,17 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.setDefaultTimeout(6_000);
-  const width = spec.narrow ? NARROW : TILE.width;
-  const height = TILE.height;
+  const width = spec.narrow ? NARROW : VIEWPORT.width;
+  const height = VIEWPORT.height;
   try {
     await page.setViewportSize({ width, height });
     await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
       * { box-sizing: border-box; }
       body { margin: 0; font: 14px Arial, sans-serif; }
-      #tile { width: ${width}px; height: ${height}px; overflow: hidden; background: #fff; }
+      #frame { width: ${width}px; height: ${height}px; overflow: hidden; background: #fff; }
       #chart { width: 100%; height: 100%; }
       .gpt-vis-summary { padding: 12px; }
-      </style><div id="tile"><div id="chart"></div></div></html>`);
+      </style><div id="frame"><div id="chart"></div></div></html>`);
     // Reset the random stream for each instance, including its unannotated control.
     await page.evaluate(() => {
       let seed = 42;
@@ -161,27 +156,27 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
     );
     if (frozen) await page.clock.runFor(480);
 
-    const tile = page.locator('#tile');
+    const frame = page.locator('#frame');
     if (spec.chart === 'table') {
       assert.ok(
-        (await tile.locator('tbody td').first().innerText()).trim(),
+        (await frame.locator('tbody td').first().innerText()).trim(),
         'Table needs a data cell',
       );
     } else if (spec.chart === 'summary') {
       assert.ok(
-        (await tile.locator('.gpt-vis-summary').innerText()).trim().length > 20,
+        (await frame.locator('.gpt-vis-summary').innerText()).trim().length > 20,
         'Summary needs rendered text',
       );
     } else if (spec.chart === 'flow-diagram') {
-      await tile.locator('[data-node-key]').first().waitFor({ state: 'visible' });
+      await frame.locator('[data-node-key]').first().waitFor({ state: 'visible' });
     } else {
-      const content = spec.wrapper ? tile.locator('.gpt-vis-wrapper-chart-container') : tile;
+      const content = spec.wrapper ? frame.locator('.gpt-vis-wrapper-chart-container') : frame;
       await content.locator('canvas:visible, svg:visible').first().waitFor({ state: 'visible' });
     }
     const chart = await stableScreenshot(page, errors, frozen);
     if (spec.tooltipAt) {
       await page.mouse.move(spec.tooltipAt.x, spec.tooltipAt.y);
-      const tooltip = tile.locator('.g2-tooltip');
+      const tooltip = frame.locator('.g2-tooltip');
       await tooltip.waitFor({ state: 'visible' });
       assert.ok((await tooltip.innerText()).trim(), 'Tooltip needs rendered content');
       return await stableScreenshot(page, errors);
@@ -189,10 +184,10 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
     if (!spec.wrapper) return chart;
 
     // Exercise the wrapper's DOM as well as the chart beneath it.
-    const codeTab = tile.locator('[data-tab=code]');
+    const codeTab = frame.locator('[data-tab=code]');
     await codeTab.click();
     assert.equal(await codeTab.getAttribute('aria-selected'), 'true');
-    const code = tile.locator('.gpt-vis-wrapper-code');
+    const code = frame.locator('.gpt-vis-wrapper-code');
     await code.waitFor({ state: 'visible' });
     assert.ok(
       (await code.innerText()).includes(spec.chart),
@@ -211,78 +206,38 @@ async function renderCase(context: BrowserContext, spec: VisualCase) {
   }
 }
 
-async function writeSheet(page: Page, slots: { id: string; image: Buffer }[], path: string) {
-  await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
-    body { margin: ${GAP}px; background: #e3e8ec; color: #283645; font: 14px Arial, sans-serif; }
-    main { display: grid; grid-template-columns: repeat(2, ${TILE.width}px); gap: ${GAP}px; }
-    article { height: ${TILE.height + CAPTION}px; overflow: hidden; }
-    header { background: #f7f9fa; padding: 0 10px; line-height: ${CAPTION}px; font-weight: bold; }
-    img { display: block; margin: 0 auto; height: ${TILE.height}px; }
-    </style><main></main></html>`);
-  await page.evaluate(
-    (slots) => {
-      for (const slot of slots) {
-        const article = document.createElement('article');
-        const header = document.createElement('header');
-        header.textContent = slot.id;
-        const image = document.createElement('img');
-        image.src = `data:image/png;base64,${slot.data}`;
-        article.append(header, image);
-        document.querySelector('main')!.append(article);
-      }
-    },
-    slots.map(({ id, image }) => ({ id, data: image.toString('base64') })),
-  );
-  await page.evaluate(() => Promise.all(Array.from(document.images, (img) => img.decode())));
-  await nextPaint(page);
-  await page.screenshot({ ...screenshotOptions, path });
-}
-
 describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', () => {
   let browser: Browser | undefined;
   let context: BrowserContext;
-  let contactSheet: Page;
   const controls = new Map<string, Buffer>();
 
   beforeAll(async () => {
     accessSync(bundle);
-    mkdirSync(output, { recursive: true });
     browser = await chromium.launch({ args: ['--disable-lcd-text'] });
     context = await newVisualContext(browser);
-    contactSheet = await context.newPage();
   }, 30_000);
 
   afterAll(async () => {
     await browser?.close();
   });
 
-  it.each(sheets)(
-    'renders %s',
-    async (name, cases) => {
-      const slots = [];
-      for (const spec of cases) {
-        try {
-          const image = await renderCase(context, spec);
-          if (name.startsWith('annotation-') && typeof spec.input !== 'string') {
-            const { id, ...control } = { ...spec, input: { ...spec.input } };
-            delete control.input.annotations;
-            const key = JSON.stringify(control);
-            let baseline = controls.get(key);
-            if (!baseline) {
-              baseline = await renderCase(context, { id, ...control });
-              controls.set(key, baseline);
-            }
-            assert.ok(!image.equals(baseline), 'Annotation did not change the rendered chart');
-          }
-          slots.push({ id: spec.id, image });
-        } catch (error) {
-          throw new Error(`${name}/${spec.id}: ${error instanceof Error ? error.message : error}`, {
-            cause: error,
-          });
+  for (const { id, annotation, ...spec } of visualCases) {
+    it(`renders ${id}`, async () => {
+      const image = await renderCase(context, spec);
+      if (annotation && typeof spec.input !== 'string') {
+        const control = { ...spec, input: { ...spec.input } };
+        delete control.input.annotations;
+        const key = JSON.stringify(control);
+        let baseline = controls.get(key);
+        if (!baseline) {
+          baseline = await renderCase(context, control);
+          controls.set(key, baseline);
         }
+        assert.ok(!image.equals(baseline), 'Annotation did not change the rendered chart');
       }
-      await writeSheet(contactSheet, slots, join(output, `${name}.png`));
-    },
-    150_000,
-  );
+      const path = join(output, `${id}.png`);
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, image);
+    }, 45_000);
+  }
 });

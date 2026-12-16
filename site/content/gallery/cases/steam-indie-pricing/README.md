@@ -47,8 +47,6 @@ python prepare_data.py --check
 python -m unittest test_prepare_data.py
 ```
 
-在仓库根目录运行 `pnpm exec vitest run __tests__/gallery/steam-indie-pricing.test.ts`，验证所有筛选组合的全档最高值、图表高亮、EA 双组资格和 30 款边界。
-
 要从附带快照重新生成 `data.json`，运行 `python prepare_data.py`。脚本同时检查价格带、EA 分组是否完整划分当前样本，空组返回空值，避免制造 0% 口碑。
 
 要重新提取同一上游版本，先在临时虚拟环境安装 `pyarrow`，再运行 `python prepare_data.py --download`。此操作需要网络，会替换本目录内的快照和聚合结果，不改变固定修订号。

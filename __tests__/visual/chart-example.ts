@@ -5,7 +5,7 @@ import type { Config } from './fixture';
 
 const gallery = groupedExamplesData.flatMap(({ charts }) => charts);
 
-/** Reuse the website's sample data; each VisualCI file still defines one tile. */
+/** Reuse the website's sample data; each VisualCI fixture defines one screenshot. */
 export function chartExample(chart: ChartType, title?: string): Config {
   const entry = gallery.find(({ galleryJson }) => galleryJson.type === chart);
   assert.ok(entry, `Missing VisualCI gallery chart: ${chart}`);
