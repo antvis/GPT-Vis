@@ -1,14 +1,14 @@
 5:"$Sreact.fragment"
 6:I[57121,[],""]
 7:I[74581,[],""]
-c:"static/chunks/2e647965-29195e6c37b368a2.js"
+c:"static/chunks/2e647965-6739eae3b572a4ac.js"
 d:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-e:"static/chunks/22b8f64a-75dad41dabd2a765.js"
+e:"static/chunks/22b8f64a-4de691ec0aab428f.js"
 f:"static/chunks/6f999969-7df24d2d39ad9245.js"
 10:"static/chunks/422-5e06573876741438.js"
 11:"static/chunks/8409-dd6fe13bd71068cc.js"
-12:"static/chunks/3765-266ec90eaf54f444.js"
-13:"static/chunks/5661-9709cf0b20a83857.js"
+12:"static/chunks/3765-e25005370d1cf020.js"
+13:"static/chunks/4436-6abee689996d5d87.js"
 14:"static/chunks/2243-69cccb031a854dae.js"
 15:"static/chunks/1639-4132ab974ef60aba.js"
 16:"static/chunks/6128-851d4f207e922d27.js"
@@ -16,11 +16,11 @@ f:"static/chunks/6f999969-7df24d2d39ad9245.js"
 18:"static/chunks/193-7bcc7ec3edf8b0b4.js"
 19:"static/chunks/8946-007ba43cc8370b33.js"
 1a:"static/chunks/1964-429fb8bcf35c3ca8.js"
-1b:"static/chunks/app/(zh)/zh/docs/page-05d467dda7280b95.js"
-1c:I[90209,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"default"]
-1d:I[96680,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"CopyAction"]
-1f:I[35801,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"ChartPreview"]
-20:I[40126,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"CopyButton"]
+1b:"static/chunks/app/(zh)/zh/docs/page-5007fcb20f69c819.js"
+1c:I[90209,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"default"]
+1d:I[96680,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"CopyAction"]
+1f:I[35801,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"ChartPreview"]
+20:I[40126,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"CopyButton"]
 3f:"ViewportBoundary"
 40:I[90484,[],"$3f"]
 41:"MetadataBoundary"
@@ -92,9 +92,9 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[[["$"
 3:[["children",{"s":"docs","h":262176,"c":"$Q4"}]]
 2:[["children",{"s":"zh","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(zh)","h":262256,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L40",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L42",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$43",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"图表样式 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/styles"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/styles"}],["$","meta","8",{"property":"og:title","content":"图表样式 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"图表样式 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L44","23",{}]]}]}],null]}],null]}],"p":"$@45","v":null,"s":"$a"}},"u":"$@46","b":"SjE5C5IbIcZFvPx1CmAzq"}
-47:I[22243,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"default"]
-48:I[40042,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","5661","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"DocsToc"]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L40",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L42",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$43",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"图表样式 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/styles"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/styles"}],["$","meta","8",{"property":"og:title","content":"图表样式 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/styles"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"图表样式 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"覆盖单张图表的样式，了解局部样式与公共主题的关系。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L44","23",{}]]}]}],null]}],null]}],"p":"$@45","v":null,"s":"$a"}},"u":"$@46","b":"MQJXTuVOjLwoqRsKWD05o"}
+47:I[22243,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"default"]
+48:I[40042,["9185","$c","1600","$d","7056","$e","4428","$f","422","$10","8409","$11","3765","$12","4436","$13","2243","$14","1639","$15","6128","$16","2625","$17","193","$18","8946","$19","1964","$1a","6337","$1b"],"DocsToc"]
 49:I[90484,[],"OutletBoundary"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/3549bc05efc87380.css","style"]
