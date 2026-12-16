@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/0f3063c62891233d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ah4jDrr8BXxECXuN3N4sB"}
+0:{"P":null,"c":["","zh","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"30XXdEA8wuyyofgSQXqop"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -43,105 +43,16 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 27:"static/chunks/1639-4132ab974ef60aba.js"
 28:"static/chunks/6128-851d4f207e922d27.js"
 29:"static/chunks/2625-f5c2ac31abd4c968.js"
-2a:"static/chunks/193-7bcc7ec3edf8b0b4.js"
+2a:"static/chunks/193-4468f8bcaa12a5d0.js"
 2b:"static/chunks/8946-007ba43cc8370b33.js"
 2c:"static/chunks/1964-429fb8bcf35c3ca8.js"
 2d:"static/chunks/app/(zh)/zh/docs/page-5007fcb20f69c819.js"
 2e:I[90209,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
-2f:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
-3a:"static/chunks/6643-85ac7d88358fdb23.js"
-3b:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
-3c:I[86699,["422","$6","2243","$8","6643","$3a","7858","$3b"],"DocsNavigation"]
-30:T1fb4,# Agent Skill
-
-安装 Skill，让 Agent 创建第一张图表。
-
-chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
-
-## 通过 Agent 安装
-
-复制下方安装提示词，粘贴给支持从链接安装 Skill 的 Agent。提示词要求下载完整的 Skill、检查参考文件，并报告安装位置。不同客户端可以使用同一份提示词，安装目录可能不同。
-
-```text
-为我正在使用的 Agent 安装 GPT-Vis 的 chart-visualization Skill。
-
-来源：https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization
-
-使用当前客户端支持的 Skill 安装目录。从 ai 分支下载完整的 chart-visualization 目录，包括 SKILL.md 和全部参考资料。如果使用 skills 安装器，只选择 chart-visualization。
-
-阅读已安装的 SKILL.md，检查参考文件是否齐全，并报告安装位置和是否需要开启新会话。如果客户端需要手动上传或无法从链接安装，请如实说明。
-```
-
-## 桌面客户端
-
-不需要先开发应用，就可以在桌面客户端中使用 Skill。选择客户端支持的安装方式，再让 Agent 根据数据生成报告。
-
-下表依据 2026 年 10 月 30 日查阅的官方文档整理，列出的是已记录的安装流程。可以先尝试通用安装提示词；如果无法从链接安装，再使用对应的导入方式。
-
-| 客户端               | 安装方式                                                                                                                                                                                                                   |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ChatGPT 桌面版       | 支持独立 Skill，在侧边栏 **Skills** 中查看。可在有文件访问权限的本地会话中使用安装提示词，并检查 Skill 是否出现。参见[官方指南](https://developers.openai.com/codex/skills/)。这是桌面安装方式，网页和移动端通过插件分发。 |
-| Claude Chat / Cowork | 通过 **Customize → Skills → Create skill → Upload a skill** 上传 Skill ZIP，再启用。参见[官方上传指南](https://support.claude.com/en/articles/12512180-using-skills-in-claude)。                                           |
-| QwenWork             | 将安装提示词粘贴到桌面对话中。[官方指南](https://docs.qwenwork.ai/desktop/skills)支持从 GitHub 链接安装到 `~/.qwenwork/skills/`。                                                                                          |
-| WorkBuddy            | 通过 **Skills → Add Skill → Upload Skill** 上传 ZIP。[官方指南](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)中，对话安装仅支持市场中的 Skill。                |
-| QoderWork            | 使用相同安装提示词。[官方指南](https://docs.qoder.com/qoderwork/skills)支持从 GitHub 安装到 `~/.qoderwork/skills/`。                                                                                                       |
-| OpenClaw             | 安装到 Agent 所在机器的当前工作区 Skills 目录，用 `openclaw skills check` 检查。参见[官方指南](https://docs.openclaw.ai/tools/skills)。                                                                                    |
-| Codex                | 在有文件访问权限的编程会话中使用安装提示词，或让 `$skill-installer` 从 GitHub 安装。参见[官方指南](https://developers.openai.com/codex/skills/)。                                                                          |
-| Cursor               | 在有文件访问权限的编程会话中使用安装提示词，或将完整 Skill 复制到受支持的目录。参见[官方指南](https://cursor.com/docs/context/skills)。                                                                                    |
-| Claude Code          | 使用同一份安装提示词，或将完整 Skill 复制到项目的 `.claude/skills/`。参见[官方指南](https://code.claude.com/docs/en/skills)。                                                                                              |
-| Gemini CLI           | 在本地会话中使用提示词，或将完整 Skill 放入工作区 `.gemini/skills/`、用户目录 `~/.gemini/skills/`。参见[官方指南](https://geminicli.com/docs/cli/skills/)。                                                                |
-
-### 上传 Skill
-
-Claude 也支持[从 Git 仓库添加插件市场](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)，但那需要插件市场结构。本仓库目前分发独立 Skill，因此为 Claude Chat 和 Cowork 提供 ZIP 上传方式。
-
-[下载 Skill ZIP](/downloads/chart-visualization.zip)。压缩包中包含完整的 `chart-visualization/` 目录，包括 SKILL.md 和参考资料。请导入完整包并检查是否启用，不要上传整个 GPT-Vis 仓库或仅上传 SKILL.md。
-
-### 终端安装
-
-在项目目录运行以下命令，通过第三方 skills 安装器选择目标 Agent：
-
-```bash
-npx skills add https://github.com/antvis/GPT-Vis/tree/ai --skill chart-visualization
-```
-
-### 手动安装
-
-将完整的 [chart-visualization 目录](https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization)及参考资料复制到客户端支持的 Skills 位置，按其说明重新加载或重启。团队使用时，可优先选择工具支持的项目级目录。
-
-## 创建第一张图表
-
-安装后，如果工具需要，请开启新会话。可以用以下小型固定数据集试试：
-
-```text
-Use the GPT-Vis chart-visualization skill to create a monthly revenue report from these values (USD): Jan 12000, Feb 18000, Mar 15000, Apr 24000.
-
-Include a line chart, a table with the same four values, and a short summary of the total revenue and April's change from March. Calculate the figures from the supplied data.
-
-Use a shared theme configuration for the chart and table. Create report.html that I can open directly in a browser, with the theme embedded and any published library dependencies loaded. Also save the same theme configuration as theme.json so I can reuse it. No build step should be needed.
-```
-
-生成的文件应包含相同的四个数值，并使用一致的视觉风格。在浏览器中打开 HTML，或将主题 JSON 导入[主题工作台](/zh/themes)，比较各类图表的效果。
-
-## 根据参考素材创建主题
-
-将网站、幻灯片、品牌规范或视觉参考交给 Agent，要求它遵循随包提供的主题创建指南，生成适用于统计图、关系图、表格和文字摘要的主题 JSON。
-
-分类颜色应放在调色板中。固定的 `style.node.fill` 或关系图覆盖配置中的节点填充色，可能取代分类颜色，让所有节点变成同一种颜色。仅在确实需要统一填充时使用。
-
-## 检查安装结果
-
-- 检查完整的 chart-visualization 目录和参考资料是否位于工具支持的位置。
-- 让 Agent 阅读已安装的 SKILL.md。如果工具只在启动时发现 Skill，请重启会话。
-- 如果不能本地安装，可在能读取源码的工具中将它作为参考，或使用客户端支持的手动安装方式。
-
-终端命令通过第三方 skills 安装器安装 Skill。GPT-Vis 目前没有独立的图表 CLI。[MCP 等集成](/zh/docs/integrations/ecosystem)提供的是其他接入方式。
-
-## 生成分析标注
-
-Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
-14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"开始使用"]}],["$","$L2f",null,{"text":"$30","label":"复制 Markdown"}]]}],["$L31","$L32"],"$L33","$L34"]}],"$L35","$L36","$L37","$L38"]}],"$L39"]
-3d:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
+2f:"static/chunks/6643-85ac7d88358fdb23.js"
+30:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
+31:I[86699,["422","$6","2243","$8","6643","$2f","7858","$30"],"DocsNavigation"]
+42:I[96680,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyAction"]
+32:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
 
@@ -166,7 +77,7 @@ GPT-Vis 支持 [JSON 和 Syntax](/zh/docs/syntax)。处理流式响应时，随�
 <h2 id="next-steps">下一步</h2>
 
 [安装 Agent Skill](/zh/docs/agent-skill)、[通过 SDK 开始](/zh/docs/quickstart)，或浏览[全部图表类型](/zh/docs/charts)。
-3e:T1eaf,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+33:T1eaf,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
 
@@ -244,7 +155,7 @@ Use a shared theme configuration for the chart and table. Create report.html tha
 <h2 id="ask-for-an-analysis-annotation">生成分析标注</h2>
 
 Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
-3f:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
+34:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="install">安装</h2>
 
@@ -339,7 +250,7 @@ chart.render({ type: 'table', data });
 组件卸载或不再需要图表时，调用 `chart.destroy()`。框架生命周期示例参见 [React 和 Vue](/zh/docs/integrations/frameworks)。
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
-40:Te2b,import { ChartPreview } from '@/app/components/ChartPreview';
+35:Te2b,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
 
@@ -466,7 +377,7 @@ annotations
   - type thresholdY
     threshold 40
 ```
-41:T1844,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+36:T1844,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 官网预览使用当前源码。npm 和 CDN 的 `1.5.0` 不包含热力图，也不支持用 `scatter.data[].size` 设置气泡面积。请使用包含这些功能的发布版本，或从源码构建。
 
@@ -526,7 +437,7 @@ annotations
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-42:T6e28,GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+37:T704e,GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -646,6 +557,8 @@ const annotations: Annotation<Row>[] = [
 
 <h2 id="selection-ranking-and-peaks">极值、排名与峰谷</h2>
 
+折线、面积和散点图上的逐点分析为每个选中的观测加脉冲光晕，不受原图是否绘点影响。即使选中一条系列的全部观测，逐点分析也不会变成整系列强调。`group`、参考线和连续的阈值区域不逐点加光晕。系统开启减少动态效果时，光晕保持静态。
+
 热力图用原始 `row`、`column` 字段限定候选格，计算使用单元格 `value`，缺失格不参与。接入的分析标注描边强调命中格，不在行列轴上绘制参考线或区间带。First、Last、Top N 和 Bottom N 的文字放在单元格左上角；空间不足或会挡住数值时，只保留描边。参见[热力图 Top N 示例](/examples/annotations/topN#chart-example-heatmap)。
 
 - `maxX/minX` 要求 X 为数值或 ISO 日期，不能使用任意分类名称。`maxY/minY` 比较有限数值。并列极值全部选中。
@@ -716,7 +629,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 在折线图中，`highlight` 按观测条件选中的点只强调点，即使合起来覆盖整条系列。要强调整条线，请用 `group`，或在 `highlight` 选择器中只指定系列字段。点和系列可以分别强调，互不改变对方的样式。
 
-`contribution` 对所选观测求和，重叠选择去重后，除以**全部输入观测**的总和，不以筛选子集为分母。数值须非负且可加总；总和为零时不绘制。无需传入 `total` 或 `share`。饼图单项贡献尽量复用可见的原生百分比，避免重复标签。
+`contribution` 对所选观测求和，重叠选择去重后，除以**全部输入观测**的总和，不以筛选子集为分母。数值须非负且可加总；总和为零时不绘制。无需传入 `total` 或 `share`。仅指定系列的选择器（如 `{ "group": "Actual" }`）不逐点加光晕，指定具体观测时在适用图型上逐点强调。饼图单项贡献尽量复用可见的原生百分比，避免重复标签。
 
 贡献说明使用汇总括线和一条合计标签：柱、折线、面积、散点放在选中项上方，条图和表格放在右侧。从第一个可见选中项括到最后一个，不再逐项连接引线。统计图中未选中观测默认降至原透明度的 16%，可用 `style.dimOpacity` 覆盖。多个强调标注保留所选目标并集的原透明度，说明标签共同参与避让。
 
@@ -760,7 +673,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `highlight` 可取上述四个区域名之一，例如 `"topRight"` 只填充右上区域，仍保留两条分界线和各区域标签。省略时填充四个区域。这个参数不选择散点；需要强调观测点时另用 `type: "highlight"`。参见[象限交互示例](/zh/examples/annotations/quadrant#visual-examples)。
 
-`centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用十字标记、无光晕；`pulse: true` 可开启。
+`centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用带脉冲光晕的十字标记；`pulse: false` 保留静态光晕。
 
 ```json
 [
@@ -785,7 +698,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 只支持未堆叠的折线／面积。原生曲线形状支持 `line`／`linear`、`smooth`、`hv`、`vh`、`hvh`，其他形状会被拒绝。每个系列的 X 必须唯一，数值 X 须单调。数值系列只在共同定义域内求交，不外推；分类 X 使用穿越后的实际观测，不伪造中间分类。缺失值断开路径；接触后返回原侧不记为穿越，等值平台换侧时取首个等值位置。
 
-三角形保留绿色／红色的固定方向语义，并针对深色背景调整。交点默认不显示坐标或点标签；可传 `label` 添加说明。阈值参考线默认仍显示调用方提供的阈值。面积图不会在原有面积上叠加另一层方向色填充。
+三角形保留绿色／红色的固定方向语义，并针对深色背景调整。光晕默认播放脉冲动画；`pulse: false` 保留静态光晕。交点默认不显示坐标或点标签；可传 `label` 添加说明。阈值参考线默认仍显示调用方提供的阈值。面积图不会在原有面积上叠加另一层方向色填充。
 
 ```json
 [
@@ -862,7 +775,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 <h2 id="annotation-styles">标注样式</h2>
 
 共享的 `label` 规则、`AnnotationStyle<Type>` 字段定义、各类型支持范围和 TypeScript 复用示例统一见[标注配置参考](/docs/reference/annotation-options)。报告整体外观使用[主题](/docs/themes)。
-43:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
+38:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。
 
@@ -900,7 +813,7 @@ function onToken(token: string) {
 输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。
 
 主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。
-44:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+39:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 一份报告可以包含折线图、关系图、表格和文字摘要。通过 `theme` 传入可复用的 JSON 对象，统一颜色、字体和视觉细节。自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。
 
@@ -1045,7 +958,7 @@ data
 <h2 id="next-steps">下一步</h2>
 
 受支持的字段请看[主题配置参考](/zh/docs/reference/theme-spec)，单张图表的覆盖方式请看[图表样式](/zh/docs/styles)。主题控制外观，数据、布局和图表行为仍由图表配置控制。
-45:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
+3a:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
 
 使用 `theme` 统一整份报告的外观。如果某张图表需要不同的配色或图形样式，在渲染配置中设置 `style`。
 
@@ -1116,7 +1029,7 @@ style
 <h2 id="keep-node-category-colors">保留节点分类配色</h2>
 
 固定的 `style.node.fill` 优先于调色板，主题 `charts` 中的覆盖配置也是如此。如果希望关系图中的节点保持不同的分类颜色，请移除固定填充色；仍可统一设置描边、圆角和标签。
-46:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+3b:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
 
 <h2 id="react">React</h2>
 
@@ -1194,7 +1107,7 @@ onBeforeUnmount(() => chart?.destroy());
 容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
 
 需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
-47:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
+3c:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
 
 <h2 id="author-a-visualization-fence">编写图表代码块</h2>
 
@@ -1274,7 +1187,7 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 每个图表实例创建时传入统一主题。处理流式 Markdown 时，尽量保留实例，使用累积 Syntax 更新；反复替换整个 HTML 会导致图表重复创建。
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
-48:T1119,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
+3d:T1119,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
 
 <h2 id="base-component">基础组件</h2>
 
@@ -1431,7 +1344,7 @@ export default function MyChart() {
 - `organization-chart` — 组织层级
 
 - `indented-tree` — 缩进层级
-49:Td1e,<h2 id="ava">AVA</h2>
+3e:Td1e,<h2 id="ava">AVA</h2>
 
 [AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
 
@@ -1481,7 +1394,7 @@ GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考
 <h2 id="previous-major-version">旧版文档</h2>
 
 基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-4a:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
+3f:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
 
 <h2 id="shape">配置结构</h2>
 
@@ -1549,7 +1462,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-4b:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+40:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1614,34 +1527,123 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
 Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
-11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L3c",null,{"searchable":[{"slug":"introduction","text":"$3d"},{"slug":"agent-skill","text":"$3e"},{"slug":"quickstart","text":"$3f"},{"slug":"syntax","text":"$40"},{"slug":"charts","text":"$41"},{"slug":"annotations","text":"$42"},{"slug":"streaming","text":"$43"},{"slug":"themes","text":"$44"},{"slug":"styles","text":"$45"},{"slug":"integrations/frameworks","text":"$46"},{"slug":"integrations/markdown","text":"$47"},{"slug":"integrations/shadcn","text":"$48"},{"slug":"integrations/ecosystem","text":"$49"},{"slug":"reference/theme-spec","text":"$4a"},{"slug":"reference/annotation-options","text":"$4b"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L4c"]}]
-4e:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
+11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L31",null,{"searchable":[{"slug":"introduction","text":"$32"},{"slug":"agent-skill","text":"$33"},{"slug":"quickstart","text":"$34"},{"slug":"syntax","text":"$35"},{"slug":"charts","text":"$36"},{"slug":"annotations","text":"$37"},{"slug":"streaming","text":"$38"},{"slug":"themes","text":"$39"},{"slug":"styles","text":"$3a"},{"slug":"integrations/frameworks","text":"$3b"},{"slug":"integrations/markdown","text":"$3c"},{"slug":"integrations/shadcn","text":"$3d"},{"slug":"integrations/ecosystem","text":"$3e"},{"slug":"reference/theme-spec","text":"$3f"},{"slug":"reference/annotation-options","text":"$40"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L41"]}]
+43:T1fb4,# Agent Skill
+
+安装 Skill，让 Agent 创建第一张图表。
+
+chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
+
+## 通过 Agent 安装
+
+复制下方安装提示词，粘贴给支持从链接安装 Skill 的 Agent。提示词要求下载完整的 Skill、检查参考文件，并报告安装位置。不同客户端可以使用同一份提示词，安装目录可能不同。
+
+```text
+为我正在使用的 Agent 安装 GPT-Vis 的 chart-visualization Skill。
+
+来源：https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization
+
+使用当前客户端支持的 Skill 安装目录。从 ai 分支下载完整的 chart-visualization 目录，包括 SKILL.md 和全部参考资料。如果使用 skills 安装器，只选择 chart-visualization。
+
+阅读已安装的 SKILL.md，检查参考文件是否齐全，并报告安装位置和是否需要开启新会话。如果客户端需要手动上传或无法从链接安装，请如实说明。
+```
+
+## 桌面客户端
+
+不需要先开发应用，就可以在桌面客户端中使用 Skill。选择客户端支持的安装方式，再让 Agent 根据数据生成报告。
+
+下表依据 2026 年 10 月 30 日查阅的官方文档整理，列出的是已记录的安装流程。可以先尝试通用安装提示词；如果无法从链接安装，再使用对应的导入方式。
+
+| 客户端               | 安装方式                                                                                                                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ChatGPT 桌面版       | 支持独立 Skill，在侧边栏 **Skills** 中查看。可在有文件访问权限的本地会话中使用安装提示词，并检查 Skill 是否出现。参见[官方指南](https://developers.openai.com/codex/skills/)。这是桌面安装方式，网页和移动端通过插件分发。 |
+| Claude Chat / Cowork | 通过 **Customize → Skills → Create skill → Upload a skill** 上传 Skill ZIP，再启用。参见[官方上传指南](https://support.claude.com/en/articles/12512180-using-skills-in-claude)。                                           |
+| QwenWork             | 将安装提示词粘贴到桌面对话中。[官方指南](https://docs.qwenwork.ai/desktop/skills)支持从 GitHub 链接安装到 `~/.qwenwork/skills/`。                                                                                          |
+| WorkBuddy            | 通过 **Skills → Add Skill → Upload Skill** 上传 ZIP。[官方指南](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)中，对话安装仅支持市场中的 Skill。                |
+| QoderWork            | 使用相同安装提示词。[官方指南](https://docs.qoder.com/qoderwork/skills)支持从 GitHub 安装到 `~/.qoderwork/skills/`。                                                                                                       |
+| OpenClaw             | 安装到 Agent 所在机器的当前工作区 Skills 目录，用 `openclaw skills check` 检查。参见[官方指南](https://docs.openclaw.ai/tools/skills)。                                                                                    |
+| Codex                | 在有文件访问权限的编程会话中使用安装提示词，或让 `$skill-installer` 从 GitHub 安装。参见[官方指南](https://developers.openai.com/codex/skills/)。                                                                          |
+| Cursor               | 在有文件访问权限的编程会话中使用安装提示词，或将完整 Skill 复制到受支持的目录。参见[官方指南](https://cursor.com/docs/context/skills)。                                                                                    |
+| Claude Code          | 使用同一份安装提示词，或将完整 Skill 复制到项目的 `.claude/skills/`。参见[官方指南](https://code.claude.com/docs/en/skills)。                                                                                              |
+| Gemini CLI           | 在本地会话中使用提示词，或将完整 Skill 放入工作区 `.gemini/skills/`、用户目录 `~/.gemini/skills/`。参见[官方指南](https://geminicli.com/docs/cli/skills/)。                                                                |
+
+### 上传 Skill
+
+Claude 也支持[从 Git 仓库添加插件市场](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)，但那需要插件市场结构。本仓库目前分发独立 Skill，因此为 Claude Chat 和 Cowork 提供 ZIP 上传方式。
+
+[下载 Skill ZIP](/downloads/chart-visualization.zip)。压缩包中包含完整的 `chart-visualization/` 目录，包括 SKILL.md 和参考资料。请导入完整包并检查是否启用，不要上传整个 GPT-Vis 仓库或仅上传 SKILL.md。
+
+### 终端安装
+
+在项目目录运行以下命令，通过第三方 skills 安装器选择目标 Agent：
+
+```bash
+npx skills add https://github.com/antvis/GPT-Vis/tree/ai --skill chart-visualization
+```
+
+### 手动安装
+
+将完整的 [chart-visualization 目录](https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization)及参考资料复制到客户端支持的 Skills 位置，按其说明重新加载或重启。团队使用时，可优先选择工具支持的项目级目录。
+
+## 创建第一张图表
+
+安装后，如果工具需要，请开启新会话。可以用以下小型固定数据集试试：
+
+```text
+Use the GPT-Vis chart-visualization skill to create a monthly revenue report from these values (USD): Jan 12000, Feb 18000, Mar 15000, Apr 24000.
+
+Include a line chart, a table with the same four values, and a short summary of the total revenue and April's change from March. Calculate the figures from the supplied data.
+
+Use a shared theme configuration for the chart and table. Create report.html that I can open directly in a browser, with the theme embedded and any published library dependencies loaded. Also save the same theme configuration as theme.json so I can reuse it. No build step should be needed.
+```
+
+生成的文件应包含相同的四个数值，并使用一致的视觉风格。在浏览器中打开 HTML，或将主题 JSON 导入[主题工作台](/zh/themes)，比较各类图表的效果。
+
+## 根据参考素材创建主题
+
+将网站、幻灯片、品牌规范或视觉参考交给 Agent，要求它遵循随包提供的主题创建指南，生成适用于统计图、关系图、表格和文字摘要的主题 JSON。
+
+分类颜色应放在调色板中。固定的 `style.node.fill` 或关系图覆盖配置中的节点填充色，可能取代分类颜色，让所有节点变成同一种颜色。仅在确实需要统一填充时使用。
+
+## 检查安装结果
+
+- 检查完整的 chart-visualization 目录和参考资料是否位于工具支持的位置。
+- 让 Agent 阅读已安装的 SKILL.md。如果工具只在启动时发现 Skill，请重启会话。
+- 如果不能本地安装，可在能读取源码的工具中将它作为参考，或使用客户端支持的手动安装方式。
+
+终端命令通过第三方 skills 安装器安装 Skill。GPT-Vis 目前没有独立的图表 CLI。[MCP 等集成](/zh/docs/integrations/ecosystem)提供的是其他接入方式。
+
+## 生成分析标注
+
+Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
+14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"开始使用"]}],["$","$L42",null,{"text":"$43","label":"复制 Markdown"}]]}],["$L44","$L45"],"$L46","$L47"]}],"$L48","$L49","$L4a","$L4b"]}],"$L4c"]
+4d:I[22243,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"default"]
 5f:I[40042,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"DocsToc"]
-31:["$","span","integration",{"id":"integration"}]
-32:["$","span","skill",{"id":"skill"}]
-33:["$","h1",null,{"className":"site-page-title","children":"Agent Skill"}]
-34:["$","p",null,{"className":"docs-description text-pretty","children":"安装 Skill，让 Agent 创建第一张图表。"}]
-35:["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":"chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。"}],"\n",["$","h2",null,{"id":"install-with-your-agent","children":"通过 Agent 安装"}],"\n",["$","p",null,{"children":"复制下方安装提示词，粘贴给支持从链接安装 Skill 的 Agent。提示词要求下载完整的 Skill、检查参考文件，并报告安装位置。不同客户端可以使用同一份提示词，安装目录可能不同。"}],"\n","$L4d","\n",["$","h2",null,{"id":"desktop-assistants","children":"桌面客户端"}],"\n",["$","p",null,{"children":"不需要先开发应用，就可以在桌面客户端中使用 Skill。选择客户端支持的安装方式，再让 Agent 根据数据生成报告。"}],"\n",["$","p",null,{"children":"下表依据 2026 年 10 月 30 日查阅的官方文档整理，列出的是已记录的安装流程。可以先尝试通用安装提示词；如果无法从链接安装，再使用对应的导入方式。"}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"客户端"}],["$","th",null,{"children":"安装方式"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"ChatGPT 桌面版"}],["$","td",null,{"children":["支持独立 Skill，在侧边栏 ",["$","strong",null,{"children":"Skills"}]," 中查看。可在有文件访问权限的本地会话中使用安装提示词，并检查 Skill 是否出现。参见",["$","$L4e",null,{"href":"https://developers.openai.com/codex/skills/","children":"官方指南"}],"。这是桌面安装方式，网页和移动端通过插件分发。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Claude Chat / Cowork"}],["$","td",null,{"children":["通过 ",["$","strong",null,{"children":"Customize → Skills → Create skill → Upload a skill"}]," 上传 Skill ZIP，再启用。参见",["$","$L4e",null,{"href":"https://support.claude.com/en/articles/12512180-using-skills-in-claude","children":"官方上传指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"QwenWork"}],["$","td",null,{"children":["将安装提示词粘贴到桌面对话中。",["$","$L4e",null,{"href":"https://docs.qwenwork.ai/desktop/skills","children":"官方指南"}],"支持从 GitHub 链接安装到 ",["$","code",null,{"children":"~/.qwenwork/skills/"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"WorkBuddy"}],["$","td",null,{"children":["通过 ",["$","strong",null,{"children":"Skills → Add Skill → Upload Skill"}]," 上传 ZIP。",["$","$L4e",null,{"href":"https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market","children":"官方指南"}],"中，对话安装仅支持市场中的 Skill。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"QoderWork"}],["$","td",null,{"children":["使用相同安装提示词。",["$","$L4e",null,{"href":"https://docs.qoder.com/qoderwork/skills","children":"官方指南"}],"支持从 GitHub 安装到 ",["$","code",null,{"children":"~/.qoderwork/skills/"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"OpenClaw"}],["$","td",null,{"children":["安装到 Agent 所在机器的当前工作区 Skills 目录，用 ",["$","code",null,{"children":"openclaw skills check"}]," 检查。参见",["$","$L4e",null,{"href":"https://docs.openclaw.ai/tools/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Codex"}],["$","td",null,{"children":["在有文件访问权限的编程会话中使用安装提示词，或让 ",["$","code",null,{"children":"$$skill-installer"}]," 从 GitHub 安装。参见",["$","$L4e",null,{"href":"https://developers.openai.com/codex/skills/","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Cursor"}],["$","td",null,{"children":["在有文件访问权限的编程会话中使用安装提示词，或将完整 Skill 复制到受支持的目录。参见",["$","$L4e",null,{"href":"https://cursor.com/docs/context/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Claude Code"}],["$","td",null,{"children":["使用同一份安装提示词，或将完整 Skill 复制到项目的 ",["$","code",null,{"children":".claude/skills/"}],"。参见",["$","$L4e",null,{"href":"https://code.claude.com/docs/en/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Gemini CLI"}],["$","td",null,{"children":["在本地会话中使用提示词，或将完整 Skill 放入工作区 ",["$","code",null,{"children":".gemini/skills/"}],"、用户目录 ",["$","code",null,{"children":"~/.gemini/skills/"}],"。参见",["$","$L4e",null,{"href":"https://geminicli.com/docs/cli/skills/","children":"官方指南"}],"。"]}]]}]]}]]}]}],"\n",["$","h3",null,{"id":"upload-a-skill","children":"上传 Skill"}],"\n",["$","p",null,{"children":["Claude 也支持",["$","$L4e",null,{"href":"https://support.claude.com/en/articles/13837440-use-plugins-in-claude","children":"从 Git 仓库添加插件市场"}],"，但那需要插件市场结构。本仓库目前分发独立 Skill，因此为 Claude Chat 和 Cowork 提供 ZIP 上传方式。"]}],"\n",["$","p",null,{"children":[["$","$L4e",null,{"href":"/downloads/chart-visualization.zip","children":"下载 Skill ZIP"}],"。压缩包中包含完整的 ",["$","code",null,{"children":"chart-visualization/"}]," 目录，包括 SKILL.md 和参考资料。请导入完整包并检查是否启用，不要上传整个 GPT-Vis 仓库或仅上传 SKILL.md。"]}],"\n",["$","h3",null,{"id":"terminal-installation","children":"终端安装"}],"\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e"]}]
-36:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
-37:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L4e",null,{"href":"/docs","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"介绍"}]]}],["$","$L4e",null,{"href":"/docs/quickstart","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"SDK 快速开始"}]]}]]}]
-38:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
-39:["$","$L5f","agent-skill",{}]
-4c:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L4e",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L3c",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$4c:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+41:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L4d",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L31",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$41:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+44:["$","span","integration",{"id":"integration"}]
+45:["$","span","skill",{"id":"skill"}]
+46:["$","h1",null,{"className":"site-page-title","children":"Agent Skill"}]
+47:["$","p",null,{"className":"docs-description text-pretty","children":"安装 Skill，让 Agent 创建第一张图表。"}]
+48:["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":"chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。"}],"\n",["$","h2",null,{"id":"install-with-your-agent","children":"通过 Agent 安装"}],"\n",["$","p",null,{"children":"复制下方安装提示词，粘贴给支持从链接安装 Skill 的 Agent。提示词要求下载完整的 Skill、检查参考文件，并报告安装位置。不同客户端可以使用同一份提示词，安装目录可能不同。"}],"\n","$L4e","\n",["$","h2",null,{"id":"desktop-assistants","children":"桌面客户端"}],"\n",["$","p",null,{"children":"不需要先开发应用，就可以在桌面客户端中使用 Skill。选择客户端支持的安装方式，再让 Agent 根据数据生成报告。"}],"\n",["$","p",null,{"children":"下表依据 2026 年 10 月 30 日查阅的官方文档整理，列出的是已记录的安装流程。可以先尝试通用安装提示词；如果无法从链接安装，再使用对应的导入方式。"}],"\n",["$","div",null,{"className":"docs-table-scroll","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"children":"客户端"}],["$","th",null,{"children":"安装方式"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"children":"ChatGPT 桌面版"}],["$","td",null,{"children":["支持独立 Skill，在侧边栏 ",["$","strong",null,{"children":"Skills"}]," 中查看。可在有文件访问权限的本地会话中使用安装提示词，并检查 Skill 是否出现。参见",["$","$L4d",null,{"href":"https://developers.openai.com/codex/skills/","children":"官方指南"}],"。这是桌面安装方式，网页和移动端通过插件分发。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Claude Chat / Cowork"}],["$","td",null,{"children":["通过 ",["$","strong",null,{"children":"Customize → Skills → Create skill → Upload a skill"}]," 上传 Skill ZIP，再启用。参见",["$","$L4d",null,{"href":"https://support.claude.com/en/articles/12512180-using-skills-in-claude","children":"官方上传指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"QwenWork"}],["$","td",null,{"children":["将安装提示词粘贴到桌面对话中。",["$","$L4d",null,{"href":"https://docs.qwenwork.ai/desktop/skills","children":"官方指南"}],"支持从 GitHub 链接安装到 ",["$","code",null,{"children":"~/.qwenwork/skills/"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"WorkBuddy"}],["$","td",null,{"children":["通过 ",["$","strong",null,{"children":"Skills → Add Skill → Upload Skill"}]," 上传 ZIP。",["$","$L4d",null,{"href":"https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market","children":"官方指南"}],"中，对话安装仅支持市场中的 Skill。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"QoderWork"}],["$","td",null,{"children":["使用相同安装提示词。",["$","$L4d",null,{"href":"https://docs.qoder.com/qoderwork/skills","children":"官方指南"}],"支持从 GitHub 安装到 ",["$","code",null,{"children":"~/.qoderwork/skills/"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"OpenClaw"}],["$","td",null,{"children":["安装到 Agent 所在机器的当前工作区 Skills 目录，用 ",["$","code",null,{"children":"openclaw skills check"}]," 检查。参见",["$","$L4d",null,{"href":"https://docs.openclaw.ai/tools/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Codex"}],["$","td",null,{"children":["在有文件访问权限的编程会话中使用安装提示词，或让 ",["$","code",null,{"children":"$$skill-installer"}]," 从 GitHub 安装。参见",["$","$L4d",null,{"href":"https://developers.openai.com/codex/skills/","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Cursor"}],["$","td",null,{"children":["在有文件访问权限的编程会话中使用安装提示词，或将完整 Skill 复制到受支持的目录。参见",["$","$L4d",null,{"href":"https://cursor.com/docs/context/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Claude Code"}],["$","td",null,{"children":["使用同一份安装提示词，或将完整 Skill 复制到项目的 ",["$","code",null,{"children":".claude/skills/"}],"。参见",["$","$L4d",null,{"href":"https://code.claude.com/docs/en/skills","children":"官方指南"}],"。"]}]]}],["$","tr",null,{"children":[["$","td",null,{"children":"Gemini CLI"}],["$","td",null,{"children":["在本地会话中使用提示词，或将完整 Skill 放入工作区 ",["$","code",null,{"children":".gemini/skills/"}],"、用户目录 ",["$","code",null,{"children":"~/.gemini/skills/"}],"。参见",["$","$L4d",null,{"href":"https://geminicli.com/docs/cli/skills/","children":"官方指南"}],"。"]}]]}]]}]]}]}],"\n",["$","h3",null,{"id":"upload-a-skill","children":"上传 Skill"}],"\n",["$","p",null,{"children":["Claude 也支持",["$","$L4d",null,{"href":"https://support.claude.com/en/articles/13837440-use-plugins-in-claude","children":"从 Git 仓库添加插件市场"}],"，但那需要插件市场结构。本仓库目前分发独立 Skill，因此为 Claude Chat 和 Cowork 提供 ZIP 上传方式。"]}],"\n",["$","p",null,{"children":[["$","$L4d",null,{"href":"/downloads/chart-visualization.zip","children":"下载 Skill ZIP"}],"。压缩包中包含完整的 ",["$","code",null,{"children":"chart-visualization/"}]," 目录，包括 SKILL.md 和参考资料。请导入完整包并检查是否启用，不要上传整个 GPT-Vis 仓库或仅上传 SKILL.md。"]}],"\n",["$","h3",null,{"id":"terminal-installation","children":"终端安装"}],"\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e"]}]
+49:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
+4a:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L4d",null,{"href":"/docs","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"介绍"}]]}],["$","$L4d",null,{"href":"/docs/quickstart","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"SDK 快速开始"}]]}]]}]
+4b:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
+4c:["$","$L5f","agent-skill",{}]
 4f:["$","p",null,{"children":"在项目目录运行以下命令，通过第三方 skills 安装器选择目标 Agent："}]
 51:["$","h3",null,{"id":"manual-installation","children":"手动安装"}]
-52:["$","p",null,{"children":["将完整的 ",["$","$L4e",null,{"href":"https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization","children":"chart-visualization 目录"}],"及参考资料复制到客户端支持的 Skills 位置，按其说明重新加载或重启。团队使用时，可优先选择工具支持的项目级目录。"]}]
+52:["$","p",null,{"children":["将完整的 ",["$","$L4d",null,{"href":"https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization","children":"chart-visualization 目录"}],"及参考资料复制到客户端支持的 Skills 位置，按其说明重新加载或重启。团队使用时，可优先选择工具支持的项目级目录。"]}]
 53:["$","h2",null,{"id":"create-your-first-chart","children":"创建第一张图表"}]
 54:["$","p",null,{"children":"安装后，如果工具需要，请开启新会话。可以用以下小型固定数据集试试："}]
-56:["$","p",null,{"children":["生成的文件应包含相同的四个数值，并使用一致的视觉风格。在浏览器中打开 HTML，或将主题 JSON 导入",["$","$L4e",null,{"href":"/zh/themes","children":"主题工作台"}],"，比较各类图表的效果。"]}]
+56:["$","p",null,{"children":["生成的文件应包含相同的四个数值，并使用一致的视觉风格。在浏览器中打开 HTML，或将主题 JSON 导入",["$","$L4d",null,{"href":"/zh/themes","children":"主题工作台"}],"，比较各类图表的效果。"]}]
 57:["$","h2",null,{"id":"create-a-theme-from-a-reference","children":"根据参考素材创建主题"}]
 58:["$","p",null,{"children":"将网站、幻灯片、品牌规范或视觉参考交给 Agent，要求它遵循随包提供的主题创建指南，生成适用于统计图、关系图、表格和文字摘要的主题 JSON。"}]
 59:["$","p",null,{"children":["分类颜色应放在调色板中。固定的 ",["$","code",null,{"children":"style.node.fill"}]," 或关系图覆盖配置中的节点填充色，可能取代分类颜色，让所有节点变成同一种颜色。仅在确实需要统一填充时使用。"]}]
 5a:["$","h2",null,{"id":"check-the-installation","children":"检查安装结果"}]
 5b:["$","ul",null,{"children":["\n",["$","li",null,{"children":"检查完整的 chart-visualization 目录和参考资料是否位于工具支持的位置。"}],"\n",["$","li",null,{"children":"让 Agent 阅读已安装的 SKILL.md。如果工具只在启动时发现 Skill，请重启会话。"}],"\n",["$","li",null,{"children":"如果不能本地安装，可在能读取源码的工具中将它作为参考，或使用客户端支持的手动安装方式。"}],"\n"]}]
-5c:["$","p",null,{"children":["终端命令通过第三方 skills 安装器安装 Skill。GPT-Vis 目前没有独立的图表 CLI。",["$","$L4e",null,{"href":"/zh/docs/integrations/ecosystem","children":"MCP 等集成"}],"提供的是其他接入方式。"]}]
+5c:["$","p",null,{"children":["终端命令通过第三方 skills 安装器安装 Skill。GPT-Vis 目前没有独立的图表 CLI。",["$","$L4d",null,{"href":"/zh/docs/integrations/ecosystem","children":"MCP 等集成"}],"提供的是其他接入方式。"]}]
 5d:["$","h2",null,{"id":"ask-for-an-analysis-annotation","children":"生成分析标注"}]
-5e:["$","p",null,{"children":["Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。",["$","$L4e",null,{"href":"/zh/docs/annotations","children":"查看标注指南"}],"与",["$","$L4e",null,{"href":"/zh/examples/annotations","children":"交互示例"}],"。"]}]
+5e:["$","p",null,{"children":["Skill 包含独立的标注参考，说明已实现的分析标注、6 种基础标注、支持图表和数据目标。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。使用 npm 或 CDN 构建前确认 SDK 版本包含所需能力。",["$","$L4d",null,{"href":"/zh/docs/annotations","children":"查看标注指南"}],"与",["$","$L4d",null,{"href":"/zh/examples/annotations","children":"交互示例"}],"。"]}]
 60:I[40126,["9185","$20","1600","$21","7056","$22","4428","$23","422","$6","8409","$24","3765","$25","4436","$26","2243","$8","1639","$27","6128","$28","2625","$29","193","$2a","8946","$2b","1964","$2c","6337","$2d"],"CopyButton"]
-4d:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L60",null,{"text":"Install GPT-Vis's chart-visualization skill for the assistant I am using.\n\nSource: https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization\n\nUse this assistant's supported skill installation location. Download the complete chart-visualization directory from the ai branch, including SKILL.md and all references. If using the skills installer, select only chart-visualization.\n\nRead the installed SKILL.md, verify that its reference files are present, and report the installation location and whether a new session is needed. If this assistant requires a manual upload or cannot install from a link, explain that instead of claiming success.","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"Install GPT-Vis's chart-visualization skill for the assistant I am using."}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"Source: https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"Use this assistant's supported skill installation location. Download the complete chart-visualization directory from the ai branch, including SKILL.md and all references. If using the skills installer, select only chart-visualization."}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"Read the installed SKILL.md, verify that its reference files are present, and report the installation location and whether a new session is needed. If this assistant requires a manual upload or cannot install from a link, explain that instead of claiming success."}]],false]}]]}]}]}]]}]
+4e:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L60",null,{"text":"Install GPT-Vis's chart-visualization skill for the assistant I am using.\n\nSource: https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization\n\nUse this assistant's supported skill installation location. Download the complete chart-visualization directory from the ai branch, including SKILL.md and all references. If using the skills installer, select only chart-visualization.\n\nRead the installed SKILL.md, verify that its reference files are present, and report the installation location and whether a new session is needed. If this assistant requires a manual upload or cannot install from a link, explain that instead of claiming success.","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"Install GPT-Vis's chart-visualization skill for the assistant I am using."}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"Source: https://github.com/antvis/GPT-Vis/tree/ai/skills/chart-visualization"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"Use this assistant's supported skill installation location. Download the complete chart-visualization directory from the ai branch, including SKILL.md and all references. If using the skills installer, select only chart-visualization."}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"Read the installed SKILL.md, verify that its reference files are present, and report the installation location and whether a new session is needed. If this assistant requires a manual upload or cannot install from a link, explain that instead of claiming success."}]],false]}]]}]}]}]]}]
 55:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L60",null,{"text":"Use the GPT-Vis chart-visualization skill to create a monthly revenue report from these values (USD): Jan 12000, Feb 18000, Mar 15000, Apr 24000.\n\nInclude a line chart, a table with the same four values, and a short summary of the total revenue and April's change from March. Calculate the figures from the supplied data.\n\nUse a shared theme configuration for the chart and table. Create report.html that I can open directly in a browser, with the theme embedded and any published library dependencies loaded. Also save the same theme configuration as theme.json so I can reuse it. No build step should be needed.","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"Use the GPT-Vis chart-visualization skill to create a monthly revenue report from these values (USD): Jan 12000, Feb 18000, Mar 15000, Apr 24000."}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"Include a line chart, a table with the same four values, and a short summary of the total revenue and April's change from March. Calculate the figures from the supplied data."}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":""}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"Use a shared theme configuration for the chart and table. Create report.html that I can open directly in a browser, with the theme embedded and any published library dependencies loaded. Also save the same theme configuration as theme.json so I can reuse it. No build step should be needed."}]],false]}]]}]}]}]]}]
 50:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"bash"}],["$","$L60",null,{"text":"npx skills add https://github.com/antvis/GPT-Vis/tree/ai --skill chart-visualization","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"npx"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#032F62"},"children":"skills"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"add"}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#032F62"},"children":"https://github.com/antvis/GPT-Vis/tree/ai"}],["$","span","7",{"style":{"color":"#24292E"},"children":" "}],["$","span","8",{"style":{"color":"#005CC5"},"children":"--skill"}],["$","span","9",{"style":{"color":"#24292E"},"children":" "}],["$","span","10",{"style":{"color":"#032F62"},"children":"chart-visualization"}]],false]}]]}]}]}]]}]
