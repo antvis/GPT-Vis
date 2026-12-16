@@ -157,6 +157,8 @@ import * as seeconf202698 from '../../content/gallery/cases/seeconf-2026-98';
 import seeconf202698Preview from '../../content/gallery/cases/seeconf-2026-98/preview.webp';
 import * as seeconf202699 from '../../content/gallery/cases/seeconf-2026-99';
 import seeconf202699Preview from '../../content/gallery/cases/seeconf-2026-99/preview.webp';
+import * as steamIndiePricing from '../../content/gallery/cases/steam-indie-pricing';
+import steamIndiePricingPreview from '../../content/gallery/cases/steam-indie-pricing/preview.webp';
 import seeConfCollection from '../../content/gallery/collections/seeconf-2026.json';
 import type {
   GalleryCollection,
@@ -173,6 +175,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
