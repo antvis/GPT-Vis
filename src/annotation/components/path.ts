@@ -11,7 +11,7 @@ export const path: AnnotationComponent<'path', 'g2' | 'g6'> & {
   create: typeof createPath;
 } = {
   create: createPath,
-  g2: () => drawPathG2,
+  g2: () => drawG2,
   g6: () => drawG6,
 };
 
@@ -36,7 +36,7 @@ function createPath<T extends object>(
   return [annotation];
 }
 
-export const drawPathG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
+const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
   const { defaults, mapping } = context;
   return {
     marks: annotations.map((annotation) => {

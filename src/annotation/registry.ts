@@ -154,7 +154,6 @@ const drawingComponents = {
   highlight,
   thresholdHighlight,
   pareto,
-  thresholdX,
 };
 
 const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
@@ -163,7 +162,7 @@ const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
 const components = {
   path: {
     component: path as AnnotationComponent<'path', 'g2' | 'g6'>,
-    charts: [...cartesianCharts, 'network-graph'],
+    charts: [...cartesianCharts, 'histogram', 'network-graph'],
   },
   range: { component: range as AnnotationComponent<'range', 'g2'>, charts: cartesianCharts },
   connector: {

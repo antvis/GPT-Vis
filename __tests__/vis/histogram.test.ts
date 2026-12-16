@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GPTVis } from '../../src/gpt-vis';
 import { parse } from '../../src/syntax/parser';
 import { Histogram, type HistogramConfig } from '../../src/vis/histogram';
-import { ZERO_LABEL_INSET, zeroLabelPosition } from '../../src/vis/histogram/zero-label';
 import { chartOptions, MockChart } from '../helpers/renderers';
 
 vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
@@ -327,7 +326,7 @@ describe('render - histogram', () => {
       theme,
     } = chartOptions.at(-1);
     expect(stem.style.stroke).not.toBe(theme.label.fill);
-    expect(insetTop).toBe(ZERO_LABEL_INSET);
+    expect(insetTop).toBe(24);
     expect(cap.labels[0].transform).toEqual([{ type: expect.any(Function) }]);
     expect(cap.labels[0].text()).toBe('零值：3');
   });
@@ -589,6 +588,49 @@ describe('render - histogram', () => {
     expect(invalid).toEqual([]);
   });
 
+  it('draws paths using the sample value and frequency axes', () => {
+    Histogram(options).render({
+      data: [0, 1, 8, 10],
+      annotations: [
+        { type: 'path', data: { value: 2.5 } },
+        { type: 'path', data: { count: 2 } },
+        {
+          type: 'path',
+          data: [
+            { value: 2, count: 1 },
+            { value: 6, count: 3 },
+          ],
+        },
+      ],
+    });
+    const [source, vertical, horizontal, connected] = chartOptions.at(-1).children;
+    source.children([], { x: linearScale([0, 10]), y: linearScale([0, 4]) }, { innerWidth: 200 });
+    const coordinate = {
+      map: ([x, y]: number[]) => [x * 200, y * 100],
+      getOptions: () => ({ transformations: [] }),
+    };
+    const points = (mark: any) => mark.type(mark)([0], {}, {}, coordinate)[1];
+
+    expect(points(vertical)).toEqual([
+      [
+        [50, 100],
+        [50, 0],
+      ],
+    ]);
+    expect(points(horizontal)).toEqual([
+      [
+        [0, 50],
+        [200, 50],
+      ],
+    ]);
+    expect(points(connected)).toEqual([
+      [
+        [40, 25],
+        [120, 75],
+      ],
+    ]);
+  });
+
   it.each([
     ['Histogram', () => Histogram(options)],
     ['GPTVis', () => new GPTVis(options)],
@@ -652,23 +694,62 @@ describe('zero count label layout', () => {
   const cap = { left: 36, top: 146, right: 44, bottom: 154 };
   const highBin = { left: 64, top: 48, right: 95, bottom: 240 };
 
+  beforeEach(() => {
+    chartOptions.length = 0;
+    Histogram(options).render({ data: [0, 1, 2], separateZero: true });
+  });
+
+  function placeLabel(marker: typeof cap, bins: (typeof highBin)[]) {
+    const {
+      children: [, , point],
+      insetTop,
+    } = chartOptions.at(-1);
+    const shape = ({ left, top, right, bottom }: typeof cap) => ({
+      getBounds: () => ({ min: [left, top], max: [right, bottom] }),
+    });
+    const capElement = {
+      ...shape(marker),
+      parentNode: {
+        parentNode: {
+          querySelectorAll: () => bins.map((bin) => ({ ...shape(bin), markType: 'rect' })),
+        },
+      },
+    };
+    const label = {
+      style: { x: 0, y: 0 },
+      attr: vi.fn((key: unknown) => (key === 'dependentElement' ? capElement : undefined)),
+      getElementById: () => shape({ left: 0, top: 0, right: 48, bottom: 14 }),
+    };
+    const y = plot.top - insetTop;
+    point.labels[0].transform[0].type()([label], {
+      layout: {
+        x: plot.left,
+        y,
+        insetTop,
+        innerWidth: plot.right - plot.left,
+        innerHeight: plot.bottom - y,
+      },
+    });
+    return label.attr.mock.lastCall?.[0];
+  }
+
   it('keeps the label next to the cap when adjacent space is clear', () => {
-    expect(zeroLabelPosition(cap, 48, 14, plot, [])).toEqual({ left: 47, top: 143 });
+    expect(placeLabel(cap, [])).toEqual({ x: 47, y: 143 });
     const shortBin = { ...highBin, top: 170 };
-    expect(zeroLabelPosition(cap, 48, 14, plot, [shortBin])).toEqual({ left: 47, top: 143 });
+    expect(placeLabel(cap, [shortBin])).toEqual({ x: 47, y: 143 });
   });
 
   it('uses the opposite side when the preferred side hits a tall bin', () => {
     const interiorCap = { ...cap, left: 106, right: 114 };
     const bin = { ...highBin, left: 135, right: 155 };
-    expect(zeroLabelPosition(interiorCap, 48, 14, plot, [bin])).toEqual({ left: 55, top: 143 });
+    expect(placeLabel(interiorCap, [bin])).toEqual({ x: 55, y: 143 });
     const rightEdge = { ...cap, left: 296, right: 304 };
-    expect(zeroLabelPosition(rightEdge, 48, 14, plot, [])).toEqual({ left: 245, top: 143 });
+    expect(placeLabel(rightEdge, [])).toEqual({ x: 245, y: 143 });
   });
 
   it('uses the reserved space above the plot if the bars and axis leave no nearby room', () => {
-    expect(zeroLabelPosition(cap, 48, 14, plot, [highBin])).toEqual({ left: 43, top: 29 });
+    expect(placeLabel(cap, [highBin])).toEqual({ x: 43, y: 29 });
     const topCap = { ...cap, top: 44, bottom: 52 };
-    expect(zeroLabelPosition(topCap, 48, 14, plot, [])).toEqual({ left: 43, top: 29 });
+    expect(placeLabel(topCap, [])).toEqual({ x: 43, y: 29 });
   });
 });

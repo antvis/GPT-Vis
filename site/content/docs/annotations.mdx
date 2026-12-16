@@ -80,7 +80,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 
 ## Chart support
 
-A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. [Histograms](/docs/charts#continuous-histograms) support only `thresholdX`; other unlisted chart types currently have no annotation integration.
+A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. [Histograms](/docs/charts#continuous-histograms) support `thresholdX` and `path`; other unlisted chart types currently have no annotation integration.
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -284,6 +284,8 @@ These six capabilities draw caller-specified positions or emphasize existing con
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | Select existing content; no new data point is inferred.                     |
 
 All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated.
+
+**`path` on histograms (source preview; not yet released in the SDK):** Use `data: { value: 40 }` for a vertical reference, `data: { count: 10 }` for a horizontal reference, or at least two ordered `{ value, count }` positions for a custom path. `value` is the continuous sample axis and `count` is the bin frequency. Path positions do not affect binning or axis domains.
 
 The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 

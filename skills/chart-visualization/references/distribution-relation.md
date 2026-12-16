@@ -26,13 +26,16 @@
     | { mode: 'fixedWidth'; width: number; boundary?: number };
   binColor?: { thresholds: number[] };
   separateZero?: boolean;
-  annotations?: { type: 'thresholdX'; threshold: number; label?: string }[];
+  annotations?: (
+    | { type: 'thresholdX'; threshold: number; label?: string }
+    | { type: 'path'; data: { value: number } | { count: number } | { value: number; count: number }[]; label?: string }
+  )[];
   axisXTitle?: string;
   axisYTitle?: string;
 }
 ```
 
-`bin`、`binColor`、`separateZero` 和直方图上的 `thresholdX` **尚未随 SDK 发布**。只有目标 SDK 从包含这些能力的源码构建时才生成这些字段；已发布的 SDK 不要传这些选项。
+`bin`、`binColor`、`separateZero` 和直方图上的 `thresholdX`、`path` **尚未随 SDK 发布**。只有目标 SDK 从包含这些能力的源码构建时才生成这些字段；已发布的 SDK 不要传这些选项。
 
 传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。没有分箱要求时省略 `bin`；否则只选一种模式，不混用字段。结构化生成可用 [`bin` 的 JSON Schema](histogram-bin.schema.json)。
 

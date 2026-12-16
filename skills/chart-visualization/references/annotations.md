@@ -41,7 +41,7 @@
 | text      | 一个位置                               | label 必填，是文字正文                                                                                   |
 | highlight | 原始数据选择器、表格行列目标或摘要文本 | 强调已有内容；多个标注共同选择并集并统一弱化其他内容                                                     |
 
-path、range、connector、point、text 当前接入 line、area、column、bar、scatter；关系图 network-graph 接入除 range 外的基础标注。pie 当前仅支持 highlight 和下表列出的分析能力。表格和摘要仅使用自身支持的强调及分析能力。
+path、range、connector、point、text 当前接入 line、area、column、bar、scatter；关系图 network-graph 接入除 range 外的基础标注。直方图的 `path` 尚未随 SDK 发布，用 `value` 表示连续样本值、`count` 表示频数；单轴值画贯穿线，至少两个完整坐标画路径。pie 当前仅支持 highlight 和下表列出的分析能力。表格和摘要仅使用自身支持的强调及分析能力。
 
 heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默认仅画描边，不改变色标或其他单元格的透明度。
 
@@ -241,7 +241,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值。`thresholdY.span` 自 GPT-Vis `1.6.0` 起支持，用 `[from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
 
-直方图只接入 `thresholdX`，**尚未随 SDK 发布**，且阈值必须是有限数值。用它标出与上游分析口径一致的均值或分位数；参考线不参与分箱，也不改变 X 轴范围。
+直方图接入 `thresholdX` 和 `path`，**尚未随 SDK 发布**。`thresholdX` 的阈值必须是有限数值，用它标出与上游分析口径一致的均值或分位数；参考线不参与分箱，也不改变 X 轴范围。
 
 `event` 用来定位观测的选择器若匹配不到或匹配多行，会被跳过；只提供事件轴字段时不要求唯一匹配观测。
 

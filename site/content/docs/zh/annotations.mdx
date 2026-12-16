@@ -78,7 +78,7 @@ const annotations: Annotation<Row>[] = [
 
 <h2 id="chart-support">图表支持矩阵</h2>
 
-✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。[直方图](/zh/docs/charts#continuous-histograms)仅支持 `thresholdX`；其他未列出的图表类型当前尚未接入标注。
+✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。[直方图](/zh/docs/charts#continuous-histograms)支持 `thresholdX` 和 `path`；其他未列出的图表类型当前尚未接入标注。
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -282,6 +282,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 | `highlight` | `{"type":"highlight","data":{"time":2}}`                                | 选择已有内容，不推断新的数据点。                           |
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、热力图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
+
+**直方图上的 `path`（源码预览，尚未随 SDK 发布）：** 用 `data: { value: 40 }` 画竖直参考线，用 `data: { count: 10 }` 画水平参考线，或用至少两个有序的 `{ value, count }` 坐标画路径。`value` 是连续样本轴上的数值，`count` 是分箱频数。标注坐标不参与分箱，也不改变轴范围。
 
 在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
