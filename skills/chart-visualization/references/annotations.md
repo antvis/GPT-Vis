@@ -227,20 +227,20 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ## 统计参考与空间分析（12 种分析标注）
 
-| type       | 最简配置                                    | 支持图表                         |
-| ---------- | ------------------------------------------- | -------------------------------- |
-| mean       | `{"type":"mean"}`                           | line、area、column、bar、scatter |
-| median     | `{"type":"median"}`                         | line、area、column、bar、scatter |
-| quantile   | `{"type":"quantile","p":0.9}`               | line、area、column、bar、scatter |
-| thresholdX | `{"type":"thresholdX","threshold":3}`       | line、area、column、bar、scatter |
-| thresholdY | `{"type":"thresholdY","threshold":40}`      | line、area、column、bar、scatter |
-| target     | `{"type":"target","target":60}`             | line、area、column、bar、scatter |
-| event      | `{"type":"event","data":{"time":3}}`        | line、area、column、bar          |
-| rangeX     | `{"type":"rangeX","range":[2,4]}`           | line、area、column、bar、scatter |
-| rangeY     | `{"type":"rangeY","range":[20,60]}`         | line、area、column、bar、scatter |
-| quadrant   | `{"type":"quadrant","data":{"x":3,"y":40}}` | scatter                          |
-| centroid   | `{"type":"centroid"}`                       | scatter                          |
-| crossing   | `{"type":"crossing","threshold":40}`        | line、area                       |
+| type       | 最简配置                                    | 支持图表                                    |
+| ---------- | ------------------------------------------- | ------------------------------------------- |
+| mean       | `{"type":"mean"}`                           | line、area、column、bar、scatter            |
+| median     | `{"type":"median"}`                         | line、area、column、bar、scatter            |
+| quantile   | `{"type":"quantile","p":0.9}`               | line、area、column、bar、scatter            |
+| thresholdX | `{"type":"thresholdX","threshold":3}`       | line、area、column、bar、scatter、histogram |
+| thresholdY | `{"type":"thresholdY","threshold":40}`      | line、area、column、bar、scatter            |
+| target     | `{"type":"target","target":60}`             | line、area、column、bar、scatter            |
+| event      | `{"type":"event","data":{"time":3}}`        | line、area、column、bar                     |
+| rangeX     | `{"type":"rangeX","range":[2,4]}`           | line、area、column、bar、scatter            |
+| rangeY     | `{"type":"rangeY","range":[20,60]}`         | line、area、column、bar、scatter            |
+| quadrant   | `{"type":"quadrant","data":{"x":3,"y":40}}` | scatter                                     |
+| centroid   | `{"type":"centroid"}`                       | scatter                                     |
+| crossing   | `{"type":"crossing","threshold":40}`        | line、area                                  |
 
 ### 统计参考、阈值线、目标与事件
 
@@ -253,6 +253,8 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 只想画线时用 `path` 并传入单个轴值，只想标点时用 `point`。`1.5.0` 的完整坐标和观测选择器只画线；迁移时可用 `path` 保持原效果，按需保留 `label` 和 `style.lineDash`。
 
 thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值，可用 `span: [from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
+
+直方图只接入 `thresholdX`，且阈值必须是有限数值。用它标出与上游分析口径一致的均值或分位数；参考线不参与分箱，也不改变 X 轴范围。
 
 `event` 用来定位观测的选择器若匹配不到或匹配多行，会被跳过；只提供事件轴字段时不要求唯一匹配观测。
 

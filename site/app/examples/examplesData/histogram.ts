@@ -1,3 +1,75 @@
+const latencyBinWidth = 20;
+// Bin counts read from AVA's distribution-pattern example, not the original request log.
+const latencyBinCounts = [
+  11, 74, 184, 109, 19, 0, 9, 14, 48, 58, 64, 42, 24, 15, 5, 0, 0, 1, 3, 2, 1, 2, 4, 3, 2, 2, 0, 3,
+  4, 1, 0,
+];
+const latencySamples = [
+  ...Array<number>(96).fill(0),
+  ...latencyBinCounts.flatMap((count, bin) =>
+    Array.from({ length: count }, (_, i) =>
+      Number((latencyBinWidth * (bin + (i + 0.5) / count)).toFixed(2)),
+    ),
+  ),
+];
+
+function latencyPercentile(p: number) {
+  const rank = p * (latencySamples.length - 1);
+  const lower = Math.floor(rank);
+  return (
+    latencySamples[lower] + (rank - lower) * (latencySamples[lower + 1] - latencySamples[lower])
+  );
+}
+
+const latencyThresholds = [100, 300];
+const latencyPalette = ['#4e88c7', '#c45293', '#168c79'];
+const latencyReferences = [
+  { label: 'P50', value: latencyPercentile(0.5) },
+  {
+    label: 'Mean',
+    value: latencySamples.reduce((sum, value) => sum + value, 0) / latencySamples.length,
+  },
+  { label: 'P90', value: latencyPercentile(0.9) },
+  { label: 'P99', value: latencyPercentile(0.99) },
+].map(({ label, value }) => ({ type: 'thresholdX', threshold: Number(value.toFixed(2)), label }));
+
+const latencyExample = {
+  title: 'Request latency distribution',
+  description: '800 sample requests with 96 zero values and a bimodal distribution with a long tail.',
+  json: {
+    type: 'histogram',
+    data: latencySamples,
+    axisXTitle: 'Latency (ms)',
+    axisYTitle: 'Requests',
+    bin: { step: latencyBinWidth },
+    binColor: { thresholds: latencyThresholds },
+    style: { palette: latencyPalette },
+    separateZero: true,
+    annotations: latencyReferences,
+  },
+  dsl: `vis histogram
+data
+${latencySamples.map((value) => `  - ${value}`).join('\n')}
+axisXTitle "Latency (ms)"
+axisYTitle Requests
+separateZero true
+bin
+  step ${latencyBinWidth}
+binColor
+  thresholds
+${latencyThresholds.map((value) => `    - ${value}`).join('\n')}
+style
+  palette
+${latencyPalette.map((color) => `    - ${color}`).join('\n')}
+annotations
+${latencyReferences
+  .map(
+    ({ type, threshold, label }) =>
+      `  - type ${type}\n    threshold ${threshold}\n    label ${label}`,
+  )
+  .join('\n')}`,
+};
+
 export const histogramData = {
   id: 'histogram',
   name: 'Histogram',
@@ -56,6 +128,32 @@ export const histogramData = {
             description: 'Number of bins in the histogram.',
           },
           {
+            property: 'bin',
+            type: 'optional',
+            valueType: 'Object',
+            description:
+              'Fixed bin width (step) and optional boundary (default 0). Use instead of binNumber.',
+          },
+          {
+            property: 'binColor',
+            type: 'optional',
+            valueType: 'Object',
+            description:
+              'Use thresholds to map bin centers to palette colors without changing counts.',
+          },
+          {
+            property: 'separateZero',
+            type: 'optional',
+            valueType: 'boolean',
+            description: 'Show exact zeros as a separate count at x = 0. Defaults to false.',
+          },
+          {
+            property: 'annotations',
+            type: 'optional',
+            valueType: 'Array',
+            description: 'Use thresholdX with a finite numeric threshold for each reference line.',
+          },
+          {
             property: 'title',
             type: 'optional',
             valueType: 'string',
@@ -103,6 +201,7 @@ export const histogramData = {
     ],
   },
   examples: [
+    latencyExample,
     {
       title: 'Distribution with 10 bins',
       description: 'Distribution with 10 bins',

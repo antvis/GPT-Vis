@@ -36,6 +36,33 @@ For ranked contributions and cumulative coverage, use a column chart with the [`
 | Values in a row-column matrix | [Heatmap](/examples/heatmap) |
 | Progress or text frequency   | [Liquid](/examples/liquid-chart), [Word cloud](/examples/wordcloud)                              |
 
+<h2 id="continuous-histograms">Continuous histograms</h2>
+
+Pass raw `number[]` observations, not counts by interval. `binNumber` guides automatic binning. Set `bin: { step: 20 }` instead to use bins of width 20 in the input unit. An optional `bin.boundary` specifies one edge on the grid (default `0`), not the first bin or the start of the axis. Bins are left-inclusive and right-exclusive, so `20` goes into `[20, 40)` with the default boundary. Do not use `bin` and `binNumber` together.
+
+Use `binColor.thresholds` with automatic or fixed-width bins. Pass finite, strictly increasing breakpoints. Each bin takes the color for its center, with a center exactly at a breakpoint assigned to the higher range. The colors come from `style.palette` or the theme, in ascending order: two breakpoints require at least three colors. Coloring never splits or recounts a bin. The legend describes bin centers, not the number of individual observations inside each color range.
+
+Set `separateZero: true` to count exact zeros (including `-0`) in one labeled marker at `x = 0`, outside the bin colors. No zeros means no marker; all zeros means only the marker. Missing, nonnumeric, and nonfinite entries are ignored. Use numeric `thresholdX` references for externally calculated means and quantiles: lines use the actual X value and neither snap to bins nor change the axis domain.
+
+```json
+{
+  "type": "histogram",
+  "data": [0, 0, 0, 24, 42, 45, 47, 52, 55, 58, 64, 72, 164, 181, 187, 192, 205, 208, 214, 226, 336, 420],
+  "axisXTitle": "Latency (ms)",
+  "axisYTitle": "Requests",
+  "bin": { "step": 20 },
+  "binColor": { "thresholds": [100, 300] },
+  "style": { "palette": ["#4e88c7", "#b45b86", "#168c79"] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 126.9, "label": "Mean" },
+    { "type": "thresholdX", "threshold": 224.8, "label": "P90" }
+  ]
+}
+```
+
+The example's mean and P90 include all 22 observations, including the 3 zeros. See the [interactive JSON and Syntax examples](/examples/histogram#visual-examples).
+
 ## Relationships and hierarchies
 
 | Goal                     | Chart types                                                                                                                |

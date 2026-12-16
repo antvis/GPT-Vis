@@ -84,7 +84,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 
 ## Chart support
 
-A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. Unlisted chart types currently have no annotation integration.
+A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. [Histograms](/docs/charts#continuous-histograms) support only `thresholdX`; other unlisted chart types currently have no annotation integration.
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -137,6 +137,8 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 ```
 
 ## Thresholds and intervals
+
+On histograms, pass an already calculated mean or quantile as a finite numeric `thresholdX.threshold`. The line is drawn at that value on the continuous axis without changing its range. Invalid or out-of-range values are not drawn.
 
 `thresholdX/thresholdY` draw reference lines only. Set `span: [from, to]` on `thresholdY` to draw only between those X positions; otherwise it spans the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 

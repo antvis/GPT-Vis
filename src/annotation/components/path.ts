@@ -11,7 +11,7 @@ export const path: AnnotationComponent<'path', 'g2' | 'g6'> & {
   create: typeof createPath;
 } = {
   create: createPath,
-  g2: () => drawG2,
+  g2: () => drawPathG2,
   g6: () => drawG6,
 };
 
@@ -36,7 +36,7 @@ function createPath<T extends object>(
   return [annotation];
 }
 
-const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
+export const drawPathG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
   const { defaults, mapping } = context;
   return {
     marks: annotations.map((annotation) => {
@@ -87,7 +87,10 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
             const x = annotation.data[mapping.x];
             const y = annotation.data[mapping.y];
             if (x === undefined && y === undefined) return [[], []];
-            const a = x === undefined ? 0 : context.tryAxisValue('x', x);
+            const a =
+              x === undefined
+                ? 0
+                : context.tryAxisValue('x', x, true, context.chartType === 'histogram');
             const b = y === undefined ? 0 : context.tryAxisValue('y', y);
             if (a === undefined || b === undefined) return [[], []];
             return native([0], scale, { ...value, x: [a], y: [b] }, coordinate);

@@ -1,14 +1,20 @@
 import type { AnnotationComponent } from '../registry';
 import { axisPosition } from '../utils';
-import { path } from './path';
+import { drawPathG2, path } from './path';
 
 export const thresholdX: AnnotationComponent<'thresholdX'> = {
-  g2: (annotations, { mapping }) =>
-    annotations.flatMap((annotation) => {
-      return path.create({
-        data: axisPosition(mapping.x, annotation.threshold),
-        label: annotation.label ?? `Threshold: ${annotation.threshold}`,
-        style: { lineDash: [4, 4], ...annotation.style },
-      });
-    }),
+  g2:
+    (_, { chartType, mapping }) =>
+    (annotations, context) =>
+      drawPathG2(
+        annotations.flatMap(({ threshold, label, style }) => {
+          if (chartType === 'histogram' && !Number.isFinite(threshold)) return [];
+          return path.create({
+            data: axisPosition(mapping.x, threshold),
+            label: label ?? `Threshold: ${threshold}`,
+            style: { lineDash: [4, 4], ...style },
+          });
+        }),
+        context,
+      ),
 };

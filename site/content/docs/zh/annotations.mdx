@@ -82,7 +82,7 @@ const annotations: Annotation<Row>[] = [
 
 <h2 id="chart-support">图表支持矩阵</h2>
 
-✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。未列出的图表类型当前尚未接入标注。
+✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。[直方图](/zh/docs/charts#continuous-histograms)仅支持 `thresholdX`；其他未列出的图表类型当前尚未接入标注。
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -135,6 +135,8 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 ```
 
 <h2 id="thresholds-and-intervals">阈值与区间</h2>
+
+直方图用有限数值型的 `thresholdX.threshold` 接收已计算的均值或分位数。参考线在连续轴上按真实数值定位，不改变轴范围；无效值或超出轴范围的值不绘制。
 
 `thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY` 可用 `span: [from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 

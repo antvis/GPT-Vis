@@ -36,6 +36,33 @@
 | 行列矩阵数值 | [热力图](/zh/examples/heatmap) |
 | 进度与词频   | [水波图](/zh/examples/liquid-chart)、[词云](/zh/examples/wordcloud)                                     |
 
+<h2 id="continuous-histograms">连续直方图</h2>
+
+传入 `number[]` 原始观测，不要传聚合后的区间频数。`binNumber` 控制自动分箱；要指定原始单位下的箱宽，可用 `bin: { step: 20 }`。`bin.boundary` 可选，默认 `0`，指定一条对齐边界，不是第一个箱的起点，也不限制轴范围。分箱左闭右开，默认边界下 `20` 落在 `[20, 40)`。不要同时使用 `bin` 和 `binNumber`。
+
+自动分箱和等宽分箱都可以使用 `binColor.thresholds`。分界值必须有限且严格递增。每根柱按箱中心所在区间着色，中心恰好落在分界值时使用右侧区间的颜色。按区间从小到大使用 `style.palette` 或主题配色；例如两个分界值至少需要三种颜色。着色不拆箱、不重新计数，图例表达的是箱中心所在区间，不是逐条观测所属的区间。
+
+设 `separateZero: true` 时，精确零值（含 `-0`）只在 `x = 0` 处显示为一个带频数标签的独立标记，不占分箱配色。没有零值时不画标记；全零时只画标记。缺失、非数字和非有限值会被忽略。用数值型 `thresholdX` 标出已经算好的均值或分位数，参考线按实际 X 值定位，不吸附到箱中心，也不改变轴范围。
+
+```json
+{
+  "type": "histogram",
+  "data": [0, 0, 0, 24, 42, 45, 47, 52, 55, 58, 64, 72, 164, 181, 187, 192, 205, 208, 214, 226, 336, 420],
+  "axisXTitle": "Latency (ms)",
+  "axisYTitle": "Requests",
+  "bin": { "step": 20 },
+  "binColor": { "thresholds": [100, 300] },
+  "style": { "palette": ["#4e88c7", "#b45b86", "#168c79"] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 126.9, "label": "Mean" },
+    { "type": "thresholdX", "threshold": 224.8, "label": "P90" }
+  ]
+}
+```
+
+示例的均值和 P90 均按包括 3 个零值在内的全部 22 个观测计算。参见[交互式 JSON 和 Syntax 示例](/zh/examples/histogram#visual-examples)。
+
 <h2 id="relationships-and-hierarchies">关系与层级</h2>
 
 | 分析目标       | 图表类型                                                                                                              |

@@ -1,7 +1,17 @@
 import { Chart } from '@antv/g2';
+import { bindAnnotations } from '../../annotation';
+import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getAxis } from '../../util';
+import { getAxis, getChartVisualTokens } from '../../util';
+import { resolveChartLocale } from '../../util/locale';
+import { binColors, constantBin, fixedBins, type HistogramBins } from './bins';
+import { layoutZeroLabel, ZERO_LABEL_INSET } from './zero-label';
+
+type HistogramPosition = { value: number; count: number };
+type HistogramAnnotation = RendererAnnotation<HistogramPosition, 'g2', 'histogram'> & {
+  threshold: number;
+};
 
 /**
  * HistogramConfig defines the configuration for rendering the histogram chart.
@@ -10,6 +20,14 @@ export interface HistogramConfig {
   type?: 'histogram';
   data: number[];
   binNumber?: number;
+  /** Fixed-width bins. Use either bin or binNumber, not both. */
+  bin?: HistogramBins;
+  /** Color each bin by its center using increasing thresholds on the X axis. */
+  binColor?: { thresholds: number[] };
+  /** Display exact zeros as one count marker instead of putting them in a bin. */
+  separateZero?: boolean;
+  /** Numeric X references, such as a mean or quantile already computed by the caller. */
+  annotations?: HistogramAnnotation[];
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
@@ -49,7 +67,10 @@ export interface HistogramInstance {
  * ```
  */
 export const Histogram = (options: VisualizationOptions): HistogramInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
+  const chartLocale = resolveChartLocale(locale);
+  const isChinese = chartLocale === 'zh-CN';
+  const formatCount = new Intl.NumberFormat(chartLocale);
   let chart: Chart | null = null;
 
   /**
@@ -64,17 +85,19 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       axisXTitle,
       axisYTitle,
       binNumber,
+      bin,
+      binColor,
+      separateZero = false,
+      annotations,
       style: localStyle = {},
     } = config;
 
-    // Clean up previous chart if exists
-    if (chart) {
-      chart.destroy();
-    }
+    if (bin && binNumber !== undefined)
+      throw new Error('Histogram bin and binNumber cannot be used together.');
 
     // Get colors from style.palette or theme defaults
     const appearance = getThemeObject('histogram', theme, localStyle);
-    const { theme: rendererTheme } = appearance;
+    const { theme: rendererTheme, tokens } = appearance;
     const intervalMark = {
       minHeight: 1,
       columnWidthRatio: 1,
@@ -82,8 +105,18 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       ...appearance.mark.interval,
     };
     const colors = rendererTheme.category10 as string[];
+    const samples = data.filter(Number.isFinite);
+    const binSamples = separateZero ? samples.filter((sample) => sample !== 0) : samples;
+    const zeroCount = samples.length - binSamples.length;
+    const coloring = binColor && binColors(binColor.thresholds, colors);
+    const continuous = separateZero || !!(bin || coloring || annotations?.length);
+    const intervals = bin
+      ? fixedBins(binSamples, bin)
+      : continuous
+        ? constantBin(binSamples)
+        : undefined;
 
-    // Create chart
+    chart?.destroy();
     chart = new Chart({
       container,
       width,
@@ -91,38 +124,106 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       autoFit: true,
     });
 
-    // Configure chart options
-    // Note: Using 'any' type due to G2's complex type system with transformations
-    // This is consistent with how G2 5.0 is used elsewhere in the codebase
-    const chartOptions: any = {
+    const bins = {
       animate: false,
-      type: 'interval',
-      data,
-      title: title ? { title, subtitle } : '',
+      // Unlike interval, rect places both bin edges on a quantitative scale.
+      type: continuous ? 'rect' : 'interval',
+      data: intervals ?? binSamples,
       encode: {
-        x: (d: any) => d,
+        ...(intervals ? { x: 'x', x1: 'x1' } : { x: (d: number) => d }),
         y: 'count',
         color: () => 'all',
       },
-      // binX transform groups continuous data into bins and counts frequency
-      transform: [{ type: 'binX', y: 'count', thresholds: binNumber }],
-      style: intervalMark,
-      axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'histogram' } }, rendererTheme).axis,
+      transform: [
+        ...(intervals ? [] : [{ type: 'binX', y: 'count', thresholds: binNumber }]),
+        ...(coloring ? [{ type: coloring.transform }] : []),
+      ],
+      style: continuous ? { minWidth: 1, ...intervalMark } : intervalMark,
       scale: {
+        ...(continuous ? { x: { type: 'linear' } } : {}),
         y: {
           nice: true,
         },
-        color: { range: colors },
+        color: coloring
+          ? { type: 'ordinal', domain: coloring.domain, range: coloring.range }
+          : { range: colors },
       },
-      legend: false,
       tooltip: {
         items: [{ channel: 'y', name: '频数' }],
       },
+    };
+
+    const children: object[] = binSamples.length ? [bins] : [];
+    if (zeroCount) {
+      const zeroColor =
+        tokens.colorNeutral ??
+        tokens.colorTextSecondary ??
+        getChartVisualTokens(rendererTheme.type).textSecondary;
+      const zero = {
+        data: [{ value: 0, count: zeroCount }],
+        scale: {
+          x: { type: 'linear', ...(binSamples.length ? {} : { domain: [-1, 1] }) },
+          y: { nice: true, zero: true },
+        },
+        animate: false,
+      };
+      children.push(
+        {
+          ...zero,
+          type: 'link',
+          encode: { x: 'value', y: 'count', y1: () => 0 },
+          zIndex: 1,
+          style: { stroke: zeroColor, lineWidth: 5 },
+          tooltip: { title: () => 'x = 0', items: [{ channel: 'y', name: '频数' }] },
+        },
+        {
+          ...zero,
+          type: 'point',
+          encode: { x: 'value', y: 'count', size: 4.5 },
+          zIndex: 2,
+          style: {
+            shape: 'circle',
+            fill: zeroColor,
+            stroke: rendererTheme.view?.viewFill,
+            lineWidth: 1.5,
+            pointerEvents: 'none',
+          },
+          labels: [
+            {
+              text: () => `${isChinese ? '零值：' : 'Zeros: '}${formatCount.format(zeroCount)}`,
+              position: 'right',
+              fontWeight: 600,
+              pointerEvents: 'none',
+              transform: [{ type: layoutZeroLabel }],
+            },
+          ],
+          tooltip: false,
+        },
+      );
+    }
+
+    const chartOptions: any = {
+      ...(zeroCount ? { type: 'view', children, insetTop: ZERO_LABEL_INSET } : bins),
+      title: title ? { title, subtitle } : '',
+      axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'histogram' } }, rendererTheme).axis,
+      legend:
+        coloring && binSamples.length
+          ? { color: { title: isChinese ? '箱中心' : 'Bin center', showTitle: true } }
+          : false,
+      ...(coloring ? { interaction: { legendFilter: false } } : {}),
 
       theme: rendererTheme,
     };
 
     chart.options(chartOptions);
+    bindAnnotations<HistogramPosition>({
+      renderer: 'g2',
+      chartType: 'histogram',
+      chart,
+      annotations: samples.length ? annotations : undefined,
+      mapping: { x: 'value', y: 'count', data: [] },
+      themeObject: appearance,
+    });
     chart.render();
   };
 

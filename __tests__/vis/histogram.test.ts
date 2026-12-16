@@ -1,9 +1,23 @@
+import { stdlib } from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
-import { Histogram } from '../../src/vis/histogram';
+import { Histogram, type HistogramConfig } from '../../src/vis/histogram';
+import { ZERO_LABEL_INSET, zeroLabelPosition } from '../../src/vis/histogram/zero-label';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/g2', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@antv/g2')>();
+  const { MockChart } = await import('../helpers/renderers');
+  return {
+    ...actual,
+    Chart: class extends MockChart {
+      children = [];
+      getContext() {
+        return { library: actual.stdlib() };
+      }
+    },
+  };
+});
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
 
@@ -81,9 +95,87 @@ style
       palette: ['#5B8FF9'],
     });
   });
+
+  it('parses zero separation and numeric reference lines from Syntax', () => {
+    expect(
+      parse(`
+vis histogram
+data
+  - 0
+  - 1
+  - 4
+separateZero true
+annotations
+  - type thresholdX
+    threshold 1.5
+    label Mean
+`),
+    ).toEqual({
+      type: 'histogram',
+      data: [0, 1, 4],
+      separateZero: true,
+      annotations: [{ type: 'thresholdX', threshold: 1.5, label: 'Mean' }],
+    });
+  });
+
+  it('parses bin options and threshold colors from Syntax', () => {
+    expect(
+      parse(`
+vis histogram
+data
+  - -5
+  - 12
+bin
+  step 20
+  boundary 5
+binColor
+  thresholds
+    - 0
+    - 20
+style
+  palette
+    - #aabbcc
+    - #ccddaa
+    - #88aa22
+`),
+    ).toEqual({
+      type: 'histogram',
+      data: [-5, 12],
+      bin: { step: 20, boundary: 5 },
+      binColor: { thresholds: [0, 20] },
+      style: { palette: ['#aabbcc', '#ccddaa', '#88aa22'] },
+    });
+  });
 });
 
-describe('render - histogram theme', () => {
+// Evaluate the configured transform using G2's own reducer and bin boundaries.
+async function automaticBins(mark: (typeof chartOptions)[number]) {
+  const { data, encode, transform } = mark;
+  const { y, thresholds } = transform[0];
+  const binX = stdlib()['transform.binX']({ y, thresholds });
+  return binX(
+    data.map((_: number, i: number) => i),
+    {
+      data,
+      encode: {
+        x: { type: 'column', value: data.map(encode.x) },
+        color: { type: 'column', value: data.map(encode.color) },
+      },
+    },
+    {},
+  );
+}
+
+async function binCounts(mark: (typeof chartOptions)[number]) {
+  const [, result] = await automaticBins(mark);
+  return (result.encode?.y as { value: number[] }).value;
+}
+
+function linearScale(domain: [number, number]) {
+  return stdlib()['scale.linear']({ domain, range: [0, 1] });
+}
+
+describe('render - histogram', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
@@ -104,5 +196,349 @@ describe('render - histogram theme', () => {
         },
       },
     });
+  });
+
+  it('keeps the legacy bin transform and includes zeros by default', async () => {
+    Histogram(options).render({ data: [0, 0, 1, 4], binNumber: 2, separateZero: false });
+    const mark = chartOptions.at(-1);
+    expect(mark).toMatchObject({
+      type: 'interval',
+      data: [0, 0, 1, 4],
+      transform: [{ type: 'binX', y: 'count', thresholds: 2 }],
+    });
+    expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(4);
+  });
+
+  it.each([undefined, 3])(
+    'partitions mixed-sign observations exactly once (%s bins)',
+    async (binNumber) => {
+      const data = [-3, -0, -0.1, 0, 0.1, 0, 1, 1, 5];
+      Histogram(options).render({ data, binNumber, separateZero: true });
+      const {
+        children: [bins, zeros],
+      } = chartOptions.at(-1);
+      expect(bins).toMatchObject({
+        type: 'rect',
+        data: [-3, -0.1, 0.1, 1, 1, 5],
+        scale: { x: { type: 'linear' } },
+      });
+      expect(zeros).toMatchObject({
+        type: 'link',
+        data: [{ value: 0, count: 3 }],
+        scale: { x: { type: 'linear' } },
+      });
+      expect(
+        (await binCounts(bins)).reduce((sum, frequency) => sum + frequency, zeros.data[0].count),
+      ).toBe(data.length);
+      expect(data).toContain(-0);
+    },
+  );
+
+  it('draws the zero marker and its labeled end cap without a bin for all-zero data', () => {
+    Histogram(options).render({ data: [0, -0, 0], separateZero: true });
+    const [stem, cap] = chartOptions.at(-1).children;
+    expect(chartOptions.at(-1).children).toHaveLength(2);
+    expect(stem).toMatchObject({ type: 'link', data: [{ value: 0, count: 3 }] });
+    expect(cap).toMatchObject({
+      type: 'point',
+      style: { shape: 'circle', fill: stem.style.stroke },
+      tooltip: false,
+    });
+    expect(cap.data).toBe(stem.data);
+    expect(cap.scale.x).toEqual(stem.scale.x);
+    expect(cap.labels[0].text()).toBe('Zeros: 3');
+  });
+
+  it('enables collision-aware zero labels in a dark chart with only negative bins', () => {
+    Histogram({ ...options, locale: 'zh-CN' }).render({
+      data: [-20, -5, 0, 0, 0],
+      separateZero: true,
+      bin: { step: 10 },
+      theme: 'dark',
+    });
+    const {
+      children: [, stem, cap],
+      insetTop,
+      theme,
+    } = chartOptions.at(-1);
+    expect(stem.style.stroke).not.toBe(theme.label.fill);
+    expect(insetTop).toBe(ZERO_LABEL_INSET);
+    expect(cap.labels[0].transform).toEqual([{ type: expect.any(Function) }]);
+    expect(cap.labels[0].text()).toBe('零值：3');
+  });
+
+  it.each([
+    ['default', '#667085'],
+    ['dark', '#A7AFBE'],
+    ['paper', '#706b60'],
+    ['midnight', '#a8b8d0'],
+    [
+      {
+        id: 'neutral',
+        label: 'Neutral',
+        tokens: { colorNeutral: '#386773', colorTextSecondary: '#665c53' },
+      },
+      '#386773',
+    ],
+    [{ id: 'secondary', label: 'Secondary', tokens: { colorTextSecondary: '#665c53' } }, '#665c53'],
+  ] satisfies [HistogramConfig['theme'], string][])(
+    'uses the theme color for the zero stem and cap (%j)',
+    (theme, color) => {
+      const palette = ['#113322', '#224433'];
+      Histogram(options).render({
+        data: [0, 4, 20],
+        theme,
+        separateZero: true,
+        bin: { step: 5 },
+        binColor: { thresholds: [10] },
+        style: { palette },
+      });
+      const [bins, stem, cap] = chartOptions.at(-1).children;
+      expect(stem.style.stroke).toBe(color);
+      expect(cap.style.fill).toBe(color);
+      expect(bins.scale.color.range).toEqual(palette);
+    },
+  );
+
+  it('adds no zero marker for valid nonzero samples', async () => {
+    Histogram(options).render({ data: [0.01, 1, 3], separateZero: true });
+    const mark = chartOptions.at(-1);
+    expect(mark).toMatchObject({ type: 'rect', data: [0.01, 1, 3] });
+    expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(3);
+  });
+
+  it('draws a nonzero-width automatic bin when only one distinct nonzero value remains', () => {
+    Histogram(options).render({ data: [0, 1, 0, 1, 1], separateZero: true });
+    const [bin, zeros] = chartOptions.at(-1).children;
+    expect(bin).toMatchObject({ type: 'rect', transform: [] });
+    expect(bin.data).toEqual([{ x: 0.95, x1: 1.05, count: 3 }]);
+    expect(zeros.data).toEqual([{ value: 0, count: 2 }]);
+  });
+
+  it('keeps the legacy automatic bin for a constant series without continuous options', async () => {
+    Histogram(options).render({ data: [1, 1, 1], binNumber: 4 });
+    const mark = chartOptions.at(-1);
+    expect(mark).toMatchObject({ type: 'interval' });
+    expect(await binCounts(mark)).toEqual([3]);
+  });
+
+  const invalid = [undefined, NaN, Infinity, -Infinity, , null, '0', false];
+
+  it.each([{ data: [] }, { data: invalid }])(
+    'draws no marks for empty or invalid-only input %#',
+    async ({ data }) => {
+      Histogram(options).render({
+        data: data as number[],
+        separateZero: true,
+        annotations: [{ type: 'thresholdX', threshold: 0 }],
+      });
+      const mark = chartOptions.at(-1);
+      expect(mark).toMatchObject({ type: 'rect', data: [] });
+      expect(await binCounts(mark)).toEqual([]);
+    },
+  );
+
+  it('ignores invalid samples without counting them as zeros', () => {
+    Histogram(options).render({ data: [...invalid, 0, 1] as number[], separateZero: true });
+    const { children } = chartOptions.at(-1);
+    expect(children[0].data).toEqual([{ x: 0.95, x1: 1.05, count: 1 }]);
+    expect(children[1].data).toEqual([{ value: 0, count: 1 }]);
+  });
+
+  it('uses stable half-open boundaries and counts only occupied bins', () => {
+    Histogram(options).render({
+      data: [-16, -15, -1, 0, -0, 5, 24.99, 25, 5_000_000_005],
+      separateZero: true,
+      bin: { step: 20, boundary: 5 },
+    });
+    const [bins, zeros] = chartOptions.at(-1).children;
+    expect(bins).toMatchObject({
+      type: 'rect',
+      data: [
+        { x: -35, x1: -15, count: 1 },
+        { x: -15, x1: 5, count: 2 },
+        { x: 5, x1: 25, count: 2 },
+        { x: 25, x1: 45, count: 1 },
+        { x: 5_000_000_005, x1: 5_000_000_025, count: 1 },
+      ],
+      encode: { x: 'x', x1: 'x1' },
+      transform: [],
+    });
+    expect(zeros.data).toEqual([{ value: 0, count: 2 }]);
+  });
+
+  it('uses decimal edges without rounding samples across them', () => {
+    Histogram(options).render({
+      data: [-0.1, -Number.EPSILON, 0.29999999999999993, 0.3],
+      bin: { step: 0.1 },
+    });
+    expect(chartOptions.at(-1).data).toEqual([
+      { x: -0.1, x1: 0, count: 2 },
+      { x: 0.2, x1: 0.3, count: 1 },
+      { x: 0.3, x1: 0.4, count: 1 },
+    ]);
+  });
+
+  it('assigns a whole bin to a color by its center, with equality in the upper range', () => {
+    Histogram({ ...options, locale: 'zh-CN' }).render({
+      data: [2, 4, 8, 22, 34, 45],
+      bin: { step: 20 },
+      binColor: { thresholds: [10, 40] },
+      style: { palette: ['#c15745', '#189058', '#2266bb'] },
+    });
+    const { data, transform, legend, scale, interaction } = chartOptions.at(-1);
+    const encoded = {
+      x: { value: data.map((row: { x: number }) => row.x) },
+      x1: { value: data.map((row: { x1: number }) => row.x1) },
+      y: { value: data.map((row: { count: number }) => row.count) },
+    };
+    const [index, colored] = transform[0].type()([0, 1, 2], { data, encode: encoded });
+    expect(index).toEqual([0, 1, 2]);
+    expect(colored.data).toBe(data);
+    expect(colored.encode).toMatchObject({
+      ...encoded,
+      color: { value: ['[10, 40)', '[10, 40)', '>= 40'] },
+    });
+    expect(scale.color).toEqual({
+      type: 'ordinal',
+      domain: ['< 10', '[10, 40)', '>= 40'],
+      range: ['#c15745', '#189058', '#2266bb'],
+    });
+    expect(legend.color.title).toBe('箱中心');
+    expect(interaction.legendFilter).toBe(false);
+  });
+
+  it('applies threshold colors after automatic binning without changing the bins', async () => {
+    Histogram(options).render({
+      data: [0, 1, 3, 17, 17, 23],
+      binNumber: 4,
+      binColor: { thresholds: [10] },
+    });
+    const mark = chartOptions.at(-1);
+    const [index, binned] = await automaticBins(mark);
+    const [coloredIndex, colored] = mark.transform[1].type()(index, binned);
+    expect(mark.type).toBe('rect');
+    expect(coloredIndex).toEqual(index);
+    expect(colored.encode).toMatchObject({
+      ...binned.encode,
+      color: { value: expect.arrayContaining(['< 10', '>= 10']) },
+    });
+    expect((await binCounts(mark)).reduce((a, b) => a + b, 0)).toBe(6);
+  });
+
+  it.each([
+    [0.65, 0.1, [0.65, 0.6500000000000001], '[0.65, 0.6500000000000001)'],
+    [-0.0065, 0.001, [-0.0065], '>= -0.0065'],
+    [6.5e-10, 1e-10, [6.5e-10], '>= 6.5e-10'],
+  ] satisfies [number, number, number[], string][])(
+    'classifies a decimal bin center at %s without snapping nearby breakpoints',
+    (sample, step, thresholds, expected) => {
+      Histogram(options).render({ data: [sample], bin: { step }, binColor: { thresholds } });
+      const { data, transform } = chartOptions.at(-1);
+      const [{ x, x1 }] = data;
+      const [, colored] = transform[0].type()([0], {
+        data,
+        encode: { x: { value: [x] }, x1: { value: [x1] } },
+      });
+      expect(colored.encode.color.value).toEqual([expected]);
+    },
+  );
+
+  it.each([
+    [{ bin: { step: 20 }, binNumber: 4 }, 'cannot be used together'],
+    [{ bin: { step: 0 } }, 'bin.step'],
+    [{ bin: { step: Infinity } }, 'bin.step'],
+    [{ bin: { step: 20, boundary: NaN } }, 'bin.boundary'],
+    [{ bin: { step: 1e-20 } }, 'distinct finite edges'],
+    [{ binColor: { thresholds: [] } }, 'strictly increasing'],
+    [{ binColor: { thresholds: [5, 5] } }, 'strictly increasing'],
+    [{ binColor: { thresholds: [10, 5] } }, 'strictly increasing'],
+    [{ binColor: { thresholds: [NaN] } }, 'strictly increasing'],
+    [{ binColor: { thresholds: [5] }, style: { palette: ['#f00'] } }, 'at least 2 palette colors'],
+  ] satisfies [Partial<HistogramConfig>, string][])(
+    'rejects invalid bin or color configuration %j',
+    (config, error) => {
+      expect(() => Histogram(options).render({ data: [1, 2, 3], ...config })).toThrow(error);
+    },
+  );
+
+  it('draws numeric thresholdX at its scale position, not at a bin center', () => {
+    Histogram(options).render({
+      data: [0, 1, 8, 10],
+      annotations: [
+        { type: 'thresholdX', threshold: 3.25 },
+        { type: 'thresholdX', threshold: 12 },
+        { type: 'thresholdX', threshold: NaN },
+        { type: 'thresholdX', threshold: '3.25' as unknown as number },
+      ],
+    });
+    const [source, reference, outside, ...invalid] = chartOptions.at(-1).children;
+    expect(source).toMatchObject({ type: 'rect', data: [0, 1, 8, 10] });
+    source.children([], { x: linearScale([0, 10]) }, { innerWidth: 200 });
+    const coordinate = { map: ([x, y]: number[]) => [x * 200, y * 100] };
+    const geometry = (mark: any) => mark.type(mark)([0], {}, {}, coordinate);
+    expect(geometry(reference)).toEqual([
+      [0],
+      [
+        [
+          [65, 100],
+          [65, 0],
+        ],
+      ],
+    ]);
+    expect(geometry(outside)).toEqual([[], []]);
+    expect(invalid).toEqual([]);
+  });
+
+  it('rejects thresholds outside the actual domain even if the scale maps them inside', () => {
+    Histogram(options).render({
+      data: [1, 1, 1],
+      annotations: [
+        { type: 'thresholdX', threshold: 1 },
+        { type: 'thresholdX', threshold: 2 },
+      ],
+    });
+    const [source, reference, outside] = chartOptions.at(-1).children;
+    expect(source.data).toEqual([{ x: 0.95, x1: 1.05, count: 3 }]);
+    const x = linearScale([1, 1]);
+    expect(x.map(2)).toBe(x.map(1));
+    source.children([], { x }, { innerWidth: 200 });
+    const coordinate = { map: ([x, y]: number[]) => [x * 200, y * 100] };
+    expect(reference.type(reference)([0], {}, {}, coordinate)).toEqual([
+      [0],
+      [
+        [
+          [100, 100],
+          [100, 0],
+        ],
+      ],
+    ]);
+    expect(outside.type(outside)([0], {}, {}, coordinate)).toEqual([[], []]);
+  });
+});
+
+describe('zero count label layout', () => {
+  const plot = { left: 40, top: 48, right: 300, bottom: 240 };
+  const cap = { left: 36, top: 146, right: 44, bottom: 154 };
+  const highBin = { left: 64, top: 48, right: 95, bottom: 240 };
+
+  it('keeps the label next to the cap when adjacent space is clear', () => {
+    expect(zeroLabelPosition(cap, 48, 14, plot, [])).toEqual({ left: 47, top: 143 });
+    const shortBin = { ...highBin, top: 170 };
+    expect(zeroLabelPosition(cap, 48, 14, plot, [shortBin])).toEqual({ left: 47, top: 143 });
+  });
+
+  it('uses the opposite side when the preferred side hits a tall bin', () => {
+    const interiorCap = { ...cap, left: 106, right: 114 };
+    const bin = { ...highBin, left: 135, right: 155 };
+    expect(zeroLabelPosition(interiorCap, 48, 14, plot, [bin])).toEqual({ left: 55, top: 143 });
+    const rightEdge = { ...cap, left: 296, right: 304 };
+    expect(zeroLabelPosition(rightEdge, 48, 14, plot, [])).toEqual({ left: 245, top: 143 });
+  });
+
+  it('uses the reserved space above the plot if the bars and axis leave no nearby room', () => {
+    expect(zeroLabelPosition(cap, 48, 14, plot, [highBin])).toEqual({ left: 43, top: 29 });
+    const topCap = { ...cap, top: 44, bottom: 52 };
+    expect(zeroLabelPosition(topCap, 48, 14, plot, [])).toEqual({ left: 43, top: 29 });
   });
 });

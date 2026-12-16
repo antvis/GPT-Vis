@@ -154,6 +154,7 @@ const drawingComponents = {
   highlight,
   thresholdHighlight,
   pareto,
+  thresholdX,
 };
 
 const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
@@ -184,7 +185,7 @@ const components = {
   mean: { component: mean, charts: cartesianCharts },
   median: { component: median, charts: cartesianCharts },
   quantile: { component: quantile, charts: cartesianCharts },
-  thresholdX: { component: thresholdX, charts: cartesianCharts },
+  thresholdX: { component: thresholdX, charts: [...cartesianCharts, 'histogram'] },
   thresholdY: { component: thresholdY, charts: cartesianCharts },
   target: { component: target, charts: cartesianCharts },
   event: { component: event, charts: ['line', 'area', 'column', 'bar'] },

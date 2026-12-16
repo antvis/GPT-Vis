@@ -91,12 +91,12 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
-    if (example.json.type === 'heatmap') {
+    if (example.json.type === 'heatmap' || example.json.separateZero) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
           parse(localizeSample(example.dsl, locale)),
           localizeSample(example.json, locale),
-          `Heatmap JSON/Syntax mismatch: ${example.title} (${locale})`,
+          `JSON/Syntax mismatch: ${example.title} (${locale})`,
         );
       }
     }

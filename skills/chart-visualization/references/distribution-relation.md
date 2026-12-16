@@ -22,12 +22,36 @@
   type: 'histogram';
   data: number[];
   binNumber?: number;
+  bin?: { step: number; boundary?: number };
+  binColor?: { thresholds: number[] };
+  separateZero?: boolean;
+  annotations?: { type: 'thresholdX'; threshold: number; label?: string }[];
   axisXTitle?: string;
   axisYTitle?: string;
 }
 ```
 
-传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。
+传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。用 `binNumber` 控制自动分箱，或用 `bin.step` 指定有限正箱宽，不同时设置。`bin.boundary` 是一条有限的对齐边界（默认 `0`），不是 X 轴起点；固定分箱左闭右开。跨批数据想要对齐时，保持相同的箱宽和边界。
+
+用 `binColor.thresholds` 按**箱中心**着色，不是按观测分组，也不拆箱。传入有限且严格递增的分界值；中心等于分界值时用右侧颜色。N 个阈值至少需要 N+1 种颜色，按区间顺序使用 `style.palette` 或主题色。自动和固定分箱都可着色。不要用这种配色计算实际进入各业务区间的观测数量。
+
+零值有独立业务含义时才启用 `separateZero: true`：精确零值（含 `-0`）仅在连续 X 轴的 `0` 处画一个独立频数标记，不占用分箱配色。缺失、非数字及非有限值不会补零或计入频数。
+
+标注业务已经计算的均值、P50、P90 或 P99 时，每个有限数值用一条 `thresholdX`，并用 `label` 指明口径；不要传箱中心或用于重新计算的 `p`，也不要因为分开显示零值而从计算口径中自行去掉零值。
+
+```json
+{
+  "type": "histogram",
+  "data": [0, 0, 0, 12, 18, 24, 34, 46, 52, 66, 78, 90],
+  "bin": { "step": 20 },
+  "binColor": { "thresholds": [40, 80] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 35, "label": "均值" },
+    { "type": "thresholdX", "threshold": 76.8, "label": "P90" }
+  ]
+}
+```
 
 ## `heatmap`
 
