@@ -35,7 +35,8 @@ const latencyReferences = [
 
 const latencyExample = {
   title: 'Request latency distribution',
-  description: '800 sample requests with 96 zero values and a bimodal distribution with a long tail.',
+  description:
+    '800 sample requests with 96 zero values and a bimodal distribution with a long tail.',
   json: {
     type: 'histogram',
     data: latencySamples,
