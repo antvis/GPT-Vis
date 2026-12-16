@@ -1,0 +1,29 @@
+__tests__/visual/cases.ts
+  s_d0857bea015a6f::t_dfc47681c0288b 17-20,34
+  s_d0857bea015a6f::t_ffed82640b6842 7,21,24-25,28,32-33,35-36,49-52
+__tests__/visual/cases.test.ts
+  s_d0857bea015a6f::t_f64d1931a88a17 8,15,19-20,23,25,30-32,36-38,40-59,64-66,72-73,84-87,90,93,97,102
+  s_d0857bea015a6f::t_755ba511550a1a 67,69-71,74-83
+  s_d0857bea015a6f::t_dfc47681c0288b 1,17-18,21,68
+__tests__/visual/capture.test.ts
+  s_d0857bea015a6f::t_ffed82640b6842 3,216,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7037df516538bf801b85b1f1f1457e4037e769a4",
+  "prompts": {},
+  "sessions": {
+    "s_d0857bea015a6f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27e0c-5748-7d10-83d5-138b6e4b9a7d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_dfc47681c0288b": 2
+  }
+}
