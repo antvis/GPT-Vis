@@ -1,0 +1,58 @@
+src/vis/scatter/README.md
+  s_11b6e4d7b88e4b::t_3092ce39678617 25,28,38
+  s_11b6e4d7b88e4b::t_ec0f0469e534b5 39
+src/vis/scatter/index.ts
+  s_11b6e4d7b88e4b::t_4c53296fda888f 31-32,81,228-230
+  s_11b6e4d7b88e4b::t_5a01a0996d7486 5-10
+site/content/docs/charts.mdx
+  s_11b6e4d7b88e4b::t_022461cc795cfc 17,19,24-30,36,57
+__tests__/vis/category-comparisons.test.ts
+  s_11b6e4d7b88e4b::t_5a01a0996d7486 175-179,200-205
+  s_11b6e4d7b88e4b::t_d6814199d347e4 18,30,33,35,39,50,174,180,183,190-199,206
+  s_11b6e4d7b88e4b::t_f61e8e56c4ff91 207
+skills/chart-visualization/references/distribution-relation.md
+  s_11b6e4d7b88e4b::t_022461cc795cfc 13,34,41-42
+  s_11b6e4d7b88e4b::t_3092ce39678617 10
+__tests__/vis/bullet.test.ts
+  s_11b6e4d7b88e4b::t_d6814199d347e4 28
+site/content/docs/zh/charts.mdx
+  s_11b6e4d7b88e4b::t_022461cc795cfc 17,19,24-30,36
+  s_11b6e4d7b88e4b::t_5a01a0996d7486 56-58
+src/annotation/category-details.ts
+  s_11b6e4d7b88e4b::t_4c53296fda888f 29,34-35
+  s_11b6e4d7b88e4b::t_5a01a0996d7486 30-33
+__tests__/visual/fixtures/category-comparisons.ts
+  s_11b6e4d7b88e4b::t_d6814199d347e4 40,46,57-59,61-62,86,124,140
+skills/chart-visualization/references/trend-comparison.md
+  s_11b6e4d7b88e4b::t_022461cc795cfc 51,71
+__tests__/visual/capture.test.ts
+  s_11b6e4d7b88e4b::t_d6814199d347e4 311,363,480
+src/types/annotation.ts
+  s_11b6e4d7b88e4b::t_4c53296fda888f 188
+__tests__/api/declarations.test.ts
+  s_11b6e4d7b88e4b::t_3092ce39678617 28-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d77801fb053c23de5c41ec0cf10ae942ef466e1b",
+  "prompts": {},
+  "sessions": {
+    "s_11b6e4d7b88e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-7746-7791-ad6c-a5018c5886d9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_022461cc795cfc": 35,
+    "t_3092ce39678617": 35,
+    "t_4c53296fda888f": 35,
+    "t_5a01a0996d7486": 35,
+    "t_bc76a86bbf7501": 35,
+    "t_d6814199d347e4": 35
+  }
+}
