@@ -116,6 +116,8 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 
 ## Selection, ranking, and peaks
 
+On line, area, and scatter charts, point-based analyses emphasize each selected observation with a pulsing halo whether or not the chart already draws a point. Selecting every observation does not turn point-based analysis into whole-series emphasis. `group`, reference lines, and continuous threshold regions do not add halos to individual observations. Reduced-motion preferences keep halos static.
+
 Heatmap annotations are supported since GPT-Vis `1.6.0`.
 
 On heatmaps, selection uses the original `row` and `column` fields, and calculations use the cell's `value`. Missing cells are excluded. The supported analyses outline matching cells without adding axis lines or bands. First, Last, Top N, and Bottom N show a small text label in the cell's upper-left corner when it fits without overlapping the value; otherwise only the outline remains. See [Top N on a heatmap](/examples/annotations/topN#chart-example-heatmap).
@@ -192,7 +194,7 @@ Empty and all-zero data have no cutoff. For a zero total, supply zeros, not `NaN
 
 On a line chart, `highlight` selectors that target observations emphasize only those points, even if they cover a whole series. To emphasize a line, use `group` or a `highlight` selector containing only the series field. Point and series emphasis can be combined without overriding each other's styles.
 
-`contribution` sums the selected observations, deduplicates overlapping selectors, and divides by the sum of **all input observations**, not the selected subset. Values must be nonnegative and additive; a zero total produces no annotation. Do not supply `total` or `share`. Pie reuses a visible native percentage for a single contribution item where possible, avoiding duplicate labels.
+`contribution` sums the selected observations, deduplicates overlapping selectors, and divides by the sum of **all input observations**, not the selected subset. Values must be nonnegative and additive; a zero total produces no annotation. Do not supply `total` or `share`. A series-only selector such as `{ "group": "Actual" }` emphasizes the series without point halos. Selectors for individual observations use point emphasis where supported. Pie reuses a visible native percentage for a single contribution item where possible, avoiding duplicate labels.
 
 Contribution uses one aggregate bracket and one combined label: above columns, lines, areas, and scatter selections; to the right of bars and selected table rows. The bracket spans the first to last visible selected item without individual leaders. Statistical charts dim unselected observations to 16% of their original opacity; `style.dimOpacity` overrides this. Multiple emphasis annotations keep the union of their targets at their original opacity and lay out their labels together.
 
@@ -236,7 +238,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 Set `quadrant.highlight` (since GPT-Vis `1.6.0`) to one of those four region names, such as `"topRight"`, to shade only that region. The two dividers and region labels remain. Omit `highlight` to shade all four regions. This does not select scatter points; use a separate `type: "highlight"` annotation for that. See the [interactive quadrant examples](/examples/annotations/quadrant#visual-examples).
 
-`centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with no halo by default; `pulse: true` opts into one.
+`centroid` computes the arithmetic center of valid numeric pairs. `weight` names an original data field for a weighted center; weights must be finite and nonnegative with a positive total. The center is a calculated position, shown as a cross with a pulsing halo by default. Use `pulse: false` to keep the halo static.
 
 ```json
 [
@@ -261,7 +263,7 @@ For a threshold, supply a finite `threshold` and optionally select one series wi
 
 Only unstacked line/area is supported. Native curve shapes may be `line`/`linear`, `smooth`, `hv`, `vh`, or `hvh`; other curve shapes are rejected. Every series needs unique X values and numeric X must be monotonic. Numeric series are compared in their shared domain without extrapolation; categorical X uses the actual observation following a crossing, not a fabricated intermediate category. Missing values break paths. Touching and returning to the same side is not a crossing; an equal-value plateau that switches sides uses its first equal observation.
 
-Triangles use fixed green/red directional colors, adjusted for dark backgrounds. Crossings have no coordinate readouts or marker labels by default; pass `label` to add an explanation. A threshold reference still shows the supplied threshold by default. On area charts, the annotation avoids an additional colored fill over the existing area.
+Triangles use fixed green/red directional colors, adjusted for dark backgrounds. Their halos pulse by default; use `pulse: false` for a static halo. Crossings have no coordinate readouts or marker labels by default; pass `label` to add an explanation. A threshold reference still shows the supplied threshold by default. On area charts, the annotation avoids an additional colored fill over the existing area.
 
 ```json
 [

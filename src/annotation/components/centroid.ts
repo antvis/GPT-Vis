@@ -36,7 +36,7 @@ export const centroid: AnnotationComponent<'centroid'> = {
           >['data'],
           label:
             annotation.label ?? (annotation.weight === undefined ? 'Center' : 'Weighted center'),
-          pulse: annotation.pulse ?? false,
+          pulse: annotation.pulse,
           style: {
             ...annotation.style,
             size: annotation.style?.size ?? Math.max(defaults.size, 7),
@@ -47,7 +47,6 @@ export const centroid: AnnotationComponent<'centroid'> = {
         {
           shape: 'plus',
           outline: annotation.style?.stroke ?? defaults.stroke,
-          halo: annotation.pulse === true,
           layer: 'symbol',
         },
       );

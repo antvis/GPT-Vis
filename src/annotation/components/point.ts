@@ -21,6 +21,8 @@ export const point: AnnotationComponent<'point', 'g2' | 'g6'> & {
 type PointPreset = {
   /** Follow the source mark's position and series color. */
   useSourceGeometry?: boolean;
+  /** Reuse native paint when styled separately, or replace the native point with the marker. */
+  nativePoint?: 'reuse' | 'replace';
   fillOpacity?: number;
   dimOpacity?: number;
   shape?: string;
@@ -108,7 +110,8 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           radius,
           fallbackColor: stroke,
           colorChannel,
-          sourceColor: useSourceGeometry ? () => context.color(data[0]) : undefined,
+          sourceColor: useSourceGeometry ? (index) => context.color(data[index]) : undefined,
+          nativePoint: preset?.nativePoint === 'replace' ? new Set(data) : preset?.nativePoint,
           fill,
           outline,
           dimOpacity: preset?.dimOpacity,

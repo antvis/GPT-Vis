@@ -8,6 +8,7 @@ export const minX: AnnotationComponent<'minX', 'g2'> = {
       selectExtreme(selectRows(mapping.data, annotation.data), mapping.x, false, true).flatMap(
         (row) =>
           highlight.create({
+            scope: 'observation',
             data: [row],
             label: annotation.label ?? `Min X: ${row[mapping.x]}`,
             style: annotation.style,

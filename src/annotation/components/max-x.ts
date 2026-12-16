@@ -8,6 +8,7 @@ export const maxX: AnnotationComponent<'maxX', 'g2'> = {
       selectExtreme(selectRows(mapping.data, annotation.data), mapping.x, true, true).flatMap(
         (row) =>
           highlight.create({
+            scope: 'observation',
             data: [row],
             label: annotation.label ?? `Max X: ${row[mapping.x]}`,
             style: annotation.style,

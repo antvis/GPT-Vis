@@ -9,6 +9,7 @@ export const first: AnnotationComponent<'first', 'g2'> = {
       const rows = selectRows(mapping, annotation.data);
       return rows.slice(0, 1).flatMap((row) => {
         const highlights = highlight.create({
+          scope: 'observation',
           data: [row],
           label:
             annotation.label ??

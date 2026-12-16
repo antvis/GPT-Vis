@@ -16,6 +16,7 @@ export const last: AnnotationComponent<'last', 'g2'> = {
           : selectRows(mapping, annotation.data).slice(-1);
       return targets.flatMap((row) => {
         const highlights = highlight.create({
+          scope: 'observation',
           data: [row],
           label:
             annotation.label ??

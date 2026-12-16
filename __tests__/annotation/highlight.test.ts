@@ -51,6 +51,12 @@ function bind(
   return { base: (options.children as Mark[])[0], options, cleanup };
 }
 
+function markedRows(options: Mark): Row[] {
+  return (options.children as Mark[])
+    .slice(1)
+    .flatMap((mark) => (mark.encode?.size === undefined ? [] : (mark.data as Row[])));
+}
+
 describe('persistent highlights on chart elements', () => {
   it.each(['bar', 'column', 'scatter', 'pie'] as const)(
     'preserves native element paint for %s highlights',
@@ -209,6 +215,53 @@ describe('persistent highlights on chart elements', () => {
       data[2],
       data[0],
     ]);
+  });
+
+  it.each(['line', 'area', 'point'] as const)(
+    'keeps full-coverage range selections as points (%s)',
+    (type) => {
+      for (const annotation of [
+        { type: 'rangeInside', range: [0, 30] },
+        { type: 'rangeOutside', range: [30, 40] },
+        { type: 'topN', n: data.length },
+        { type: 'bottomN', n: data.length },
+      ] satisfies RendererAnnotation<Row, 'g2'>[]) {
+        expect(markedRows(bind([annotation], type).options)).toHaveLength(data.length);
+      }
+    },
+  );
+
+  it.each(['line', 'area', 'point'] as const)(
+    'keeps group emphasis separate from point selections (%s)',
+    (type) => {
+      const group = { type: 'group', data: { group: 'North' } } as const;
+      expect(markedRows(bind([group], type).options)).toEqual([]);
+      expect(
+        markedRows(
+          bind([group, { type: 'maxY' }, { type: 'last', data: { group: 'North' } }], type).options,
+        ),
+      ).toEqual([data[1]]);
+    },
+  );
+
+  it('retains whole-series contribution and marks separately selected observations', () => {
+    const series = { type: 'contribution', data: { group: 'North' } } as const;
+    const { options } = bind([series], 'line');
+    expect(markedRows(options)).toEqual([]);
+    expect((options.children as Mark[])[1].labels![0].text()).toMatch(/^Selected 2 items/);
+
+    const mixed = bind(
+      [
+        {
+          ...series,
+          data: [series.data, { category: 'B' }],
+          style: { lineWidth: 5 },
+        },
+      ],
+      'line',
+    );
+    expect(markedRows(mixed.options)).toEqual([data[1]]);
+    expect(mixed.base.style!.lineWidth(data.slice(0, 2))).toBe(5);
   });
 
   it('supports theme defaults, explicit style overrides and disabling dimming', () => {

@@ -10,6 +10,7 @@ export const valley: AnnotationComponent<'valley', 'g2'> = {
         .filter((row) => selected.has(row))
         .flatMap((row) =>
           highlight.create({
+            scope: 'observation',
             data: [row],
             label: annotation.label ?? `Valley: ${row[mapping.y]}`,
             style: annotation.style,

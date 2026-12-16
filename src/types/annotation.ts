@@ -165,6 +165,7 @@ type QuadrantRegion = 'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight';
 
 type CrossingOptions<T extends object> = AnnotationOptions<PointStyle> & {
   direction?: 'up' | 'down' | 'both';
+  /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
   pulse?: boolean;
 } & (
     | { threshold: number; data?: Selection<T> }
@@ -270,6 +271,7 @@ interface AnnotationDefinitions<T extends object> {
       data?: Selection<T>;
       /** Nonnegative weights; omit for the arithmetic center. */
       weight?: keyof T & string;
+      /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
       pulse?: boolean;
     };
   };
