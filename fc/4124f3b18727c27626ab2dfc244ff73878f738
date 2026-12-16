@@ -1,0 +1,103 @@
+src/annotation/components/last.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 19
+src/annotation/components/valley.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 13
+site/content/docs/zh/annotations.mdx
+  s_e205afd1224bc3::t_3a541fb383b66c 121-122,193,237,262
+site/content/docs/annotations.mdx
+  s_e205afd1224bc3::t_3a541fb383b66c 123-124,195,239,264
+src/annotation/components/centroid.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 39
+src/annotation/components/top-n.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 13,28
+src/types/annotation.ts
+  s_e205afd1224bc3::t_3a541fb383b66c 168,274
+__tests__/annotation/runtime/g2.test.ts
+  s_e205afd1224bc3::t_d9696ff34ecfc8 84,1918,1928,2067-2068,2121-2123,2132,2154,2171,2178-2179
+  s_e205afd1224bc3::t_bcb2bc04c1e44b 377-380,383-386,388-390,2194-2197,2200-2203,2207-2216,2218-2224,2232-2237,2239-2246,2256-2259,2269-2271,2280-2283,2285-2292,2297-2299
+  s_e205afd1224bc3::t_ca1b6c6e832ed9 376,381-382,387,391-396,2193,2198-2199,2204-2206,2217,2225-2231,2238,2247-2255,2260-2268,2272-2279,2284,2293-2296,2300-2306
+  s_e205afd1224bc3::t_9aa3a5df489c9a 1261-1262,1267
+  s_e205afd1224bc3::t_dca631debc4da1 1263-1266,1268-1273
+  s_e205afd1224bc3::t_4603a99f9a9d72 2307
+src/annotation/components/min-y.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 11
+skills/chart-visualization/references/annotations.md
+  s_e205afd1224bc3::t_3a541fb383b66c 104,198,268,297
+src/annotation/components/bottom-n.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 13,28
+src/annotation/components/min-x.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 11
+__tests__/annotation/highlight.test.ts
+  s_e205afd1224bc3::t_bcb2bc04c1e44b 55-57,220-232,234-245,253-262
+  s_e205afd1224bc3::t_d9696ff34ecfc8 54,58-59,233,246-252,263-264
+  s_e205afd1224bc3::t_b018244cc56deb 265-266
+src/annotation/components/crossing.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 108
+__tests__/annotation/registry.test.ts
+  s_e205afd1224bc3::t_9aa3a5df489c9a 47,57-58
+src/annotation/components/max-x.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 11
+src/annotation/components/range-outside.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 20,35
+src/annotation/components/group.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 42
+src/annotation/runtime/g2.ts
+  s_e205afd1224bc3::t_dd2d0f501bc8f4 101-102,274-280,376,613,616,654-660,688,697-704,727,769,778
+  s_e205afd1224bc3::t_bcb2bc04c1e44b 722-726,774-776
+  s_e205afd1224bc3::t_9a981c6937007c 705
+src/annotation/components/outlier.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 17,33
+src/annotation/components/first.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 12
+src/annotation/components/threshold-highlight.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 17,49,68
+src/annotation/components/point.ts
+  s_e205afd1224bc3::t_dd2d0f501bc8f4 24-25,113-114
+src/annotation/components/highlight.ts
+  s_e205afd1224bc3::t_d9696ff34ecfc8 295-296
+  s_e205afd1224bc3::t_2dbb1ad55468b8 66-71,294,297,315-316
+  s_e205afd1224bc3::t_bcb2bc04c1e44b 317-319,365-368
+  s_e205afd1224bc3::t_cf43c085639c9b 34,39-42,56,73-74,85,94,289,292,312-314,320-323,328-332,337,348-351,356-364,369-372
+  s_e205afd1224bc3::t_3a541fb383b66c 35-38
+  s_e205afd1224bc3::t_379717c5497b4c 72
+src/annotation/components/contribution.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 17-19,29-32,55
+  s_e205afd1224bc3::t_2dbb1ad55468b8 20,26-27,33-36
+  s_e205afd1224bc3::t_bcb2bc04c1e44b 21-25
+src/annotation/components/peak.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 13
+site/app/examples/examplesData/annotationGuides.ts
+  s_e205afd1224bc3::t_3a541fb383b66c 466,703
+src/annotation/components/max-y.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 11
+src/annotation/components/range-inside.ts
+  s_e205afd1224bc3::t_49489c6e8dda9f 20,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "fc4124f3b18727c27626ab2dfc244ff73878f738",
+  "prompts": {},
+  "sessions": {
+    "s_e205afd1224bc3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279c4-2ee5-7802-96f9-c8caf2b812af",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2dbb1ad55468b8": 7,
+    "t_3a541fb383b66c": 7,
+    "t_49489c6e8dda9f": 7,
+    "t_9aa3a5df489c9a": 7,
+    "t_bcb2bc04c1e44b": 7,
+    "t_ca1b6c6e832ed9": 7,
+    "t_cf43c085639c9b": 7,
+    "t_d9696ff34ecfc8": 7,
+    "t_dca631debc4da1": 7,
+    "t_dd2d0f501bc8f4": 7
+  }
+}
