@@ -15,8 +15,6 @@ export type VisualFixture = {
   tooltipAt?: { x: number; y: number };
 };
 
-export type VisualCase = VisualFixture & { id: string };
-
 export const slug = (value: string) =>
   value
     .replace(/([a-z])([A-Z])/g, '$1-$2')

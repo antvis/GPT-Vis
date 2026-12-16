@@ -1,69 +1,73 @@
 import assert from 'node:assert/strict';
-import { slug, type VisualCase, type VisualFixture } from './fixture';
+import { slug, type VisualFixture } from './fixture';
 
-export type { VisualCase } from './fixture';
+type VisualCase = VisualFixture & { id: string; annotation?: string };
 
-export const SLOTS_PER_SHEET = 6;
+const fixturePath =
+  /^\.\/(charts|annotations|annotation)\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\.ts$/;
+const hasSemanticSuffix = (name: string, prefix: string) =>
+  name.startsWith(`${prefix}-`) && /^[a-z]/.test(name.slice(prefix.length + 1));
 
-function fixtureGroups(kind: 'charts' | 'annotations', files: Record<string, VisualFixture>) {
-  const groups = new Map<string, VisualCase[]>();
-  // The source filename is also the tile caption and determines its order in the group.
-  for (const path of Object.keys(files).sort()) {
-    const match =
-      /^\.\/(charts|annotations)\/([a-z][a-z0-9-]*)\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\.ts$/.exec(
-        path,
-      );
-    assert.ok(
-      match && match[1] === kind,
-      `Expected a semantic fixture name under ${kind}/<type>: ${path}`,
-    );
-    const [, , type, id] = match;
+export function collectCases(files: Record<string, VisualFixture>): VisualCase[] {
+  const ids = new Set<string>();
+  return Object.keys(files)
+    .sort()
+    .map((path) => {
+      const match = fixturePath.exec(path);
+      assert.ok(match, `Expected a kebab-case fixture directory and filename: ${path}`);
+      const [, kind, directory, filename] = match;
 
-    const spec = files[path];
-    const prefix = kind === 'charts' ? `chart-${type}` : `annotation-${type}`;
-    const hasSemanticSuffix = (prefix: string) =>
-      id.startsWith(`${prefix}-`) && /^[a-z]/.test(id.slice(prefix.length + 1));
-    // Keep existing chart-qualified annotations' screenshot identifiers stable.
-    const qualified = `annotation-${spec.chart}-${type}`;
-    assert.ok(
-      hasSemanticSuffix(prefix) ||
-        (kind === 'annotations' && (id === qualified || hasSemanticSuffix(qualified))),
-      `Expected ${prefix}-<semantic>: ${path}`,
-    );
-    if (kind === 'charts') {
-      assert.equal(spec.chart, type, `${path} must render a ${type} chart`);
-    } else {
-      const annotations = typeof spec.input === 'string' ? undefined : spec.input.annotations;
-      assert.ok(
-        annotations?.length && annotations.every((annotation) => slug(annotation.type) === type),
-        `${path} must contain ${type} annotations only`,
-      );
-    }
-    const cases = groups.get(type) ?? [];
-    cases.push({ id, ...spec });
-    groups.set(type, cases);
-  }
-  return groups;
+      const spec = files[path];
+      let id = filename;
+      let annotation: string | undefined;
+      if (kind === 'charts') {
+        assert.equal(spec.chart, directory, `${path} must render a ${directory} chart`);
+        assert.ok(
+          hasSemanticSuffix(filename, `chart-${directory}`),
+          `Expected chart-${directory}-<scenario>: ${path}`,
+        );
+      } else {
+        if (kind === 'annotation') {
+          const chartPrefix = `${spec.chart}-`;
+          assert.ok(
+            directory.startsWith('chart-') && /^[a-z]/.test(directory.slice(6)),
+            `Expected an annotation/chart-<annotation> directory: ${path}`,
+          );
+          annotation = directory.slice('chart-'.length);
+          const scenario = filename.slice(chartPrefix.length);
+          assert.ok(
+            filename.startsWith(chartPrefix) &&
+              scenario !== annotation &&
+              !scenario.startsWith(`${annotation}-`),
+            `Expected ${spec.chart}-<scenario> without repeating the annotation name: ${path}`,
+          );
+          id = `${kind}/${directory}/${filename}`;
+        } else {
+          // Existing fixtures keep their flat screenshot IDs.
+          annotation = directory;
+          const prefix = `annotation-${annotation}`;
+          const qualified = `annotation-${spec.chart}-${annotation}`;
+          assert.ok(
+            hasSemanticSuffix(filename, prefix) ||
+              filename === qualified ||
+              hasSemanticSuffix(filename, qualified),
+            `Expected ${prefix}-<scenario>: ${path}`,
+          );
+        }
+        const annotations = typeof spec.input === 'string' ? undefined : spec.input.annotations;
+        assert.ok(
+          annotations?.length && annotations.every(({ type }) => slug(type) === annotation),
+          `${path} must contain ${annotation} annotations only`,
+        );
+      }
+      assert.ok(!ids.has(id), `Duplicate screenshot ID ${id}: ${path}`);
+      ids.add(id);
+      return { ...spec, id, annotation };
+    });
 }
 
-export const chartFiles = import.meta.glob<VisualFixture>('./charts/**/*.ts', {
-  eager: true,
-  import: 'default',
-});
-export const annotationFiles = import.meta.glob<VisualFixture>('./annotations/**/*.ts', {
-  eager: true,
-  import: 'default',
-});
-export const chartGroups = fixtureGroups('charts', chartFiles);
-export const annotationGroups = fixtureGroups('annotations', annotationFiles);
-
-export function paginate(cases: VisualCase[]): [string, VisualCase[]][] {
-  const pages: [string, VisualCase[]][] = [];
-  for (let i = 0; i < cases.length; i += SLOTS_PER_SHEET) {
-    const page = cases.slice(i, i + SLOTS_PER_SHEET);
-    pages.push([page[0].id, page]);
-  }
-  return pages;
-}
-
-export const sheets = [...chartGroups.values(), ...annotationGroups.values()].flatMap(paginate);
+export const fixtureFiles = import.meta.glob<VisualFixture>(
+  './{charts,annotations,annotation}/**/*.ts',
+  { eager: true, import: 'default' },
+);
+export const visualCases = collectCases(fixtureFiles);
