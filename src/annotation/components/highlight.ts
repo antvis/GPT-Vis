@@ -31,8 +31,15 @@ export const highlight: AnnotationComponent<'highlight'> & {
   g2: (annotations, context) => {
     const { chartType, mapping } = context;
     const selections = selectHighlights(mapping.data, annotations);
-    if (chartType !== 'line' && chartType !== 'area')
-      return (_annotations, drawContext) => drawG2(selections, drawContext);
+    if (chartType !== 'line' && chartType !== 'area') {
+      const draw = (
+        _annotations: typeof annotations,
+        drawContext: G2AnnotationContext<(typeof mapping.data)[number]>,
+      ) => drawG2(selections, drawContext);
+      return chartType === 'scatter'
+        ? [draw, ...createPointMarkers(selections.flatMap(computedObservations), 'reuse')]
+        : draw;
+    }
 
     const field = getSeriesField(context);
     const { series, points } =
@@ -46,6 +53,7 @@ export const highlight: AnnotationComponent<'highlight'> & {
       },
       ...createPointMarkers(
         points,
+        chartType === 'line' ? 'replace' : 'reuse',
         chartType === 'line' ? context.defaults.highlight.dimOpacity : undefined,
       ),
     ];
@@ -55,8 +63,15 @@ export const highlight: AnnotationComponent<'highlight'> & {
   summary: () => drawSummary,
 };
 
-// Computed targets retain observation identity; user selectors still match by field values.
-const computedHighlights = new WeakMap<object, 'observation' | 'series'>();
+/** A mixed selection tracks both scopes independently; an observation can belong to both. */
+type HighlightScope =
+  | 'observation'
+  | 'series'
+  | 'element'
+  | { observations: ReadonlySet<object>; series: ReadonlySet<object> };
+
+// Computed targets retain observation identity and explicitly declare their emphasis scope.
+const computedHighlights = new WeakMap<object, HighlightScope>();
 
 type HighlightConfig<T extends object> = Omit<
   Extract<Annotation, { type: 'highlight' }>,
@@ -67,8 +82,7 @@ type HighlightConfig<T extends object> = Omit<
 
 /** Create configurations for later merging and drawing; empty selections are a no-op. */
 function createHighlight<T extends object>(
-  options: Omit<HighlightConfig<T>, 'type'>,
-  scope: 'observation' | 'series' = 'observation',
+  options: Omit<HighlightConfig<T>, 'type'> & { scope: HighlightScope },
 ): HighlightConfig<T>[] {
   if (Array.isArray(options.data) && !options.data.length) return [];
   const annotation = {
@@ -77,7 +91,7 @@ function createHighlight<T extends object>(
     label: options.label,
     style: options.style,
   };
-  computedHighlights.set(annotation, scope);
+  computedHighlights.set(annotation, options.scope);
   return [annotation];
 }
 
@@ -272,10 +286,15 @@ function splitLineHighlights<T extends object>(selections: Selection<T>[], field
   for (const selection of selections) {
     const { annotation, targets } = selection;
     const scope = computedHighlights.get(annotation);
+    if (scope === 'element') continue;
     if (scope === 'series') {
       series.push(selection);
-    } else if (scope === 'observation' || !field) {
+    } else if (scope === 'observation' || (!scope && !field)) {
       points.push(selection);
+    } else if (typeof scope === 'object') {
+      const seriesTargets = targets.filter(({ rows }) => rows.some((row) => scope.series.has(row)));
+      if (seriesTargets.length) series.push(combineTargets(annotation, seriesTargets));
+      points.push(...computedObservations(selection));
     } else {
       const seriesTargets: SelectionTarget<T>[] = [];
       const pointTargets: SelectionTarget<T>[] = [];
@@ -290,19 +309,32 @@ function splitLineHighlights<T extends object>(selections: Selection<T>[], field
   return { series, points };
 }
 
-/** The area chart keeps native highlighting and only adds markers on partially selected series. */
+function computedObservations<T extends object>(selection: Selection<T>): Selection<T>[] {
+  const { annotation, targets } = selection;
+  const scope = computedHighlights.get(annotation);
+  if (scope === 'observation') return [selection];
+  if (typeof scope !== 'object') return [];
+  const observations = targets.filter(({ rows }) =>
+    rows.some((row) => scope.observations.has(row)),
+  );
+  return observations.length ? [combineTargets(annotation, observations)] : [];
+}
+
+/** Keep the partial-series fallback for public area highlights, not for computed annotations. */
 function selectAreaPoints<T extends object>(selections: Selection<T>[], data: T[], field?: string) {
   const key = (row: T) => (field ? row[field as keyof T] : undefined);
   const covered = new Set(selections.flatMap(({ rows }) => rows));
   const incomplete = new Set(data.filter((row) => !covered.has(row)).map(key));
-  return selections.map((selection) => ({
-    ...selection,
-    rows: selection.rows.filter((row) => incomplete.has(key(row))),
-  }));
+  return selections.flatMap((selection) =>
+    computedHighlights.has(selection.annotation)
+      ? computedObservations(selection)
+      : [{ ...selection, rows: selection.rows.filter((row) => incomplete.has(key(row))) }],
+  );
 }
 
 function createPointMarkers<T extends object>(
   selections: Selection<T>[],
+  nativePoint: 'reuse' | 'replace',
   defaultDimOpacity?: number,
 ) {
   const selected = new Map<T, Selection<T>[]>();
@@ -313,19 +345,31 @@ function createPointMarkers<T extends object>(
       else selected.set(row, [selection]);
     }
   }
-  return [...selected].flatMap(([row, matches]) => {
+  // Each observation gets one marker; markers with matching paint can share a native mark.
+  type Style = Selection<T>['annotation']['style'];
+  const batches = new Map<Style, Map<number | undefined, T[]>>();
+  for (const [row, matches] of selected) {
     const annotations = matches.map(({ annotation }) => annotation);
     const { style } = annotations.at(-1)!;
     const dimOpacity =
       defaultDimOpacity === undefined ? undefined : getDimOpacity(annotations, defaultDimOpacity);
-    return point.create(
-      {
-        data: row,
-        style: { fill: style?.fill, stroke: style?.stroke, lineWidth: style?.lineWidth },
-      },
-      { useSourceGeometry: true, fillOpacity: style?.fillOpacity, dimOpacity },
-    );
-  });
+    const byOpacity = batches.get(style) ?? new Map<number | undefined, T[]>();
+    const rows = byOpacity.get(dimOpacity);
+    if (rows) rows.push(row);
+    else byOpacity.set(dimOpacity, [row]);
+    batches.set(style, byOpacity);
+  }
+  return [...batches].flatMap(([style, byOpacity]) =>
+    [...byOpacity].flatMap(([dimOpacity, rows]) =>
+      point.create<T>(
+        {
+          data: rows,
+          style: { fill: style?.fill, stroke: style?.stroke, lineWidth: style?.lineWidth },
+        },
+        { useSourceGeometry: true, nativePoint, fillOpacity: style?.fillOpacity, dimOpacity },
+      ),
+    ),
+  );
 }
 
 function createHighlightLabels<T extends object>(

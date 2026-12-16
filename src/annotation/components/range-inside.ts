@@ -17,6 +17,7 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
         ...reference,
         ...selectRange(rows, field, getBounds, inside).flatMap((row) =>
           highlight.create({
+            scope: 'observation',
             data: [row],
             label: annotation.label ?? `Inside range: ${row[field]}`,
             style: annotation.style,
@@ -31,6 +32,7 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
       const bounds = range.validateNumericBounds(annotation.range);
       return selectRange(rows, field, () => bounds, inside).flatMap((row) =>
         highlight.create({
+          scope: 'element',
           data: [{ row, column }],
           label: annotation.label ?? `Inside range: ${row[field]}`,
           style: annotation.style,

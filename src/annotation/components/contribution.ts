@@ -14,7 +14,26 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
       if (chartType === 'heatmap' && !rows.length) return [];
       const share = contributionShare(mapping.data, rows, mapping.value ?? mapping.y);
       if (share === undefined) return [];
+      const { series } = mapping;
+      const selectors = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
+      // Only a series-only selector asks to emphasize the series rather than its observations.
+      const wholeSeries = new Set(
+        series
+          ? selectors.filter(
+              (target) => Object.keys(target).length === 1 && Object.hasOwn(target, series),
+            )
+          : [],
+      );
+      const observations = selectors.filter((target) => !wholeSeries.has(target));
       const highlights = highlight.create({
+        scope: !observations.length
+          ? 'series'
+          : observations.length === selectors.length
+            ? 'observation'
+            : {
+                observations: new Set(selectedRows(mapping, observations)),
+                series: new Set(selectedRows(mapping, [...wholeSeries])),
+              },
         data: rows,
         label: getLabel(annotation.label, share, rows.length),
         style: annotation.style,
@@ -33,6 +52,7 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
       const share = contributionShare(data, rows, annotation.data.field);
       if (share === undefined) return [];
       const highlights = highlight.create({
+        scope: 'element',
         data: rows.map((row) => ({ row, column: annotation.data.column })),
         label: getLabel(annotation.label, share, rows.length),
         style: annotation.style,

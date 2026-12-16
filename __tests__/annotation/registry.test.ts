@@ -35,7 +35,6 @@ describe('annotation preparation', () => {
       'highlight',
       'point',
       'point',
-      'point',
       'path',
       'point',
     ]);
@@ -45,7 +44,7 @@ describe('annotation preparation', () => {
     expect(groups.map(({ annotations }) => annotations.map(({ label }) => label))).toEqual([
       ['First', 'Second'],
       ['Top 1', 'Top 2', 'Lowest'],
-      [undefined, undefined, undefined],
+      [undefined, undefined],
       ['Reference'],
       ['Third'],
     ]);
@@ -55,8 +54,8 @@ describe('annotation preparation', () => {
     expect(highlights.map(({ style }) => style?.stroke)).toEqual(['#f00', '#f00', '#00f']);
     expect(highlights[0].data).toEqual([rows[1]]);
     const points = groups[2].annotations.filter((annotation) => annotation.type === 'point');
-    expect(points.map(({ data }) => data)).toEqual([rows[1], rows[2], rows[0]]);
-    expect(points.map(({ style }) => style?.stroke)).toEqual(['#f00', '#f00', '#00f']);
+    expect(points.map(({ data }) => data)).toEqual([[rows[1], rows[2]], [rows[0]]]);
+    expect(points.map(({ style }) => style?.stroke)).toEqual(['#f00', '#00f']);
     expect(groups[0].annotations[0]).toBe(annotations[0]);
     expect(prepared.map(({ annotation }) => annotation)).toContain(annotations[3]);
   });

@@ -14,6 +14,7 @@ export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
         mapping.series,
       ).flatMap((row) =>
         highlight.create({
+          scope: 'observation',
           data: [row],
           label: annotation.label ?? `Outlier: ${row[field]}`,
           style: annotation.style,
@@ -29,6 +30,7 @@ export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
         annotation.factor,
       ).flatMap((row) =>
         highlight.create({
+          scope: 'element',
           data: [{ row, column: annotation.data.column }],
           label: annotation.label ?? `Outlier: ${row[annotation.data.field]}`,
           style: annotation.style,

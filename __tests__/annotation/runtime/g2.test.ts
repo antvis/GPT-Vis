@@ -81,7 +81,7 @@ function setup(
     points: Point[][] = [],
     scale = { x: xScale, y: yScale },
     seriesIndices?: number[][],
-    geometryChannels: { y: number; y1: number }[] = [],
+    geometryChannels: { y?: number; y1?: number; color?: string }[] = [],
   ) => {
     const base = (chart.options() as Options).children[0];
     library['transform.annotationSource'](base.transform.at(-1))(
@@ -371,6 +371,27 @@ describe('G2 native annotation adapter', () => {
     expect(draw()[1].map(center)).toEqual([[20, 60]]);
     const sourcePoint = (chart.options() as Options).children[1];
     expect(sourcePoint.style.opacity(data[1])).toBe(1);
+  });
+
+  it('replaces only the selected line point when two series share an anchor', () => {
+    const data = [
+      { x: 2, y: 4, group: 'A' },
+      { x: 2, y: 4, group: 'B' },
+    ];
+    const { chart, draw } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', series: 'group', data },
+      annotations: [
+        { type: 'topN', n: 1, label: '', data: { group: 'A' }, style: { dimOpacity: 1 } },
+      ],
+    });
+    expect(draw()[0].map(center)).toEqual([[20, 60]]);
+    const sourcePoint = (chart.options() as Options).children[1];
+    expect(data.map((row) => sourcePoint.style.opacity(row))).toEqual([0, 1]);
   });
 
   it.each([
@@ -1237,7 +1258,19 @@ describe('G2 native annotation adapter', () => {
       labels.forEach((label) => expect(label.annotationBracket().paths).toHaveLength(1));
       expect(labels.map((label) => label.connectorStroke)).toEqual(['#125ea8', '#a85212']);
       const source = (chart.options() as Options).children[0];
-      expect(data.map((row) => source.style.opacity(row))).toEqual([1, 1, 1, 0.16]);
+      const markedOpacity = chartType === 'line' ? 0 : 1;
+      expect(data.map((row) => source.style.opacity(row))).toEqual([
+        markedOpacity,
+        markedOpacity,
+        markedOpacity,
+        0.16,
+      ]);
+      const markerRows = marks()
+        .filter((mark) => mark.encode?.size !== undefined)
+        .flatMap((mark) => mark.data);
+      expect(markerRows).toEqual(
+        chartType === 'bar' || chartType === 'column' ? [] : data.slice(0, 3),
+      );
       const before = labels[0].annotationBracket();
       expect(before.paths[0].at(0)).not.toEqual(before.paths[0].at(-1));
       resize();
@@ -1882,7 +1915,7 @@ describe('G2 native annotation adapter', () => {
         themeObject: appearance,
       });
       draw();
-      const [mean, connected, threshold, custom] = marks();
+      const [mean, connected, threshold, marker, custom] = marks();
       for (const reference of [mean, threshold]) {
         expect(reference.style).toMatchObject({
           stroke: appearance.theme.label!.fill,
@@ -1892,6 +1925,7 @@ describe('G2 native annotation adapter', () => {
       }
       expect(connected.style.stroke).toBe(appearance.theme.category10![0]);
       expect((chart.options() as Options).children[0].style.fill(data[1])).toBe('#f00');
+      expect(marker.data).toEqual([data[1]]);
       expect(custom.style.stroke).toBe('#f80');
     },
   );
@@ -2030,6 +2064,8 @@ describe('G2 native annotation adapter', () => {
     { chartType: 'line', type: 'event', pulse: undefined, eventData: { x: 4, group: 'Actual' } },
     { chartType: 'line', type: 'topN', pulse: undefined },
     { chartType: 'area', type: 'topN', pulse: undefined },
+    { chartType: 'scatter', type: 'topN', pulse: undefined },
+    { chartType: 'scatter', type: 'thresholdHighlight', pulse: undefined },
   ] as const)(
     'updates and cleans native point halos for $chartType $type (case %#)',
     (testCase) => {
@@ -2082,7 +2118,9 @@ describe('G2 native annotation adapter', () => {
           ? { type, data: { x: 4, y: 5 }, pulse, style: { size: 5 } }
           : type === 'event'
             ? { type, data: testCase.eventData, label: '', style: { stroke: '#123' } }
-            : { type, label: '', n: 1 };
+            : type === 'thresholdHighlight'
+              ? { type, label: '', threshold: 3, style: { fill: '#e59' } }
+              : { type, label: '', n: 1 };
       const cleanup = bindAnnotations({
         renderer: 'g2',
         chartType,
@@ -2091,7 +2129,7 @@ describe('G2 native annotation adapter', () => {
         mapping: { x: 'x', y: 'y', data },
         themeObject: theme,
       });
-      const markIndex = type === 'event' ? 1 : 0;
+      const markIndex = marks().findIndex((mark) => mark.encode?.size !== undefined);
       const mark = marks()[markIndex];
       if (chartType === 'line') expect(mark.style.fillOpacity).toBe(1);
       const points =
@@ -2113,9 +2151,7 @@ describe('G2 native annotation adapter', () => {
         points[markIndex][0],
         { size: 5 },
       );
-      expect(active.style.fill).toBe(
-        chartType === 'line' ? theme.theme.category10![0] : 'transparent',
-      );
+      const accent = type === 'thresholdHighlight' ? '#e59' : theme.theme.category10![0];
       const update = (chart.options() as Options).labelTransform[0].type();
       const context = {
         coordinate,
@@ -2132,15 +2168,15 @@ describe('G2 native annotation adapter', () => {
       expect(scene.createElement).toHaveBeenLastCalledWith(
         'circle',
         expect.objectContaining({
-          style: expect.objectContaining({ fill: 'none', stroke: theme.theme.category10![0] }),
+          style: expect.objectContaining({ fill: 'none', stroke: accent }),
         }),
       );
       expect(halo.animate).toHaveBeenCalledTimes(pulse === false ? 0 : 1);
       original.__removed__ = true;
       update([], context);
       expect(active.style).toMatchObject({
-        fill: theme.theme.category10![0],
-        stroke: theme.theme.view!.viewFill,
+        fill: accent,
+        stroke: type === 'thresholdHighlight' ? accent : theme.theme.view!.viewFill,
       });
       expect(halo.destroy).toHaveBeenCalledOnce();
       expect(parent.appendChild).toHaveBeenCalledTimes(2);
@@ -2153,6 +2189,121 @@ describe('G2 native annotation adapter', () => {
       expect(parent.appendChild).toHaveBeenCalledTimes(3);
     },
   );
+
+  it('batches scatter emphasis without losing native point positions or colors', () => {
+    const data = [
+      { x: 2, y: 2 },
+      { x: 6, y: 6 },
+    ];
+    const { chart, draw, marks, coordinate } = setup(data);
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'rangeInside', range: [0, 10], label: '' }],
+    });
+    const sourcePoints: Point[][] = [
+      [
+        [19, 76],
+        [29, 86],
+      ],
+      [
+        [56, 37],
+        [66, 47],
+      ],
+    ];
+    const colors = ['#c21', '#15a'];
+    const geometry = draw(
+      data,
+      sourcePoints,
+      undefined,
+      undefined,
+      colors.map((color) => ({ color })),
+    );
+    const markers = marks().filter((mark) => mark.encode?.size !== undefined);
+    expect(markers).toHaveLength(1);
+    const [mark] = markers;
+    const points = geometry[marks().indexOf(mark)];
+    expect(points.map(center)).toEqual(sourcePoints.map(center));
+    for (const [index, positions] of points.entries()) {
+      const style: Record<string, unknown> = {};
+      const element = {
+        style,
+        setAttribute: (key: string, value: unknown) => {
+          style[key] = value;
+        },
+      };
+      const scene = { createElement: () => element };
+      mark.type.props.shape.circle(mark.style, { document: scene, coordinate })(positions, {
+        index,
+        size: 5,
+      });
+      expect(style.annotationPoint).toMatchObject({
+        anchor: center(sourcePoints[index]),
+        baseColor: colors[index],
+      });
+    }
+  });
+
+  it.each([
+    { type: 'centroid', pulse: undefined },
+    { type: 'centroid', pulse: false },
+    { type: 'crossing', pulse: undefined },
+    { type: 'crossing', pulse: false },
+  ] as const)('keeps a halo for $type with pulse=$pulse', ({ type, pulse }) => {
+    const data = [
+      { x: 2, y: 2 },
+      { x: 6, y: 6 },
+    ];
+    const { chart, library, draw, marks, coordinate } = setup(data);
+    const chartType = type === 'centroid' ? 'scatter' : 'line';
+    if (chartType === 'line') chart.options({ type: 'line', data, encode: { x: 'x', y: 'y' } });
+    const ring = { animate: vi.fn(() => null), destroy: vi.fn() };
+    const attributes: Record<string, unknown> = {};
+    const element = {
+      style: attributes,
+      __data__: { points: [] },
+      parentNode: { appendChild: vi.fn() },
+      setAttribute: (key: string, value: unknown) => {
+        attributes[key] = value;
+      },
+      getAttribute: (key: string) => attributes[key],
+    };
+    const scene = {
+      querySelectorAll: () => [element],
+      createElement: vi.fn((_tag: string, options: { className?: string }) =>
+        options.className === 'annotation-pulse' ? ring : element,
+      ),
+    };
+    vi.spyOn(chart, 'getContext').mockReturnValue({
+      library,
+      canvas: { document: scene },
+    } as unknown as G2Context);
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType,
+      chart,
+      annotations: [
+        type === 'centroid' ? { type, pulse, label: '' } : { type, threshold: 4, pulse, label: '' },
+      ],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    const shape = type === 'centroid' ? 'plus' : 'triangle';
+    const index = marks().findIndex((mark) => mark.type.props.defaultShape === shape);
+    const mark = marks()[index];
+    mark.type.props.shape[shape](mark.style, { document: scene, coordinate })(draw()[index][0], {
+      size: 7,
+    });
+    const update = (chart.options() as Options).labelTransform[0].type();
+    update([], { coordinate, canvas: { document: scene }, layout: { width: 100, height: 100 } });
+    expect(element.parentNode.appendChild).toHaveBeenCalledExactlyOnceWith(ring);
+    expect(ring.animate).toHaveBeenCalledTimes(pulse === false ? 0 : 1);
+    cleanup();
+    expect(ring.destroy).toHaveBeenCalledOnce();
+  });
 
   it('keeps halos isolated across separated point batches and clears them on removal', () => {
     const { chart, library, draw, marks, coordinate } = setup();
