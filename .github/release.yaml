@@ -1,5 +1,4 @@
-# for .github/workflows/release-label.yml
-# These labels can be used in conjunction GitHub's [automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
+# GitHub's generated release notes use these PR labels to group or exclude changes.
 
 changelog:
   exclude:
