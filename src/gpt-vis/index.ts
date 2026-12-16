@@ -1,4 +1,4 @@
-import { isVisSyntax, parse } from '../syntax/parser';
+import { isVisSyntax, parseForRender } from '../syntax/parser';
 import type { VisualizationOptions } from '../types';
 import { resolveContainer } from '../util/container';
 import { createVisWrapper, type WrapperInstance } from '../vis-wrapper';
@@ -253,7 +253,7 @@ export class GPTVis {
       chartConfig = config;
     } else {
       // Otherwise, parse the config object or syntax string
-      chartConfig = typeof config === 'string' ? parse(config) : config;
+      chartConfig = typeof config === 'string' ? parseForRender(config) : config;
       type = chartConfig.type as string;
     }
 

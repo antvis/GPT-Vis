@@ -247,6 +247,53 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     await browser?.close();
   });
 
+  it('renders scatter Syntax as streamed coordinates arrive without relaxing JSON validation', async () => {
+    const page = await context!.newPage();
+    try {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setContent('<div id="chart" style="width:480px;height:320px"></div>');
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const host = window as unknown as { renderedLabels: Set<string> };
+        host.renderedLabels = new Set();
+        const { fillText } = CanvasRenderingContext2D.prototype;
+        CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
+          if (this.canvas.closest('#chart')) host.renderedLabels.add(text);
+          return fillText.call(this, text, x, y, maxWidth);
+        };
+      });
+      const render = (config: string | Record<string, unknown>) =>
+        page.evaluate((input) => {
+          const host = window as unknown as {
+            GPTVis: { GPTVis: typeof GPTVisConstructor };
+            streamChart?: GPTVisConstructor;
+          };
+          host.streamChart ??= new host.GPTVis.GPTVis({ container: '#chart' });
+          host.streamChart.render(input);
+        }, config);
+      const partial = 'vis scatter\nlabel true\ndata\n  - x 1';
+      const second = `${partial}\n    y 2\n    label First observation\n  - x 3`;
+      const hasLabel = (label: string) =>
+        page.waitForFunction(
+          (text) => (window as unknown as { renderedLabels: Set<string> }).renderedLabels.has(text),
+          label,
+          { timeout: 5_000 },
+        );
+      await render(partial);
+      await nextPaint(page);
+      await render(second);
+      await hasLabel('First observation');
+      await render(`${second}\n    y -4\n    label Second observation`);
+      await hasLabel('Second observation');
+      await assert.rejects(render({ type: 'scatter', data: [{ x: 1 }] }), /axis y needs/);
+      await assert.rejects(render(`${partial}\n    y false`), /axis y needs/);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  }, 15_000);
+
   it('shows a bullet row beyond the measure and keeps its tooltip open after a tap', async () => {
     const touch = await browser!.newContext({
       ...browserOptions,
