@@ -1,0 +1,50 @@
+site/app/examples/[chart]/PageContent.tsx
+  s_4de510cb5361fb::t_bbc90590c91cd4 19,135-136,138-139
+  s_4de510cb5361fb::t_95929f4989fc2d 137
+site/scripts/check-examples.mjs
+  s_4de510cb5361fb::t_21f7a95548d8dc 24-30,51-53,63,65-67,72-75,77-79,81-83,85,88-99,101-108,141,147-151
+  s_4de510cb5361fb::t_dc1e3fea8ecb72 64,68-70,80,86
+site/app/examples/examplesData/histogram.ts
+  s_4de510cb5361fb::t_45cb1bf7fe060d 1,40-45,117,125,133,140-142,195,221,250
+site/app/examples/annotations/[annotation]/PageContent.tsx
+  s_4de510cb5361fb::t_95929f4989fc2d 29,153
+  s_4de510cb5361fb::t_121311eb2e39f8 21,123-127,152,154,219
+site/app/examples/examplesData/annotations.ts
+  s_4de510cb5361fb::t_121311eb2e39f8 2,12-14,125,195,238,340,361-366,398,408,440,447,484,511-524
+  s_4de510cb5361fb::t_f49969deb97bd5 525-526
+site/app/examples/sdk-availability.ts
+  s_4de510cb5361fb::t_bbc90590c91cd4 6,11-20,22,24-35
+  s_4de510cb5361fb::t_dc1e3fea8ecb72 4,7-10
+site/app/examples/examplesData/heatmap.ts
+  s_4de510cb5361fb::t_45cb1bf7fe060d 1-2,24,150
+site/app/examples/examplesData/scatter-chart.ts
+  s_4de510cb5361fb::t_45cb1bf7fe060d 75,720
+  s_4de510cb5361fb::t_84bdba126c4aef 1
+site/scripts/check-i18n.mjs
+  s_4de510cb5361fb::t_3e7f38bab96733 10-22
+  s_4de510cb5361fb::t_95929f4989fc2d 95,98
+site/app/examples/examplesData/annotationGuides.ts
+  s_4de510cb5361fb::t_121311eb2e39f8 2,507,637
+site/messages/zh.json
+  s_4de510cb5361fb::t_45cb1bf7fe060d 824
+site/app/examples/examplesData/line-chart.ts
+  s_4de510cb5361fb::t_45cb1bf7fe060d 257-277
+site/app/components/ChartExample.tsx
+  s_4de510cb5361fb::t_bbc90590c91cd4 7,22,25,70-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3a645d0d53005f1b41c71430cb3d1f82d0cd1247",
+  "prompts": {},
+  "sessions": {
+    "s_4de510cb5361fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278eb-4a21-71b1-9b0b-473b75744570",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  }
+}
