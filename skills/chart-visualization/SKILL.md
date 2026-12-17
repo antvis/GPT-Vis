@@ -77,6 +77,8 @@ type CommonConfig = {
 
 `render()` 接收 JSON 配置对象、以 `vis <type>` 开头的 Syntax 字符串，或 Summary 的 T8 文本。同类型重复渲染复用图表实例，切换类型时销毁旧图表。页面或组件卸载时调用 `destroy()`。
 
+`bar`、`column`（含分组和堆叠）和 `waterfall` 会自动隐藏重叠的数值标签，优先保留最大值和最小值。不要用 `label: true` 承诺显示全部数值，也不要为避让删减数据。需要逐项核对时，可放大图表、通过 Tooltip 查看原值或使用 `table`。
+
 ### 可复用主题与单图样式
 
 `BuiltinThemeName` 支持以下内置名称，可用于构造参数、图表 JSON 和 Syntax 中的 `theme`。根据用户指定的风格、报告用途和页面底色选择；没有风格要求时使用 `default`。
