@@ -1,4 +1,4 @@
-import { isVisSyntax, parseForRender } from '../syntax/parser';
+import { isVisSyntax, parse } from '../syntax/parser';
 import type { VisualizationOptions } from '../types';
 import { resolveContainer } from '../util/container';
 import { createVisWrapper, type WrapperInstance } from '../vis-wrapper';
@@ -245,27 +245,14 @@ export class GPTVis {
    * ```
    */
   render(config: string | Record<string, unknown>): void {
-    let type = '';
-    let chartConfig: any;
-    // If config is a string, parse it as syntax
-    if (!isVisSyntax(config) && typeof config === 'string') {
-      // Parse the syntax string by `Summary` component directly
-      type = 'summary';
-      chartConfig = config;
-    } else {
-      // Otherwise, parse the config object or syntax string
-      chartConfig = typeof config === 'string' ? parseForRender(config) : config;
-      type = chartConfig.type as string;
-    }
+    const syntax = typeof config === 'string' && isVisSyntax(config) ? config : undefined;
+    const chartConfig = syntax ? parse(syntax) : config;
+    const type = typeof chartConfig === 'string' ? 'summary' : (chartConfig.type as string);
 
     if (!type) {
       throw new Error(
         'Chart type is required. Please provide a "type" field in the config object or use syntax string starting with "vis [type]".',
       );
-    }
-
-    if (!type) {
-      throw new Error('Chart type is required');
     }
 
     const chartFactory = GPTVis.chartRegistry[type];
@@ -291,9 +278,7 @@ export class GPTVis {
     }
 
     // Reuse existing chart instance if the chart type hasn't changed
-    if (this.currentChart && this.currentChartType === type) {
-      (this.currentChart as any).render(chartConfig);
-    } else {
+    if (!this.currentChart || this.currentChartType !== type) {
       // Destroy previous chart if type changed
       if (this.currentChart) {
         this.currentChart.destroy();
@@ -308,8 +293,9 @@ export class GPTVis {
       // Create new chart instance and render
       this.currentChart = chartFactory(chartOptions);
       this.currentChartType = type;
-      (this.currentChart as any).render(chartConfig);
     }
+    // Preserve the original Syntax for renderers that need to distinguish partial input.
+    (this.currentChart as any).render(chartConfig, syntax);
 
     // Set chart reference in wrapper if wrapper is enabled
     if (this.wrapperInstance) {

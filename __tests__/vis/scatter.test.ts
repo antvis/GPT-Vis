@@ -60,6 +60,18 @@ describe('parse - scatter chart', () => {
     chart.destroy();
   });
 
+  it('does not defer a quoted category, a terminated value, or a JSON point after Syntax', () => {
+    const chart = new GPTVis({ container: createContainer() });
+    const start = 'vis scatter\ndata\n  - x 1\n    y 2\n  - x 3\n    y ';
+    chart.render(`${start}-`);
+    expect(() => chart.render(`${start}"-"`)).toThrow('axis y mixes');
+    expect(() => chart.render(`${start}-\n`)).toThrow('axis y mixes');
+    expect(() => chart.render(parse(`${start}-`))).toThrow('axis y mixes');
+    chart.render('vis scatter\ndata\n  - x 1\n    y "-"');
+    expect(chartOptions.at(-1).data).toEqual([{ x: 1, y: '-' }]);
+    chart.destroy();
+  });
+
   it('should parse basic scatter chart', () => {
     const result = parse(`
 vis scatter

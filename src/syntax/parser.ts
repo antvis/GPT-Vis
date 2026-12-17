@@ -127,7 +127,7 @@ function parseValue(value: string): unknown {
  * Supports Unicode characters (Chinese, Japanese, Korean, etc.) in key names
  * Also supports special characters like parentheses, percent signs in key names
  */
-function parseKeyValue(raw: string): { key: string; value: string } | null {
+export function parseKeyValue(raw: string): { key: string; value: string } | null {
   const text = raw.trim();
   if (!text) return null;
   const match = text.match(/^([^:\s=]+)\s*[:=]\s*(.*)$/);
@@ -555,36 +555,6 @@ export function parse(syntax: string): ParsedConfig {
   }
 
   return result;
-}
-
-/** Rendering sees Syntax fragments while a response is still being streamed. */
-export function parseForRender(syntax: string): ParsedConfig {
-  const config = parse(syntax);
-  if (config.type !== 'scatter' || !Array.isArray(config.data) || !config.data.length)
-    return config;
-
-  const rows = config.data;
-  const last = rows.at(-1);
-  const end = syntax.trimEnd();
-  const line = end.slice(end.lastIndexOf('\n') + 1).trim();
-  const item = isArrayItemLine(line) ? parseArrayItemLine(line) : line;
-  const token = parseKeyValue(item);
-  const pending = () => {
-    if (!last || typeof last !== 'object') {
-      // A bare field name on a new list item parses as a scalar until its value arrives.
-      return isArrayItemLine(line) && token?.value === '' && token.key === last;
-    }
-    if (!Object.hasOwn(last, 'x') || !Object.hasOwn(last, 'y')) return true;
-    if (token?.key !== 'x' && token?.key !== 'y') return false;
-    const { key, value } = token;
-    if (!value) return true;
-    if (syntax.slice(end.length).includes('\n')) return false;
-    if (/^["']/.test(value) && !isQuotedString(value)) return true;
-    const numeric = key === 'x' || rows.slice(0, -1).some((row) => typeof row?.y === 'number');
-    return numeric && /^(?:[+-]?\.?|[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?)$/.test(value);
-  };
-  if (pending()) rows.pop();
-  return config;
 }
 
 /**

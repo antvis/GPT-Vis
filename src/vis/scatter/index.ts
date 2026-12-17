@@ -1,6 +1,7 @@
 import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
+import { parseKeyValue } from '../../syntax/parser';
 import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
@@ -118,9 +119,9 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
   /**
    * Render the scatter chart with the given configuration.
    */
-  const render = <T extends ScatterDatum>(config: ScatterConfig<T>): void => {
+  const render = <T extends ScatterDatum>(config: ScatterConfig<T>, syntax?: string): void => {
     const {
-      data = [],
+      data: rows = [],
       theme = chartTheme,
       title,
       subtitle,
@@ -131,6 +132,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       style: localStyle = {},
     } = config;
 
+    const data = syntax && hasPendingPoint(rows, syntax) ? rows.slice(0, -1) : rows;
     const category = hasScatterCategories(data);
     const annotations = resolveScatterAnnotations<AnnotationRow>(requestedAnnotations, category);
 
@@ -279,6 +281,27 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     destroy,
   };
 };
+
+/** Defer only the last observation while its coordinates are still arriving. */
+function hasPendingPoint(rows: ScatterDatum[], syntax: string) {
+  const last = rows.at(-1);
+  if (last === undefined) return false;
+  const end = syntax.trimEnd();
+  const line = end.slice(end.lastIndexOf('\n') + 1).trim();
+  // A bare field name such as `- x` is parsed as a scalar until its value arrives.
+  if (typeof last !== 'object') return line.startsWith('-') && line.slice(1).trim() === last;
+  if (!Object.hasOwn(last, 'x') || !Object.hasOwn(last, 'y')) return true;
+
+  const token = parseKeyValue(line);
+  if (token?.key !== 'x' && token?.key !== 'y') return false;
+  const { key, value } = token;
+  if (!value) return true;
+  // Completed numbers and quoted strings have already been decoded by parse().
+  if (last[key] !== value || syntax.slice(end.length).includes('\n')) return false;
+  if (/^["']/.test(value)) return true;
+  const numeric = key === 'x' || typeof rows[0].y === 'number';
+  return numeric && /^(?:[+-]?\.?|[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?)$/.test(value);
+}
 
 /** X is numeric. Infer Y without coercing category strings such as "001". */
 function hasScatterCategories(data: ScatterDatum[]) {
