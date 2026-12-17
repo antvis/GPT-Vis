@@ -47,12 +47,12 @@ chart.destroy();
 
 构造参数 `options`：
 
-| 字段               | 类型                    | 默认值 / 用途                                               |
-| ------------------ | ----------------------- | ----------------------------------------------------------- |
-| `container`        | `string \| HTMLElement` | 必填，CSS 选择器或 DOM 元素                                 |
-| `width` / `height` | `number`                | 可选，像素尺寸；确保容器有可计算的宽高                      |
-| `theme`            | `VisualizationTheme`    | `'default'`，内置名称或完整 ThemeSpec 对象                  |
-| `wrapper`          | `boolean`               | `false`，开启外层工具栏与标签页等 UI                        |
+| 字段               | 类型                    | 默认值 / 用途                                                            |
+| ------------------ | ----------------------- | ------------------------------------------------------------------------ |
+| `container`        | `string \| HTMLElement` | 必填，CSS 选择器或 DOM 元素                                              |
+| `width` / `height` | `number`                | 可选，像素尺寸；确保容器有可计算的宽高                                   |
+| `theme`            | `VisualizationTheme`    | `'default'`，内置名称或完整 ThemeSpec 对象                               |
+| `wrapper`          | `boolean`               | `false`，开启外层工具栏与标签页等 UI                                     |
 | `locale`           | `string`                | 默认 `'en-US'`，控制数值单位、wrapper 和本地化文案；中文页面传 `'zh-CN'` |
 
 除 Summary 外，配置都包含 `type`，并支持以下通用字段；各参考只列出图表数据和特有参数：
