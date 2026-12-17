@@ -1,0 +1,72 @@
+.filterHint {
+  margin: 0;
+  color: var(--demo-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.detailTable {
+  min-width: 740px;
+}
+
+.detailTable th,
+.detailTable td {
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+
+.detailTable .positioningCell {
+  text-align: start;
+}
+
+.disclosureBody {
+  display: grid;
+  gap: 10px;
+  padding-top: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.disclosureBody p,
+.disclosureBody ul {
+  margin: 0;
+}
+
+.sourceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-left: 18px;
+}
+
+.sourceLinks a {
+  color: var(--demo-accent);
+  text-underline-offset: 3px;
+}
+
+.auditTable {
+  min-width: 760px;
+}
+
+.auditTable th,
+.auditTable td {
+  padding: 7px 8px;
+  vertical-align: top;
+}
+
+.auditTable th,
+.auditCountCell {
+  white-space: nowrap;
+}
+
+.auditTable .positioningCell,
+.auditTable .auditTagsCell {
+  text-align: start;
+}
+
+.auditTable .auditTagsCell {
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-word;
+}
