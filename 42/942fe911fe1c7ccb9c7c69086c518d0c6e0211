@@ -10,6 +10,7 @@ site/content/docs/zh/charts.mdx
   s_11b6e4d7b88e4b::t_2af676daf73bf6 46
 site/content/docs/annotations.mdx
   s_11b6e4d7b88e4b::t_e7f11c998952f9 1,70-71,108-109,213,215-217
+  s_11b6e4d7b88e4b::t_771a7ae8fdd838 87
 __tests__/vis/scatter.test.ts
   s_11b6e4d7b88e4b::t_32b835a4dce672 11
   s_11b6e4d7b88e4b::t_8985ae83e06558 4,7,10,16-40
@@ -32,6 +33,7 @@ src/vis/bar/index.ts
 site/content/docs/zh/annotations.mdx
   s_11b6e4d7b88e4b::t_18f5474fef1809 1,68-69,106-107
   s_11b6e4d7b88e4b::t_4c815731288cf1 211,213-215
+  s_11b6e4d7b88e4b::t_771a7ae8fdd838 85
 __tests__/syntax/parser.test.ts
   s_11b6e4d7b88e4b::t_32b835a4dce672 2
 src/annotation/components/side-columns.ts
@@ -89,6 +91,7 @@ src/vis/column/index.ts
     }
   },
   "trace_turns": {
+    "t_0d941ecff64eb2": 49,
     "t_1615ca2140186d": 48,
     "t_18f5474fef1809": 48,
     "t_1c3a5e09abb573": 48,
@@ -99,10 +102,12 @@ src/vis/column/index.ts
     "t_3a9185b146344b": 48,
     "t_4c815731288cf1": 48,
     "t_5b1c361b1a3d18": 48,
+    "t_771a7ae8fdd838": 49,
     "t_7b6223e59c114e": 48,
     "t_7fd6ac315e094d": 48,
     "t_8985ae83e06558": 48,
     "t_a3b4928f6cc611": 48,
+    "t_c00458097f8ddc": 49,
     "t_de2dca9e62c7f1": 48,
     "t_df8bd9b182a1a3": 48,
     "t_e12a79282cd5cf": 48,
