@@ -1,5 +1,5 @@
 import { Chart } from '@antv/g2';
-import { bindAnnotations, getCategoryDetails, getDumbbellPairs } from '../../annotation';
+import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -16,8 +16,6 @@ import {
   getLabels,
   getPointHighlightState,
 } from '../../util';
-import { getCartesianSize } from '../../util/component/axis';
-import { getScatterTieOffsets, hasScatterCategories } from './category';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
@@ -34,8 +32,7 @@ export type ScatterDataItem<Y extends number | string = number> = {
 
 /** Accept business fields without requiring caller interfaces to have an index signature. */
 type WithFields<T> = T | (T & Record<string, unknown>);
-type CategoricalRow = ScatterDataItem<string>;
-type ScatterDatum = ScatterDataItem | CategoricalRow;
+type ScatterDatum = ScatterDataItem | ScatterDataItem<string>;
 type AnnotationRow = ScatterDataItem<number | string> & Record<string, unknown>;
 
 const categoryOnly = ['sideColumns', 'dumbbell'] as const;
@@ -54,23 +51,22 @@ const numericYOnly = [
   'contribution',
 ] as const;
 const statistics = ['mean', 'median', 'quantile'] as const;
-type CategoryOnly = (typeof categoryOnly)[number];
-type NumericYOnly = (typeof numericYOnly)[number];
 type Statistic = (typeof statistics)[number];
 type CategoryAnnotations<A> =
-  | Exclude<A, { type: NumericYOnly | Statistic | 'target' }>
+  | Exclude<A, { type: (typeof numericYOnly)[number] | Statistic | 'target' }>
   | (Extract<A, { type: Statistic }> & { axis?: 'x' })
   | (Extract<A, { type: 'target' }> & { axis?: 'x'; target: number });
-type ScatterAnnotation<T extends ScatterDatum> = T extends CategoricalRow
-  ? CategoryAnnotations<RendererAnnotation<T, 'g2', 'scatter'>>
-  : Exclude<RendererAnnotation<T, 'g2', 'scatter'>, { type: CategoryOnly }>;
+type ScatterAnnotation<T extends ScatterDatum> =
+  T extends ScatterDataItem<string>
+    ? CategoryAnnotations<RendererAnnotation<T, 'g2', 'scatter'>>
+    : Exclude<RendererAnnotation<T, 'g2', 'scatter'>, { type: (typeof categoryOnly)[number] }>;
 
 /**
  * ScatterConfig defines the configuration for rendering the scatter chart.
  */
 export interface ScatterConfig<T extends ScatterDatum = WithFields<ScatterDataItem>> {
   type?: 'scatter';
-  data: T[];
+  data: WithFields<T>[];
   annotations?: ScatterAnnotation<T>[];
   title?: string;
   subtitle?: string;
@@ -81,14 +77,11 @@ export interface ScatterConfig<T extends ScatterDatum = WithFields<ScatterDataIt
   label?: DataLabelConfig;
 }
 
-/** Internal registry input; the default ScatterConfig keeps its published numeric rows. */
-export type ScatterInput = ScatterConfig | ScatterConfig<WithFields<CategoricalRow>>;
-
 /**
  * ScatterInstance represents a scatter chart instance with render and destroy methods.
  */
 export interface ScatterInstance {
-  render<T extends ScatterDatum>(config: ScatterConfig<T>): void;
+  render: <T extends ScatterDatum>(config: ScatterConfig<T>) => void;
   destroy: () => void;
 }
 
@@ -125,7 +118,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
   /**
    * Render the scatter chart with the given configuration.
    */
-  const render: ScatterInstance['render'] = (config) => {
+  const render = <T extends ScatterDatum>(config: ScatterConfig<T>): void => {
     const {
       data = [],
       theme = chartTheme,
@@ -147,11 +140,10 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       chart.destroy();
     }
 
-    const rows = data;
     const hasGroupField = category
-      ? rows.some(({ group }) => group !== undefined)
+      ? data.some(({ group }) => group !== undefined)
       : data[0]?.group !== undefined;
-    const hasSizeField = rows.some(({ size }) => size !== undefined);
+    const hasSizeField = data.some(({ size }) => size !== undefined);
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const { size: pointSize = CHART_STYLE_DEFAULTS.scatterPointSize, ...pointOverrides } =
@@ -174,78 +166,57 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     });
 
     const hidePoints = pointSize === 0;
-    const size = hasSizeField && !hidePoints ? resolvePointSize(rows, pointSize) : undefined;
-    const axisOptions = { container, chartWidth: width, chartHeight: height };
-    const details = getCategoryDetails<AnnotationRow>(
-      category ? rows : [],
-      annotations,
-      {
-        ...axisOptions,
-        transposed: false,
-        categoryOnY: true,
-      },
-      rendererTheme,
-    );
-    const offsets = getScatterTieOffsets(
-      category && annotations?.some(({ type }) => type === 'dumbbell')
-        ? getDumbbellPairs<ScatterDatum>(rows, 'y', 'group')
-        : [],
-    );
-    const pairSide = (row: ScatterDatum) => offsets.get(row) ?? 0;
-    const categories = category ? rows.map((row) => row.y) : [];
-    const categoryCount = offsets.size ? new Set(categories).size : 0;
+    const size = hasSizeField && !hidePoints ? resolvePointSize(data, pointSize) : undefined;
     const encode = {
       x: 'x',
       y: 'y',
       ...(hasGroupField ? { color: 'group' } : {}),
       size: size ?? pointSize,
-      ...(offsets.size
-        ? {
-            dy: (row: ScatterDatum) => {
-              const { height } = getCartesianSize(axisOptions);
-              return pairSide(row) * Math.min(0.26 / categoryCount, 9 / height);
-            },
-          }
-        : {}),
     };
     const scale = {
-      y: category ? { type: 'band', range: [0, 1] } : { type: 'linear', nice: true },
-      x: { type: 'linear', nice: true },
+      y: category ? { type: 'band', range: [0, 1] } : { nice: true },
+      x: { nice: true },
       ...(hasGroupField ? { color: { range: colors } } : {}),
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
     const legend = getColorLegend(hasGroupField);
 
-    const point = {
+    const chartOptions: any = {
       animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
       type: 'point',
-      data: rows,
+      data,
+      title: title ? { title, subtitle } : '',
       encode,
-      ...(label
-        ? {
-            labels: getLabels(rendererTheme, {
-              type: 'scatter',
-              label,
-              buildText: (formatValue) => (row: ScatterDatum) => {
-                const value = row.label ?? (category ? row.x : row.y);
-                return typeof value === 'number' && Number.isFinite(value)
-                  ? formatValue(value)
-                  : typeof value === 'string'
-                    ? value
-                    : '';
-              },
-              style: {
-                position: (row: ScatterDatum) => (pairSide(row) > 0 ? 'bottom' : 'top'),
-                textAlign: 'center',
-                textBaseline: (row: ScatterDatum) => (pairSide(row) > 0 ? 'top' : 'bottom'),
-                style: {
-                  transform: (row: ScatterDatum) =>
-                    `translate(0px, ${pairSide(row) > 0 ? 3 : -3}px)`,
-                },
-              },
-            }),
-          }
-        : {}),
+      legend: legend && scale.size ? { ...legend, size: false } : legend,
+      scale,
+      axis: getAxis(
+        {
+          container,
+          chartWidth: width,
+          chartHeight: height,
+          axisXTitle,
+          axisYTitle,
+          chart: {
+            type: 'scatter',
+            categories: category ? data.map(({ y }) => String(y)) : undefined,
+          },
+        },
+        rendererTheme,
+      ).axis,
+      labels: getLabels(rendererTheme, {
+        type: 'scatter',
+        label,
+        buildText: (format) => (row: ScatterDatum) => {
+          const value = row.label ?? (category ? row.x : row.y);
+          return typeof value === 'string' ? value : format(value);
+        },
+        style: {
+          position: 'top',
+          textAlign: 'center',
+          textBaseline: 'bottom',
+          style: { transform: 'translate(0px, -3px)' },
+        },
+      }),
       style: {
         ...pointMark,
         ...(!hasGroupField ? { fill: colors[0] } : {}),
@@ -263,31 +234,12 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
                 name: d.group ?? axisXTitle ?? 'x',
                 value: d.x,
               }),
-              ...details.tooltipItems,
             ]
           : [
               { channel: 'x', name: axisXTitle ?? 'x' },
               { channel: 'y', name: axisYTitle ?? 'y' },
             ],
       },
-    };
-    const marks = details.marks;
-    const chartOptions: any = {
-      ...(marks.length ? { type: 'view', children: [point, ...marks] } : point),
-      ...details.view,
-      title: title ? { title, subtitle } : '',
-      legend: legend && scale.size ? { ...legend, size: false } : legend,
-      scale,
-      axis: getAxis(
-        {
-          ...axisOptions,
-          yValues: categories,
-          axisXTitle,
-          axisYTitle,
-          chart: { type: 'scatter', categoryOnY: category },
-        },
-        rendererTheme,
-      ).axis,
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
@@ -297,24 +249,13 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     };
 
     chart.options(chartOptions);
-    details.bind?.(chart);
-    const annotationOptions = {
-      renderer: 'g2' as const,
-      chartType: 'scatter' as const,
-      chart,
-      themeObject: appearance,
-    };
-    const series = hasGroupField ? 'group' : undefined;
     cleanupAnnotations = bindAnnotations<AnnotationRow>({
-      ...annotationOptions,
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
       annotations,
-      onVisibleData: details.onVisibleData,
-      mapping: {
-        x: 'x',
-        y: 'y',
-        series,
-        data: rows,
-      },
+      mapping: { x: 'x', y: 'y', series: hasGroupField ? 'group' : undefined, data },
+      themeObject: appearance,
     });
     chart.render();
     hasRendered = true;
@@ -338,6 +279,24 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     destroy,
   };
 };
+
+/** X is numeric. Infer Y without coercing category strings such as "001". */
+function hasScatterCategories(data: ScatterDatum[]) {
+  const category = typeof data[0]?.y === 'string';
+  for (const [index, row] of data.entries()) {
+    if (!Number.isFinite(row?.x))
+      throw new Error(
+        `Invalid scatter data: row ${index + 1}, axis x needs a finite number; put categories on y.`,
+      );
+    if (typeof row.y !== 'string' && !Number.isFinite(row.y))
+      throw new Error(
+        `Invalid scatter data: row ${index + 1}, axis y needs a finite number or a string.`,
+      );
+    if ((typeof row.y === 'string') !== category)
+      throw new Error(`Invalid scatter data: row ${index + 1}, axis y mixes numbers and strings.`);
+  }
+  return category;
+}
 
 function resolveScatterAnnotations<T extends object>(
   annotations: RendererAnnotation<T, 'g2', 'scatter'>[] | undefined,

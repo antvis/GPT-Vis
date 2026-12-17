@@ -1,4 +1,4 @@
-GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -65,6 +65,8 @@ const annotations: Annotation<Row>[] = [
 | `group`              | 选择完整命名系列。                             | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | 所选值求和后除以全部输入值的总和。             | `{"type":"contribution","data":{"time":3}}`    |
 | `pareto`             | 显示累计份额和首个达标排名。                   | [柱图帕累托配置](#pareto)                      |
+| `dumbbell`           | 连接同一类目中两个不同分组的观测。             | `{"type":"dumbbell"}`                          |
+| `sideColumns`        | 按类目对齐额外字段。                           | [类目附列](/zh/docs/charts#bullet-charts)       |
 | `mean`               | 自动计算均值并绘制虚线参考。                   | `{"type":"mean"}`                              |
 | `median`             | 自动计算中位数并绘制虚线参考。                 | `{"type":"median"}`                            |
 | `quantile`           | 使用 R-7 插值计算分位数。                      | `{"type":"quantile","p":0.9}`                  |
@@ -80,7 +82,7 @@ const annotations: Annotation<Row>[] = [
 
 <h2 id="chart-support">图表支持矩阵</h2>
 
-✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。[直方图](/zh/docs/charts#continuous-histograms)支持 `thresholdX` 和 `path`；其他未列出的图表类型当前尚未接入标注。
+✓ 包含有条件的支持。散点图仅当 Y 轴为类目轴时支持 `dumbbell` 和 `sideColumns`。子弹图仅支持 `sideColumns`。[直方图](/zh/docs/charts#continuous-histograms)支持 `thresholdX` 和 `path`。
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -101,6 +103,8 @@ const annotations: Annotation<Row>[] = [
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
 | `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
+| `dumbbell`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `sideColumns`        |  —   |  —   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -204,9 +208,11 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="statistics-targets-and-events">统计参考、目标与事件</h2>
 
-`mean/median/quantile` 计算 `axis` 上的有限数值，默认 `"y"`；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+`mean`、`median`、`quantile` 和固定 `target` 的 `axis` 默认是 `"y"`。类目散点只有 `"x"` 是数值轴，省略时使用 `"x"`；显式指定 `"y"` 或传入目标路径时不绘制。
 
-`target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
+`mean/median/quantile` 计算 `axis` 上的有限数值；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+
+`target` 可以提供有限的固定 `target` 值，或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
 `event` 默认 `axis: "x"`，在事件位置绘制参考线。自 GPT-Vis `1.6.0` 起，`data` 的写法还决定标出哪些点：
 

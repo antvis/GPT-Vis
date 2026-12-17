@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BulletConfig, GPTVisConfig } from '../../src';
 import { Bullet } from '../../src/vis/bullet';
-import { prepareBulletRows } from '../../src/vis/bullet/rows';
 import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({
   Chart: class extends (await import('../helpers/renderers')).MockChart {
+    getContainer() {
+      return { clientWidth: 320, clientHeight: 400 };
+    }
     getContext() {
       return { library: { 'mark.interval': { props: {} } } };
     }
@@ -38,8 +40,8 @@ describe('bullet', () => {
     const spec = chartOptions.at(-1);
     const [track, bands, zero, actual, target] = spec.children;
     expect(spec.coordinate.transform).toEqual([{ type: 'transpose' }]);
-    expect(spec.scale.y).toMatchObject({ type: 'linear', domainMin: -10, domainMax: 55 });
-    expect(spec.scale.x.domain).toEqual(['Center', 'West']);
+    expect(actual.scale.y).toMatchObject({ type: 'linear', domainMin: -10, domainMax: 55 });
+    expect(actual.scale.x.domain).toEqual(['Center', 'West']);
     expect(track.data.map(({ category }: { category: string }) => category)).toEqual(['West']);
     expect(track.scale.y).toMatchObject({ independent: true });
     expect(bands.encode).toEqual({ x: 'category', y: 'to', y1: 'from' });
@@ -55,7 +57,7 @@ describe('bullet', () => {
   it('projects vertical ticks and gives each hover band all available row facts', () => {
     Bullet({ ...options, width: 320 }).render({ ...config, orientation: 'vertical' });
     const spec = chartOptions.at(-1);
-    const hover = spec.children.at(-1);
+    const hover = spec.children.find(({ tooltip }: { tooltip: unknown }) => tooltip);
     const renderItems = (i: number) =>
       hover.tooltip.items
         .map((get: (row: object) => unknown) => get(hover.data[i]))
@@ -86,8 +88,8 @@ describe('bullet', () => {
       targets: [Infinity, -3],
       ranges: [8, 3, 10],
     };
-    const result = prepareBulletRows(
-      [
+    Bullet({ ...options, locale: 'zh-CN' }).render({
+      data: [
         { category: 'A' },
         row,
         { category: 'B', targets: [25], ranges: [20, 30] },
@@ -95,14 +97,15 @@ describe('bullet', () => {
         { category: 'C', measures: [300] },
         { category: 'C', measures: [100] },
       ],
-      'zh-CN',
-    );
-    expect(result.rows).toHaveLength(2);
-    expect(result.values).toEqual([0, -3, 25, 0, 20, 20, 30]);
-    expect(result.rows[0].ranges).toEqual([]);
-    expect(result.rows.map(({ category }) => category)).toEqual(['A', 'B']);
-    expect(result.measures[0]).toMatchObject({ name: '实际值 2', order: 1 });
-    expect(result.targets[0]).toMatchObject({ name: '目标 2', order: 1 });
+    });
+    const { scale, children } = chartOptions.at(-1);
+    expect(scale.x.domain).toEqual(['A', 'B']);
+    expect(scale.y).toMatchObject({ domainMin: -3, domainMax: 30 });
+    const rows = children.at(-1).data;
+    expect(rows).toHaveLength(2);
+    expect(rows[0].ranges).toEqual([]);
+    expect(rows[0].measures).toMatchObject([{ name: '实际值 2', order: 1, value: 0 }]);
+    expect(rows[0].targets).toMatchObject([{ name: '目标 2', order: 1, value: -3 }]);
     expect(row.ranges).toEqual([8, 3, 10]);
   });
 

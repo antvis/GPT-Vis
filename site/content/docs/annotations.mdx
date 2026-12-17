@@ -1,4 +1,4 @@
-GPT-Vis provides **29 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
+GPT-Vis provides **31 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
 [Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -67,6 +67,8 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 | `group`              | Select a complete named series.                                       | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | Sum selected values and divide by the total of all input values.      | `{"type":"contribution","data":{"time":3}}`    |
 | `pareto`             | Show cumulative coverage and the first rank to meet a cutoff.        | [Column Pareto configuration](#pareto)         |
+| `dumbbell`           | Connect two distinct groups within a category.                        | `{"type":"dumbbell"}`                          |
+| `sideColumns`        | Align extra fields with each category.                                | [Side columns](/docs/charts#bullet-charts)      |
 | `mean`               | Compute an arithmetic mean and draw a dashed reference.               | `{"type":"mean"}`                              |
 | `median`             | Compute the median and draw a dashed reference.                       | `{"type":"median"}`                            |
 | `quantile`           | Compute a quantile using R-7 interpolation.                           | `{"type":"quantile","p":0.9}`                  |
@@ -82,7 +84,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 
 ## Chart support
 
-A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. [Histograms](/docs/charts#continuous-histograms) support `thresholdX` and `path`; other unlisted chart types currently have no annotation integration.
+A checkmark includes conditional support. On scatter charts, `dumbbell` and `sideColumns` require categorical Y. Bullet charts support only `sideColumns`. [Histograms](/docs/charts#continuous-histograms) support `thresholdX` and `path`.
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -103,6 +105,8 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
 | `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
+| `dumbbell`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `sideColumns`        |  —   |  —   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -206,9 +210,11 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 ## Statistics, targets, and events
 
-`mean/median/quantile` use finite values on `axis`, default `"y"`; `data` can restrict candidates. An empty set produces no annotation. `p` is required for quantile and lies in [0, 1], using R-7 interpolation. Axis references are dashed by default and follow theme text color; an explicit `style.stroke` wins.
+For `mean`, `median`, `quantile`, and fixed `target`, `axis` defaults to `"y"` except on categorical scatter, where only `"x"` is numeric. An explicit `"y"` or target path is skipped on categorical scatter.
 
-`target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
+`mean/median/quantile` use finite values on `axis`; `data` can restrict candidates. An empty set produces no annotation. `p` is required for quantile and lies in [0, 1], using R-7 interpolation. Axis references are dashed by default and follow theme text color; an explicit `style.stroke` wins.
+
+`target` accepts either a finite `target` value or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
 `event` defaults to `axis: "x"`. It always draws a reference line at the event position. Since GPT-Vis `1.6.0`, the shape of `data` also determines which points are marked:
 

@@ -30,6 +30,7 @@ import {
   rangeOutside,
   rangeX,
   rangeY,
+  sideColumns,
   target,
   text,
   thresholdHighlight,
@@ -155,6 +156,8 @@ const drawingComponents = {
   highlight,
   thresholdHighlight,
   pareto,
+  dumbbell,
+  sideColumns,
 };
 
 const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
@@ -171,10 +174,7 @@ const components = {
     charts: [...cartesianCharts, 'network-graph'],
   },
   dumbbell: { component: dumbbell, charts: ['scatter'] },
-  sideColumns: {
-    component: { g2: () => [] } as AnnotationComponent<'sideColumns'>,
-    charts: ['bar', 'column', 'scatter', 'bullet'],
-  },
+  sideColumns: { component: sideColumns, charts: ['bar', 'column', 'scatter', 'bullet'] },
   point: {
     component: point as AnnotationComponent<'point', 'g2' | 'g6'>,
     charts: [...cartesianCharts, 'network-graph'],

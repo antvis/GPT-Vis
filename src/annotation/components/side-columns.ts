@@ -1,50 +1,41 @@
 import { measureTextWidth } from '@antv/component';
-import type { Chart, Theme } from '@antv/g2';
-import type { Annotation, VisualizationOptions } from '../types';
-import { getCartesianSize } from '../util/component/axis';
-import { CHART_FONT_FAMILY } from '../util/tokens';
-import { getOwnField } from './utils';
+import type { Theme } from '@antv/g2';
+import type { AnnotationData } from '../../types/annotation';
+import { getCartesianSize } from '../../util/component/axis';
+import type { AnnotationComponent, AnnotationDraw } from '../registry';
 
-type CategoryRow = { category: string };
-type LayoutOptions = {
-  transposed: boolean;
-  categoryOnY?: boolean;
-  container: VisualizationOptions['container'];
-  chartWidth?: number;
-  chartHeight?: number;
+export const sideColumns: AnnotationComponent<'sideColumns'> = {
+  g2: () => drawG2,
 };
 
 /** One aligned detail cell per category; tooltip values are never truncated. */
-export function getCategoryDetails<T extends object = CategoryRow>(
-  data: readonly T[],
-  annotations: readonly { type: string }[] | undefined,
-  layoutOptions: LayoutOptions,
-  theme: Theme,
-) {
-  const columns = (annotations ?? [])
-    .filter(
-      (annotation): annotation is Extract<Annotation, { type: 'sideColumns' }> =>
-        annotation.type === 'sideColumns',
+const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
+  const { chart, chartType, mapping, defaults, viewOptions, sourceMarks, isVisible } = context;
+  const { data } = mapping;
+  type Row = (typeof data)[number];
+  const columns = annotations.flatMap(({ columns }) => {
+    if (
+      !Array.isArray(columns) ||
+      columns.some((column) => !column?.field || typeof column.field !== 'string')
     )
-    .flatMap((annotation) => {
-      if (
-        !Array.isArray(annotation.columns) ||
-        annotation.columns.some((column) => typeof column?.field !== 'string')
-      )
-        throw new Error('Invalid annotation: sideColumns needs columns with a field name.');
-      return annotation.columns;
-    });
-  if (!columns.length || !data.length) return { marks: [], tooltipItems: [] };
+      throw new Error('Invalid annotation: sideColumns needs columns with a field name.');
+    return columns;
+  });
+  if (!columns.length || !data.length) return {};
 
-  const { transposed, categoryOnY } = layoutOptions;
-  const horizontal = transposed || categoryOnY;
-  const categoryOf = (row: T) => String(getOwnField(row, categoryOnY ? 'y' : 'category'));
+  const categoryOnY = chartType === 'scatter';
+  const horizontal =
+    categoryOnY ||
+    viewOptions.coordinate?.transform?.some(({ type }: { type: string }) => type === 'transpose');
+  const categoryField = categoryOnY ? mapping.y : mapping.x;
+  const categoryOf = (row: Row) => String(row[categoryField]);
   const rows = new Map<string, (string | null | undefined)[]>();
   for (const row of data) {
     const category = categoryOf(row);
     const cells = rows.get(category) ?? new Array<string | null | undefined>(columns.length);
     columns.forEach(({ field }, index) => {
-      const value = getOwnField(row, field);
+      if (!Object.hasOwn(row, field)) return;
+      const value = row[field as keyof Row];
       const valid = typeof value === 'string' ? value !== '' : Number.isFinite(value);
       if (!valid) return;
       const text = String(value);
@@ -53,14 +44,19 @@ export function getCategoryDetails<T extends object = CategoryRow>(
     });
     rows.set(category, cells);
   }
-  let visibleCategories: Set<string> | undefined;
   const titles = columns.map(({ field, title }) => title ?? field);
-  const tooltipItems = titles.map((name, i) => (row: T) => ({
+  const tooltipItems = titles.map((name, i) => (row: Row) => ({
     name,
     value: rows.get(categoryOf(row))?.[i] ?? '-',
   }));
 
-  const font = { fontFamily: theme.label?.fontFamily ?? CHART_FONT_FAMILY, fontSize: 11 };
+  // Bullet uses a full-width hover mark; other charts attach tooltips to their source mark.
+  const source = sourceMarks.find((mark) => mark.tooltip?.items);
+  if (source)
+    source.tooltip = { ...source.tooltip, items: [...source.tooltip.items, ...tooltipItems] };
+
+  const theme = viewOptions.theme as Theme;
+  const font = { fontFamily: defaults.fontFamily, fontSize: 11 };
   const style = {
     ...font,
     fill: theme.axis?.labelFill ?? theme.label?.fill ?? '#4B5563',
@@ -81,17 +77,34 @@ export function getCategoryDetails<T extends object = CategoryRow>(
   });
 
   const lineHeight = 17;
-  const layout = () => {
-    const { width, height } = getCartesianSize(layoutOptions);
+  const measureLayout = () => {
+    const { width, height } = getCartesianSize({ container: chart.getContainer() });
     const columnWidth = Math.floor((width * 0.36 - 12) / columns.length);
     const slotWidth = Math.floor((width - 84) / rows.size) - 8;
     const widths = naturalWidths.map((value) => Math.min(value, columnWidth));
-    const totalWidth = widths.reduce((sum, next) => sum + next, 0);
+    let totalWidth = 0;
+    const offsets = widths.map((width) => {
+      const offset = totalWidth + 12;
+      totalWidth += width;
+      return offset;
+    });
     const visible = horizontal
       ? width >= 380 && columnWidth >= 48 && (height - 100) / rows.size >= 15
       : width >= 360 && slotWidth >= 80 && lineHeight * columns.length < height / 4;
-    return { visible, widths, totalWidth, slotWidth };
+    const view = {
+      insetTop: visible ? (horizontal ? 22 : columns.length * lineHeight + 4) : 0,
+      ...(horizontal ? { marginRight: visible ? 18 + totalWidth : 16 } : {}),
+    };
+    return { visible, widths, offsets, slotWidth, view };
   };
+  let layout = measureLayout();
+  Object.assign(viewOptions, layout.view);
+  const resize = () => {
+    layout = measureLayout();
+    for (const [key, value] of Object.entries(layout.view)) chart.attr(key, value);
+  };
+  chart.on('beforechangesize', resize);
+
   // Text uses the same band center as the primary marks but a constant (unscaled) value position.
   const baseMark = { type: 'text', animate: false, tooltip: false };
   const fixedPosition = { type: 'identity', independent: true };
@@ -105,26 +118,19 @@ export function getCategoryDetails<T extends object = CategoryRow>(
       category,
       text: !fields[index] ? '' : horizontal ? fields[index] : `${title}: ${fields[index]}`,
     }));
-    const shiftX = () =>
-      12 +
-      layout()
-        .widths.slice(0, index)
-        .reduce((sum, next) => sum + next, 0);
     const cellStyle = {
       ...style,
       textAlign: horizontal ? 'left' : 'center',
-      wordWrapWidth: () => (horizontal ? layout().widths[index] - 8 : layout().slotWidth),
-      visibility: (cell?: { category?: string }) =>
-        layout().visible &&
-        (!visibleCategories ||
-          (cell?.category === undefined
-            ? visibleCategories.size > 0
-            : visibleCategories.has(cell.category)))
-          ? 'visible'
-          : 'hidden',
+      wordWrapWidth: () => (horizontal ? layout.widths[index] - 8 : layout.slotWidth),
+      visibility: (cell: { category?: string }) => {
+        if (!layout.visible) return 'hidden';
+        if (!mapping.series) return 'visible';
+        const selector = cell.category === undefined ? {} : { [categoryField]: cell.category };
+        return isVisible(selector as AnnotationData<Row>) ? 'visible' : 'hidden';
+      },
       labelTransform: () =>
         horizontal
-          ? `translate(${shiftX()}px, 0px)`
+          ? `translate(${layout.offsets[index]}px, 0px)`
           : `translate(0px, ${-10 - index * lineHeight}px)`,
     };
     const cellMark = {
@@ -147,30 +153,11 @@ export function getCategoryDetails<T extends object = CategoryRow>(
         style: {
           ...cellStyle,
           fontWeight: 'bold',
-          labelTransform: () => `translate(${shiftX()}px, -12px)`,
+          labelTransform: () => `translate(${layout.offsets[index]}px, -12px)`,
         },
       },
     ];
   });
 
-  const view = () => {
-    const { visible, totalWidth } = layout();
-    return {
-      insetTop: visible ? (horizontal ? 22 : columns.length * lineHeight + 4) : 0,
-      ...(horizontal ? { marginRight: visible ? 18 + totalWidth : 16 } : {}),
-    };
-  };
-  return {
-    marks,
-    tooltipItems,
-    view: view(),
-    onVisibleData(visible: readonly T[]) {
-      visibleCategories = new Set(visible.map(categoryOf));
-    },
-    bind(chart: Chart) {
-      chart.on('beforechangesize', () => {
-        for (const [key, value] of Object.entries(view())) chart.attr(key, value);
-      });
-    },
-  };
-}
+  return { marks, cleanup: () => chart.off('beforechangesize', resize) };
+};

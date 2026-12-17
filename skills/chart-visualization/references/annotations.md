@@ -1,6 +1,6 @@
 # 图形标注与分析标注
 
-当前源码提供 **29 种分析标注**和 6 种基础标注。使用 npm/CDN 前确认所选版本包含需要的能力；不要假定安装 Skill 会升级 SDK，也不要编造最低支持版本。旧版未包含时，使用已支持的发布版本或包含实现的源码构建。
+当前源码提供 **31 种分析标注**和 6 种基础标注。使用 npm/CDN 前确认所选版本包含需要的能力；不要假定安装 Skill 会升级 SDK，也不要编造最低支持版本。旧版未包含时，使用已支持的发布版本或包含实现的源码构建。
 
 ## 配置职责
 
@@ -68,7 +68,7 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 
 `range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图的动态区间带自 GPT-Vis `1.6.0` 起支持：使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
-## 选择与强调（17 种分析标注）
+## 选择与强调（19 种分析标注）
 
 | type                       | 专有参数                                  | 支持的图表                                                    |
 | -------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
@@ -83,6 +83,8 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 | group                      | 无；data 必填                             | line、area、column、bar、scatter                              |
 | contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、heatmap、table         |
 | pareto                     | threshold 必填                            | column（单系列、不分组）                                      |
+| dumbbell                   | 同一类目恰有两条记录且 group 不同         | scatter（Y 为类目）                                           |
+| sideColumns                | columns 数组，每项含 field，可选 title    | bar、column、bullet、scatter（Y 为类目）                      |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
@@ -234,9 +236,11 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ### 统计参考、阈值线、目标与事件
 
-`mean/median/quantile` 计算 `axis` 上的有限数值，默认 `"y"`；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+`mean`、`median`、`quantile` 和固定 `target` 的 `axis` 默认是 `"y"`。类目散点只有 `"x"` 是数值轴，省略时使用 `"x"`；显式指定 `"y"` 或传入目标路径时不绘制。
 
-`target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
+`mean/median/quantile` 计算 `axis` 上的有限数值；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+
+`target` 可以提供有限的固定 `target` 值，或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
 `event` 默认 `axis: "x"`。折线图和面积图只给事件轴位置时，画线并标出可见曲线或面积数据边界的交点；柱状图和条形图只画线。观测之间显示的是曲线读数；重合成一段时只标两端，不显示单值。落在两个类别之间的交点也不显示标签。给完整坐标时，画线并只标出该坐标，不吸附到曲线；用唯一观测选择器时，画线并只标出匹配的可见观测。同一事件线也有指定点时，不自动标交点。指定点和自动交点默认使用相同的脉冲光晕；指定点不淡化其他点。`event` 不检测变化点。
 
@@ -337,7 +341,7 @@ rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同
 
 ## 样式字段
 
-- 所有标注支持 `style.labelFill`、`style.labelFontSize`。
+- 有说明标签的标注支持 `style.labelFill`、`style.labelFontSize`。`dumbbell` 仅支持线条样式；`sideColumns` 不接受 `style`。两者都不接受 `label`。
 - path、connector 及其统计参考派生支持 `stroke`、`lineWidth`、`lineDash`。
 - range、rangeX/rangeY、quadrant 另支持 `fill`、`fillOpacity`；象限填充用于区域，线样式用于分界线。
 - point、centroid、crossing 支持 `fill`、`stroke`、`lineWidth`、`size`。

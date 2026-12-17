@@ -5,7 +5,7 @@ import {
   type SingleMark,
   type Theme,
 } from '@antv/g2';
-import { getCategoryDetails } from '../../annotation';
+import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -16,26 +16,26 @@ import type {
 } from '../../types';
 import { getAxis, getLabels } from '../../util';
 import { resolveContainer } from '../../util/container';
+import { resolveChartLocale } from '../../util/locale';
 import { formatCompactNumber } from '../../util/number-format';
-import { prepareBulletRows } from './rows';
 
-export interface BulletDataItem {
+export type BulletDataItem = {
   category: string;
   /** Drawn from zero. The first measure is emphasized and labeled. */
   measures?: readonly number[];
   targets?: readonly number[];
   /** Continuous band thresholds. A positive first threshold starts at zero. */
   ranges?: readonly number[];
-}
+};
 
 type BulletRow = BulletDataItem | (BulletDataItem & Record<string, unknown>);
 
-export interface BulletConfig<T extends BulletDataItem = BulletRow> {
+export type BulletConfig = {
   type?: 'bullet';
-  data: readonly T[];
+  data: readonly BulletRow[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
-  annotations?: RendererAnnotation<T, 'g2', 'bullet'>[];
+  annotations?: RendererAnnotation<BulletDataItem, 'g2', 'bullet'>[];
   label?: DataLabelConfig;
   title?: string;
   subtitle?: string;
@@ -43,10 +43,10 @@ export interface BulletConfig<T extends BulletDataItem = BulletRow> {
   axisYTitle?: string;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
-}
+};
 
 export interface BulletInstance {
-  render: <T extends BulletDataItem>(config: BulletConfig<T>) => void;
+  render: (config: BulletConfig) => void;
   destroy: () => void;
 }
 
@@ -59,204 +59,291 @@ export const Bullet = ({
 }: VisualizationOptions): BulletInstance => {
   const container = resolveContainer(target);
   let chart: Chart | undefined;
+  let cleanupAnnotations: (() => void) | undefined;
 
-  return {
-    render(config) {
-      if (config.annotations?.some(({ type }) => type !== 'sideColumns'))
-        throw new Error('Invalid bullet annotation: only sideColumns is supported.');
-      chart?.destroy();
-      chart = new Chart({ container, width, height, autoFit: true });
-      const transposed = config.orientation !== 'vertical';
-      const { rows, measures, targets, ranges, values, measureNames } = prepareBulletRows(
-        config.data ?? [],
-        locale,
-      );
-      const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
-      const { theme: rendererTheme } = appearance;
-      const layout = { container, chartWidth: width, chartHeight: height, transposed };
-      const details = getCategoryDetails(
-        rows.map(({ source }) => source),
-        config.annotations,
-        layout,
-        rendererTheme,
-      );
-      const cartesian = getAxis(
-        {
-          ...layout,
-          chart: { type: 'bullet', transposed, values },
-          xValues: rows.map(({ category }) => category),
-          axisXTitle: config.axisXTitle,
-          axisYTitle: config.axisYTitle,
-        },
-        rendererTheme,
-      );
-
-      const ink =
-        typeof rendererTheme.label?.fill === 'string' ? rendererTheme.label.fill : '#1F2937';
-      const shape = transposed ? 'line' : 'hyphen';
-      const colors = rendererTheme.category10 as string[];
-      const hasMeasureLegend =
-        measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
-      const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
-      const {
-        stroke: targetStroke = ink,
-        size: targetSize = 11,
-        ...pointStyle
-      } = appearance.mark.point;
-      const inactive = { animate: false, tooltip: false };
-      const fixedSpan = {
-        type: 'interval',
-        encode: { x: 'category', y: 0, y1: 1 },
-        scale: { y: { type: 'identity', independent: true } },
-        axis: { y: false },
-      };
-      const track = {
-        ...fixedSpan,
-        ...inactive,
-        data: rows.filter(
-          ({ source }) =>
-            source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
-        ),
-        style: {
-          fill: ink,
-          fillOpacity: 0.09,
-          maxWidth: 26,
-          radius: 1,
-          stroke: 'none',
-          pointerEvents: 'none',
-        },
-        zIndex: -2,
-      };
-      const bands = {
-        ...inactive,
-        type: 'interval',
-        data: ranges,
-        encode: { x: 'category', y: 'to', y1: 'from' },
-        style: {
-          fill: ink,
-          fillOpacity: (row: (typeof ranges)[number]) => 0.27 - 0.17 * row.rank,
-          maxWidth: 26,
-          radius: 0,
-          stroke: 'none',
-          pointerEvents: 'none',
-        },
-        zIndex: -2,
-      };
-      const actuals = {
-        ...inactive,
-        type: measureInterval(chart, measures, rendererTheme),
-        data: measures,
-        encode: { x: 'category', y: 'value', color: 'name' },
-        scale: {
-          color: {
-            domain: measureNames,
-            range: actualFill ? measureNames.map(() => actualFill) : colors,
-          },
-        },
-        legend: { color: hasMeasureLegend ? { title: false, itemMarker: 'square' } : false },
-        labels: getLabels(rendererTheme, {
-          type: transposed ? 'bar' : 'column',
-          label: config.label,
-          buildText: (format) => (row: (typeof measures)[number]) =>
-            row.order === 0 ? format(row.value) : '',
-          hasExplicitLabelFill: appearance.hasExplicitLabelFill,
-        }),
-        style: {
-          radius: 1,
-          ...intervalStyle,
-          pointerEvents: 'none',
-        },
-      };
-      const ticks = {
-        ...inactive,
-        type: 'point',
-        data: targets,
-        encode: { x: 'category', y: 'value', size: targetSize, color: 'reference' },
-        scale: { color: { key: 'bullet-target', range: [targetStroke] } },
-        legend: { color: { title: false, itemMarker: shape, itemMarkerLineWidth: 2 } },
-        style: {
-          shape,
-          lineWidth: 2,
-          ...pointStyle,
-          lineDash: (row: (typeof targets)[number]) => (row.order === 0 ? [] : [3, 2]),
-          pointerEvents: 'none',
-        },
-        zIndex: 1,
-      };
-
-      // Capture one hover band per row without adding synthetic values to the metric scale.
-      const hover = {
-        ...fixedSpan,
-        data: rows,
-        animate: false,
-        zIndex: 2,
-        style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
-        state: { active: { fill: ink, fillOpacity: 0.045 } },
-        tooltip: {
-          title: (row: (typeof rows)[number]) => row.category,
-          items: [
-            ...tooltipSlots(rows, 'measures', (item) => ({
-              name: item.name,
-              value: formatCompactNumber(item.value),
-              color: actualFill ?? colors[measureNames.indexOf(item.name) % colors.length],
-            })),
-            ...tooltipSlots(rows, 'targets', (item) => ({
-              name: item.name,
-              value: formatCompactNumber(item.value),
-              color: targetStroke,
-            })),
-            ...tooltipSlots(rows, 'ranges', (item) => ({
-              name: item.name,
-              value: `${formatCompactNumber(item.from)} - ${formatCompactNumber(item.to)}`,
-              color: ink,
-            })),
-            ...details.tooltipItems,
-          ],
-        },
-      };
-      chart.options({
-        type: 'view',
-        ...details.view,
-        title: config.title ? { title: config.title, subtitle: config.subtitle } : '',
-        ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
-        scale: {
-          x: { type: 'band', domain: rows.map(({ category }) => category) },
-          y: { type: 'linear', ...cartesian.valueScale },
-        },
-        axis: cartesian.axis,
-        interaction: {
-          tooltip: {
-            shared: false,
-            series: false,
-            wait: 0,
-            filter: ({ value }: { value: unknown }) => value !== '',
-          },
-          elementHighlight: { background: false },
-          legendFilter: false,
-        },
-        theme: rendererTheme,
-        children: [
-          track,
-          bands,
-          ...cartesian.referenceMarks,
-          actuals,
-          ...(targets.length ? [ticks] : []),
-          ...details.marks,
-          hover,
-        ],
-      } as Parameters<Chart['options']>[0]);
-      details.bind?.(chart);
-      bindTouchTooltip(chart);
-      chart.render();
-    },
-    destroy() {
-      chart?.destroy();
-      chart = undefined;
-    },
+  const destroy = () => {
+    cleanupAnnotations?.();
+    cleanupAnnotations = undefined;
+    chart?.destroy();
+    chart = undefined;
   };
+
+  const render = (config: BulletConfig) => {
+    destroy();
+    chart = new Chart({ container, width, height, autoFit: true });
+    const transposed = config.orientation !== 'vertical';
+    const { rows, measures, targets, ranges, values, measureNames } = prepareBulletRows(
+      config.data ?? [],
+      locale,
+    );
+    const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
+    const { theme: rendererTheme } = appearance;
+    const categories = rows.map(({ category }) => category);
+    const cartesian = getAxis(
+      {
+        container,
+        chartWidth: width,
+        chartHeight: height,
+        chart: { type: 'bullet', transposed, values },
+        xValues: categories,
+        axisXTitle: config.axisXTitle,
+        axisYTitle: config.axisYTitle,
+      },
+      rendererTheme,
+    );
+
+    const ink =
+      typeof rendererTheme.label?.fill === 'string' ? rendererTheme.label.fill : '#1F2937';
+    const shape = transposed ? 'line' : 'hyphen';
+    const colors = rendererTheme.category10 as string[];
+    const hasMeasureLegend =
+      measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
+    const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
+    const {
+      stroke: targetStroke = ink,
+      size: targetSize = 11,
+      ...pointStyle
+    } = appearance.mark.point;
+    const inactive = { animate: false, tooltip: false };
+    const fixedSpan = {
+      type: 'interval',
+      encode: { x: 'category', y: 0, y1: 1 },
+      scale: { y: { type: 'identity', independent: true } },
+      axis: { y: false },
+    };
+    const track = {
+      ...fixedSpan,
+      ...inactive,
+      data: rows.filter(
+        ({ source }) =>
+          source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
+      ),
+      style: {
+        fill: ink,
+        fillOpacity: 0.09,
+        maxWidth: 26,
+        radius: 1,
+        stroke: 'none',
+        pointerEvents: 'none',
+      },
+      zIndex: -2,
+    };
+    const bands = {
+      ...inactive,
+      type: 'interval',
+      data: ranges,
+      encode: { x: 'category', y: 'to', y1: 'from' },
+      style: {
+        fill: ink,
+        fillOpacity: (row: (typeof ranges)[number]) => 0.27 - 0.17 * row.rank,
+        maxWidth: 26,
+        radius: 0,
+        stroke: 'none',
+        pointerEvents: 'none',
+      },
+      zIndex: -2,
+    };
+    const actuals = {
+      ...inactive,
+      type: measureInterval(chart, measures, rendererTheme),
+      data: measures,
+      encode: { x: 'category', y: 'value', color: 'name' },
+      scale: {
+        color: {
+          domain: measureNames,
+          range: actualFill ? measureNames.map(() => actualFill) : colors,
+        },
+      },
+      legend: { color: hasMeasureLegend ? { title: false, itemMarker: 'square' } : false },
+      labels: getLabels(rendererTheme, {
+        type: transposed ? 'bar' : 'column',
+        label: config.label,
+        buildText: (format) => (row: (typeof measures)[number]) =>
+          row.order === 0 ? format(row.value) : '',
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
+      }),
+      style: {
+        radius: 1,
+        ...intervalStyle,
+        pointerEvents: 'none',
+      },
+    };
+    const ticks = {
+      ...inactive,
+      type: 'point',
+      data: targets,
+      encode: { x: 'category', y: 'value', size: targetSize, color: 'reference' },
+      scale: { color: { key: 'bullet-target', range: [targetStroke] } },
+      legend: { color: { title: false, itemMarker: shape, itemMarkerLineWidth: 2 } },
+      style: {
+        shape,
+        lineWidth: 2,
+        ...pointStyle,
+        lineDash: (row: (typeof targets)[number]) => (row.order === 0 ? [] : [3, 2]),
+        pointerEvents: 'none',
+      },
+      zIndex: 1,
+    };
+
+    // Capture one hover band per row without adding synthetic values to the metric scale.
+    const hover = {
+      ...fixedSpan,
+      data: rows,
+      animate: false,
+      zIndex: 2,
+      style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
+      state: { active: { fill: ink, fillOpacity: 0.045 } },
+      tooltip: {
+        title: (row: (typeof rows)[number]) => row.category,
+        items: [
+          ...tooltipSlots(rows, 'measures', (item) => ({
+            name: item.name,
+            value: formatCompactNumber(item.value),
+            color: actualFill ?? colors[measureNames.indexOf(item.name) % colors.length],
+          })),
+          ...tooltipSlots(rows, 'targets', (item) => ({
+            name: item.name,
+            value: formatCompactNumber(item.value),
+            color: targetStroke,
+          })),
+          ...tooltipSlots(rows, 'ranges', (item) => ({
+            name: item.name,
+            value: `${formatCompactNumber(item.from)} - ${formatCompactNumber(item.to)}`,
+            color: ink,
+          })),
+        ],
+      },
+    };
+    chart.options({
+      type: 'view',
+      title: config.title ? { title: config.title, subtitle: config.subtitle } : '',
+      ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
+      scale: {
+        x: { type: 'band', domain: categories },
+        y: { type: 'linear', ...cartesian.valueScale },
+      },
+      axis: cartesian.axis,
+      interaction: {
+        tooltip: {
+          shared: false,
+          series: false,
+          wait: 0,
+          filter: ({ value }: { value: unknown }) => value !== '',
+        },
+        elementHighlight: { background: false },
+        legendFilter: false,
+      },
+      theme: rendererTheme,
+      children: [
+        track,
+        bands,
+        ...cartesian.referenceMarks,
+        actuals,
+        ...(targets.length ? [ticks] : []),
+        hover,
+      ],
+    } as Parameters<Chart['options']>[0]);
+    cleanupAnnotations = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bullet',
+      chart,
+      annotations: config.annotations,
+      mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
+      themeObject: appearance,
+    });
+    bindTouchTooltip(chart);
+    chart.render();
+  };
+  return { render, destroy };
 };
 
-type PreparedRow = ReturnType<typeof prepareBulletRows>['rows'][number];
+type Metric = { value: number; name: string; order: number };
+type Range = { from: number; to: number; name: string; rank: number };
+type PreparedRow = {
+  source: BulletDataItem;
+  category: string;
+  measures: Metric[];
+  targets: Metric[];
+  ranges: Range[];
+};
+
+function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
+  const localized = resolveChartLocale(locale) === 'zh-CN';
+  const measuresLabel = localized ? '实际值' : 'Actual';
+  const targetsLabel = localized ? '目标' : 'Target';
+  const rangesLabel = localized ? '区间' : 'Range';
+  const candidates = new Map<string, PreparedRow | undefined>();
+
+  for (const source of data) {
+    if (typeof source?.category !== 'string') continue;
+    const { category } = source;
+    const measures = metricList(source.measures, measuresLabel);
+    const targets = metricList(source.targets, targetsLabel);
+    const ranges = rangeList(source.ranges, rangesLabel);
+    if (!measures.length && !targets.length && !ranges.length) continue;
+    // A second usable row makes the category ambiguous; later rows cannot resolve it.
+    candidates.set(
+      category,
+      candidates.has(category) ? undefined : { source, category, measures, targets, ranges },
+    );
+  }
+
+  const rows = [...candidates.values()].filter((row): row is PreparedRow => row !== undefined);
+  const names = new Map(
+    rows.flatMap(({ measures }) => measures.map(({ name, order }) => [order, name] as const)),
+  );
+  const measureNames = [...names].sort(([a], [b]) => a - b).map(([, name]) => name);
+  const measures = rows.flatMap(({ category, measures }) => {
+    const last = measures.at(-1);
+    return last
+      ? [...measures].reverse().map((item) => ({ category, count: last.order + 1, ...item }))
+      : [];
+  });
+  const targets = rows.flatMap(({ category, targets }) =>
+    targets.map((item) => ({ category, ...item, reference: item.name })),
+  );
+  const ranges = rows.flatMap(({ category, ranges }) =>
+    ranges.map((item) => ({ category, ...item })),
+  );
+  const values = [
+    ...measures.map(({ value }) => value),
+    ...targets.map(({ value }) => value),
+    ...ranges.flatMap(({ from, to }) => [from, to]),
+  ];
+  return { rows, measures, targets, ranges, values, measureNames };
+}
+
+function metricList(items: readonly number[] | undefined, defaultName: string): Metric[] {
+  return Array.isArray(items)
+    ? items.flatMap((value, order) =>
+        Number.isFinite(value)
+          ? [
+              {
+                value,
+                name: order === 0 ? defaultName : `${defaultName} ${order + 1}`,
+                order,
+              },
+            ]
+          : [],
+      )
+    : [];
+}
+
+function rangeList(thresholds: readonly number[] | undefined, name: string): Range[] {
+  if (!Array.isArray(thresholds) || !thresholds.length) return [];
+  let previous = -Infinity;
+  for (const value of thresholds) {
+    if (!Number.isFinite(value) || value <= previous) return [];
+    previous = value;
+  }
+  const bounds = thresholds[0] > 0 ? [0, ...thresholds] : thresholds;
+  return bounds.slice(1).map((to, i) => ({
+    from: bounds[i],
+    to,
+    name: `${name} ${i + 1}`,
+    rank: i / Math.max(1, bounds.length - 2),
+  }));
+}
 
 /** Fit nested measures to the actual G2 band; equal width caps hide the shorter measure. */
 function measureInterval(

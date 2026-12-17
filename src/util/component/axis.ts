@@ -10,7 +10,6 @@ type CartesianAxisOptions = {
   chartWidth?: number;
   chartHeight?: number;
   xValues?: unknown[];
-  yValues?: unknown[];
   axisXTitle?: string | false;
   axisYTitle?: string | false;
 };
@@ -25,7 +24,7 @@ type AxisChart =
   | IntervalAxisChart
   | { type: 'line' | 'area' | 'boxplot' | 'violin' | 'dual-axes' | 'histogram' }
   | { type: 'bullet'; transposed: boolean; values: readonly number[] }
-  | { type: 'scatter'; categoryOnY?: boolean };
+  | { type: 'scatter'; categories?: string[] };
 type CategoryRules = {
   transposed?: boolean;
   preferHorizontal?: boolean;
@@ -78,26 +77,23 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
             ? 'right'
             : 'center',
   };
-  const yIsCategory = options.chart?.type === 'scatter' && options.chart.categoryOnY;
-  const category = yIsCategory
-    ? createCategoryAxis({ ...options, xValues: options.yValues, transposed: true }, theme, 'y')
-    : numericX
-      ? undefined
-      : createCategoryAxis({ ...options, ...rules }, theme);
+  const category = numericX ? undefined : createCategoryAxis({ ...options, ...rules }, theme);
+  const yCategories = options.chart?.type === 'scatter' && options.chart.categories;
+  const categoryY =
+    yCategories &&
+    createCategoryAxis({ ...options, xValues: yCategories, transposed: true }, theme, 'y');
   const gridFilter = theme.axisY?.gridFilter ?? theme.axis?.gridFilter;
   const axis: Record<'x' | 'y', AxisComponent> = {
     x: {
       title: axisXTitle || false,
-      ...(!yIsCategory && category
-        ? category.labels
-        : { ...numericLabels, ...horizontalNumericLabels }),
-      ...(yIsCategory ? { grid: theme.axisY?.grid ?? true } : {}),
+      ...(category?.labels ?? { ...numericLabels, ...horizontalNumericLabels }),
+      ...(categoryY ? { grid: theme.axisY?.grid ?? true } : {}),
       ...(options.chart?.type === 'bullet' ? { tick: false, line: false } : {}),
     },
     y: {
       title: axisYTitle || false,
       ...numericLabels,
-      ...(yIsCategory ? { ...category?.labels, grid: false } : {}),
+      ...(categoryY ? { ...categoryY.labels, grid: false } : {}),
       ...(rules.transposed ? horizontalNumericLabels : {}),
       ...value?.axis,
       ...(value?.zeroLine
@@ -156,7 +152,6 @@ function getAxisRules(chart?: AxisChart): AxisRules {
     case 'dual-axes':
       return { xType: 'category' };
     case 'scatter':
-      return { xType: 'number' };
     case 'histogram':
       return { xType: 'number' };
     default:

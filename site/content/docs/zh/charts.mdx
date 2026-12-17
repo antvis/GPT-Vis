@@ -43,7 +43,7 @@
 
 只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或数值；省略时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
 
-标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string }>` 标注类型。
+标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>` 标注类型。
 
 <h2 id="bullet-charts">子弹图</h2>
 

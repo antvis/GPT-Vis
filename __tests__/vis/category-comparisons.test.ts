@@ -1,16 +1,31 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ScatterConfig } from '../../src';
 import { bindAnnotations } from '../../src/annotation';
-import { getDumbbellPairs } from '../../src/annotation/components/dumbbell';
 import { Bar } from '../../src/vis/bar';
 import { Column } from '../../src/vis/column';
 import { Scatter } from '../../src/vis/scatter';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/g2', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@antv/g2')>();
+  const { MockChart } = await import('../helpers/renderers');
+  return {
+    ...original,
+    Chart: class extends MockChart {
+      constructor(private optionsInput: { width: number; height: number }) {
+        super();
+      }
+      getContainer() {
+        return { clientWidth: this.optionsInput.width, clientHeight: this.optionsInput.height };
+      }
+      getContext() {
+        return { library: original.stdlib() };
+      }
+    },
+  };
+});
 vi.mock('../../src/annotation', async (original) => ({
-  ...(await original<Record<string, unknown>>()),
-  bindAnnotations: vi.fn(() => vi.fn()),
+  bindAnnotations: vi.fn((await original<typeof import('../../src/annotation')>()).bindAnnotations),
 }));
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
@@ -73,9 +88,11 @@ describe('category scatter', () => {
       axisXTitle: 'Conversion',
       axisYTitle: 'Cohort',
     });
-    const points = chartOptions.at(-1);
-    expect(points).not.toHaveProperty('coordinate');
-    expect(points.axis).toMatchObject({
+    const {
+      axis,
+      children: [points, path, threshold],
+    } = chartOptions.at(-1);
+    expect(axis).toMatchObject({
       x: { title: 'Conversion' },
       y: { title: 'Cohort', labelWordWrap: true },
     });
@@ -85,10 +102,11 @@ describe('category scatter', () => {
         mapping: { x: 'x', y: 'y', series: 'group', data },
       }),
     );
-    expect(getDumbbellPairs(data, 'y', 'group')).toEqual([
-      [data[1], data[0]],
-      [data[3], data[2]],
+    expect(path.data).toEqual([
+      { y: 'Pair', group: 'B' },
+      { y: 'Pair', group: 'A' },
     ]);
+    expect(threshold.data).toEqual([{ x: 3 }]);
     expect(points.data).toEqual(data);
     expect(points.encode.y).toBe('y');
     expect(points.encode.dx).toBeUndefined();
@@ -193,7 +211,7 @@ describe('category scatter', () => {
     scatter.render({ data });
     expect(chartOptions.at(-1).labels).toBeUndefined();
     scatter.render({ data, label: false });
-    expect(chartOptions.at(-1).labels).toBeUndefined();
+    expect(chartOptions.at(-1).labels).toEqual([]);
   });
 
   it('requires columns rather than accepting the old fields name as an alias', () => {
@@ -258,6 +276,20 @@ describe('category scatter', () => {
     ]);
     expect(points.tooltip.items[1](data[2])).toEqual({ name: 'Context', value: '-' });
   });
+});
+
+it.each([true, false])('keeps the detail tooltip with Pareto (details first: %s)', (first) => {
+  const pareto = { type: 'pareto', threshold: 0.8 } as const;
+  const data = [{ category: 'A', value: 1, context: '120 orders' }];
+  Column(options).render({
+    data,
+    annotations: first ? [sideColumns, pareto] : [pareto, sideColumns],
+  });
+  const [column] = chartOptions.at(-1).children;
+  expect(column.tooltip.items.map((item: (row: object) => unknown) => item(data[0]))).toEqual([
+    { name: 'Individual share', value: '100%' },
+    { name: 'Context', value: '120 orders' },
+  ]);
 });
 
 describe.each([Bar, Column])('category details on intervals', (chart) => {

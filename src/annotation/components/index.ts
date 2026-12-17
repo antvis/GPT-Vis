@@ -27,6 +27,7 @@ export { rangeInside } from './range-inside';
 export { rangeOutside } from './range-outside';
 export { rangeX } from './range-x';
 export { rangeY } from './range-y';
+export { sideColumns } from './side-columns';
 export { target } from './target';
 export { text } from './text';
 export { thresholdHighlight } from './threshold-highlight';

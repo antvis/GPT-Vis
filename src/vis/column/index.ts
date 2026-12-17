@@ -1,5 +1,5 @@
 import { Chart } from '@antv/g2';
-import { bindAnnotations, getCategoryDetails } from '../../annotation';
+import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -108,7 +108,6 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const layout = { grouped: hasGroupField && group && !stack, stacked: hasGroupField && stack };
     const cartesianAxisOptions = {
       xValues: data.map(({ category }) => category),
       axisXTitle,
@@ -159,12 +158,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       encode = { x: 'category', y: 'value' };
     }
 
-    const details = getCategoryDetails(
-      data,
-      config.annotations,
-      { transposed: false, ...cartesianAxisOptions },
-      rendererTheme,
-    );
+    const layout = { grouped: hasGroupField && group && !stack, stacked: hasGroupField && stack };
     const cartesianAxis = getAxis(
       {
         ...cartesianAxisOptions,
@@ -200,16 +194,16 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
             name: hasGroupField ? d.group : axisYTitle || d.category,
             value: d.value,
           }),
-          ...details.tooltipItems,
         ],
       },
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
-    const extraMarks = [...cartesianAxis.referenceMarks, ...details.marks];
+    const { referenceMarks } = cartesianAxis;
     const chartOptions: any = {
-      ...(extraMarks.length ? { type: 'view', children: [interval, ...extraMarks] } : interval),
-      ...details.view,
+      ...(referenceMarks.length
+        ? { type: 'view', children: [interval, ...referenceMarks] }
+        : interval),
       title: title ? { title, subtitle } : '',
       scale: scaleConfig,
       axis: cartesianAxis.axis,
@@ -222,9 +216,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     };
 
     chart.options(chartOptions);
-    details.bind?.(chart);
     cleanupAnnotations = bindAnnotations({
-      onVisibleData: details.onVisibleData,
       renderer: 'g2',
       chartType: 'column',
       chart,

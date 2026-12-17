@@ -1,19 +1,43 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ScatterConfig, ScatterDataItem } from '../../src';
 import { bindAnnotations } from '../../src/annotation';
+import { GPTVis } from '../../src/gpt-vis';
 import { parse } from '../../src/syntax/parser';
 import { Scatter } from '../../src/vis/scatter';
-import { chartOptions } from '../helpers/renderers';
+import { chartOptions, createContainer } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
-vi.mock('../../src/annotation', async (original) => ({
-  ...(await original<Record<string, unknown>>()),
-  bindAnnotations: vi.fn(() => vi.fn()),
-}));
+vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
+vi.mock('../../src/annotation', () => ({ bindAnnotations: vi.fn(() => vi.fn()) }));
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
 
 describe('parse - scatter chart', () => {
+  it.each([
+    ['2', '-3.2e-4', -0.00032],
+    ['"001"', '"2025"', '2025'],
+  ])('keeps completed points while streaming %s and %s', (first, second, complete) => {
+    const chart = new GPTVis({ container: createContainer() });
+    const ready = `vis scatter\ndata\n  - x 1\n    y ${first}\n`;
+    const next = `  - x -3e1\n    y ${second}`;
+    for (let i = 0; i <= next.length; i++) {
+      chart.render(ready + next.slice(0, i));
+      expect(chartOptions.at(-1).data[0]).toEqual({ x: 1, y: JSON.parse(first) });
+    }
+    expect(chartOptions.at(-1).data[1]).toEqual({ x: -30, y: complete });
+    chart.destroy();
+  });
+
+  it('validates completed coordinates without changing public parse results', () => {
+    const chart = new GPTVis({ container: createContainer() });
+    const start = 'vis scatter\ndata\n  - x 1';
+    expect(parse(start).data).toEqual([{ x: 1 }]);
+    expect(() => chart.render(`${start}\n  - x 2`)).toThrow('row 1, axis y');
+    expect(() => chart.render(`${start}\n    y 2\n  - x 3\n    y "001"`)).toThrow('axis y mixes');
+    expect(() => chart.render({ type: 'scatter', data: [{ x: 1 }] })).toThrow('axis y needs');
+    chart.destroy();
+  });
+
   it('should parse basic scatter chart', () => {
     const result = parse(`
 vis scatter

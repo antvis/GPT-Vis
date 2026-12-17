@@ -48,6 +48,8 @@ export type LabelElement = Shape & {
 };
 
 export interface G2AnnotationContext<T extends object> {
+  chart: Chart;
+  viewOptions: MarkOptions;
   chartType: ChartType;
   locale?: string;
   defaults: ReturnType<typeof getAnnotationStyle>;
@@ -216,7 +218,6 @@ export interface G2AnnotationOptions<T extends object> {
   annotations?: RendererAnnotation<T, 'g2'>[];
   mapping: G2AnnotationContext<T>['mapping'];
   themeObject: ReturnType<typeof getThemeObject>;
-  onVisibleData?: (rows: readonly T[]) => void;
 }
 
 /** Bind native marks, source coordinates and shared label layout to a G2 chart. */
@@ -224,7 +225,7 @@ export function bindAnnotations<T extends object>(
   binding: AnnotationBindingOptions<T>,
 ): (() => void) | undefined {
   if (binding.renderer !== 'g2') return;
-  const { chart, chartType, locale, annotations, mapping, themeObject, onVisibleData } = binding;
+  const { chart, chartType, locale, annotations, mapping, themeObject } = binding;
   if (!annotations?.length) return () => {};
   const options = chart.options() as MarkOptions;
   const { baseMarks, viewOptions } = splitSourceOptions(options);
@@ -260,7 +261,6 @@ export function bindAnnotations<T extends object>(
     if (disposed) return [index, mark];
     sourceRows = mark.data;
     visibleData = index.map((i) => mark.data[i]);
-    onVisibleData?.(visibleData);
     return [index, mark];
   };
 
@@ -461,6 +461,8 @@ export function bindAnnotations<T extends object>(
 
   const getScene = () => chart.getContext().canvas!.document;
   const context: G2AnnotationContext<T> = {
+    chart,
+    viewOptions,
     chartType,
     locale,
     defaults,

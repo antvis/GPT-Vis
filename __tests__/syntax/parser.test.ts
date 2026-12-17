@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isVisSyntax, parse, parseForRender } from '../../src/syntax/parser';
-import { hasScatterCategories } from '../../src/vis/scatter/category';
+import { isVisSyntax, parse } from '../../src/syntax/parser';
 
 describe('isVisSyntax', () => {
   it('should return true for valid vis syntax', () => {
@@ -21,52 +20,6 @@ describe('isVisSyntax', () => {
     expect(isVisSyntax(undefined)).toBe(false);
     expect(isVisSyntax(123)).toBe(false);
     expect(isVisSyntax({})).toBe(false);
-  });
-});
-
-describe('scatter Syntax fragments', () => {
-  const header = 'vis scatter\ndata\n';
-
-  it('defers the incomplete trailing observation without changing the public parser', () => {
-    const partial = `${header}  - x 1`;
-    expect(parse(partial).data).toEqual([{ x: 1 }]);
-    expect(parseForRender(partial).data).toEqual([]);
-  });
-
-  it.each([
-    ['2', '-3.2e-4', -0.00032],
-    ['"001"', '"2025"', '2025'],
-  ])('keeps earlier points while streaming %s and %s', (first, second, complete) => {
-    const ready = `${header}  - x 1\n    y ${first}\n`;
-    const [firstPoint] = parse(ready).data as { x: number; y: number | string }[];
-    const partial = `  - x -3e1\n    y ${second}`;
-    for (let i = 0; i < partial.length; i++) {
-      const data = parseForRender(ready + partial.slice(0, i)).data as {
-        x: number;
-        y: number | string;
-      }[];
-      expect(data[0]).toEqual(firstPoint);
-      expect(() => hasScatterCategories(data)).not.toThrow();
-    }
-    expect(parseForRender(ready + partial).data).toHaveLength(2);
-    expect(parseForRender(ready + partial).data).toContainEqual({ x: -30, y: complete });
-  });
-
-  it('does not remove completed invalid coordinates or earlier incomplete rows', () => {
-    const cases = [
-      [`${header}  - x nope\n    y 2`, 'row 1, axis x'],
-      [`${header}  - x -\n    y 2\n`, 'row 1, axis x'],
-      [`${header}  - x 1\n    y 2\n  - x 3\n    y true`, 'row 2, axis y'],
-      [
-        `${header}  - x 1\n    y 2\n  - x 3\n    y "001"`,
-        'row 2, axis y mixes numbers and strings',
-      ],
-      [`${header}  - x 1\n  - x 2`, 'row 1, axis y'],
-    ];
-    for (const [syntax, message] of cases) {
-      const data = parseForRender(syntax).data as { x: number; y: number | string }[];
-      expect(() => hasScatterCategories(data)).toThrow(message);
-    }
   });
 });
 

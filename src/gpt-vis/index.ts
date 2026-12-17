@@ -42,7 +42,7 @@ import type { RadarConfig, RadarInstance } from '../vis/radar';
 import { Radar } from '../vis/radar';
 import type { SankeyConfig, SankeyInstance } from '../vis/sankey';
 import { Sankey } from '../vis/sankey';
-import type { ScatterInput, ScatterInstance } from '../vis/scatter';
+import type { ScatterConfig, ScatterDataItem, ScatterInstance } from '../vis/scatter';
 import { Scatter } from '../vis/scatter';
 import type { SummaryConfig, SummaryInstance } from '../vis/summary';
 import { Summary } from '../vis/summary';
@@ -82,7 +82,8 @@ export type GPTVisConfig =
   | PieConfig
   | RadarConfig
   | SankeyConfig
-  | ScatterInput
+  | ScatterConfig
+  | ScatterConfig<ScatterDataItem<string>>
   | SummaryConfig
   | TableConfig
   | TreemapConfig
@@ -243,7 +244,7 @@ export class GPTVis {
    * `);
    * ```
    */
-  render(config: GPTVisConfig | Record<string, unknown> | string): void {
+  render(config: string | Record<string, unknown>): void {
     let type = '';
     let chartConfig: any;
     // If config is a string, parse it as syntax
