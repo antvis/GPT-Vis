@@ -18,6 +18,7 @@ import { groupedExamplesData } from '../../examplesData';
 import { annotationGuides, getAnnotationOptions } from '../../examplesData/annotationGuides';
 import {
   annotationExample,
+  annotationExampleSdkAvailability,
   annotationGroup,
   annotationGroups,
   annotationHref,
@@ -25,6 +26,7 @@ import {
   annotationVariants,
   annotationsData,
 } from '../../examplesData/annotations';
+import { requiredSdkAvailability } from '../../sdk-availability';
 
 const orderedTypes = annotationGroups.flatMap((group) => [...group.types]);
 const chartGuides = groupedExamplesData.flatMap((group) => group.charts);
@@ -110,9 +112,6 @@ export default async function Content({ params, locale }: Props & { locale: Loca
           id="visual-examples-heading"
           eyebrow={t('01 / EXPLORE')}
           title={t('See it in action.')}
-          description={t(
-            'Previews use the current source. Use an SDK release that supports the configuration you copy.',
-          )}
         />
         <div className="example-live-list">
           {variants.map(({ variant, title, chart: variantChart }) => (
@@ -121,6 +120,11 @@ export default async function Content({ params, locale }: Props & { locale: Loca
                 title={`${t(title)} · ${chartName(variantChart ?? chart)}`}
                 json={annotationExample(example, variantChart ?? chart, variant)}
                 chartId={`${example.type}-${variant}`}
+                sdkAvailability={annotationExampleSdkAvailability(
+                  example,
+                  variantChart ?? chart,
+                  variant,
+                )}
               />
             </div>
           ))}
@@ -145,6 +149,9 @@ export default async function Content({ params, locale }: Props & { locale: Loca
                   type: 'required',
                   description:
                     'Exact annotation type; keep the spelling and capitalization shown here.',
+                  ...('sdkCapability' in example && {
+                    sdkAvailability: requiredSdkAvailability(example.sdkCapability),
+                  }),
                 },
                 ...guide.options,
                 ...getAnnotationOptions(example.type),
@@ -209,6 +216,7 @@ export default async function Content({ params, locale }: Props & { locale: Loca
                   title={`${example.type} · ${chartName(type)}`}
                   json={annotationExample(example, type)}
                   chartId={`${example.type}-${type}`}
+                  sdkAvailability={annotationExampleSdkAvailability(example, type)}
                 />
               </div>
             ))}

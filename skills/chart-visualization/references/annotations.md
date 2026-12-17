@@ -4,7 +4,7 @@
 
 ## 配置职责
 
-图表配置的 `annotations` 是标注数组。公共类型入口为 `Annotation<T>`；`T` 是原始业务数据。各视图只接受适合自己的能力和数据目标。
+在 JSON 图表配置中生成 `annotations` 数组；图表 Syntax 不支持该数组。公共类型入口为 `Annotation<T>`；`T` 是原始业务数据。各视图只接受适合自己的能力和数据目标。
 
 - `type` 选择标注能力。
 - `data` 描述作用的数据、位置或字段映射。使用原始字段，不传 G2/G6 内部 ID、坐标映射函数或绘制配置。
@@ -30,23 +30,6 @@
 }
 ```
 
-Syntax 与 JSON 使用同样的配置层级：
-
-```text
-vis line
-data
-  - time 1
-    value 20
-  - time 2
-    value 50
-  - time 3
-    value 30
-annotations
-  - type mean
-  - type thresholdY
-    threshold 40
-```
-
 ## 基础标注
 
 | type      | data                                   | 专有配置与限制                                                                                           |
@@ -58,9 +41,11 @@ annotations
 | text      | 一个位置                               | label 必填，是文字正文                                                                                   |
 | highlight | 原始数据选择器、表格行列目标或摘要文本 | 强调已有内容；多个标注共同选择并集并统一弱化其他内容                                                     |
 
-path、range、connector、point、text 当前接入 line、area、column、bar、scatter；关系图 network-graph 接入除 range 外的基础标注。pie 当前仅支持 highlight 和下表列出的分析能力。表格和摘要仅使用自身支持的强调及分析能力。
+path、range、connector、point、text 当前接入 line、area、column、bar、scatter；关系图 network-graph 接入除 range 外的基础标注。直方图的 `path` 尚未随 SDK 发布，用 `value` 表示连续样本值、`count` 表示频数；单轴值画贯穿线，至少两个完整坐标画路径。pie 当前仅支持 highlight 和下表列出的分析能力。表格和摘要仅使用自身支持的强调及分析能力。
 
 heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默认仅画描边，不改变色标或其他单元格的透明度。
+
+热力图标注和 `point.dropTo` 自 GPT-Vis `1.6.0` 起支持。
 
 ```json
 [
@@ -79,7 +64,7 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 
 选择器匹配零行或多行、或坐标无法映射时，`text`、`point` 跳过对应标记；`path` 或 `connector` 缺少必需锚点时跳过整条连接。统计图和网络图的 `highlight` 保留所有匹配目标，忽略失配项；若全部失配，不会淡化原图。
 
-`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图只需画动态区间带时，使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
+`range` 的固定 `data` 同时指定两个轴字段时绘制矩形。折线图的动态区间带自 GPT-Vis `1.6.0` 起支持：使用 `type: "range"` 和二维 `range` 数组；此时 `data` 可选，只筛选源数据行。区间段至少需要两个不同的 X 位置，否则不画，也不扩大 Y 轴；`label` 为整条带显示一次。需要标记观测点时，改用 `rangeInside` 或 `rangeOutside`。
 
 ## 选择与强调（17 种分析标注）
 
@@ -103,7 +88,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 - 折线、面积和散点的逐点分析默认给选中观测加脉冲光晕，和原图是否已绘点无关。整系列强调和连续阈值区域不逐点加光晕。
 - maxX/minX、maxY/minY 选择并列极值的所有观测。X/Y 表示数据映射的逻辑轴，不是图表转置后的屏幕方向。
-- first/last 按原始业务顺序选首尾，不按坐标或选择器数组重排。last 省略 data 时跳过空值和非有限数值，标出每个可见系列的最后一个有效观测；没有系列字段时只标一个点。指定 data 时仍按输入顺序取最后一条匹配记录。热力图始终取最后一个有效的匹配格，不逐行或逐列选择。
+- first/last 按原始业务顺序选首尾，不按坐标或选择器数组重排。自 GPT-Vis `1.6.0` 起，last 省略 data 时跳过空值和非有限数值，标出每个可见系列的最后一个有效观测；没有系列字段时只标一个点。指定 data 时仍按输入顺序取最后一条匹配记录。热力图始终取最后一个有效的匹配格，不逐行或逐列选择。
 - topN/bottomN 在候选数据中按图表已有数值映射排名：散点为 y，其他已接入统计图为 value。不要额外传 data.field 覆盖统计图映射。
 - 热力图通过 `row` / `column` 限定候选格，按 `value` 计算，跳过缺失格。命中格默认使用主题文字色描边，不淡化其他格。`first`、`last`、`topN`、`bottomN` 的说明放在格内左上角（如 `First`、`Last`、`Top 1`），不替代居中数值；放不下时只保留描边。
 - n 是正整数，最多选择 n 项；同值保持输入顺序。当前多系列整体排名，不自动逐系列排名。
@@ -134,7 +119,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 - 固定 range 是两个有序有限数值 `[下界, 上界]`。rangeInside 包含端点，rangeOutside 只选择严格在区间外的观测；不增加另一套 inside/outside 配置。
 - rangeInside / rangeOutside 在笛卡尔统计图中绘制区间背景，并强调符合条件的观测；表格和热力图只强调对应行或单元格，不绘制区间背景。
 - 折线的固定区间自动显示上下界参考线；上下界与实际观测一起决定 Y 轴范围。`label: ''` 隐藏标注文字，不隐藏参考线。
-- 折线的动态区间也用 `range`，格式为 `[[原始横轴值, 下界, 上界], ...]`。生成配置时保留图表 `data` 中的实测行，把分析结果按三元组写进标注。三元组第一项原样取自折线的 `time`，不是行号，也不转换值的类型。同一标注中不能重复配置横轴值；未匹配源行的边界不生效。不同系列在同一位置有不同边界时，分别配置标注，用 `data: { group: ... }` 选择系列。
+- 折线的动态区间（自 GPT-Vis `1.6.0` 起支持）也用 `range`，格式为 `[[原始横轴值, 下界, 上界], ...]`。生成配置时保留图表 `data` 中的实测行，把分析结果按三元组写进标注。三元组第一项原样取自折线的 `time`，不是行号，也不转换值的类型。同一标注中不能重复配置横轴值；未匹配源行的边界不生效。不同系列在同一位置有不同边界时，分别配置标注，用 `data: { group: ... }` 选择系列。
 - 只有可绘制的区间段参与 Y 轴定标；孤立的观测有有效边界仍可判定内外。缺失或无效的上下界使区间带断开，该行不参与判定。
 - 折线的 rangeInside / rangeOutside 标记符合条件的观测，并沿用点强调规则淡化未选中的普通点。`style.dimOpacity` 只控制这些普通点，不改变源折线的颜色、线宽或透明度。
 - 统计图使用已有数值映射，表格通过 data.field 指定比较字段。
@@ -209,6 +194,8 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ### 帕累托
 
+`pareto` 自 GPT-Vis `1.6.0` 起支持。
+
 - 在 `column.annotations` 中添加一项 `pareto`，不要加透明柱或用 `path` 模拟累计线。该标注生成累计线、共轴定标、水平门槛虚线、首个达标点、排名轴投影和柱强调。
 - `column.data[].value` 是相对于**完整总体**的 `[0, 1]` 占比，类目唯一，按排名传入。GPT-Vis 按展示顺序累加，不排序、不归一化。AVA 返回 0–100 百分数时除以 100，保留原精度。非零占比须合计为 `1`，不能截取；类目过多时可将剩余占比合并为「其他」。
 - 阈值为 `[0, 1]`，包含等于阈值的观测。空数据或全零数据没有达标标注。总量为零时传零，不传 `NaN`。有正值时阈值 `0` 取第一个显示点，阈值 `1` 取首个达到 100% 的点。
@@ -228,20 +215,20 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ## 统计参考与空间分析（12 种分析标注）
 
-| type       | 最简配置                                    | 支持图表                         |
-| ---------- | ------------------------------------------- | -------------------------------- |
-| mean       | `{"type":"mean"}`                           | line、area、column、bar、scatter |
-| median     | `{"type":"median"}`                         | line、area、column、bar、scatter |
-| quantile   | `{"type":"quantile","p":0.9}`               | line、area、column、bar、scatter |
-| thresholdX | `{"type":"thresholdX","threshold":3}`       | line、area、column、bar、scatter |
-| thresholdY | `{"type":"thresholdY","threshold":40}`      | line、area、column、bar、scatter |
-| target     | `{"type":"target","target":60}`             | line、area、column、bar、scatter |
-| event      | `{"type":"event","data":{"time":3}}`        | line、area、column、bar          |
-| rangeX     | `{"type":"rangeX","range":[2,4]}`           | line、area、column、bar、scatter |
-| rangeY     | `{"type":"rangeY","range":[20,60]}`         | line、area、column、bar、scatter |
-| quadrant   | `{"type":"quadrant","data":{"x":3,"y":40}}` | scatter                          |
-| centroid   | `{"type":"centroid"}`                       | scatter                          |
-| crossing   | `{"type":"crossing","threshold":40}`        | line、area                       |
+| type       | 最简配置                                    | 支持图表                                    |
+| ---------- | ------------------------------------------- | ------------------------------------------- |
+| mean       | `{"type":"mean"}`                           | line、area、column、bar、scatter            |
+| median     | `{"type":"median"}`                         | line、area、column、bar、scatter            |
+| quantile   | `{"type":"quantile","p":0.9}`               | line、area、column、bar、scatter            |
+| thresholdX | `{"type":"thresholdX","threshold":3}`       | line、area、column、bar、scatter、histogram |
+| thresholdY | `{"type":"thresholdY","threshold":40}`      | line、area、column、bar、scatter            |
+| target     | `{"type":"target","target":60}`             | line、area、column、bar、scatter            |
+| event      | `{"type":"event","data":{"time":3}}`        | line、area、column、bar                     |
+| rangeX     | `{"type":"rangeX","range":[2,4]}`           | line、area、column、bar、scatter            |
+| rangeY     | `{"type":"rangeY","range":[20,60]}`         | line、area、column、bar、scatter            |
+| quadrant   | `{"type":"quadrant","data":{"x":3,"y":40}}` | scatter                                     |
+| centroid   | `{"type":"centroid"}`                       | scatter                                     |
+| crossing   | `{"type":"crossing","threshold":40}`        | line、area                                  |
 
 ### 统计参考、阈值线、目标与事件
 
@@ -251,9 +238,11 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 `event` 默认 `axis: "x"`。折线图和面积图只给事件轴位置时，画线并标出可见曲线或面积数据边界的交点；柱状图和条形图只画线。观测之间显示的是曲线读数；重合成一段时只标两端，不显示单值。落在两个类别之间的交点也不显示标签。给完整坐标时，画线并只标出该坐标，不吸附到曲线；用唯一观测选择器时，画线并只标出匹配的可见观测。同一事件线也有指定点时，不自动标交点。指定点和自动交点默认使用相同的脉冲光晕；指定点不淡化其他点。`event` 不检测变化点。
 
-只想画线时用 `path` 并传入单个轴值，只想标点时用 `point`。`1.5.0` 的完整坐标和观测选择器只画线；迁移时可用 `path` 保持原效果，按需保留 `label` 和 `style.lineDash`。
+事件的点标记自 GPT-Vis `1.6.0` 起支持。只想画线时用 `path` 并传入单个轴值，只想标点时用 `point`。`1.5.0` 的完整坐标和观测选择器只画线；迁移时可用 `path` 保持原效果，按需保留 `label` 和 `style.lineDash`。
 
-thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值，可用 `span: [from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
+thresholdX 接受数值、时间或分类位置，thresholdY 接受有限数值。`thresholdY.span` 自 GPT-Vis `1.6.0` 起支持，用 `[from, to]` 指定 X 轴起止位置。两者只绘制参考线，越界部分变色用 thresholdHighlight。
+
+直方图接入 `thresholdX` 和 `path`，**尚未随 SDK 发布**。`thresholdX` 的阈值必须是有限数值，用它标出与上游分析口径一致的均值或分位数；参考线不参与分箱，也不改变 X 轴范围。
 
 `event` 用来定位观测的选择器若匹配不到或匹配多行，会被跳过；只提供事件轴字段时不要求唯一匹配观测。
 
@@ -263,7 +252,7 @@ rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同
 
 `quadrant` 的 `data` 必须包含两个数值轴的分界值。`labels` 分别覆盖 `topRight`、`topLeft`、`bottomLeft`、`bottomRight`，单个名称设为 `""` 隐藏该名称。`label` 控制两条分界线说明，`label: ""` 隐藏全部文字。
 
-`highlight` 可取上述四个区域名之一，例如 `highlight: "topRight"` 只填充右上区域。两条分界线和各区域标签仍保留；省略 `highlight` 时填充所有四个区域。这个参数不选择散点，按观测强调点应另用 `type: "highlight"`。
+`quadrant.highlight` 自 GPT-Vis `1.6.0` 起支持，可取上述四个区域名之一，例如 `highlight: "topRight"` 只填充右上区域。两条分界线和各区域标签仍保留；省略 `highlight` 时填充所有四个区域。这个参数不选择散点，按观测强调点应另用 `type: "highlight"`。
 
 `centroid` 对有效数值坐标对计算普通中心。`weight` 指定原始数据中的权重字段，权重须有限、非负且总和大于零。中心是计算位置，默认用带脉冲光晕的十字标记；`pulse: false` 保留静态光晕。
 

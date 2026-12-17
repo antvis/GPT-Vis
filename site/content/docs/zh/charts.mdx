@@ -1,7 +1,5 @@
 根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
-官网预览使用当前源码。npm 和 CDN 的 `1.5.0` 不包含热力图，也不支持用 `scatter.data[].size` 设置气泡面积。请使用包含这些功能的发布版本，或从源码构建。
-
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
 条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
@@ -9,6 +7,8 @@
 查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
 
 <h2 id="bubble-scatter">气泡散点图</h2>
+
+`scatter.data[].size` 自 GPT-Vis `1.6.0` 起支持。
 
 在散点数据行中用有限正数 `size` 表达第三个变量，例如人口。传原始数值，不要先转为半径：有效值不同时，气泡**面积**与原始数值成正比。缺失、无效或所有有效值相同时使用普通散点大小。`style.mark.point.size` 控制普通点的像素半径，最大气泡的半径是它的两倍。样式尺寸设为 `0` 会隐藏散点，保留坐标轴和标注。参见[散点图交互示例](/zh/examples/scatter-chart#visual-examples)。
 
@@ -33,8 +33,46 @@
 | 阶段与流向   | [漏斗图](/zh/examples/funnel-chart)、[桑基图](/zh/examples/sankey-diagram)                              |
 | 数据分布     | [直方图](/zh/examples/histogram)、[箱线图](/zh/examples/boxplot)、[小提琴图](/zh/examples/violin-chart) |
 | 数值间的关系 | [散点图](/zh/examples/scatter-chart)、[韦恩图](/zh/examples/venn-diagram)                               |
-| 行列矩阵数值 | [热力图](/zh/examples/heatmap) |
+| 行列矩阵数值 | [热力图](/zh/examples/heatmap)                                                                          |
 | 进度与词频   | [水波图](/zh/examples/liquid-chart)、[词云](/zh/examples/wordcloud)                                     |
+
+<h2 id="continuous-histograms">连续直方图</h2>
+
+传入 `number[]` 原始观测，不要传聚合后的区间频数。不填 `bin` 时自动分箱，也可以从以下两种模式中选一种：
+
+| 目标                     | `bin`                                                  |
+| ------------------------ | ------------------------------------------------------ |
+| 大约分成 12 箱           | `{ "mode": "targetCount", "count": 12 }`               |
+| 每箱固定宽 20 个数据单位 | `{ "mode": "fixedWidth", "width": 20, "boundary": 5 }` |
+
+`targetCount` 模式的 `count` 是 1 到 1000 的整数，只表示目标箱数，不保证实际箱数。`fixedWidth` 模式的 `width` 必须是有限正数；`boundary` 可选，默认 `0`，是分箱网格上的任意一条有限边界，不是首箱的起点，也不限制轴范围。等宽分箱左闭右开，默认边界下 `20` 落在 `[20, 40)`。不要混用两种模式的字段。
+
+自动分箱和等宽分箱都可以使用 `binColor.thresholds`。分界值必须有限且严格递增。每根柱按箱中心所在区间着色，中心恰好落在分界值时使用右侧区间的颜色。按区间从小到大使用 `style.palette` 或主题配色；例如两个分界值至少需要三种颜色。着色不拆箱、不重新计数，图例表达的是箱中心所在区间，不是逐条观测所属的区间。
+
+设 `separateZero: true` 时，精确零值（含 `-0`）只在 `x = 0` 处显示为一个带频数标签的独立标记，不占分箱配色。没有零值时不画标记；全零时只画标记。缺失、非数字和非有限值会被忽略。用数值型 `thresholdX` 标出已经算好的均值或分位数，参考线按实际 X 值定位，不吸附到箱中心，也不改变轴范围。
+
+复制示例前，请查看[各项直方图配置的支持版本](/zh/examples/histogram#options)。
+
+```json
+{
+  "type": "histogram",
+  "data": [
+    0, 0, 0, 24, 42, 45, 47, 52, 55, 58, 64, 72, 164, 181, 187, 192, 205, 208, 214, 226, 336, 420
+  ],
+  "axisXTitle": "Latency (ms)",
+  "axisYTitle": "Requests",
+  "bin": { "mode": "fixedWidth", "width": 20 },
+  "binColor": { "thresholds": [100, 300] },
+  "style": { "palette": ["#4e88c7", "#b45b86", "#168c79"] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 126.9, "label": "Mean" },
+    { "type": "thresholdX", "threshold": 224.8, "label": "P90" }
+  ]
+}
+```
+
+示例的均值和 P90 均按包括 3 个零值在内的全部 22 个观测计算。参见[交互式 JSON 和 Syntax 示例](/zh/examples/histogram#visual-examples)。
 
 <h2 id="relationships-and-hierarchies">关系与层级</h2>
 

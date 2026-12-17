@@ -1353,6 +1353,19 @@
 .example-view-toolbar button:hover {
   background: var(--site-paper);
 }
+.example-sdk-note,
+.example-option-sdk {
+  color: var(--site-muted);
+  font-size: 12px;
+}
+.example-sdk-note {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--site-line);
+}
+.example-option-sdk {
+  display: block;
+  margin-top: 4px;
+}
 .example-view-toolbar button:focus-visible,
 .example-live-code:focus-visible,
 .example-theme-trigger:focus-visible {

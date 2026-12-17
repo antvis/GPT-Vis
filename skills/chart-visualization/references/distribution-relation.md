@@ -13,7 +13,7 @@
 }
 ```
 
-`group` 用于区分点的类别系列。`size` 可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小；`style.mark.point.size` 仍是点的像素样式，不是数据量。
+`group` 用于区分点的类别系列。`data[].size` 自 GPT-Vis `1.6.0` 起支持，可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小；`style.mark.point.size` 仍是点的像素样式，不是数据量。
 
 ## `histogram`
 
@@ -21,15 +21,50 @@
 {
   type: 'histogram';
   data: number[];
-  binNumber?: number;
+  bin?:
+    | { mode: 'targetCount'; count: number }
+    | { mode: 'fixedWidth'; width: number; boundary?: number };
+  binColor?: { thresholds: number[] };
+  separateZero?: boolean;
+  annotations?: (
+    | { type: 'thresholdX'; threshold: number; label?: string }
+    | { type: 'path'; data: { value: number } | { count: number } | { value: number; count: number }[]; label?: string }
+  )[];
   axisXTitle?: string;
   axisYTitle?: string;
 }
 ```
 
-传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。
+`bin`、`binColor`、`separateZero` 和直方图上的 `thresholdX`、`path` **尚未随 SDK 发布**。只有目标 SDK 从包含这些能力的源码构建时才生成这些字段；已发布的 SDK 不要传这些选项。
+
+传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。没有分箱要求时省略 `bin`；否则只选一种模式，不混用字段。结构化生成可用 [`bin` 的 JSON Schema](histogram-bin.schema.json)。
+
+- `targetCount`：`count` 是 1 到 1000 的整数，只表示目标箱数，不保证实际箱数。
+- `fixedWidth`：填有限正数 `width`。`boundary` 是可选的有限对齐边界（默认 `0`），不是轴起点。固定分箱左闭右开；跨批数据对齐时保持相同的 `width` 和 `boundary`。
+
+用 `binColor.thresholds` 按**箱中心**着色，不是按观测分组，也不拆箱。传入有限且严格递增的分界值；中心等于分界值时用右侧颜色。N 个阈值至少需要 N+1 种颜色，按区间顺序使用 `style.palette` 或主题色。自动和固定分箱都可着色。不要用这种配色计算实际进入各业务区间的观测数量。
+
+零值有独立业务含义时才启用 `separateZero: true`：精确零值（含 `-0`）仅在连续 X 轴的 `0` 处画一个独立频数标记，不占用分箱配色。缺失、非数字及非有限值不会补零或计入频数。
+
+标注业务已经计算的均值、P50、P90 或 P99 时，每个有限数值用一条 `thresholdX`，并用 `label` 指明口径；不要传箱中心或用于重新计算的 `p`，也不要因为分开显示零值而从计算口径中自行去掉零值。
+
+```json
+{
+  "type": "histogram",
+  "data": [0, 0, 0, 12, 18, 24, 34, 46, 52, 66, 78, 90],
+  "bin": { "mode": "fixedWidth", "width": 20 },
+  "binColor": { "thresholds": [40, 80] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 35, "label": "均值" },
+    { "type": "thresholdX", "threshold": 76.8, "label": "P90" }
+  ]
+}
+```
 
 ## `heatmap`
+
+`type: 'heatmap'` 自 GPT-Vis `1.6.0` 起支持。
 
 ```ts
 {

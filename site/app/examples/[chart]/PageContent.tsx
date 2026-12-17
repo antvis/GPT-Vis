@@ -16,6 +16,7 @@ import {
 import { chartIcons } from '../exampleIcons';
 import { groupedExamplesData } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
+import { requiredSdkAvailability } from '../sdk-availability';
 
 const allCharts = groupedExamplesData.flatMap((group) => group.charts);
 
@@ -122,9 +123,6 @@ export default function ChartDocContent({
           id="visual-examples-heading"
           eyebrow={t('01 / EXPLORE')}
           title={t('See it in action.')}
-          description={t(
-            'Previews use the current source. Use an SDK release that supports the configuration you copy.',
-          )}
         />
         <div className="example-live-list">
           {chartData.examples.map((example, exampleIndex) => (
@@ -134,6 +132,11 @@ export default function ChartDocContent({
               dsl={example.dsl}
               json={example.json}
               chartId={`${chart}-${exampleIndex}`}
+              sdkAvailability={
+                'sdkCapabilities' in example
+                  ? requiredSdkAvailability(...(example.sdkCapabilities ?? []))
+                  : undefined
+              }
             />
           ))}
         </div>

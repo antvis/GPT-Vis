@@ -107,19 +107,16 @@ Pass a reusable theme configuration to the constructor for report-wide styling. 
 
 ## Annotations
 
-Supported charts accept an `annotations` array in JSON or the equivalent nested Syntax. Keep calculation options outside annotation `data`; see [annotation configurations and chart support](/docs/annotations). Summary can also accept `{ type: "summary", text, annotations }` when text highlighting is needed; its `text` remains T8.
+Use a JSON configuration to add an `annotations` array to a supported chart. Chart Syntax does not support the `annotations` array. Keep calculation options outside annotation `data`; see [annotation configurations and chart support](/docs/annotations). For Summary highlights, use `{ type: "summary", text, annotations }` and keep the `text` in T8.
 
-```text
-vis line
-data
-  - time 1
-    value 20
-  - time 2
-    value 50
-  - time 3
-    value 30
-annotations
-  - type mean
-  - type thresholdY
-    threshold 40
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": 1, "value": 20 },
+    { "time": 2, "value": 50 },
+    { "time": 3, "value": 30 }
+  ],
+  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
+}
 ```

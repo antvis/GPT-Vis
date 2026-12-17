@@ -7,17 +7,20 @@ import ts from 'typescript';
 import { docsMarkdown } from '../app/lib/docs-markdown.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = join(site, 'app/lib/i18n.ts');
-const compiled = ts.transpileModule(readFileSync(source, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-}).outputText;
-const evaluated = { exports: {} };
-new Function('require', 'module', 'exports', compiled)(
-  createRequire(source),
-  evaluated,
-  evaluated.exports,
+const require = createRequire(import.meta.url);
+require.extensions['.ts'] = (module, path) => {
+  const { outputText } = ts.transpileModule(readFileSync(path, 'utf8'), {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+  });
+  module._compile(outputText, path);
+};
+const { localeHref, stripLocale, getLocale, getTranslator, localizeSample } = require(
+  join(site, 'app/lib/i18n.ts'),
 );
-const { localeHref, stripLocale, getLocale, getTranslator, localizeSample } = evaluated.exports;
 
 for (const path of [
   '/',
@@ -89,22 +92,10 @@ for (const file of docs) {
   assert.doesNotMatch(docsMarkdown(chinese), /^<h[2-4]|^<span id=/m);
 }
 // Keep published analysis counts, type names, and translated guide copy in sync.
-function readTsData(path) {
-  const code = ts.transpileModule(readFileSync(path, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  const evaluatedModule = { exports: {} };
-  new Function('require', 'module', 'exports', code)(
-    createRequire(path),
-    evaluatedModule,
-    evaluatedModule.exports,
-  );
-  return evaluatedModule.exports;
-}
-const { annotationsData, annotationGroups, annotationHref, annotationVariants } = readTsData(
+const { annotationsData, annotationGroups, annotationHref, annotationVariants } = require(
   join(site, 'app/examples/examplesData/annotations.ts'),
 );
-const { annotationGuides, commonAnnotationOptions } = readTsData(
+const { annotationGuides, commonAnnotationOptions } = require(
   join(site, 'app/examples/examplesData/annotationGuides.ts'),
 );
 const analysisTypes = annotationsData.examples.map(({ type }) => type);

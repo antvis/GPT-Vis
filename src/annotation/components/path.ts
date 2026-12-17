@@ -87,7 +87,10 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
             const x = annotation.data[mapping.x];
             const y = annotation.data[mapping.y];
             if (x === undefined && y === undefined) return [[], []];
-            const a = x === undefined ? 0 : context.tryAxisValue('x', x);
+            const a =
+              x === undefined
+                ? 0
+                : context.tryAxisValue('x', x, true, context.chartType === 'histogram');
             const b = y === undefined ? 0 : context.tryAxisValue('y', y);
             if (a === undefined || b === undefined) return [[], []];
             return native([0], scale, { ...value, x: [a], y: [b] }, coordinate);

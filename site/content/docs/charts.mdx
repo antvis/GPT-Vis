@@ -1,7 +1,5 @@
 Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
-The website previews the current source. The npm and CDN builds of `1.5.0` do not include heatmaps or bubble sizing via `scatter.data[].size`. Use a release that includes those features, or build from source.
-
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
 Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
@@ -9,6 +7,8 @@ Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label
 See live label examples for [bar](/examples/bar-chart#visual-examples), [column](/examples/column-chart#visual-examples), [waterfall](/examples/waterfall-chart#visual-examples), [funnel](/examples/funnel-chart#visual-examples), [pie](/examples/pie-chart#visual-examples), and [liquid](/examples/liquid-chart#visual-examples).
 
 <h2 id="bubble-scatter">Bubble scatter plots</h2>
+
+`scatter.data[].size` is supported since GPT-Vis `1.6.0`.
 
 Add a finite positive `size` to each scatter observation to encode a third variable, such as population. Pass the original value, not a radius: when valid sizes differ, bubble **area** is proportional to that value. Missing or invalid sizes fall back to ordinary dots, as do equal valid sizes. `style.mark.point.size` controls the ordinary dot radius in pixels; the largest bubble uses twice that radius. A style size of `0` hides the points while keeping axes and annotations. See the [scatter examples](/examples/scatter-chart#visual-examples).
 
@@ -27,14 +27,52 @@ For ranked contributions and cumulative coverage, use a column chart with the [`
 
 ## Composition and distribution
 
-| Goal                         | Chart types                                                                                      |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| Parts of a whole             | [Pie](/examples/pie-chart), [Treemap](/examples/treemap)                                         |
-| Stages and flows             | [Funnel](/examples/funnel-chart), [Sankey](/examples/sankey-diagram)                             |
-| Distribution                 | [Histogram](/examples/histogram), [Boxplot](/examples/boxplot), [Violin](/examples/violin-chart) |
-| Relationships between values | [Scatter](/examples/scatter-chart), [Venn](/examples/venn-diagram)                               |
-| Values in a row-column matrix | [Heatmap](/examples/heatmap) |
-| Progress or text frequency   | [Liquid](/examples/liquid-chart), [Word cloud](/examples/wordcloud)                              |
+| Goal                          | Chart types                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| Parts of a whole              | [Pie](/examples/pie-chart), [Treemap](/examples/treemap)                                         |
+| Stages and flows              | [Funnel](/examples/funnel-chart), [Sankey](/examples/sankey-diagram)                             |
+| Distribution                  | [Histogram](/examples/histogram), [Boxplot](/examples/boxplot), [Violin](/examples/violin-chart) |
+| Relationships between values  | [Scatter](/examples/scatter-chart), [Venn](/examples/venn-diagram)                               |
+| Values in a row-column matrix | [Heatmap](/examples/heatmap)                                                                     |
+| Progress or text frequency    | [Liquid](/examples/liquid-chart), [Word cloud](/examples/wordcloud)                              |
+
+<h2 id="continuous-histograms">Continuous histograms</h2>
+
+Pass raw `number[]` observations, not counts by interval. Omit `bin` to let the chart choose its bins, or choose exactly one mode:
+
+| Goal                                   | `bin`                                                  |
+| -------------------------------------- | ------------------------------------------------------ |
+| Aim for about 12 bins                  | `{ "mode": "targetCount", "count": 12 }`               |
+| Use bins of width 20 in the input unit | `{ "mode": "fixedWidth", "width": 20, "boundary": 5 }` |
+
+In `targetCount` mode, `count` is an integer from 1 to 1000, used as a hint rather than a guarantee. In `fixedWidth` mode, `width` must be positive and finite. The optional finite `boundary` is any edge on the grid (default `0`), not the first bin or the start of the axis. Fixed-width bins are left-inclusive and right-exclusive, so `20` goes into `[20, 40)` with the default boundary. Do not mix fields from the two modes.
+
+Use `binColor.thresholds` with automatic or fixed-width bins. Pass finite, strictly increasing breakpoints. Each bin takes the color for its center, with a center exactly at a breakpoint assigned to the higher range. The colors come from `style.palette` or the theme, in ascending order: two breakpoints require at least three colors. Coloring never splits or recounts a bin. The legend describes bin centers, not the number of individual observations inside each color range.
+
+Set `separateZero: true` to count exact zeros (including `-0`) in one labeled marker at `x = 0`, outside the bin colors. No zeros means no marker; all zeros means only the marker. Missing, nonnumeric, and nonfinite entries are ignored. Use numeric `thresholdX` references for externally calculated means and quantiles: lines use the actual X value and neither snap to bins nor change the axis domain.
+
+Before copying this example, check [SDK availability for the histogram options](/examples/histogram#options).
+
+```json
+{
+  "type": "histogram",
+  "data": [
+    0, 0, 0, 24, 42, 45, 47, 52, 55, 58, 64, 72, 164, 181, 187, 192, 205, 208, 214, 226, 336, 420
+  ],
+  "axisXTitle": "Latency (ms)",
+  "axisYTitle": "Requests",
+  "bin": { "mode": "fixedWidth", "width": 20 },
+  "binColor": { "thresholds": [100, 300] },
+  "style": { "palette": ["#4e88c7", "#b45b86", "#168c79"] },
+  "separateZero": true,
+  "annotations": [
+    { "type": "thresholdX", "threshold": 126.9, "label": "Mean" },
+    { "type": "thresholdX", "threshold": 224.8, "label": "P90" }
+  ]
+}
+```
+
+The example's mean and P90 include all 22 observations, including the 3 zeros. See the [interactive JSON and Syntax examples](/examples/histogram#visual-examples).
 
 ## Relationships and hierarchies
 
