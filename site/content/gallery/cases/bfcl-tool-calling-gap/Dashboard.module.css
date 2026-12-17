@@ -1,0 +1,100 @@
+.controlStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.resetBtn {
+  width: 100%;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.filterHint {
+  margin: 0;
+  color: var(--demo-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chartCaption {
+  margin: 6px 0 0;
+  color: var(--demo-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.chartCaption strong {
+  color: var(--demo-ink);
+}
+
+.detailTable {
+  min-width: 880px;
+}
+
+.detailTable th,
+.detailTable td {
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+
+.detailTable .modelCell {
+  text-align: start;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detailTable .textCell {
+  text-align: start;
+}
+
+.tableActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.toggleRowsBtn {
+  min-height: 36px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+  color: var(--demo-accent);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggleRowsBtn:hover {
+  background: var(--demo-tint);
+  color: var(--demo-ink);
+}
+
+.disclosureBody {
+  display: grid;
+  gap: 10px;
+  padding-top: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.disclosureBody p,
+.disclosureBody ul {
+  margin: 0;
+}
+
+.sourceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-left: 18px;
+}
+
+.sourceLinks a {
+  color: var(--demo-accent);
+  text-underline-offset: 3px;
+}

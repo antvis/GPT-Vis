@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
+import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -177,6 +179,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
