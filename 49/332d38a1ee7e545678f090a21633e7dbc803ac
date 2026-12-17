@@ -1,0 +1,61 @@
+__tests__/helpers/panel-element.ts
+  s_67a60f677161f4::t_f7bf51369d0c80 1-14
+src/vis/concat/index.ts
+  s_67a60f677161f4::t_bedb9d767c46f3 11-14,16-22,35,39,43
+  s_67a60f677161f4::t_f7084c81a0aba4 15
+  s_67a60f677161f4::t_b3141d6db2159d 1-10,23-34,36-38,40-42
+__tests__/vis/concat.test.ts
+  s_67a60f677161f4::t_86acedfcf989f4 108-115
+  s_67a60f677161f4::t_f7bf51369d0c80 1-6,8-107,116-123
+  s_67a60f677161f4::t_9d8f4491772b2e 7
+src/vis/facet/index.ts
+  s_67a60f677161f4::t_b3141d6db2159d 3-14
+  s_67a60f677161f4::t_bedb9d767c46f3 1-2,15-27,29-104
+  s_67a60f677161f4::t_f7084c81a0aba4 28
+src/util/panel-grid.ts
+  s_67a60f677161f4::t_f7084c81a0aba4 18
+  s_67a60f677161f4::t_bedb9d767c46f3 1-2,9-10,13-17,19-162,266,271,309,313-317,334,371
+  s_67a60f677161f4::t_cb92cd690c43c6 3-8,11-12
+__tests__/visual/charts/facet/chart-facet-balanced-four-panels.ts
+  s_67a60f677161f4::t_91a14e7823d227 1-4
+src/gpt-vis/index.ts
+  s_67a60f677161f4::t_342967dc1d5298 13,16,104,186,188,271-274
+src/vis/facet/README.md
+  s_67a60f677161f4::t_342967dc1d5298 1-17
+__tests__/vis/facet.test.ts
+  s_67a60f677161f4::t_9d8f4491772b2e 7
+  s_67a60f677161f4::t_f7bf51369d0c80 2-4,15-16,31,143
+src/vis/concat/README.md
+  s_67a60f677161f4::t_342967dc1d5298 1-16
+src/index.ts
+  s_67a60f677161f4::t_b3141d6db2159d 17
+  s_67a60f677161f4::t_342967dc1d5298 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "49332d38a1ee7e545678f090a21633e7dbc803ac",
+  "prompts": {},
+  "sessions": {
+    "s_67a60f677161f4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f4c-79bb-7ab0-8cbf-0f9a1e48a3ee",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_342967dc1d5298": 28,
+    "t_519ab8c4157ac1": 27,
+    "t_86acedfcf989f4": 31,
+    "t_91a14e7823d227": 27,
+    "t_9d8f4491772b2e": 31,
+    "t_b3141d6db2159d": 28,
+    "t_bedb9d767c46f3": 28,
+    "t_cb92cd690c43c6": 28,
+    "t_f7084c81a0aba4": 28,
+    "t_f7bf51369d0c80": 31
+  }
+}
