@@ -3,6 +3,7 @@ __tests__/visual/category-comparisons.ts
 site/content/docs/zh/charts.mdx
   s_11b6e4d7b88e4b::t_27983425aec1ac 17-24,26,28-31,39-43,45-62,66-75
   s_11b6e4d7b88e4b::t_47391654b3abab 25,27,32-38,44,63-65,96
+  s_11b6e4d7b88e4b::t_9abe97ba378f2d 76
 __tests__/vis/scatter.test.ts
   s_11b6e4d7b88e4b::t_27983425aec1ac 9-12
 src/index.ts
@@ -38,8 +39,10 @@ __tests__/util/component/axis.test.ts
 src/annotation/runtime/g2.ts
   s_11b6e4d7b88e4b::t_47391654b3abab 227
   s_11b6e4d7b88e4b::t_27983425aec1ac 219,263,299,304
+  s_11b6e4d7b88e4b::t_3118a1cb6015aa 298
 src/annotation/registry.ts
   s_11b6e4d7b88e4b::t_27983425aec1ac 9,173
+  s_11b6e4d7b88e4b::t_3118a1cb6015aa 174-177
 __tests__/visual/annotations/dumbbell/annotation-scatter-dumbbell.ts
   s_11b6e4d7b88e4b::t_47391654b3abab 1-14
 __tests__/visual/charts/scatter/chart-scatter-dumbbell.ts
@@ -54,6 +57,7 @@ src/annotation/components/dumbbell.ts
 site/content/docs/charts.mdx
   s_11b6e4d7b88e4b::t_27983425aec1ac 17-24,26,28-31,39-43,45-64,66-75
   s_11b6e4d7b88e4b::t_47391654b3abab 25,27,32-38,44,65,90-97
+  s_11b6e4d7b88e4b::t_9abe97ba378f2d 76
 __tests__/visual/charts/bullet/chart-bullet-multiple-metrics.ts
   s_11b6e4d7b88e4b::t_47391654b3abab 1
 skills/chart-visualization/SKILL.md
@@ -130,7 +134,9 @@ src/vis/scatter/index.ts
   },
   "trace_turns": {
     "t_27983425aec1ac": 46,
+    "t_3118a1cb6015aa": 49,
     "t_47391654b3abab": 46,
-    "t_6c41bf864ed61c": 46
+    "t_6c41bf864ed61c": 46,
+    "t_9abe97ba378f2d": 49
   }
 }
