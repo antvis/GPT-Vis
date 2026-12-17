@@ -12,7 +12,29 @@ vi.mock('../../src/annotation', () => ({ bindAnnotations: vi.fn(() => vi.fn()) }
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
 
+beforeEach(() => {
+  chartOptions.length = 0;
+  vi.mocked(bindAnnotations).mockClear();
+});
+
 describe('parse - scatter chart', () => {
+  it('defers only the unfinished trailing point when rendering scatter Syntax', () => {
+    const chart = new GPTVis({ container: createContainer() });
+    const partial = 'vis scatter\ndata\n  - x 1\n    y 2\n  - x 3\n    y -';
+    expect(parse(partial).data).toEqual([
+      { x: 1, y: 2 },
+      { x: 3, y: '-' },
+    ]);
+    chart.render(partial);
+    expect(chartOptions.at(-1).data).toEqual([{ x: 1, y: 2 }]);
+    chart.render(`${partial}4`);
+    expect(chartOptions.at(-1).data).toEqual([
+      { x: 1, y: 2 },
+      { x: 3, y: -4 },
+    ]);
+    chart.destroy();
+  });
+
   it.each([
     ['2', '-3.2e-4', -0.00032],
     ['"001"', '"2025"', '2025'],
@@ -152,11 +174,158 @@ axisYTitle 收入（元）
   });
 });
 
-describe('render - scatter theme', () => {
-  beforeEach(() => {
-    chartOptions.length = 0;
-    vi.mocked(bindAnnotations).mockClear();
+describe('render - scatter coordinates and labels', () => {
+  it('uses a band for numeric-looking category names and retains the source fields', () => {
+    interface Row {
+      x: number;
+      y: string;
+      label?: string;
+    }
+    const data: Row[] = [
+      { y: '001', x: 0.425, label: 'Strong' },
+      { y: '1', x: 0 },
+      { y: '002', x: 0.1, label: '' },
+    ];
+    const config: ScatterConfig<Row> = {
+      data,
+      label: { format: '.0%' },
+    };
+    Scatter(options).render(config);
+    const spec = chartOptions.at(-1);
+    expect(spec).not.toHaveProperty('coordinate');
+    expect(spec).toMatchObject({
+      type: 'point',
+      encode: { x: 'x', y: 'y' },
+      scale: { y: { type: 'band' } },
+    });
+    expect(spec.data[0]).toBe(data[0]);
+    expect(data.map(spec.labels[0].text)).toEqual(['Strong', '0%', '']);
+    expect(bindAnnotations).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        mapping: { x: 'x', y: 'y', series: undefined, data },
+      }),
+    );
   });
+
+  it('passes the group mapping and category axis titles to the renderer', () => {
+    const data = [
+      { y: 'Pair', x: -2, group: 'B' },
+      { y: 'Pair', x: 4, group: 'A' },
+    ];
+    Scatter(options).render({
+      data,
+      axisXTitle: 'Conversion',
+      axisYTitle: 'Cohort',
+      annotations: [{ type: 'dumbbell' }],
+    });
+    expect(chartOptions.at(-1).axis).toMatchObject({
+      x: { title: 'Conversion' },
+      y: { title: 'Cohort', labelWordWrap: true },
+    });
+    expect(bindAnnotations).toHaveBeenLastCalledWith(
+      expect.objectContaining({ mapping: { x: 'x', y: 'y', series: 'group', data } }),
+    );
+  });
+
+  it('rejects mixed and invalid category data without rendering a partial graph', () => {
+    const scatter = Scatter(options);
+    const rows = [
+      { x: 2024, y: 2 },
+      { x: '2025', y: 2 },
+    ];
+    expect(() => scatter.render({ data: rows } as never)).toThrow(
+      'row 2, axis x needs a finite number; put categories on y',
+    );
+    expect(() =>
+      scatter.render({
+        data: [
+          { x: 1, y: 3 },
+          { x: 2, y: '003' },
+        ],
+      } as never),
+    ).toThrow('row 2, axis y mixes numbers and strings');
+    expect(() => scatter.render({ data: [{ x: 1, y: NaN }] })).toThrow(
+      'row 1, axis y needs a finite number or a string',
+    );
+    expect(() => scatter.render({ data: [{ x: 'A', y: 'B' }] } as never)).toThrow(
+      'axis x needs a finite number; put categories on y',
+    );
+    expect(chartOptions).toHaveLength(0);
+  });
+
+  it('preserves numeric rows that also carry category and value as business fields', () => {
+    const data = [{ x: 1, y: 2, category: 'A', value: 9 }];
+    Scatter(options).render({ data });
+    expect(chartOptions.at(-1).encode).toEqual({ x: 'x', y: 'y', size: 5 });
+  });
+
+  it('infers the only numeric axis and skips annotations with no compatible axis', () => {
+    const scatter = Scatter(options);
+    const data = [{ y: 'A', x: 2 }];
+    const implicit = { type: 'mean' };
+    scatter.render({
+      data,
+      annotations: [
+        implicit,
+        { type: 'target', target: 3 },
+        { type: 'median', axis: 'x' },
+        { type: 'mean', axis: 'y' },
+        { type: 'centroid' },
+        {
+          type: 'target',
+          data: [
+            { x: 2, y: 'A' },
+            { x: 3, y: 'B' },
+          ],
+        },
+      ],
+    } as never);
+    expect(bindAnnotations).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        annotations: [
+          { type: 'mean', axis: 'x' },
+          { type: 'target', target: 3, axis: 'x' },
+          { type: 'median', axis: 'x' },
+        ],
+      }),
+    );
+    expect(implicit).toEqual({ type: 'mean' });
+    scatter.render({
+      data: [{ x: 1, y: 2 }],
+      annotations: [{ type: 'mean' }, { type: 'dumbbell' }],
+    } as never);
+    expect(bindAnnotations).toHaveBeenLastCalledWith(
+      expect.objectContaining({ annotations: [{ type: 'mean' }] }),
+    );
+  });
+
+  it('formats explicit numeric labels and defaults to Y without changing coordinates or tooltip', () => {
+    const data = [
+      { x: 1, y: 9, label: 0.125 },
+      { x: 2, y: 0.2 },
+      { x: 3, y: 1, label: 0 },
+    ];
+    Scatter(options).render({ data, label: { format: '.1%' } });
+    const spec = chartOptions.at(-1);
+    expect(spec.encode).toEqual({ x: 'x', y: 'y', size: 5 });
+    expect(spec.data.map(spec.labels[0].text)).toEqual(['12.5%', '20.0%', '0.0%']);
+    expect(spec.tooltip.items.map(({ channel }: { channel: string }) => channel)).toEqual([
+      'x',
+      'y',
+    ]);
+  });
+
+  it('does not enable labels just because a data row has label text', () => {
+    const scatter = Scatter(options);
+    const data = [{ x: 1, y: 9, label: 'Show only on request' }];
+    scatter.render({ data });
+    expect(chartOptions.at(-1).labels).toBeUndefined();
+    scatter.render({ data, label: false });
+    expect(chartOptions.at(-1).labels).toEqual([]);
+  });
+});
+
+describe('render - scatter theme', () => {
   it('accepts interface rows in the original config and infers custom annotation fields', () => {
     interface Row {
       x: number;
