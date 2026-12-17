@@ -11,9 +11,10 @@ export { Boxplot } from './vis/boxplot';
 export type { BoxplotConfig, BoxplotDataItem } from './vis/boxplot';
 export { Column } from './vis/column';
 export type { ColumnConfig, ColumnDataItem } from './vis/column';
-export type { ConcatConfig, FacetConfig } from './vis/composition';
+export type { ConcatConfig } from './vis/concat';
 export { DualAxes } from './vis/dual-axes';
 export type { DualAxesConfig, DualAxesSeriesItem } from './vis/dual-axes';
+export type { FacetConfig } from './vis/facet';
 export { FishboneDiagram } from './vis/fishbone-diagram';
 export type {
   FishboneDiagramConfig,

@@ -10,14 +10,10 @@ import type { BoxplotConfig, BoxplotInstance } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
 import type { ColumnConfig, ColumnInstance } from '../vis/column';
 import { Column } from '../vis/column';
-import {
-  Composition,
-  prepareComposition,
-  type ConcatConfig,
-  type FacetConfig,
-} from '../vis/composition';
+import { Concat, prepareConcat, type ConcatConfig } from '../vis/concat';
 import type { DualAxesConfig, DualAxesInstance } from '../vis/dual-axes';
 import { DualAxes } from '../vis/dual-axes';
+import { Facet, prepareFacet, type FacetConfig } from '../vis/facet';
 import type { FishboneDiagramConfig, FishboneDiagramInstance } from '../vis/fishbone-diagram';
 import { FishboneDiagram } from '../vis/fishbone-diagram';
 import type { FlowDiagramConfig, FlowDiagramInstance } from '../vis/flow-diagram';
@@ -105,7 +101,7 @@ type ChartInstance =
   | BarInstance
   | BoxplotInstance
   | ColumnInstance
-  | ReturnType<typeof Composition>
+  | ReturnType<typeof Concat>
   | DualAxesInstance
   | FlowDiagramInstance
   | FunnelInstance
@@ -187,9 +183,9 @@ export class GPTVis {
     bar: Bar,
     boxplot: Boxplot,
     column: Column,
-    concat: Composition,
+    concat: Concat,
     'dual-axes': DualAxes,
-    facet: Composition,
+    facet: Facet,
     'flow-diagram': FlowDiagram,
     funnel: Funnel,
     heatmap: Heatmap,
@@ -272,7 +268,10 @@ export class GPTVis {
     if (type === 'concat' || type === 'facet') {
       if (typeof config === 'string')
         throw new Error(`Chart type "${type}" requires a JSON config object.`);
-      chartConfig = prepareComposition(chartConfig, this.options.locale);
+      chartConfig =
+        type === 'concat'
+          ? prepareConcat(chartConfig)
+          : prepareFacet(chartConfig, this.options.locale);
     }
 
     const chartFactory = GPTVis.chartRegistry[type];

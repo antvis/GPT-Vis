@@ -1,40 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  Composition,
-  prepareComposition,
-  type ConcatConfig,
-  type FacetConfig,
-} from '../../src/vis/composition';
-import { chartOptions, MockElement } from '../helpers/renderers';
+import { GPTVis, type FacetConfig } from '../../src';
+import { PanelElement } from '../helpers/panel-element';
+import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
 vi.mock('@antv/component', async (original) => ({
   ...(await original<Record<string, unknown>>()),
   measureTextWidth: (text: string) => text.length * 7.2,
 }));
 
-class PanelElement extends MockElement {
-  ownerDocument = { createElement: () => new PanelElement() };
-
-  constructor() {
-    super();
-    Object.assign(this.style, { setProperty: vi.fn() });
-  }
-
-  append(child: MockElement) {
-    this.appendChild(child);
-  }
-}
-
 function setup() {
   const container = new PanelElement();
-  const composition = Composition({
-    container: container as unknown as HTMLElement,
-    locale: 'en-US',
-  });
-  const render = (config: ConcatConfig | FacetConfig) =>
-    composition.render(prepareComposition(config, 'en-US'));
-  return { ...composition, render, container };
+  const vis = new GPTVis({ container: container as unknown as HTMLElement, locale: 'en-US' });
+  return { render: vis.render.bind(vis), destroy: vis.destroy.bind(vis), container };
 }
 
 const facet: FacetConfig = {
@@ -49,97 +28,9 @@ const facet: FacetConfig = {
   chart: { type: 'scatter' },
 };
 
-describe('panel composition', () => {
+describe('facet', () => {
   beforeEach(() => {
     chartOptions.length = 0;
-  });
-
-  it('shares the signed stack extents and ticks across column panels', () => {
-    const { render } = setup();
-    render({
-      type: 'concat',
-      shareScales: ['value'],
-      charts: [
-        {
-          type: 'column',
-          label: false,
-          stack: true,
-          data: [
-            { category: 'A', value: -8, group: 'a' },
-            { category: 'A', value: -7, group: 'b' },
-          ],
-        },
-        { type: 'column', label: false, data: [{ category: 'B', value: 20 }] },
-      ],
-    });
-    const scale = { domain: [-15, 20], nice: false, tickCount: 5 };
-    expect(chartOptions.map(({ scale }) => scale.y)).toEqual([scale, scale]);
-    expect(chartOptions.map(({ children }) => children[0].data[0].category)).toEqual(['A', 'B']);
-    expect(chartOptions.map(({ children }) => children[1].data)).toEqual([[0], [0]]);
-  });
-
-  it('keeps the bar scales independent when share is omitted', () => {
-    const { render } = setup();
-    render({
-      type: 'concat',
-      charts: [
-        { type: 'bar', data: [{ category: 'A', value: -10 }] },
-        { type: 'bar', data: [{ category: 'B', value: 30 }] },
-      ],
-    });
-    expect(chartOptions[0].scale.y).not.toEqual(chartOptions[1].scale.y);
-  });
-
-  it('renders independent mixed children, inheriting styles without overwriting local overrides', () => {
-    const { render, container } = setup();
-    render({
-      type: 'concat',
-      title: 'Revenue',
-      style: { palette: ['#176957'], backgroundColor: '#fafafa' },
-      charts: [
-        {
-          type: 'line',
-          data: [
-            { time: 1, value: 2 },
-            { time: 2, value: 5 },
-          ],
-        },
-        { type: 'pie', data: [{ category: 'B', value: 2 }], style: { palette: ['#be6700'] } },
-        { type: 'scatter', data: [{ x: 1, y: 2 }] },
-      ],
-    });
-    expect(container.children[0].children[0].children[0].textContent).toBe('Revenue');
-    expect(chartOptions.map((c) => c.theme.category10[0])).toEqual([
-      '#176957',
-      '#be6700',
-      '#176957',
-    ]);
-    expect(chartOptions[1].theme.view.viewFill).toBe('#fafafa');
-    expect(chartOptions[1].coordinate.type).toBe('theta');
-  });
-
-  it('shares only the value axis across compatible types', () => {
-    setup().render({
-      type: 'concat',
-      shareScales: ['value'],
-      charts: [
-        { type: 'column', label: false, data: [{ category: 'A', value: 20 }] },
-        {
-          type: 'line',
-          data: [
-            { time: 1, value: 30 },
-            { time: 2, value: 35 },
-          ],
-        },
-      ],
-    });
-    for (const { scale } of chartOptions) {
-      expect(scale.y.domain).toEqual([0, 35]);
-      expect(scale.x).toBeUndefined();
-    }
-    const [column, line] = chartOptions;
-    expect(line.paddingTop).toBe(column.paddingTop);
-    expect(line.paddingBottom).toBe(column.paddingBottom);
   });
 
   it('shares categories without synthesizing rows, with stable group colors', () => {
@@ -245,20 +136,11 @@ describe('panel composition', () => {
     [{ ...facet, chart: { type: 'pie' } }, 'chart.type'],
     [{ ...facet, chart: { type: 'scatter', data: [] } }, 'chart.data'],
     [{ ...facet, chart: { type: 'line' } }, 'includeOverall'],
-    [{ type: 'concat', charts: [facet] }, 'charts[0].type'],
-    [
-      { type: 'concat', shareScales: ['value'], charts: [{ type: 'pie', data: [] }] },
-      'charts[0].type',
-    ],
-    [
-      { type: 'concat', charts: [{ type: 'area', data: [{ time: 'Jan', value: null }] }] },
-      'charts[0].data[0].value',
-    ],
   ] as const)('rejects invalid config %# without replacing prior content', (input, path) => {
     const { render, container } = setup();
     render(facet);
     const previous = container.children[0];
-    expect(() => render(input as unknown as ConcatConfig)).toThrow(path);
+    expect(() => render(input)).toThrow(path);
     expect(container.children[0]).toBe(previous);
     expect(chartOptions).toHaveLength(3);
   });
