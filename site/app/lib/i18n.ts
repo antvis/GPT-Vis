@@ -8,6 +8,10 @@ export function getLocale(pathname: string): Locale {
   return /^\/zh(?:\/|$)/.test(pathname) ? 'zh' : 'en';
 }
 
+export function chartLocale(locale: Locale) {
+  return locale === 'zh' ? 'zh-CN' : 'en-US';
+}
+
 export function stripLocale(path: string): string {
   return path.replace(/^\/zh(?=\/|[?#]|$)/, '') || '/';
 }

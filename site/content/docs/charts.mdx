@@ -2,6 +2,8 @@ Choose a chart for the relationship you want to show. Each example page includes
 
 <h2 id="number-format">Number formats</h2>
 
+Site examples use the page language for default units. In your own app, pass the page locale to the constructor rather than changing chart data.
+
 Pass original numbers without rescaling. Numeric ticks, data labels and generated annotation values use compact notation by default. Omit `locale` or use `en-US` for K, M, B and T. Use `new GPTVis({ container, locale: 'zh-CN' })` for 万, 亿 and 万亿. For example, `71154055238` displays as `71.15B` or `711.54亿`, while the tooltip shows `71,154,055,238`. Values below `1` in absolute magnitude retain up to four significant digits. Numeric axes can increase precision to distinguish adjacent ticks.
 
 Override only the component you need. `axisXFormat` and `axisYFormat` apply to logical numeric axes. Horizontal bars still use `axisYFormat` for values; dual axes use `series[n].axisYFormat`. `tooltip.format` affects tooltip values only, and `annotations[n].format` affects that annotation's generated numbers only. Explicit formats are D3 strings and keep their original semantics: `label: { format: '.4~s' }` restores SI labels for large values such as `71.15G`.

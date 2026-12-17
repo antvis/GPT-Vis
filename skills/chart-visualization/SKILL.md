@@ -53,7 +53,7 @@ chart.destroy();
 | `width` / `height` | `number`                | 可选，像素尺寸；确保容器有可计算的宽高                      |
 | `theme`            | `VisualizationTheme`    | `'default'`，内置名称或完整 ThemeSpec 对象                  |
 | `wrapper`          | `boolean`               | `false`，开启外层工具栏与标签页等 UI                        |
-| `locale`           | `string`                | `'en-US'`，wrapper 与支持本地化的图表文案；中文用 `'zh-CN'` |
+| `locale`           | `string`                | 默认 `'en-US'`，控制数值单位、wrapper 和本地化文案；中文页面传 `'zh-CN'` |
 
 除 Summary 外，配置都包含 `type`，并支持以下通用字段；各参考只列出图表数据和特有参数：
 

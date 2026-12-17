@@ -32,7 +32,7 @@ export function ChartExample({ title, dsl, json, chartId, sdkAvailability }: Cha
   const hasCode = Boolean(dsl);
   const input = syntax === 'json' && supportsJson ? json : (dsl ?? json);
   const code = useMemo(
-    () => (input ? exampleCode(localizeSample(input, locale), theme) : ''),
+    () => (input ? exampleCode(localizeSample(input, locale), theme, locale) : ''),
     [input, locale, theme],
   );
   const syntaxLabel = !supportsJson || !presetThemeId(theme) ? 'Syntax + JavaScript' : 'Syntax';
