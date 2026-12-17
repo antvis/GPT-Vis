@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -16,6 +17,7 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * BarDataItem is the type for each data item in the bar chart.
@@ -40,6 +42,8 @@ export interface BarConfig {
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<BarDataItem, 'g2', 'bar'>[];
@@ -80,7 +84,7 @@ export interface BarInstance {
  * ```
  */
 export const Bar = (options: VisualizationOptions): BarInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -152,9 +156,12 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       stacked: hasGroupField && stack,
     };
     const showLabel = label !== false;
+    const formatValue = getTooltipFormatter(config.tooltip, locale);
     const cartesianAxis = getAxis(
       {
         chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel },
+        locale,
+        axisYFormat: config.axisYFormat,
         xValues: data.map(({ category }) => category),
         container,
         chartWidth: width,
@@ -175,6 +182,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       transform,
       labels: getLabels(rendererTheme, {
         type: 'bar',
+        locale,
         label,
         text: 'value',
         grouped: layout.grouped,
@@ -184,7 +192,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
         items: [
           (d: any) => ({
             name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
+            value: formatValue(d.value),
           }),
         ],
       },
@@ -216,6 +224,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bar',
+      locale,
       chart,
       annotations: config.annotations,
       mapping: {

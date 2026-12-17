@@ -1,9 +1,10 @@
+import type * as G2 from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Column, type ColumnConfig } from '../../../src/vis/column';
 import { chartOptions } from '../../helpers/renderers';
 
 vi.mock('@antv/g2', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@antv/g2')>();
+  const original = await importOriginal<typeof G2>();
   const { MockChart } = await import('../../helpers/renderers');
   return {
     ...original,
@@ -34,6 +35,20 @@ function render(data = rows, threshold = 0.8, options: Partial<ColumnConfig> = {
 describe('column Pareto annotation', () => {
   beforeEach(() => {
     chartOptions.length = 0;
+  });
+
+  it('keeps axis, label, tooltip and annotation overrides independent', () => {
+    const { children, axis } = render(rows, 0.8, {
+      axisYFormat: '.2f',
+      label: { format: '.1%' },
+      tooltip: { format: '.2%' },
+      annotations: [{ type: 'pareto', threshold: 0.8, format: '.3%' }],
+    });
+    expect(axis.y.labelFormatter(0.25)).toBe('0.25');
+    expect(children[0].labels[0].formatter(0.25)).toBe('25.0%');
+    expect(children[0].tooltip.items[0](rows[1]).value).toBe('25.00%');
+    expect(children[1].tooltip.items[0]({ share: 0.8 }).value).toBe('80.00%');
+    expect(children[4].labels[0].text()).toBe('80.000% threshold');
   });
 
   it('computes the native cumulative series and cutoff in column order', () => {

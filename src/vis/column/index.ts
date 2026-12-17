@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -16,6 +17,7 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * ColumnDataItem is the type for each data item in the column chart.
@@ -40,6 +42,8 @@ export interface ColumnConfig {
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<ColumnDataItem, 'g2', 'column'>[];
@@ -108,7 +112,13 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const share = config.annotations?.some((a) => a.type === 'pareto')
+      ? { format: '.1~%' }
+      : undefined;
+    const formatValue = getTooltipFormatter(config.tooltip ?? share, locale);
     const cartesianAxisOptions = {
+      locale,
+      axisYFormat: config.axisYFormat ?? share?.format,
       xValues: data.map(({ category }) => category),
       axisXTitle,
       axisYTitle,
@@ -183,7 +193,8 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       transform,
       labels: getLabels(rendererTheme, {
         type: 'column',
-        label,
+        locale,
+        label: share && (label === true || label === undefined) ? share : label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
@@ -192,7 +203,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
         items: [
           (d: any) => ({
             name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
+            value: formatValue(d.value),
           }),
         ],
       },
@@ -221,6 +232,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       chartType: 'column',
       chart,
       locale,
+      formatTooltipValue: formatValue,
       annotations: config.annotations,
       mapping: {
         x: 'category',

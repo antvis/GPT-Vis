@@ -1,7 +1,7 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
-import { formatCompactNumber } from '../number-format';
+import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
 
 type CartesianAxisOptions = {
@@ -12,6 +12,9 @@ type CartesianAxisOptions = {
   xValues?: unknown[];
   axisXTitle?: string | false;
   axisYTitle?: string | false;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  locale?: string;
 };
 
 type IntervalAxisChart = {
@@ -72,21 +75,31 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
             : 'center',
   };
   const category = numericX ? undefined : createCategoryAxis({ ...options, ...rules }, theme);
+  // Numeric time coordinates (e.g. 2024) are not measures. Keep G2's native ticks by default.
+  const timeAxis = options.chart?.type === 'line' || options.chart?.type === 'area';
+  const formatX = timeAxis
+    ? resolveNumberFormatter(options.axisXFormat)
+    : getAxisFormatter(options.axisXFormat, options.locale);
   const gridFilter = theme.axisY?.gridFilter ?? theme.axis?.gridFilter;
+  const formatY = getAxisFormatter(options.axisYFormat, options.locale);
   const axis: Record<'x' | 'y', AxisComponent> = {
     x: {
       title: axisXTitle || false,
-      ...(category?.labels ?? { ...numericLabels, ...horizontalNumericLabels }),
+      ...(category?.labels ?? {
+        ...numericLabels,
+        ...horizontalNumericLabels,
+        ...(formatX && { labelFormatter: formatX }),
+      }),
     },
     y: {
       title: axisYTitle || false,
       ...numericLabels,
       ...(rules.transposed ? horizontalNumericLabels : {}),
-      ...value?.axis,
+      labelFormatter: formatY,
       ...(value?.zeroLine
         ? {
             gridFilter: (tick: GridTick, index: number, ticks: GridTick[]) =>
-              tick.label !== '0' && (gridFilter?.(tick, index, ticks) ?? true),
+              tick.label !== formatY(0) && (gridFilter?.(tick, index, ticks) ?? true),
           }
         : {}),
     },
@@ -154,11 +167,9 @@ function getIntervalValueAxis({ type, data, stacked, labels = true }: IntervalAx
     }
   }
   const zeroLine = min < 0 && max > 0;
-  const valueAxis = { labelFormatter: formatCompactNumber };
-  if (!labels || min === max) return { axis: valueAxis, scale: { nice: true }, zeroLine };
+  if (!labels || min === max) return { scale: { nice: true }, zeroLine };
   const headroom = (max - min) * (type === 'bar' ? 0.16 : 0.14);
   return {
-    axis: valueAxis,
     scale: {
       nice: true,
       domainMin: min < 0 ? min - headroom : min,

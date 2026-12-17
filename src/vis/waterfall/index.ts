@@ -3,10 +3,12 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
 import { getAxis, getLabels } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -29,6 +31,8 @@ export interface WaterfallConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   label?: DataLabelConfig;
   style?: ThemeStyle & {
     /**
@@ -129,7 +133,7 @@ function generateLinkData(data: any[]) {
  * ```
  */
 export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
 
   /**
@@ -176,9 +180,12 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
 
     // Generate link data for connecting lines
     const linkData = generateLinkData(transformedData);
+    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
     const cartesianAxis = getAxis(
       {
         chart: { type: 'waterfall', data: transformedData },
+        axisYFormat: config.axisYFormat,
+        locale,
         xValues: data.map(({ category }) => category),
         container,
         chartWidth: width,
@@ -229,6 +236,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
           },
           labels: getLabels(rendererTheme, {
             type: 'waterfall',
+            locale,
             label,
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
             style: {
@@ -240,9 +248,9 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
           tooltip: {
             title: (d: any) => d.category,
             items: [
-              { field: '__value__', name: '数值' },
-              { field: '__start__', name: '起始' },
-              { field: '__end__', name: '结束' },
+              { field: '__value__', name: '数值', valueFormatter },
+              { field: '__start__', name: '起始', valueFormatter },
+              { field: '__end__', name: '结束', valueFormatter },
             ],
           },
         },

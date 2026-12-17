@@ -9,6 +9,9 @@ export type VisualizationTheme = BuiltinThemeName | ThemeSpec;
 /** Show, hide, or set a D3 number format for a chart's data labels. */
 export type DataLabelConfig = boolean | { format: string };
 
+/** D3 number format applied only to numeric tooltip values. */
+export type TooltipConfig = { format: string };
+
 /** Common construction options shared by every visualization. */
 export interface VisualizationOptions {
   container: string | HTMLElement;

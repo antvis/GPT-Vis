@@ -1,6 +1,24 @@
 Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
-By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
+<h2 id="number-format">Number formats</h2>
+
+Pass original numbers without rescaling. Numeric ticks, data labels and generated annotation values use compact notation by default. Omit `locale` or use `en-US` for K, M, B and T. Use `new GPTVis({ container, locale: 'zh-CN' })` for 万, 亿 and 万亿. For example, `71154055238` displays as `71.15B` or `711.54亿`, while the tooltip shows `71,154,055,238`. Values below `1` in absolute magnitude retain up to four significant digits. Numeric axes can increase precision to distinguish adjacent ticks.
+
+Override only the component you need. `axisXFormat` and `axisYFormat` apply to logical numeric axes. Horizontal bars still use `axisYFormat` for values; dual axes use `series[n].axisYFormat`. `tooltip.format` affects tooltip values only, and `annotations[n].format` affects that annotation's generated numbers only. Explicit formats are D3 strings and keep their original semantics: `label: { format: '.4~s' }` restores SI labels for large values such as `71.15G`.
+
+```ts
+chart.render({
+  type: 'column',
+  data: [{ category: 'Q1', value: 0.1286 }, { category: 'Q2', value: 0.2439 }],
+  axisYTitle: 'Growth',
+  axisYFormat: '.0%',
+  label: { format: '.1%' },
+  tooltip: { format: '.2%' },
+  annotations: [{ type: 'maxY', format: '.2%' }],
+});
+```
+
+In Syntax, write `axisYFormat ".0%"` at the top level and indent `format ".2%"` under a `tooltip` block. Annotations still require JSON.
 
 Bar, column, waterfall, funnel, pie, liquid, and heatmap charts share the `label` option. Set `label: false` to hide data labels, `label: true` to enable them with their default format, or `label: { format: ',.2f' }` to enable them with a D3 number format. In Syntax, use a top-level `label` block with an indented `format ",.2f"` line. Pie shares and liquid fill levels are fractions, so use `.2%` to display `0.375` as `37.50%`. Formatting leaves category names, custom heatmap cell text, funnel conversion annotations, axis ticks, and tooltips unchanged.
 

@@ -1,8 +1,14 @@
 import { Chart } from '@antv/g2';
 import { group, max, min, quantile } from '@antv/vendor/d3-array';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import { getAxis, getColorLegend } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -24,6 +30,8 @@ export interface ViolinConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & {
     startAtZero?: boolean;
   };
@@ -140,10 +148,11 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
       ),
     );
     // Keep the boxplot's min/max whiskers and quartiles as the source for both marks.
+    const valueFormatter = getTooltipFormatter(config.tooltip, options.locale);
     const tooltip = {
       title: ({ category, group }: Pick<ViolinDataItem, 'category' | 'group'>) =>
         hasGroupField && group ? `${category} / ${group}` : category,
-      items: Object.values(boxChannels),
+      items: Object.values(boxChannels).map((field) => ({ field, valueFormatter })),
     };
     const encode = {
       x: 'category',
@@ -197,6 +206,8 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
       axis: getAxis(
         {
           chart: { type: 'violin' },
+          locale: options.locale,
+          axisYFormat: config.axisYFormat,
           xValues: data.map(({ category }) => category),
           container,
           chartWidth: width,

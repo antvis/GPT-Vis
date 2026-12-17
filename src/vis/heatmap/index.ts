@@ -7,13 +7,14 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
 import { CHART_FONT_FAMILY, getLabels } from '../../util';
 import { resolveContainer } from '../../util/container';
 import { resolveChartLocale } from '../../util/locale';
-import { formatCompactNumber } from '../../util/number-format';
+import { formatCompactNumber, getTooltipFormatter } from '../../util/number-format';
 
 export type HeatmapDataItem = {
   row: string;
@@ -30,6 +31,7 @@ export interface HeatmapConfig {
   axisXTitle?: string;
   axisYTitle?: string;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   annotations?: RendererAnnotation<HeatmapDataItem, 'g2', 'heatmap'>[];
   theme?: VisualizationTheme;
   style?: ThemeStyle;
@@ -229,7 +231,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
                 labelFill: legendInk,
                 labelFillOpacity: 1,
                 labelFormatter: ({ label }: { label: number }) =>
-                  formatCompactNumber(Number(label)),
+                  formatCompactNumber(Number(label), locale),
                 showHandle: true,
                 handleShape: 'basic',
                 handleMarkerSymbol: legendHandleSymbol,
@@ -249,6 +251,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
           : false,
       labels: getLabels(rendererTheme, {
         type: 'heatmap',
+        locale,
         label,
         hasExplicitLabelFill,
         style: { pointerEvents: 'none' },
@@ -271,7 +274,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
           {
             field: 'value',
             name: isChinese ? '数值' : 'Value',
-            valueFormatter: String,
+            valueFormatter: getTooltipFormatter(config.tooltip, locale),
           },
         ],
       },
@@ -285,13 +288,14 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
     cleanupAnnotations = bindAnnotations<HeatmapDataItem>({
       renderer: 'g2',
       chartType: 'heatmap',
+      locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'column', y: 'row', value: 'value', data: cells, selectorData },
       themeObject: appearance,
     });
     if (limit > 0)
-      cleanupLegend = bindLegendProbe(chart, container.ownerDocument, span, hoverPaint);
+      cleanupLegend = bindLegendProbe(chart, container.ownerDocument, span, hoverPaint, locale);
     chart.render();
   };
 
@@ -342,7 +346,13 @@ function sampleValue(
   return nearest;
 }
 
-function bindLegendProbe(chart: Chart, ownerDocument: Document, span: number, paint: HoverPaint) {
+function bindLegendProbe(
+  chart: Chart,
+  ownerDocument: Document,
+  span: number,
+  paint: HoverPaint,
+  locale?: string,
+) {
   const scene = () => chart.getContext().canvas?.document;
   let legend: Legend | undefined;
   let cellsByValue: Map<number, Cell[]> | undefined;
@@ -430,7 +440,7 @@ function bindLegendProbe(chart: Chart, ownerDocument: Document, span: number, pa
       activeValue = match;
     }
     // Override the continuous component's interpolated readout with the observed value.
-    legend.showIndicator(match, formatCompactNumber(match));
+    legend.showIndicator(match, formatCompactNumber(match, locale));
   };
 
   const detach = () => {
@@ -477,7 +487,7 @@ function bindLegendProbe(chart: Chart, ownerDocument: Document, span: number, pa
   }) => {
     const value = event.data?.data?.value;
     if (event.nativeEvent && typeof value === 'number')
-      legend?.showIndicator(value, formatCompactNumber(value));
+      legend?.showIndicator(value, formatCompactNumber(value, locale));
   };
 
   chart.on('afterrender', sync);

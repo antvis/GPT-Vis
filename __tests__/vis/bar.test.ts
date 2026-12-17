@@ -150,7 +150,7 @@ describe('render - bar theme', () => {
     expect(label.formatter(2.18)).toBe('+2.18');
     expect(label.formatter(-10.88)).toBe('−10.88');
     expect(chartOption.axis.y.labelFormatter(2.18)).toBe('2.18');
-    expect(interval.tooltip.items[0](data[0]).value).toBe(2.18);
+    expect(interval.tooltip.items[0](data[0]).value).toBe('2.18');
   });
 
   it('bar preserves an explicit label fill', () => {

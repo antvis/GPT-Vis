@@ -129,7 +129,7 @@ describe('render - column theme', () => {
     Column(options).render({ data: [{ category: 'A', value: 1234 }], label: { format: ',.2f' } });
     const { labels, axis } = chartOptions.at(-1);
     expect(labels[0].formatter(1234)).toBe('1,234.00');
-    expect(axis.y.labelFormatter(1234)).toBe('1.234k');
+    expect(axis.y.labelFormatter(1234)).toBe('1.23K');
   });
 
   it('draws a solid zero baseline for mixed signs even when labels are disabled', () => {

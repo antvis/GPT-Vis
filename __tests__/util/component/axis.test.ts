@@ -47,7 +47,7 @@ describe('Cartesian axis label policy', () => {
     expect(domainMin).toBeLessThan(-20_000);
     expect(nice).toBe(true);
     expect(axis.y.tickMethod).toBeUndefined();
-    expect(axis.y.labelFormatter(1500)).toBe('1.5k');
+    expect(axis.y.labelFormatter(1500)).toBe('1.5K');
   });
 
   it('selects horizontal, 45° and 90° category layouts as the same container narrows', () => {
@@ -234,7 +234,8 @@ describe('Cartesian axis label policy', () => {
     expect(config.axis.x.labelTextAlign('1000000', 0)).toBe('center');
     expect(config.axis.x.labelTextAlign({}, 0, [{}, {}])).toBe('left');
     expect(config.axis.x.labelTextAlign({}, 1, [{}, {}])).toBe('right');
-    expect(config.axis.y.labelFormatter).toBeUndefined();
+    expect(config.axis.y.labelFormatter(0.125)).toBe('0.125');
+    expect(config.axis.x.labelFormatter(1000000)).toBe('1M');
     expect(config.scale.x).toEqual({ nice: true });
     expect(config.data[0]).toEqual({ x: 1000000, y: 0.125 });
   });
@@ -294,7 +295,7 @@ describe('Cartesian axis label policy', () => {
   it('does not truncate continuous numeric ticks or inherit category rotation', () => {
     const { x } = getAxis({ chart: { type: 'histogram' } }).axis;
     expect(x.labelWordWrap).toBeUndefined();
-    expect(x.labelFormatter).toBeUndefined();
+    expect(x.labelFormatter(12345)).toBe('12.35K');
     expect(x.transform).toEqual([{ type: 'hide' }]);
   });
 

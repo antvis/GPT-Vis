@@ -1,11 +1,17 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getElementHoverScaleInteraction,
   resolveChartLocale,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 const WORD_CLOUD_MAX_WORDS = 50;
 const WORD_CLOUD_FONT_FAMILY = 'Impact';
@@ -114,6 +120,7 @@ export interface WordCloudConfig {
   title?: string;
   subtitle?: string;
   locale?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -167,9 +174,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
     } = config;
     const chartLocale = resolveChartLocale(renderLocale);
     const labels = WORD_CLOUD_LABELS[chartLocale];
-    const valueFormatter = new Intl.NumberFormat(chartLocale, {
-      maximumFractionDigits: 2,
-    });
+    const valueFormatter = getTooltipFormatter(config.tooltip, chartLocale);
     const percentageFormatter = new Intl.NumberFormat(chartLocale, {
       style: 'percent',
       maximumFractionDigits: 2,
@@ -247,7 +252,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
         items: [
           (d: PreparedWordCloudDataItem) => ({
             name: labels.weight,
-            value: valueFormatter.format(d.value),
+            value: valueFormatter(d.value),
           }),
           (d: PreparedWordCloudDataItem) => ({
             name: labels.rank,

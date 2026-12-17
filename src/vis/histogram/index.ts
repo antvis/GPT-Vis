@@ -3,9 +3,15 @@ import { bisector } from '@antv/vendor/d3-array';
 import { bindAnnotations } from '../../annotation';
 import { validateAnnotationTypes, type RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import { getAxis, getChartVisualTokens } from '../../util';
 import { resolveChartLocale } from '../../util/locale';
+import { formatCompactNumber, getTooltipFormatter } from '../../util/number-format';
 
 type HistogramPosition = { value: number; count: number };
 type RegisteredAnnotation = RendererAnnotation<HistogramPosition, 'g2', 'histogram'>;
@@ -33,6 +39,9 @@ export interface HistogramConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 }
@@ -71,7 +80,6 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   const chartLocale = resolveChartLocale(locale);
   const isChinese = chartLocale === 'zh-CN';
-  const formatCount = new Intl.NumberFormat(chartLocale);
   let chart: Chart | null = null;
 
   /**
@@ -131,6 +139,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       autoFit: true,
     });
 
+    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
     const bins = {
       animate: false,
       // Unlike interval, rect places both bin edges on a quantitative scale.
@@ -156,7 +165,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           : { range: colors },
       },
       tooltip: {
-        items: [{ channel: 'y', name: '频数' }],
+        items: [{ channel: 'y', name: '频数', valueFormatter }],
       },
     };
 
@@ -181,7 +190,10 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           encode: { x: 'value', y: 'count', y1: () => 0 },
           zIndex: 1,
           style: { stroke: zeroColor, lineWidth: 5 },
-          tooltip: { title: () => 'x = 0', items: [{ channel: 'y', name: '频数' }] },
+          tooltip: {
+            title: () => 'x = 0',
+            items: [{ channel: 'y', name: '频数', valueFormatter }],
+          },
         },
         {
           ...zero,
@@ -197,7 +209,8 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           },
           labels: [
             {
-              text: () => `${isChinese ? '零值：' : 'Zeros: '}${formatCount.format(zeroCount)}`,
+              text: () =>
+                `${isChinese ? '零值：' : 'Zeros: '}${formatCompactNumber(zeroCount, locale)}`,
               position: 'right',
               fontWeight: 600,
               pointerEvents: 'none',
@@ -212,7 +225,17 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     const chartOptions: any = {
       ...(zeroCount ? { type: 'view', children, insetTop: ZERO_LABEL_INSET } : bins),
       title: title ? { title, subtitle } : '',
-      axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'histogram' } }, rendererTheme).axis,
+      axis: getAxis(
+        {
+          axisXTitle,
+          axisYTitle,
+          axisXFormat: config.axisXFormat,
+          axisYFormat: config.axisYFormat,
+          locale,
+          chart: { type: 'histogram' },
+        },
+        rendererTheme,
+      ).axis,
       legend:
         coloring && binSamples.length
           ? { color: { title: isChinese ? '箱中心' : 'Bin center', showTitle: true } }
@@ -226,6 +249,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     bindAnnotations<HistogramPosition>({
       renderer: 'g2',
       chartType: 'histogram',
+      locale,
       chart,
       annotations: activeAnnotations,
       mapping: { x: 'value', y: 'count', data: [] },

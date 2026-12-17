@@ -1,4 +1,5 @@
 import type { ChartType } from '../../types';
+import { resolveNumberFormatter } from '../../util/number-format';
 import { labelConnectors, nativePercentageLabels, type LabelConnector } from '../label';
 import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
@@ -35,14 +36,14 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
                 series: new Set(selectedRows(mapping, [...wholeSeries])),
               },
         data: rows,
-        label: getLabel(annotation.label, share, rows.length),
+        label: getLabel(annotation, share, rows.length),
         style: annotation.style,
       });
       if (chartType === 'heatmap') return highlights;
       highlights.forEach((highlight) =>
         labelConnectors.set(highlight, contributionConnector(chartType)),
       );
-      if (rows.length === 1 && annotation.label === undefined)
+      if (rows.length === 1 && annotation.label === undefined && !annotation.format)
         highlights.forEach((highlight) => nativePercentageLabels.add(highlight));
       return highlights;
     }),
@@ -54,7 +55,7 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
       const highlights = highlight.create({
         scope: 'element',
         data: rows.map((row) => ({ row, column: annotation.data.column })),
-        label: getLabel(annotation.label, share, rows.length),
+        label: getLabel(annotation, share, rows.length),
         style: annotation.style,
       });
       highlights.forEach((highlight) =>
@@ -121,12 +122,18 @@ function contributionConnector(chartType: ChartType): LabelConnector {
   };
 }
 
-function getLabel(label: string | undefined, share: number, count: number) {
+function getLabel(
+  { label, format }: { label?: string; format?: string },
+  share: number,
+  count: number,
+) {
   if (label !== undefined) return label;
-  const percentage = new Intl.NumberFormat('en-US', {
-    style: 'percent',
-    maximumFractionDigits: 1,
-  }).format(share);
+  const percentage =
+    resolveNumberFormatter(format)?.(share) ??
+    new Intl.NumberFormat('en-US', {
+      style: 'percent',
+      maximumFractionDigits: 1,
+    }).format(share);
   return `${count > 1 ? `Selected ${count} items` : 'Contribution'}: ${percentage}`;
 }
 

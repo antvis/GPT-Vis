@@ -2,7 +2,12 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
@@ -13,6 +18,7 @@ import {
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
@@ -34,6 +40,9 @@ export interface AreaConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
@@ -78,7 +87,7 @@ const DEFAULT_COLOR = '#3A95FF';
  * ```
  */
 export const Area = (options: VisualizationOptions): AreaInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
@@ -109,6 +118,9 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
+      locale,
+      axisXFormat: config.axisXFormat,
+      axisYFormat: config.axisYFormat,
       axisXTitle,
       axisYTitle,
       xValues: data.map(({ time }) => time),
@@ -146,11 +158,12 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     const backgroundColor = rendererTheme.view!.viewFill as string;
     const fillColor = getLinearGradientColor(colors[0] || DEFAULT_COLOR, backgroundColor);
     const areaOpacity = areaMark.fillOpacity ?? CHART_STYLE_DEFAULTS.areaOpacity;
+    const formatValue = getTooltipFormatter(config.tooltip, locale);
     const tooltip = {
       items: [
         (d: any) => ({
           name: hasGroupField ? d.group : axisYTitle || d.time,
-          value: d.value,
+          value: formatValue(d.value),
         }),
       ],
     };
@@ -273,6 +286,7 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'area',
+      locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },

@@ -1,6 +1,11 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
@@ -11,6 +16,7 @@ import {
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
 } from '../../util';
+import { getAxisFormatter, getTooltipFormatter } from '../../util/number-format';
 
 /**
  * DualAxesSeriesItem defines a single series in the dual-axes chart.
@@ -19,6 +25,7 @@ export type DualAxesSeriesItem = {
   type: 'line' | 'column';
   data: number[];
   axisYTitle?: string;
+  axisYFormat?: string;
 };
 
 /**
@@ -31,6 +38,7 @@ export interface DualAxesConfig {
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle & {
     startAtZero?: boolean;
@@ -93,7 +101,7 @@ function transformData(series: DualAxesSeriesItem[], categories: string[]) {
  * ```
  */
 export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupCrosshairAxisLabels: (() => void) | null = null;
@@ -181,12 +189,14 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     );
 
     // Create children configurations for each series
+    const formatValue = getTooltipFormatter(config.tooltip, locale);
     const children = seriesMeta.map(({ item, yField, displayName, color }) => {
+      const labelFormatter = getAxisFormatter(item.axisYFormat, locale);
       const tooltip = {
         items: [
           (datum: Record<string, unknown>) => ({
             name: displayName,
-            value: datum[yField],
+            value: formatValue(datum[yField]),
           }),
         ],
       };
@@ -199,6 +209,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             titleFill: color,
             titleFontWeight: 500,
             ...rendererTheme.axis,
+            labelFormatter,
           },
         };
         return {
@@ -227,6 +238,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             titleFontWeight: 500,
             grid: false,
             ...rendererTheme.axis,
+            labelFormatter,
           },
         };
         // line type

@@ -2,7 +2,12 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getAxis,
@@ -10,6 +15,7 @@ import {
   getColorLegend,
   getPointHighlightState,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
@@ -40,6 +46,9 @@ export interface ScatterConfig<T extends ScatterDataItem = ScatterRow> {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: ScatterAnnotation<T>[];
@@ -78,7 +87,7 @@ export interface ScatterInstance {
  * ```
  */
 export const Scatter = (options: VisualizationOptions): ScatterInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupAnnotations: (() => void) | undefined;
@@ -141,6 +150,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
     const legend = getColorLegend(hasGroupField);
+    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -153,7 +163,17 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       encode,
       legend: legend && scale.size ? { ...legend, size: false } : legend,
       scale,
-      axis: getAxis({ axisXTitle, axisYTitle, chart: { type: 'scatter' } }, rendererTheme).axis,
+      axis: getAxis(
+        {
+          axisXTitle,
+          axisYTitle,
+          axisXFormat: config.axisXFormat,
+          axisYFormat: config.axisYFormat,
+          locale,
+          chart: { type: 'scatter' },
+        },
+        rendererTheme,
+      ).axis,
       style: {
         ...pointMark,
         ...(!hasGroupField ? { fill: colors[0] } : {}),
@@ -166,8 +186,8 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       tooltip: {
         title: (d: any) => (d?.group ? d.group : false),
         items: [
-          { channel: 'x', name: axisXTitle ?? 'x' },
-          { channel: 'y', name: axisYTitle ?? 'y' },
+          { channel: 'x', name: axisXTitle ?? 'x', valueFormatter },
+          { channel: 'y', name: axisYTitle ?? 'y', valueFormatter },
         ],
       },
       interaction: {
@@ -182,6 +202,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'scatter',
+      locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'x', y: 'y', series: hasGroupField ? 'group' : undefined, data },
