@@ -6,11 +6,15 @@
  * Library Association, 112(4):364-371, doi:10.5195/jmla.2024.1812）公开在 OSF 的门禁计数数据。
  * 原数据为 East Carolina University 的 Laupus Health Sciences Library，由 Sensource 门禁设备记录，
  * 已去除姓名等可识别信息。原始文件保存于同目录 data/GateCountsPrePost_NoExams.csv.gz
- * （11,662 行，686 天：2018-01-13 至 2020-01-11），按 CC BY 4.0 发布。
+ * （11,662 行），按 CC BY 4.0 发布。按 StartDate 与 PrePost 字段，数据为
+ * 2018-01-14 至 2020-01-12；686 是纳入分析的样本日数量，并非这段区间内的连续日历日。
  *
- * 口径：每行是某天某小时的进馆人次（Enters）。工作日 = 周一至周五，共 485 天；
- * 周末 = 周六、周日，共 201 天。图中数值为「平均每天该小时」的进馆人次 = 该小时合计 / 天数。
- * 数据是论文研究的周末延长开放前（2018-01-13 至 2019-01-10）与后（2019-01-11 至 2020-01-11）。
+ * 口径：每行是某天某小时的进馆人次（Enters），不是馆内人数或座位占用，也不代表需求。
+ * 本作品按周六、周日归为「周末」，周一至周五归为「工作日」（论文扩时本身还包括周五）。
+ * 图中数值为「平均每天该小时」的进馆人次 = 该小时合计 / 样本天数。观测只覆盖 07:00—23:00，
+ * 且各日实际开馆时间不同，未开馆时段的 0 表示没有记录到进馆，不能理解为没有人想进馆。
+ * 分段按 CSV 的 PrePost 字段：延长开放前 2018-01-14 至 2019-01-11（含 01-11），
+ * 延长开放后 2019-01-12 至 2020-01-12。
  */
 
 export type HourPoint = {
@@ -24,9 +28,9 @@ export type PeriodKey = 'all' | 'pre' | 'post';
 export type DayKey = 'weekday' | 'weekend';
 
 export const periods: { value: PeriodKey; label: string; note: string }[] = [
-  { value: 'all', label: '全部数据', note: '2018-01-13 至 2020-01-11 · 686 天' },
-  { value: 'pre', label: '延长开放前', note: '2018-01-13 至 2019-01-10 · 340 天' },
-  { value: 'post', label: '延长开放后', note: '2019-01-11 至 2020-01-11 · 346 天' },
+  { value: 'all', label: '全部数据', note: '2018-01-14 至 2020-01-12 · 686 个样本日（非连续日历）' },
+  { value: 'pre', label: '延长开放前', note: '2018-01-14 至 2019-01-11 · 340 个样本日' },
+  { value: 'post', label: '延长开放后', note: '2019-01-12 至 2020-01-12 · 346 个样本日' },
 ];
 
 export const hourlyByPeriod: Record<PeriodKey, HourPoint[]> = {
