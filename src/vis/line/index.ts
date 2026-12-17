@@ -11,6 +11,7 @@ import {
   getColorLegend,
   getSharedTooltipInteraction,
 } from '../../util';
+import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -70,7 +71,9 @@ export interface LineInstance {
  * line.destroy();
  * ```
  */
-export const Line = (options: VisualizationOptions): LineInstance => {
+export const Line = (options: VisualizationOptions): LineInstance => createLine(options);
+
+export function createLine(options: VisualizationOptions, panel?: PanelScales) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
@@ -103,7 +106,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
     const cartesianAxisOptions = {
       axisXTitle,
       axisYTitle,
-      xValues: data.map(({ time }) => time),
+      xValues: panel?.x?.domain ?? data.map(({ time }) => time),
       container,
       chartWidth: width,
       chartHeight: height,
@@ -145,11 +148,11 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     // Configure chart encode based on whether there's a group field
     let encode: any = {};
-    const scaleConfig: any = { y: { nice: true } };
+    const scaleConfig: any = { y: panel?.y ?? { nice: true }, ...(panel?.x && { x: panel.x }) };
 
     if (hasGroupField) {
       encode = { x: 'time', y: 'value', color: 'group' };
-      scaleConfig.color = { range: colors };
+      scaleConfig.color = panelColor(data, colors, panel);
     } else {
       encode = { x: 'time', y: 'value' };
     }
@@ -195,7 +198,8 @@ export const Line = (options: VisualizationOptions): LineInstance => {
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
-      legend: getColorLegend(hasGroupField),
+      ...panelPadding(panel),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: getSharedTooltipInteraction({ crosshairs: true }),
       },
@@ -236,5 +240,6 @@ export const Line = (options: VisualizationOptions): LineInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

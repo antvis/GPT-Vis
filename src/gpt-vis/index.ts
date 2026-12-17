@@ -10,6 +10,12 @@ import type { BoxplotConfig, BoxplotInstance } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
 import type { ColumnConfig, ColumnInstance } from '../vis/column';
 import { Column } from '../vis/column';
+import {
+  Composition,
+  prepareComposition,
+  type ConcatConfig,
+  type FacetConfig,
+} from '../vis/composition';
 import type { DualAxesConfig, DualAxesInstance } from '../vis/dual-axes';
 import { DualAxes } from '../vis/dual-axes';
 import type { FishboneDiagramConfig, FishboneDiagramInstance } from '../vis/fishbone-diagram';
@@ -65,7 +71,9 @@ export type GPTVisConfig =
   | BarConfig
   | BoxplotConfig
   | ColumnConfig
+  | ConcatConfig
   | DualAxesConfig
+  | FacetConfig
   | FlowDiagramConfig
   | FunnelConfig
   | HeatmapConfig
@@ -97,6 +105,7 @@ type ChartInstance =
   | BarInstance
   | BoxplotInstance
   | ColumnInstance
+  | ReturnType<typeof Composition>
   | DualAxesInstance
   | FlowDiagramInstance
   | FunnelInstance
@@ -178,7 +187,9 @@ export class GPTVis {
     bar: Bar,
     boxplot: Boxplot,
     column: Column,
+    concat: Composition,
     'dual-axes': DualAxes,
+    facet: Composition,
     'flow-diagram': FlowDiagram,
     funnel: Funnel,
     heatmap: Heatmap,
@@ -238,7 +249,7 @@ export class GPTVis {
    * `);
    * ```
    */
-  render(config: string | Record<string, unknown>): void {
+  render(config: string | GPTVisConfig | Record<string, unknown>): void {
     let type = '';
     let chartConfig: any;
     // If config is a string, parse it as syntax
@@ -258,8 +269,10 @@ export class GPTVis {
       );
     }
 
-    if (!type) {
-      throw new Error('Chart type is required');
+    if (type === 'concat' || type === 'facet') {
+      if (typeof config === 'string')
+        throw new Error(`Chart type "${type}" requires a JSON config object.`);
+      chartConfig = prepareComposition(chartConfig, this.options.locale);
     }
 
     const chartFactory = GPTVis.chartRegistry[type];
@@ -279,7 +292,7 @@ export class GPTVis {
           locale: this.options.locale || 'en-US',
         });
       } else {
-        this.wrapperInstance.update(config);
+        this.wrapperInstance.update(config, type);
       }
       chartContainer = this.wrapperInstance.chartContainer;
     }

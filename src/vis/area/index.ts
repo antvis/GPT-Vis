@@ -13,6 +13,7 @@ import {
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
 } from '../../util';
+import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
@@ -77,7 +78,9 @@ const DEFAULT_COLOR = '#3A95FF';
  * area.destroy();
  * ```
  */
-export const Area = (options: VisualizationOptions): AreaInstance => {
+export const Area = (options: VisualizationOptions): AreaInstance => createArea(options);
+
+export function createArea(options: VisualizationOptions, panel?: PanelScales) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -111,7 +114,7 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     const cartesianAxisOptions = {
       axisXTitle,
       axisYTitle,
-      xValues: data.map(({ time }) => time),
+      xValues: panel?.x?.domain ?? data.map(({ time }) => time),
       container,
       chartWidth: width,
       chartHeight: height,
@@ -166,14 +169,14 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     // Configure chart encode and transform based on stack and group
     let encode: any = {};
     let transform: any = [];
-    const scaleConfig: any = { y: { nice: true } };
+    const scaleConfig: any = { y: panel?.y ?? { nice: true }, ...(panel?.x && { x: panel.x }) };
     let children: any = [];
 
     if (hasGroupField && stack) {
       // Stacked area chart
       encode = { x: 'time', y: 'value', color: 'group' };
       transform = [{ type: 'stackY' }];
-      scaleConfig.color = { range: colors };
+      scaleConfig.color = panelColor(data, colors, panel);
       children = [
         {
           type: 'area',
@@ -184,7 +187,7 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
     } else if (hasGroupField) {
       // Multi-line area chart (not stacked)
       encode = { x: 'time', y: 'value', color: 'group' };
-      scaleConfig.color = { range: colors };
+      scaleConfig.color = panelColor(data, colors, panel);
       children = [
         {
           type: 'area',
@@ -260,7 +263,8 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
-      legend: getColorLegend(hasGroupField),
+      ...panelPadding(panel),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: getSharedTooltipInteraction({ crosshairs: true }),
         ...(hasGroupField ? getSeriesHighlightByColorInteraction() : {}),
@@ -302,5 +306,6 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

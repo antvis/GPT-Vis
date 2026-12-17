@@ -72,7 +72,9 @@ export interface PieInstance {
  * pie.destroy();
  * ```
  */
-export const Pie = (options: VisualizationOptions): PieInstance => {
+export const Pie = (options: VisualizationOptions): PieInstance => createPie(options);
+
+export function createPie(options: VisualizationOptions, inPanel = false) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -144,8 +146,13 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
         count: data.length,
         buildText:
           (formatShare) =>
-          ({ category, value }: PieDataItem) =>
-            `${category}: ${formatShare(sumValue ? value / sumValue : 0)}`,
+          ({ category, value }: PieDataItem) => {
+            const share = formatShare(sumValue ? value / sumValue : 0);
+            // On narrow panels the legend already identifies each slice.
+            return inPanel && typeof container !== 'string' && container.clientWidth < 380
+              ? share
+              : `${category}: ${share}`;
+          },
         style: { annotationNativePercentage: true },
       }),
       tooltip: {
@@ -204,5 +211,6 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

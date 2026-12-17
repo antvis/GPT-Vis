@@ -16,6 +16,7 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
+import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
 
 /**
  * ColumnDataItem is the type for each data item in the column chart.
@@ -79,7 +80,10 @@ export interface ColumnInstance {
  * column.destroy();
  * ```
  */
-export const Column = (options: VisualizationOptions): ColumnInstance => {
+export const Column = (options: VisualizationOptions): ColumnInstance => createColumn(options);
+
+export function createColumn(options: VisualizationOptions, panel?: PanelScales) {
+  const sharedScale = panel?.y;
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -109,7 +113,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
-      xValues: data.map(({ category }) => category),
+      xValues: panel?.x?.domain ?? data.map(({ category }) => category),
       axisXTitle,
       axisYTitle,
       container,
@@ -162,14 +166,21 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     const cartesianAxis = getAxis(
       {
         ...cartesianAxisOptions,
-        chart: { type: 'column', data, stacked: layout.stacked, labels: label !== false },
+        chart: {
+          type: 'column',
+          data,
+          stacked: layout.stacked,
+          labels: label !== false,
+          sharedScale,
+        },
       },
       rendererTheme,
     );
     const scaleConfig = {
       y: cartesianAxis.valueScale,
-      ...(layout.grouped && label !== false ? { x: { paddingInner: 0.44 } } : {}),
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+      ...(panel?.x ? { x: panel.x } : {}),
+      ...(layout.grouped && label !== false ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+      ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
     };
 
     const interval = {
@@ -205,9 +216,10 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
       title: title ? { title, subtitle } : '',
+      ...panelPadding(panel),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
@@ -249,5 +261,6 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

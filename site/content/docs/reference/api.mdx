@@ -1,3 +1,5 @@
+import { ChartPreview } from '@/app/components/ChartPreview';
+
 ## Constructor
 
 ```js
@@ -23,6 +25,35 @@ Renders a visualization. Accepts either:
 
 - A string — GPT-Vis markdown-like syntax starting with vis [chart-type] · [Syntax Guide →](/docs/syntax#visualization)
 - A GPTVisConfig object — plain config object with a type field and chart data · [JSON Config →](/docs/syntax#json-config)
+
+## Panel charts
+
+Pass one object to `render()`. Both panel types support `title`, `subtitle`, `theme` and `style`. Child themes replace the parent theme; local styles override inherited styles. Panels wrap in order and grow beyond `height` if needed. These source-build examples require a version newer than 1.6.0. Neither nesting nor `vis` Syntax is supported.
+
+### Independent charts: `concat`
+
+Give each entry in `charts` its own data. Mix `bar`, `column`, `line`, `area`, `scatter` and `pie`. Scales are independent unless you set `shareScales: ['value']` for comparable units. Every chart must then be a bar, column, line or area. Their shared range includes zero unless all are lines. Stacks are measured separately per panel.
+
+<ChartPreview chartId="api-concat" wrapper style={{ minHeight: 330 }} json={{
+  type: 'concat', title: 'Orders', charts: [
+    { type: 'line', title: 'Monthly', data: [{ time: 'Jan', value: 95 }, { time: 'Feb', value: 120 }, { time: 'Mar', value: 85 }] },
+    { type: 'pie', title: 'Channels', data: [{ category: 'Retail', value: 90 }, { category: 'Online', value: 210 }] },
+  ],
+}} />
+
+### One dataset: `facet`
+
+Set `by` to a literal row field with a nonblank string on every row. Use one `chart` template without `title` or `data`; all the above types except pie are supported. Facets follow first appearance, share axes and preserve missing categories as empty positions. Use a consistent time type and supply string periods in display order. `group` identifies series and keeps their colors consistent across panels. Only scatter accepts `includeOverall: true`, placing the original sample first without aggregation or fitting.
+
+With `group`, one legend above the facets lists all series in order of first appearance. It explains the colors but does not filter the panels. Charts in `concat` keep their own legends.
+
+<ChartPreview chartId="api-facet" wrapper style={{ minHeight: 330 }} json={{
+  type: 'facet', by: 'region', chart: { type: 'column', axisYTitle: 'Orders' },
+  data: [
+    { region: 'East', category: 'Retail', value: 90 }, { region: 'East', category: 'Online', value: 130 },
+    { region: 'West', category: 'Online', value: 80 },
+  ],
+}} />
 
 ## destroy()
 
