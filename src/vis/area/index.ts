@@ -293,7 +293,7 @@ export const Area = (options: VisualizationOptions): AreaInstance => {
       themeObject: appearance,
     });
     cartesianAxis.bind(chart);
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
+    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
     chart.render();
     hasRendered = true;
   };

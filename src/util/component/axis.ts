@@ -107,6 +107,7 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
   const layout = category?.layout ?? (() => ({ marginRight: undefined }));
   return {
     axis,
+    crosshair: { formatX: numericX ? formatX : undefined, formatY },
     valueScale: value?.scale,
     referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],
     layout,

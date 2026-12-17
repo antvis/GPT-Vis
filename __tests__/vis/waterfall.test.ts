@@ -101,6 +101,25 @@ describe('render - waterfall theme', () => {
     chartOptions.length = 0;
   });
 
+  it('keeps waterfall signs on changes, not totals, and formats tooltip ranges separately', () => {
+    const value = 71_154_055_238;
+    Waterfall({ ...options, locale: 'zh-CN' }).render({
+      data: [
+        { category: 'A', value: 1 },
+        { category: 'B', value },
+        { category: 'Total', isTotal: true },
+      ],
+      tooltip: { format: ',.1f' },
+    });
+    const {
+      children: [mark],
+    } = chartOptions.at(-1);
+    const format = mark.labels[0].formatter;
+    expect(format(value, mark.data[1], 1)).toBe('+711.54亿');
+    expect(format(value + 1, mark.data[2], 2)).toBe('711.54亿');
+    for (const item of mark.tooltip.items) expect(item.valueFormatter(1234)).toBe('1,234.0');
+  });
+
   it('draws a solid zero line only when the running total crosses zero', () => {
     Waterfall(options).render({
       data: [

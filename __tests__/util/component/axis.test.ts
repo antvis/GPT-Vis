@@ -20,6 +20,19 @@ vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
 describe('Cartesian axis label policy', () => {
+  it('shares localized tick precision with crosshairs without formatting category keys', () => {
+    const { axis, crosshair } = getAxis({
+      chart: { type: 'line' },
+      xValues: ['00123'],
+      axisXFormat: ',d',
+      locale: 'zh-CN',
+    });
+    expect(crosshair.formatX).toBeUndefined();
+    const ticks = [100_000_000, 100_100_000, 100_200_000];
+    expect(ticks.map(axis.y.labelFormatter)).toEqual(['1亿', '1.001亿', '1.002亿']);
+    expect(crosshair.formatY(ticks[1])).toBe('1.001亿');
+  });
+
   it.each([
     [0, 15],
     [-15, 0],

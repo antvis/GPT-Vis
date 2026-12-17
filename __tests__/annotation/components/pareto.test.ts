@@ -37,6 +37,35 @@ describe('column Pareto annotation', () => {
     chartOptions.length = 0;
   });
 
+  it('uses percentages for Pareto unless overridden separately', () => {
+    const chart = Column({ container: {} as HTMLElement, locale: 'zh-CN' });
+    const data = [
+      { category: 'A', value: 0.75 },
+      { category: 'B', value: 0.25 },
+    ];
+    const annotations = [{ type: 'pareto' as const, threshold: 0.8 }];
+    chart.render({ data, annotations, label: true });
+    const spec = chartOptions.at(-1);
+    expect(spec.axis.y.labelFormatter(0.75)).toBe('75%');
+    expect(spec.children[0].labels[0].formatter(0.75)).toBe('75%');
+    expect(spec.children[0].tooltip.items[0](data[0])).toEqual({ name: '单项占比', value: '75%' });
+    chart.render({
+      data,
+      annotations,
+      axisYFormat: '.1%',
+      label: { format: '.2%' },
+      tooltip: { format: '.3f' },
+    });
+    const {
+      axis,
+      children: [column, line],
+    } = chartOptions.at(-1);
+    expect(axis.y.labelFormatter(0.75)).toBe('75.0%');
+    expect(column.labels[0].formatter(0.75)).toBe('75.00%');
+    expect(column.tooltip.items[0](data[0]).value).toBe('0.750');
+    expect(line.tooltip.items[0]({ share: 1 }).value).toBe('1.000');
+  });
+
   it('keeps axis, label, tooltip and annotation overrides independent', () => {
     const { children, axis } = render(rows, 0.8, {
       axisYFormat: '.2f',

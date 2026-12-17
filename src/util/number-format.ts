@@ -50,13 +50,13 @@ export function getAxisFormatter(specifier?: string, locale?: string) {
   return (value: unknown, _index?: number, ticks?: unknown[]) => {
     if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
     // G2 passes the tick array to both measurement and rendering. Use one precision per axis.
-    if (ticks !== previousTicks) {
+    // Crosshair tags reuse the axis precision between tick renders.
+    if (ticks && ticks !== previousTicks) {
       previousTicks = ticks;
       precision = 0;
-      const numbers =
-        ticks?.filter(
-          (tick): tick is number => typeof tick === 'number' && Number.isFinite(tick),
-        ) ?? [];
+      const numbers = ticks.filter(
+        (tick): tick is number => typeof tick === 'number' && Number.isFinite(tick),
+      );
       while (
         precision < 15 &&
         numbers.some(

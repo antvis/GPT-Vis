@@ -10,6 +10,8 @@ type TagStyle = NonNullable<TagOptions['style']>;
 type Point = [number, number];
 
 export type CrosshairAxisLabelsOptions = {
+  formatX?: (value: number) => string;
+  formatY?: (value: number) => string;
   showXLabel?: boolean;
   useStandaloneYLabel?: boolean;
   yAxisPosition?: 'left' | 'right';
@@ -291,6 +293,8 @@ export const bindCrosshairAxisLabels = (
   chart: Chart,
   theme: string,
   {
+    formatX,
+    formatY,
     showXLabel = true,
     useStandaloneYLabel = false,
     yAxisPosition = 'left',
@@ -408,12 +412,18 @@ export const bindCrosshairAxisLabels = (
     const xValue = latestXValue ?? invertCrosshairValue(view.scale.x, invertedPosition?.[0]);
     const yValue =
       invertCrosshairValue(yScale, invertedPosition?.[1]) ?? event.data?.items?.[0]?.value;
-    const xText = formatCrosshairAxisValue(xValue, view.scale.x.getFormatter?.());
-    const yText = formatCrosshairAxisValue(
-      yValue,
-      yScale?.getFormatter?.(),
-      getCrosshairScalePrecision(yScale),
-    );
+    const xText =
+      typeof xValue === 'number' && formatX
+        ? formatX(xValue)
+        : formatCrosshairAxisValue(xValue, view.scale.x.getFormatter?.());
+    const yText =
+      typeof yValue === 'number' && formatY
+        ? formatY(yValue)
+        : formatCrosshairAxisValue(
+            yValue,
+            yScale?.getFormatter?.(),
+            getCrosshairScalePrecision(yScale),
+          );
 
     if (!xText || !yText) {
       hideCrosshairs();

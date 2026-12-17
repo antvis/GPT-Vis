@@ -227,7 +227,7 @@ export const Line = (options: VisualizationOptions): LineInstance => {
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
+    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
     chart.render();
     hasRendered = true;
   };

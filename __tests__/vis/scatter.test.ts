@@ -130,6 +130,21 @@ describe('render - scatter theme', () => {
     chartOptions.length = 0;
     vi.mocked(bindAnnotations).mockClear();
   });
+
+  it('uses independent scatter axes and one tooltip format for both channels', () => {
+    Scatter(options).render({
+      data: [{ x: 0.25, y: 20 }],
+      axisXFormat: '.0%',
+      axisYFormat: '+d',
+      tooltip: { format: '.2f' },
+    });
+    const { axis, tooltip } = chartOptions.at(-1);
+    expect(axis.x.labelFormatter(0.25)).toBe('25%');
+    expect(axis.y.labelFormatter(20)).toBe('+20');
+    expect(tooltip.items[0].valueFormatter(0.25)).toBe('0.25');
+    expect(tooltip.items[1].valueFormatter(20)).toBe('20.00');
+  });
+
   it('accepts interface rows in the original config and infers custom annotation fields', () => {
     interface Row {
       x: number;

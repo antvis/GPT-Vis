@@ -9,6 +9,12 @@ import {
 } from '../utils';
 import { path } from './path';
 
+// The percentile identifies the statistic, so never round it like a displayed measure.
+const percentile = new Intl.NumberFormat('en-US', {
+  style: 'percent',
+  maximumSignificantDigits: 17,
+});
+
 export const quantile: AnnotationComponent<'quantile'> = {
   g2: (annotations, { mapping, locale }) =>
     annotations.flatMap((annotation) => {
@@ -25,7 +31,7 @@ export const quantile: AnnotationComponent<'quantile'> = {
         data: axisPosition(field, value),
         label:
           annotation.label ??
-          `P${formatNumber(annotation.p * 100)}: ${formatNumber(value, annotation.format, locale, field)}`,
+          `P${percentile.format(annotation.p).replace(/%$/, '')}: ${formatNumber(value, annotation.format, locale, field)}`,
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

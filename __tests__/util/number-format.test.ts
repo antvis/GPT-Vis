@@ -42,6 +42,7 @@ describe('component formats', () => {
   it('adds precision only for the tick set that needs it', () => {
     const axis = getAxisFormatter();
     expect([1_000_000, 1_001_000, 1_002_000].map(axis)).toEqual(['1M', '1.001M', '1.002M']);
+    expect(axis(1_001_000)).toBe('1.001M');
     expect([0.12341, 0.12342].map(axis)).toEqual(['0.12341', '0.12342']);
     expect([1_001_000, 2_000_000].map(axis)).toEqual(['1M', '2M']);
     expect([1.01, 1.02].map(getAxisFormatter('.0f'))).toEqual(['1', '1']);

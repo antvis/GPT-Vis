@@ -181,6 +181,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const seriesMeta = sortedSeries.map(({ item, originalIndex }, index) => ({
       item,
       yField: getSeriesField(originalIndex),
+      labelFormatter: getAxisFormatter(item.axisYFormat, locale),
       displayName: item.axisYTitle || getSeriesField(originalIndex),
       color: colors[index % colors.length],
     }));
@@ -190,8 +191,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
 
     // Create children configurations for each series
     const formatValue = getTooltipFormatter(config.tooltip, locale);
-    const children = seriesMeta.map(({ item, yField, displayName, color }) => {
-      const labelFormatter = getAxisFormatter(item.axisYFormat, locale);
+    const children = seriesMeta.map(({ item, yField, displayName, color, labelFormatter }) => {
       const tooltip = {
         items: [
           (datum: Record<string, unknown>) => ({
@@ -300,13 +300,12 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     };
 
     chart.options(chartOptions);
-    const lineYFields = seriesMeta
-      .filter(({ item }) => item.type === 'line')
-      .map(({ yField }) => yField);
-    if (lineYFields.length) {
+    const lineSeries = seriesMeta.filter(({ item }) => item.type === 'line');
+    if (lineSeries.length) {
       const currentChart = chart;
-      const cleanups = lineYFields.map((yField, index) =>
+      const cleanups = lineSeries.map(({ yField, labelFormatter }, index) =>
         bindCrosshairAxisLabels(currentChart, baseTheme, {
+          formatY: labelFormatter,
           showXLabel: index === 0,
           useStandaloneYLabel: true,
           yAxisPosition: 'right',
