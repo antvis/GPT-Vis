@@ -255,7 +255,7 @@ new GPTVis({ container: '#regions' }).render(regions);
 ```
 
 - `concat.charts` accepts `bar`, `column`, `line`, `area`, `scatter` and `pie` in any order. Each uses its own data and scales. With comparable units, `shareScales: ['value']` locks the value domain and ticks for the first four types only. Bar, column and area scales include zero. Categories and times remain independent.
-- `facet` accepts the same types except `pie`. Supply the single-chart rows plus a nonblank string field named by `by`. Leave `data` and `title` out of `chart`. Panels share axis domains; missing categories stay empty. The optional row field `group` controls series colors independently of `by`. For scatter only, `includeOverall: true` adds all input points in the first panel without aggregation.
+- `facet.chart.type` accepts `bar`, `column`, `line`, `area` and `scatter`. Supply the single-chart rows plus a nonblank string field named by `by`. Leave `data` and `title` out of `chart`. Panels share axis domains; missing categories stay empty. The optional row field `group` controls series colors independently of `by`. When `chart.type` is `scatter`, `includeOverall: true` shows all input points in the first panel without aggregation. For other templates, prepare the overall data yourself and use `concat` to display it alongside the detail charts.
 - Both support `title`, `subtitle`, `theme` and `style`. Child settings override inherited styles. Panels wrap automatically, so allow the container to grow beyond the requested height.
 
 For theme names, custom ThemeSpec objects, and style overrides, see [Themes and styles](#themes-and-styles).

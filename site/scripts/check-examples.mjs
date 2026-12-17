@@ -20,7 +20,9 @@ for (const extension of ['.ts', '.tsx']) {
     module._compile(outputText, path);
   };
 }
-const { groupedExamplesData } = require(join(site, 'app/examples/examplesData/index.tsx'));
+const { basicExampleGroups, groupedExamplesData } = require(
+  join(site, 'app/examples/examplesData/index.tsx'),
+);
 const { annotationsData, annotationVariants, annotationExample, annotationPreviewChart } = require(
   join(site, 'app/examples/examplesData/annotations.ts'),
 );
@@ -29,7 +31,7 @@ const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName
 );
 const { THEME_EXAMPLES } = require(join(site, 'app/themes/examples.ts'));
 const galleryTypes = new Set(
-  groupedExamplesData.flatMap(({ charts }) => charts.map(({ galleryJson }) => galleryJson.type)),
+  basicExampleGroups.flatMap(({ charts }) => charts.map(({ galleryJson }) => galleryJson.type)),
 );
 assert.deepEqual(
   new Set(THEME_EXAMPLES.map(({ type }) => type)),
@@ -89,6 +91,10 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
   for (const example of chart.examples) {
     chartCases++;
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
+    if (example.context) {
+      assert.ok(messages[example.context.summary], `Missing Chinese context: ${example.title}`);
+      assert.equal(new URL(example.context.source.href).protocol, 'https:');
+    }
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
     if (example.json.type === 'heatmap') {

@@ -14,7 +14,7 @@ import {
   ExampleUseCases,
 } from '../components/ExampleGuide';
 import { chartIcons } from '../exampleIcons';
-import { groupedExamplesData } from '../examplesData';
+import { groupedExamplesData, panelExampleGroup } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
 
 const allCharts = groupedExamplesData.flatMap((group) => group.charts);
@@ -108,8 +108,9 @@ export default function ChartDocContent({
         </a>
         <a href="#options">{t('Configuration')}</a>
         {hasAnnotations && <a href="#annotations">{t('Analysis annotations')}</a>}
-        <Link href="/docs/syntax">
-          {t('JSON & Syntax guide')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        <Link href={group === panelExampleGroup ? '/docs/reference/api' : '/docs/syntax'}>
+          {t(group === panelExampleGroup ? 'JSON configuration' : 'JSON & Syntax guide')}{' '}
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </Link>
       </nav>
       <ExampleUseCases items={chartData.knowledge.useCases} locale={locale} />
@@ -134,6 +135,7 @@ export default function ChartDocContent({
               dsl={example.dsl}
               json={example.json}
               chartId={`${chart}-${exampleIndex}`}
+              context={'context' in example ? example.context : undefined}
             />
           ))}
         </div>
