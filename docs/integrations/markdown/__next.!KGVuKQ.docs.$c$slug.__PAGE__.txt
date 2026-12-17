@@ -3,22 +3,22 @@
 6:I[74581,[],""]
 b:"static/chunks/2e647965-6739eae3b572a4ac.js"
 c:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-d:"static/chunks/22b8f64a-4de691ec0aab428f.js"
+d:"static/chunks/22b8f64a-50c4084a637800cf.js"
 e:"static/chunks/6f999969-7df24d2d39ad9245.js"
 f:"static/chunks/422-5e06573876741438.js"
 10:"static/chunks/8409-dd6fe13bd71068cc.js"
 11:"static/chunks/3765-e25005370d1cf020.js"
-12:"static/chunks/4436-6abee689996d5d87.js"
-13:"static/chunks/2243-69cccb031a854dae.js"
+12:"static/chunks/9687-fa6190ba200f4bf6.js"
+13:"static/chunks/2243-5a54a49a65ca304f.js"
 14:"static/chunks/1639-4132ab974ef60aba.js"
 15:"static/chunks/6128-851d4f207e922d27.js"
-16:"static/chunks/2625-f5c2ac31abd4c968.js"
-17:"static/chunks/193-4468f8bcaa12a5d0.js"
+16:"static/chunks/2625-69b4f4539f0fa789.js"
+17:"static/chunks/193-1465c6de31f2672c.js"
 18:"static/chunks/8946-007ba43cc8370b33.js"
 19:"static/chunks/1964-429fb8bcf35c3ca8.js"
-1a:"static/chunks/app/(en)/docs/page-fa0bc2eb6da93869.js"
-1b:I[90209,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","4436","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"default"]
-1c:I[96680,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","4436","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"CopyAction"]
+1a:"static/chunks/app/(en)/docs/page-b55749aba2f50134.js"
+1b:I[90209,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","9687","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"default"]
+1c:I[96680,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","9687","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"CopyAction"]
 2a:"ViewportBoundary"
 2b:I[90484,[],"$2a"]
 2c:"MetadataBoundary"
@@ -116,10 +116,10 @@ a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[[["$"
 3:[["children",{"s":{"n":"slug","t":"c","k":"integrations/markdown","s":[]},"h":131136,"d":{"r":["$","$4","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 2:[["children",{"s":"docs","h":262176,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L2b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Markdown | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Render visualization code fences in Markdown content."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/integrations/markdown"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","meta","8",{"property":"og:title","content":"Markdown | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Render visualization code fences in Markdown content."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"Markdown | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Render visualization code fences in Markdown content."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2f","23",{}]]}]}],null]}],null]}],"p":"$@30","v":null,"s":"$9"}},"u":"$@31","b":"30XXdEA8wuyyofgSQXqop"}
-32:I[40126,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","4436","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"CopyButton"]
-3b:I[22243,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","4436","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"default"]
-3c:I[40042,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","4436","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"DocsToc"]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L2b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Markdown | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Render visualization code fences in Markdown content."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/integrations/markdown"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","meta","8",{"property":"og:title","content":"Markdown | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Render visualization code fences in Markdown content."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs/integrations/markdown"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"Markdown | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Render visualization code fences in Markdown content."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2f","23",{}]]}]}],null]}],null]}],"p":"$@30","v":null,"s":"$9"}},"u":"$@31","b":"EINXA9mEuyF9PMCue5Ogu"}
+32:I[40126,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","9687","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"CopyButton"]
+3b:I[22243,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","9687","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"default"]
+3c:I[40042,["9185","$b","1600","$c","7056","$d","4428","$e","422","$f","8409","$10","3765","$11","9687","$12","2243","$13","1639","$14","6128","$15","2625","$16","193","$17","8946","$18","1964","$19","4193","$1a"],"DocsToc"]
 3d:I[90484,[],"OutletBoundary"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/3549bc05efc87380.css","style"]
