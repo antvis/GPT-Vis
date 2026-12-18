@@ -40,7 +40,8 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
       cards.forEach((card, index) => {
         const top = Math.min(...bottoms);
         const column = bottoms.indexOf(top);
-        card.style.gridColumn = String(column + 1);
+        // An absolute grid item with an auto end extends to the container edge.
+        card.style.gridColumn = `${column + 1} / ${column + 2}`;
         card.style.top = `${top}px`;
         bottoms[column] += heights[index] + gap;
       });
@@ -105,6 +106,7 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
                     </div>
                     <Link
                       href={entry.href}
+                      prefetch={false}
                       className={styles.cardPreviewLink}
                       aria-label={t('View artwork: {title}', { title: entry.title })}
                     >
@@ -115,7 +117,9 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
                   </div>
                   <div className={styles.cardBody}>
                     <h3>
-                      <Link href={entry.href}>{entry.title}</Link>
+                      <Link href={entry.href} prefetch={false}>
+                        {entry.title}
+                      </Link>
                     </h3>
                     <p className={styles.cardInsight}>{entry.description}</p>
                     <p className={styles.author}>

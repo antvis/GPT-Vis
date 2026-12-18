@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Report';
+export { ReviewClock as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: '等一次合并，要多久？',
