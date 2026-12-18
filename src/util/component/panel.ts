@@ -13,6 +13,7 @@ export type PanelScales = {
 export interface PanelContext extends PanelScales {
   orientation: 'horizontal' | 'vertical';
   layout: AnnotationLayout;
+  measureBottom?: () => number;
   chart?: Chart;
 }
 
@@ -22,7 +23,7 @@ export function renderChart(chart: Chart, panel?: PanelContext) {
   else chart.render();
 }
 
-export function renderPanels(panels: PanelContext[]) {
+export function renderPanels(panels: PanelContext[], reserveHeight?: (extra: number) => void) {
   const domains: Domains = {};
   let paddingRight = 0;
   let insetTop = 0;
@@ -40,7 +41,8 @@ export function renderPanels(panels: PanelContext[]) {
     }
   }
 
-  for (const { chart, layout, orientation } of panels) {
+  const vertical: { chart: Chart; measureBottom: () => number }[] = [];
+  const charts = panels.map(({ chart, layout, orientation, measureBottom }) => {
     if (!chart) throw new Error('Shared panel was not prepared.');
     if (layout.apply) layout.apply(domains);
     else if (domains.x || domains.y) {
@@ -51,15 +53,38 @@ export function renderPanels(panels: PanelContext[]) {
     }
     if (orientation === 'horizontal' && paddingRight) chart.attr('paddingRight', paddingRight);
     if (orientation === 'vertical' && insetTop) chart.attr('insetTop', insetTop);
-    chart.render();
-  }
+    if (measureBottom) vertical.push({ chart, measureBottom });
+    return chart;
+  });
+
+  // Re-measure before fitting resized children so they retain a common plot height.
+  const alignAxes = () => {
+    if (!vertical.length) return;
+    const baseline = 62;
+    let bottom = baseline;
+    for (const panel of vertical) bottom = Math.max(bottom, panel.measureBottom());
+    for (const panel of vertical) panel.chart.attr('paddingBottom', bottom);
+    reserveHeight?.(bottom - baseline + insetTop);
+  };
+  alignAxes();
+  for (const chart of charts) chart.render();
+  return alignAxes;
+}
+
+/** Keep rotated labels bounded independently of the extra height reserved for them. */
+export function panelAxis<T>(panel: PanelContext | undefined, data: T[], key: keyof T) {
+  return {
+    xValues: panel?.x?.domain ?? data.map((row) => row[key]),
+    maxRotatedLabelWidth: panel ? 96 : undefined,
+  };
 }
 
 /** Reserve the same plot extent along the shared value axis, including mixed vertical marks. */
-export function panelPadding(panel?: PanelContext) {
+export function panelPadding(panel?: PanelContext, measureBottom?: () => number) {
   if (!panel) return {};
   if (panel.orientation === 'horizontal') return { paddingLeft: 132, paddingRight: 8 };
-  return { paddingTop: panel.x ? 12 : 42, paddingBottom: 62 };
+  panel.measureBottom = measureBottom ?? (() => 0);
+  return { paddingTop: panel.x ? 12 : 42 };
 }
 
 /** Use the global series order for colors, but keep absent groups out of local marks. */

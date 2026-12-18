@@ -17,6 +17,7 @@ import {
   getLabels,
 } from '../../util';
 import {
+  panelAxis,
   panelColor,
   panelPadding,
   renderChart,
@@ -118,7 +119,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
-      xValues: panel?.x?.domain ?? data.map(({ category }) => category),
+      ...panelAxis(panel, data, 'category'),
       axisXTitle,
       axisYTitle,
       container,
@@ -221,7 +222,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
       title: title ? { title, subtitle } : '',
-      ...panelPadding(panel),
+      ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       legend: getColorLegend(hasGroupField && !panel?.groups),

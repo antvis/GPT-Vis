@@ -57,11 +57,12 @@ export function checkRows(chart: PanelChart, path: string) {
   check(Array.isArray(data) && data.length, path + 'data', 'expected a nonempty array');
   checkTitles(chart, path);
   const series = type !== 'pie' && chart.data[0]?.group !== undefined;
-  if ('annotations' in chart)
+  if (chart.annotations !== undefined)
     check(Array.isArray(chart.annotations), path + 'annotations', 'expected an array');
   for (const key of ['group', 'stack'] as const) {
     if (!Object.hasOwn(chart, key)) continue;
     const flag = Reflect.get(chart, key);
+    if (flag === undefined) continue;
     check(
       type === 'bar' || type === 'column' || (type === 'area' && key === 'stack'),
       path + key,

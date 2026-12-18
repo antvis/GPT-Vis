@@ -131,6 +131,16 @@ describe('facet', () => {
     );
   });
 
+  it('accepts undefined optional properties on a facet template', () => {
+    setup().render({
+      type: 'facet',
+      by: 'region',
+      chart: { type: 'column', stack: undefined, group: undefined, annotations: undefined },
+      data: [{ region: 'East', category: 'A', value: 1 }],
+    });
+    expect(chartOptions[0].transform).toEqual([]);
+  });
+
   it.each([
     [{ ...facet, overall: true }, 'overall'],
     [{ ...facet, chart: { type: 'pie' } }, 'chart.type'],

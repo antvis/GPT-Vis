@@ -1,6 +1,11 @@
 import type { Chart } from '@antv/g2';
 import { expect, it, vi } from 'vitest';
-import { renderChart, renderPanels, type PanelContext } from '../../../src/util/component/panel';
+import {
+  panelPadding,
+  renderChart,
+  renderPanels,
+  type PanelContext,
+} from '../../../src/util/component/panel';
 import { MockChart } from '../../helpers/renderers';
 
 function prepare(orientation: PanelContext['orientation'], layout: PanelContext['layout'] = {}) {
@@ -34,4 +39,25 @@ it('renders once after merging all extents and reserving space by orientation', 
   expect(sibling.options().insetTop).toBeUndefined();
   expect(line.options().insetTop).toBe(column.panel.layout.insetTop);
   expect(line.options().paddingRight).toBeUndefined();
+});
+
+it('reserves room for the top annotation and restores the shared baseline after resizing', () => {
+  const column = prepare('vertical', { insetTop: 54 });
+  const line = prepare('vertical');
+  const bar = prepare('horizontal');
+  let bottom = 120;
+  panelPadding(column.panel, () => bottom);
+  panelPadding(line.panel);
+  const reserve = vi.fn();
+  const resize = renderPanels([column.panel, line.panel, bar.panel], reserve);
+  expect(column.options().paddingBottom).toBe(120);
+  expect(line.options().paddingBottom).toBe(120);
+  expect(bar.options().paddingBottom).toBeUndefined();
+  expect(reserve).toHaveBeenLastCalledWith(120 - 62 + 54);
+
+  bottom = 40;
+  resize();
+  expect(column.options().paddingBottom).toBe(62);
+  expect(line.options().paddingBottom).toBe(62);
+  expect(reserve).toHaveBeenLastCalledWith(54);
 });

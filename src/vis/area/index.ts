@@ -14,6 +14,7 @@ import {
   getSharedTooltipInteraction,
 } from '../../util';
 import {
+  panelAxis,
   panelColor,
   panelPadding,
   renderChart,
@@ -119,7 +120,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const cartesianAxisOptions = {
       axisXTitle,
       axisYTitle,
-      xValues: panel?.x?.domain ?? data.map(({ time }) => time),
+      ...panelAxis(panel, data, 'time'),
       container,
       chartWidth: width,
       chartHeight: height,
@@ -268,7 +269,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
-      ...panelPadding(panel),
+      ...panelPadding(panel, cartesianAxis.measureBottom),
       legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: getSharedTooltipInteraction({ crosshairs: true }),

@@ -13,6 +13,7 @@ import type { PanelChart, PreparedPanels } from './panel-config';
 
 type Child = { destroy(): void; fit(): unknown };
 const PANEL_MIN_WIDTH = 300;
+const PANEL_MIN_HEIGHT = 232;
 const PANEL_GAP = 12;
 
 function mount(options: VisualizationOptions, chart: PanelChart, panel?: PanelContext) {
@@ -156,6 +157,7 @@ export function createPanelGrid(options: VisualizationOptions) {
     const children = new Map<HTMLElement, Child>();
     const captions: HTMLElement[] = [];
     const panels: PanelContext[] = [];
+    let alignAxes: (() => void) | undefined;
     // Align plot heights across rows, allowing a narrow layout to grow vertically.
     const updateLayout = () => {
       const width = root.clientWidth || options.width || 640;
@@ -174,7 +176,7 @@ export function createPanelGrid(options: VisualizationOptions) {
       const captionHeight = captions.reduce((h, el) => Math.max(h, el.offsetHeight || 0), 0);
       grid.style.setProperty(
         '--gpt-vis-panel-height',
-        `${Math.max(232, Math.floor(available / rows) - captionHeight)}px`,
+        `${Math.max(PANEL_MIN_HEIGHT, Math.floor(available / rows) - captionHeight)}px`,
       );
     };
     const Observer = doc.defaultView?.ResizeObserver;
@@ -183,6 +185,7 @@ export function createPanelGrid(options: VisualizationOptions) {
       new Observer((entries) => {
         if (entries.some(({ target }) => target === root || target === header || target === legend))
           updateLayout();
+        alignAxes?.();
         for (const { target } of entries) children.get(target as HTMLElement)?.fit();
       });
     const cleanup = () => {
@@ -211,6 +214,7 @@ export function createPanelGrid(options: VisualizationOptions) {
         const host = doc.createElement('div');
         Object.assign(host.style, {
           height: 'var(--gpt-vis-panel-height)',
+          minHeight: 'var(--gpt-vis-panel-min-height, 0px)',
           minWidth: '0',
           marginTop: 'auto',
         });
@@ -236,7 +240,9 @@ export function createPanelGrid(options: VisualizationOptions) {
         );
         observer?.observe(host);
       }
-      renderPanels(panels);
+      alignAxes = renderPanels(panels, (extra) => {
+        grid.style.setProperty('--gpt-vis-panel-min-height', `${PANEL_MIN_HEIGHT + extra}px`);
+      });
     } catch (error) {
       cleanup();
       throw error;
