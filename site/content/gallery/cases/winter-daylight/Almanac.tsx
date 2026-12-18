@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { ThemeSpec } from '../../../../../src';
 import { LiveChart } from '../../../../app/components/LiveChart';
 import styles from './almanac.module.css';
@@ -10,11 +10,14 @@ import {
   comparison,
   date,
   minutes,
+  readings,
+  samples,
   seconds,
   solstice,
   trend,
   type City,
 } from './calendar';
+import { Daily, MinuteCalendar } from './Daybook';
 
 const theme: ThemeSpec = {
   id: 'winter-almanac',
@@ -60,7 +63,7 @@ function Cover({ city }: { city: City }) {
       <div className={styles.copy} aria-live="polite" aria-atomic="true">
         <div className={styles.edition}>
           <span>
-            {city.name} · {city.lat}°N
+            {city.name} · {city.lat.toFixed(2)}°N
           </span>
           <span>
             {date(city.first, true)} — {date(city.last, true)}
@@ -76,95 +79,12 @@ function Cover({ city }: { city: City }) {
           白昼中点后移 {minutes(end.midpoint)} 分钟，
           <span>首尾两天的昼长只差约 {seconds(end.change)} 秒。</span>
         </p>
+        <p className={styles.caveat}>
+          按未取整时刻推算。<a href="#sample-test">换个样点，可能差一天 ↘</a>
+        </p>
       </div>
       <div className={styles.credit}>Astronomy Engine 2.1.19 推算　/　cai-56</div>
     </header>
-  );
-}
-
-function delta(ms: number) {
-  const m = minutes(ms);
-  if (m === 0) return ms === 0 ? '不变' : '差不到 0.1 分';
-  return (m > 0 ? '晚 ' : '早 ') + Math.abs(m).toFixed(1) + ' 分';
-}
-
-function Daily({
-  city,
-  fixed,
-  day,
-  onChange,
-}: {
-  city: City;
-  fixed: boolean;
-  day: number;
-  onChange: (i: number) => void;
-}) {
-  const { first, last, days } = city;
-  const { sunrise, sunset, dawn, dusk, change, midpoint } = days[day];
-  const shift = fixed ? midpoint : 0;
-  const loss = Math.abs(minutes(change));
-  const duration =
-    change === 0
-      ? '不变'
-      : (change > 0 ? '长 ' : '短 ') +
-        (loss < 1 ? seconds(change) + ' 秒' : loss.toFixed(1) + ' 分');
-  const milestone =
-    day === solstice ? '冬至' : day === first ? '最早日落' : day === last ? '最晚日出' : city.name;
-  return (
-    <div className={styles.daily}>
-      <div aria-live="polite" aria-atomic="true">
-        <h4>
-          <time dateTime={date(day, true).replaceAll('/', '-')}>{date(day)}</time>
-          <span>{milestone}</span>
-        </h4>
-        <dl>
-          <div>
-            <dt>日出</dt>
-            <dd>{clock(sunrise - shift)}</dd>
-            <dd>{delta(dawn - shift)}</dd>
-          </div>
-          <div>
-            <dt>日落</dt>
-            <dd>{clock(sunset - shift)}</dd>
-            <dd>{delta(dusk - shift)}</dd>
-          </div>
-          <div>
-            <dt>中点</dt>
-            <dd>{clock((sunset + sunrise) / 2 - shift)}</dd>
-            <dd>{delta(midpoint - shift)}</dd>
-          </div>
-          <div>
-            <dt>昼长</dt>
-            <dd>{clock(sunset - sunrise)}</dd>
-            <dd>{duration}</dd>
-          </div>
-        </dl>
-      </div>
-      <label className={styles.scrub}>
-        <span>拖动翻日历</span>
-        <input
-          type="range"
-          min={first}
-          max={last}
-          value={day}
-          aria-valuetext={date(day) + ' ' + milestone}
-          onChange={(e) => onChange(e.currentTarget.valueAsNumber)}
-        />
-      </label>
-      <div className={styles.dates} role="group" aria-label="跳到关键日期">
-        {(
-          [
-            [first, '最早日落'],
-            [solstice, '冬至'],
-            [last, '最晚日出'],
-          ] as const
-        ).map(([i, title]) => (
-          <button key={i} type="button" aria-pressed={day === i} onClick={() => onChange(i)}>
-            {title}
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -180,10 +100,12 @@ function Observatory({
   const [fixed, setFixed] = useState(false);
   const series = useMemo(() => trend(city, day, fixed), [city, day, fixed]);
   const winter = city.days[solstice];
+  const values = useMemo(() => readings(city, fixed), [city, fixed]);
+  const book = { ...values, city, fixed, day, onChange: setDay };
   return (
     <section className={styles.study} aria-labelledby="drift-title">
       <div className={styles.heading}>
-        <h3 id="drift-title">日落晚了，白天为何更短？</h3>
+        <h3 id="drift-title">{fixed ? '拨回中点，白昼怎么变？' : '日落晚了，白天为何更短？'}</h3>
         <div className={styles.switch} role="group" aria-label="读图方式">
           <button type="button" aria-pressed={!fixed} onClick={() => setFixed(false)}>
             北京时间
@@ -196,16 +118,14 @@ function Observatory({
       <p className={styles.legend}>
         {city.name} · 相对 {date(city.first)} 的变化（分钟）{' '}
         <span>
-          {fixed
-            ? '把每天的中点拨回首日时刻，负数表示提早。'
-            : '两线相距越远，昼长与首日相差越多。'}
+          {fixed ? '沿用北京时间的起止日，图和日历显示假设时刻。' : '正数表示变晚，负数表示提早。'}
         </span>
       </p>
       <div className={styles.grid}>
         <div className={styles.plot}>
           <LiveChart
             input={series}
-            height={292}
+            height={304}
             theme={theme}
             translateInput={false}
             label={
@@ -214,21 +134,29 @@ function Observatory({
               '日出与日落相对首日的变化，单位分钟。可用日历逐日读取。'
             }
           />
+          {/* A fixed key occupies the chart's legend row. Hiding either series
+              would invalidate the interval shading and its two readings. */}
+          <div className={styles.key}>
+            <span>日出</span>
+            <span>日落</span>
+            <span>与起点的昼长差</span>
+          </div>
         </div>
-        <Daily city={city} day={day} fixed={fixed} onChange={setDay} />
+        <Daily book={book} />
       </div>
+      <MinuteCalendar book={book} />
       <div className={styles.lesson}>
         <h4>{fixed ? '把钟拨回来' : '清晨少得更多'}</h4>
         {fixed ? (
           <p>
-            固定中点后，冬至的日出和日落各向中间靠近约 {minutes(winter.dawn - winter.midpoint)}{' '}
-            分钟，昼长和拨钟前一样。消失的是日出和日落一起向后挪的那段时间。图和日历显示假设时刻。
+            把每天的白昼中点拨回首日，冬至的日出与日落各向中间靠近约{' '}
+            {minutes(winter.dawn - winter.midpoint)} 分钟。每天的昼长都没变，两条线却成了一对镜像。
           </p>
         ) : (
           <p>
-            从 {date(city.first)} 到冬至，{city.name}傍晚多了约 {Math.round(winter.dusk / 60000)}{' '}
-            分钟白昼，清晨却少了约 {Math.round(winter.dawn / 60000)}{' '}
-            分钟。固定中点，再看两条线怎么走。
+            从 {date(city.first)} 到冬至，{city.name}傍晚多了 {minutes(winter.dusk)}{' '}
+            分钟白昼，清晨却少了 {minutes(winter.dawn)}{' '}
+            分钟。试试「固定白昼中点」，看看哪部分变化会消失。
           </p>
         )}
       </div>
@@ -236,14 +164,29 @@ function Observatory({
   );
 }
 
+const [wuhan, chengdu] = cities.filter((c) => c.lat === 30.6);
+const wuhanCount = readings(wuhan, false).visible.length;
+const chengduCount = readings(chengdu, false).visible.length;
+
+const narrow = '(max-width: 410px)';
+function onWidthChange(notify: () => void) {
+  const query = window.matchMedia(narrow);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
 function Latitude({ city }: { city: City }) {
+  const compact = useSyncExternalStore(
+    onWidthChange,
+    () => window.matchMedia(narrow).matches,
+    () => false,
+  );
   const [sameDates, setSameDates] = useState(false);
-  const bars = useMemo(() => comparison(city, sameDates), [city, sameDates]);
+  const bars = useMemo(() => comparison(city, sameDates, compact), [city, sameDates, compact]);
   const unit = sameDates ? '分钟' : '天';
   const label = sameDates ? '11/24 到冬至的昼长缩短量' : '最早日落到最晚日出的间隔';
   const north = cities[0];
   const south = cities[cities.length - 1];
-  const [wuhan, chengdu] = cities.filter((c) => c.lat === 30.6);
   const gap = chengdu.days[solstice].sunset - wuhan.days[solstice].sunset;
   return (
     <section className={styles.study} aria-labelledby="latitude-title">
@@ -259,7 +202,10 @@ function Latitude({ city }: { city: City }) {
         </div>
       </div>
       <p className={styles.legend}>
-        {label}（{unit}） <span>按北纬从高到低排列，橙色标出{city.name}。</span>
+        {label}（{unit}）{' '}
+        <span>
+          自北向南 · 橙色为{city.name} {city.lat.toFixed(2)}°N
+        </span>
       </p>
       <div className={styles.grid}>
         <div className={styles.plot}>
@@ -286,7 +232,9 @@ function Latitude({ city }: { city: City }) {
               <p>
                 日落时刻等于白昼中点加上半个昼长。{city.name}的中点后移{' '}
                 {minutes(city.fourWeeks.shift)} 分钟，半个昼长缩短了{' '}
-                {minutes(city.fourWeeks.loss / 2)} 分钟，日落就{delta(city.fourWeeks.sunset)}钟。
+                {minutes(city.fourWeeks.loss / 2)} 分钟，日落
+                {city.fourWeeks.sunset > 0 ? '推迟' : '提前'}了{' '}
+                {Math.abs(minutes(city.fourWeeks.sunset)).toFixed(1)} 分钟。
               </p>
             </>
           ) : (
@@ -308,11 +256,81 @@ function Latitude({ city }: { city: City }) {
         <h4>换个经度呢？</h4>
         <p>
           成都和武汉的样点都在北纬 30.6°。冬至这天，偏西的成都比武汉晚约 {Math.round(gap / 60000)}{' '}
-          分钟日落。看日历，两地却同在 {date(wuhan.first)} 开始、{date(wuhan.last)} 结束，都是{' '}
-          {wuhan.span} 天。
+          分钟日落。按北京时间，两地都从 {date(wuhan.first)} 到 {date(wuhan.last)}，共 {wuhan.span}{' '}
+          天。若只看取整到分的时刻表，武汉能看出两者同时推迟 {wuhanCount} 次，成都只看得出{' '}
+          {chengduCount} 次。
         </p>
       </div>
     </section>
+  );
+}
+
+function Sensitivity() {
+  const [alternative, setAlternative] = useState(false);
+  const pair = samples[Number(alternative)];
+  const original = pair[0];
+  const a = solstice - 28;
+  const results = pair.map((c) => {
+    const gap = c.days[a + 1].sunset - c.days[a].sunset;
+    return [
+      (gap > 0 ? '晚 ' : '早 ') + (Math.abs(gap) / 1000).toFixed(3) + ' 秒',
+      date(c.first),
+      c.span + ' 天',
+      (Math.abs(c.days[c.last].change) / 1000).toFixed(1) + ' 秒',
+      '晚 ' + (c.fourWeeks.sunset / 60000).toFixed(2) + ' 分',
+    ];
+  });
+  return (
+    <aside className={styles.test} id="sample-test" tabIndex={-1} aria-labelledby="sample-title">
+      <div>
+        <span className={styles.location}>三亚　/　东经 {original.lon}°</span>
+        <h3 id="sample-title">向北挪 0.04°，还会是 {original.span} 天吗？</h3>
+        <div className={styles.switch} role="group" aria-label="三亚两样点的推算方法">
+          <button type="button" aria-pressed={!alternative} onClick={() => setAlternative(false)}>
+            Astronomy Engine
+          </button>
+          <button type="button" aria-pressed={alternative} onClick={() => setAlternative(true)}>
+            Meeus 近似法
+          </button>
+        </div>
+        <p aria-live="polite">
+          {alternative
+            ? '换一种算法，11 月 25 日的日落在两地都稍晚。北移后，最早日落仍在 11 月 24 日。主图算出的 55 天，在这里变为 56 天。'
+            : '按主图算法，北移让 11 月 24 日和 25 日的日落先后对调了。最早日落推迟一天，最晚日出仍在 1 月 19 日，间隔缩到 55 天。'}
+        </p>
+        <p>
+          两个位置，两种算法，算出的间隔都在八周左右。再把日期固定在 11 月 24
+          日和冬至，四次推算的日落推迟量都约七分半，彼此相差不到两秒。
+        </p>
+      </div>
+      <table>
+        <caption className={styles.sr}>
+          三亚样点与北移样点的北京时间推算对照，{alternative ? 'Meeus 近似法' : 'Astronomy Engine'}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">同一经度</th>
+            {pair.map((c) => (
+              <th key={c.lat} scope="col">
+                {c.lat.toFixed(2)}°N
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {['11/25 日落', '最早日落', '同时推迟', '首尾昼长差', '四周日落变化'].map((label, i) => (
+            <tr key={label}>
+              <th scope="row">
+                {label}
+                {i === 0 && <span>比前一天</span>}
+              </th>
+              <td>{results[0][i]}</td>
+              <td>{results[1][i]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </aside>
   );
 }
 
@@ -338,7 +356,7 @@ function Notes() {
                 <th scope="row">
                   {name}
                   <small>
-                    {lat}°N
+                    {lat.toFixed(2)}°N
                     <br />
                     {lon}°E
                   </small>
@@ -361,8 +379,8 @@ function Notes() {
           </tbody>
         </table>
         <p>
-          从末日昼长减去首日昼长，取整到秒。七地的差值都不到 1 分钟。七地白昼最短的一天都落在 12 月
-          22 日。
+          表中列的是七个原样点，昼长差为末日减首日，取整到秒。七个原样点的差值都不到 1
+          分钟，白昼最短的一天都落在 12 月 22 日。
         </p>
       </details>
       <details>
@@ -373,15 +391,21 @@ function Notes() {
           天的日出和日落，统一用北京时间（UTC+8）。模型取海拔零米、无遮挡的水平地平线和标准折射，以太阳上缘为准。山地、建筑和大气会改变实际可见时刻。
         </p>
         <p>
-          用未取整的时刻找出这段时间内最早的日落与最晚的日出，再逐日核实这期间两者都比前一天晚。天数是日期差，不把起点算作一次推迟。以三亚为例，11
-          月 24 日和 25 日的日落推算值相差不到 1 秒，换个坐标或模型就可能错开一天。
+          用未取整的时刻找出这段时间内最早的日落与最晚的日出，再逐日核实这期间两者都比前一天晚。天数是日期差，起点只作基准。模型结果保存到毫秒，用来区分很接近的时刻。实际观测难以分辨这么小的时间差。
         </p>
         <p>
           昼长等于日落减日出，白昼中点取两者平均，与太阳过中天的时刻很接近。地轴倾斜，加上地球沿椭圆轨道运动，太阳两次过中天的间隔并不总是
           24 小时。这让日晷和匀速的钟表之间出现随日期变化的「均时差」。
         </p>
         <p>
-          图中正值表示推迟，负值表示提早。日历按小时和分钟展示，变化量由原始值独立计算后取整或保留一位小数，直接用屏幕上的时刻相减可能略有不同。固定中点时，只平移每天的日出日落，保留当天昼长。
+          三亚对照中，两个样点只差纬度。在这两处另用 Meeus 公式交叉检查，以太阳中心的天顶距达到
+          90.833° 为条件，迭代求出日出和日落时刻。两种算法的差距无法代表观测误差。
+        </p>
+        <p>
+          折线图把分钟数取到小数点后一位，接近零的变化可能显示为零。填色表示昼长相对起点改变了多少。要核对细小变化，看日历的「比起点」和「比昨天」，两列都用未取整的时刻相减，再独立舍入。
+        </p>
+        <p>
+          日历的时分和小格先把每天的日出、日落分别四舍五入到分，再和昨天比较。同一列的两格都实心，才算时刻表能看出的同时推迟。固定中点只改变首图与日历，七地对照始终使用北京时间。
         </p>
       </details>
     </footer>
@@ -412,6 +436,7 @@ export default function Almanac() {
       </div>
       <Observatory city={city} day={day} setDay={setDay} />
       <Latitude city={city} />
+      <Sensitivity />
       <Notes />
     </article>
   );

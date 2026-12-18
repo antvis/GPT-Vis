@@ -10,15 +10,16 @@ export const date = (day: number, year = false) => {
   return prefix + pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate());
 };
 
+const roundedMinute = (ms: number) => Math.round(ms / 60000);
 export const clock = (ms: number) => {
-  const m = Math.round(ms / 60000);
+  const m = roundedMinute(ms);
   return pad(Math.floor(m / 60)) + ':' + pad(m % 60);
 };
 
 export const minutes = (ms: number) => Math.round(ms / 6000) / 10;
 export const seconds = (ms: number) => Math.round(Math.abs(ms) / 1000);
 
-export const cities = winter.sites.map(({ name, lat, lon, rise, set }) => {
+function almanac({ name, lat, lon, rise, set }: (typeof winter.sites)[number]) {
   // Sub-minute ties on a printed timetable would change the endpoints.
   const first = set.indexOf(Math.min(...set));
   const last = rise.indexOf(Math.max(...rise));
@@ -46,9 +47,35 @@ export const cities = winter.sites.map(({ name, lat, lon, rise, set }) => {
     sunset: b.sunset - a.sunset,
   };
   return { name, lat, lon, first, last, span, days, fourWeeks };
-});
+}
+
+export const cities = winter.sites.map(almanac);
+export const samples = [
+  [cities[cities.length - 1], almanac(winter.nearby)],
+  winter.alternative.map(almanac),
+];
 
 export type City = (typeof cities)[number];
+
+// Match the chart shift, retaining half milliseconds in the centered clock.
+export function readings(city: City, fixed: boolean) {
+  const days = city.days.map(({ sunrise, sunset, midpoint }) => {
+    const shift = fixed ? midpoint : 0;
+    return [sunrise - shift, sunset - shift, (sunrise + sunset) / 2 - shift, sunset - sunrise];
+  });
+
+  // Each column after the starting date represents one comparison, not a date count.
+  const checks = days.slice(city.first + 1, city.last + 1).map(([rise, set], i) => {
+    const [prevRise, prevSet] = days[city.first + i];
+    return {
+      both: rise > prevRise && set > prevSet,
+      rise: roundedMinute(rise) > roundedMinute(prevRise),
+      set: roundedMinute(set) > roundedMinute(prevSet),
+    };
+  });
+  const visible = checks.flatMap((d, i) => (d.rise && d.set ? [city.first + i + 1] : []));
+  return { days, checks, exact: checks.filter((d) => d.both).length, visible };
+}
 
 export function trend(city: City, day: number, fixed: boolean) {
   const records = city.days.slice(city.first, city.last + 1);
@@ -88,9 +115,9 @@ export function trend(city: City, day: number, fixed: boolean) {
   };
 }
 
-export function comparison(city: City, sameDates: boolean) {
+export function comparison(city: City, sameDates: boolean, compact: boolean) {
   const data = cities.map((c) => ({
-    category: c.name + ' ' + c.lat + '°',
+    category: compact ? c.name : c.name + ' ' + c.lat + '°',
     value: sameDates ? minutes(c.fourWeeks.loss) : c.span,
   }));
   return {
