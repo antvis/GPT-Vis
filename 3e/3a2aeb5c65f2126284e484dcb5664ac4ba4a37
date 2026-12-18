@@ -1,0 +1,41 @@
+__tests__/annotation/components/side-columns.test.ts
+  s_11b6e4d7b88e4b::t_077e886732f179 1-8,18-19,21-22,31,58,69
+  s_11b6e4d7b88e4b::t_9f4bd9e1d0c5e3 9-17,20,23-30,32-57,59-68,70-99
+__tests__/helpers/renderers.ts
+  s_11b6e4d7b88e4b::t_a84e402ceba360 45,49-52,54-65
+  s_11b6e4d7b88e4b::t_2b625206a36ba4 46-48,53
+__tests__/annotation/components/pareto.test.ts
+  s_11b6e4d7b88e4b::t_a84e402ceba360 6-7,159-165,169-174
+  s_11b6e4d7b88e4b::t_077e886732f179 166-168
+  s_11b6e4d7b88e4b::t_9ac03eca07a26f 175-176
+__tests__/vis/scatter.test.ts
+  s_11b6e4d7b88e4b::t_a84e402ceba360 15-19,21-23,28-30,35-37
+  s_11b6e4d7b88e4b::t_077e886732f179 24-27,31-34,177-178,210-227,230,256,262,302,318
+  s_11b6e4d7b88e4b::t_9f4bd9e1d0c5e3 179-207,209,228-229,231-255,257-261,263-301,303-317,319-327
+  s_11b6e4d7b88e4b::t_a498dbf327b7c3 328
+__tests__/annotation/components/dumbbell.test.ts
+  s_11b6e4d7b88e4b::t_9f4bd9e1d0c5e3 7-15,18-51
+  s_11b6e4d7b88e4b::t_077e886732f179 1-6,16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3e3a2aeb5c65f2126284e484dcb5664ac4ba4a37",
+  "prompts": {},
+  "sessions": {
+    "s_11b6e4d7b88e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-7746-7791-ad6c-a5018c5886d9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_077e886732f179": 53,
+    "t_2b625206a36ba4": 53,
+    "t_9f4bd9e1d0c5e3": 53,
+    "t_a84e402ceba360": 53
+  }
+}
