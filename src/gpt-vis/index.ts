@@ -10,8 +10,10 @@ import type { BoxplotConfig, BoxplotInstance } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
 import type { ColumnConfig, ColumnInstance } from '../vis/column';
 import { Column } from '../vis/column';
+import { Concat, prepareConcat, type ConcatConfig } from '../vis/concat';
 import type { DualAxesConfig, DualAxesInstance } from '../vis/dual-axes';
 import { DualAxes } from '../vis/dual-axes';
+import { Facet, prepareFacet, type FacetConfig } from '../vis/facet';
 import type { FishboneDiagramConfig, FishboneDiagramInstance } from '../vis/fishbone-diagram';
 import { FishboneDiagram } from '../vis/fishbone-diagram';
 import type { FlowDiagramConfig, FlowDiagramInstance } from '../vis/flow-diagram';
@@ -65,7 +67,9 @@ export type GPTVisConfig =
   | BarConfig
   | BoxplotConfig
   | ColumnConfig
+  | ConcatConfig
   | DualAxesConfig
+  | FacetConfig
   | FlowDiagramConfig
   | FunnelConfig
   | HeatmapConfig
@@ -97,6 +101,7 @@ type ChartInstance =
   | BarInstance
   | BoxplotInstance
   | ColumnInstance
+  | ReturnType<typeof Concat>
   | DualAxesInstance
   | FlowDiagramInstance
   | FunnelInstance
@@ -178,7 +183,9 @@ export class GPTVis {
     bar: Bar,
     boxplot: Boxplot,
     column: Column,
+    concat: Concat,
     'dual-axes': DualAxes,
+    facet: Facet,
     'flow-diagram': FlowDiagram,
     funnel: Funnel,
     heatmap: Heatmap,
@@ -238,7 +245,7 @@ export class GPTVis {
    * `);
    * ```
    */
-  render(config: string | Record<string, unknown>): void {
+  render(config: string | GPTVisConfig | Record<string, unknown>): void {
     let type = '';
     let chartConfig: any;
     // If config is a string, parse it as syntax
@@ -258,8 +265,14 @@ export class GPTVis {
       );
     }
 
-    if (!type) {
-      throw new Error('Chart type is required');
+    const isPanel = type === 'concat' || type === 'facet';
+    if (isPanel) {
+      if (typeof config === 'string')
+        throw new Error(`Chart type "${type}" requires a JSON config object.`);
+      chartConfig =
+        type === 'concat'
+          ? prepareConcat(chartConfig)
+          : prepareFacet(chartConfig, this.options.locale);
     }
 
     const chartFactory = GPTVis.chartRegistry[type];
@@ -269,44 +282,41 @@ export class GPTVis {
       throw new Error(`Unsupported chart type: "${type}". Available types: ${availableTypes}`);
     }
 
-    // Create or reuse wrapper
-    let chartContainer = this.options.container;
-    if (this.options.wrapper) {
-      if (!this.wrapperInstance) {
-        this.wrapperInstance = createVisWrapper(this.options.container, {
-          chartType: type,
-          syntax: config,
-          locale: this.options.locale || 'en-US',
-        });
-      } else {
-        this.wrapperInstance.update(config);
-      }
-      chartContainer = this.wrapperInstance.chartContainer;
+    if (this.options.wrapper && !this.wrapperInstance) {
+      this.wrapperInstance = createVisWrapper(this.options.container, {
+        locale: this.options.locale || 'en-US',
+      });
     }
 
     // Reuse existing chart instance if the chart type hasn't changed
     if (this.currentChart && this.currentChartType === type) {
       (this.currentChart as any).render(chartConfig);
     } else {
-      // Destroy previous chart if type changed
-      if (this.currentChart) {
-        this.currentChart.destroy();
+      // Grids mount an isolated root and clean it up on failure. Other renderers
+      // may clear the whole container and still need exclusive ownership.
+      const previous = this.currentChart;
+      if (!isPanel) {
+        previous?.destroy();
+        this.currentChart = null;
       }
-
-      // Create chart options with the appropriate container and theme
-      const chartOptions: VisualizationOptions = {
+      const next = chartFactory({
         ...this.options,
-        container: chartContainer,
-      };
-
-      // Create new chart instance and render
-      this.currentChart = chartFactory(chartOptions);
+        container: this.wrapperInstance?.chartContainer ?? this.options.container,
+      });
+      try {
+        next.render(chartConfig);
+      } catch (error) {
+        next.destroy();
+        throw error;
+      }
+      if (isPanel) previous?.destroy();
+      this.currentChart = next;
       this.currentChartType = type;
-      (this.currentChart as any).render(chartConfig);
     }
 
     // Set chart reference in wrapper if wrapper is enabled
     if (this.wrapperInstance) {
+      this.wrapperInstance.update(config, type);
       this.wrapperInstance.setChartRef(this.currentChart);
     }
   }

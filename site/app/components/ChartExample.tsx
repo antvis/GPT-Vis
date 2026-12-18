@@ -19,10 +19,18 @@ interface ChartExampleProps {
   dsl?: string;
   json?: Record<string, unknown>;
   chartId: string;
+  context?: { summary: string; source: { name: string; href: string } };
   sdkAvailability?: SdkAvailability;
 }
 
-export function ChartExample({ title, dsl, json, chartId, sdkAvailability }: ChartExampleProps) {
+export function ChartExample({
+  title,
+  dsl,
+  json,
+  chartId,
+  context,
+  sdkAvailability,
+}: ChartExampleProps) {
   const t = useTranslation();
   const locale = useLocale();
   const theme = useExampleTheme() ?? DEFAULT_THEME;
@@ -30,6 +38,7 @@ export function ChartExample({ title, dsl, json, chartId, sdkAvailability }: Cha
   const [syntax, setSyntax] = useState<CodeSyntax>(supportsJson ? 'json' : 'dsl');
   const [showCode, setShowCode] = useState(false);
   const hasCode = Boolean(dsl);
+  const isPanelLayout = json?.type === 'concat' || json?.type === 'facet';
   const input = syntax === 'json' && supportsJson ? json : (dsl ?? json);
   const code = useMemo(
     () => (input ? exampleCode(localizeSample(input, locale), theme) : ''),
@@ -41,8 +50,18 @@ export function ChartExample({ title, dsl, json, chartId, sdkAvailability }: Cha
     <div className="example-live-card">
       <div className="example-live-toolbar">
         <p>
-          <span aria-hidden="true" />
-          {title}
+          <span className="example-live-dot" aria-hidden="true" />
+          <span className="example-live-title">
+            {title}
+            {context && (
+              <>
+                <span className="example-live-context"> {t(context.summary)}</span>{' '}
+                <a href={context.source.href} title={t(context.source.name)}>
+                  {t('View source data')}
+                </a>
+              </>
+            )}
+          </span>
         </p>
         {hasCode && (
           <Select
@@ -70,7 +89,11 @@ export function ChartExample({ title, dsl, json, chartId, sdkAvailability }: Cha
       {showCode && sdkAvailability && (
         <p className="example-sdk-note">{sdkAvailabilityLabel(sdkAvailability, t)}</p>
       )}
-      <div className="example-live-preview">
+      <div
+        className={
+          isPanelLayout ? 'example-live-preview example-live-panels' : 'example-live-preview'
+        }
+      >
         {showCode && (
           <pre tabIndex={0} aria-label={t('Example code')} className="example-live-code">
             <code>{code}</code>
