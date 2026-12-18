@@ -654,14 +654,19 @@
   color: var(--color-on-surface);
 }
 .masonry {
-  columns: 3;
-  column-gap: 24px;
+  --columns: 3;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 24px;
   list-style: none;
   padding: 0;
 }
-.masonry > li {
-  break-inside: avoid;
-  margin-bottom: 24px;
+.masonry[data-positioned] > li {
+  position: absolute;
+  grid-column: 1;
+  width: 100%;
+  left: 0;
 }
 .card {
   display: block;
@@ -985,7 +990,7 @@
 }
 @media (max-width: 1000px) {
   .masonry {
-    columns: 2;
+    --columns: 2;
   }
   .detailGrid {
     grid-template-columns: 1fr;
@@ -1138,7 +1143,7 @@
     font-size: 11px;
   }
   .masonry {
-    columns: 1;
+    --columns: 1;
   }
   .directory ul {
     grid-template-columns: 1fr;
