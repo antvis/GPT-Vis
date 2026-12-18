@@ -16,7 +16,12 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
-import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
+import {
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 
 /**
  * ColumnDataItem is the type for each data item in the column chart.
@@ -82,7 +87,7 @@ export interface ColumnInstance {
  */
 export const Column = (options: VisualizationOptions): ColumnInstance => createColumn(options);
 
-export function createColumn(options: VisualizationOptions, panel?: PanelScales) {
+export function createColumn(options: VisualizationOptions, panel?: PanelContext) {
   const sharedScale = panel?.y;
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
@@ -231,6 +236,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelScales)
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'column',
+      layout: panel?.layout,
       chart,
       locale,
       annotations: config.annotations,
@@ -243,7 +249,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelScales)
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**

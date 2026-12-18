@@ -16,7 +16,12 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
-import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
+import {
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 
 /**
  * BarDataItem is the type for each data item in the bar chart.
@@ -83,7 +88,7 @@ export interface BarInstance {
 export const Bar = (options: VisualizationOptions): BarInstance => createBar(options);
 
 /** The composition host supplies a locked value scale instead of exposing new Bar options. */
-export function createBar(options: VisualizationOptions, panel?: PanelScales) {
+export function createBar(options: VisualizationOptions, panel?: PanelContext) {
   const sharedScale = panel?.y;
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
@@ -203,7 +208,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelScales) {
         : interval),
       title: title ? { title, subtitle } : '',
       coordinate: { transform: [{ type: 'transpose' }] },
-      ...panelPadding(panel, true),
+      ...panelPadding(panel),
       scale: {
         y: cartesianAxis.valueScale,
         ...(panel?.x ? { x: panel.x } : {}),
@@ -223,6 +228,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelScales) {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bar',
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: {
@@ -234,7 +240,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelScales) {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**

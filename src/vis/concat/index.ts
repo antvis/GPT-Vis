@@ -1,13 +1,13 @@
 import {
   check,
   checkRows,
-  createPanelGrid,
   panelBase,
   valueScale,
   type PanelChart,
   type PanelOptions,
   type PreparedPanels,
-} from '../../util/panel-grid';
+} from '../../gpt-vis/panel-config';
+import { createPanelGrid } from '../../gpt-vis/panel-grid';
 
 const chartTypes = ['bar', 'column', 'line', 'area', 'scatter', 'pie'];
 type ValueChart = Exclude<PanelChart, { type: 'scatter' | 'pie' }>;

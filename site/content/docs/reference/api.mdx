@@ -30,23 +30,45 @@ Renders a visualization. Accepts either:
 
 Pass one object to `render()`. Both panel types support `title`, `subtitle`, `theme` and `style`. Child themes replace the parent theme; local styles override inherited styles. Panels wrap in order and grow beyond `height` if needed. These source-build examples require a version newer than 1.6.0. Neither nesting nor `vis` Syntax is supported.
 
-| Mode | Supported child chart types |
-| --- | --- |
-| `concat` with independent scales | `bar`, `column`, `line`, `area`, `scatter`, `pie` |
-| `concat` with `shareScales: ['value']` | `bar`, `column`, `line`, `area` |
-| `facet` with one `chart` template | `bar`, `column`, `line`, `area`, `scatter` |
-| `facet` with `includeOverall: true` | Only when `chart.type` is `scatter` |
+| Mode                                   | Supported child chart types                       |
+| -------------------------------------- | ------------------------------------------------- |
+| `concat` with independent scales       | `bar`, `column`, `line`, `area`, `scatter`, `pie` |
+| `concat` with `shareScales: ['value']` | `bar`, `column`, `line`, `area`                   |
+| `facet` with one `chart` template      | `bar`, `column`, `line`, `area`, `scatter`        |
+| `facet` with `includeOverall: true`    | Only when `chart.type` is `scatter`               |
 
 ### Independent charts: `concat`
 
 Give each entry in `charts` its own data and mix the supported types above. Scales are independent by default. When all child types support sharing and their units are comparable, set `shareScales: ['value']` to use the same value domain and ticks. The shared domain includes zero unless all are lines. Stacks are measured separately per panel.
 
-<ChartPreview chartId="api-concat" wrapper style={{ minHeight: 330 }} json={{
-  type: 'concat', title: 'Orders', charts: [
-    { type: 'line', title: 'Monthly', data: [{ time: 'Jan', value: 95 }, { time: 'Feb', value: 120 }, { time: 'Mar', value: 85 }] },
-    { type: 'pie', title: 'Channels', data: [{ category: 'Retail', value: 90 }, { category: 'Online', value: 210 }] },
-  ],
-}} />
+<ChartPreview
+  chartId="api-concat"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'concat',
+    title: 'Orders',
+    charts: [
+      {
+        type: 'line',
+        title: 'Monthly',
+        data: [
+          { time: 'Jan', value: 95 },
+          { time: 'Feb', value: 120 },
+          { time: 'Mar', value: 85 },
+        ],
+      },
+      {
+        type: 'pie',
+        title: 'Channels',
+        data: [
+          { category: 'Retail', value: 90 },
+          { category: 'Online', value: 210 },
+        ],
+      },
+    ],
+  }}
+/>
 
 ### One dataset: `facet`
 
@@ -56,13 +78,21 @@ When `chart.type` is `scatter`, `includeOverall: true` draws all raw points in t
 
 With `group`, one legend above the facets lists all series in order of first appearance. It explains the colors but does not filter the panels. Charts in `concat` keep their own legends.
 
-<ChartPreview chartId="api-facet" wrapper style={{ minHeight: 330 }} json={{
-  type: 'facet', by: 'region', chart: { type: 'column', axisYTitle: 'Orders' },
-  data: [
-    { region: 'East', category: 'Retail', value: 90 }, { region: 'East', category: 'Online', value: 130 },
-    { region: 'West', category: 'Online', value: 80 },
-  ],
-}} />
+<ChartPreview
+  chartId="api-facet"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'facet',
+    by: 'region',
+    chart: { type: 'column', axisYTitle: 'Orders' },
+    data: [
+      { region: 'East', category: 'Retail', value: 90 },
+      { region: 'East', category: 'Online', value: 130 },
+      { region: 'West', category: 'Online', value: 80 },
+    ],
+  }}
+/>
 
 ## destroy()
 

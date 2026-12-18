@@ -10,7 +10,7 @@ import {
   getColorLegend,
   getPointHighlightState,
 } from '../../util';
-import { panelColor, type PanelScales } from '../../util/component/panel';
+import { panelColor, renderChart, type PanelContext } from '../../util/component/panel';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
@@ -80,7 +80,7 @@ export interface ScatterInstance {
  */
 export const Scatter = (options: VisualizationOptions): ScatterInstance => createScatter(options);
 
-export function createScatter(options: VisualizationOptions, panel?: PanelScales) {
+export function createScatter(options: VisualizationOptions, panel?: PanelContext) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
@@ -187,12 +187,13 @@ export function createScatter(options: VisualizationOptions, panel?: PanelScales
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'scatter',
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'x', y: 'y', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
     hasRendered = true;
   };
 

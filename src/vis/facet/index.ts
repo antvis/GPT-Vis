@@ -1,9 +1,6 @@
-import type { PanelScales } from '../../util/component/panel';
-import { resolveChartLocale } from '../../util/locale';
 import {
   check,
   checkRows,
-  createPanelGrid,
   numeric,
   panelBase,
   text,
@@ -11,7 +8,10 @@ import {
   type PanelChart,
   type PanelOptions,
   type PreparedPanels,
-} from '../../util/panel-grid';
+} from '../../gpt-vis/panel-config';
+import { createPanelGrid } from '../../gpt-vis/panel-grid';
+import type { PanelScales } from '../../util/component/panel';
+import { resolveChartLocale } from '../../util/locale';
 import { getPointSizeExtent } from '../scatter';
 
 const facetTypes = ['bar', 'column', 'line', 'area', 'scatter'];

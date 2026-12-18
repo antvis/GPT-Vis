@@ -13,7 +13,12 @@ import {
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
 } from '../../util';
-import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
+import {
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
@@ -80,7 +85,7 @@ const DEFAULT_COLOR = '#3A95FF';
  */
 export const Area = (options: VisualizationOptions): AreaInstance => createArea(options);
 
-export function createArea(options: VisualizationOptions, panel?: PanelScales) {
+export function createArea(options: VisualizationOptions, panel?: PanelContext) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -277,6 +282,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelScales) {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'area',
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
@@ -284,7 +290,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelScales) {
     });
     cartesianAxis.bind(chart);
     cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
-    chart.render();
+    renderChart(chart, panel);
     hasRendered = true;
   };
 

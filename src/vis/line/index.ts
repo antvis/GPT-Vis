@@ -11,7 +11,12 @@ import {
   getColorLegend,
   getSharedTooltipInteraction,
 } from '../../util';
-import { panelColor, panelPadding, type PanelScales } from '../../util/component/panel';
+import {
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -73,7 +78,7 @@ export interface LineInstance {
  */
 export const Line = (options: VisualizationOptions): LineInstance => createLine(options);
 
-export function createLine(options: VisualizationOptions, panel?: PanelScales) {
+export function createLine(options: VisualizationOptions, panel?: PanelContext) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
@@ -212,13 +217,14 @@ export function createLine(options: VisualizationOptions, panel?: PanelScales) {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
     cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
-    chart.render();
+    renderChart(chart, panel);
     hasRendered = true;
   };
 

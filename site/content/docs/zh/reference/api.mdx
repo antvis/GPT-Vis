@@ -30,23 +30,45 @@ gptVis.render(config: string | GPTVisConfig): void
 
 将一个配置对象传给 `render()`。两种面板图均支持 `title`、`subtitle`、`theme`、`style`。子图可替换主题，局部样式覆盖继承的样式。面板按顺序换行，空间不足时整组高度可超过 `height`。以下示例基于当前源码，1.6.0 尚不支持。不能嵌套使用，也不接受 `vis` 语法。
 
-| 模式 | 支持的子图类型 |
-| --- | --- |
-| `concat`，各子图独立定标 | `bar`、`column`、`line`、`area`、`scatter`、`pie` |
-| `concat`，设置 `shareScales: ['value']` | `bar`、`column`、`line`、`area` |
-| `facet`，使用同一个 `chart` 模板 | `bar`、`column`、`line`、`area`、`scatter` |
-| `facet`，设置 `includeOverall: true` | 仅当 `chart.type` 为 `scatter` 时支持 |
+| 模式                                    | 支持的子图类型                                    |
+| --------------------------------------- | ------------------------------------------------- |
+| `concat`，各子图独立定标                | `bar`、`column`、`line`、`area`、`scatter`、`pie` |
+| `concat`，设置 `shareScales: ['value']` | `bar`、`column`、`line`、`area`                   |
+| `facet`，使用同一个 `chart` 模板        | `bar`、`column`、`line`、`area`、`scatter`        |
+| `facet`，设置 `includeOverall: true`    | 仅当 `chart.type` 为 `scatter` 时支持             |
 
 ### 多张独立图：`concat`
 
 `charts` 中每张图自带数据，可混排上表支持的类型。默认各自定标。数值单位可比时，可对支持共享的子图设置 `shareScales: ['value']`，统一数值域和刻度。除纯折线组合外，共享范围包含零点。堆叠按各面板分别累计。
 
-<ChartPreview chartId="api-concat" wrapper style={{ minHeight: 330 }} json={{
-  type: 'concat', title: '订单概览', charts: [
-    { type: 'line', title: '月度订单', data: [{ time: '1 月', value: 95 }, { time: '2 月', value: 120 }, { time: '3 月', value: 85 }] },
-    { type: 'pie', title: '渠道构成', data: [{ category: '门店', value: 90 }, { category: '线上', value: 210 }] },
-  ],
-}} />
+<ChartPreview
+  chartId="api-concat"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'concat',
+    title: '订单概览',
+    charts: [
+      {
+        type: 'line',
+        title: '月度订单',
+        data: [
+          { time: '1 月', value: 95 },
+          { time: '2 月', value: 120 },
+          { time: '3 月', value: 85 },
+        ],
+      },
+      {
+        type: 'pie',
+        title: '渠道构成',
+        data: [
+          { category: '门店', value: 90 },
+          { category: '线上', value: 210 },
+        ],
+      },
+    ],
+  }}
+/>
 
 ### 一份数据按字段拆分：`facet`
 
@@ -56,13 +78,21 @@ gptVis.render(config: string | GPTVisConfig): void
 
 设置 `group` 后，分面上方会按系列首次出现的顺序显示一份完整图例。图例仅用于说明颜色，不支持点击筛选。`concat` 各子图保留独立图例。
 
-<ChartPreview chartId="api-facet" wrapper style={{ minHeight: 330 }} json={{
-  type: 'facet', by: 'region', chart: { type: 'column', axisYTitle: '订单数' },
-  data: [
-    { region: '华东', category: '门店', value: 90 }, { region: '华东', category: '线上', value: 130 },
-    { region: '华南', category: '线上', value: 80 },
-  ],
-}} />
+<ChartPreview
+  chartId="api-facet"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'facet',
+    by: 'region',
+    chart: { type: 'column', axisYTitle: '订单数' },
+    data: [
+      { region: '华东', category: '门店', value: 90 },
+      { region: '华东', category: '线上', value: 130 },
+      { region: '华南', category: '线上', value: 80 },
+    ],
+  }}
+/>
 
 <h2 id="destroy">destroy()</h2>
 

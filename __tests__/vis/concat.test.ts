@@ -1,9 +1,20 @@
+import type * as G2 from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GPTVis } from '../../src';
+import { GPTVis, type LineConfig } from '../../src';
 import { PanelElement } from '../helpers/panel-element';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/g2', async (original) => {
+  const { stdlib } = await original<typeof G2>();
+  const { MockChart } = await import('../helpers/renderers');
+  return {
+    Chart: class extends MockChart {
+      getContext() {
+        return { library: stdlib() };
+      }
+    },
+  };
+});
 vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
 vi.mock('@antv/component', async (original) => ({
   ...(await original<Record<string, unknown>>()),
@@ -101,6 +112,28 @@ describe('concat', () => {
       expect(scale.y.domain).toEqual([0, 35]);
       expect(scale.x).toBeUndefined();
     }
+  });
+
+  it.each([true, false])('shares annotation-expanded bounds only when requested (%s)', (shared) => {
+    const data = [
+      { time: 'Jan', value: 20 },
+      { time: 'Feb', value: 40 },
+    ];
+    const annotated: LineConfig & { type: 'line' } = {
+      type: 'line',
+      data,
+      annotations: [{ type: 'rangeInside', range: [0, 100] }],
+    };
+    setup().render({
+      type: 'concat',
+      ...(shared ? { shareScales: ['value'] as ['value'] } : {}),
+      charts: [{ type: 'line', data }, annotated],
+    });
+    const independent = chartOptions[0].scale.y;
+    const expanded = chartOptions.at(-1).children[0].scale.y;
+    expect(expanded.domain).toEqual([0, 100]);
+    if (shared) expect(independent).toEqual(expanded);
+    else expect(independent.domain).toBeUndefined();
   });
 
   it.each([
