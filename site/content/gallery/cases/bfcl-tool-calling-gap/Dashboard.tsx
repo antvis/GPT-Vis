@@ -17,8 +17,8 @@ import { bfclChartTheme, bfclColors } from './theme';
 
 const LICENSE_OPTIONS = [
   { value: 'all', label: '全部许可（109）' },
-  { value: 'proprietary', label: '闭源 Proprietary（44）' },
-  { value: 'open', label: '非闭源 / 开源许可（65）' },
+  { value: 'proprietary', label: 'Proprietary（44）' },
+  { value: 'open', label: '非 Proprietary 许可（65）' },
 ] as const;
 
 const MODE_OPTIONS = [
@@ -57,20 +57,54 @@ function modeLabel(mode: BfclModelRecord['mode']): string {
   return '其他';
 }
 
-function compactBarLabel(shortName: string): string {
-  const s = shortName
-    .replace('Claude-Opus-', 'Opus-')
-    .replace('Claude-Sonnet-', 'Sonnet-')
-    .replace('Claude-Haiku-', 'Haiku-')
-    .replace('Gemini-3-Pro', 'Gemini-3')
-    .replace('Grok-4-1-fast-reasoning', 'Grok-4.1-fast');
-  return s.length > 16 ? `${s.slice(0, 15)}…` : s;
+function buildUniqueBarLabels(rows: BfclModelRecord[]): Map<string, string> {
+  const raw = rows.map((row) => {
+    let s = row.model
+      .replace(/-\d{8}/g, '')
+      .replace(/-\d{4}-\d{2}-\d{2}/g, '')
+      .replace('-Instruct', '')
+      .replace('-Preview', '')
+      .replace('Claude-Opus-', 'Opus-')
+      .replace('Claude-Sonnet-', 'Sonnet-')
+      .replace('Claude-Haiku-', 'Haiku-')
+      .replace('Gemini-3-Pro', 'Gemini-3')
+      .replace('Grok-4-1-fast-reasoning', 'Grok-4.1-fast')
+      .replace(' (FC-Thinking)', ' [FC-T]')
+      .replace(' (Prompt-Thinking)', ' [P-T]')
+      .replace(' (FC thinking)', ' [FC*]')
+      .replace(' (FC)', ' [FC]')
+      .replace(' (Prompt)', ' [P]');
+    if (s.length > 20) {
+      const tagMatch = s.match(/ (\[[^\]]+\])$/);
+      if (tagMatch) {
+        const suffix = tagMatch[1];
+        const stemMax = Math.max(8, 20 - suffix.length - 2);
+        s = `${s.slice(0, stemMax)}… ${suffix}`;
+      } else {
+        s = `${s.slice(0, 19)}…`;
+      }
+    }
+    return { model: row.model, rank: row.rank, label: s };
+  });
+
+  const counts = new Map<string, number>();
+  for (const item of raw) {
+    counts.set(item.label, (counts.get(item.label) ?? 0) + 1);
+  }
+  const result = new Map<string, string>();
+  for (const item of raw) {
+    const finalLabel =
+      (counts.get(item.label) ?? 0) > 1 ? `${item.label} #${item.rank}` : item.label;
+    result.set(item.model, finalLabel);
+  }
+  return result;
 }
 
 export default function BfclToolCallingGapDashboard() {
   const [licenseFilter, setLicenseFilter] = useState<LicenseFilter>('all');
   const [modeFilter, setModeFilter] = useState<ModeFilter>('all');
   const [showAllRows, setShowAllRows] = useState(false);
+  const [selectedScatterModel, setSelectedScatterModel] = useState('');
 
   const filtered = bfclRecords.filter(
     (row) =>
@@ -82,8 +116,8 @@ export default function BfclToolCallingGapDashboard() {
     licenseFilter === 'all'
       ? '全部许可'
       : licenseFilter === 'proprietary'
-        ? '闭源 Proprietary'
-        : '非闭源/开源许可';
+        ? 'Proprietary'
+        : '非 Proprietary 许可';
   const scopeModeLabel =
     modeFilter === 'all' ? '全部模式' : modeFilter === 'fc' ? '原生 FC' : 'Prompt 模式';
   const scopeLabel = `${scopeLicenseLabel} · ${scopeModeLabel}`;
@@ -97,12 +131,15 @@ export default function BfclToolCallingGapDashboard() {
   const gapPoints = medNonLive - medMultiTurn;
 
   const topModel = [...filtered].sort((a, b) => b.overall - a.overall)[0];
+  const maxCostModel = [...filtered].sort((a, b) => b.cost - a.cost)[0];
   const under20 = filtered.filter((r) => r.cost <= 20);
   const valueModel = (
     under20.length > 0
       ? [...under20].sort((a, b) => b.overall - a.overall)
       : [...filtered].sort((a, b) => a.cost - b.cost)
   )[0];
+  const selectedPoint =
+    filtered.find((r) => r.model === selectedScatterModel) ?? valueModel ?? topModel;
 
   // Chart 1: 6-stage capability profile (medians in current filter)
   const stageProfileData = [
@@ -116,8 +153,9 @@ export default function BfclToolCallingGapDashboard() {
 
   // Chart 2: Top 8 models in current scope - Single-turn Non-Live AST vs Multi-Turn
   const topN = [...filtered].sort((a, b) => b.overall - a.overall).slice(0, 8);
+  const topBarLabels = buildUniqueBarLabels(topN);
   const topCompareData = topN.flatMap((row) => {
-    const label = compactBarLabel(row.shortName);
+    const label = topBarLabels.get(row.model) ?? `${row.shortName} #${row.rank}`;
     return [
       { category: label, value: row.nonLiveAst, group: '单轮合成 AST' },
       { category: label, value: row.multiTurn, group: '多轮交互' },
@@ -125,12 +163,14 @@ export default function BfclToolCallingGapDashboard() {
   });
   const topAvgDrop = meanOf(topN.map((r) => r.nonLiveAst - r.multiTurn));
 
-  // Chart 3: Total Cost ($) vs Overall Acc (%) scatter
+  // Chart 3: Total Benchmark Estimated Cost ($) vs Overall Acc (%) scatter
   const scatterData = filtered.map((row) => ({
     x: row.cost,
     y: row.overall,
-    group: row.licenseGroup === 'proprietary' ? '闭源 Proprietary' : '非闭源/开源许可',
+    group: row.licenseGroup === 'proprietary' ? 'Proprietary' : '非 Proprietary 许可',
     model: row.model,
+    mode: modeLabel(row.mode),
+    license: row.license,
   }));
   const maxCost = Math.max(...filtered.map((r) => r.cost));
 
@@ -160,12 +200,12 @@ export default function BfclToolCallingGapDashboard() {
     {
       category: m.label,
       value: Number(meanOf(propSlice.map(m.pick)).toFixed(2)),
-      group: `闭源 Top ${kCount}`,
+      group: `Proprietary Top ${kCount}`,
     },
     {
       category: m.label,
       value: Number(meanOf(openSlice.map(m.pick)).toFixed(2)),
-      group: `开源许可 Top ${kCount}`,
+      group: `非 Proprietary Top ${kCount}`,
     },
   ]);
   const propTopAvgOverall = meanOf(propSlice.map((r) => r.overall));
@@ -178,7 +218,9 @@ export default function BfclToolCallingGapDashboard() {
             type: 'highlight' as const,
             data: {
               group:
-                licenseFilter === 'proprietary' ? `闭源 Top ${kCount}` : `开源许可 Top ${kCount}`,
+                licenseFilter === 'proprietary'
+                  ? `Proprietary Top ${kCount}`
+                  : `非 Proprietary Top ${kCount}`,
             },
             style: { dimOpacity: 0.25 },
           },
@@ -198,7 +240,8 @@ export default function BfclToolCallingGapDashboard() {
             <h2>大模型工具调用的能力断层</h2>
             <p>
               基于 UC Berkeley BFCL V4 公开榜单（109 个评测配置），观察模型从单轮合成调用进入多轮
-              Agent 交互、记忆与联网搜索后的准确率落差，并对比闭源与开源许可模型的成本前沿。
+              Agent 交互、记忆与联网搜索后的准确率落差，并对比 Proprietary 与非 Proprietary
+              许可模型的基准评测估计成本前沿。
             </p>
           </div>
           <div className={styles.heroStat}>
@@ -268,6 +311,7 @@ export default function BfclToolCallingGapDashboard() {
                 setLicenseFilter('all');
                 setModeFilter('all');
                 setShowAllRows(false);
+                setSelectedScatterModel('');
               }}
             >
               重置筛选
@@ -293,10 +337,10 @@ export default function BfclToolCallingGapDashboard() {
               <span className={localStyles.filterHint}>较单轮降 {gapPoints.toFixed(2)} pts</span>
             </div>
             <div>
-              <dt>{under20.length > 0 ? '低成本（≤$20）最高分' : '当前最低评测成本'}</dt>
+              <dt>{under20.length > 0 ? '基准估计成本 ≤$20 最高分' : '当前最低基准估计成本'}</dt>
               <dd>{fmtPct(valueModel.overall)}</dd>
               <span className={localStyles.filterHint}>
-                {valueModel.shortName} · {fmtUsd(valueModel.cost)}
+                {valueModel.shortName} · 估计 {fmtUsd(valueModel.cost)}
               </span>
             </div>
           </dl>
@@ -364,33 +408,90 @@ export default function BfclToolCallingGapDashboard() {
             <section className={styles.chartBox} aria-labelledby="bfcl-cost-frontier">
               <div className={styles.chartHead}>
                 <h3 id="bfcl-cost-frontier">
-                  <span aria-hidden="true">03</span>评测总成本 vs 综合准确率
+                  <span aria-hidden="true">03</span>基准评测估计成本 vs 综合准确率
                 </h3>
-                <p>横轴成本 ($) · 纵轴综合分 (%)</p>
+                <p>横轴为官方基准估计成本 ($) · 纵轴综合分 (%)</p>
               </div>
               <LiveChart
                 input={{
                   type: 'scatter',
                   data: scatterData,
-                  axisXTitle: '评测总成本 ($)',
+                  axisXTitle: '基准评测估计成本 ($)',
                   axisYTitle: '综合准确率 (%)',
+                  annotations: [
+                    {
+                      type: 'point',
+                      data: {
+                        x: selectedPoint.cost,
+                        y: selectedPoint.overall,
+                        group:
+                          selectedPoint.licenseGroup === 'proprietary'
+                            ? 'Proprietary'
+                            : '非 Proprietary 许可',
+                      },
+                      pulse: false,
+                    },
+                  ],
                 }}
                 theme={bfclChartTheme}
-                label={`${scopeLabel} 下评测总成本与综合准确率散点分布，共 ${filtered.length} 个配置`}
+                label={`${scopeLabel} 下基准评测估计成本与综合准确率散点分布，共 ${filtered.length} 个配置`}
                 height={230}
                 translateInput={false}
               />
-              <p className={localStyles.chartCaption}>
-                <strong>观察：</strong>当前区间成本跨度至 {fmtUsd(maxCost)}；
-                {under20.length > 0 ? '≤ $20 低成本区' : '最低成本'}代表为 {valueModel.shortName}（
-                {fmtPct(valueModel.overall)}，{fmtUsd(valueModel.cost)}）。
-              </p>
+              <div className={localStyles.scatterLookup}>
+                <div className={localStyles.lookupRow}>
+                  <select
+                    className={localStyles.lookupSelect}
+                    aria-label="散点点位查询（选择模型与模式）"
+                    value={selectedPoint.model}
+                    onChange={(event) => setSelectedScatterModel(event.target.value)}
+                  >
+                    {filtered.map((row) => (
+                      <option key={row.model} value={row.model}>
+                        #{row.rank} {row.model} · {fmtUsd(row.cost)} · {fmtPct(row.overall)}
+                      </option>
+                    ))}
+                  </select>
+                  <div className={localStyles.lookupChips}>
+                    <button
+                      type="button"
+                      className={localStyles.lookupChip}
+                      aria-pressed={selectedPoint.model === topModel.model}
+                      onClick={() => setSelectedScatterModel(topModel.model)}
+                    >
+                      最高分
+                    </button>
+                    <button
+                      type="button"
+                      className={localStyles.lookupChip}
+                      aria-pressed={selectedPoint.model === valueModel.model}
+                      onClick={() => setSelectedScatterModel(valueModel.model)}
+                    >
+                      {under20.length > 0 ? '≤$20 优选' : '最低成本'}
+                    </button>
+                    <button
+                      type="button"
+                      className={localStyles.lookupChip}
+                      aria-pressed={selectedPoint.model === maxCostModel.model}
+                      onClick={() => setSelectedScatterModel(maxCostModel.model)}
+                    >
+                      最高成本
+                    </button>
+                  </div>
+                </div>
+                <p className={localStyles.lookupReadout} role="status">
+                  定位点位：#{selectedPoint.rank} {selectedPoint.model} · 模式{' '}
+                  {modeLabel(selectedPoint.mode)} · 许可 {selectedPoint.license} · 基准估计成本{' '}
+                  {fmtUsd(selectedPoint.cost)} · 综合 {fmtPct(selectedPoint.overall)}（当前区间最高{' '}
+                  {fmtUsd(maxCost)}）
+                </p>
+              </div>
             </section>
 
             <section className={styles.chartBox} aria-labelledby="bfcl-frontier-compare">
               <div className={styles.chartHead}>
                 <h3 id="bfcl-frontier-compare">
-                  <span aria-hidden="true">04</span>闭源 vs 开源许可 Top {kCount} 均值
+                  <span aria-hidden="true">04</span>Proprietary vs 非 Proprietary Top {kCount} 均值
                 </h3>
                 <p>
                   {scopeModeLabel} ·{' '}
@@ -407,15 +508,15 @@ export default function BfclToolCallingGapDashboard() {
                   annotations: frontierHighlight,
                 }}
                 theme={bfclChartTheme}
-                label={`${scopeModeLabel} 下闭源与开源许可各自前 ${kCount} 模型的五维均值对比`}
+                label={`${scopeModeLabel} 下 Proprietary 与非 Proprietary 许可各自前 ${kCount} 模型的五维均值对比`}
                 height={230}
                 translateInput={false}
               />
               <p className={localStyles.chartCaption}>
                 <strong>观察：</strong>在 {scopeModeLabel} 中取各自前 {kCount}{' '}
-                名均值（避免早期低分模型拉偏），闭源综合均值 {fmtPct(propTopAvgOverall)}，开源许可{' '}
-                {fmtPct(openTopAvgOverall)}（差 {(propTopAvgOverall - openTopAvgOverall).toFixed(2)}{' '}
-                pts）。
+                名均值（避免早期低分模型拉偏），Proprietary 综合均值 {fmtPct(propTopAvgOverall)}，非
+                Proprietary 许可 {fmtPct(openTopAvgOverall)}（差{' '}
+                {(propTopAvgOverall - openTopAvgOverall).toFixed(2)} pts）。
               </p>
             </section>
           </div>
@@ -425,9 +526,9 @@ export default function BfclToolCallingGapDashboard() {
               <strong>核心结论：</strong>BFCL V4 全榜 109 个配置显示，单轮函数调用（Non-Live AST
               中位数
               83.00%）已相对成熟，但多轮交互（16.50%）、记忆（15.70%）与联网搜索（10.50%）仍存在超过
-              65 个百分点的中位数断层。成本方面，开源 MIT 许可的 GLM-4.6 (FC thinking) 以 72.38%
-              综合分与 68.00% 多轮分位列总榜第 4，评测成本仅
-              $4.64，显著压缩了与头部闭源模型在工具调用前沿的价格差。
+              65 个百分点的中位数断层。成本方面，MIT 许可的 GLM-4.6 (FC thinking) 以 72.38% 综合分与
+              68.00% 多轮分位列总榜第 4，官方基准估计成本仅 $4.64，显著压缩了与头部 Proprietary
+              模型在工具调用前沿的价格差。
             </p>
           </aside>
 
@@ -464,7 +565,7 @@ export default function BfclToolCallingGapDashboard() {
                     <th>联网搜索</th>
                     <th>Agent 记忆</th>
                     <th>无关拒答</th>
-                    <th>评测成本</th>
+                    <th>基准估计成本</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -511,15 +612,18 @@ export default function BfclToolCallingGapDashboard() {
                 <li>
                   <strong>统计口径边界：</strong>全量保留 109 条原始记录（含 5 个 Multi-Turn 为
                   0.00% 及 18 个 Web Search 为 0.00% 的模型配置，未人为剔除）；图 04
-                  采用同调用模式下闭源与开源许可各自前 {kCount}{' '}
+                  采用同调用模式下 Proprietary 与非 Proprietary 许可各自前 {kCount}{' '}
                   名均值，以观察前沿水平而不被早期低分模型拉偏。
                 </li>
                 <li>
-                  <strong>许可与成本说明：</strong>「非闭源 / 开源许可」指 CSV 中{' '}
-                  <code>License</code> 非 <code>Proprietary</code> 的所有公开许可（含
-                  Apache-2.0、MIT、CC-BY-NC-4.0 及各社区许可），明细表逐行保留原始许可名称；
+                  <strong>许可与成本说明：</strong>「非 Proprietary 许可」严格按 CSV 中{' '}
+                  <code>License !== &apos;Proprietary&apos;</code> 归组（既包含 MIT、Apache-2.0 等
+                  OSI 开源许可，也包含 <code>CC-BY-NC-4.0</code>、
+                  <code>Meta Llama 3 Community</code>、<code>gemma-terms-of-use</code>、
+                  <code>falcon-llm-license</code>{' '}
+                  等非商用/研究/社区许可，不将其统一简称为“开源”），明细表逐行保留原始许可名称；
                   <code>Total Cost ($)</code> 为 BFCL
-                  官方评测集单次全量运行测算成本，不直接等同于生产环境长期调用成本。
+                  官方基准评测集单次全量运行的估计成本，不直接等同于生产环境长期调用成本。
                 </li>
               </ul>
               <ul className={localStyles.sourceLinks}>

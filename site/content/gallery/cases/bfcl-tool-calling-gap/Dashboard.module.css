@@ -98,3 +98,61 @@
   color: var(--demo-accent);
   text-underline-offset: 3px;
 }
+
+.scatterLookup {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--demo-rule);
+  background: var(--demo-paper);
+}
+
+.lookupRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lookupSelect {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 32px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+  color: var(--demo-ink);
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.lookupChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lookupChip {
+  min-height: 28px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+  color: var(--demo-ink);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lookupChip[aria-pressed='true'] {
+  background: var(--demo-accent);
+  color: var(--demo-signal);
+  border-color: var(--demo-accent);
+}
+
+.lookupReadout {
+  margin: 0;
+  color: var(--demo-ink);
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: var(--demo-mono);
+}
