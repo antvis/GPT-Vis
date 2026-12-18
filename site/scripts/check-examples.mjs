@@ -20,12 +20,16 @@ for (const extension of ['.ts', '.tsx']) {
     module._compile(outputText, path);
   };
 }
-const { basicExampleGroups, groupedExamplesData } = require(
+const { basicExampleGroups, groupedExamplesData, panelExampleGroup } = require(
   join(site, 'app/examples/examplesData/index.tsx'),
 );
-const { annotationsData, annotationVariants, annotationExample, annotationPreviewChart } = require(
-  join(site, 'app/examples/examplesData/annotations.ts'),
-);
+const {
+  annotationsData,
+  annotationVariants,
+  annotationExample,
+  annotationExampleSdkAvailability,
+  annotationPreviewChart,
+} = require(join(site, 'app/examples/examplesData/annotations.ts'));
 const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName } = require(
   join(site, 'app/themes/presets.ts'),
 );
@@ -46,6 +50,9 @@ assert.deepEqual(
 );
 const { getThemeObject } = require(join(site, '../src/theme/g2.ts'));
 const { exampleCode } = require(join(site, 'app/examples/example-code.ts'));
+const { SDK_AVAILABILITY, requiredSdkAvailability } = require(
+  join(site, 'app/examples/sdk-availability.ts'),
+);
 const { localizeSample } = require(join(site, 'app/lib/i18n.ts'));
 const { parse } = require(join(site, '../src/syntax/parser.ts'));
 const messages = JSON.parse(readFileSync(join(site, 'messages/zh.json'), 'utf8'));
@@ -54,6 +61,60 @@ const custom = {
   label: 'Custom label stays untranslated',
   tokens: { ...DEFAULT_THEME.tokens, colorDefault: '#123456' },
 };
+
+assert.equal(requiredSdkAvailability(), undefined);
+assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), SDK_AVAILABILITY.histogramBin);
+const charts = groupedExamplesData.flatMap((group) => group.charts);
+const histogram = charts.find(({ id }) => id === 'histogram');
+const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
+for (const chart of panelExampleGroup.charts) {
+  for (const example of chart.examples) {
+    assert.equal(availability(example), SDK_AVAILABILITY.panels);
+    assert.equal(example.dsl, undefined, `Multi-panel examples must use JSON: ${example.title}`);
+    assert.ok(example.context, `Missing data source: ${example.title}`);
+  }
+}
+assert.ok(
+  histogram.examples.every((example) => availability(example) === SDK_AVAILABILITY.histogramBin),
+);
+assert.equal(
+  histogram.knowledge.config
+    .flatMap(({ config }) => config)
+    .find(({ property }) => property === 'bin').sdkAvailability,
+  availability(histogram.examples.find(({ title }) => title === 'Exam scores (target: 10 bins)')),
+);
+assert.ok(
+  charts
+    .find(({ id }) => id === 'heatmap')
+    .examples.every((example) => availability(example) === SDK_AVAILABILITY.heatmap),
+);
+const scatter = charts.find(({ id }) => id === 'scatter-chart');
+assert.equal(availability(scatter.examples[0]), undefined);
+assert.equal(
+  availability(scatter.examples.find(({ title }) => title.startsWith('Palmer penguins:'))),
+  SDK_AVAILABILITY.scatterSize,
+);
+
+for (const [type, chart, variant, expected] of [
+  ['thresholdX', 'line', 'default', undefined],
+  ['thresholdY', 'line', 'default', undefined],
+  ['thresholdY', 'line', 'numeric-span', SDK_AVAILABILITY.thresholdYSpan],
+  ['rangeInside', 'line', 'default', undefined],
+  ['rangeInside', 'line', 'dynamic', SDK_AVAILABILITY.bandRanges],
+  ['last', 'line', 'selected', undefined],
+  ['last', 'line', 'per-series', SDK_AVAILABILITY.lastObservation],
+  ['event', 'line', 'default', SDK_AVAILABILITY.eventAnchors],
+  ['event', 'column', 'default', undefined],
+  ['pareto', 'column', 'default', SDK_AVAILABILITY.pareto],
+])
+  assert.equal(
+    annotationExampleSdkAvailability(
+      annotationsData.examples.find((example) => example.type === type),
+      chart,
+      variant,
+    ),
+    expected,
+  );
 
 function checkCode(input, theme) {
   const code = exampleCode(input, theme);
@@ -86,7 +147,7 @@ function checkCode(input, theme) {
 }
 
 let chartCases = 0;
-for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
+for (const chart of charts) {
   assert.ok(chart.examples.length, `${chart.id} needs a functional example`);
   for (const example of chart.examples) {
     chartCases++;
@@ -96,13 +157,20 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
       assert.equal(new URL(example.context.source.href).protocol, 'https:');
     }
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
+    for (const capability of example.sdkCapabilities ?? [])
+      assert.ok(
+        Object.hasOwn(SDK_AVAILABILITY, capability),
+        `${example.title}: unknown SDK capability`,
+      );
+    if (example.json.annotations?.length)
+      assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
-    if (example.json.type === 'heatmap') {
+    if (example.dsl && (example.json.type === 'heatmap' || example.json.type === 'histogram')) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
           parse(localizeSample(example.dsl, locale)),
           localizeSample(example.json, locale),
-          `Heatmap JSON/Syntax mismatch: ${example.title} (${locale})`,
+          `JSON/Syntax mismatch: ${example.title} (${locale})`,
         );
       }
     }
@@ -117,7 +185,6 @@ for (const chart of groupedExamplesData.flatMap((group) => group.charts)) {
         'innerRadius',
         'shape',
         'percent',
-        'binNumber',
         'layout',
         'direction',
         'categories',

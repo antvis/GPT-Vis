@@ -162,7 +162,7 @@ const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
 const components = {
   path: {
     component: path as AnnotationComponent<'path', 'g2' | 'g6'>,
-    charts: [...cartesianCharts, 'network-graph'],
+    charts: [...cartesianCharts, 'histogram', 'network-graph'],
   },
   range: { component: range as AnnotationComponent<'range', 'g2'>, charts: cartesianCharts },
   connector: {
@@ -184,7 +184,7 @@ const components = {
   mean: { component: mean, charts: cartesianCharts },
   median: { component: median, charts: cartesianCharts },
   quantile: { component: quantile, charts: cartesianCharts },
-  thresholdX: { component: thresholdX, charts: cartesianCharts },
+  thresholdX: { component: thresholdX, charts: [...cartesianCharts, 'histogram'] },
   thresholdY: { component: thresholdY, charts: cartesianCharts },
   target: { component: target, charts: cartesianCharts },
   event: { component: event, charts: ['line', 'area', 'column', 'bar'] },
@@ -264,6 +264,34 @@ export function drawAnnotations<T extends object, R extends AnnotationRenderer>(
   return mergeResults(groups.map(({ annotations, draw }) => draw(annotations, context)));
 }
 
+/** Validate registered annotation support before replacing an existing scene. */
+export function validateAnnotationTypes(
+  renderer: AnnotationRenderer,
+  chartType: ChartType,
+  annotations: readonly Pick<Annotation, 'type'>[],
+): void {
+  for (const { type } of annotations) resolveAnnotationPreparation(renderer, chartType, type);
+}
+
+function resolveAnnotationPreparation(
+  renderer: AnnotationRenderer,
+  chartType: ChartType,
+  type: AnnotationType,
+) {
+  const registration = Object.hasOwn(components, type) ? components[type] : undefined;
+  // The registry preserves the type/renderer pairing; erase it only at this dynamic lookup.
+  const prepare =
+    registration &&
+    (registration.component as Partial<AnnotationComponent<AnnotationType>>)[renderer];
+  if (
+    !registration ||
+    !prepare ||
+    !(registration.charts as readonly ChartType[]).includes(chartType)
+  )
+    throw new Error(`Unsupported ${chartType} annotation type: ${type}.`);
+  return prepare;
+}
+
 /** Semantic sugar expands into native capabilities; their preparation waits for merged selections. */
 function expandAnnotations<T extends object, R extends AnnotationRenderer>(
   renderer: R,
@@ -271,22 +299,14 @@ function expandAnnotations<T extends object, R extends AnnotationRenderer>(
   context: AnnotationSources<T>[R],
 ): PreparationEntry<T, R>[] {
   // Validate the whole batch before expanding any semantic component or changing a scene.
-  const entries: PreparationEntry<T, R>[] = annotations.map((annotation) => {
-    const registration = Object.hasOwn(components, annotation.type)
-      ? components[annotation.type]
-      : undefined;
-    // The registry preserves the type/renderer pairing; erase it only at this dynamic lookup.
-    const prepare = (registration &&
-      (registration.component as Partial<AnnotationComponent<AnnotationType>>)[renderer]) as
-      PreparationEntry<T, R>['prepare'] | undefined;
-    if (
-      !registration ||
-      !prepare ||
-      !(registration.charts as readonly ChartType[]).includes(context.chartType)
-    )
-      throw new Error(`Unsupported ${context.chartType} annotation type: ${annotation.type}.`);
-    return { annotation, prepare };
-  });
+  const entries = annotations.map((annotation): PreparationEntry<T, R> => ({
+    annotation,
+    prepare: resolveAnnotationPreparation(
+      renderer,
+      context.chartType,
+      annotation.type,
+    ) as PreparationEntry<T, R>['prepare'],
+  }));
   return entries.flatMap((entry) => {
     const { annotation, prepare } = entry;
     if (Object.hasOwn(drawingComponents, annotation.type)) return [entry];

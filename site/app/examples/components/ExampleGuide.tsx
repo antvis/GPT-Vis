@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, Lightbulb } from 'lucide-react';
 import type { ReactNode } from 'react';
 import Link from '../../components/LocaleLink';
 import { getTranslator, type Locale } from '../../lib/i18n';
+import { sdkAvailabilityLabel, type SdkAvailability } from '../sdk-availability';
 
 export function ExampleDetailHeading({
   eyebrow,
@@ -79,6 +80,7 @@ export type ExampleOption = {
   type: string;
   description: string;
   defaultValue?: string;
+  sdkAvailability?: SdkAvailability;
 };
 export function ExampleOptions({
   groups,
@@ -157,7 +159,14 @@ export function ExampleOptions({
                           <code>{t(option.defaultValue ?? '—')}</code>
                         </td>
                       )}
-                      <td>{t(option.description)}</td>
+                      <td>
+                        {t(option.description)}
+                        {option.sdkAvailability && (
+                          <span className="example-option-sdk">
+                            {sdkAvailabilityLabel(option.sdkAvailability, t)}
+                          </span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

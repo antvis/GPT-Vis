@@ -71,7 +71,12 @@ export interface G2AnnotationContext<T extends object> {
   ): Point | undefined;
   color(data: AnnotationData<T>): string;
   axisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number;
-  tryAxisValue(axis: 'x' | 'y', value: unknown, center?: boolean): number | undefined;
+  tryAxisValue(
+    axis: 'x' | 'y',
+    value: unknown,
+    center?: boolean,
+    withinDomain?: boolean,
+  ): number | undefined;
   axisInvert(axis: 'x' | 'y', value: number, tolerance: number): unknown;
   bandWidth(axis: 'x' | 'y', value: unknown): number;
   onlyAxisFields(data: object): boolean;
@@ -125,12 +130,29 @@ interface G2MarkDefinition {
   data?: (coordinate: View['coordinate']) => object[];
 }
 
-function tryAxisValue(scale: View['scale'][string] | undefined, value: unknown, center = true) {
+function tryAxisValue(
+  scale: View['scale'][string] | undefined,
+  value: unknown,
+  center = true,
+  withinDomain = false,
+) {
   if (!scale || value == null || (typeof value === 'number' && !Number.isFinite(value)))
     return undefined;
   const { domain, type } = scale.getOptions();
   if ((type === 'band' || type === 'point' || type === 'ordinal') && !domain.includes(value))
     return undefined;
+  if (withinDomain) {
+    const start = domain?.[0];
+    const end = domain?.at(-1);
+    if (
+      typeof value !== 'number' ||
+      typeof start !== 'number' ||
+      typeof end !== 'number' ||
+      value < Math.min(start, end) ||
+      value > Math.max(start, end)
+    )
+      return undefined;
+  }
   const mapped = Number(scale.map(value)) + (center ? (scale.getBandWidth?.(value) ?? 0) / 2 : 0);
   return Number.isFinite(mapped) ? mapped : undefined;
 }
@@ -463,7 +485,8 @@ export function bindAnnotations<T extends object>(
     },
     onlyAxisFields,
     axisValue: (axis, value, center = true) => axisValue(scaleFor(axis), value, center),
-    tryAxisValue: (axis, value, center = true) => tryAxisValue(sourceScale?.[axis], value, center),
+    tryAxisValue: (axis, value, center, withinDomain) =>
+      tryAxisValue(sourceScale?.[axis], value, center, withinDomain),
     axisInvert: (axis, value, tolerance) => {
       const scale = scaleFor(axis);
       const { type, domain } = scale.getOptions();

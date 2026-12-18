@@ -4,6 +4,7 @@ import { useLocale, useTranslation } from './I18nProvider';
 
 import { useMemo, useState } from 'react';
 import { exampleCode, presetThemeId } from '../examples/example-code';
+import { sdkAvailabilityLabel, type SdkAvailability } from '../examples/sdk-availability';
 import { localizeSample } from '../lib/i18n';
 import { useExampleTheme } from '../themes/active-theme';
 import { DEFAULT_THEME } from '../themes/presets';
@@ -19,9 +20,17 @@ interface ChartExampleProps {
   json?: Record<string, unknown>;
   chartId: string;
   context?: { summary: string; source: { name: string; href: string } };
+  sdkAvailability?: SdkAvailability;
 }
 
-export function ChartExample({ title, dsl, json, chartId, context }: ChartExampleProps) {
+export function ChartExample({
+  title,
+  dsl,
+  json,
+  chartId,
+  context,
+  sdkAvailability,
+}: ChartExampleProps) {
   const t = useTranslation();
   const locale = useLocale();
   const theme = useExampleTheme() ?? DEFAULT_THEME;
@@ -77,6 +86,9 @@ export function ChartExample({ title, dsl, json, chartId, context }: ChartExampl
         </div>
         {showCode && <CopyButton text={code} theme="light" />}
       </div>
+      {showCode && sdkAvailability && (
+        <p className="example-sdk-note">{sdkAvailabilityLabel(sdkAvailability, t)}</p>
+      )}
       <div
         className={
           isPanelLayout ? 'example-live-preview example-live-panels' : 'example-live-preview'

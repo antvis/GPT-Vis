@@ -154,6 +154,7 @@ export const facetData = {
     {
       title: 'Iowa electricity by energy source',
       json: line,
+      sdkCapabilities: ['panels'] as const,
       dsl: undefined,
       context: {
         summary:
@@ -167,6 +168,7 @@ export const facetData = {
     {
       title: "Anscombe's quartet: similar statistics, different shapes",
       json: anscombe,
+      sdkCapabilities: ['panels'] as const,
       dsl: undefined,
       context: {
         summary:
@@ -180,6 +182,7 @@ export const facetData = {
     {
       title: 'Palmer penguins: overall and by species',
       json: penguins,
+      sdkCapabilities: ['panels'] as const,
       dsl: undefined,
       context: {
         summary:

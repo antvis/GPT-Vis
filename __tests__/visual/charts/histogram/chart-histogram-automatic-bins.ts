@@ -3,5 +3,5 @@ import { fixture } from '../../fixture';
 
 export default fixture({
   ...chartExample('histogram'),
-  binNumber: undefined,
+  bin: undefined,
 });

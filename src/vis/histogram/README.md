@@ -21,7 +21,7 @@
 | --------------------- | -------- | -------- | --------- | --------------------------------------------------- |
 | type                  | string   | 必填     | -         | 图表类型，值为 "histogram"                          |
 | data                  | number[] | 必填     | -         | 直方图数据，每项为一个数值                          |
-| binNumber             | number   | 选填     | -         | 分箱数量，控制将数据划分为多少个区间                |
+| bin                   | object   | 选填     | 自动分箱  | 选择目标箱数或固定箱宽                              |
 | title                 | string   | 选填     | -         | 图表标题                                            |
 | axisXTitle            | string   | 选填     | -         | X 轴标题                                            |
 | axisYTitle            | string   | 选填     | -         | Y 轴标题                                            |
@@ -29,6 +29,8 @@
 | style                 | object   | 选填     | -         | 图表样式，包含以下字段                              |
 | style.backgroundColor | string   | 选填     | -         | 背景颜色，合法颜色值                                |
 | style.palette         | string[] | 选填     | -         | 颜色映射，合法颜色值数组                            |
+
+`bin`（尚未随 SDK 发布）只接受一种模式：`{ mode: 'targetCount', count: 5 }` 指定大致箱数（`count` 为 1 到 1000 的整数），或 `{ mode: 'fixedWidth', width: 10, boundary: 0 }` 指定固定箱宽。`boundary` 可省略，默认 `0`，表示对齐边界，不是 X 轴起点。
 
 ## 示例
 
@@ -51,7 +53,6 @@ data
   - 60
   - 100
   - 95
-binNumber 5
 title 成绩分布
 `;
 
@@ -71,8 +72,15 @@ const gptVis = new GPTVis({
 
 const visSyntax = `
 vis histogram
-data 78 88 60 100 95
-binNumber 5
+data
+  - 78
+  - 88
+  - 60
+  - 100
+  - 95
+bin
+  mode targetCount
+  count 5
 title 成绩分布
 `;
 
@@ -92,7 +100,14 @@ const gptVis = new GPTVis({
 
 const visSyntax = `
 vis histogram
-data 1.2 3.4 3.7 4.3 5.2 5.8 6.1 6.5 6.8 7.1 7.3 7.7 8.3 8.6 8.8 9.1 9.2 9.4 9.5 9.7 10.5 10.7 10.8 11 11.1 11.2 11.3 11.4 11.7 12 12.9 13.3 13.7 13.8 13.9 14 14.2 14.5 15 15.2 15.6 16 16.3 17.3 17.5 17.9 18 20.6 21 23.4
+data
+  - 1.2
+  - 3.4
+  - 3.7
+  - 4.3
+  - 5.2
+  - 5.8
+  - 6.1
 axisXTitle 花瓣大小分布
 axisYTitle 花瓣分布数量
 `;
@@ -113,8 +128,15 @@ const gptVis = new GPTVis({
 
 const visSyntax = `
 vis histogram
-data 78 88 60 100 95
-binNumber 5
+data
+  - 78
+  - 88
+  - 60
+  - 100
+  - 95
+bin
+  mode fixedWidth
+  width 10
 theme academy
 `;
 
@@ -134,7 +156,14 @@ const gptVis = new GPTVis({
 
 const visSyntax = `
 vis histogram
-data 20 25 30 35 40 45 50
+data
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 45
+  - 50
 style
   palette
     - #FF6B6B
@@ -156,8 +185,15 @@ const gptVis = new GPTVis({
 
 const visSyntax = `
 vis histogram
-data 78 88 60 100 95
-binNumber 5
+data
+  - 78
+  - 88
+  - 60
+  - 100
+  - 95
+bin
+  mode targetCount
+  count 5
 theme dark
 `;
 

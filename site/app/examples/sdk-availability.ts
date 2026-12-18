@@ -1,0 +1,46 @@
+import type { getTranslator } from '../lib/i18n';
+
+export type SdkAvailability = 'unreleased' | `${number}.${number}.${number}`;
+const CONTINUOUS_HISTOGRAM_SDK = 'unreleased';
+
+export const SDK_AVAILABILITY = {
+  panels: 'unreleased',
+  histogramBin: CONTINUOUS_HISTOGRAM_SDK,
+  histogramBinColor: CONTINUOUS_HISTOGRAM_SDK,
+  histogramSeparateZero: CONTINUOUS_HISTOGRAM_SDK,
+  histogramAnnotations: CONTINUOUS_HISTOGRAM_SDK,
+  heatmap: '1.6.0',
+  scatterSize: '1.6.0',
+  pareto: '1.6.0',
+  lastObservation: '1.6.0',
+  bandRanges: '1.6.0',
+  thresholdYSpan: '1.6.0',
+  quadrantHighlight: '1.6.0',
+  eventAnchors: '1.6.0',
+  pointDropTo: '1.6.0',
+} as const satisfies Record<string, SdkAvailability>;
+
+export type SdkCapability = keyof typeof SDK_AVAILABILITY;
+
+/** The newest requirement determines the minimum SDK for the whole example. */
+export function requiredSdkAvailability(
+  ...capabilities: (SdkCapability | undefined)[]
+): SdkAvailability | undefined {
+  let latest: Exclude<SdkAvailability, 'unreleased'> | undefined;
+  for (const capability of capabilities) {
+    if (capability === undefined) continue;
+    const version = SDK_AVAILABILITY[capability];
+    if (version === 'unreleased') return version;
+    if (!latest || version.localeCompare(latest, 'en', { numeric: true }) > 0) latest = version;
+  }
+  return latest;
+}
+
+export function sdkAvailabilityLabel(
+  availability: SdkAvailability,
+  t: ReturnType<typeof getTranslator>,
+) {
+  return availability === 'unreleased'
+    ? t('Source preview · Not yet released in the SDK')
+    : t('Supported since GPT-Vis {version}', { version: availability });
+}

@@ -78,6 +78,7 @@ export const concatData = {
     {
       title: 'Seattle weather on independent axes',
       json: independent,
+      sdkCapabilities: ['panels'] as const,
       dsl: undefined,
       context: {
         summary:
@@ -88,6 +89,7 @@ export const concatData = {
     {
       title: 'Seattle and New York on a shared precipitation axis',
       json: shared,
+      sdkCapabilities: ['panels'] as const,
       dsl: undefined,
       context: {
         summary:
