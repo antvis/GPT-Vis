@@ -10,12 +10,14 @@ export const metadata = {
   tags: ['图书馆', '门禁数据', '时间分布', '校园'],
   sources: [
     {
-      label: 'Harmon & Sewell (2024) 论文公开在 OSF 的逐小时门禁计数数据（Laupus Health Sciences Library, East Carolina University）',
+      label:
+        'Harmon & Sewell (2024) 论文公开在 OSF 的逐小时门禁计数数据（Laupus Health Sciences Library, East Carolina University）',
       url: 'https://osf.io/6utk7/',
       license: 'CC BY 4.0',
     },
     {
-      label: '论文：Shifting temporal patterns in physical usage of a health sciences library following the extension of operational hours',
+      label:
+        '论文：Shifting temporal patterns in physical usage of a health sciences library following the extension of operational hours',
       url: 'https://doi.org/10.5195/jmla.2024.1812',
     },
   ],
