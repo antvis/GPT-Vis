@@ -1,0 +1,5523 @@
+{
+  "meta": {
+    "generated_at": "2026-12-17T23:33:02+08:00",
+    "sample_size": 6708,
+    "source_count": 4,
+    "company_count": 76,
+    "skill_dictionary_size": 31,
+    "collected_at": "2026-12-17T23:30:52+08:00",
+    "scope": "公开校招/实习接口快照；仅聚合统计，不含原始 JD 与联系方式"
+  },
+  "skills": [
+    {
+      "skill_id": "python",
+      "name": "Python"
+    },
+    {
+      "skill_id": "java",
+      "name": "Java"
+    },
+    {
+      "skill_id": "cpp",
+      "name": "C/C++"
+    },
+    {
+      "skill_id": "go",
+      "name": "Go"
+    },
+    {
+      "skill_id": "javascript",
+      "name": "JavaScript/TypeScript"
+    },
+    {
+      "skill_id": "sql",
+      "name": "SQL/数据库"
+    },
+    {
+      "skill_id": "linux",
+      "name": "Linux/Shell"
+    },
+    {
+      "skill_id": "git",
+      "name": "Git/版本控制"
+    },
+    {
+      "skill_id": "data_analysis",
+      "name": "数据分析"
+    },
+    {
+      "skill_id": "excel",
+      "name": "Excel/办公软件"
+    },
+    {
+      "skill_id": "machine_learning",
+      "name": "机器学习"
+    },
+    {
+      "skill_id": "deep_learning",
+      "name": "深度学习"
+    },
+    {
+      "skill_id": "llm",
+      "name": "大模型/LLM"
+    },
+    {
+      "skill_id": "nlp",
+      "name": "自然语言处理"
+    },
+    {
+      "skill_id": "cv",
+      "name": "计算机视觉"
+    },
+    {
+      "skill_id": "algorithm",
+      "name": "算法/数据结构"
+    },
+    {
+      "skill_id": "backend",
+      "name": "后端开发"
+    },
+    {
+      "skill_id": "frontend",
+      "name": "前端开发"
+    },
+    {
+      "skill_id": "mobile",
+      "name": "客户端/移动开发"
+    },
+    {
+      "skill_id": "testing",
+      "name": "测试/质量"
+    },
+    {
+      "skill_id": "devops",
+      "name": "运维/云原生"
+    },
+    {
+      "skill_id": "security",
+      "name": "安全"
+    },
+    {
+      "skill_id": "product",
+      "name": "产品/需求分析"
+    },
+    {
+      "skill_id": "project_mgmt",
+      "name": "项目管理"
+    },
+    {
+      "skill_id": "communication",
+      "name": "沟通协作"
+    },
+    {
+      "skill_id": "writing",
+      "name": "文档/写作"
+    },
+    {
+      "skill_id": "english",
+      "name": "英语"
+    },
+    {
+      "skill_id": "design",
+      "name": "设计"
+    },
+    {
+      "skill_id": "operation",
+      "name": "运营"
+    },
+    {
+      "skill_id": "finance",
+      "name": "财务/金融"
+    },
+    {
+      "skill_id": "supply_chain",
+      "name": "供应链/制造"
+    }
+  ],
+  "coverage": {
+    "skill_matched_jobs": 6591,
+    "skill_matched_share": 98.3,
+    "skill_unmatched_jobs": 117,
+    "missing_location_jobs": 174
+  },
+  "skill_top": [
+    {
+      "skill_id": "communication",
+      "name": "沟通协作",
+      "job_count": 4999,
+      "share_all": 74.5,
+      "share_matched": 75.8,
+      "requirement_job_count": 2960,
+      "duty_only_job_count": 60,
+      "section_unknown_job_count": 1979
+    },
+    {
+      "skill_id": "llm",
+      "name": "大模型/LLM",
+      "job_count": 3310,
+      "share_all": 49.3,
+      "share_matched": 50.2,
+      "requirement_job_count": 1572,
+      "duty_only_job_count": 201,
+      "section_unknown_job_count": 1537
+    },
+    {
+      "skill_id": "python",
+      "name": "Python",
+      "job_count": 2408,
+      "share_all": 35.9,
+      "share_matched": 36.5,
+      "requirement_job_count": 1327,
+      "duty_only_job_count": 8,
+      "section_unknown_job_count": 1073
+    },
+    {
+      "skill_id": "data_analysis",
+      "name": "数据分析",
+      "job_count": 2101,
+      "share_all": 31.3,
+      "share_matched": 31.9,
+      "requirement_job_count": 1429,
+      "duty_only_job_count": 24,
+      "section_unknown_job_count": 648
+    },
+    {
+      "skill_id": "cpp",
+      "name": "C/C++",
+      "job_count": 1735,
+      "share_all": 25.9,
+      "share_matched": 26.3,
+      "requirement_job_count": 909,
+      "duty_only_job_count": 2,
+      "section_unknown_job_count": 824
+    },
+    {
+      "skill_id": "algorithm",
+      "name": "算法/数据结构",
+      "job_count": 1701,
+      "share_all": 25.4,
+      "share_matched": 25.8,
+      "requirement_job_count": 898,
+      "duty_only_job_count": 6,
+      "section_unknown_job_count": 797
+    },
+    {
+      "skill_id": "cv",
+      "name": "计算机视觉",
+      "job_count": 1514,
+      "share_all": 22.6,
+      "share_matched": 23.0,
+      "requirement_job_count": 603,
+      "duty_only_job_count": 123,
+      "section_unknown_job_count": 788
+    },
+    {
+      "skill_id": "machine_learning",
+      "name": "机器学习",
+      "job_count": 1334,
+      "share_all": 19.9,
+      "share_matched": 20.2,
+      "requirement_job_count": 662,
+      "duty_only_job_count": 35,
+      "section_unknown_job_count": 637
+    },
+    {
+      "skill_id": "backend",
+      "name": "后端开发",
+      "job_count": 1245,
+      "share_all": 18.6,
+      "share_matched": 18.9,
+      "requirement_job_count": 571,
+      "duty_only_job_count": 61,
+      "section_unknown_job_count": 613
+    },
+    {
+      "skill_id": "sql",
+      "name": "SQL/数据库",
+      "job_count": 1123,
+      "share_all": 16.7,
+      "share_matched": 17.0,
+      "requirement_job_count": 704,
+      "duty_only_job_count": 4,
+      "section_unknown_job_count": 415
+    },
+    {
+      "skill_id": "java",
+      "name": "Java",
+      "job_count": 1092,
+      "share_all": 16.3,
+      "share_matched": 16.6,
+      "requirement_job_count": 625,
+      "duty_only_job_count": 1,
+      "section_unknown_job_count": 466
+    },
+    {
+      "skill_id": "deep_learning",
+      "name": "深度学习",
+      "job_count": 1043,
+      "share_all": 15.5,
+      "share_matched": 15.8,
+      "requirement_job_count": 502,
+      "duty_only_job_count": 11,
+      "section_unknown_job_count": 530
+    },
+    {
+      "skill_id": "product",
+      "name": "产品/需求分析",
+      "job_count": 850,
+      "share_all": 12.7,
+      "share_matched": 12.9,
+      "requirement_job_count": 518,
+      "duty_only_job_count": 61,
+      "section_unknown_job_count": 271
+    },
+    {
+      "skill_id": "english",
+      "name": "英语",
+      "job_count": 824,
+      "share_all": 12.3,
+      "share_matched": 12.5,
+      "requirement_job_count": 691,
+      "duty_only_job_count": 0,
+      "section_unknown_job_count": 133
+    },
+    {
+      "skill_id": "nlp",
+      "name": "自然语言处理",
+      "job_count": 757,
+      "share_all": 11.3,
+      "share_matched": 11.5,
+      "requirement_job_count": 372,
+      "duty_only_job_count": 3,
+      "section_unknown_job_count": 382
+    },
+    {
+      "skill_id": "writing",
+      "name": "文档/写作",
+      "job_count": 754,
+      "share_all": 11.2,
+      "share_matched": 11.4,
+      "requirement_job_count": 433,
+      "duty_only_job_count": 15,
+      "section_unknown_job_count": 306
+    },
+    {
+      "skill_id": "project_mgmt",
+      "name": "项目管理",
+      "job_count": 633,
+      "share_all": 9.4,
+      "share_matched": 9.6,
+      "requirement_job_count": 430,
+      "duty_only_job_count": 4,
+      "section_unknown_job_count": 199
+    },
+    {
+      "skill_id": "excel",
+      "name": "Excel/办公软件",
+      "job_count": 598,
+      "share_all": 8.9,
+      "share_matched": 9.1,
+      "requirement_job_count": 461,
+      "duty_only_job_count": 2,
+      "section_unknown_job_count": 135
+    },
+    {
+      "skill_id": "operation",
+      "name": "运营",
+      "job_count": 510,
+      "share_all": 7.6,
+      "share_matched": 7.7,
+      "requirement_job_count": 315,
+      "duty_only_job_count": 28,
+      "section_unknown_job_count": 167
+    },
+    {
+      "skill_id": "javascript",
+      "name": "JavaScript/TypeScript",
+      "job_count": 475,
+      "share_all": 7.1,
+      "share_matched": 7.2,
+      "requirement_job_count": 283,
+      "duty_only_job_count": 1,
+      "section_unknown_job_count": 191
+    },
+    {
+      "skill_id": "supply_chain",
+      "name": "供应链/制造",
+      "job_count": 474,
+      "share_all": 7.1,
+      "share_matched": 7.2,
+      "requirement_job_count": 206,
+      "duty_only_job_count": 37,
+      "section_unknown_job_count": 231
+    },
+    {
+      "skill_id": "frontend",
+      "name": "前端开发",
+      "job_count": 419,
+      "share_all": 6.2,
+      "share_matched": 6.4,
+      "requirement_job_count": 249,
+      "duty_only_job_count": 13,
+      "section_unknown_job_count": 157
+    },
+    {
+      "skill_id": "linux",
+      "name": "Linux/Shell",
+      "job_count": 379,
+      "share_all": 5.6,
+      "share_matched": 5.8,
+      "requirement_job_count": 192,
+      "duty_only_job_count": 2,
+      "section_unknown_job_count": 185
+    },
+    {
+      "skill_id": "devops",
+      "name": "运维/云原生",
+      "job_count": 354,
+      "share_all": 5.3,
+      "share_matched": 5.4,
+      "requirement_job_count": 126,
+      "duty_only_job_count": 21,
+      "section_unknown_job_count": 207
+    },
+    {
+      "skill_id": "go",
+      "name": "Go",
+      "job_count": 315,
+      "share_all": 4.7,
+      "share_matched": 4.8,
+      "requirement_job_count": 178,
+      "duty_only_job_count": 0,
+      "section_unknown_job_count": 137
+    },
+    {
+      "skill_id": "finance",
+      "name": "财务/金融",
+      "job_count": 304,
+      "share_all": 4.5,
+      "share_matched": 4.6,
+      "requirement_job_count": 139,
+      "duty_only_job_count": 27,
+      "section_unknown_job_count": 138
+    },
+    {
+      "skill_id": "security",
+      "name": "安全",
+      "job_count": 265,
+      "share_all": 4.0,
+      "share_matched": 4.0,
+      "requirement_job_count": 118,
+      "duty_only_job_count": 0,
+      "section_unknown_job_count": 147
+    },
+    {
+      "skill_id": "mobile",
+      "name": "客户端/移动开发",
+      "job_count": 259,
+      "share_all": 3.9,
+      "share_matched": 3.9,
+      "requirement_job_count": 130,
+      "duty_only_job_count": 0,
+      "section_unknown_job_count": 129
+    },
+    {
+      "skill_id": "testing",
+      "name": "测试/质量",
+      "job_count": 235,
+      "share_all": 3.5,
+      "share_matched": 3.6,
+      "requirement_job_count": 131,
+      "duty_only_job_count": 6,
+      "section_unknown_job_count": 98
+    },
+    {
+      "skill_id": "design",
+      "name": "设计",
+      "job_count": 181,
+      "share_all": 2.7,
+      "share_matched": 2.7,
+      "requirement_job_count": 101,
+      "duty_only_job_count": 0,
+      "section_unknown_job_count": 80
+    },
+    {
+      "skill_id": "git",
+      "name": "Git/版本控制",
+      "job_count": 43,
+      "share_all": 0.6,
+      "share_matched": 0.7,
+      "requirement_job_count": 28,
+      "duty_only_job_count": 1,
+      "section_unknown_job_count": 14
+    }
+  ],
+  "groups": {
+    "overall": {
+      "sample_size": 6708,
+      "matched_jobs": 6591,
+      "matched_share": 98.3,
+      "skills": [
+        {
+          "skill_id": "communication",
+          "name": "沟通协作",
+          "job_count": 4999,
+          "share_all": 74.5,
+          "share_matched": 75.8,
+          "requirement_job_count": 2960,
+          "duty_only_job_count": 60,
+          "section_unknown_job_count": 1979
+        },
+        {
+          "skill_id": "llm",
+          "name": "大模型/LLM",
+          "job_count": 3310,
+          "share_all": 49.3,
+          "share_matched": 50.2,
+          "requirement_job_count": 1572,
+          "duty_only_job_count": 201,
+          "section_unknown_job_count": 1537
+        },
+        {
+          "skill_id": "python",
+          "name": "Python",
+          "job_count": 2408,
+          "share_all": 35.9,
+          "share_matched": 36.5,
+          "requirement_job_count": 1327,
+          "duty_only_job_count": 8,
+          "section_unknown_job_count": 1073
+        },
+        {
+          "skill_id": "data_analysis",
+          "name": "数据分析",
+          "job_count": 2101,
+          "share_all": 31.3,
+          "share_matched": 31.9,
+          "requirement_job_count": 1429,
+          "duty_only_job_count": 24,
+          "section_unknown_job_count": 648
+        },
+        {
+          "skill_id": "cpp",
+          "name": "C/C++",
+          "job_count": 1735,
+          "share_all": 25.9,
+          "share_matched": 26.3,
+          "requirement_job_count": 909,
+          "duty_only_job_count": 2,
+          "section_unknown_job_count": 824
+        },
+        {
+          "skill_id": "algorithm",
+          "name": "算法/数据结构",
+          "job_count": 1701,
+          "share_all": 25.4,
+          "share_matched": 25.8,
+          "requirement_job_count": 898,
+          "duty_only_job_count": 6,
+          "section_unknown_job_count": 797
+        },
+        {
+          "skill_id": "cv",
+          "name": "计算机视觉",
+          "job_count": 1514,
+          "share_all": 22.6,
+          "share_matched": 23.0,
+          "requirement_job_count": 603,
+          "duty_only_job_count": 123,
+          "section_unknown_job_count": 788
+        },
+        {
+          "skill_id": "machine_learning",
+          "name": "机器学习",
+          "job_count": 1334,
+          "share_all": 19.9,
+          "share_matched": 20.2,
+          "requirement_job_count": 662,
+          "duty_only_job_count": 35,
+          "section_unknown_job_count": 637
+        },
+        {
+          "skill_id": "backend",
+          "name": "后端开发",
+          "job_count": 1245,
+          "share_all": 18.6,
+          "share_matched": 18.9,
+          "requirement_job_count": 571,
+          "duty_only_job_count": 61,
+          "section_unknown_job_count": 613
+        },
+        {
+          "skill_id": "sql",
+          "name": "SQL/数据库",
+          "job_count": 1123,
+          "share_all": 16.7,
+          "share_matched": 17.0,
+          "requirement_job_count": 704,
+          "duty_only_job_count": 4,
+          "section_unknown_job_count": 415
+        },
+        {
+          "skill_id": "java",
+          "name": "Java",
+          "job_count": 1092,
+          "share_all": 16.3,
+          "share_matched": 16.6,
+          "requirement_job_count": 625,
+          "duty_only_job_count": 1,
+          "section_unknown_job_count": 466
+        },
+        {
+          "skill_id": "deep_learning",
+          "name": "深度学习",
+          "job_count": 1043,
+          "share_all": 15.5,
+          "share_matched": 15.8,
+          "requirement_job_count": 502,
+          "duty_only_job_count": 11,
+          "section_unknown_job_count": 530
+        },
+        {
+          "skill_id": "product",
+          "name": "产品/需求分析",
+          "job_count": 850,
+          "share_all": 12.7,
+          "share_matched": 12.9,
+          "requirement_job_count": 518,
+          "duty_only_job_count": 61,
+          "section_unknown_job_count": 271
+        },
+        {
+          "skill_id": "english",
+          "name": "英语",
+          "job_count": 824,
+          "share_all": 12.3,
+          "share_matched": 12.5,
+          "requirement_job_count": 691,
+          "duty_only_job_count": 0,
+          "section_unknown_job_count": 133
+        },
+        {
+          "skill_id": "nlp",
+          "name": "自然语言处理",
+          "job_count": 757,
+          "share_all": 11.3,
+          "share_matched": 11.5,
+          "requirement_job_count": 372,
+          "duty_only_job_count": 3,
+          "section_unknown_job_count": 382
+        },
+        {
+          "skill_id": "writing",
+          "name": "文档/写作",
+          "job_count": 754,
+          "share_all": 11.2,
+          "share_matched": 11.4,
+          "requirement_job_count": 433,
+          "duty_only_job_count": 15,
+          "section_unknown_job_count": 306
+        },
+        {
+          "skill_id": "project_mgmt",
+          "name": "项目管理",
+          "job_count": 633,
+          "share_all": 9.4,
+          "share_matched": 9.6,
+          "requirement_job_count": 430,
+          "duty_only_job_count": 4,
+          "section_unknown_job_count": 199
+        },
+        {
+          "skill_id": "excel",
+          "name": "Excel/办公软件",
+          "job_count": 598,
+          "share_all": 8.9,
+          "share_matched": 9.1,
+          "requirement_job_count": 461,
+          "duty_only_job_count": 2,
+          "section_unknown_job_count": 135
+        },
+        {
+          "skill_id": "operation",
+          "name": "运营",
+          "job_count": 510,
+          "share_all": 7.6,
+          "share_matched": 7.7,
+          "requirement_job_count": 315,
+          "duty_only_job_count": 28,
+          "section_unknown_job_count": 167
+        },
+        {
+          "skill_id": "javascript",
+          "name": "JavaScript/TypeScript",
+          "job_count": 475,
+          "share_all": 7.1,
+          "share_matched": 7.2,
+          "requirement_job_count": 283,
+          "duty_only_job_count": 1,
+          "section_unknown_job_count": 191
+        },
+        {
+          "skill_id": "supply_chain",
+          "name": "供应链/制造",
+          "job_count": 474,
+          "share_all": 7.1,
+          "share_matched": 7.2,
+          "requirement_job_count": 206,
+          "duty_only_job_count": 37,
+          "section_unknown_job_count": 231
+        },
+        {
+          "skill_id": "frontend",
+          "name": "前端开发",
+          "job_count": 419,
+          "share_all": 6.2,
+          "share_matched": 6.4,
+          "requirement_job_count": 249,
+          "duty_only_job_count": 13,
+          "section_unknown_job_count": 157
+        },
+        {
+          "skill_id": "linux",
+          "name": "Linux/Shell",
+          "job_count": 379,
+          "share_all": 5.6,
+          "share_matched": 5.8,
+          "requirement_job_count": 192,
+          "duty_only_job_count": 2,
+          "section_unknown_job_count": 185
+        },
+        {
+          "skill_id": "devops",
+          "name": "运维/云原生",
+          "job_count": 354,
+          "share_all": 5.3,
+          "share_matched": 5.4,
+          "requirement_job_count": 126,
+          "duty_only_job_count": 21,
+          "section_unknown_job_count": 207
+        },
+        {
+          "skill_id": "go",
+          "name": "Go",
+          "job_count": 315,
+          "share_all": 4.7,
+          "share_matched": 4.8,
+          "requirement_job_count": 178,
+          "duty_only_job_count": 0,
+          "section_unknown_job_count": 137
+        },
+        {
+          "skill_id": "finance",
+          "name": "财务/金融",
+          "job_count": 304,
+          "share_all": 4.5,
+          "share_matched": 4.6,
+          "requirement_job_count": 139,
+          "duty_only_job_count": 27,
+          "section_unknown_job_count": 138
+        },
+        {
+          "skill_id": "security",
+          "name": "安全",
+          "job_count": 265,
+          "share_all": 4.0,
+          "share_matched": 4.0,
+          "requirement_job_count": 118,
+          "duty_only_job_count": 0,
+          "section_unknown_job_count": 147
+        },
+        {
+          "skill_id": "mobile",
+          "name": "客户端/移动开发",
+          "job_count": 259,
+          "share_all": 3.9,
+          "share_matched": 3.9,
+          "requirement_job_count": 130,
+          "duty_only_job_count": 0,
+          "section_unknown_job_count": 129
+        },
+        {
+          "skill_id": "testing",
+          "name": "测试/质量",
+          "job_count": 235,
+          "share_all": 3.5,
+          "share_matched": 3.6,
+          "requirement_job_count": 131,
+          "duty_only_job_count": 6,
+          "section_unknown_job_count": 98
+        },
+        {
+          "skill_id": "design",
+          "name": "设计",
+          "job_count": 181,
+          "share_all": 2.7,
+          "share_matched": 2.7,
+          "requirement_job_count": 101,
+          "duty_only_job_count": 0,
+          "section_unknown_job_count": 80
+        },
+        {
+          "skill_id": "git",
+          "name": "Git/版本控制",
+          "job_count": 43,
+          "share_all": 0.6,
+          "share_matched": 0.7,
+          "requirement_job_count": 28,
+          "duty_only_job_count": 1,
+          "section_unknown_job_count": 14
+        }
+      ],
+      "education_dist": [
+        {
+          "label": "未明确",
+          "count": 6092,
+          "share": 90.8
+        },
+        {
+          "label": "本科",
+          "count": 367,
+          "share": 5.5
+        },
+        {
+          "label": "不限",
+          "count": 154,
+          "share": 2.3
+        },
+        {
+          "label": "硕士",
+          "count": 93,
+          "share": 1.4
+        },
+        {
+          "label": "博士",
+          "count": 2,
+          "share": 0.0
+        }
+      ],
+      "experience_dist": [
+        {
+          "label": "未明确",
+          "count": 6167,
+          "share": 91.9
+        },
+        {
+          "label": "不限",
+          "count": 372,
+          "share": 5.5
+        },
+        {
+          "label": "应届",
+          "count": 160,
+          "share": 2.4
+        },
+        {
+          "label": "在校生",
+          "count": 9,
+          "share": 0.1
+        }
+      ],
+      "recruitment_type_dist": [
+        {
+          "label": "实习",
+          "count": 3836,
+          "share": 57.2
+        },
+        {
+          "label": "校招",
+          "count": 2415,
+          "share": 36.0
+        },
+        {
+          "label": "校招/实习（未区分）",
+          "count": 457,
+          "share": 6.8
+        }
+      ]
+    },
+    "by_source": {
+      "guopin": {
+        "sample_size": 169,
+        "matched_jobs": 132,
+        "matched_share": 78.1,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 86,
+            "share_all": 50.9,
+            "share_matched": 65.2,
+            "requirement_job_count": 66,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 17
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 39,
+            "share_all": 23.1,
+            "share_matched": 29.5,
+            "requirement_job_count": 34,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 37,
+            "share_all": 21.9,
+            "share_matched": 28.0,
+            "requirement_job_count": 32,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 33,
+            "share_all": 19.5,
+            "share_matched": 25.0,
+            "requirement_job_count": 7,
+            "duty_only_job_count": 10,
+            "section_unknown_job_count": 16
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 31,
+            "share_all": 18.3,
+            "share_matched": 23.5,
+            "requirement_job_count": 17,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 11
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 22,
+            "share_all": 13.0,
+            "share_matched": 16.7,
+            "requirement_job_count": 15,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 18,
+            "share_all": 10.7,
+            "share_matched": 13.6,
+            "requirement_job_count": 10,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 12,
+            "share_all": 7.1,
+            "share_matched": 9.1,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 8,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 11,
+            "share_all": 6.5,
+            "share_matched": 8.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 4,
+            "share_all": 2.4,
+            "share_matched": 3.0,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 4,
+            "share_all": 2.4,
+            "share_matched": 3.0,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 3,
+            "share_all": 1.8,
+            "share_matched": 2.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 3,
+            "share_all": 1.8,
+            "share_matched": 2.3,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 3,
+            "share_all": 1.8,
+            "share_matched": 2.3,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.5,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.5,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.5,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.5,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "硕士",
+            "count": 87,
+            "share": 51.5
+          },
+          {
+            "label": "本科",
+            "count": 72,
+            "share": 42.6
+          },
+          {
+            "label": "未明确",
+            "count": 8,
+            "share": 4.7
+          },
+          {
+            "label": "博士",
+            "count": 2,
+            "share": 1.2
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "应届",
+            "count": 160,
+            "share": 94.7
+          },
+          {
+            "label": "在校生",
+            "count": 9,
+            "share": 5.3
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 160,
+            "share": 94.7
+          },
+          {
+            "label": "实习",
+            "count": 9,
+            "share": 5.3
+          }
+        ]
+      },
+      "netease": {
+        "sample_size": 457,
+        "matched_jobs": 408,
+        "matched_share": 89.3,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 321,
+            "share_all": 70.2,
+            "share_matched": 78.7,
+            "requirement_job_count": 33,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 283
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 77,
+            "share_all": 16.8,
+            "share_matched": 18.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 73
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 76,
+            "share_all": 16.6,
+            "share_matched": 18.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 70
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 72,
+            "share_all": 15.8,
+            "share_matched": 17.6,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 64
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 57,
+            "share_all": 12.5,
+            "share_matched": 14.0,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 50
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 55,
+            "share_all": 12.0,
+            "share_matched": 13.5,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 52
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 48,
+            "share_all": 10.5,
+            "share_matched": 11.8,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 44
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 46,
+            "share_all": 10.1,
+            "share_matched": 11.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 41
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 30,
+            "share_all": 6.6,
+            "share_matched": 7.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 27,
+            "share_all": 5.9,
+            "share_matched": 6.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 22
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 21,
+            "share_all": 4.6,
+            "share_matched": 5.1,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 21
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 20,
+            "share_all": 4.4,
+            "share_matched": 4.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 19
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 19,
+            "share_all": 4.2,
+            "share_matched": 4.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 17
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 17,
+            "share_all": 3.7,
+            "share_matched": 4.2,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 14,
+            "share_all": 3.1,
+            "share_matched": 3.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 12
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 9,
+            "share_all": 2.0,
+            "share_matched": 2.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 6,
+            "share_all": 1.3,
+            "share_matched": 1.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 4,
+            "share_all": 0.9,
+            "share_matched": 1.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 3,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "本科",
+            "count": 295,
+            "share": 64.6
+          },
+          {
+            "label": "不限",
+            "count": 154,
+            "share": 33.7
+          },
+          {
+            "label": "硕士",
+            "count": 6,
+            "share": 1.3
+          },
+          {
+            "label": "未明确",
+            "count": 2,
+            "share": 0.4
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "不限",
+            "count": 372,
+            "share": 81.4
+          },
+          {
+            "label": "未明确",
+            "count": 85,
+            "share": 18.6
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招/实习（未区分）",
+            "count": 457,
+            "share": 100.0
+          }
+        ]
+      },
+      "tencent": {
+        "sample_size": 598,
+        "matched_jobs": 586,
+        "matched_share": 98.0,
+        "skills": [
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 429,
+            "share_all": 71.7,
+            "share_matched": 73.2,
+            "requirement_job_count": 75,
+            "duty_only_job_count": 30,
+            "section_unknown_job_count": 324
+          },
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 316,
+            "share_all": 52.8,
+            "share_matched": 53.9,
+            "requirement_job_count": 67,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 247
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 289,
+            "share_all": 48.3,
+            "share_matched": 49.3,
+            "requirement_job_count": 79,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 206
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 283,
+            "share_all": 47.3,
+            "share_matched": 48.3,
+            "requirement_job_count": 61,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 218
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 259,
+            "share_all": 43.3,
+            "share_matched": 44.2,
+            "requirement_job_count": 32,
+            "duty_only_job_count": 30,
+            "section_unknown_job_count": 197
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 147,
+            "share_all": 24.6,
+            "share_matched": 25.1,
+            "requirement_job_count": 35,
+            "duty_only_job_count": 10,
+            "section_unknown_job_count": 102
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 145,
+            "share_all": 24.2,
+            "share_matched": 24.7,
+            "requirement_job_count": 45,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 97
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 137,
+            "share_all": 22.9,
+            "share_matched": 23.4,
+            "requirement_job_count": 26,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 110
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 113,
+            "share_all": 18.9,
+            "share_matched": 19.3,
+            "requirement_job_count": 33,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 80
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 82,
+            "share_all": 13.7,
+            "share_matched": 14.0,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 73
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 51,
+            "share_all": 8.5,
+            "share_matched": 8.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 50
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 48,
+            "share_all": 8.0,
+            "share_matched": 8.2,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 42
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 48,
+            "share_all": 8.0,
+            "share_matched": 8.2,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 46
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 46,
+            "share_all": 7.7,
+            "share_matched": 7.8,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 44
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 38,
+            "share_all": 6.4,
+            "share_matched": 6.5,
+            "requirement_job_count": 6,
+            "duty_only_job_count": 7,
+            "section_unknown_job_count": 25
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 35,
+            "share_all": 5.9,
+            "share_matched": 6.0,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 33
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 31,
+            "share_all": 5.2,
+            "share_matched": 5.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 16,
+            "share_all": 2.7,
+            "share_matched": 2.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 15,
+            "share_all": 2.5,
+            "share_matched": 2.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 13,
+            "share_all": 2.2,
+            "share_matched": 2.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 11
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 12,
+            "share_all": 2.0,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 12
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 11,
+            "share_all": 1.8,
+            "share_matched": 1.9,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 11
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 10,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 8,
+            "share_all": 1.3,
+            "share_matched": 1.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 8,
+            "share_all": 1.3,
+            "share_matched": 1.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 8,
+            "share_all": 1.3,
+            "share_matched": 1.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 7,
+            "share_all": 1.2,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 7,
+            "share_all": 1.2,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 4,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 2,
+            "share_all": 0.3,
+            "share_matched": 0.3,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 598,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 598,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 361,
+            "share": 60.4
+          },
+          {
+            "label": "实习",
+            "count": 237,
+            "share": 39.6
+          }
+        ]
+      },
+      "bytedance": {
+        "sample_size": 5484,
+        "matched_jobs": 5465,
+        "matched_share": 99.7,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 4276,
+            "share_all": 78.0,
+            "share_matched": 78.2,
+            "requirement_job_count": 2794,
+            "duty_only_job_count": 50,
+            "section_unknown_job_count": 1432
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 2826,
+            "share_all": 51.5,
+            "share_matched": 51.7,
+            "requirement_job_count": 1494,
+            "duty_only_job_count": 171,
+            "section_unknown_job_count": 1161
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 2076,
+            "share_all": 37.9,
+            "share_matched": 38.0,
+            "requirement_job_count": 1260,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 814
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 1959,
+            "share_all": 35.7,
+            "share_matched": 35.8,
+            "requirement_job_count": 1407,
+            "duty_only_job_count": 15,
+            "section_unknown_job_count": 537
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 1600,
+            "share_all": 29.2,
+            "share_matched": 29.3,
+            "requirement_job_count": 892,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 707
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 1575,
+            "share_all": 28.7,
+            "share_matched": 28.8,
+            "requirement_job_count": 880,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 694
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 1250,
+            "share_all": 22.8,
+            "share_matched": 22.9,
+            "requirement_job_count": 571,
+            "duty_only_job_count": 92,
+            "section_unknown_job_count": 587
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 1179,
+            "share_all": 21.5,
+            "share_matched": 21.6,
+            "requirement_job_count": 627,
+            "duty_only_job_count": 24,
+            "section_unknown_job_count": 528
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 1091,
+            "share_all": 19.9,
+            "share_matched": 20.0,
+            "requirement_job_count": 525,
+            "duty_only_job_count": 58,
+            "section_unknown_job_count": 508
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 1053,
+            "share_all": 19.2,
+            "share_matched": 19.3,
+            "requirement_job_count": 701,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 348
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 1046,
+            "share_all": 19.1,
+            "share_matched": 19.1,
+            "requirement_job_count": 622,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 423
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 801,
+            "share_all": 14.6,
+            "share_matched": 14.7,
+            "requirement_job_count": 517,
+            "duty_only_job_count": 51,
+            "section_unknown_job_count": 233
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 753,
+            "share_all": 13.7,
+            "share_matched": 13.8,
+            "requirement_job_count": 654,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 99
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 744,
+            "share_all": 13.6,
+            "share_matched": 13.6,
+            "requirement_job_count": 423,
+            "duty_only_job_count": 6,
+            "section_unknown_job_count": 315
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 642,
+            "share_all": 11.7,
+            "share_matched": 11.7,
+            "requirement_job_count": 339,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 301
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 608,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 409,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 197
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 590,
+            "share_all": 10.8,
+            "share_matched": 10.8,
+            "requirement_job_count": 420,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 169
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 473,
+            "share_all": 8.6,
+            "share_matched": 8.7,
+            "requirement_job_count": 422,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 51
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 455,
+            "share_all": 8.3,
+            "share_matched": 8.3,
+            "requirement_job_count": 282,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 172
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 444,
+            "share_all": 8.1,
+            "share_matched": 8.1,
+            "requirement_job_count": 310,
+            "duty_only_job_count": 25,
+            "section_unknown_job_count": 109
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 427,
+            "share_all": 7.8,
+            "share_matched": 7.8,
+            "requirement_job_count": 199,
+            "duty_only_job_count": 27,
+            "section_unknown_job_count": 201
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 401,
+            "share_all": 7.3,
+            "share_matched": 7.3,
+            "requirement_job_count": 248,
+            "duty_only_job_count": 12,
+            "section_unknown_job_count": 141
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 318,
+            "share_all": 5.8,
+            "share_matched": 5.8,
+            "requirement_job_count": 188,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 130
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 314,
+            "share_all": 5.7,
+            "share_matched": 5.7,
+            "requirement_job_count": 120,
+            "duty_only_job_count": 19,
+            "section_unknown_job_count": 175
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 313,
+            "share_all": 5.7,
+            "share_matched": 5.7,
+            "requirement_job_count": 178,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 135
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 272,
+            "share_all": 5.0,
+            "share_matched": 5.0,
+            "requirement_job_count": 129,
+            "duty_only_job_count": 24,
+            "section_unknown_job_count": 119
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 250,
+            "share_all": 4.6,
+            "share_matched": 4.6,
+            "requirement_job_count": 127,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 123
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 208,
+            "share_all": 3.8,
+            "share_matched": 3.8,
+            "requirement_job_count": 130,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 75
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 206,
+            "share_all": 3.8,
+            "share_matched": 3.8,
+            "requirement_job_count": 114,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 92
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 124,
+            "share_all": 2.3,
+            "share_matched": 2.3,
+            "requirement_job_count": 96,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 37,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 25,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 12
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 5484,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 5484,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "实习",
+            "count": 3590,
+            "share": 65.5
+          },
+          {
+            "label": "校招",
+            "count": 1894,
+            "share": 34.5
+          }
+        ]
+      }
+    },
+    "by_recruitment": {
+      "校招": {
+        "sample_size": 2415,
+        "matched_jobs": 2363,
+        "matched_share": 97.8,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 1764,
+            "share_all": 73.0,
+            "share_matched": 74.7,
+            "requirement_job_count": 248,
+            "duty_only_job_count": 6,
+            "section_unknown_job_count": 1510
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 1377,
+            "share_all": 57.0,
+            "share_matched": 58.3,
+            "requirement_job_count": 137,
+            "duty_only_job_count": 24,
+            "section_unknown_job_count": 1216
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 943,
+            "share_all": 39.0,
+            "share_matched": 39.9,
+            "requirement_job_count": 92,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 847
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 728,
+            "share_all": 30.1,
+            "share_matched": 30.8,
+            "requirement_job_count": 45,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 682
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 710,
+            "share_all": 29.4,
+            "share_matched": 30.0,
+            "requirement_job_count": 40,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 665
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 655,
+            "share_all": 27.1,
+            "share_matched": 27.7,
+            "requirement_job_count": 45,
+            "duty_only_job_count": 28,
+            "section_unknown_job_count": 582
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 631,
+            "share_all": 26.1,
+            "share_matched": 26.7,
+            "requirement_job_count": 72,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 555
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 582,
+            "share_all": 24.1,
+            "share_matched": 24.6,
+            "requirement_job_count": 75,
+            "duty_only_job_count": 11,
+            "section_unknown_job_count": 496
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 577,
+            "share_all": 23.9,
+            "share_matched": 24.4,
+            "requirement_job_count": 58,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 518
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 464,
+            "share_all": 19.2,
+            "share_matched": 19.6,
+            "requirement_job_count": 23,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 440
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 439,
+            "share_all": 18.2,
+            "share_matched": 18.6,
+            "requirement_job_count": 79,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 357
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 408,
+            "share_all": 16.9,
+            "share_matched": 17.3,
+            "requirement_job_count": 43,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 365
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 325,
+            "share_all": 13.5,
+            "share_matched": 13.8,
+            "requirement_job_count": 45,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 280
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 280,
+            "share_all": 11.6,
+            "share_matched": 11.8,
+            "requirement_job_count": 32,
+            "duty_only_job_count": 8,
+            "section_unknown_job_count": 240
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 260,
+            "share_all": 10.8,
+            "share_matched": 11.0,
+            "requirement_job_count": 48,
+            "duty_only_job_count": 8,
+            "section_unknown_job_count": 204
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 237,
+            "share_all": 9.8,
+            "share_matched": 10.0,
+            "requirement_job_count": 11,
+            "duty_only_job_count": 14,
+            "section_unknown_job_count": 212
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 212,
+            "share_all": 8.8,
+            "share_matched": 9.0,
+            "requirement_job_count": 28,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 181
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 207,
+            "share_all": 8.6,
+            "share_matched": 8.8,
+            "requirement_job_count": 99,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 108
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 194,
+            "share_all": 8.0,
+            "share_matched": 8.2,
+            "requirement_job_count": 13,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 180
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 182,
+            "share_all": 7.5,
+            "share_matched": 7.7,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 178
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 167,
+            "share_all": 6.9,
+            "share_matched": 7.1,
+            "requirement_job_count": 17,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 149
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 150,
+            "share_all": 6.2,
+            "share_matched": 6.3,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 146
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 142,
+            "share_all": 5.9,
+            "share_matched": 6.0,
+            "requirement_job_count": 11,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 127
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 141,
+            "share_all": 5.8,
+            "share_matched": 6.0,
+            "requirement_job_count": 28,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 113
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 134,
+            "share_all": 5.5,
+            "share_matched": 5.7,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 130
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 131,
+            "share_all": 5.4,
+            "share_matched": 5.5,
+            "requirement_job_count": 6,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 125
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 120,
+            "share_all": 5.0,
+            "share_matched": 5.1,
+            "requirement_job_count": 59,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 60
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 115,
+            "share_all": 4.8,
+            "share_matched": 4.9,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 113
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 91,
+            "share_all": 3.8,
+            "share_matched": 3.9,
+            "requirement_job_count": 12,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 78
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 38,
+            "share_all": 1.6,
+            "share_matched": 1.6,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 34
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 16,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 12
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 2262,
+            "share": 93.7
+          },
+          {
+            "label": "硕士",
+            "count": 85,
+            "share": 3.5
+          },
+          {
+            "label": "本科",
+            "count": 66,
+            "share": 2.7
+          },
+          {
+            "label": "博士",
+            "count": 2,
+            "share": 0.1
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 2255,
+            "share": 93.4
+          },
+          {
+            "label": "应届",
+            "count": 160,
+            "share": 6.6
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 2415,
+            "share": 100.0
+          }
+        ]
+      },
+      "实习": {
+        "sample_size": 3836,
+        "matched_jobs": 3820,
+        "matched_share": 99.6,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 2914,
+            "share_all": 76.0,
+            "share_matched": 76.3,
+            "requirement_job_count": 2679,
+            "duty_only_job_count": 49,
+            "section_unknown_job_count": 186
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 1878,
+            "share_all": 49.0,
+            "share_matched": 49.2,
+            "requirement_job_count": 1432,
+            "duty_only_job_count": 177,
+            "section_unknown_job_count": 269
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 1419,
+            "share_all": 37.0,
+            "share_matched": 37.1,
+            "requirement_job_count": 1232,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 185
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 1398,
+            "share_all": 36.4,
+            "share_matched": 36.6,
+            "requirement_job_count": 1353,
+            "duty_only_job_count": 16,
+            "section_unknown_job_count": 29
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 987,
+            "share_all": 25.7,
+            "share_matched": 25.8,
+            "requirement_job_count": 863,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 123
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 972,
+            "share_all": 25.3,
+            "share_matched": 25.4,
+            "requirement_job_count": 857,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 115
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 854,
+            "share_all": 22.3,
+            "share_matched": 22.4,
+            "requirement_job_count": 558,
+            "duty_only_job_count": 94,
+            "section_unknown_job_count": 202
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 744,
+            "share_all": 19.4,
+            "share_matched": 19.5,
+            "requirement_job_count": 587,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 134
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 694,
+            "share_all": 18.1,
+            "share_matched": 18.2,
+            "requirement_job_count": 661,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 29
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 660,
+            "share_all": 17.2,
+            "share_matched": 17.3,
+            "requirement_job_count": 513,
+            "duty_only_job_count": 60,
+            "section_unknown_job_count": 87
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 618,
+            "share_all": 16.1,
+            "share_matched": 16.2,
+            "requirement_job_count": 602,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 16
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 594,
+            "share_all": 15.5,
+            "share_matched": 15.5,
+            "requirement_job_count": 423,
+            "duty_only_job_count": 7,
+            "section_unknown_job_count": 164
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 590,
+            "share_all": 15.4,
+            "share_matched": 15.4,
+            "requirement_job_count": 587,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 540,
+            "share_all": 14.1,
+            "share_matched": 14.1,
+            "requirement_job_count": 486,
+            "duty_only_job_count": 51,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 430,
+            "share_all": 11.2,
+            "share_matched": 11.3,
+            "requirement_job_count": 327,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 101
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 417,
+            "share_all": 10.9,
+            "share_matched": 10.9,
+            "requirement_job_count": 384,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 29
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 404,
+            "share_all": 10.5,
+            "share_matched": 10.6,
+            "requirement_job_count": 400,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 402,
+            "share_all": 10.5,
+            "share_matched": 10.5,
+            "requirement_job_count": 397,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 312,
+            "share_all": 8.1,
+            "share_matched": 8.2,
+            "requirement_job_count": 283,
+            "duty_only_job_count": 25,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 277,
+            "share_all": 7.2,
+            "share_matched": 7.3,
+            "requirement_job_count": 270,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 247,
+            "share_all": 6.4,
+            "share_matched": 6.5,
+            "requirement_job_count": 232,
+            "duty_only_job_count": 12,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 235,
+            "share_all": 6.1,
+            "share_matched": 6.2,
+            "requirement_job_count": 195,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 17
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 221,
+            "share_all": 5.8,
+            "share_matched": 5.8,
+            "requirement_job_count": 187,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 34
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 181,
+            "share_all": 4.7,
+            "share_matched": 4.7,
+            "requirement_job_count": 174,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 167,
+            "share_all": 4.4,
+            "share_matched": 4.4,
+            "requirement_job_count": 121,
+            "duty_only_job_count": 19,
+            "section_unknown_job_count": 27
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 156,
+            "share_all": 4.1,
+            "share_matched": 4.1,
+            "requirement_job_count": 128,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 141,
+            "share_all": 3.7,
+            "share_matched": 3.7,
+            "requirement_job_count": 115,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 26
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 130,
+            "share_all": 3.4,
+            "share_matched": 3.4,
+            "requirement_job_count": 119,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 125,
+            "share_all": 3.3,
+            "share_matched": 3.3,
+            "requirement_job_count": 124,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 95,
+            "share_all": 2.5,
+            "share_matched": 2.5,
+            "requirement_job_count": 93,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 25,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 25,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 3828,
+            "share": 99.8
+          },
+          {
+            "label": "本科",
+            "count": 6,
+            "share": 0.2
+          },
+          {
+            "label": "硕士",
+            "count": 2,
+            "share": 0.1
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 3827,
+            "share": 99.8
+          },
+          {
+            "label": "在校生",
+            "count": 9,
+            "share": 0.2
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "实习",
+            "count": 3836,
+            "share": 100.0
+          }
+        ]
+      },
+      "校招/实习（未区分）": {
+        "sample_size": 457,
+        "matched_jobs": 408,
+        "matched_share": 89.3,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 321,
+            "share_all": 70.2,
+            "share_matched": 78.7,
+            "requirement_job_count": 33,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 283
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 77,
+            "share_all": 16.8,
+            "share_matched": 18.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 73
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 76,
+            "share_all": 16.6,
+            "share_matched": 18.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 70
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 72,
+            "share_all": 15.8,
+            "share_matched": 17.6,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 64
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 57,
+            "share_all": 12.5,
+            "share_matched": 14.0,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 50
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 55,
+            "share_all": 12.0,
+            "share_matched": 13.5,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 52
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 48,
+            "share_all": 10.5,
+            "share_matched": 11.8,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 44
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 46,
+            "share_all": 10.1,
+            "share_matched": 11.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 41
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 30,
+            "share_all": 6.6,
+            "share_matched": 7.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 27,
+            "share_all": 5.9,
+            "share_matched": 6.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 22
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 21,
+            "share_all": 4.6,
+            "share_matched": 5.1,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 21
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 20,
+            "share_all": 4.4,
+            "share_matched": 4.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 19
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 19,
+            "share_all": 4.2,
+            "share_matched": 4.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 17
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 17,
+            "share_all": 3.7,
+            "share_matched": 4.2,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 14,
+            "share_all": 3.1,
+            "share_matched": 3.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 12
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 9,
+            "share_all": 2.0,
+            "share_matched": 2.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 6,
+            "share_all": 1.3,
+            "share_matched": 1.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 4,
+            "share_all": 0.9,
+            "share_matched": 1.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 3,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "本科",
+            "count": 295,
+            "share": 64.6
+          },
+          {
+            "label": "不限",
+            "count": 154,
+            "share": 33.7
+          },
+          {
+            "label": "硕士",
+            "count": 6,
+            "share": 1.3
+          },
+          {
+            "label": "未明确",
+            "count": 2,
+            "share": 0.4
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "不限",
+            "count": 372,
+            "share": 81.4
+          },
+          {
+            "label": "未明确",
+            "count": 85,
+            "share": 18.6
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招/实习（未区分）",
+            "count": 457,
+            "share": 100.0
+          }
+        ]
+      }
+    },
+    "by_cell": {
+      "guopin|校招": {
+        "sample_size": 160,
+        "matched_jobs": 123,
+        "matched_share": 76.9,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 77,
+            "share_all": 48.1,
+            "share_matched": 62.6,
+            "requirement_job_count": 58,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 16
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 36,
+            "share_all": 22.5,
+            "share_matched": 29.3,
+            "requirement_job_count": 31,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 33,
+            "share_all": 20.6,
+            "share_matched": 26.8,
+            "requirement_job_count": 7,
+            "duty_only_job_count": 10,
+            "section_unknown_job_count": 16
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 32,
+            "share_all": 20.0,
+            "share_matched": 26.0,
+            "requirement_job_count": 28,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 30,
+            "share_all": 18.8,
+            "share_matched": 24.4,
+            "requirement_job_count": 17,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 20,
+            "share_all": 12.5,
+            "share_matched": 16.3,
+            "requirement_job_count": 14,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 17,
+            "share_all": 10.6,
+            "share_matched": 13.8,
+            "requirement_job_count": 10,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 12,
+            "share_all": 7.5,
+            "share_matched": 9.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 8,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 11,
+            "share_all": 6.9,
+            "share_matched": 8.9,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 4,
+            "share_all": 2.5,
+            "share_matched": 3.3,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 4,
+            "share_all": 2.5,
+            "share_matched": 3.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 3,
+            "share_all": 1.9,
+            "share_matched": 2.4,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 3,
+            "share_all": 1.9,
+            "share_matched": 2.4,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 3,
+            "share_all": 1.9,
+            "share_matched": 2.4,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.6,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.6,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.6,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 2,
+            "share_all": 1.2,
+            "share_matched": 1.6,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 1,
+            "share_all": 0.6,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "硕士",
+            "count": 85,
+            "share": 53.1
+          },
+          {
+            "label": "本科",
+            "count": 66,
+            "share": 41.2
+          },
+          {
+            "label": "未明确",
+            "count": 7,
+            "share": 4.4
+          },
+          {
+            "label": "博士",
+            "count": 2,
+            "share": 1.2
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "应届",
+            "count": 160,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 160,
+            "share": 100.0
+          }
+        ]
+      },
+      "guopin|实习": {
+        "sample_size": 9,
+        "matched_jobs": 9,
+        "matched_share": 100.0,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 9,
+            "share_all": 100.0,
+            "share_matched": 100.0,
+            "requirement_job_count": 8,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 7,
+            "share_all": 77.8,
+            "share_matched": 77.8,
+            "requirement_job_count": 6,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 2,
+            "share_all": 22.2,
+            "share_matched": 22.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 1,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 1,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 1,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 1,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 1,
+            "share_all": 11.1,
+            "share_matched": 11.1,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "本科",
+            "count": 6,
+            "share": 66.7
+          },
+          {
+            "label": "硕士",
+            "count": 2,
+            "share": 22.2
+          },
+          {
+            "label": "未明确",
+            "count": 1,
+            "share": 11.1
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "在校生",
+            "count": 9,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "实习",
+            "count": 9,
+            "share": 100.0
+          }
+        ]
+      },
+      "netease|校招/实习（未区分）": {
+        "sample_size": 457,
+        "matched_jobs": 408,
+        "matched_share": 89.3,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 321,
+            "share_all": 70.2,
+            "share_matched": 78.7,
+            "requirement_job_count": 33,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 283
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 77,
+            "share_all": 16.8,
+            "share_matched": 18.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 73
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 76,
+            "share_all": 16.6,
+            "share_matched": 18.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 70
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 72,
+            "share_all": 15.8,
+            "share_matched": 17.6,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 64
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 57,
+            "share_all": 12.5,
+            "share_matched": 14.0,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 50
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 55,
+            "share_all": 12.0,
+            "share_matched": 13.5,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 52
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 48,
+            "share_all": 10.5,
+            "share_matched": 11.8,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 44
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 46,
+            "share_all": 10.1,
+            "share_matched": 11.3,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 41
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 30,
+            "share_all": 6.6,
+            "share_matched": 7.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 27,
+            "share_all": 5.9,
+            "share_matched": 6.6,
+            "requirement_job_count": 5,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 22
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 21,
+            "share_all": 4.6,
+            "share_matched": 5.1,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 21
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 20,
+            "share_all": 4.4,
+            "share_matched": 4.9,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 19
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 19,
+            "share_all": 4.2,
+            "share_matched": 4.7,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 17
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 17,
+            "share_all": 3.7,
+            "share_matched": 4.2,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 14,
+            "share_all": 3.1,
+            "share_matched": 3.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 12
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 10,
+            "share_all": 2.2,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 9,
+            "share_all": 2.0,
+            "share_matched": 2.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 8,
+            "share_all": 1.8,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 6,
+            "share_all": 1.3,
+            "share_matched": 1.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 5,
+            "share_all": 1.1,
+            "share_matched": 1.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 4,
+            "share_all": 0.9,
+            "share_matched": 1.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 3,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 2,
+            "share_all": 0.4,
+            "share_matched": 0.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "本科",
+            "count": 295,
+            "share": 64.6
+          },
+          {
+            "label": "不限",
+            "count": 154,
+            "share": 33.7
+          },
+          {
+            "label": "硕士",
+            "count": 6,
+            "share": 1.3
+          },
+          {
+            "label": "未明确",
+            "count": 2,
+            "share": 0.4
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "不限",
+            "count": 372,
+            "share": 81.4
+          },
+          {
+            "label": "未明确",
+            "count": 85,
+            "share": 18.6
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招/实习（未区分）",
+            "count": 457,
+            "share": 100.0
+          }
+        ]
+      },
+      "tencent|校招": {
+        "sample_size": 361,
+        "matched_jobs": 354,
+        "matched_share": 98.1,
+        "skills": [
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 250,
+            "share_all": 69.3,
+            "share_matched": 70.6,
+            "requirement_job_count": 52,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 175
+          },
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 199,
+            "share_all": 55.1,
+            "share_matched": 56.2,
+            "requirement_job_count": 44,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 154
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 164,
+            "share_all": 45.4,
+            "share_matched": 46.3,
+            "requirement_job_count": 58,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 104
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 157,
+            "share_all": 43.5,
+            "share_matched": 44.4,
+            "requirement_job_count": 47,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 108
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 143,
+            "share_all": 39.6,
+            "share_matched": 40.4,
+            "requirement_job_count": 17,
+            "duty_only_job_count": 24,
+            "section_unknown_job_count": 102
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 90,
+            "share_all": 24.9,
+            "share_matched": 25.4,
+            "requirement_job_count": 33,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 56
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 89,
+            "share_all": 24.7,
+            "share_matched": 25.1,
+            "requirement_job_count": 29,
+            "duty_only_job_count": 10,
+            "section_unknown_job_count": 50
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 73,
+            "share_all": 20.2,
+            "share_matched": 20.6,
+            "requirement_job_count": 18,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 55
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 68,
+            "share_all": 18.8,
+            "share_matched": 19.2,
+            "requirement_job_count": 27,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 41
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 44,
+            "share_all": 12.2,
+            "share_matched": 12.4,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 37
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 34,
+            "share_all": 9.4,
+            "share_matched": 9.6,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 28,
+            "share_all": 7.8,
+            "share_matched": 7.9,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 26
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 25,
+            "share_all": 6.9,
+            "share_matched": 7.1,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 16
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 23,
+            "share_all": 6.4,
+            "share_matched": 6.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 23
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 22,
+            "share_all": 6.1,
+            "share_matched": 6.2,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 21
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 22,
+            "share_all": 6.1,
+            "share_matched": 6.2,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 22
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 16,
+            "share_all": 4.4,
+            "share_matched": 4.5,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 11,
+            "share_all": 3.0,
+            "share_matched": 3.1,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 8
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 10,
+            "share_all": 2.8,
+            "share_matched": 2.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 9,
+            "share_all": 2.5,
+            "share_matched": 2.5,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 7,
+            "share_all": 1.9,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 7,
+            "share_all": 1.9,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 7,
+            "share_all": 1.9,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 7,
+            "share_all": 1.9,
+            "share_matched": 2.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 6,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 6,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 5,
+            "share_all": 1.4,
+            "share_matched": 1.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 5,
+            "share_all": 1.4,
+            "share_matched": 1.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 3,
+            "share_all": 0.8,
+            "share_matched": 0.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 1,
+            "share_all": 0.3,
+            "share_matched": 0.3,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 361,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 361,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 361,
+            "share": 100.0
+          }
+        ]
+      },
+      "tencent|实习": {
+        "sample_size": 237,
+        "matched_jobs": 232,
+        "matched_share": 97.9,
+        "skills": [
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 179,
+            "share_all": 75.5,
+            "share_matched": 77.2,
+            "requirement_job_count": 23,
+            "duty_only_job_count": 7,
+            "section_unknown_job_count": 149
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 126,
+            "share_all": 53.2,
+            "share_matched": 54.3,
+            "requirement_job_count": 14,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 110
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 125,
+            "share_all": 52.7,
+            "share_matched": 53.9,
+            "requirement_job_count": 21,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 102
+          },
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 117,
+            "share_all": 49.4,
+            "share_matched": 50.4,
+            "requirement_job_count": 23,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 93
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 116,
+            "share_all": 48.9,
+            "share_matched": 50.0,
+            "requirement_job_count": 15,
+            "duty_only_job_count": 6,
+            "section_unknown_job_count": 95
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 64,
+            "share_all": 27.0,
+            "share_matched": 27.6,
+            "requirement_job_count": 8,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 55
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 58,
+            "share_all": 24.5,
+            "share_matched": 25.0,
+            "requirement_job_count": 6,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 52
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 55,
+            "share_all": 23.2,
+            "share_matched": 23.7,
+            "requirement_job_count": 12,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 41
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 45,
+            "share_all": 19.0,
+            "share_matched": 19.4,
+            "requirement_job_count": 6,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 39
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 38,
+            "share_all": 16.0,
+            "share_matched": 16.4,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 36
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 29,
+            "share_all": 12.2,
+            "share_matched": 12.5,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 25,
+            "share_all": 10.5,
+            "share_matched": 10.8,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 23
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 18,
+            "share_all": 7.6,
+            "share_matched": 7.8,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 18
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 15,
+            "share_all": 6.3,
+            "share_matched": 6.5,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 13
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 14,
+            "share_all": 5.9,
+            "share_matched": 6.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 14
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 13,
+            "share_all": 5.5,
+            "share_matched": 5.6,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 12
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 13,
+            "share_all": 5.5,
+            "share_matched": 5.6,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 9
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 7,
+            "share_all": 3.0,
+            "share_matched": 3.0,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 7
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 6,
+            "share_all": 2.5,
+            "share_matched": 2.6,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 6,
+            "share_all": 2.5,
+            "share_matched": 2.6,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 5
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 4,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 4,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 3,
+            "share_all": 1.3,
+            "share_matched": 1.3,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 2,
+            "share_all": 0.8,
+            "share_matched": 0.9,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 2,
+            "share_all": 0.8,
+            "share_matched": 0.9,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 2
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 1,
+            "share_all": 0.4,
+            "share_matched": 0.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 1,
+            "share_all": 0.4,
+            "share_matched": 0.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 1,
+            "share_all": 0.4,
+            "share_matched": 0.4,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 237,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 237,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "实习",
+            "count": 237,
+            "share": 100.0
+          }
+        ]
+      },
+      "bytedance|校招": {
+        "sample_size": 1894,
+        "matched_jobs": 1886,
+        "matched_share": 99.6,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 1488,
+            "share_all": 78.6,
+            "share_matched": 78.9,
+            "requirement_job_count": 146,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 1340
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 1127,
+            "share_all": 59.5,
+            "share_matched": 59.8,
+            "requirement_job_count": 85,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 1041
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 783,
+            "share_all": 41.3,
+            "share_matched": 41.5,
+            "requirement_job_count": 42,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 739
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 666,
+            "share_all": 35.2,
+            "share_matched": 35.3,
+            "requirement_job_count": 37,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 628
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 652,
+            "share_all": 34.4,
+            "share_matched": 34.6,
+            "requirement_job_count": 25,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 626
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 577,
+            "share_all": 30.5,
+            "share_matched": 30.6,
+            "requirement_job_count": 55,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 522
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 512,
+            "share_all": 27.0,
+            "share_matched": 27.1,
+            "requirement_job_count": 28,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 480
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 493,
+            "share_all": 26.0,
+            "share_matched": 26.1,
+            "requirement_job_count": 46,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 446
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 486,
+            "share_all": 25.7,
+            "share_matched": 25.8,
+            "requirement_job_count": 24,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 462
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 441,
+            "share_all": 23.3,
+            "share_matched": 23.4,
+            "requirement_job_count": 21,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 419
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 377,
+            "share_all": 19.9,
+            "share_matched": 20.0,
+            "requirement_job_count": 40,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 337
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 275,
+            "share_all": 14.5,
+            "share_matched": 14.6,
+            "requirement_job_count": 21,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 253
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 261,
+            "share_all": 13.8,
+            "share_matched": 13.8,
+            "requirement_job_count": 31,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 230
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 257,
+            "share_all": 13.6,
+            "share_matched": 13.6,
+            "requirement_job_count": 18,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 239
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 205,
+            "share_all": 10.8,
+            "share_matched": 10.9,
+            "requirement_job_count": 27,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 178
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 199,
+            "share_all": 10.5,
+            "share_matched": 10.6,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 191
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 190,
+            "share_all": 10.0,
+            "share_matched": 10.1,
+            "requirement_job_count": 22,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 168
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 184,
+            "share_all": 9.7,
+            "share_matched": 9.8,
+            "requirement_job_count": 12,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 171
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 164,
+            "share_all": 8.7,
+            "share_matched": 8.7,
+            "requirement_job_count": 68,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 96
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 162,
+            "share_all": 8.6,
+            "share_matched": 8.6,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 161
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 156,
+            "share_all": 8.2,
+            "share_matched": 8.3,
+            "requirement_job_count": 16,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 140
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 136,
+            "share_all": 7.2,
+            "share_matched": 7.2,
+            "requirement_job_count": 28,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 108
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 133,
+            "share_all": 7.0,
+            "share_matched": 7.1,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 129
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 126,
+            "share_all": 6.7,
+            "share_matched": 6.7,
+            "requirement_job_count": 2,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 124
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 126,
+            "share_all": 6.7,
+            "share_matched": 6.7,
+            "requirement_job_count": 3,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 123
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 118,
+            "share_all": 6.2,
+            "share_matched": 6.3,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 115
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 90,
+            "share_all": 4.8,
+            "share_matched": 4.8,
+            "requirement_job_count": 1,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 89
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 84,
+            "share_all": 4.4,
+            "share_matched": 4.5,
+            "requirement_job_count": 12,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 72
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 82,
+            "share_all": 4.3,
+            "share_matched": 4.3,
+            "requirement_job_count": 31,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 51
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 32,
+            "share_all": 1.7,
+            "share_matched": 1.7,
+            "requirement_job_count": 4,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 28
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 12,
+            "share_all": 0.6,
+            "share_matched": 0.6,
+            "requirement_job_count": 0,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 12
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 1894,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 1894,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "校招",
+            "count": 1894,
+            "share": 100.0
+          }
+        ]
+      },
+      "bytedance|实习": {
+        "sample_size": 3590,
+        "matched_jobs": 3579,
+        "matched_share": 99.7,
+        "skills": [
+          {
+            "skill_id": "communication",
+            "name": "沟通协作",
+            "job_count": 2788,
+            "share_all": 77.7,
+            "share_matched": 77.9,
+            "requirement_job_count": 2648,
+            "duty_only_job_count": 48,
+            "section_unknown_job_count": 92
+          },
+          {
+            "skill_id": "llm",
+            "name": "大模型/LLM",
+            "job_count": 1699,
+            "share_all": 47.3,
+            "share_matched": 47.5,
+            "requirement_job_count": 1409,
+            "duty_only_job_count": 170,
+            "section_unknown_job_count": 120
+          },
+          {
+            "skill_id": "data_analysis",
+            "name": "数据分析",
+            "job_count": 1382,
+            "share_all": 38.5,
+            "share_matched": 38.6,
+            "requirement_job_count": 1352,
+            "duty_only_job_count": 15,
+            "section_unknown_job_count": 15
+          },
+          {
+            "skill_id": "python",
+            "name": "Python",
+            "job_count": 1293,
+            "share_all": 36.0,
+            "share_matched": 36.1,
+            "requirement_job_count": 1218,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 75
+          },
+          {
+            "skill_id": "algorithm",
+            "name": "算法/数据结构",
+            "job_count": 934,
+            "share_all": 26.0,
+            "share_matched": 26.1,
+            "requirement_job_count": 855,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 79
+          },
+          {
+            "skill_id": "cpp",
+            "name": "C/C++",
+            "job_count": 923,
+            "share_all": 25.7,
+            "share_matched": 25.8,
+            "requirement_job_count": 855,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 68
+          },
+          {
+            "skill_id": "cv",
+            "name": "计算机视觉",
+            "job_count": 738,
+            "share_all": 20.6,
+            "share_matched": 20.6,
+            "requirement_job_count": 543,
+            "duty_only_job_count": 88,
+            "section_unknown_job_count": 107
+          },
+          {
+            "skill_id": "machine_learning",
+            "name": "机器学习",
+            "job_count": 686,
+            "share_all": 19.1,
+            "share_matched": 19.2,
+            "requirement_job_count": 581,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 82
+          },
+          {
+            "skill_id": "sql",
+            "name": "SQL/数据库",
+            "job_count": 676,
+            "share_all": 18.8,
+            "share_matched": 18.9,
+            "requirement_job_count": 661,
+            "duty_only_job_count": 4,
+            "section_unknown_job_count": 11
+          },
+          {
+            "skill_id": "java",
+            "name": "Java",
+            "job_count": 605,
+            "share_all": 16.9,
+            "share_matched": 16.9,
+            "requirement_job_count": 601,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "backend",
+            "name": "后端开发",
+            "job_count": 605,
+            "share_all": 16.9,
+            "share_matched": 16.9,
+            "requirement_job_count": 501,
+            "duty_only_job_count": 58,
+            "section_unknown_job_count": 46
+          },
+          {
+            "skill_id": "english",
+            "name": "英语",
+            "job_count": 589,
+            "share_all": 16.4,
+            "share_matched": 16.5,
+            "requirement_job_count": 586,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "product",
+            "name": "产品/需求分析",
+            "job_count": 540,
+            "share_all": 15.0,
+            "share_matched": 15.1,
+            "requirement_job_count": 486,
+            "duty_only_job_count": 51,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "deep_learning",
+            "name": "深度学习",
+            "job_count": 469,
+            "share_all": 13.1,
+            "share_matched": 13.1,
+            "requirement_job_count": 402,
+            "duty_only_job_count": 5,
+            "section_unknown_job_count": 62
+          },
+          {
+            "skill_id": "writing",
+            "name": "文档/写作",
+            "job_count": 403,
+            "share_all": 11.2,
+            "share_matched": 11.3,
+            "requirement_job_count": 382,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 19
+          },
+          {
+            "skill_id": "project_mgmt",
+            "name": "项目管理",
+            "job_count": 400,
+            "share_all": 11.1,
+            "share_matched": 11.2,
+            "requirement_job_count": 398,
+            "duty_only_job_count": 1,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "excel",
+            "name": "Excel/办公软件",
+            "job_count": 391,
+            "share_all": 10.9,
+            "share_matched": 10.9,
+            "requirement_job_count": 391,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "nlp",
+            "name": "自然语言处理",
+            "job_count": 385,
+            "share_all": 10.7,
+            "share_matched": 10.8,
+            "requirement_job_count": 321,
+            "duty_only_job_count": 2,
+            "section_unknown_job_count": 62
+          },
+          {
+            "skill_id": "operation",
+            "name": "运营",
+            "job_count": 308,
+            "share_all": 8.6,
+            "share_matched": 8.6,
+            "requirement_job_count": 282,
+            "duty_only_job_count": 25,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "javascript",
+            "name": "JavaScript/TypeScript",
+            "job_count": 271,
+            "share_all": 7.5,
+            "share_matched": 7.6,
+            "requirement_job_count": 270,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "frontend",
+            "name": "前端开发",
+            "job_count": 245,
+            "share_all": 6.8,
+            "share_matched": 6.8,
+            "requirement_job_count": 232,
+            "duty_only_job_count": 12,
+            "section_unknown_job_count": 1
+          },
+          {
+            "skill_id": "supply_chain",
+            "name": "供应链/制造",
+            "job_count": 228,
+            "share_all": 6.4,
+            "share_matched": 6.4,
+            "requirement_job_count": 195,
+            "duty_only_job_count": 23,
+            "section_unknown_job_count": 10
+          },
+          {
+            "skill_id": "linux",
+            "name": "Linux/Shell",
+            "job_count": 192,
+            "share_all": 5.3,
+            "share_matched": 5.4,
+            "requirement_job_count": 186,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "go",
+            "name": "Go",
+            "job_count": 180,
+            "share_all": 5.0,
+            "share_matched": 5.0,
+            "requirement_job_count": 174,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 6
+          },
+          {
+            "skill_id": "finance",
+            "name": "财务/金融",
+            "job_count": 154,
+            "share_all": 4.3,
+            "share_matched": 4.3,
+            "requirement_job_count": 128,
+            "duty_only_job_count": 22,
+            "section_unknown_job_count": 4
+          },
+          {
+            "skill_id": "devops",
+            "name": "运维/云原生",
+            "job_count": 152,
+            "share_all": 4.2,
+            "share_matched": 4.2,
+            "requirement_job_count": 119,
+            "duty_only_job_count": 19,
+            "section_unknown_job_count": 14
+          },
+          {
+            "skill_id": "mobile",
+            "name": "客户端/移动开发",
+            "job_count": 124,
+            "share_all": 3.5,
+            "share_matched": 3.5,
+            "requirement_job_count": 124,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "testing",
+            "name": "测试/质量",
+            "job_count": 124,
+            "share_all": 3.5,
+            "share_matched": 3.5,
+            "requirement_job_count": 118,
+            "duty_only_job_count": 3,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "security",
+            "name": "安全",
+            "job_count": 116,
+            "share_all": 3.2,
+            "share_matched": 3.2,
+            "requirement_job_count": 113,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 3
+          },
+          {
+            "skill_id": "design",
+            "name": "设计",
+            "job_count": 92,
+            "share_all": 2.6,
+            "share_matched": 2.6,
+            "requirement_job_count": 92,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          },
+          {
+            "skill_id": "git",
+            "name": "Git/版本控制",
+            "job_count": 25,
+            "share_all": 0.7,
+            "share_matched": 0.7,
+            "requirement_job_count": 25,
+            "duty_only_job_count": 0,
+            "section_unknown_job_count": 0
+          }
+        ],
+        "education_dist": [
+          {
+            "label": "未明确",
+            "count": 3590,
+            "share": 100.0
+          }
+        ],
+        "experience_dist": [
+          {
+            "label": "未明确",
+            "count": 3590,
+            "share": 100.0
+          }
+        ],
+        "recruitment_type_dist": [
+          {
+            "label": "实习",
+            "count": 3590,
+            "share": 100.0
+          }
+        ]
+      }
+    }
+  },
+  "source_dist": [
+    {
+      "source_key": "bytedance",
+      "name": "字节跳动校园招聘(jobs.bytedance.com)",
+      "company": "字节跳动",
+      "count": 5484,
+      "share": 81.8
+    },
+    {
+      "source_key": "tencent",
+      "name": "腾讯校园招聘(join.qq.com)",
+      "company": "腾讯",
+      "count": 598,
+      "share": 8.9
+    },
+    {
+      "source_key": "netease",
+      "name": "网易校园招聘(hr.163.com)",
+      "company": "网易",
+      "count": 457,
+      "share": 6.8
+    },
+    {
+      "source_key": "guopin",
+      "name": "国聘(iguopin.com)",
+      "company": "国聘平台",
+      "count": 169,
+      "share": 2.5
+    }
+  ],
+  "education_dist": [
+    {
+      "label": "未明确",
+      "count": 6092,
+      "share": 90.8
+    },
+    {
+      "label": "本科",
+      "count": 367,
+      "share": 5.5
+    },
+    {
+      "label": "不限",
+      "count": 154,
+      "share": 2.3
+    },
+    {
+      "label": "硕士",
+      "count": 93,
+      "share": 1.4
+    },
+    {
+      "label": "博士",
+      "count": 2,
+      "share": 0.0
+    }
+  ],
+  "experience_dist": [
+    {
+      "label": "未明确",
+      "count": 6167,
+      "share": 91.9
+    },
+    {
+      "label": "不限",
+      "count": 372,
+      "share": 5.5
+    },
+    {
+      "label": "应届",
+      "count": 160,
+      "share": 2.4
+    },
+    {
+      "label": "在校生",
+      "count": 9,
+      "share": 0.1
+    }
+  ],
+  "recruitment_type_dist": [
+    {
+      "label": "实习",
+      "count": 3836,
+      "share": 57.2
+    },
+    {
+      "label": "校招",
+      "count": 2415,
+      "share": 36.0
+    },
+    {
+      "label": "校招/实习（未区分）",
+      "count": 457,
+      "share": 6.8
+    }
+  ],
+  "company_top": [
+    {
+      "label": "字节跳动",
+      "count": 5484,
+      "share": 81.8
+    },
+    {
+      "label": "腾讯",
+      "count": 598,
+      "share": 8.9
+    },
+    {
+      "label": "网易",
+      "count": 457,
+      "share": 6.8
+    },
+    {
+      "label": "国家电投集团钍基能源科技有限公司",
+      "count": 28,
+      "share": 0.4
+    },
+    {
+      "label": "国核自仪系统工程有限公司",
+      "count": 14,
+      "share": 0.2
+    },
+    {
+      "label": "中邮通建设咨询有限公司",
+      "count": 11,
+      "share": 0.2
+    },
+    {
+      "label": "航天科技控股集团股份有限公司",
+      "count": 10,
+      "share": 0.1
+    },
+    {
+      "label": "中国中材海外科技发展有限公司",
+      "count": 9,
+      "share": 0.1
+    },
+    {
+      "label": "国家电投集团黄河上游水电开发有限责任公司",
+      "count": 5,
+      "share": 0.1
+    },
+    {
+      "label": "北京中远海运物流供应链有限公司",
+      "count": 4,
+      "share": 0.1
+    },
+    {
+      "label": "中国贸促会专利商标事务所有限公司",
+      "count": 4,
+      "share": 0.1
+    },
+    {
+      "label": "中国兵器工业集团江山重工研究院有限公司",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "运达能源科技集团股份有限公司",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "中国电建集团北京勘测设计研究院有限公司",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "国家电投集团创新投资有限公司",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "广东省建筑工程集团有限公司水利水电分公司",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "中远海运物流供应链有限公司西南分公司",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "中国电建集团山东电力建设有限公司",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "中交物业服务集团有限公司",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "上海泛亚航运有限公司",
+      "count": 2,
+      "share": 0.0
+    }
+  ],
+  "location_top": [
+    {
+      "label": "北京",
+      "count": 3738,
+      "share": 55.7
+    },
+    {
+      "label": "上海",
+      "count": 2522,
+      "share": 37.6
+    },
+    {
+      "label": "杭州",
+      "count": 980,
+      "share": 14.6
+    },
+    {
+      "label": "深圳",
+      "count": 914,
+      "share": 13.6
+    },
+    {
+      "label": "深圳总部",
+      "count": 368,
+      "share": 5.5
+    },
+    {
+      "label": "广州",
+      "count": 295,
+      "share": 4.4
+    },
+    {
+      "label": "成都",
+      "count": 137,
+      "share": 2.0
+    },
+    {
+      "label": "西安",
+      "count": 31,
+      "share": 0.5
+    },
+    {
+      "label": "武汉",
+      "count": 12,
+      "share": 0.2
+    },
+    {
+      "label": "中国香港",
+      "count": 9,
+      "share": 0.1
+    },
+    {
+      "label": "珠海",
+      "count": 9,
+      "share": 0.1
+    },
+    {
+      "label": "南京",
+      "count": 7,
+      "share": 0.1
+    },
+    {
+      "label": "新加坡",
+      "count": 5,
+      "share": 0.1
+    },
+    {
+      "label": "重庆",
+      "count": 4,
+      "share": 0.1
+    },
+    {
+      "label": "青岛",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "郑州",
+      "count": 3,
+      "share": 0.0
+    },
+    {
+      "label": "厦门",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "合肥",
+      "count": 2,
+      "share": 0.0
+    },
+    {
+      "label": "安顺",
+      "count": 1,
+      "share": 0.0
+    },
+    {
+      "label": "韶关",
+      "count": 1,
+      "share": 0.0
+    }
+  ]
+}
