@@ -1,6 +1,26 @@
 根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
-显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
+<h2 id="number-format">数值格式</h2>
+
+官网示例会跟随页面语言切换默认单位。在自己的应用中，请将页面语言通过构造函数的 `locale` 传入，而不是写入图表数据。
+
+传入原始数值，无需提前换算单位。数值轴、数据标签和自动生成的分析标注默认使用紧凑格式。`new GPTVis({ container, locale: 'zh-CN' })` 使用万、亿、万亿；省略 `locale` 或设为 `en-US` 使用 K、M、B、T。例如 `71154055238` 分别显示为 `711.54亿` 和 `71.15B`，Tooltip 默认显示 `71,154,055,238`。绝对值小于 `1` 的小数默认保留至多四位有效数字，数值轴可增加精度以区分相邻刻度。
+
+只配置需要修改的组件。`axisXFormat` 和 `axisYFormat` 控制对应逻辑数值轴，横向条形图的数值仍用 `axisYFormat`，双轴图则用 `series[n].axisYFormat`。`tooltip.format` 只控制提示框数值，`annotations[n].format` 只控制该标注自动生成的数值。所有显式格式均为 D3 字符串，不做本地化替换：例如 `.4~s` 仍输出 `71.15G`。要恢复原有大数 SI 标签，可设置 `label: { format: '.4~s' }`。
+
+```ts
+chart.render({
+  type: 'column',
+  data: [{ category: 'Q1', value: 0.1286 }, { category: 'Q2', value: 0.2439 }],
+  axisYTitle: 'Growth',
+  axisYFormat: '.0%',
+  label: { format: '.1%' },
+  tooltip: { format: '.2%' },
+  annotations: [{ type: 'maxY', format: '.2%' }],
+});
+```
+
+在 Syntax 中，轴格式写成顶层 `axisYFormat ".0%"`，提示框写成 `tooltip` 块，下一行缩进写 `format ".2%"`。分析标注仍使用 JSON。
 
 条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 

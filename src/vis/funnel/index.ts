@@ -3,6 +3,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -13,6 +14,7 @@ import {
   getLabels,
   resolveChartLocale,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * FunnelDataItem is the type for each data item in the funnel chart.
@@ -33,6 +35,7 @@ export interface FunnelConfig {
   subtitle?: string;
   conversionRateLabel?: string;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -115,7 +118,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     } = config;
     const chartLocale = resolveChartLocale(locale);
     const labels = FUNNEL_LABELS[chartLocale];
-    const numberFormatter = new Intl.NumberFormat(chartLocale);
+    const numberFormatter = getTooltipFormatter(config.tooltip, chartLocale);
     const stageConversionRateLabel = conversionRateLabel ?? labels.conversionRate;
     const overallConversionRateLabel = conversionRateLabel ?? labels.overallConversionRate;
 
@@ -150,7 +153,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     const connectorMark = connectorStyle;
 
     const formatTooltipValue = (value: number): string =>
-      Number.isFinite(value) ? numberFormatter.format(value) : '—';
+      Number.isFinite(value) ? numberFormatter(value) : '—';
     const isInverted = data.length > 1 && data[0].value < data[data.length - 1].value;
     const metricsByCategory = new Map(
       data.map((item, index) => {
@@ -189,6 +192,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     const primaryLabels =
       getLabels(rendererTheme, {
         type: 'funnel',
+        locale,
         label,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: {

@@ -2,7 +2,12 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
@@ -11,6 +16,7 @@ import {
   getColorLegend,
   getSharedTooltipInteraction,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -31,6 +37,9 @@ export interface LineConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
@@ -71,7 +80,7 @@ export interface LineInstance {
  * ```
  */
 export const Line = (options: VisualizationOptions): LineInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupCrosshairAxisLabels: (() => void) | null = null;
@@ -101,6 +110,9 @@ export const Line = (options: VisualizationOptions): LineInstance => {
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
+      locale,
+      axisXFormat: config.axisXFormat,
+      axisYFormat: config.axisYFormat,
       axisXTitle,
       axisYTitle,
       xValues: data.map(({ time }) => time),
@@ -124,11 +136,12 @@ export const Line = (options: VisualizationOptions): LineInstance => {
     };
     const baseTheme = rendererTheme.type;
 
+    const formatValue = getTooltipFormatter(config.tooltip, locale);
     const tooltip = {
       items: [
         (d: any) => ({
           name: hasGroupField ? d.group : axisYTitle || d.time,
-          value: d.value,
+          value: formatValue(d.value),
         }),
       ],
     };
@@ -208,12 +221,13 @@ export const Line = (options: VisualizationOptions): LineInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
+      locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
+    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
     chart.render();
     hasRendered = true;
   };

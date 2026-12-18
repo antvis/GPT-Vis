@@ -89,7 +89,7 @@ describe('render - funnel theme', () => {
     ];
     const chart = Funnel(options);
     chart.render({ data });
-    expect(chartOptions.at(-1).children[0].labels[0].text(data[0])).toBe('Visit\n1k');
+    expect(chartOptions.at(-1).children[0].labels[0].text(data[0])).toBe('Visit\n1K');
     chart.render({ data, label: { format: ',.2f' } });
     const [stages, overall] = chartOptions.at(-1).children;
     expect(stages.labels[0].text(data[0])).toBe('Visit\n1,000.00');

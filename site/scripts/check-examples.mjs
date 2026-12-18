@@ -107,8 +107,8 @@ for (const [type, chart, variant, expected] of [
     expected,
   );
 
-function checkCode(input, theme) {
-  const code = exampleCode(input, theme);
+function checkCode(input, theme, locale = 'en') {
+  const code = exampleCode(input, theme, locale);
   const expectedTheme = THEME_PRESETS.some(
     (preset) => JSON.stringify(preset) === JSON.stringify(theme),
   )
@@ -132,7 +132,11 @@ function checkCode(input, theme) {
         }
       },
     );
-    assert.deepEqual(options, { container: '#chart', theme: expectedTheme });
+    assert.deepEqual(options, {
+      container: '#chart',
+      ...(locale === 'zh' ? { locale: 'zh-CN' } : {}),
+      theme: expectedTheme,
+    });
     assert.equal(rendered, input, 'Constructor snippets must preserve the complete input');
   }
 }
@@ -184,7 +188,7 @@ for (const chart of charts) {
     for (const theme of [DEFAULT_THEME, custom]) {
       const inputs = example.json.type === 'summary' ? [example.dsl] : [example.json];
       if (example.json.type !== 'summary' && example.dsl) inputs.push(example.dsl);
-      for (const input of inputs) checkCode(localizeSample(input, 'zh'), theme);
+      for (const input of inputs) checkCode(localizeSample(input, 'zh'), theme, 'zh');
     }
   }
 }

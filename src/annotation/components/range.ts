@@ -27,6 +27,7 @@ type FixedRange<T extends object> = Extract<RangeAnnotation<T>, { range?: never 
 type Band<T extends object> = Exclude<RangeAnnotation<T>, FixedRange<T>>;
 type BandSamples = Band<object>['range'];
 type ReferenceOptions = Pick<FixedRange<object>, 'label' | 'style'> & {
+  format?: string;
   range: NumericBounds | BandSamples;
 };
 
@@ -61,8 +62,8 @@ function isBandRange(value: unknown): value is BandSamples {
 
 /** Reference geometry for analysis; callers decide which observations to emphasize. */
 function createReference<T extends object>(
-  { label, style, range: referenceRange }: ReferenceOptions,
-  context: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType'>,
+  { label, style, format, range: referenceRange }: ReferenceOptions,
+  context: Pick<G2AnnotationContext<T>, 'mapping' | 'chartType' | 'locale'>,
   rows: T[],
 ): {
   reference: RendererAnnotation<T, 'g2'>[];
@@ -89,7 +90,10 @@ function createReference<T extends object>(
       ...bounds.flatMap((value, i) =>
         path.create({
           data: axisPosition<T>(mapping.y, value),
-          label: label === '' ? '' : `${i === 0 ? 'Lower' : 'Upper'} bound: ${formatNumber(value)}`,
+          label:
+            label === ''
+              ? ''
+              : `${i === 0 ? 'Lower' : 'Upper'} bound: ${formatNumber(value, format, context.locale)}`,
           style: { lineDash: [4, 4], ...style },
         }),
       ),

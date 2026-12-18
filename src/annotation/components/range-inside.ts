@@ -1,6 +1,6 @@
 import type { NumericBounds } from '../../types/annotation';
 import type { AnnotationComponent } from '../registry';
-import { selectRange, selectRows } from '../utils';
+import { formatNumber, selectRange, selectRows } from '../utils';
 import { highlight } from './highlight';
 import { range } from './range';
 
@@ -19,13 +19,15 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
           highlight.create({
             scope: 'observation',
             data: [row],
-            label: annotation.label ?? `Inside range: ${row[field]}`,
+            label:
+              annotation.label ??
+              `Inside range: ${formatNumber(row[field], annotation.format, context.locale)}`,
             style: annotation.style,
           }),
         ),
       ];
     }),
-  table: (annotations, { data }) =>
+  table: (annotations, { data, locale }) =>
     annotations.flatMap((annotation) => {
       const { field, row, column } = annotation.data;
       const rows = selectRows(data, row);
@@ -34,7 +36,9 @@ export const rangeInside: AnnotationComponent<'rangeInside'> = {
         highlight.create({
           scope: 'element',
           data: [{ row, column }],
-          label: annotation.label ?? `Inside range: ${row[field]}`,
+          label:
+            annotation.label ??
+            `Inside range: ${formatNumber(row[field], annotation.format, locale)}`,
           style: annotation.style,
         }),
       );

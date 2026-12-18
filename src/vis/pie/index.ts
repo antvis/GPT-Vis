@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -16,6 +17,7 @@ import {
   getElementHoverScaleInteraction,
   getLabels,
 } from '../../util';
+import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * PieDataItem is the type for each data item in the pie chart.
@@ -33,6 +35,7 @@ export interface PieConfig {
   data: PieDataItem[];
   innerRadius?: number;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -99,6 +102,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     }
 
     const sumValue = data.reduce((sum, item) => sum + item.value, 0);
+    const formatValue = getTooltipFormatter(config.tooltip, options.locale);
     const appearance = getThemeObject('pie', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const intervalMark = {
@@ -152,7 +156,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
         items: [
           (d: any) => ({
             name: d.category,
-            value: d.value,
+            value: formatValue(d.value),
           }),
         ],
       },
@@ -179,6 +183,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'pie',
+      locale: options.locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'value', data },

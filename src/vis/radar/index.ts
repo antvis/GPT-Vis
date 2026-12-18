@@ -1,12 +1,18 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getColorLegend,
   getLineHighlightState,
   getSeriesHighlightByColorInteraction,
 } from '../../util';
+import { getAxisFormatter, getTooltipFormatter } from '../../util/number-format';
 
 /**
  * RadarDataItem is the type for each data item in the radar chart.
@@ -26,6 +32,8 @@ export interface RadarConfig {
   title?: string;
   subtitle?: string;
   align?: boolean;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 }
@@ -135,6 +143,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
     const legend = getColorLegend(parallelData.length > 1);
+    const valueFormatter = getTooltipFormatter(config.tooltip, options.locale);
 
     // Create chart
     chart = new Chart({
@@ -177,6 +186,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
         Array.from({ length: position.length }, (_, i) => {
           const defaults = {
             label: align ? i === 0 : true,
+            labelFormatter: getAxisFormatter(config.axisYFormat, options.locale),
             tickFilter: (_: string, idx: number) => {
               return !(i !== 0 && idx === 0);
             },
@@ -186,6 +196,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
         }),
       ),
       style: lineMark,
+      tooltip: { title: 'group', items: position.map((field) => ({ field, valueFormatter })) },
       state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
       legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
       interaction: {
