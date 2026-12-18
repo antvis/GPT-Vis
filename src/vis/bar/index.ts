@@ -7,6 +7,7 @@ import type {
   ThemeStyle,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -31,7 +32,7 @@ export type BarDataItem = {
  */
 export interface BarConfig {
   type?: 'bar';
-  data: (BarDataItem | (BarDataItem & Record<string, unknown>))[];
+  data: WithFields<BarDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;

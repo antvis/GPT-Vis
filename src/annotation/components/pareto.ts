@@ -60,10 +60,7 @@ export const pareto: AnnotationComponent<'pareto'> = {
         item.formatter === formatCompactNumber ? { ...item, formatter: formatShare } : item,
       );
       column.tooltip = {
-        items: [
-          (row: Row) => ({ name: individualName, value: formatShare(Number(row[y])) }),
-          ...(column.tooltip?.items?.slice(1) ?? []),
-        ],
+        items: [(row: Row) => ({ name: individualName, value: formatShare(Number(row[y])) })],
       };
 
       if (cutoff >= 0 && cutoff < categories.length - 1) {

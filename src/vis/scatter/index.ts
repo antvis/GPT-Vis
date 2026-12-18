@@ -8,6 +8,7 @@ import type {
   ThemeStyle,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -31,36 +32,59 @@ export type ScatterDataItem<Y extends number | string = number> = {
   label?: string | number;
 };
 
-/** Accept business fields without requiring caller interfaces to have an index signature. */
-type WithFields<T> = T | (T & Record<string, unknown>);
 type ScatterDatum = ScatterDataItem | ScatterDataItem<string>;
 type AnnotationRow = ScatterDataItem<number | string> & Record<string, unknown>;
 
-const categoryOnly = ['sideColumns', 'dumbbell'] as const;
-const numericYOnly = [
-  'centroid',
-  'quadrant',
-  'minY',
-  'maxY',
-  'thresholdY',
-  'thresholdHighlight',
-  'rangeInside',
-  'rangeOutside',
-  'topN',
-  'bottomN',
-  'outlier',
-  'contribution',
-] as const;
-const statistics = ['mean', 'median', 'quantile'] as const;
-type Statistic = (typeof statistics)[number];
+// Require a coordinate policy whenever the registry enables another scatter annotation.
+const axisPolicy = {
+  sideColumns: 'category',
+  dumbbell: 'category',
+  centroid: 'numeric',
+  quadrant: 'numeric',
+  minY: 'numeric',
+  maxY: 'numeric',
+  thresholdY: 'numeric',
+  thresholdHighlight: 'numeric',
+  rangeInside: 'numeric',
+  rangeOutside: 'numeric',
+  topN: 'numeric',
+  bottomN: 'numeric',
+  outlier: 'numeric',
+  contribution: 'numeric',
+  mean: 'inferX',
+  median: 'inferX',
+  quantile: 'inferX',
+  target: 'inferX',
+  path: 'both',
+  range: 'both',
+  connector: 'both',
+  point: 'both',
+  text: 'both',
+  highlight: 'both',
+  thresholdX: 'both',
+  rangeX: 'both',
+  rangeY: 'both',
+  minX: 'both',
+  maxX: 'both',
+  first: 'both',
+  last: 'both',
+  group: 'both',
+} as const satisfies Record<
+  RendererAnnotation<AnnotationRow, 'g2', 'scatter'>['type'],
+  'category' | 'numeric' | 'inferX' | 'both'
+>;
+type Policy = typeof axisPolicy;
+type ForAxis<P extends Policy[keyof Policy]> = {
+  [K in keyof Policy]: Policy[K] extends P ? K : never;
+}[keyof Policy];
 type CategoryAnnotations<A> =
-  | Exclude<A, { type: (typeof numericYOnly)[number] | Statistic | 'target' }>
-  | (Extract<A, { type: Statistic }> & { axis?: 'x' })
+  | Extract<A, { type: ForAxis<'both' | 'category'> }>
+  | (Extract<A, { type: Exclude<ForAxis<'inferX'>, 'target'> }> & { axis?: 'x' })
   | (Extract<A, { type: 'target' }> & { axis?: 'x'; target: number });
 type ScatterAnnotation<T extends ScatterDatum> =
   T extends ScatterDataItem<string>
     ? CategoryAnnotations<RendererAnnotation<T, 'g2', 'scatter'>>
-    : Exclude<RendererAnnotation<T, 'g2', 'scatter'>, { type: (typeof categoryOnly)[number] }>;
+    : Exclude<RendererAnnotation<T, 'g2', 'scatter'>, { type: ForAxis<'category'> }>;
 
 /**
  * ScatterConfig defines the configuration for rendering the scatter chart.
@@ -287,7 +311,11 @@ function hasPendingPoint(rows: ScatterDatum[], syntax: string) {
   const last = rows.at(-1);
   if (last === undefined) return false;
   const end = syntax.trimEnd();
-  const line = end.slice(end.lastIndexOf('\n') + 1).trim();
+  // Only the active data section can contain an unfinished observation.
+  const lines = end.split('\n');
+  const section = lines.findLast((line) => /^[^\s-]/.test(line));
+  if (section?.trimEnd() !== 'data') return false;
+  const line = lines.at(-1)!.trim();
   // A bare field name such as `- x` is parsed as a scalar until its value arrives.
   if (typeof last !== 'object') return line.startsWith('-') && line.slice(1).trim() === last;
   if (!Object.hasOwn(last, 'x') || !Object.hasOwn(last, 'y')) return true;
@@ -295,9 +323,12 @@ function hasPendingPoint(rows: ScatterDatum[], syntax: string) {
   const token = parseKeyValue(line);
   if (token?.key !== 'x' && token?.key !== 'y') return false;
   const { key, value } = token;
+  if (syntax.slice(end.length).includes('\n')) return false;
   if (!value) return true;
+  // An unquoted category such as 2025Q1 initially parses as a number.
+  if (key === 'y' && typeof rows[0].y === 'string' && typeof last.y !== 'string') return true;
   // Completed numbers and quoted strings have already been decoded by parse().
-  if (last[key] !== value || syntax.slice(end.length).includes('\n')) return false;
+  if (last[key] !== value) return false;
   if (/^["']/.test(value)) return true;
   const numeric = key === 'x' || typeof rows[0].y === 'number';
   return numeric && /^(?:[+-]?\.?|[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?)$/.test(value);
@@ -326,10 +357,10 @@ function resolveScatterAnnotations<T extends object>(
   category: boolean,
 ) {
   return annotations?.flatMap((annotation) => {
-    const hasType = (types: readonly string[]) => types.includes(annotation.type);
-    if (!category) return hasType(categoryOnly) ? [] : [annotation];
-    if (hasType(numericYOnly)) return [];
-    if (hasType(statistics) || annotation.type === 'target') {
+    const policy = axisPolicy[annotation.type];
+    if (!category) return policy === 'category' ? [] : [annotation];
+    if (policy === 'numeric') return [];
+    if (policy === 'inferX') {
       // A target path uses Y values. Only a fixed target can use the sole numeric axis.
       if (annotation.type === 'target' && !Number.isFinite(annotation.target)) return [];
       if ('axis' in annotation && annotation.axis !== undefined && annotation.axis !== 'x')

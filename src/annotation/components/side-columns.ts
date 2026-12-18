@@ -8,9 +8,29 @@ export const sideColumns: AnnotationComponent<'sideColumns'> = {
   g2: () => drawG2,
 };
 
+const side = {
+  minWidth: 380,
+  minCell: 48,
+  minRow: 15,
+  heightReserve: 100,
+  widthShare: 0.36,
+  gap: 12,
+  header: 22,
+  margin: 18,
+  collapsedMargin: 16,
+};
+const above = {
+  minWidth: 360,
+  minSlot: 80,
+  axisReserve: 84,
+  gap: 8,
+  lineHeight: 17,
+  heightShare: 0.25,
+};
+
 /** One aligned detail cell per category; tooltip values are never truncated. */
 const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
-  const { chart, chartType, mapping, defaults, viewOptions, sourceMarks, isVisible } = context;
+  const { chart, chartType, mapping, defaults, viewOptions, isVisible } = context;
   const { data } = mapping;
   type Row = (typeof data)[number];
   const columns = annotations.flatMap(({ columns }) => {
@@ -50,10 +70,7 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     value: rows.get(categoryOf(row))?.[i] ?? '-',
   }));
 
-  // Bullet uses a full-width hover mark; other charts attach tooltips to their source mark.
-  const source = sourceMarks.find((mark) => mark.tooltip?.items);
-  if (source)
-    source.tooltip = { ...source.tooltip, items: [...source.tooltip.items, ...tooltipItems] };
+  context.appendTooltipItems(tooltipItems);
 
   const theme = viewOptions.theme as Theme;
   const font = { fontFamily: defaults.fontFamily, fontSize: 11 };
@@ -76,34 +93,38 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     return Math.min(120, Math.max(34, Math.ceil(width) + 10));
   });
 
-  const lineHeight = 17;
+  const { lineHeight } = above;
   const measureLayout = () => {
     const { width, height } = getCartesianSize({ container: chart.getContainer() });
-    const columnWidth = Math.floor((width * 0.36 - 12) / columns.length);
-    const slotWidth = Math.floor((width - 84) / rows.size) - 8;
+    const columnWidth = Math.floor((width * side.widthShare - side.gap) / columns.length);
+    const slotWidth = Math.floor((width - above.axisReserve) / rows.size) - above.gap;
     const widths = naturalWidths.map((value) => Math.min(value, columnWidth));
     let totalWidth = 0;
     const offsets = widths.map((width) => {
-      const offset = totalWidth + 12;
+      const offset = totalWidth + side.gap;
       totalWidth += width;
       return offset;
     });
     const visible = horizontal
-      ? width >= 380 && columnWidth >= 48 && (height - 100) / rows.size >= 15
-      : width >= 360 && slotWidth >= 80 && lineHeight * columns.length < height / 4;
+      ? width >= side.minWidth &&
+        columnWidth >= side.minCell &&
+        (height - side.heightReserve) / rows.size >= side.minRow
+      : width >= above.minWidth &&
+        slotWidth >= above.minSlot &&
+        lineHeight * columns.length < height * above.heightShare;
     const view = {
-      insetTop: visible ? (horizontal ? 22 : columns.length * lineHeight + 4) : 0,
-      ...(horizontal ? { marginRight: visible ? 18 + totalWidth : 16 } : {}),
+      insetTop: visible ? (horizontal ? side.header : columns.length * lineHeight + 4) : 0,
+      ...(horizontal
+        ? { marginRight: visible ? side.margin + totalWidth : side.collapsedMargin }
+        : {}),
     };
     return { visible, widths, offsets, slotWidth, view };
   };
-  let layout = measureLayout();
-  Object.assign(viewOptions, layout.view);
-  const resize = () => {
+  let layout: ReturnType<typeof measureLayout>;
+  context.reserveLayout(() => {
     layout = measureLayout();
-    for (const [key, value] of Object.entries(layout.view)) chart.attr(key, value);
-  };
-  chart.on('beforechangesize', resize);
+    return layout.view;
+  });
 
   // Text uses the same band center as the primary marks but a constant (unscaled) value position.
   const baseMark = { type: 'text', animate: false, tooltip: false };
@@ -159,5 +180,5 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     ];
   });
 
-  return { marks, cleanup: () => chart.off('beforechangesize', resize) };
+  return { marks };
 };

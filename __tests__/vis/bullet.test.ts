@@ -1,18 +1,13 @@
+import type { SingleMark } from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BulletConfig, GPTVisConfig } from '../../src';
 import { Bullet } from '../../src/vis/bullet';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async () => ({
-  Chart: class extends (await import('../helpers/renderers')).MockChart {
-    getContainer() {
-      return { clientWidth: 320, clientHeight: 400 };
-    }
-    getContext() {
-      return { library: { 'mark.interval': { props: {} } } };
-    }
-  },
-}));
+vi.mock('@antv/g2', async (importOriginal) => {
+  const { mockAnnotationRenderer } = await import('../helpers/renderers');
+  return mockAnnotationRenderer(await importOriginal());
+});
 
 const options = { container: {} as HTMLElement, width: 600, height: 400 };
 const config = {
@@ -34,7 +29,33 @@ beforeEach(() => {
   chartOptions.length = 0;
 });
 
-describe('bullet', () => {
+describe('bullet rendering', () => {
+  it('uses the same ordered colors for target ticks, legend and tooltip across missing slots', () => {
+    Bullet(options).render({
+      data: [
+        { category: 'A', targets: [NaN, 8, 4] },
+        { category: 'B', targets: [2, 3, 6] },
+      ],
+    });
+    const { children } = chartOptions.at(-1);
+    const ticks = children.at(-2);
+    const hover = children.at(-1);
+    const { domain, range } = ticks.scale.color;
+    expect(domain).toEqual(['Target', 'Target 2', 'Target 3']);
+    expect(new Set(range).size).toBe(3);
+    expect(ticks.legend.color.itemMarker).toBe(ticks.style.shape);
+    expect(hover.tooltip.items[0](hover.data[0])).toEqual({
+      name: 'Target 2',
+      value: '8',
+      color: range[1],
+    });
+    expect(hover.tooltip.items[2](hover.data[1])).toEqual({
+      name: 'Target 3',
+      value: '6',
+      color: range[2],
+    });
+  });
+
   it('uses a common metric scale, contiguous ranges, and neutral tracks for rows without ranges', () => {
     Bullet(options).render(config);
     const spec = chartOptions.at(-1);
@@ -53,7 +74,40 @@ describe('bullet', () => {
     expect(actual.data.map(({ value }: { value: number }) => value)).toEqual([19, 27, 30]);
     expect(target).toMatchObject({ data: [{ value: 55 }], style: { shape: 'line' } });
   });
+});
 
+describe('bullet layout', () => {
+  it.each(['horizontal', 'vertical'] as const)(
+    'fits nested measures to the %s layout',
+    (orientation) => {
+      Bullet(options).render({ orientation, data: [{ category: 'A', measures: [5, 4] }] });
+      const spec = chartOptions.at(-1);
+      const transpose = orientation === 'horizontal';
+      expect(Boolean(spec.coordinate)).toBe(transpose);
+      const actual = spec.children.find(
+        ({ type }: { type: unknown }) => typeof type === 'function',
+      );
+      const draw = actual.type({}) as SingleMark;
+      const scale = {
+        x: { invert: () => 'A', getBandWidth: () => 0.05 },
+      } as unknown as Parameters<SingleMark>[1];
+      const coordinate = {
+        getSize: () => [400, 200],
+        map: ([x, y]: number[]) => (transpose ? [400 * y, 200 * x] : [400 * x, 200 * y]),
+      } as unknown as Parameters<SingleMark>[3];
+      const [, shapes] = draw([0, 1], scale, { x: [0, 0], y: [0.5, 0.6], y1: [1, 1] }, coordinate);
+      const widths = shapes.map((points) => {
+        const values = points.map((point) => point[transpose ? 1 : 0]);
+        return Math.max(...values) - Math.min(...values);
+      });
+      expect(widths[0]).toBeCloseTo((transpose ? 10 : 20) * 0.88);
+      expect(widths[1]).toBeGreaterThan(0);
+      expect(widths[1]).toBeLessThan(widths[0]);
+    },
+  );
+});
+
+describe('bullet interaction', () => {
   it('projects vertical ticks and gives each hover band all available row facts', () => {
     Bullet({ ...options, width: 320 }).render({ ...config, orientation: 'vertical' });
     const spec = chartOptions.at(-1);
@@ -79,6 +133,30 @@ describe('bullet', () => {
       { name: 'Actual', value: '30' },
       { name: 'Sample', value: '-' },
     ]);
+  });
+});
+
+describe('bullet data', () => {
+  it('keeps series slots independent from drawing order and excludes ambiguous categories from scales', () => {
+    const input = { category: 'A', measures: [5, NaN, 2], targets: [NaN, 9], ranges: [3, 7] };
+    Bullet(options).render({
+      data: [input, { category: 'B', measures: [100] }, { category: 'B', targets: [200] }],
+    });
+    const { scale, children } = chartOptions.at(-1);
+    const [, bands, actual, target, hover] = children;
+    expect(hover.data).toMatchObject([{ source: input }]);
+    expect(actual.data).toMatchObject([
+      { order: 2, value: 2 },
+      { order: 0, value: 5 },
+    ]);
+    expect(actual.scale.color.domain).toEqual(['Actual', 'Actual 3']);
+    expect(target.scale.color.domain).toEqual(['Target 2']);
+    expect(target.data).toMatchObject([{ order: 1, value: 9 }]);
+    expect(bands.data).toMatchObject([
+      { from: 0, to: 3 },
+      { from: 3, to: 7 },
+    ]);
+    expect(scale.y).toMatchObject({ domainMin: 0, domainMax: 9 });
   });
 
   it('skips ambiguous categories and preserves series slots when a metric or range is invalid', () => {

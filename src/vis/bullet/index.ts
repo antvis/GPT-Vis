@@ -13,11 +13,14 @@ import type {
   ThemeStyle,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import { getAxis, getLabels } from '../../util';
 import { resolveContainer } from '../../util/container';
 import { resolveChartLocale } from '../../util/locale';
 import { formatCompactNumber } from '../../util/number-format';
+
+const hoverKey = 'bullet-hover';
 
 export type BulletDataItem = {
   category: string;
@@ -28,11 +31,9 @@ export type BulletDataItem = {
   ranges?: readonly number[];
 };
 
-type BulletRow = BulletDataItem | (BulletDataItem & Record<string, unknown>);
-
 export type BulletConfig = {
   type?: 'bullet';
-  data: readonly BulletRow[];
+  data: readonly WithFields<BulletDataItem>[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
   annotations?: RendererAnnotation<BulletDataItem, 'g2', 'bullet'>[];
@@ -72,10 +73,8 @@ export const Bullet = ({
     destroy();
     chart = new Chart({ container, width, height, autoFit: true });
     const transposed = config.orientation !== 'vertical';
-    const { rows, measures, targets, ranges, values, measureNames } = prepareBulletRows(
-      config.data ?? [],
-      locale,
-    );
+    const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
+      prepareBulletRows(config.data ?? [], locale);
     const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
     const { theme: rendererTheme } = appearance;
     const categories = rows.map(({ category }) => category);
@@ -168,18 +167,25 @@ export const Bullet = ({
         pointerEvents: 'none',
       },
     };
+    const targetColor = (order: number) =>
+      order === 0 ? targetStroke : colors[(measureNames.length + order - 1) % colors.length];
     const ticks = {
       ...inactive,
       type: 'point',
       data: targets,
       encode: { x: 'category', y: 'value', size: targetSize, color: 'reference' },
-      scale: { color: { key: 'bullet-target', range: [targetStroke] } },
+      scale: {
+        color: {
+          key: 'bullet-target',
+          domain: targetSeries.map(([, name]) => name),
+          range: targetSeries.map(([order]) => targetColor(order)),
+        },
+      },
       legend: { color: { title: false, itemMarker: shape, itemMarkerLineWidth: 2 } },
       style: {
         shape,
         lineWidth: 2,
         ...pointStyle,
-        lineDash: (row: (typeof targets)[number]) => (row.order === 0 ? [] : [3, 2]),
         pointerEvents: 'none',
       },
       zIndex: 1,
@@ -187,6 +193,7 @@ export const Bullet = ({
 
     // Capture one hover band per row without adding synthetic values to the metric scale.
     const hover = {
+      key: hoverKey,
       ...fixedSpan,
       data: rows,
       animate: false,
@@ -204,7 +211,7 @@ export const Bullet = ({
           ...tooltipSlots(rows, 'targets', (item) => ({
             name: item.name,
             value: formatCompactNumber(item.value),
-            color: targetStroke,
+            color: targetColor(item.order),
           })),
           ...tooltipSlots(rows, 'ranges', (item) => ({
             name: item.name,
@@ -246,6 +253,7 @@ export const Bullet = ({
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bullet',
+      tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
@@ -268,18 +276,14 @@ type PreparedRow = {
 };
 
 function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
-  const localized = resolveChartLocale(locale) === 'zh-CN';
-  const measuresLabel = localized ? '实际值' : 'Actual';
-  const targetsLabel = localized ? '目标' : 'Target';
-  const rangesLabel = localized ? '区间' : 'Range';
+  const chinese = resolveChartLocale(locale) === 'zh-CN';
   const candidates = new Map<string, PreparedRow | undefined>();
-
   for (const source of data) {
     if (typeof source?.category !== 'string') continue;
     const { category } = source;
-    const measures = metricList(source.measures, measuresLabel);
-    const targets = metricList(source.targets, targetsLabel);
-    const ranges = rangeList(source.ranges, rangesLabel);
+    const measures = metricList(source.measures, chinese ? '实际值' : 'Actual');
+    const targets = metricList(source.targets, chinese ? '目标' : 'Target');
+    const ranges = rangeList(source.ranges, chinese ? '区间' : 'Range');
     if (!measures.length && !targets.length && !ranges.length) continue;
     // A second usable row makes the category ambiguous; later rows cannot resolve it.
     candidates.set(
@@ -287,12 +291,7 @@ function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
       candidates.has(category) ? undefined : { source, category, measures, targets, ranges },
     );
   }
-
   const rows = [...candidates.values()].filter((row): row is PreparedRow => row !== undefined);
-  const names = new Map(
-    rows.flatMap(({ measures }) => measures.map(({ name, order }) => [order, name] as const)),
-  );
-  const measureNames = [...names].sort(([a], [b]) => a - b).map(([, name]) => name);
   const measures = rows.flatMap(({ category, measures }) => {
     const last = measures.at(-1);
     return last
@@ -310,23 +309,18 @@ function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
     ...targets.map(({ value }) => value),
     ...ranges.flatMap(({ from, to }) => [from, to]),
   ];
-  return { rows, measures, targets, ranges, values, measureNames };
+  const measureNames = series(measures).map(([, name]) => name);
+  return { rows, measures, targets, ranges, values, measureNames, targetSeries: series(targets) };
 }
 
-function metricList(items: readonly number[] | undefined, defaultName: string): Metric[] {
-  return Array.isArray(items)
-    ? items.flatMap((value, order) =>
-        Number.isFinite(value)
-          ? [
-              {
-                value,
-                name: order === 0 ? defaultName : `${defaultName} ${order + 1}`,
-                order,
-              },
-            ]
-          : [],
-      )
-    : [];
+function metricList(items: readonly number[] | undefined, label: string): Metric[] {
+  const metrics: Metric[] = [];
+  if (Array.isArray(items))
+    items.forEach((value, order) => {
+      if (Number.isFinite(value))
+        metrics.push({ value, order, name: order ? `${label} ${order + 1}` : label });
+    });
+  return metrics;
 }
 
 function rangeList(thresholds: readonly number[] | undefined, name: string): Range[] {
@@ -345,10 +339,15 @@ function rangeList(thresholds: readonly number[] | undefined, name: string): Ran
   }));
 }
 
+function series(metrics: Metric[]) {
+  const names = new Map(metrics.map(({ order, name }) => [order, name]));
+  return [...names].sort(([a], [b]) => a - b);
+}
+
 /** Fit nested measures to the actual G2 band; equal width caps hide the shorter measure. */
 function measureInterval(
   chart: Chart,
-  measures: ReturnType<typeof prepareBulletRows>['measures'],
+  measures: readonly { order: number; count: number }[],
   theme: Theme,
 ) {
   const interval = chart.getContext().library!['mark.interval'] as MarkComponent;
@@ -370,7 +369,7 @@ function measureInterval(
         const fraction = count > 1 ? order / (count - 1) : 0;
         const thickness =
           (14 + (maxWidth - 14) * fraction) * Math.min(1, (0.88 * available) / maxWidth);
-        // The native interval size channel normalizes by canvas width, even after transpose.
+        // G2 normalizes size by canvas width, even after transpose.
         return (thickness * nativeWidth) / span;
       });
       return draw(index, scale, { ...value, size }, coordinate);

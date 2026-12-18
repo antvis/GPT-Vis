@@ -18,6 +18,29 @@ beforeEach(() => {
 });
 
 describe('parse - scatter chart', () => {
+  it('waits for the suffix of a numeric-looking category but validates terminated numbers', () => {
+    const chart = new GPTVis({ container: createContainer() });
+    const start = 'vis scatter\ndata\n  - x 1\n    y A\n  - x 2\n    y ';
+    for (const prefix of ['2', '20', '202', '2025']) {
+      chart.render(start + prefix);
+      expect(chartOptions.at(-1).data).toEqual([{ x: 1, y: 'A' }]);
+    }
+    chart.render(`${start}2025Q1`);
+    expect(chartOptions.at(-1).data[1]).toEqual({ x: 2, y: '2025Q1' });
+    expect(() => chart.render(`${start}2025\n`)).toThrow('axis y mixes');
+    chart.destroy();
+  });
+
+  it.each(['title Done', 'style\n  backgroundColor #fff'])(
+    'validates missing coordinates before %s',
+    (suffix) => {
+      const chart = new GPTVis({ container: createContainer() });
+      expect(() => chart.render(`vis scatter\ndata\n  - x 1\n    y 2\n  - x 3\n${suffix}`)).toThrow(
+        'row 2, axis y',
+      );
+      chart.destroy();
+    },
+  );
   it('defers only the unfinished trailing point when rendering scatter Syntax', () => {
     const chart = new GPTVis({ container: createContainer() });
     const partial = 'vis scatter\ndata\n  - x 1\n    y 2\n  - x 3\n    y -';
