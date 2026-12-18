@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
+import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -264,6 +266,7 @@ const cases = {
   'seeconf-2026-102': [seeconf2026102, seeconf2026102Preview],
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
+  'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);
