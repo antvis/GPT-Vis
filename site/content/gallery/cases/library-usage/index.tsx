@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Dashboard';
+export { LibraryUsage as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: '图书馆几点人最多？门禁数据里的工作日和周末',

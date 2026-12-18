@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
 import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
+import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
+import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -9,6 +11,8 @@ import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
 import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
+import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
+import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -165,6 +169,8 @@ import * as seeconf202699 from '../../content/gallery/cases/seeconf-2026-99';
 import seeconf202699Preview from '../../content/gallery/cases/seeconf-2026-99/preview.webp';
 import * as steamIndiePricing from '../../content/gallery/cases/steam-indie-pricing';
 import steamIndiePricingPreview from '../../content/gallery/cases/steam-indie-pricing/preview.webp';
+import * as winterDaylight from '../../content/gallery/cases/winter-daylight';
+import winterDaylightPreview from '../../content/gallery/cases/winter-daylight/preview.webp';
 import seeConfCollection from '../../content/gallery/collections/seeconf-2026.json';
 import type {
   GalleryCollection,
@@ -182,6 +188,8 @@ type GalleryWorkModule = {
 
 const cases = {
   'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
+  'pr-review-clock': [reviewClock, reviewClockPreview],
+  'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
@@ -264,6 +272,7 @@ const cases = {
   'seeconf-2026-102': [seeconf2026102, seeconf2026102Preview],
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
+  'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);

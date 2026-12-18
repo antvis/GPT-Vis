@@ -14,7 +14,11 @@ export function GalleryActions({ locale }: { locale: Locale }) {
         <span>{t('View all works')}</span>
         <ArrowRight size={17} aria-hidden="true" />
       </a>
-      <Link href="/gallery/contribute" className={cn(styles.heroButton, styles.heroSecondary)}>
+      <Link
+        href="/gallery/contribute"
+        prefetch={false}
+        className={cn(styles.heroButton, styles.heroSecondary)}
+      >
         <GitPullRequest size={16} aria-hidden="true" />
         <span>{t('Submit your work')}</span>
         <ArrowUpRight size={15} aria-hidden="true" />
@@ -39,7 +43,11 @@ export function CollectionDock({ locale }: { locale: Locale }) {
       <ul className={styles.collectionDockList}>
         {galleryCollections.map((collection) => (
           <li key={collection.slug}>
-            <Link href={collectionHref(collection)} className={styles.collectionDockLink}>
+            <Link
+              href={collectionHref(collection)}
+              prefetch={false}
+              className={styles.collectionDockLink}
+            >
               <span className={styles.collectionDockCard}>
                 <span className={styles.dockHeader}>
                   <span>{t('Collections')}</span>

@@ -57,34 +57,31 @@ function modeLabel(mode: BfclModelRecord['mode']): string {
   return '其他';
 }
 
+function extractModeTag(model: string, mode: BfclModelRecord['mode']): string {
+  if (model.includes('(FC-Thinking)')) return 'FC-T';
+  if (model.includes('(Prompt-Thinking)')) return 'P-T';
+  if (model.includes('(FC thinking)')) return 'FC*';
+  if (mode === 'fc') return 'FC';
+  if (mode === 'prompt') return 'P';
+  return 'Oth';
+}
+
 function buildUniqueBarLabels(rows: BfclModelRecord[]): Map<string, string> {
   const raw = rows.map((row) => {
-    let s = row.model
+    const tag = extractModeTag(row.model, row.mode);
+    const stem = row.model
       .replace(/-\d{8}/g, '')
       .replace(/-\d{4}-\d{2}-\d{2}/g, '')
-      .replace('-Instruct', '')
-      .replace('-Preview', '')
+      .replace(/-Instruct|-Preview/g, '')
+      .replace(/ \((?:FC-Thinking|Prompt-Thinking|FC thinking|FC|Prompt)\)/g, '')
       .replace('Claude-Opus-', 'Opus-')
       .replace('Claude-Sonnet-', 'Sonnet-')
       .replace('Claude-Haiku-', 'Haiku-')
       .replace('Gemini-3-Pro', 'Gemini-3')
-      .replace('Grok-4-1-fast-reasoning', 'Grok-4.1-fast')
-      .replace(' (FC-Thinking)', ' [FC-T]')
-      .replace(' (Prompt-Thinking)', ' [P-T]')
-      .replace(' (FC thinking)', ' [FC*]')
-      .replace(' (FC)', ' [FC]')
-      .replace(' (Prompt)', ' [P]');
-    if (s.length > 20) {
-      const tagMatch = s.match(/ (\[[^\]]+\])$/);
-      if (tagMatch) {
-        const suffix = tagMatch[1];
-        const stemMax = Math.max(8, 20 - suffix.length - 2);
-        s = `${s.slice(0, stemMax)}… ${suffix}`;
-      } else {
-        s = `${s.slice(0, 19)}…`;
-      }
-    }
-    return { model: row.model, rank: row.rank, label: s };
+      .replace('Grok-4-1-fast-reasoning', 'Grok-4.1-fast');
+    const full = `#${row.rank} ${tag} ${stem}`;
+    const label = full.length > 22 ? `${full.slice(0, 21)}…` : full;
+    return { model: row.model, rank: row.rank, tag, label };
   });
 
   const counts = new Map<string, number>();
@@ -94,7 +91,9 @@ function buildUniqueBarLabels(rows: BfclModelRecord[]): Map<string, string> {
   const result = new Map<string, string>();
   for (const item of raw) {
     const finalLabel =
-      (counts.get(item.label) ?? 0) > 1 ? `${item.label} #${item.rank}` : item.label;
+      (counts.get(item.label) ?? 0) > 1
+        ? `#${item.rank} ${item.tag} ${item.model.slice(0, 12)}`
+        : item.label;
     result.set(item.model, finalLabel);
   }
   return result;
@@ -527,8 +526,10 @@ export default function BfclToolCallingGapDashboard() {
               中位数
               83.00%）已相对成熟，但多轮交互（16.50%）、记忆（15.70%）与联网搜索（10.50%）仍存在超过
               65 个百分点的中位数断层。成本方面，MIT 许可的 GLM-4.6 (FC thinking) 以 72.38% 综合分与
-              68.00% 多轮分位列总榜第 4，官方基准估计成本仅 $4.64，显著压缩了与头部 Proprietary
-              模型在工具调用前沿的价格差。
+              68.00% 多轮分位列总榜第 4，在本次 2026-04-12 快照中，与第 1 名
+              Claude-Opus-4-5-20251101 (FC)（77.47%，估计 $86.55）和第 3 名 Gemini-3-Pro-Preview
+              (Prompt)（72.51%，估计
+              $298.47）相比，分差较小而官方基准估计成本（$4.64）处于明显更低区间。
             </p>
           </aside>
 
