@@ -3,17 +3,8 @@ import { Column, type ColumnConfig } from '../../../src/vis/column';
 import { chartOptions } from '../../helpers/renderers';
 
 vi.mock('@antv/g2', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@antv/g2')>();
-  const { MockChart } = await import('../../helpers/renderers');
-  return {
-    ...original,
-    Chart: class extends MockChart {
-      private library = original.stdlib();
-      getContext() {
-        return { library: this.library };
-      }
-    },
-  };
+  const { mockAnnotationRenderer } = await import('../../helpers/renderers');
+  return mockAnnotationRenderer(await importOriginal());
 });
 
 const rows = [
@@ -163,6 +154,24 @@ describe('column Pareto annotation', () => {
       label ? [label] : [],
     );
     expect(children[4].labels[0].text()).toBe('80% threshold');
+  });
+
+  it.each([true, false])('keeps the detail tooltip with Pareto (details first: %s)', (first) => {
+    const pareto = { type: 'pareto', threshold: 0.8 } as const;
+    const sideColumns = {
+      type: 'sideColumns',
+      columns: [{ field: 'context', title: 'Context' }],
+    } as const;
+    const data = [{ category: 'A', value: 1, context: '120 orders' }];
+    const {
+      children: [column],
+    } = render(data, 0.8, {
+      annotations: first ? [sideColumns, pareto] : [pareto, sideColumns],
+    });
+    expect(column.tooltip.items.map((item: (row: object) => unknown) => item(data[0]))).toEqual([
+      { name: 'Individual share', value: '100%' },
+      { name: 'Context', value: '120 orders' },
+    ]);
   });
 
   it('localizes both built-in legend entries without adding a naming option', () => {
