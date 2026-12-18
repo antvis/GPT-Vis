@@ -9,6 +9,8 @@ import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
 import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
+import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
+import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -183,6 +185,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
