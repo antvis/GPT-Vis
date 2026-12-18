@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Search } from 'lucide-react';
-import { useDeferredValue, useEffect, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GalleryEntry } from '../../content/gallery/types';
 import { useTranslation } from '../components/I18nProvider';
 import Link from '../components/LocaleLink';
@@ -15,6 +15,7 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(batchSize);
   const sentinel = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLUListElement>(null);
   const query = useDeferredValue(search.trim().toLocaleLowerCase());
   const matching = entries.filter(
     (entry) =>
@@ -23,6 +24,35 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
   );
   const visible = matching.slice(0, limit);
   const hasMore = matching.length > limit;
+
+  useLayoutEffect(() => {
+    const list = grid.current;
+    if (!list) return;
+    const cards = Array.from(list.querySelectorAll<HTMLLIElement>(':scope > li'));
+    const layout = () => {
+      const style = getComputedStyle(list);
+      const columns = Number(style.getPropertyValue('--columns'));
+      const gap = parseFloat(style.columnGap);
+      const bottoms = Array<number>(columns).fill(0);
+      const heights = cards.map((card) => card.getBoundingClientRect().height);
+
+      // Placement depends only on preceding cards, so appending never moves them.
+      cards.forEach((card, index) => {
+        const top = Math.min(...bottoms);
+        const column = bottoms.indexOf(top);
+        card.style.gridColumn = String(column + 1);
+        card.style.top = `${top}px`;
+        bottoms[column] += heights[index] + gap;
+      });
+      list.style.height = `${Math.max(...bottoms)}px`;
+    };
+
+    list.dataset.positioned = '';
+    layout();
+    const observer = new ResizeObserver(layout);
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [entries, query, limit]);
 
   useEffect(() => {
     const element = sentinel.current;
@@ -65,40 +95,37 @@ export function WorkGrid({ entries }: { entries: GalleryEntry[] }) {
       </div>
       <div id="gallery-results">
         {visible.length ? (
-          // Separate batches keep earlier masonry columns stable when more cards arrive.
-          Array.from({ length: Math.ceil(visible.length / batchSize) }, (_, batch) => (
-            <ul className={styles.masonry} key={batch}>
-              {visible.slice(batch * batchSize, (batch + 1) * batchSize).map((entry) => (
-                <li key={entry.slug} data-gallery-card={entry.slug}>
-                  <article className={styles.card}>
-                    <div className={styles.cardPreview}>
-                      <div aria-hidden="true" inert>
-                        <WorkThumbnail entry={entry} />
-                      </div>
-                      <Link
-                        href={entry.href}
-                        className={styles.cardPreviewLink}
-                        aria-label={t('View artwork: {title}', { title: entry.title })}
-                      >
-                        <span className={styles.cardOpen}>
-                          <ArrowUpRight size={18} aria-hidden="true" />
-                        </span>
-                      </Link>
+          <ul className={styles.masonry} ref={grid}>
+            {visible.map((entry) => (
+              <li key={entry.slug} data-gallery-card={entry.slug}>
+                <article className={styles.card}>
+                  <div className={styles.cardPreview}>
+                    <div aria-hidden="true" inert>
+                      <WorkThumbnail entry={entry} />
                     </div>
-                    <div className={styles.cardBody}>
-                      <h3>
-                        <Link href={entry.href}>{entry.title}</Link>
-                      </h3>
-                      <p className={styles.cardInsight}>{entry.description}</p>
-                      <p className={styles.author}>
-                        {t('Created by {author}', { author: entry.author.name })}
-                      </p>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          ))
+                    <Link
+                      href={entry.href}
+                      className={styles.cardPreviewLink}
+                      aria-label={t('View artwork: {title}', { title: entry.title })}
+                    >
+                      <span className={styles.cardOpen}>
+                        <ArrowUpRight size={18} aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </div>
+                  <div className={styles.cardBody}>
+                    <h3>
+                      <Link href={entry.href}>{entry.title}</Link>
+                    </h3>
+                    <p className={styles.cardInsight}>{entry.description}</p>
+                    <p className={styles.author}>
+                      {t('Created by {author}', { author: entry.author.name })}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className={styles.empty}>
             <p>{t('No artworks match your search.')}</p>
