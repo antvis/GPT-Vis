@@ -1,9 +1,9 @@
 :HL["/_next/static/css/344e5c1401f2c6c5.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
-:HL["/_next/static/css/bf03110ad620b5ae.css","style"]
+:HL["/_next/static/css/2166536b0855c99b.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"c","k":"syntax","s":[]},"h":131136,"c":"$Q4"}]]
 2:[["children",{"s":"docs","h":262176,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"b":"kmsqefNVZlejVKppN2Ugk","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"IBB6DinSOTzS61-P7sfHP","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
