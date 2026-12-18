@@ -1,0 +1,557 @@
+.book {
+  --deep: #0d303f;
+  --ink: #113848;
+  --orange: #ab461e;
+  --secondary: #455b61;
+  --rule: #c7c8b8;
+  --paper: #fcf8ed;
+  --pad: clamp(24px, 4.6cqi, 60px);
+  --serif: 'Songti SC', STZhongsong, 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  container-type: inline-size;
+  isolation: isolate;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75;
+  box-shadow: inset 0 0 0 1px #0d303f21;
+}
+.book :is(p, h2, h3, h4, dl, dd) {
+  margin: 0;
+}
+.book :is(button, input, summary) {
+  scroll-margin-block: 135px 24px;
+}
+.book button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.book :is(button, summary, input):focus-visible {
+  outline: 3px solid #bf531b;
+  outline-offset: -3px;
+}
+.cover {
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  padding: 36px var(--pad) 54px;
+  min-height: clamp(296px, 29cqi, 374px);
+}
+.landscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  aspect-ratio: 760/340;
+  height: 100%;
+  background: url('./horizon.svg') center / 100% 100% no-repeat;
+}
+.sun {
+  position: absolute;
+  top: 40%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  color: var(--deep);
+  font:
+    500 clamp(64px, 6.5cqi, 84px)/1 'Times New Roman',
+    serif;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.sun small {
+  font: 700 max(0.24em, 14px)/1 var(--serif);
+  letter-spacing: 0;
+  margin-left: 0.32em;
+}
+.copy {
+  position: relative;
+  width: 53%;
+}
+.edition {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  color: #ffda9e;
+  font:
+    500 13px/1.4 'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+.edition span + span {
+  white-space: nowrap;
+  font:
+    13px 'Times New Roman',
+    serif;
+}
+.edition span + span::before {
+  content: '';
+  display: inline-block;
+  width: 35px;
+  margin-right: 18px;
+  border-top: 1px solid #ffda9e99;
+  vertical-align: middle;
+}
+.copy h2 {
+  display: flex;
+  align-items: center;
+  font: 600 clamp(48px, 6.3cqi, 84px)/1.24 var(--serif);
+  letter-spacing: 0.09em;
+  margin: 0.16em 0 0.24em;
+}
+.copy h2 span {
+  writing-mode: vertical-rl;
+  padding: 0.28em 0.16em 0.22em;
+  font: 600 max(0.25em, 13px)/1.14 var(--serif);
+  background: #b64122;
+  color: #fff5dd;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  margin-left: 0.35em;
+}
+.lead {
+  font-size: clamp(19px, 2.05cqi, 27px);
+  font-weight: 500;
+}
+.lead strong {
+  font:
+    600 1.24em/1 'Times New Roman',
+    serif;
+  color: #ffbf79;
+}
+.finding {
+  color: #e1e7dc;
+  max-width: 33em;
+  font-size: clamp(14px, 1.36cqi, 17px);
+  text-wrap: balance;
+}
+.finding span {
+  display: inline-block;
+}
+.legend span {
+  margin-left: 10px;
+}
+.credit {
+  position: absolute;
+  left: var(--pad);
+  bottom: 14px;
+  color: #bed1cd;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.cities {
+  position: sticky;
+  top: var(--site-header-height, 65px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--rule);
+  background: #f2eddc;
+}
+.cities button {
+  min-height: 54px;
+  position: relative;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 5px 0;
+}
+.cities button + button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 30%;
+  top: 35%;
+  border-left: 1px solid var(--rule);
+}
+.book button:hover {
+  color: var(--orange);
+  background: #f4e2c786;
+}
+.cities button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--orange);
+  box-shadow: inset 0 -3px var(--orange);
+}
+.study {
+  padding: 36px var(--pad) 0;
+}
+.heading,
+.daily h4,
+.scrub,
+.lesson {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.study h3 {
+  font: 700 clamp(22px, 2.6cqi, 33px)/1.45 var(--serif);
+  text-wrap: balance;
+  letter-spacing: 0.015em;
+}
+.study .legend {
+  margin: 7px 0 14px;
+  font-size: 14px;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.switch,
+.dates {
+  display: flex;
+  flex-shrink: 0;
+  font-size: 14px;
+  border: 1px solid #9ba69f;
+  border-radius: 4px;
+}
+.switch button,
+.dates button {
+  min-height: 44px;
+  padding: 5px 14px;
+}
+.switch button[aria-pressed='true'],
+.dates button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--deep);
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(286px, 29cqi, 348px);
+  gap: clamp(20px, 3cqi, 40px);
+}
+.plot {
+  min-width: 0;
+}
+.daily,
+.note {
+  padding-left: clamp(20px, 2.8cqi, 36px);
+  border-left: 1px solid var(--rule);
+}
+.study h4 {
+  font: 700 clamp(19px, 1.9cqi, 24px)/1.4 var(--serif);
+}
+.daily h4 time {
+  font:
+    500 38px/1.2 'Times New Roman',
+    serif;
+  color: var(--orange);
+  letter-spacing: -0.03em;
+}
+.daily h4 span {
+  font-size: 19px;
+}
+.daily dl {
+  margin: 8px 0 4px;
+}
+.daily dl div {
+  display: grid;
+  grid-template-columns: 26% 30% 1fr;
+  align-items: baseline;
+  border-bottom: 1px dotted var(--rule);
+  padding: 4px 0;
+  color: var(--ink);
+}
+.daily dt::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #126279;
+}
+.daily dl div:nth-child(2) dt::before {
+  background: #bd4c1c;
+}
+.daily dl div:nth-child(3) dt::before {
+  border-radius: 0;
+  background: var(--rule);
+}
+.daily dl div:last-child dt::before {
+  background: transparent;
+  border: 1px solid;
+}
+.daily dd {
+  font-weight: 600;
+}
+.daily dd + dd {
+  text-align: right;
+  font-weight: 400;
+}
+.scrub {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.scrub input {
+  cursor: ew-resize;
+  min-width: 0;
+  width: 0;
+  flex: 1;
+  accent-color: var(--orange);
+  height: 42px;
+}
+.dates {
+  font-size: 13px;
+}
+.dates button {
+  padding: 4px;
+  flex: 1;
+}
+.lesson {
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-top: 22px;
+  padding: 20px 0;
+  border-block: 1px solid var(--rule);
+  gap: 4cqi;
+}
+.lesson h4 {
+  color: var(--orange);
+  min-width: 9em;
+  font-size: 19px;
+}
+.lesson p {
+  text-wrap: pretty;
+}
+.note p,
+.notes p {
+  text-wrap: pretty;
+}
+.note p {
+  margin-top: 10px;
+}
+.notes {
+  padding: 4px var(--pad) 24px;
+}
+.notes details + details {
+  border-top: 1px dashed var(--rule);
+}
+.notes summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 600;
+}
+.notes summary::marker {
+  color: var(--orange);
+}
+.notes p,
+.notes caption {
+  font-size: 14px;
+  color: var(--secondary);
+  padding: 0 0 14px;
+}
+.notes table {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+.notes :is(th, td) {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--rule);
+}
+.notes thead {
+  background: #f2eddc;
+}
+.notes small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+@container (max-width: 990px) {
+  .edition {
+    letter-spacing: 0.015em;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .edition span + span::before {
+    width: 16px;
+    margin-right: 10px;
+  }
+  .landscape {
+    right: -56px;
+  }
+  .copy {
+    width: 50%;
+  }
+  .finding {
+    max-width: 23em;
+  }
+}
+@container (max-width: 840px) {
+  .cover {
+    min-height: 260px;
+    padding-block: 24px 44px;
+  }
+  .landscape {
+    right: -85px;
+  }
+  .grid {
+    display: block;
+  }
+  .note,
+  .daily {
+    border: 0;
+    padding: 16px 0 0;
+  }
+  .daily {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0 32px;
+  }
+  .daily > div:first-child {
+    grid-row: span 2;
+  }
+  .study {
+    padding-top: 24px;
+  }
+  .legend {
+    font-size: 13px;
+  }
+}
+@container (max-width: 718px) {
+  .legend span {
+    display: block;
+    margin-left: 0;
+  }
+  .cities {
+    grid-template-columns: 1fr 1.28fr repeat(5, 1fr);
+  }
+  .cover {
+    display: block;
+    min-height: 0;
+    --height: max(224px, 46cqi);
+    padding: 24px 20px calc(var(--height) + 29px);
+  }
+  .copy {
+    width: 100%;
+  }
+  .copy h2 {
+    font-size: clamp(40px, 11.5cqi, 52px);
+  }
+  .landscape {
+    inset: auto min(0px, 50% - 200px) 28px auto;
+    height: var(--height);
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  .sun {
+    font-size: 52px;
+  }
+  .finding {
+    max-width: 28em;
+  }
+  .credit {
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: var(--paper);
+  }
+  .cities button {
+    min-height: 48px;
+    font-size: 13px;
+  }
+  .heading,
+  .lesson {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+  .lesson {
+    margin-top: 16px;
+    padding: 16px 0;
+  }
+  .daily {
+    display: block;
+  }
+  .study,
+  .notes {
+    padding-inline: 18px;
+  }
+  .study h3 {
+    line-height: 1.45;
+  }
+  .study .legend {
+    margin: 10px 0 5px;
+    font-size: 13px;
+  }
+  .notes table {
+    font-size: 13px;
+  }
+  .notes thead th {
+    font-size: 12px;
+  }
+  .notes small {
+    font-size: 11px;
+  }
+}
+@container (max-width: 370px) {
+  .edition {
+    justify-content: space-between;
+    letter-spacing: 0;
+    gap: 5px;
+  }
+  .edition span + span::before {
+    display: none;
+  }
+  .edition span + span {
+    font-family: Arial, sans-serif;
+  }
+  .finding {
+    font-size: 13px;
+  }
+  .study,
+  .notes,
+  .cover {
+    padding-inline: 13px;
+  }
+  .edition {
+    font-size: 12px;
+  }
+
+  .lead {
+    font-size: clamp(15px, 5.2cqi, 18px);
+  }
+  .edition span + span {
+    font-size: 12px;
+  }
+  .landscape {
+    right: calc(50% - 200px);
+  }
+  .cities button {
+    font-size: 12px;
+  }
+  .study h3 {
+    font-size: clamp(17px, 6.4cqi, 20px);
+  }
+  .notes table,
+  .notes thead th {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book button {
+    transition: none;
+  }
+}

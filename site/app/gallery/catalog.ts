@@ -163,6 +163,8 @@ import * as seeconf202699 from '../../content/gallery/cases/seeconf-2026-99';
 import seeconf202699Preview from '../../content/gallery/cases/seeconf-2026-99/preview.webp';
 import * as steamIndiePricing from '../../content/gallery/cases/steam-indie-pricing';
 import steamIndiePricingPreview from '../../content/gallery/cases/steam-indie-pricing/preview.webp';
+import * as winterDaylight from '../../content/gallery/cases/winter-daylight';
+import winterDaylightPreview from '../../content/gallery/cases/winter-daylight/preview.webp';
 import seeConfCollection from '../../content/gallery/collections/seeconf-2026.json';
 import type {
   GalleryCollection,
@@ -179,6 +181,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
