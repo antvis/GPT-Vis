@@ -23,7 +23,7 @@ function WallArtwork({ entry }: { entry: GalleryEntry }) {
       className={styles.wallArtwork}
       style={{ width: `calc(var(--wall-paper-height) * ${ratio})` }}
     >
-      <WorkThumbnail entry={entry} eager />
+      <WorkThumbnail entry={entry} />
     </div>
   );
 }

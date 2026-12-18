@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Dashboard';
+export { CampusJobs as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: '校招岗位技能需求画像：公开招聘接口快照里的高频能力',
