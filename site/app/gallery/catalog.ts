@@ -5,6 +5,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as energyTransitionPaths from '../../content/gallery/cases/energy-transition-paths';
+import energyTransitionPathsPreview from '../../content/gallery/cases/energy-transition-paths/preview.webp';
 import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
@@ -192,6 +194,7 @@ const cases = {
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
+  'energy-transition-paths': [energyTransitionPaths, energyTransitionPathsPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
   'seeconf-2026-29': [seeconf202629, seeconf202629Preview],
   'seeconf-2026-30': [seeconf202630, seeconf202630Preview],
