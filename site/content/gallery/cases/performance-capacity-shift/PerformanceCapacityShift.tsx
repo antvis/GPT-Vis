@@ -46,8 +46,9 @@ export function PerformanceCapacityShift() {
               <span>吞吐几乎没变？</span>
             </h2>
             <p className={styles.dek}>
-              在经 Rocky9 Nginx 的这组测试中，RPS 只增加 {proxyThroughputChange}%，P95 却从 13 ms
-              升到 114 ms。直连双后端的变化不同，值得把两条链路放在一起看。
+              Cue 是一个 Java 演出票务与社区平台。本页用同一份 JMeter
+              混合读计划测试它的两个后端实例：经 Rocky9 Nginx 的链路 RPS 只增加{' '}
+              {proxyThroughputChange}%，P95 却从 13 ms 升到 114 ms；直连链路的变化不同。
             </p>
           </div>
 
