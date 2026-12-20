@@ -1,0 +1,407 @@
+.frame {
+  --mint: #63e6c2;
+  --line: #29354a;
+  --dim: #a6b6ce;
+  --panel: #121a27;
+  background: #0b1019;
+  color: #eff5ff;
+  padding: clamp(14px, 3vw, 38px);
+  border-radius: 20px;
+  font:
+    14px/1.6 system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.frame * {
+  box-sizing: border-box;
+}
+.frame h2,
+.frame h3,
+.frame p,
+.frame ol {
+  margin: 0;
+}
+.frame small,
+.frame p {
+  color: var(--dim);
+  font-size: 13px;
+}
+.frame button,
+.frame summary,
+.frame input {
+  cursor: pointer;
+}
+.frame button {
+  transition: background 0.15s;
+  color: inherit;
+}
+.frame :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 4px 0 22px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 2px;
+  font:
+    bold 12px Consolas,
+    monospace;
+  color: var(--mint);
+}
+.brand span {
+  color: #536a88;
+}
+.hero h2 {
+  font-size: clamp(24px, 4cqw, 40px);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 16px 0 8px;
+}
+.hero p {
+  max-width: 68%;
+}
+.wave {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  right: 0;
+  top: 2%;
+  height: 82%;
+  width: 29%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+.wave i {
+  width: 1.1%;
+  background: linear-gradient(#9b8cff, #6ce6ce);
+  border-radius: 3px;
+}
+.tabs,
+.legend,
+.head,
+.player {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tabs button,
+.head button,
+.player button {
+  font-size: 13px;
+  border-radius: 7px;
+  background: #1c283a;
+  color: #c7d5e9;
+  padding: 6px 13px;
+  border: 1px solid transparent;
+}
+.frame button:hover {
+  background: #283950;
+}
+.tabs button[aria-pressed='true'],
+.player button {
+  background: var(--mint);
+  color: #08231d;
+  font-weight: 650;
+}
+.player button:hover {
+  background: #abffe9;
+}
+.stats,
+.grid,
+.charts {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.stats {
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 20px 0;
+  gap: 0;
+}
+.stats div {
+  padding: 0 clamp(12px, 2.2cqw, 26px);
+  border-left: 1px solid var(--line);
+}
+.stats div:first-child {
+  border: none;
+}
+.stats strong {
+  display: block;
+  font:
+    600 clamp(22px, 3cqw, 34px)/1.45 Consolas,
+    monospace;
+  letter-spacing: -1px;
+}
+.stats div:first-child strong,
+.head h3 span,
+.head button {
+  color: var(--mint);
+}
+.grid {
+  grid-template-columns: 1.38fr 1fr;
+}
+.charts {
+  grid-template-columns: 1fr 1fr;
+}
+.box,
+.detail,
+.notes {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 2cqw, 24px);
+}
+.head {
+  justify-content: space-between;
+  min-height: 34px;
+  margin-bottom: 12px;
+}
+.head h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.head button {
+  padding: 4px 9px;
+}
+.legend {
+  gap: 6px 16px;
+  color: #bbc9de;
+  font-size: 12px;
+}
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.ruler,
+.row {
+  font:
+    12px/1.5 Consolas,
+    'Microsoft YaHei',
+    monospace;
+}
+.ruler {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 58px 4px 102px;
+  color: var(--dim);
+}
+.row {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 98px 1fr 52px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.row span:last-child {
+  text-align: right;
+}
+.row[aria-pressed='true'] {
+  border-color: #428879;
+  background: #193636;
+  color: var(--mint);
+}
+.track {
+  height: 20px;
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    #334257 0px,
+    #334257 1px,
+    transparent 1px,
+    transparent 25%
+  );
+  border-right: 1px solid #334257;
+}
+.track i,
+.track b {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+}
+.track i {
+  height: 60%;
+  top: 20%;
+  left: 0;
+  background: #364969;
+}
+.row[aria-pressed='true'] .track i {
+  background: #276657;
+}
+.track b {
+  width: 6px;
+  height: 7px;
+  transform: translateX(-50%);
+}
+.box p,
+.notes p {
+  margin-top: 14px;
+  line-height: 1.75;
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #162237, #101823);
+}
+.player {
+  margin: 8px 0 20px;
+  flex-wrap: nowrap;
+}
+.player input {
+  flex: 1;
+  min-width: 30px;
+  accent-color: var(--mint);
+}
+.player output {
+  font:
+    13px Consolas,
+    monospace;
+  width: 61px;
+  text-align: right;
+}
+.log {
+  padding: 0;
+  list-style: none;
+}
+.log li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  padding: 12px 0 12px 20px;
+  font-size: 14px;
+}
+.log li:before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #425471;
+}
+.log li:first-child:before {
+  top: 50%;
+}
+.log li:last-child:before {
+  bottom: 50%;
+}
+.log li:after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: #b7d0e6;
+  position: absolute;
+  left: 0;
+}
+.log time {
+  color: var(--dim);
+  font:
+    13px Consolas,
+    monospace;
+  width: 60px;
+}
+.log small {
+  margin-left: auto;
+}
+.result {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: auto;
+  font-size: 13px;
+  color: #c0cfe6;
+}
+.notes {
+  margin-top: 14px;
+}
+.notes summary {
+  color: var(--mint);
+}
+.table {
+  overflow-x: auto;
+}
+.table table {
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: right;
+  margin: 12px 0;
+}
+.table th,
+.table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: right;
+}
+.table :is(th, td):first-child {
+  text-align: left;
+}
+@container (max-width:800px) {
+  .grid,
+  .charts {
+    grid-template-columns: 100%;
+  }
+  .wave {
+    display: none;
+  }
+  .hero p {
+    max-width: 100%;
+  }
+}
+@container (max-width:580px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 18px;
+  }
+  .stats div:nth-child(3) {
+    border: none;
+  }
+  .tabs button {
+    padding: 5px 9px;
+  }
+  .row {
+    grid-template-columns: 82px 1fr 44px;
+    padding: 4px 2px;
+    font-size: 11px;
+  }
+  .ruler {
+    margin-inline: 82px 40px;
+  }
+  .player {
+    gap: 4px;
+  }
+  .player button {
+    padding: 5px 8px;
+  }
+  .frame small {
+    font-size: 12px;
+  }
+  .box,
+  .detail {
+    padding: 10px;
+  }
+  .legend {
+    gap: 6px;
+  }
+}

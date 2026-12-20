@@ -5,6 +5,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as insideCodex from '../../content/gallery/cases/inside-codex';
+import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
 import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
@@ -185,6 +187,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'inside-codex': [insideCodex, insideCodexPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
