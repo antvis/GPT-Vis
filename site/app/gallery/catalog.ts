@@ -11,6 +11,8 @@ import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving
 import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
 import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
 import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
+import * as pythonAiSdkPulse from '../../content/gallery/cases/python-ai-sdk-pulse';
+import pythonAiSdkPulsePreview from '../../content/gallery/cases/python-ai-sdk-pulse/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -185,6 +187,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
