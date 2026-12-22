@@ -1,6 +1,7 @@
 import type { Annotation, NumericBounds } from '../../types/annotation';
 import type { ChartType } from '../../types/theme';
 import type { Point } from '../layout';
+import { createRangeHighlight } from '../range-highlight';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { axisPosition, axisRange, formatNumber, selectRows } from '../utils';
@@ -201,6 +202,7 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
   const { mapping, defaults } = context;
   const annotations = input.flatMap((annotation) => {
     if (!hasBand(annotation)) return [annotation];
+    if (annotation.highlight) throw new Error('Invalid annotation: highlight needs a fixed range.');
     const rows = selectRows(mapping.data, annotation.data);
     return createBandReference(context, rows, annotation).reference;
   });
@@ -213,6 +215,16 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
       const band = bands.get(annotation);
       const x = annotation.data[mapping.x];
       const y = annotation.data[mapping.y];
+      const fill =
+        annotation.style?.fill ??
+        annotation.style?.stroke ??
+        (annotation.highlight ? defaults.highlight.color : defaults.stroke);
+      // The same resolved bounds drive both the native background and its highlight.
+      let region: [Point, Point] | undefined;
+      if (annotation.highlight) {
+        context.rangeHighlight ??= createRangeHighlight(context);
+        context.rangeHighlight.add(() => region, fill);
+      }
       let samples: { x: number; lower: number; upper: number; segment: number }[] = [];
       return context.createMark(annotation, {
         nativeType: band ? 'area' : x && y ? 'range' : x !== undefined ? 'rangeX' : 'rangeY',
@@ -242,7 +254,7 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
           stroke: annotation.style?.stroke ?? 'none',
           lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.range,
           lineDash: annotation.style?.lineDash,
-          fill: annotation.style?.fill ?? annotation.style?.stroke ?? defaults.stroke,
+          fill,
           fillOpacity: annotation.style?.fillOpacity ?? defaults.fillOpacity,
         },
         geometry: (native) => (index, scale, value, coordinate) => {
@@ -281,9 +293,14 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
           };
           const xBounds = bounds(x, 'x');
           const yBounds = bounds(y, 'y');
+          region = undefined;
           if (!xBounds || !yBounds) return [[], []];
           const [x0, x1] = xBounds;
           const [y0, y1] = yBounds;
+          region = [
+            [x0, y0],
+            [x1, y1],
+          ];
           return native([0], scale, { ...value, x: [x0], x1: [x1], y: [y0], y1: [y1] }, coordinate);
         },
       });

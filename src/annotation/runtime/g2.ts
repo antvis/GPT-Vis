@@ -14,6 +14,7 @@ import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
 import { drawLabelColors } from '../label';
 import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
+import type { createRangeHighlight } from '../range-highlight';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
 import { applySourceDomains, extendSourceScales, type AxisExtent, type Domains } from '../scale';
@@ -94,6 +95,7 @@ export interface G2AnnotationContext<T extends object> {
     annotation: MarkAnnotation<T>,
   ): Record<string, unknown> & { wordWrapWidth(): number };
   getScene(): Scene;
+  rangeHighlight?: ReturnType<typeof createRangeHighlight>;
   getSourceData(element: MarkElement): T[];
   isVisible(data: AnnotationData<T>): boolean;
   getCoordinate(): View['coordinate'];
@@ -611,7 +613,9 @@ export function bindAnnotations<T extends object>(
   const updateAnnotations = (): LabelTransform => (labels, view) => {
     if (disposed) return labels;
     coordinate = view.coordinate;
+    context.rangeHighlight?.reset();
     result.update?.();
+    context.rangeHighlight?.update();
     pointEffects?.update();
     return layoutLabels(labels, view);
   };
@@ -685,6 +689,7 @@ export function bindAnnotations<T extends object>(
     disposed = true;
     chart.off('beforedestroy', cleanup);
     if (layouts.length) chart.off('beforechangesize', resize);
+    context.rangeHighlight?.reset();
     result.cleanup?.();
     pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);
@@ -816,8 +821,10 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
     for (const { element, point } of points) {
       const { anchor, size, baseColor: haloColor, pulse: animated, halo } = point;
       const { fill, stroke } = resolvePointColors(context, element, point, native, series);
-      element.setAttribute('fill', fill);
-      element.setAttribute('stroke', stroke);
+      const ink = !point.reuseNative && context.rangeHighlight?.colorAt(anchor);
+      const outline = point.colorChannel === 'stroke' || point.fill !== undefined;
+      element.setAttribute('fill', ink && !outline ? ink : fill);
+      element.setAttribute('stroke', ink && outline && point.inheritStroke ? ink : stroke);
       if (!halo) continue;
       const plot = line ? element.parentNode?.parentNode : undefined;
       if (plot && haloLayer?.parentNode !== plot) {

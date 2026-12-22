@@ -376,6 +376,33 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     15000,
   );
 
+  it('aligns range paint with its background on a transposed value axis', async () => {
+    const page = await context!.newPage();
+    try {
+      const fixture = visualCases.find(({ id }) => id === 'annotation-range-bar-partial-values')!;
+      const image = await renderCase(context, fixture);
+      const bounds = await page.evaluate(async (png) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+        const background: number[] = [],
+          bar: number[] = [];
+        for (let i = 0; i < pixels.length; i += 4) {
+          const x = (i / 4) % image.width;
+          if (pixels[i] - pixels[i + 1] > 100) bar.push(x);
+          else if (pixels[i] > 240 && pixels[i] - pixels[i + 1] > 10) background.push(x);
+        }
+        return [background, bar].map((xs) => [Math.min(...xs), Math.max(...xs)]);
+      }, image.toString('base64'));
+      for (const i of [0, 1]) assert.ok(Math.abs(bounds[0][i] - bounds[1][i]) <= 1);
+    } finally {
+      await page.close();
+    }
+  });
+
   it('shows a bullet row beyond the measure and keeps its tooltip open after a tap', async () => {
     const touch = await browser!.newContext({
       ...browserOptions,

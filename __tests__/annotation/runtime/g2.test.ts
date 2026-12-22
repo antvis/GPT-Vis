@@ -118,6 +118,7 @@ function setup(
   };
   return {
     chart,
+    scene,
     draw,
     marks,
     library,
@@ -150,6 +151,77 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
+  it.each(['line', 'area', 'scatter'] as const)(
+    'recolors only points in fixed %s regions, including endpoints',
+    (chartType) => {
+      const data = [{ x: 2, y: 4 }];
+      const { chart, scene, coordinate, draw, resize } = setup(data);
+      const attrs: Record<string, string> = { fill: 'blue' };
+      let x = 20;
+      const point = {
+        markType: 'point',
+        getAttribute: (k: string) => attrs[k],
+        setAttribute: (k: string, v: string) => {
+          attrs[k] = v;
+        },
+        getLocalBounds: () => ({ min: [x - 1, 59], max: [x + 1, 61] }),
+      };
+      Object.assign(scene, { querySelectorAll: () => [point] });
+      const cleanup = bindAnnotations({
+        renderer: 'g2',
+        chart,
+        chartType,
+        themeObject: theme,
+        mapping: { data, x: 'x', y: 'y' },
+        annotations: [
+          {
+            type: 'range',
+            data: { x: [2, 7] },
+            highlight: true,
+            style: { fill: 'red', fillOpacity: 0 },
+          },
+          {
+            type: 'range',
+            data: { x: [3, 2], y: [3, 4] },
+            highlight: true,
+            style: { fill: 'green' },
+          },
+          { type: 'range', data: { x: [0, 10] }, style: { fill: 'yellow' } },
+        ],
+      });
+      const update = (chart.options() as Options).labelTransform[0].type();
+      for (const [width, position, color] of [
+        [100, 20, 'green'],
+        [100, 40, 'red'],
+        [200, 10, 'blue'],
+        [200, 40, 'green'],
+      ] as const) {
+        x = position;
+        resize(width);
+        draw();
+        update([], { coordinate, canvas: { document: scene } });
+        expect(attrs.fill).toBe(color);
+      }
+      cleanup?.();
+      expect(attrs.fill).toBe('blue');
+    },
+  );
+
+  it('rejects highlighting dynamic bands from untyped input', () => {
+    const data = [{ x: 2, y: 4 }];
+    const { chart } = setup(data);
+    expect(() =>
+      bindAnnotations({
+        renderer: 'g2',
+        chart,
+        chartType: 'line',
+        themeObject: theme,
+        mapping: { data, x: 'x', y: 'y' },
+        annotations: [{ type: 'range', range: [[2, 1, 5]], highlight: true } as never],
+      }),
+    ).toThrow('highlight needs a fixed range');
+  });
+
   it('reports range bounds before applying the shared domain to source marks', () => {
     const data = [
       { x: 1, y: 20 },
