@@ -1107,6 +1107,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/bfcl-tool-calling-gap</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/pr-review-clock</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
@@ -1533,6 +1538,11 @@
 </url>
 <url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/campus-job-skill-demand</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/performance-capacity-shift</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
 </url>
