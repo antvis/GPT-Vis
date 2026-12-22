@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
+import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
 import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
@@ -187,6 +189,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
