@@ -3,8 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bindAnnotations } from '../../../src/annotation';
 import type { Point } from '../../../src/annotation/layout';
 import type { RendererAnnotation } from '../../../src/annotation/registry';
+import type { AnnotationLayout } from '../../../src/annotation/runtime/g2';
 import { getThemeObject } from '../../../src/theme/g2';
 import type { Annotation } from '../../../src/types/annotation';
+import { MockChart } from '../../helpers/renderers';
 
 type Row = { x: string | number; y: number; group?: string };
 type Options = NonNullable<Parameters<MarkComponent>[0]>;
@@ -148,6 +150,98 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
+  it('reports range bounds before applying the shared domain to source marks', () => {
+    const data = [
+      { x: 1, y: 20 },
+      { x: 2, y: 40 },
+    ];
+    const { chart } = setup(data);
+    const layout: AnnotationLayout = {};
+    chart.options({ type: 'line', data, encode: { x: 'x', y: 'y' } });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      layout,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'rangeInside', range: [0, 100] }],
+    });
+    expect(layout.extents).toEqual([{ axis: 'y', bounds: [0, 100] }]);
+    expect(chart.options().type).toBe('line');
+    layout.apply?.({ y: [-10, 120] });
+    expect((chart.options() as Options).children[0].scale.y.domain).toEqual([-10, 120]);
+    cleanup();
+  });
+
+  it('preserves contribution space while side columns collapse and expand', () => {
+    const data = [
+      { x: 'A', y: 3 },
+      { x: 'B', y: 5 },
+    ];
+    const container = { clientWidth: 640, clientHeight: 400 };
+    const chart = Object.assign(new MockChart(), {
+      getContainer: () => container,
+      getContext: () => ({ library: stdlib() }),
+    });
+    chart.options({
+      type: 'interval',
+      data,
+      theme: theme.theme,
+      encode: { x: 'x', y: 'y' },
+      tooltip: { items: [] },
+    });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'column',
+      chart: chart as unknown as Chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data, interval: true },
+      annotations: [
+        { type: 'sideColumns', columns: ['x', 'y', 'a', 'b'].map((field) => ({ field })) },
+        { type: 'contribution', data: [{ x: 'A' }, { x: 'B' }], label: 'Total' },
+      ],
+    });
+    expect(chart.options()).toMatchObject({ insetTop: 72 });
+    container.clientWidth = 300;
+    chart.emit('beforechangesize');
+    expect(chart.options()).toMatchObject({ insetTop: 54 });
+    container.clientWidth = 640;
+    chart.emit('beforechangesize');
+    expect(chart.options()).toMatchObject({ insetTop: 72 });
+    cleanup();
+    chart.emit('beforechangesize');
+    expect(chart.options()).not.toHaveProperty('insetTop');
+  });
+
+  it('appends details only to the requested hover layer and preserves all base items', () => {
+    const data = [{ x: 'A', y: 2 }];
+    const { chart } = setup(data);
+    chart.getContainer = () => ({ clientWidth: 640, clientHeight: 400 }) as HTMLElement;
+    chart.options({
+      type: 'view',
+      theme: theme.theme,
+      data,
+      children: [
+        { type: 'interval', key: 'actual', tooltip: { items: ['y'] } },
+        { type: 'interval', key: 'hover', tooltip: { items: ['x', 'y'] } },
+      ],
+    });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bullet',
+      chart,
+      tooltipMarkKey: 'hover',
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'sideColumns', columns: [{ field: 'y' }] }],
+    });
+    const [actual, hover] = (chart.options() as Options).children;
+    expect(actual.tooltip.items).toEqual(['y']);
+    expect(hover.tooltip.items).toEqual(['x', 'y', expect.any(Function)]);
+    expect(hover.tooltip.items[2](data[0])).toEqual({ name: 'y', value: '2' });
+  });
+
   it('clears only the Pareto marker and its guide when its native line is filtered', () => {
     const data = [
       { x: 'A', y: 0.4 },

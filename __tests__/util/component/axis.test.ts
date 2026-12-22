@@ -20,6 +20,21 @@ vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
 describe('Cartesian axis label policy', () => {
+  it('puts the grid on the numeric axis for categorical scatter only', () => {
+    const { axis } = getAxis({ chart: { type: 'scatter', categories: ['001', '002'] } });
+    expect(axis.x.grid).toBe(true);
+    expect(axis.y).toMatchObject({ grid: false, labelWordWrap: true });
+    expect(getAxis({ chart: { type: 'scatter' } }).axis.y.labelWordWrap).toBeUndefined();
+  });
+
+  it('includes zero and only adds a reference mark for signed bullet domains', () => {
+    const options = (values: number[]) =>
+      getAxis({ chart: { type: 'bullet', transposed: true, values } });
+    expect(options([0]).valueScale).toMatchObject({ domainMin: 0, domainMax: 1 });
+    expect(options([-8]).valueScale).toMatchObject({ domainMin: -8, domainMax: 0 });
+    expect(options([8]).referenceMarks).toHaveLength(0);
+    expect(options([-8, 4]).referenceMarks).toHaveLength(1);
+  });
   it.each([
     [0, 15],
     [-15, 0],

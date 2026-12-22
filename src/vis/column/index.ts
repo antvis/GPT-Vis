@@ -7,6 +7,7 @@ import type {
   ThemeStyle,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -16,6 +17,13 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
+import {
+  panelAxis,
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 
 /**
  * ColumnDataItem is the type for each data item in the column chart.
@@ -31,7 +39,7 @@ export type ColumnDataItem = {
  */
 export interface ColumnConfig {
   type?: 'column';
-  data: ColumnDataItem[];
+  data: WithFields<ColumnDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;
@@ -79,7 +87,10 @@ export interface ColumnInstance {
  * column.destroy();
  * ```
  */
-export const Column = (options: VisualizationOptions): ColumnInstance => {
+export const Column = (options: VisualizationOptions): ColumnInstance => createColumn(options);
+
+export function createColumn(options: VisualizationOptions, panel?: PanelContext) {
+  const sharedScale = panel?.y;
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -109,7 +120,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
-      xValues: data.map(({ category }) => category),
+      ...panelAxis(panel, data, 'category'),
       axisXTitle,
       axisYTitle,
       container,
@@ -162,14 +173,21 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     const cartesianAxis = getAxis(
       {
         ...cartesianAxisOptions,
-        chart: { type: 'column', data, stacked: layout.stacked, labels: label !== false },
+        chart: {
+          type: 'column',
+          data,
+          stacked: layout.stacked,
+          labels: label !== false,
+          sharedScale,
+        },
       },
       rendererTheme,
     );
     const scaleConfig = {
       y: cartesianAxis.valueScale,
-      ...(layout.grouped && label !== false ? { x: { paddingInner: 0.44 } } : {}),
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+      ...(panel?.x ? { x: panel.x } : {}),
+      ...(layout.grouped && label !== false ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+      ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
     };
 
     const interval = {
@@ -205,9 +223,10 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
       title: title ? { title, subtitle } : '',
+      ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
@@ -219,6 +238,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'column',
+      layout: panel?.layout,
       chart,
       locale,
       annotations: config.annotations,
@@ -231,7 +251,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**
@@ -249,5 +269,6 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

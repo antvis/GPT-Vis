@@ -5,12 +5,16 @@ import type {
   AnnotationStyle,
   AreaConfig,
   BarConfig,
+  Bullet,
+  BulletConfig,
   ColumnConfig,
   GPTVisConfig,
   LineConfig,
   NetworkGraphConfig,
   PieConfig,
+  Scatter,
   ScatterConfig,
+  ScatterDataItem,
   Summary,
   SummaryConfig,
   TableConfig,
@@ -521,4 +525,51 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
     annotations: [{ type: 'centroid', weight: 'populaton' }],
   };
   void [scatter, weighted, unified, missingCoordinate, missingWeight, invalidSelector, invalid];
+});
+
+it('shares category comparisons between standalone and unified charts', () => {
+  type BulletInput = Parameters<ReturnType<typeof Bullet>['render']>[0];
+  expectTypeOf<BulletInput>().toEqualTypeOf<BulletConfig>();
+  expectTypeOf<BulletConfig>().toMatchTypeOf<GPTVisConfig>();
+  function forward<T extends ScatterDataItem>(
+    chart: ReturnType<typeof Scatter>,
+    config: ScatterConfig<T>,
+  ) {
+    chart.render(config);
+  }
+  const category: GPTVisConfig = {
+    type: 'scatter',
+    data: [{ x: 0.28, y: 'Chengdu', label: 'Before', change: '+8 pp' }],
+    label: true,
+    annotations: [{ type: 'dumbbell' }, { type: 'sideColumns', columns: [{ field: 'change' }] }],
+  };
+  const invalid: ScatterConfig<ScatterDataItem<string>> = {
+    data: [],
+    // @ts-expect-error Labels come from the row, not a field selector.
+    label: { field: 'note' },
+    // @ts-expect-error Side columns have a single configuration key.
+    annotations: [{ type: 'sideColumns', fields: [{ field: 'change' }] }],
+  };
+  void [forward, category, invalid];
+});
+
+it('allows numeric annotations to infer X on categorical scatter', () => {
+  const category: ScatterConfig<ScatterDataItem<string>> = {
+    data: [{ x: 1, y: 'A' }],
+    annotations: [
+      { type: 'mean' },
+      { type: 'target', target: 3 },
+      // @ts-expect-error Y cannot be used for a numeric statistic in categorical scatter.
+      { type: 'mean', axis: 'y' },
+      {
+        type: 'target',
+        // @ts-expect-error A target path requires numeric Y values.
+        data: [
+          { x: 1, y: 'A' },
+          { x: 2, y: 'B' },
+        ],
+      },
+    ],
+  };
+  void category;
 });
