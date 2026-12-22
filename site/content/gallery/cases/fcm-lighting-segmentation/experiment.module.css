@@ -1,0 +1,260 @@
+.lab {
+  --ink: #163e40;
+  --line: #dce4e3;
+  --accent: #007568;
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(14px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: #253436;
+  background: #fcfdfc;
+  font:
+    15px/1.65 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+}
+.lab h2,
+.lab p,
+.lab figure {
+  margin: 0;
+}
+.lab h2 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.lab p,
+.lab footer {
+  color: #516164;
+  font-size: 14px;
+}
+.lab button,
+.lab select {
+  background: white;
+  border: 1px solid #bfcfcd;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.lab button:hover,
+.lab button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.lab button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lab :focus-visible {
+  outline: 3px solid #178379;
+  outline-offset: 3px;
+}
+.controls,
+.controls div,
+.controls label,
+.note,
+.lab summary,
+.lab figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls {
+  justify-content: space-between;
+  gap: 14px;
+}
+.controls label {
+  flex: 1;
+  min-width: 245px;
+  font-weight: 600;
+}
+.controls input {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.controls strong {
+  min-width: 4ch;
+  color: var(--accent);
+  font: 700 22px monospace;
+}
+.frames,
+.analysis,
+.fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.frames {
+  margin: 18px 0;
+}
+.lab figcaption {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.lab figcaption b {
+  color: var(--accent);
+  font: 600 13px monospace;
+}
+.frames canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
+.note {
+  background: #e5f4ef;
+  color: var(--ink);
+  padding: 12px 18px;
+  gap: 6px 20px;
+  border-radius: 8px;
+}
+.note strong {
+  font: 700 24px monospace;
+}
+.analysis {
+  grid-template-columns: minmax(0, 1.85fr) minmax(292px, 1fr);
+  gap: 24px;
+  margin: 24px 0;
+}
+.analysis section {
+  min-width: 0;
+}
+.analysis section + section {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.lab small {
+  font-size: 13px;
+  color: #647375;
+  font-weight: 400;
+}
+.lab table {
+  width: 100%;
+  margin: 8px 0 12px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.lab td,
+.lab th {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 7px 0;
+  font-weight: 500;
+}
+.lab td {
+  font-family: monospace;
+}
+.lab td:last-child {
+  text-align: right;
+  font-size: 16px;
+  font-weight: bold;
+}
+.FP {
+  color: #af4500;
+}
+.FN {
+  color: #075fb4;
+}
+.FP th::before,
+.FN th::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #ff842b;
+  margin-right: 6px;
+}
+.FN th::before {
+  background: #2b91ff;
+}
+.explain,
+.lab details,
+.lab footer {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.lab summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--ink);
+}
+.lab summary::before {
+  content: '＋';
+}
+.lab details[open] summary::before {
+  content: '−';
+}
+.lab summary span {
+  margin-left: auto;
+  font-size: 14px;
+}
+.fields {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 14px 0;
+}
+.fields select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.lab details p {
+  margin-bottom: 10px;
+}
+.lab footer {
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .analysis {
+    grid-template-columns: 100%;
+  }
+  .analysis section + section {
+    border: 0;
+    padding: 0;
+  }
+  .frames {
+    gap: 9px;
+  }
+  .lab figcaption {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .frames {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .controls label,
+  .controls div {
+    width: 100%;
+  }
+  .controls div {
+    gap: 5px;
+  }
+  .controls button {
+    flex: 1;
+    padding: 7px 4px;
+  }
+  .fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lab figcaption {
+    font-size: 14px;
+  }
+  .note {
+    padding: 12px;
+  }
+  .lab summary span {
+    font-size: 12px;
+  }
+}
