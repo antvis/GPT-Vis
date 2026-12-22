@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 // Keep the catalog's client references small without disabling detail-page SSR.
 export const CampusJobs = dynamic(() => import('./cases/campus-job-skill-demand/Dashboard'));
+export const CrudeOilDashboard = dynamic(() => import('./cases/china-crude-oil-dashboard/Dashboard'));
 export const Retail = dynamic(() => import('./cases/demo-retail-dashboard/Dashboard'));
 export const LibraryUsage = dynamic(() => import('./cases/library-usage/Dashboard'));
 export const ServingEngines = dynamic(() => import('./cases/llm-serving-engines-pulse/Dashboard'));
