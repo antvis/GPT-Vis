@@ -1,5 +1,5 @@
 import { measureTextWidth } from '@antv/component';
-import type { AxisComponent, Chart, Theme } from '@antv/g2';
+import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
 import { formatCompactNumber } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
@@ -31,7 +31,9 @@ export type SharedNumericScale = {
 };
 type AxisChart =
   | IntervalAxisChart
-  | { type: 'line' | 'area' | 'boxplot' | 'violin' | 'dual-axes' | 'scatter' | 'histogram' };
+  | { type: 'line' | 'area' | 'boxplot' | 'violin' | 'dual-axes' | 'histogram' }
+  | { type: 'bullet'; transposed: boolean; values: readonly number[] }
+  | { type: 'scatter'; categories?: string[] };
 type CategoryRules = {
   transposed?: boolean;
   preferHorizontal?: boolean;
@@ -39,7 +41,11 @@ type CategoryRules = {
 };
 type AxisRules = CategoryRules & {
   xType?: 'number' | 'category';
-  value?: ReturnType<typeof getIntervalValueAxis>;
+  value?: {
+    axis: AxisComponent;
+    scale: Pick<LinearScale, 'nice' | 'tickCount' | 'domainMin' | 'domainMax'>;
+    zeroLine: boolean;
+  };
 };
 
 const DEFAULT_MARGIN_RIGHT = 16;
@@ -81,15 +87,22 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
             : 'center',
   };
   const category = numericX ? undefined : createCategoryAxis({ ...options, ...rules }, theme);
+  const yCategories = options.chart?.type === 'scatter' && options.chart.categories;
+  const categoryY =
+    yCategories &&
+    createCategoryAxis({ ...options, xValues: yCategories, transposed: true }, theme, 'y');
   const gridFilter = theme.axisY?.gridFilter ?? theme.axis?.gridFilter;
   const axis: Record<'x' | 'y', AxisComponent> = {
     x: {
       title: axisXTitle || false,
       ...(category?.labels ?? { ...numericLabels, ...horizontalNumericLabels }),
+      ...(categoryY ? { grid: theme.axisY?.grid ?? true } : {}),
+      ...(options.chart?.type === 'bullet' ? { tick: false, line: false } : {}),
     },
     y: {
       title: axisYTitle || false,
       ...numericLabels,
+      ...(categoryY ? { ...categoryY.labels, grid: false } : {}),
       ...(rules.transposed ? horizontalNumericLabels : {}),
       ...value?.axis,
       ...(value?.zeroLine
@@ -115,6 +128,23 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
 
 function getAxisRules(chart?: AxisChart): AxisRules {
   switch (chart?.type) {
+    case 'bullet': {
+      let min = 0;
+      let max = 0;
+      for (const value of chart.values) {
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+      }
+      return {
+        xType: 'category',
+        transposed: chart.transposed,
+        value: {
+          axis: { grid: false, labelFormatter: formatCompactNumber },
+          scale: { nice: true, tickCount: 5, domainMin: min, domainMax: min === max ? 1 : max },
+          zeroLine: min < 0 && max > 0,
+        },
+      };
+    }
     case 'bar':
     case 'column':
     case 'waterfall':
@@ -203,14 +233,18 @@ function getZeroLine(theme: Theme) {
 }
 
 /** Supply one policy to both G2's size measurement and component's final rendering. */
-function createCategoryAxis(options: CartesianAxisOptions & CategoryRules, theme: Theme) {
+function createCategoryAxis(
+  options: CartesianAxisOptions & CategoryRules,
+  theme: Theme,
+  channel: 'x' | 'y' = 'x',
+) {
   const { xValues = [], transposed, preferHorizontal } = options;
   const labels = [...new Set(xValues.map((value) => String(value ?? '')))];
   const font = {
     fontSize: 12,
     fontFamily: CHART_FONT_FAMILY,
     ...theme.axis,
-    ...theme.axisX,
+    ...(channel === 'x' ? theme.axisX : theme.axisY),
   };
   const labelFont = {
     fontSize: font.labelFontSize ?? font.fontSize,
@@ -219,17 +253,7 @@ function createCategoryAxis(options: CartesianAxisOptions & CategoryRules, theme
     fontStyle: font.labelFontStyle,
   };
   // Recompute during G2 measurement/render so autoFit uses the current container.
-  const getSize = () => {
-    const element =
-      typeof options.container === 'string'
-        ? typeof document === 'undefined'
-          ? null
-          : document.getElementById(options.container) || document.querySelector(options.container)
-        : options.container;
-    const width = element?.clientWidth || options.chartWidth || 640;
-    const height = element?.clientHeight || options.chartHeight || 400;
-    return { width, height };
-  };
+  const getSize = () => getCartesianSize(options);
   // Text and typography are fixed for this render; only container size changes.
   let fullWidth: number | undefined;
   const categoryLayout = (): CategoryLayout => {
@@ -297,6 +321,19 @@ function createCategoryAxis(options: CartesianAxisOptions & CategoryRules, theme
       );
     },
     layout: () => ({ marginRight: categoryLayout().marginRight }),
+  };
+}
+
+export function getCartesianSize({ container, chartWidth, chartHeight }: CartesianAxisOptions) {
+  const element =
+    typeof container === 'string'
+      ? typeof document === 'undefined'
+        ? null
+        : document.getElementById(container) || document.querySelector(container)
+      : container;
+  return {
+    width: element?.clientWidth || chartWidth || 640,
+    height: element?.clientHeight || chartHeight || 400,
   };
 }
 

@@ -24,4 +24,4 @@ export const metadata = {
   ],
 } satisfies GalleryMetadata;
 
-export { default } from './Almanac';
+export { WinterDaylight as default } from '../../InteractiveWorks';

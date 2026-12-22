@@ -6,10 +6,12 @@ import type { PreparedPanels } from './panel-config';
 
 type RenderInput = string | GPTVisConfig | Record<string, unknown>;
 
-export interface ProcessedConfig {
+interface ProcessedConfig {
   type: string;
   chartConfig: RenderInput | PreparedPanels;
   isPanel: boolean;
+  /** Original DSL lets streaming renderers distinguish an unfinished final row. */
+  syntax?: string;
 }
 
 type PanelProcessor = (config: unknown, locale?: string) => PreparedPanels;
@@ -31,7 +33,14 @@ export function processConfig(input: RenderInput, locale?: string): ProcessedCon
     );
   }
 
-  if (!Object.hasOwn(panelProcessors, type)) return { type, chartConfig, isPanel: false };
+  if (!Object.hasOwn(panelProcessors, type)) {
+    return {
+      type,
+      chartConfig,
+      isPanel: false,
+      syntax: typeof input === 'string' ? input : undefined,
+    };
+  }
   if (typeof input === 'string')
     throw new Error(`Chart type "${type}" requires a JSON config object.`);
   return { type, chartConfig: panelProcessors[type](input, locale), isPanel: true };

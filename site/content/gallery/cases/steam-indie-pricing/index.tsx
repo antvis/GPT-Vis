@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Report';
+export { SteamPricing as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: 'Steam 独立游戏：好口碑集中在哪个价格带？',

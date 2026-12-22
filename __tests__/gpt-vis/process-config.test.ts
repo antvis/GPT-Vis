@@ -8,11 +8,15 @@ vi.mock('@antv/t8', () => ({ Text: vi.fn() }));
 describe('processConfig', () => {
   it('passes ordinary chart objects through and parses their syntax equivalent', () => {
     const config = { type: 'bar', data: [{ category: 'East', value: 20 }] };
-    expect(processConfig(config).chartConfig).toBe(config);
-    expect(processConfig('vis bar\ndata\n  - category East\n    value 20')).toEqual({
+    const syntax = 'vis bar\ndata\n  - category East\n    value 20';
+    const processed = processConfig(config);
+    expect(processed.chartConfig).toBe(config);
+    expect(processed.syntax).toBeUndefined();
+    expect(processConfig(syntax)).toEqual({
       type: 'bar',
       chartConfig: config,
       isPanel: false,
+      syntax,
     });
   });
 

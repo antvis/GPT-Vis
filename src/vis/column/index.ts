@@ -7,6 +7,7 @@ import type {
   ThemeStyle,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -38,7 +39,7 @@ export type ColumnDataItem = {
  */
 export interface ColumnConfig {
   type?: 'column';
-  data: ColumnDataItem[];
+  data: WithFields<ColumnDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;

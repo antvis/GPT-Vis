@@ -7,6 +7,8 @@ import type { BarConfig } from '../vis/bar';
 import { Bar } from '../vis/bar';
 import type { BoxplotConfig } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
+import type { BulletConfig } from '../vis/bullet';
+import { Bullet } from '../vis/bullet';
 import type { ColumnConfig } from '../vis/column';
 import { Column } from '../vis/column';
 import { Concat, type ConcatConfig } from '../vis/concat';
@@ -41,7 +43,7 @@ import type { RadarConfig } from '../vis/radar';
 import { Radar } from '../vis/radar';
 import type { SankeyConfig } from '../vis/sankey';
 import { Sankey } from '../vis/sankey';
-import type { ScatterConfig } from '../vis/scatter';
+import type { ScatterConfig, ScatterDataItem } from '../vis/scatter';
 import { Scatter } from '../vis/scatter';
 import type { SummaryConfig } from '../vis/summary';
 import { Summary } from '../vis/summary';
@@ -57,7 +59,7 @@ import type { WaterfallConfig } from '../vis/waterfall';
 import { Waterfall } from '../vis/waterfall';
 import type { WordCloudConfig } from '../vis/word-cloud';
 import { WordCloud } from '../vis/word-cloud';
-import { processConfig, type ProcessedConfig } from './process-config';
+import { processConfig } from './process-config';
 
 /**
  * Union type for all supported chart configurations
@@ -66,6 +68,7 @@ export type GPTVisConfig =
   | AreaConfig
   | BarConfig
   | BoxplotConfig
+  | BulletConfig
   | ColumnConfig
   | ConcatConfig
   | DualAxesConfig
@@ -84,6 +87,7 @@ export type GPTVisConfig =
   | RadarConfig
   | SankeyConfig
   | ScatterConfig
+  | ScatterConfig<ScatterDataItem<string>>
   | SummaryConfig
   | TableConfig
   | TreemapConfig
@@ -94,7 +98,7 @@ export type GPTVisConfig =
   | FishboneDiagramConfig;
 
 interface ChartInstance {
-  render(config: ProcessedConfig['chartConfig']): void;
+  render(config: unknown, syntax?: string): void;
   destroy(): void;
 }
 
@@ -154,6 +158,7 @@ export class GPTVis {
     area: Area,
     bar: Bar,
     boxplot: Boxplot,
+    bullet: Bullet,
     column: Column,
     concat: Concat,
     'dual-axes': DualAxes,
@@ -218,7 +223,7 @@ export class GPTVis {
    * ```
    */
   render(config: string | GPTVisConfig | Record<string, unknown>): void {
-    const { type, chartConfig, isPanel } = processConfig(config, this.options.locale);
+    const { type, chartConfig, isPanel, syntax } = processConfig(config, this.options.locale);
     if (!Object.hasOwn(GPTVis.chartRegistry, type)) {
       const availableTypes = Object.keys(GPTVis.chartRegistry).join(', ');
       throw new Error(`Unsupported chart type: "${type}". Available types: ${availableTypes}`);
@@ -232,7 +237,7 @@ export class GPTVis {
 
     // Reuse existing chart instance if the chart type hasn't changed
     if (this.currentChart && this.currentChartType === type) {
-      this.currentChart.render(chartConfig);
+      this.currentChart.render(chartConfig, syntax);
     } else {
       // Grids mount an isolated root and clean it up on failure. Other renderers
       // may clear the whole container and still need exclusive ownership.
@@ -246,7 +251,7 @@ export class GPTVis {
         container: this.wrapperInstance?.chartContainer ?? this.options.container,
       });
       try {
-        next.render(chartConfig);
+        next.render(chartConfig, syntax);
       } catch (error) {
         next.destroy();
         throw error;

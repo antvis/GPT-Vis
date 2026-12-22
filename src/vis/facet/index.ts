@@ -10,13 +10,13 @@ import {
   type PreparedPanels,
 } from '../../gpt-vis/panel-config';
 import { createPanelGrid } from '../../gpt-vis/panel-grid';
+import type { WithFields } from '../../types';
 import type { PanelScales } from '../../util/component/panel';
 import { resolveChartLocale } from '../../util/locale';
 import { getPointSizeExtent } from '../scatter';
 
 const facetTypes = ['bar', 'column', 'line', 'area', 'scatter'];
 
-type WithFields<T> = T | (T & Record<string, unknown>);
 type FacetTemplate<T extends PanelChart> = T extends PanelChart
   ? {
       chart: Omit<T, 'data' | 'title'>;

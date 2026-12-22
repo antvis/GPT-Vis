@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Dashboard';
+export { ServingEngines as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: '开源大模型推理引擎演进驾驶舱：体量、发版与开放 Issue/PR 存量',
