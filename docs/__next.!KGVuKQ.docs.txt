@@ -18,9 +18,9 @@ f:I[93638,["422","$8","3439","$9","2243","$a","4856","$b","1717","$c"],"$e"]
 18:"static/chunks/8530-dfd9d3bf1e16b8e4.js"
 19:"static/chunks/1639-4132ab974ef60aba.js"
 1a:"static/chunks/6128-851d4f207e922d27.js"
-1b:"static/chunks/2625-69b4f4539f0fa789.js"
-1c:"static/chunks/193-aaf12c00f060e0e5.js"
-1d:"static/chunks/8946-8b7d2f508d8c9f53.js"
+1b:"static/chunks/2625-28ce317206f68eea.js"
+1c:"static/chunks/193-b26d4894a91e1377.js"
+1d:"static/chunks/8946-527a15419e537888.js"
 1e:"static/chunks/app/(en)/docs/%5B...slug%5D/page-b3e2fc111b68f668.js"
 1f:I[90209,["9185","$13","1600","$14","146","$15","422","$8","8409","$16","3765","$17","8530","$18","2243","$a","1639","$19","6128","$1a","2625","$1b","193","$1c","8946","$1d","3259","$1e"],"default"]
 20:"static/chunks/6643-9576b83c0b16b88e.js"
@@ -351,7 +351,7 @@ Use a JSON configuration to add an `annotations` array to a supported chart. Cha
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-27:T2404,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+27:T3666,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 By default, labels showing raw values use up to four significant digits and trim trailing zeros. Values with an absolute value below `1` use D3's `.4~r` format, so `0.125` and `-0.375` display as `0.125` and `−0.375`. Other values use `.4~s` for SI prefixes: `1234.23` displays as `1.234k` and `12345678` as `12.35M`. `k` means thousands and `G` means billions. Pass the original numbers; axis ticks and tooltips are formatted independently.
 
@@ -368,6 +368,68 @@ Bar, column, and waterfall charts hide overlapping value labels, giving priority
 Add a finite positive `size` to each scatter observation to encode a third variable, such as population. Pass the original value, not a radius: when valid sizes differ, bubble **area** is proportional to that value. Missing or invalid sizes fall back to ordinary dots, as do equal valid sizes. `style.mark.point.size` controls the ordinary dot radius in pixels; the largest bubble uses twice that radius. A style size of `0` hides the points while keeping axes and annotations. See the [scatter examples](/examples/scatter-chart#visual-examples).
 
 The bubble example uses 119 complete 2009 observations from [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). Bill and flipper lengths set the coordinates, body mass sets the bubble area, and species sets the color.
+
+## Category dots and dumbbells
+
+Scatter always uses `{ x, y }`. `x` must be a finite number. Use numbers for `y` in ordinary scatter plots, or use strings for `y` to list categories down the page. Strings like `"2025"` stay labels, and mixing numbers and strings on `y` is an error. `axisXTitle` names the horizontal axis and `axisYTitle` the vertical axis. Add a `dumbbell` annotation to connect pairs:
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.34, "y": "App", "group": "Before", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "After" },
+    { "x": 0.3, "y": "Web", "group": "Before", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "Web", "group": "After" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    {
+      "type": "sideColumns",
+      "columns": [
+        { "field": "sample", "title": "Sample" },
+        { "field": "change", "title": "Change" }
+      ]
+    }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+The annotation connects a category only when it has exactly two observations with different `group` values. Incomplete or ambiguous pairs remain as points. Equal endpoints are separated within their category band without a connecting line or changing either value. Scatter labels are off by default. Enable them with `label: true` or `label: { format: '.0%' }`. Each point can supply a string or number in `data[].label`; if omitted, the label uses `x` for categorical scatter or `y` for numeric scatter. Use an empty string to skip a point's label. `format` applies only to numeric labels, and overlapping labels may be hidden. `sideColumns` shows the supplied values, such as `change`, without calculating them. It aligns details to the right of each row and falls back to tooltips when space is limited.
+
+Axis-specific annotations refer to the same `x` and `y`. With categories on `y`, `{ "type": "mean" }` uses `x`, the only numeric axis; a fixed `target`, `median`, and `quantile` behave the same way. If you explicitly select `y` for one of these annotations, it is skipped. Numeric scatter still defaults to `y`. In TypeScript, the default `ScatterDataItem` and `ScatterConfig` still describe numeric scatter. For the example above, use `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>`.
+
+## Bullet charts
+
+Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
+
+```json
+{
+  "type": "bullet",
+  "data": [
+    {
+      "category": "Chengdu",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "extra": "+112 users"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "Potential gain" }] }
+  ],
+  "axisYTitle": "Activation (%)"
+}
+```
+
+`measures`, `targets`, and `ranges` are number arrays. Measures start at zero and overlay one another; put the primary measure first. It is drawn on top and labeled unless you disable `label`. Targets draw separate ticks. Invalid measure or target values are skipped without changing the positions of the others. `ranges` lists strictly increasing boundaries for contiguous bands, not segment lengths. For example, `[25, 36, 50]` starts at zero, and `[-10, 0, 36]` starts at `-10`. Omit `ranges` when there are no meaningful performance bands; a neutral track is used instead. Invalid boundaries draw neither bands nor a substitute track. Omit `measures` for a row with only targets or bands. All drawn values contribute to the scale. When multiple usable rows supply the same category, that category is not drawn.
+
+Categories run down the page by default. Use `orientation: 'vertical'` for categories along the bottom. Hover or tap a plot row to see its measures, targets, ranges, and details together. Tap outside the chart or press Escape to dismiss the tooltip. The legend identifies series without hiding them.
+
+The `sideColumns` annotation works on bullet, categorical scatter, bar, and column charts. A missing `title` uses the field name. A cell is shown only if the category has one distinct non-empty text or finite number for that field. Repeated identical values are fine; conflicting values leave the cell empty. Details do not affect numeric limits, remain aligned for categories with visible data after legend filtering, and stay in tooltips on narrow charts. Sort or filter `data` before calling `render()` again. Use JSON for these annotation options.
+
+For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ container }).render(config)`. The same options apply, and `type` can be omitted with this entry point.
 
 ## Trends and comparisons
 
@@ -451,7 +513,7 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-28:T7b3c,GPT-Vis provides **29 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
+28:T7edb,GPT-Vis provides **31 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
 [Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -481,7 +543,9 @@ The mean uses the chart’s existing `value` mapping. It draws a dashed referenc
 - [`style`](/docs/reference/annotation-options#annotation-style) uses `AnnotationStyle<Type>` for the fields supported by that annotation. Defaults follow the chart theme; crossing arrows preserve green/red directional meaning. Do not pass internal `shape` or `halo` to point or highlight.
 - Prefer one primary emphasis such as `topN`, `group`, or `thresholdHighlight` per chart, optionally combined with reference lines or ranges. Style precedence between different emphasis types on the same marks is not a supported contract.
 
-Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y`. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
+Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y` even when one axis contains categories. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
+
+Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/docs/charts#bullet-charts) works on categorical scatter, bullet, bar, and column charts.
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
@@ -518,6 +582,8 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 | `group`              | Select a complete named series.                                       | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | Sum selected values and divide by the total of all input values.      | `{"type":"contribution","data":{"time":3}}`    |
 | `pareto`             | Show cumulative coverage and the first rank to meet a cutoff.        | [Column Pareto configuration](#pareto)         |
+| `dumbbell`           | Connect two distinct groups within a category.                        | `{"type":"dumbbell"}`                          |
+| `sideColumns`        | Align extra fields with each category.                                | [Side columns](/docs/charts#bullet-charts)      |
 | `mean`               | Compute an arithmetic mean and draw a dashed reference.               | `{"type":"mean"}`                              |
 | `median`             | Compute the median and draw a dashed reference.                       | `{"type":"median"}`                            |
 | `quantile`           | Compute a quantile using R-7 interpolation.                           | `{"type":"quantile","p":0.9}`                  |
@@ -533,7 +599,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 
 ## Chart support
 
-A checkmark includes conditional support. Conditions are listed below, rather than using a second support category. [Histograms](/docs/charts#continuous-histograms) support `thresholdX` and `path`; other unlisted chart types currently have no annotation integration.
+A checkmark includes conditional support. On scatter charts, `dumbbell` and `sideColumns` require categorical Y. Bullet charts support only `sideColumns`. [Histograms](/docs/charts#continuous-histograms) support `thresholdX` and `path`.
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -554,6 +620,8 @@ A checkmark includes conditional support. Conditions are listed below, rather th
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
 | `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
+| `dumbbell`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `sideColumns`        |  —   |  —   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -657,9 +725,11 @@ Pie contributions use outer arc brackets: adjacent selected slices merge, while 
 
 ## Statistics, targets, and events
 
-`mean/median/quantile` use finite values on `axis`, default `"y"`; `data` can restrict candidates. An empty set produces no annotation. `p` is required for quantile and lies in [0, 1], using R-7 interpolation. Axis references are dashed by default and follow theme text color; an explicit `style.stroke` wins.
+For `mean`, `median`, `quantile`, and fixed `target`, `axis` defaults to `"y"` except on categorical scatter, where only `"x"` is numeric. An explicit `"y"` or target path is skipped on categorical scatter.
 
-`target` accepts either a finite `target` value (`axis` defaults to `"y"`) or `data` containing at least two complete positions for a changing baseline. Do not supply both.
+`mean/median/quantile` use finite values on `axis`; `data` can restrict candidates. An empty set produces no annotation. `p` is required for quantile and lies in [0, 1], using R-7 interpolation. Axis references are dashed by default and follow theme text color; an explicit `style.stroke` wins.
+
+`target` accepts either a finite `target` value or `data` containing at least two complete positions for a changing baseline. Do not supply both.
 
 `event` defaults to `axis: "x"`. It always draws a reference line at the event position. Since GPT-Vis `1.6.0`, the shape of `data` also determines which points are marked:
 
@@ -1576,7 +1646,7 @@ gptVis.destroy(): void
 Destroys the GPTVis instance and cleans up all allocated resources.
 12:[["children",{"s":"docs","h":32,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next"}]],["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L1f",null,{"icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L1f",null,{"icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L22",null,{"searchable":[{"slug":"introduction","text":"$23"},{"slug":"agent-skill","text":"$24"},{"slug":"quickstart","text":"$25"},{"slug":"syntax","text":"$26"},{"slug":"charts","text":"$27"},{"slug":"annotations","text":"$28"},{"slug":"streaming","text":"$29"},{"slug":"themes","text":"$2a"},{"slug":"styles","text":"$2b"},{"slug":"integrations/frameworks","text":"$2c"},{"slug":"integrations/markdown","text":"$2d"},{"slug":"integrations/shadcn","text":"$2e"},{"slug":"integrations/ecosystem","text":"$2f"},{"slug":"reference/theme-spec","text":"$30"},{"slug":"reference/annotation-options","text":"$31"},{"slug":"reference/api","text":"$32"}]}]]}],"$L33"]}]]}],"p":"$@34","v":null,"s":"$6"}}]]
 7:[["children",{"s":"(en)","h":112,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/344e5c1401f2c6c5.css","precedence":"next"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"en","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"}},"u":"$@35","b":"ftm1gCkYvxEZYoo6BIBK9"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"}},"u":"$@35","b":"cMlqrAl-42ng2fErWZ22R"}
 36:I[22243,["9185","$13","1600","$14","146","$15","422","$8","8409","$16","3765","$17","8530","$18","2243","$a","1639","$19","6128","$1a","2625","$1b","193","$1c","8946","$1d","3259","$1e"],"default"]
 33:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L36",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L1f",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L22",null,{"searchable":"$12:0:1:d:r:props:children:1:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L1f",null,{"icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L1f",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L1f",null,{"icon":"$33:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}]
 6:300

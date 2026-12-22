@@ -27,7 +27,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/344e5c1401f2c6c5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","integrations","shadcn"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ftm1gCkYvxEZYoo6BIBK9"}
+0:{"P":null,"c":["","zh","docs","integrations","shadcn"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"cMlqrAl-42ng2fErWZ22R"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -41,9 +41,9 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 25:"static/chunks/8530-dfd9d3bf1e16b8e4.js"
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
-28:"static/chunks/2625-69b4f4539f0fa789.js"
-29:"static/chunks/193-aaf12c00f060e0e5.js"
-2a:"static/chunks/8946-8b7d2f508d8c9f53.js"
+28:"static/chunks/2625-28ce317206f68eea.js"
+29:"static/chunks/193-b26d4894a91e1377.js"
+2a:"static/chunks/8946-527a15419e537888.js"
 2b:"static/chunks/1964-d5eb3d5c7dea1291.js"
 2c:"static/chunks/app/(zh)/zh/docs/page-dbf7c16d87a372d6.js"
 2d:I[90209,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"default"]
@@ -373,7 +373,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T2377,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+35:T3406,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
@@ -390,6 +390,68 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 在散点数据行中用有限正数 `size` 表达第三个变量，例如人口。传原始数值，不要先转为半径：有效值不同时，气泡**面积**与原始数值成正比。缺失、无效或所有有效值相同时使用普通散点大小。`style.mark.point.size` 控制普通点的像素半径，最大气泡的半径是它的两倍。样式尺寸设为 `0` 会隐藏散点，保留坐标轴和标注。参见[散点图交互示例](/zh/examples/scatter-chart#visual-examples)。
 
 气泡示例使用 [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/)（CC0）中 2009 年的 119 条完整观测。喙长和鳍肢长决定位置，体重决定气泡面积，颜色区分物种。
+
+<h2 id="category-dots-and-dumbbells">类目散点和哑铃图</h2>
+
+`scatter` 统一使用 `{ x, y }`。`x` 必须是有限数字；数值散点的 `y` 也是数字，类目散点的 `y` 则是字符串，类目沿纵轴逐行排列。`"2025"` 保持为类目标签；`y` 混用数字与字符串会报错。`axisXTitle` 对应横轴，`axisYTitle` 对应纵轴。需要连接成对的点时，加 `dumbbell` 标注：
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.34, "y": "App", "group": "调整前", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "调整后" },
+    { "x": 0.3, "y": "网页", "group": "调整前", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "网页", "group": "调整后" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    {
+      "type": "sideColumns",
+      "columns": [
+        { "field": "sample", "title": "样本数" },
+        { "field": "change", "title": "变化" }
+      ]
+    }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或数值；省略时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
+
+标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>` 标注类型。
+
+<h2 id="bullet-charts">子弹图</h2>
+
+用 `type: 'bullet'` 对照实际值、逐类目标和绩效区间。每个类目一行；只有一个实际值和目标时，也用同一套数组配置：
+
+```json
+{
+  "type": "bullet",
+  "data": [
+    {
+      "category": "成都",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "extra": "+112 人"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "潜在增量" }] }
+  ],
+  "axisYTitle": "激活率（%）"
+}
+```
+
+`measures`、`targets`、`ranges` 都是数字数组。实绩从零起画，可叠放多条；首项是主实绩，画在上层且默认显示数值，可用 `label: false` 关闭。目标画成独立刻线。无效实绩或目标不画，其余项的顺序和主次不变。`ranges` 填严格递增的连续区间边界，不是每段长度；例如 `[25, 36, 50]` 从零开始，`[-10, 0, 36]` 从 `-10` 开始。没有业务档位时省略 `ranges`，使用中性轨道；边界无效时既不画分段，也不补画中性轨道。只有目标或区间时可省略 `measures`。实际绘制的值共用数值轴并参与定标。同一类目有多条可绘制的记录时，跳过该类目。
+
+类目默认纵向排列，`orientation: 'vertical'` 将类目放在底部。悬停或轻点绘图区的一行，可以一起查阅实绩、目标、区间和附列。轻点图外或按 Escape 可关闭提示。图例只识别系列，不隐藏数据。
+
+`sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，图例筛选后仍与有可见数据的类目对齐；窄屏时可在 Tooltip 查阅。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
+
+单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 
@@ -473,7 +535,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T72dd,GPT-Vis 提供 **29 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+36:T7663,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -503,7 +565,9 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
 
-逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点为 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
+逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点无论是否有类目轴都用 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
+
+类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。`sideColumns` 可用于类目散点、子弹图和条／柱图，详见[类目附列示例](/zh/docs/charts#bullet-charts)。
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
@@ -538,6 +602,8 @@ const annotations: Annotation<Row>[] = [
 | `group`              | 选择完整命名系列。                             | `{"type":"group","data":{"group":"Actual"}}`   |
 | `contribution`       | 所选值求和后除以全部输入值的总和。             | `{"type":"contribution","data":{"time":3}}`    |
 | `pareto`             | 显示累计份额和首个达标排名。                   | [柱图帕累托配置](#pareto)                      |
+| `dumbbell`           | 连接同一类目中两个不同分组的观测。             | `{"type":"dumbbell"}`                          |
+| `sideColumns`        | 按类目对齐额外字段。                           | [类目附列](/zh/docs/charts#bullet-charts)       |
 | `mean`               | 自动计算均值并绘制虚线参考。                   | `{"type":"mean"}`                              |
 | `median`             | 自动计算中位数并绘制虚线参考。                 | `{"type":"median"}`                            |
 | `quantile`           | 使用 R-7 插值计算分位数。                      | `{"type":"quantile","p":0.9}`                  |
@@ -553,7 +619,7 @@ const annotations: Annotation<Row>[] = [
 
 <h2 id="chart-support">图表支持矩阵</h2>
 
-✓ 包含有条件的支持，限制条件在下文统一说明，不另分支持类别。[直方图](/zh/docs/charts#continuous-histograms)支持 `thresholdX` 和 `path`；其他未列出的图表类型当前尚未接入标注。
+✓ 包含有条件的支持。散点图仅当 Y 轴为类目轴时支持 `dumbbell` 和 `sideColumns`。子弹图仅支持 `sideColumns`。[直方图](/zh/docs/charts#continuous-histograms)支持 `thresholdX` 和 `path`。
 
 | type                 | line | area | column | bar | scatter | pie | table | heatmap |
 | -------------------- | :--: | :--: | :----: | :-: | :-----: | :-: | :---: | :-----: |
@@ -574,6 +640,8 @@ const annotations: Annotation<Row>[] = [
 | `group`              |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `contribution`       |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  ✓  |   ✓   |    ✓    |
 | `pareto`             |  —   |  —   |   ✓    |  —  |    —    |  —  |   —   |    —    |
+| `dumbbell`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `sideColumns`        |  —   |  —   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `mean`               |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `median`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quantile`           |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
@@ -677,9 +745,11 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="statistics-targets-and-events">统计参考、目标与事件</h2>
 
-`mean/median/quantile` 计算 `axis` 上的有限数值，默认 `"y"`；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+`mean`、`median`、`quantile` 和固定 `target` 的 `axis` 默认是 `"y"`。类目散点只有 `"x"` 是数值轴，省略时使用 `"x"`；显式指定 `"y"` 或传入目标路径时不绘制。
 
-`target` 可以提供有限的固定 `target` 值（`axis` 默认 `"y"`），或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
+`mean/median/quantile` 计算 `axis` 上的有限数值；`data` 可限定候选数据。空集不绘制。quantile 必须提供 [0, 1] 内的 `p`，使用 R-7 插值。轴向参考线默认虚线并跟随主题文字色，显式 `style.stroke` 优先。
+
+`target` 可以提供有限的固定 `target` 值，或至少两个完整位置组成的 `data` 变化基准路径，两者不能同时提供。
 
 `event` 默认 `axis: "x"`，在事件位置绘制参考线。自 GPT-Vis `1.6.0` 起，`data` 的写法还决定标出哪些点：
 
