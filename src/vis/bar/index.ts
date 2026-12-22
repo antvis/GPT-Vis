@@ -18,6 +18,12 @@ import {
   getColorLegend,
   getLabels,
 } from '../../util';
+import {
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
+} from '../../util/component/panel';
 import { getTooltipFormatter } from '../../util/number-format';
 
 /**
@@ -84,7 +90,11 @@ export interface BarInstance {
  * bar.destroy();
  * ```
  */
-export const Bar = (options: VisualizationOptions): BarInstance => {
+export const Bar = (options: VisualizationOptions): BarInstance => createBar(options);
+
+/** The composition host supplies a locked value scale instead of exposing new Bar options. */
+export function createBar(options: VisualizationOptions, panel?: PanelContext) {
+  const sharedScale = panel?.y;
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -160,10 +170,10 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     const formatValue = getTooltipFormatter(config.tooltip, locale);
     const cartesianAxis = getAxis(
       {
-        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel },
+        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel, sharedScale },
         locale,
         axisYFormat: config.axisYFormat,
-        xValues: data.map(({ category }) => category),
+        xValues: panel?.x?.domain ?? data.map(({ category }) => category),
         container,
         chartWidth: width,
         chartHeight: height,
@@ -207,13 +217,15 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
         : interval),
       title: title ? { title, subtitle } : '',
       coordinate: { transform: [{ type: 'transpose' }] },
+      ...panelPadding(panel),
       scale: {
         y: cartesianAxis.valueScale,
-        ...(layout.grouped && showLabel ? { x: { paddingInner: 0.44 } } : {}),
-        ...(hasGroupField ? { color: { range: colors } } : {}),
+        ...(panel?.x ? { x: panel.x } : {}),
+        ...(layout.grouped && showLabel ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+        ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       },
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
@@ -226,6 +238,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       renderer: 'g2',
       chartType: 'bar',
       locale,
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: {
@@ -237,7 +250,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**
@@ -255,5 +268,6 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

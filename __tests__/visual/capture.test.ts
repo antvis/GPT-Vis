@@ -133,8 +133,10 @@ async function renderCase(context: BrowserContext, spec: VisualFixture) {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.setDefaultTimeout(6_000);
-  const width = spec.narrow ? NARROW : VIEWPORT.width;
-  const height = VIEWPORT.height;
+  const { width, height } = spec.viewport ?? {
+    width: spec.narrow ? NARROW : VIEWPORT.width,
+    height: VIEWPORT.height,
+  };
   try {
     await page.setViewportSize({ width, height });
     await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
@@ -195,6 +197,15 @@ async function renderCase(context: BrowserContext, spec: VisualFixture) {
       );
     } else if (spec.chart === 'flow-diagram') {
       await frame.locator('[data-node-key]').first().waitFor({ state: 'visible' });
+    } else if (spec.chart === 'concat' || spec.chart === 'facet') {
+      const panels = await frame.locator('.gpt-vis-panel').all();
+      assert.ok(panels.length > 1, 'Composition needs multiple panels');
+      for (const panel of panels) {
+        await panel.locator('canvas:visible').first().waitFor({ state: 'visible' });
+        const bounds = await panel.boundingBox();
+        assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0);
+        assert.ok(bounds.x + bounds.width <= width && bounds.y + bounds.height <= height);
+      }
     } else {
       const content = spec.wrapper ? frame.locator('.gpt-vis-wrapper-chart-container') : frame;
       await content.locator('canvas:visible, svg:visible').first().waitFor({ state: 'visible' });

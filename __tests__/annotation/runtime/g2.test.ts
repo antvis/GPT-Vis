@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bindAnnotations } from '../../../src/annotation';
 import type { Point } from '../../../src/annotation/layout';
 import type { RendererAnnotation } from '../../../src/annotation/registry';
+import type { AnnotationLayout } from '../../../src/annotation/runtime/g2';
 import { getThemeObject } from '../../../src/theme/g2';
 import type { Annotation } from '../../../src/types/annotation';
 import { MockChart } from '../../helpers/renderers';
@@ -149,6 +150,30 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
+  it('reports range bounds before applying the shared domain to source marks', () => {
+    const data = [
+      { x: 1, y: 20 },
+      { x: 2, y: 40 },
+    ];
+    const { chart } = setup(data);
+    const layout: AnnotationLayout = {};
+    chart.options({ type: 'line', data, encode: { x: 'x', y: 'y' } });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      layout,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [{ type: 'rangeInside', range: [0, 100] }],
+    });
+    expect(layout.extents).toEqual([{ axis: 'y', bounds: [0, 100] }]);
+    expect(chart.options().type).toBe('line');
+    layout.apply?.({ y: [-10, 120] });
+    expect((chart.options() as Options).children[0].scale.y.domain).toEqual([-10, 120]);
+    cleanup();
+  });
+
   it('preserves contribution space while side columns collapse and expand', () => {
     const data = [
       { x: 'A', y: 3 },

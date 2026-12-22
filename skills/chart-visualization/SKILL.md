@@ -26,6 +26,7 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 | 层级与流向 | `treemap` 层级占比；`sankey` 带权流向；`flow-diagram` 流程依赖；`network-graph` 实体关联；`mindmap` 知识结构；`indented-tree` 目录层级；`organization-chart` 组织层级；`fishbone-diagram` 根因分析 | [层级与流向](references/hierarchy-flow.md)        |
 | 文本与表格 | `word-cloud` 词频概览；`table` 精确数据查阅                                                                                                                                                        | [文本与表格](references/text-table.md)            |
 | 数据叙事   | `summary` 带语义标注与行内可视化的文字摘要                                                                                                                                                         | [T8 Summary](references/summary.md)               |
+| 多图对照   | `concat` 并置多张独立图；`facet` 按字段拆分一份数据，仅 JSON、需支持面板图的 SDK                                                                                                                   | [组合与分面](references/panels.md)                |
 
 无法用上表中的图表准确表达时，说明限制并选择合适的替代方案，不编造 `type`。
 

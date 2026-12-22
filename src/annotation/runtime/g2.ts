@@ -16,7 +16,7 @@ import { drawLabelColors } from '../label';
 import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
-import { extendSourceScales } from '../scale';
+import { applySourceDomains, extendSourceScales, type AxisExtent, type Domains } from '../scale';
 import { createPointPulse, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
@@ -226,6 +226,14 @@ export interface G2AnnotationOptions<T extends object> {
   annotations?: RendererAnnotation<T, 'g2'>[];
   mapping: G2AnnotationContext<T>['mapping'];
   themeObject: ReturnType<typeof getThemeObject>;
+  layout?: AnnotationLayout;
+}
+
+export interface AnnotationLayout {
+  extents?: AxisExtent[];
+  paddingRight?: number;
+  insetTop?: number;
+  apply?: (domains: Domains) => void;
 }
 
 /** Bind native marks, source coordinates and shared label layout to a G2 chart. */
@@ -233,7 +241,7 @@ export function bindAnnotations<T extends object>(
   binding: AnnotationBindingOptions<T>,
 ): (() => void) | undefined {
   if (binding.renderer !== 'g2') return;
-  const { chart, chartType, locale, annotations, mapping, themeObject } = binding;
+  const { chart, chartType, locale, annotations, mapping, themeObject, layout } = binding;
   if (!annotations?.length) return () => {};
   const options = chart.options() as MarkOptions;
   const { baseMarks, viewOptions } = splitSourceOptions(options);
@@ -542,7 +550,8 @@ export function bindAnnotations<T extends object>(
     if (mark)
       mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
   }
-  extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
+  if (layout) layout.extents = result.scaleExtents;
+  else extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
 
@@ -603,11 +612,10 @@ export function bindAnnotations<T extends object>(
   };
 
   // Keep aggregate brackets and cards in the plot without compressing the source labels.
-  if (
-    marks.some((mark) =>
-      mark.labels?.some((label: Record<string, unknown>) => label.annotationBracket),
-    )
-  ) {
+  const bracket = marks.some((mark) =>
+    mark.labels?.some((label: Record<string, unknown>) => label.annotationBracket),
+  );
+  if (bracket) {
     if (chartType === 'pie') {
       viewOptions.coordinate = {
         ...viewOptions.coordinate,
@@ -618,8 +626,10 @@ export function bindAnnotations<T extends object>(
       // Include the reserved gutter in label layout, outside the data coordinate.
       labelGutter = 120;
       viewOptions.paddingRight = Math.max(Number(viewOptions.paddingRight ?? 0), labelGutter);
+      if (layout) layout.paddingRight = viewOptions.paddingRight;
     } else {
       viewOptions.insetTop = Math.max(Number(viewOptions.insetTop ?? 0), 54);
+      if (layout) layout.insetTop = viewOptions.insetTop;
     }
   }
   // Always start from the static reservations, not the previous viewport's measurements.
@@ -651,14 +661,19 @@ export function bindAnnotations<T extends object>(
     plotHeight = layout.innerHeight ?? 0;
     return [];
   };
-  replaceOptions(chart, {
-    ...viewOptions,
-    type: 'view',
-    // Derived native series can opt into a legend even when their base chart has none.
-    ...(viewOptions.legend === false && marks.some(({ legend }) => legend) && { legend: {} }),
-    children: [...baseMarks, ...marks],
-    labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
-  } as G2Spec);
+  const apply = (domains: Domains) => {
+    applySourceDomains(baseMarks, domains);
+    replaceOptions(chart, {
+      ...viewOptions,
+      type: 'view',
+      // Derived native series can opt into a legend even when their base chart has none.
+      ...(viewOptions.legend === false && marks.some(({ legend }) => legend) && { legend: {} }),
+      children: [...baseMarks, ...marks],
+      labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
+    } as G2Spec);
+  };
+  if (layout) layout.apply = apply;
+  else apply({});
 
   const cleanup = () => {
     if (disposed) return;

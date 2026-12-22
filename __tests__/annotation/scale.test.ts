@@ -1,6 +1,12 @@
 import { expect, it } from 'vitest';
 import type { MarkOptions } from '../../src/annotation/runtime';
-import { extendSourceScales } from '../../src/annotation/scale';
+import { extendSourceScales, mergeBounds } from '../../src/annotation/scale';
+
+it('merges finite bounds without mutating the original domain', () => {
+  const initial: [number, number] = [0, 10];
+  expect(mergeBounds(initial, [NaN, Infinity, null, -3, 15])).toEqual([-3, 15]);
+  expect(initial).toEqual([0, 10]);
+});
 
 it('combines source values, existing domain constraints and annotation extents on the shared axis', () => {
   const marks: MarkOptions[] = [

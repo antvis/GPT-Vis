@@ -19,6 +19,7 @@ import {
   getLabels,
   getPointHighlightState,
 } from '../../util';
+import { panelColor, renderChart, type PanelContext } from '../../util/component/panel';
 import { getTooltipFormatter } from '../../util/number-format';
 
 /**
@@ -139,7 +140,9 @@ export interface ScatterInstance {
  * scatter.destroy();
  * ```
  */
-export const Scatter = (options: VisualizationOptions): ScatterInstance => {
+export const Scatter = (options: VisualizationOptions): ScatterInstance => createScatter(options);
+
+export function createScatter(options: VisualizationOptions, panel?: PanelContext) {
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
@@ -174,7 +177,6 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     const hasGroupField = category
       ? data.some(({ group }) => group !== undefined)
       : data[0]?.group !== undefined;
-    const hasSizeField = data.some(({ size }) => size !== undefined);
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const { size: pointSize = CHART_STYLE_DEFAULTS.scatterPointSize, ...pointOverrides } =
@@ -197,7 +199,9 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
     });
 
     const hidePoints = pointSize === 0;
-    const size = hasSizeField && !hidePoints ? resolvePointSize(data, pointSize) : undefined;
+    const size = hidePoints
+      ? undefined
+      : resolvePointSize(panel?.sizeExtent ?? getPointSizeExtent(data), pointSize);
     const encode = {
       x: 'x',
       y: 'y',
@@ -205,12 +209,12 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       size: size ?? pointSize,
     };
     const scale = {
-      y: category ? { type: 'band', range: [0, 1] } : { nice: true },
-      x: { nice: true },
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+      y: category ? { type: 'band', range: [0, 1] } : (panel?.y ?? { nice: true }),
+      x: panel?.x ?? { nice: true },
+      ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
-    const legend = getColorLegend(hasGroupField);
+    const legend = getColorLegend(hasGroupField && !panel?.groups);
     const valueFormatter = getTooltipFormatter(config.tooltip, locale);
 
     const chartOptions: any = {
@@ -218,6 +222,7 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       type: 'point',
       data,
       title: title ? { title, subtitle } : '',
+      ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
       legend: legend && scale.size ? { ...legend, size: false } : legend,
       scale,
@@ -289,12 +294,13 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       renderer: 'g2',
       chartType: 'scatter',
       locale,
+      layout: panel?.layout,
       chart,
       annotations,
       mapping: { x: 'x', y: 'y', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
     hasRendered = true;
   };
 
@@ -314,8 +320,9 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}
 
 /** Defer only the last observation while its coordinates are still arriving. */
 function hasPendingPoint(rows: ScatterDatum[], syntax: string) {
@@ -386,7 +393,9 @@ function isPositiveSize(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0;
 }
 
-function resolvePointSize(data: { size?: number }[], pointSize: unknown) {
+type SizeExtent = [min: number, max: number];
+
+export function getPointSizeExtent(data: { size?: number }[]): SizeExtent {
   let min = Infinity;
   let max = 0;
   for (const { size } of data) {
@@ -394,6 +403,11 @@ function resolvePointSize(data: { size?: number }[], pointSize: unknown) {
     min = Math.min(min, size);
     max = Math.max(max, size);
   }
+  return [min, max];
+}
+
+function resolvePointSize([min, max]: SizeExtent, pointSize: unknown) {
+  if (max === 0) return undefined;
 
   const radius = isPositiveSize(pointSize) ? pointSize : CHART_STYLE_DEFAULTS.scatterPointSize;
   if (min >= max) return radius;

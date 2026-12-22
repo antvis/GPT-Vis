@@ -150,6 +150,10 @@ export const wrapperStyles = `
   min-height: 400px;
 }
 
+.gpt-vis-wrapper-chart:has(.gpt-vis-composition) {
+  min-width: 0;
+}
+
 .gpt-vis-wrapper-chart-container {
   width: 100%;
   height: 100%;
