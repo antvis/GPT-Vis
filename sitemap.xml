@@ -1142,6 +1142,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/jersey-city-bike-peaks</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/seeconf-2026-28</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
