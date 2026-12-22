@@ -31,7 +31,7 @@ export const quantile: AnnotationComponent<'quantile'> = {
         data: axisPosition(field, value),
         label:
           annotation.label ??
-          `P${percentile.format(annotation.p).replace(/%$/, '')}: ${formatNumber(value, annotation.format, locale, field)}`,
+          `P${percentile.format(annotation.p).replace(/%$/, '')}: ${formatNumber(value, annotation.format, locale, field, 'computed')}`,
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

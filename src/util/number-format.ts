@@ -1,6 +1,7 @@
 import { format, formatSpecifier } from '@antv/vendor/d3-format';
 import type { TooltipConfig } from '../types';
 import { resolveChartLocale } from './locale';
+import { roundNumber } from './number-precision';
 
 const formatters = new Map<string, Intl.NumberFormat>();
 
@@ -25,6 +26,14 @@ function compact(value: number, locale?: string, precision = 0): string {
 export function formatCompactNumber(value: unknown, locale?: string): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
   return compact(value, locale);
+}
+
+const tinyCoordinate = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 });
+
+/** Computed coordinates are not measures: keep years ungrouped and never abbreviate them. */
+export function formatCoordinate(value: number): string {
+  if (value !== 0 && Math.abs(value) < 1e-4) return tinyCoordinate.format(value);
+  return String(roundNumber(value, 4));
 }
 
 type NumberFormatter = (value: unknown) => string;

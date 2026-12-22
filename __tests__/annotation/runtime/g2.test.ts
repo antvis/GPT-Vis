@@ -587,6 +587,33 @@ describe('G2 native annotation adapter', () => {
     ]);
   });
 
+  it('shortens a computed time label without moving the intersection', () => {
+    const data = [{ x: 0, time: 0, y: 0 }];
+    const { chart, draw, marks } = setup(data, { shape: 'line' });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'time', y: 'y', data },
+      annotations: [{ type: 'event', axis: 'y', data: { y: 5 } }],
+    });
+    const [, intersections] = draw(
+      data,
+      [
+        [
+          [0, 100],
+          [50, 25],
+        ],
+      ],
+      undefined,
+      [[0]],
+    );
+    expect(intersections.map(center)).toEqual([[33.33333333, 50]]);
+    const [, marker] = marks();
+    expect(marker.data.map(marker.labels[0].text)).toEqual(['3.3333']);
+  });
+
   it('labels a horizontal event only where its intersection has a real X category', () => {
     const data = [
       { x: 'A', y: 5 },

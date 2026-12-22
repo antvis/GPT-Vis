@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatCompactNumber,
+  formatCoordinate,
   getAxisFormatter,
   getTooltipFormatter,
   resolveNumberFormatter,
@@ -38,6 +39,18 @@ describe('formatCompactNumber', () => {
   });
 });
 
+describe('formatCoordinate', () => {
+  it.each([
+    [1.7058823529411766, '1.7059'],
+    [5.760000000000001, '5.76'],
+    [2024, '2024'],
+    [1.23456e-7, '0.0000001235'],
+    [-0, '0'],
+  ] as const)('formats computed %s as %s', (value, expected) => {
+    expect(formatCoordinate(value)).toBe(expected);
+  });
+});
+
 describe('component formats', () => {
   it('adds precision only for the tick set that needs it', () => {
     const axis = getAxisFormatter();
@@ -52,6 +65,7 @@ describe('component formats', () => {
     const full = getTooltipFormatter(undefined, 'zh-CN');
     expect(full(71_154_055_238)).toBe('71,154,055,238');
     expect(full(0.000000123456789)).toBe('0.000000123456789');
+    expect(full(0.1234567890123456)).toBe('0.1234567890123456');
     expect(full('00123')).toBe('00123');
     expect(getTooltipFormatter({ format: '.2%' })(0.12345)).toBe('12.35%');
     expect(resolveNumberFormatter('.2%')?.('00123')).toBe('00123');

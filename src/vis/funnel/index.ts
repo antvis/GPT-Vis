@@ -15,6 +15,7 @@ import {
   resolveChartLocale,
 } from '../../util';
 import { getTooltipFormatter } from '../../util/number-format';
+import { subtractSafe } from '../../util/number-precision';
 
 /**
  * FunnelDataItem is the type for each data item in the funnel chart.
@@ -164,7 +165,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
             conversion: previous
               ? formatConversionRate(previous.value, item.value)
               : labels.baseline,
-            dropOff: previous ? Math.max(0, previous.value - item.value) : null,
+            dropOff: previous ? Math.max(0, subtractSafe(previous.value, item.value)) : null,
           },
         ];
       }),

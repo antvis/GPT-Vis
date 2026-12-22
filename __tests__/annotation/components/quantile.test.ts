@@ -5,6 +5,17 @@ import { getThemeObject } from '../../../src/theme/g2';
 
 const defaults = getAnnotationStyle(getThemeObject('line'));
 describe('quantile', () => {
+  it('formats the interpolated time separately from the percentile name', () => {
+    const data = [0, 1, 2, 3].map((time) => ({ time, revenue: 10 }));
+    expect(
+      quantile.g2([{ type: 'quantile', p: 0.1, axis: 'x' }], {
+        chartType: 'line',
+        mapping: { x: 'time', y: 'revenue', data },
+        defaults,
+      }),
+    ).toMatchObject([{ label: 'P10: 0.3' }]);
+  });
+
   it.each([
     [0.29, 'P29'],
     [0.99995, 'P99.995'],

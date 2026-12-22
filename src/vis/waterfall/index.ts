@@ -9,6 +9,7 @@ import type {
 } from '../../types';
 import { getAxis, getLabels } from '../../util';
 import { getTooltipFormatter } from '../../util/number-format';
+import { addSafe, subtractSafe } from '../../util/number-precision';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -59,7 +60,6 @@ export interface WaterfallInstance {
 function transformWaterfallData(data: WaterfallDataItem[]) {
   let cumulative = 0;
   let lastIntermediateTotalEnd = 0;
-  let totalSum = 0;
 
   return data.map((item) => {
     const value = item.value || 0;
@@ -68,23 +68,26 @@ function transformWaterfallData(data: WaterfallDataItem[]) {
 
     if (item.isTotal) {
       start = 0;
-      end = totalSum;
+      end = cumulative;
     } else if (item.isIntermediateTotal) {
       start = lastIntermediateTotalEnd;
       end = cumulative;
       lastIntermediateTotalEnd = end;
     } else {
       start = cumulative;
-      end = cumulative + value;
+      end = addSafe(cumulative, value);
       cumulative = end;
-      totalSum += value;
     }
 
     return {
       ...item,
       __start__: start,
       __end__: end,
-      __value__: item.isTotal ? totalSum : item.isIntermediateTotal ? end - start : value,
+      __value__: item.isTotal
+        ? cumulative
+        : item.isIntermediateTotal
+          ? subtractSafe(end, start)
+          : value,
     };
   });
 }

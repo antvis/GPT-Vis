@@ -24,7 +24,8 @@ export const median: AnnotationComponent<'median'> = {
       return path.create({
         data: axisPosition(field, value),
         label:
-          annotation.label ?? `Median: ${formatNumber(value, annotation.format, locale, field)}`,
+          annotation.label ??
+          `Median: ${formatNumber(value, annotation.format, locale, field, 'computed')}`,
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

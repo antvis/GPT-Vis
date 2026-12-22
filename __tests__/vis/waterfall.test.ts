@@ -101,6 +101,22 @@ describe('render - waterfall theme', () => {
     chartOptions.length = 0;
   });
 
+  it('keeps decimal changes, subtotals and tooltip endpoints consistent', () => {
+    Waterfall(options).render({
+      data: [
+        { category: 'A', value: 0.1 },
+        { category: 'First', isIntermediateTotal: true },
+        { category: 'B', value: 0.2 },
+        { category: 'Second', isIntermediateTotal: true },
+        { category: 'Total', isTotal: true },
+      ],
+    });
+    const [mark] = chartOptions.at(-1).children;
+    expect(mark.data[3]).toMatchObject({ __start__: 0.1, __end__: 0.3, __value__: 0.2 });
+    expect(mark.data[4]).toMatchObject({ __end__: 0.3, __value__: 0.3 });
+    expect(mark.tooltip.items[0].valueFormatter(mark.data[4].__value__)).toBe('0.3');
+  });
+
   it('keeps waterfall signs on changes, not totals, and formats tooltip ranges separately', () => {
     const value = 71_154_055_238;
     Waterfall({ ...options, locale: 'zh-CN' }).render({

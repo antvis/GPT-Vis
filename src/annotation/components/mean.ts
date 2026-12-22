@@ -13,7 +13,9 @@ export const mean: AnnotationComponent<'mean'> = {
       const value = meanValue(values);
       return path.create({
         data: axisPosition(field, value),
-        label: annotation.label ?? `Mean: ${formatNumber(value, annotation.format, locale, field)}`,
+        label:
+          annotation.label ??
+          `Mean: ${formatNumber(value, annotation.format, locale, field, 'computed')}`,
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

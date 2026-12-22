@@ -99,7 +99,7 @@ export const event: AnnotationComponent<'event'> = {
 
 function intersectionLabel(value: unknown, format?: string, locale?: string, field?: string) {
   if (typeof value === 'number' && Number.isFinite(value))
-    return formatNumber(value, format, locale, field);
+    return formatNumber(value, format, locale, field, 'computed');
   if (typeof value === 'string' && value.length) return value;
   if (value instanceof Date && Number.isFinite(value.getTime())) return String(value);
   return undefined;
