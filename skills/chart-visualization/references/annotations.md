@@ -70,21 +70,21 @@ heatmap 支持用 highlight 的 `data.row`、`data.column` 选择单元格，默
 
 ## 选择与强调（19 种分析标注）
 
-| type                       | 专有参数                                  | 支持的图表                                                    |
-| -------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
-| maxX / minX                | 无                                        | line、area、column、bar、scatter；x 必须是数值或 ISO 日期     |
-| maxY / minY                | 无                                        | line、area、column、bar、scatter                              |
-| first / last               | 无                                        | line、area、column、bar、scatter、heatmap；输入必须有业务顺序 |
-| peak / valley              | minProminence、minDistance                | line、area                                                    |
-| topN / bottomN             | n 必填                                    | line、area、column、bar、scatter、pie、heatmap、table         |
-| thresholdHighlight         | threshold 必填，direction、inclusive 可选 | line、area、column、bar、scatter、heatmap、table              |
-| rangeInside / rangeOutside | range 必填；line 也接受动态区间           | line、area、column、bar、scatter、heatmap、table              |
-| outlier                    | factor 可选，默认 1.5                     | line、area、column、bar、scatter、heatmap、table              |
-| group                      | 无；data 必填                             | line、area、column、bar、scatter                              |
-| contribution               | 无；data 必填                             | line、area、column、bar、scatter、pie、heatmap、table         |
-| pareto                     | threshold 必填                            | column（单系列、不分组）                                      |
-| dumbbell                   | 同一类目恰有两条记录且 group 不同         | scatter（Y 为类目）                                           |
-| sideColumns                | columns 数组，每项含 field，可选 title    | bar、column、bullet、scatter（Y 为类目）                      |
+| type                       | 专有参数                                               | 支持的图表                                                    |
+| -------------------------- | ------------------------------------------------------ | ------------------------------------------------------------- |
+| maxX / minX                | 无                                                     | line、area、column、bar、scatter；x 必须是数值或 ISO 日期     |
+| maxY / minY                | 无                                                     | line、area、column、bar、scatter                              |
+| first / last               | 无                                                     | line、area、column、bar、scatter、heatmap；输入必须有业务顺序 |
+| peak / valley              | minProminence、minDistance                             | line、area                                                    |
+| topN / bottomN             | n 必填                                                 | line、area、column、bar、scatter、pie、heatmap、table         |
+| thresholdHighlight         | threshold 必填，direction、inclusive 可选              | line、area、column、bar、scatter、heatmap、table              |
+| rangeInside / rangeOutside | range 必填；line 也接受动态区间                        | line、area、column、bar、scatter、heatmap、table              |
+| outlier                    | factor 可选，默认 1.5                                  | line、area、column、bar、scatter、heatmap、table              |
+| group                      | 无；data 必填                                          | line、area、column、bar、scatter                              |
+| contribution               | 无；data 必填                                          | line、area、column、bar、scatter、pie、heatmap、table         |
+| pareto                     | threshold 必填                                         | column（单系列、不分组）                                      |
+| dumbbell                   | 同一类目恰有两条记录且 group 不同                      | scatter（Y 为类目）                                           |
+| sideColumns                | columns 数组，每项含 field，可选 title、align、tooltip | bar、column、bullet、scatter（Y 为类目）                      |
 
 highlight 另支持 summary。尚未接入的图表类型不能因为底层同样使用 G2/G6 就视为已支持。
 
@@ -342,6 +342,7 @@ rangeX/rangeY 只绘制逻辑轴区间，另一轴覆盖绘图区；边界须同
 ## 样式字段
 
 - 有说明标签的标注支持 `style.labelFill`、`style.labelFontSize`。`dumbbell` 仅支持线条样式；`sideColumns` 不接受 `style`。两者都不接受 `label`。
+- `sideColumns` 右侧附列可设 `align: 'left' | 'center' | 'right'`。`title: ''` 隐藏表头，格式化副本用 `tooltip: false` 避免重复提示。
 - path、connector 及其统计参考派生支持 `stroke`、`lineWidth`、`lineDash`。
 - range、rangeX/rangeY、quadrant 另支持 `fill`、`fillOpacity`；象限填充用于区域，线样式用于分界线。
 - point、centroid、crossing 支持 `fill`、`stroke`、`lineWidth`、`size`。

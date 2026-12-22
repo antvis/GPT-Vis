@@ -32,6 +32,8 @@ GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置�
 
 类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。`sideColumns` 可用于类目散点、子弹图和条／柱图，详见[类目附列示例](/zh/docs/charts#bullet-charts)。
 
+无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right', tooltip: false }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。窄屏可能隐藏附列，仅在数值已显示于提示中时关闭该列提示。
+
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
 
