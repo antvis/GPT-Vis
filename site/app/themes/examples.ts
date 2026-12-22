@@ -1,5 +1,5 @@
 import type { ChartType } from '../../../src';
-import { groupedExamplesData } from '../examples/examplesData';
+import { basicExampleGroups } from '../examples/examplesData';
 
 export interface ThemeExample {
   type: ChartType;
@@ -39,7 +39,7 @@ const featuredCharts: [ChartType, number][] = [
   ['fishbone-diagram', 320],
 ];
 
-const entries = groupedExamplesData.flatMap((group) => group.charts);
+const entries = basicExampleGroups.flatMap((group) => group.charts);
 
 export const THEME_EXAMPLES: ThemeExample[] = featuredCharts.map(([type, height]) => {
   const entry = entries.find((chart) => chart.galleryJson.type === type)!;

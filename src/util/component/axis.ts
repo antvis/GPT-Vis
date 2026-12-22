@@ -12,6 +12,7 @@ type CartesianAxisOptions = {
   xValues?: unknown[];
   axisXTitle?: string | false;
   axisYTitle?: string | false;
+  maxRotatedLabelWidth?: number;
 };
 
 type IntervalAxisChart = {
@@ -19,6 +20,14 @@ type IntervalAxisChart = {
   data: readonly { category: string; value?: number; __start__?: number; __end__?: number }[];
   stacked?: boolean;
   labels?: boolean;
+  sharedScale?: SharedNumericScale;
+};
+export type SharedNumericScale = {
+  domain: [number, number];
+  domainMin?: never;
+  domainMax?: never;
+  nice: false;
+  tickCount: number;
 };
 type AxisChart =
   | IntervalAxisChart
@@ -109,6 +118,7 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
     axis,
     valueScale: value?.scale,
     referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],
+    measureBottom: category?.measureBottom,
     layout,
     bind(chart: Chart) {
       chart.on('beforechangesize', () => chart.attr('marginRight', layout().marginRight));
@@ -159,7 +169,7 @@ function getAxisRules(chart?: AxisChart): AxisRules {
   }
 }
 
-function getIntervalValueAxis({ type, data, stacked, labels = true }: IntervalAxisChart) {
+export function getIntervalExtent({ type, data, stacked }: IntervalAxisChart): [number, number] {
   const waterfall = type === 'waterfall';
   let min = 0;
   let max = 0;
@@ -183,8 +193,15 @@ function getIntervalValueAxis({ type, data, stacked, labels = true }: IntervalAx
       }
     }
   }
+  return [min, max];
+}
+
+function getIntervalValueAxis(chart: IntervalAxisChart) {
+  const { type, labels = true, sharedScale } = chart;
+  const [min, max] = sharedScale?.domain ?? getIntervalExtent(chart);
   const zeroLine = min < 0 && max > 0;
   const valueAxis = { labelFormatter: formatCompactNumber };
+  if (sharedScale) return { axis: valueAxis, scale: sharedScale, zeroLine };
   if (!labels || min === max) return { axis: valueAxis, scale: { nice: true }, zeroLine };
   const headroom = (max - min) * (type === 'bar' ? 0.16 : 0.14);
   return {
@@ -245,7 +262,7 @@ function createCategoryAxis(
       (max, label) => Math.max(max, measureTextWidth(label, labelFont)),
       0,
     );
-    return getCategoryLayout({
+    const layout = getCategoryLayout({
       ...getSize(),
       transposed,
       preferHorizontal,
@@ -254,6 +271,10 @@ function createCategoryAxis(
       fullWidth,
       fontSize: Number(labelFont.fontSize),
     });
+    if (layout.angle && options.maxRotatedLabelWidth) {
+      layout.textWidth = Math.min(layout.textWidth, options.maxRotatedLabelWidth);
+    }
+    return layout;
   };
   const categoryLabels: AxisComponent = {
     // Explicit rotation also prevents G2's measurement pass forcing 0°/90°.
@@ -287,6 +308,18 @@ function createCategoryAxis(
   }
   return {
     labels: categoryLabels,
+    measureBottom() {
+      const { angle, textWidth } = categoryLayout();
+      const width = Math.min(fullWidth ?? 0, textWidth);
+      const height = Number(labelFont.fontSize);
+      const label = angle === 90 ? width : angle === 45 ? (width + height) / Math.SQRT2 : height;
+      const title = options.axisXTitle
+        ? Number(font.titleSpacing ?? 16) + Number(font.titleFontSize ?? 12)
+        : 0;
+      return Math.ceil(
+        Number(font.tickLength ?? 3) + Number(font.labelSpacing ?? 6) + label + title,
+      );
+    },
     layout: () => ({ marginRight: categoryLayout().marginRight }),
   };
 }

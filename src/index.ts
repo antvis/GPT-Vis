@@ -13,8 +13,10 @@ export { Bullet } from './vis/bullet';
 export type { BulletConfig, BulletDataItem } from './vis/bullet';
 export { Column } from './vis/column';
 export type { ColumnConfig, ColumnDataItem } from './vis/column';
+export type { ConcatConfig } from './vis/concat';
 export { DualAxes } from './vis/dual-axes';
 export type { DualAxesConfig, DualAxesSeriesItem } from './vis/dual-axes';
+export type { FacetConfig } from './vis/facet';
 export { FishboneDiagram } from './vis/fishbone-diagram';
 export type {
   FishboneDiagramConfig,
