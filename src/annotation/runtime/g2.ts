@@ -47,7 +47,14 @@ export type LabelElement = Shape & {
   __data__: { dependentElement?: MarkElement };
 };
 
+type MeasureLayout = () => { insetTop: number; marginRight?: number };
+type TooltipItem<T> = (row: T) => { name: string; value: string };
+
 export interface G2AnnotationContext<T extends object> {
+  reserveLayout(measure: MeasureLayout): void;
+  appendTooltipItems(items: TooltipItem<T>[]): void;
+  chart: Chart;
+  viewOptions: MarkOptions;
   chartType: ChartType;
   locale?: string;
   formatTooltipValue?: (value: number) => string;
@@ -210,6 +217,8 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
+  /** Composite charts can route annotation details to a dedicated hover mark. */
+  tooltipMarkKey?: string;
   chartType: ChartType;
   chart: Chart;
   locale?: string;
@@ -294,8 +303,8 @@ export function bindAnnotations<T extends object>(
         : Object.entries(row).every(([key, value]) => datum[key as keyof T] === value);
     if (!visibleData.some(same)) return undefined;
     if (!mapping.interval && source.type !== 'interval') {
-      if (useSourceGeometry && source.type === 'point') {
-        const points = sourceGeometry.find(({ data }) => same(data))?.points;
+      if (source.type === 'point' && (useSourceGeometry || source.encode?.dy)) {
+        const points = sourceGeometry.find(({ data }) => data && same(data))?.points;
         if (points?.length) {
           const position = coordinate.invert(pointCenter(points)) as Point;
           return position.every(Number.isFinite) ? position : undefined;
@@ -459,7 +468,13 @@ export function bindAnnotations<T extends object>(
   }
 
   const getScene = () => chart.getContext().canvas!.document;
+  const layouts: MeasureLayout[] = [];
+  const tooltipItems: TooltipItem<T>[] = [];
   const context: G2AnnotationContext<T> = {
+    reserveLayout: (measure) => layouts.push(measure),
+    appendTooltipItems: (items) => tooltipItems.push(...items),
+    chart,
+    viewOptions,
     chartType,
     locale,
     formatTooltipValue: binding.formatTooltipValue,
@@ -519,6 +534,14 @@ export function bindAnnotations<T extends object>(
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
+  // Apply extensions after annotations such as Pareto have formatted the base series.
+  if (tooltipItems.length) {
+    const mark = binding.tooltipMarkKey
+      ? baseMarks.find(({ key }) => key === binding.tooltipMarkKey)
+      : source;
+    if (mark)
+      mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
+  }
   extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
@@ -599,6 +622,25 @@ export function bindAnnotations<T extends object>(
       viewOptions.insetTop = Math.max(Number(viewOptions.insetTop ?? 0), 54);
     }
   }
+  // Always start from the static reservations, not the previous viewport's measurements.
+  const { insetTop = 0, marginRight = 0 } = viewOptions;
+  const measureView = () => {
+    const space: ReturnType<MeasureLayout> = { insetTop: Number(insetTop) };
+    for (const measure of layouts) {
+      const request = measure();
+      space.insetTop = Math.max(space.insetTop, request.insetTop);
+      if (request.marginRight !== undefined)
+        space.marginRight = Math.max(space.marginRight ?? Number(marginRight), request.marginRight);
+    }
+    return space;
+  };
+  const resize = () => {
+    for (const [key, value] of Object.entries(measureView())) chart.attr(key, value);
+  };
+  if (layouts.length) {
+    Object.assign(viewOptions, measureView());
+    chart.on('beforechangesize', resize);
+  }
   // G2's legend filter expects named transforms, so store chart-local state in its options.
   library['transform.annotationSource'] = annotationSource;
   source.transform = [...(source.transform ?? []), { type: 'annotationSource', capture }];
@@ -622,6 +664,7 @@ export function bindAnnotations<T extends object>(
     if (disposed) return;
     disposed = true;
     chart.off('beforedestroy', cleanup);
+    if (layouts.length) chart.off('beforechangesize', resize);
     result.cleanup?.();
     pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);

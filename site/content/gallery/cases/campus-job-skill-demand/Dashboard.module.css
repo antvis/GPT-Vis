@@ -1,0 +1,71 @@
+.segmented {
+  display: inline-flex;
+  gap: 0;
+  margin-bottom: 6px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+}
+
+.segmented button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--demo-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--demo-ink);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--demo-tint);
+  font-weight: 700;
+}
+
+.chartRowThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-ink);
+}
+
+.emptyState {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-left: 6px solid #dc2626;
+  background: #fff4f4;
+  color: var(--demo-ink);
+  font-size: 13px;
+}
+
+.detailTable {
+  min-width: 720px;
+}
+
+.inlineNote {
+  margin-top: 4px;
+  color: var(--demo-muted);
+  font-size: 12px;
+}
+
+.detailTable :is(th, td) {
+  white-space: nowrap;
+}
+
+@container (max-width: 810px) {
+  .chartRowThree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 590px) {
+  .chartRowThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

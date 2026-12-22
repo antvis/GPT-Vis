@@ -1,6 +1,6 @@
 import type { GalleryMetadata } from '../../types';
 
-export { default } from './Dashboard';
+export { Retail as default } from '../../InteractiveWorks';
 
 export const metadata = {
   title: '零售经营驾驶舱：从总览到区域',

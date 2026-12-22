@@ -12,7 +12,7 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 3. 默认输出严格 JSON；用户要求流式输出或 Syntax 时使用缩进语法；要求网页或项目代码时提供完整集成代码。
 4. 创建、调整 ThemeSpec 时读取 [Theme Creator](references/theme-creator.md)，按其中的完整配置表生成主题。只生成主题时无需读取图表数据配置。
 
-需要强调数据或表达统计参考、排名、峰谷、阈值、区间、象限、中心、求交、贡献占比或帕累托时，读取 [标注参考](references/annotations.md)。当前源码提供 29 种分析标注及 6 种基础标注，按其中的图表支持范围、配置层级和版本说明生成配置。
+需要强调数据或表达统计参考、排名、峰谷、阈值、区间、象限、中心、求交、贡献占比、帕累托、哑铃连线或类目附列时，读取 [标注参考](references/annotations.md)。当前源码提供 31 种分析标注及 6 种基础标注，按其中的图表支持范围、配置层级和版本说明生成配置。
 
 只读取当前任务需要的参考；一次生成多种图表时读取涉及的类别。
 
@@ -20,9 +20,9 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 
 | 分析意图   | 图表与适用场景                                                                                                                                                                                     | 配置参考                                          |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 趋势与比较 | `line` 时间趋势；`area` 趋势与总量；`column` 分类比较；`bar` 长标签或较多分类；`dual-axes` 共享分类轴的不同量纲序列                                                                                | [趋势与比较](references/trend-comparison.md)      |
+| 趋势与比较 | `line` 时间趋势；`area` 趋势与总量；`column` 分类比较；`bar` 长标签或较多分类；`bullet` 实绩与逐类目标、绩效区间；`dual-axes` 共享类目轴的不同量纲序列                                             | [趋势与比较](references/trend-comparison.md)      |
 | 占比与阶段 | `pie` 少量类别的整体占比；`funnel` 阶段转化；`waterfall` 累计增减；`liquid` 单个比例或进度                                                                                                         | [占比与阶段](references/composition-stage.md)     |
-| 分布与关系 | `scatter` 两个数值变量关系；`heatmap` 行列矩阵；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                                         | [分布与关系](references/distribution-relation.md) |
+| 分布与关系 | `scatter` 数值关系、类目点图或哑铃图；`heatmap` 行列矩阵；`histogram` 连续样本频次；`boxplot` 分组分布与异常值；`violin` 分布密度；`radar` 多维比较；`venn` 集合交集                               | [分布与关系](references/distribution-relation.md) |
 | 层级与流向 | `treemap` 层级占比；`sankey` 带权流向；`flow-diagram` 流程依赖；`network-graph` 实体关联；`mindmap` 知识结构；`indented-tree` 目录层级；`organization-chart` 组织层级；`fishbone-diagram` 根因分析 | [层级与流向](references/hierarchy-flow.md)        |
 | 文本与表格 | `word-cloud` 词频概览；`table` 精确数据查阅                                                                                                                                                        | [文本与表格](references/text-table.md)            |
 | 数据叙事   | `summary` 带语义标注与行内可视化的文字摘要                                                                                                                                                         | [T8 Summary](references/summary.md)               |
@@ -30,6 +30,7 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 无法用上表中的图表准确表达时，说明限制并选择合适的替代方案，不编造 `type`。
 
 - 无序分类比较用 `column` / `bar`，时间趋势用 `line` / `area`。
+- 比较类目内的两个观测点时，用类目散点加 `dumbbell` 标注；对照实际值、逐类目标和绩效区间用 `bullet`。样本数、相对变化、判定等行级信息用 `sideColumns` 标注，不需要用透明条形借轴，也不需要逐点手写标注。
 - `pie` 用于同一整体的构成，通常不超过 5 类；类别多时考虑 `bar` 或 `treemap`。
 - 连续原始样本的分布用 `histogram`，多组分布比较用 `boxplot` / `violin`。
 - 有权重的流向用 `sankey`，步骤与依赖用 `flow-diagram`。
@@ -73,11 +74,13 @@ type CommonConfig = {
 
 传原始数值，不提前除以万或亿。默认紧凑单位由构造函数的 `locale` 决定（省略或 `en-US` 为 K/M/B/T，`zh-CN` 为万/亿/万亿），Tooltip 默认保留完整数值。用户明确指定时，按组件单独设置 D3 字符串：数值轴 `axisXFormat` / `axisYFormat`（条形图的数值仍是 Y，双轴图用 `series[n].axisYFormat`）、数据标签 `label.format`、提示框 `tooltip.format`、自动标注数值 `annotations[n].format`。不用全局 `numberFormat`，不生成 `axis.y.format`。`.1%` 会将 `0.125` 显示为 `12.5%`，不要用于已经乘以 100 的数据。`.4~s` 明确要求 SI 单位，十亿用 G，不是 B。
 
-数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 或 `tooltip` 块，下一行缩进写 `format ",.2f"`；轴格式直接写 `axisYFormat ".0%"`。饼图和水波图标签格式化的是比例。外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
+数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`bullet`、`scatter`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 或 `tooltip` 块，下一行缩进写 `format ",.2f"`；轴格式直接写 `axisYFormat ".0%"`。饼图和水波图标签格式化的是比例。外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
 
 需要标注时生成 JSON 配置的 `annotations` 数组，不要生成标注 Syntax。公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有图表都已接入标注，生成前读取标注参考。
 
 `render()` 接收 JSON 配置对象、以 `vis <type>` 开头的 Syntax 字符串，或 Summary 的 T8 文本。同类型重复渲染复用图表实例，切换类型时销毁旧图表。页面或组件卸载时调用 `destroy()`。
+
+`bar`、`column`（含分组和堆叠）和 `waterfall` 会自动隐藏重叠的数值标签，优先保留最大值和最小值。不要用 `label: true` 承诺显示全部数值，也不要为避让删减数据。需要逐项核对时，可放大图表、通过 Tooltip 查看原值或使用 `table`。
 
 ### 可复用主题与单图样式
 
@@ -171,6 +174,7 @@ style
 - 数组项写作 `- value`；对象数组后续字段与首字段对齐，树形数据通过 `children` 递归缩进。
 - 含空格的字符串加引号；引号内用 `\n` 表示换行、`\\` 表示一个反斜杠。数值、布尔值保持对应类型。
 - 需要复杂 ThemeSpec 时优先使用 JSON 或在构造函数中传入主题对象。
+- 类目轴的附列、哑铃连线和逐类目标刻线用 JSON 表达。
 
 按照 README 的 Markdown 集成方式，代码块标记为 `vis <type>`，正文省略该首行；宿主将语言标记与正文拼接后调用 `render()`：
 

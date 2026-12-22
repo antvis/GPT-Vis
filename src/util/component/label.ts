@@ -21,7 +21,9 @@ type IntervalLayout = {
   grouped?: boolean;
 };
 type LabelLayout =
-  IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'heatmap' | 'venn' };
+  | IntervalLayout
+  | { type: 'pie'; count: number }
+  | { type: 'funnel' | 'heatmap' | 'venn' | 'scatter' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
@@ -120,6 +122,12 @@ function getLabelRules(layout: LabelLayout, locale?: string): LabelRules {
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };
+    case 'scatter':
+      return {
+        defaultVisible: false,
+        position: 'outside',
+        transforms: [{ type: 'exceedAdjust' }, { type: 'overlapHide' }],
+      };
   }
 }
 
@@ -303,19 +311,29 @@ function getIntervalLabelRules(layout: IntervalLayout): LabelRules {
     defaultVisible: true,
     position: 'inside',
     inkBounds: (label) => inkBoxes.get(label),
-    transforms: [{ type: createIntervalLayout(layout, inkBoxes) }],
+    transforms: [{ type: createIntervalLayout(layout, inkBoxes) }, { type: 'overlapHide' }],
   };
 }
 
 function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakMap<Label, Box>) {
   let meter: CanvasRenderingContext2D | null | undefined;
+  const field = type === 'waterfall' ? '__value__' : 'value';
   return (): View['labelTransform'] => (labels) => {
     meter ??=
       typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+    let min = Infinity;
+    let max = -Infinity;
+    const values = new Map<Label, number>();
     for (const label of labels) {
       inkBoxes.delete(label);
       const mark = label.attr('dependentElement') as Label | undefined;
       if (!mark || !label.getElementById('text')) continue;
+      const value = label.attr('datum')?.[field];
+      if (Number.isFinite(value)) {
+        values.set(label, value);
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+      }
       const box = bounds(mark.getLocalBounds());
       const configuredFont = Number(label.attr('fontSize') ?? 12);
       const font = Number.isFinite(configuredFont) ? configuredFont : 12;
@@ -334,7 +352,15 @@ function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakM
         inkBoxes.set(label, translate(measured, left, top));
       }
     }
-    return labels;
+    // G2 keeps the first label in a collision. Prioritize raw extrema without
+    // changing the mark order or interpreting rounded, formatted text.
+    const extrema: Label[] = [];
+    const rest: Label[] = [];
+    for (const label of labels) {
+      const value = values.get(label);
+      (value === min || value === max ? extrema : rest).push(label);
+    }
+    return extrema.concat(rest);
   };
 }
 

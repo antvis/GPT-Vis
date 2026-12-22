@@ -163,7 +163,7 @@ type CalculationDefinition<T extends object, Options> = {
 };
 
 type StatisticOptions<T extends object> = NumericAnnotationOptions<LineStyle> & {
-  /** Logical data axis, independent of chart transposition. Defaults to y. */
+  /** Logical axis before transposition. Defaults to y, or x for categorical scatter. */
   axis?: 'x' | 'y';
   data?: Selection<T>;
 };
@@ -191,6 +191,10 @@ interface AnnotationDefinitions<T extends object> {
   };
   range: { g2: RangeOptions<T> };
   connector: { g2: ConnectorOptions<T>; g6: ConnectorOptions<T> };
+  dumbbell: { g2: { label?: never; style?: Omit<LineStyle, keyof LabelStyle> } };
+  sideColumns: {
+    g2: { columns: readonly { field: string; title?: string }[]; label?: never; style?: never };
+  };
   point: {
     g2: PointOptions<T> & {
       /** Draw dashed guides from the marker to the specified logical axes. */
