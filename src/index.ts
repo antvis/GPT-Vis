@@ -9,6 +9,8 @@ export { Bar } from './vis/bar';
 export type { BarConfig, BarDataItem } from './vis/bar';
 export { Boxplot } from './vis/boxplot';
 export type { BoxplotConfig, BoxplotDataItem } from './vis/boxplot';
+export { Bullet } from './vis/bullet';
+export type { BulletConfig, BulletDataItem } from './vis/bullet';
 export { Column } from './vis/column';
 export type { ColumnConfig, ColumnDataItem } from './vis/column';
 export { DualAxes } from './vis/dual-axes';

@@ -23,7 +23,9 @@ type IntervalLayout = {
   grouped?: boolean;
 };
 type LabelLayout =
-  IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'heatmap' | 'venn' };
+  | IntervalLayout
+  | { type: 'pie'; count: number }
+  | { type: 'funnel' | 'heatmap' | 'venn' | 'scatter' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
@@ -117,6 +119,12 @@ function getLabelRules(layout: LabelLayout): LabelRules {
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };
+    case 'scatter':
+      return {
+        defaultVisible: false,
+        position: 'outside',
+        transforms: [{ type: 'exceedAdjust' }, { type: 'overlapHide' }],
+      };
   }
 }
 

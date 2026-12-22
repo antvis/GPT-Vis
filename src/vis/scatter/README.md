@@ -22,9 +22,10 @@
 | type                  | string            | 必填     | -         | 图表类型，值为 "scatter"                            |
 | data                  | ScatterDataItem[] | 必填     | -         | 散点图数据                                          |
 | data[n].x             | number            | 必填     | -         | 横轴数值                                            |
-| data[n].y             | number            | 必填     | -         | 纵轴数值                                            |
+| data[n].y             | number \| string  | 必填     | -         | 纵轴数值或类目，同一图中不能混用两种类型            |
 | data[n].group         | string            | 选填     | -         | 分组名称，用于区分多组数据                          |
 | data[n].size          | number            | 选填     | -         | 人数等原始观测量，用于映射点面积，不是像素半径      |
+| data[n].label         | string \| number  | 选填     | -         | 点标签内容，空字符串隐藏该点的标签                  |
 | title                 | string            | 选填     | -         | 图表标题                                            |
 | axisXTitle            | string            | 选填     | -         | X 轴标题                                            |
 | axisYTitle            | string            | 选填     | -         | Y 轴标题                                            |
@@ -33,6 +34,8 @@
 | style.palette         | string[]          | 选填     | -         | 颜色映射，合法颜色值数组                            |
 
 有效 `size` 值必须是有限正数；有不同的有效值时，点面积与观测量成正比。未填、无效值或所有有效值相同时，使用普通散点大小。`style.mark.point.size` 仍设置普通散点的像素大小；大小随数据变化时，最大点的半径为该值的两倍。将此样式设为 `0` 会隐藏散点，但保留坐标轴和标注。
+
+点标签默认关闭，用顶层 `label: true` 或 `label: { format: '.1%' }` 开启。未提供 `data[n].label` 时，类目散点取横轴数值，双数值散点取纵轴数值。`format` 只格式化数值，不改变点的位置。
 
 ## 示例
 
