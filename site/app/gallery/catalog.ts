@@ -13,6 +13,8 @@ import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
 import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
+import * as capacityShift from '../../content/gallery/cases/performance-capacity-shift';
+import capacityShiftPreview from '../../content/gallery/cases/performance-capacity-shift/preview.webp';
 import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
 import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
@@ -276,6 +278,7 @@ const cases = {
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
+  'performance-capacity-shift': [capacityShift, capacityShiftPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);
