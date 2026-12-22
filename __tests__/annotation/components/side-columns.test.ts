@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bar } from '../../../src/vis/bar';
+import { Bullet } from '../../../src/vis/bullet';
 import { Column } from '../../../src/vis/column';
 import { Scatter } from '../../../src/vis/scatter';
 import { chartOptions } from '../../helpers/renderers';
@@ -17,6 +18,39 @@ beforeEach(() => {
 
 const columns = [{ field: 'context', title: 'Context' }];
 const sideColumns = { type: 'sideColumns', columns } as const;
+
+it('keeps headerless values aligned in compact bullets without duplicating tooltip entries', () => {
+  Bullet({ ...options, width: 302, height: 76 }).render({
+    data: [{ category: 'A', measures: [-1], targets: [3], total: '-1 kg' }],
+    compact: { axisLabels: true },
+    annotations: [
+      {
+        type: 'sideColumns',
+        columns: [{ field: 'total', title: '', align: 'right', tooltip: false }],
+      },
+    ],
+  });
+  const spec = chartOptions.at(-1);
+  expect(spec.insetTop).toBe(0);
+  expect(spec.children.at(-2).tooltip.items).toHaveLength(2);
+  const details = spec.children.at(-1);
+  expect(details.style.textAlign).toBe('right');
+  expect(details.style.visibility()).toBe('visible');
+  expect(details.data[0].text).toBe('-1 kg');
+});
+
+it('uses the field as tooltip fallback for a headerless column', () => {
+  const data = [{ y: 'A', x: 5, value: '5%' }];
+  Scatter(options).render({
+    data,
+    annotations: [
+      { type: 'sideColumns', columns: [{ field: 'value', title: '', align: 'center' }] },
+    ],
+  });
+  const [point, detail] = chartOptions.at(-1).children;
+  expect(detail.style.textAlign).toBe('center');
+  expect(point.tooltip.items.at(-1)(data[0])).toEqual({ name: 'value', value: '5%' });
+});
 
 describe('scatter side columns', () => {
   it('requires columns rather than accepting the old fields name as an alias', () => {

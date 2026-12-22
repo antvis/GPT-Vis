@@ -186,7 +186,17 @@ interface AnnotationDefinitions<T extends object> {
   connector: { g2: ConnectorOptions<T>; g6: ConnectorOptions<T> };
   dumbbell: { g2: { label?: never; style?: Omit<LineStyle, keyof LabelStyle> } };
   sideColumns: {
-    g2: { columns: readonly { field: string; title?: string }[]; label?: never; style?: never };
+    g2: {
+      columns: readonly {
+        field: string;
+        title?: string;
+        align?: 'left' | 'center' | 'right';
+        /** Disable for a formatted copy of a value already present in the tooltip. */
+        tooltip?: boolean;
+      }[];
+      label?: never;
+      style?: never;
+    };
   };
   point: {
     g2: PointOptions<T> & {

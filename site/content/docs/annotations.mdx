@@ -32,6 +32,8 @@ Logical X/Y refer to data mappings before transposition: line/area use `time/val
 
 Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/docs/charts#bullet-charts) works on categorical scatter, bullet, bar, and column charts.
 
+For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right', tooltip: false }] }`. Side columns accept `left` (default), `center`, or `right`. Empty titles reserve no header row when all titles are empty. Disable a column's tooltip only for duplicate values: narrow layouts may hide the column.
+
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
 
