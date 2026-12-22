@@ -49,6 +49,8 @@ Axis-specific annotations refer to the same `x` and `y`. With categories on `y`,
 
 ## Bullet charts
 
+For an inline comparison use `compact: true`. This hides the title, axes, legend and value labels while keeping the zero baseline. Use `compact: { axisLabels: true }` for category names, `legend: true` for the legend and `label: true` for values. `measureName` and `targetName` set the default series names in legends and tooltips. Target ticks have a separator in the chart background color.
+
 Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
 
 ```json

@@ -9,6 +9,9 @@ export type VisualizationTheme = BuiltinThemeName | ThemeSpec;
 /** Show, hide, or set a D3 number format for a chart's data labels. */
 export type DataLabelConfig = boolean | { format: string };
 
+/** Inline layout with optional sparse axis labels, without axis lines or ticks. */
+export type CompactConfig = boolean | { axisLabels?: boolean };
+
 /** Allow extra business fields on literals without requiring an index signature on interfaces. */
 export type WithFields<T> = T | (T & Record<string, unknown>);
 

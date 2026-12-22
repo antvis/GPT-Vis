@@ -51,6 +51,7 @@ type MeasureLayout = () => { insetTop: number; marginRight?: number };
 type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
+  compact?: boolean;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -217,6 +218,7 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
+  compact?: boolean;
   /** Composite charts can route annotation details to a dedicated hover mark. */
   tooltipMarkKey?: string;
   chartType: ChartType;
@@ -478,6 +480,7 @@ export function bindAnnotations<T extends object>(
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
   const context: G2AnnotationContext<T> = {
+    compact: binding.compact,
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
