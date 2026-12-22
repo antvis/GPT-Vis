@@ -1107,6 +1107,34 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/examples/concat</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/concat" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/concat" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/examples/concat</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/concat" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/concat" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/examples/facet</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/facet" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/facet" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/examples/facet</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/facet" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/facet" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/python-ai-sdk-pulse</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>

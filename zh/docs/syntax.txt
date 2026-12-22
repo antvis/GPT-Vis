@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/422-5e06573876741438.js"
 7:"static/chunks/3439-7ccd133c7afb8b35.js"
-8:"static/chunks/2243-5a54a49a65ca304f.js"
+8:"static/chunks/2243-b2e645cab4a35557.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-2c535e1f77089df1.js"
 b:I[64790,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -17,7 +17,7 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 1b:"MetadataBoundary"
 1c:I[90484,[],"$1b"]
 1e:I[27123,[],"default",1]
-:HL["/_next/static/css/344e5c1401f2c6c5.css","style"]
+:HL["/_next/static/css/757452cfab2caa48.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/31740e316c8e43ab.css","style"]
@@ -26,8 +26,8 @@ e:I[30359,["422","$6","3439","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 12:[["children",{"s":{"n":"slug","t":"c","k":"syntax","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q13"}]]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
-5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/344e5c1401f2c6c5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","syntax"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"e7pv_j5P4YGJw5yCeQ8cv"}
+5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","zh","docs","syntax"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"Fl78oqYx0uEtCY5AvWl2s"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -42,18 +42,130 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
 28:"static/chunks/2625-28ce317206f68eea.js"
-29:"static/chunks/193-b26d4894a91e1377.js"
-2a:"static/chunks/8946-527a15419e537888.js"
-2b:"static/chunks/1964-d5eb3d5c7dea1291.js"
-2c:"static/chunks/app/(zh)/zh/docs/page-dbf7c16d87a372d6.js"
-2d:I[90209,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"default"]
-2e:"static/chunks/6643-9576b83c0b16b88e.js"
-2f:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
-30:I[86699,["422","$6","2243","$8","6643","$2e","7858","$2f"],"DocsNavigation"]
-41:I[96680,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"CopyAction"]
-43:I[22243,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"default"]
-45:I[35801,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"ChartPreview"]
-31:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
+29:"static/chunks/9681-a0d69ec598bd11fb.js"
+2a:"static/chunks/8946-b0f3b360c8e9412a.js"
+2b:"static/chunks/1964-d81f359263f500ba.js"
+2c:"static/chunks/app/(zh)/zh/docs/page-b220247655015207.js"
+2d:I[90209,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"default"]
+2e:I[96680,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"CopyAction"]
+30:I[22243,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"default"]
+32:I[35801,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"ChartPreview"]
+49:"static/chunks/6643-9576b83c0b16b88e.js"
+4a:"static/chunks/app/(zh)/zh/docs/layout-4770589e0642cb31.js"
+4b:I[86699,["422","$6","2243","$8","6643","$49","7858","$4a"],"DocsNavigation"]
+2f:Tcbb,# JSON 与 Syntax
+
+使用结构化 JSON 或可读的 Syntax 描述图表。
+
+`render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
+
+## JSON 配置
+
+配置必须包含 `type`，取值为[支持的图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
+
+```typescript
+chart.render({
+  type: 'line',
+  title: 'Monthly revenue',
+  data: [
+    { time: 'Jan', value: 120 },
+    { time: 'Feb', value: 180 },
+    { time: 'Mar', value: 150 },
+  ],
+});
+```
+
+## 等价的 Syntax
+
+以 `vis` 和图表类型开头，通过缩进表达嵌套对象和数组项。
+
+```text
+vis line
+title Monthly revenue
+data
+  - time Jan
+    value 120
+  - time Feb
+    value 180
+  - time Mar
+    value 150
+```
+
+直接将字符串传给 `chart.render(syntax)`。流式场景每次传入完整的累积 Syntax，详见[流式渲染](/zh/docs/streaming)。
+
+## 数值与嵌套
+
+- 属性可写成 `key value` 或 `key: value`。
+- 数组项使用 `-`，其属性通过缩进表示。
+- 包含空格的文本使用引号。引号中的值保持字符串类型，例如 `"2026"` 和 `"true"`。
+- 引号内用 `\n` 换行，用 `\\` 表示一个反斜杠。例如，热力图数据项中的 `label "订单量\nz -3.5"` 会生成两行单元格文字。
+- 层级图中的 `children` 缩进到父项下方。
+- 视觉覆盖配置放在 `style` 中，数据和布局选项保留在文档规定的层级。
+
+```text
+vis mindmap
+data
+  - name "Project plan"
+    children
+      - name Research
+        children
+          - name "Market analysis"
+          - name "Feasibility study"
+      - name Development
+```
+
+## 各图表的数据结构
+
+不同图表使用不同字段。例如，折线图使用 `time` 和 `value`，条形图和柱状图使用 `category` 和 `value`，关系网络图使用 `nodes` 和 `edges`。
+
+```text
+vis dual-axes
+categories
+  - "North America"
+  - "Southeast Asia"
+  - Europe
+series
+  - type line
+    name Revenue
+    data
+      - 100
+      - 120
+      - 90
+  - type column
+    name Units
+    data
+      - 50
+      - 60
+      - 45
+```
+
+请在[图表类型参考](/zh/docs/charts)中查找符合数据结构的完整示例。
+
+## 文字摘要
+
+Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `render()`，在构造函数主题中配置外观。参见[摘要示例](/zh/examples/summary)。
+
+## 主题与局部样式
+
+向构造函数传入可复用的主题配置，统一整份报告的外观；单张图表支持的覆盖配置放在其 `style` 字段中。参见[主题](/zh/docs/themes)和[图表样式](/zh/docs/styles)。
+
+## 分析标注
+
+需要给图表加标注时，请使用 JSON 配置的 `annotations` 数组，图表 Syntax 不支持该数组。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。Summary 的文字强调使用 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
+
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": 1, "value": 20 },
+    { "time": 2, "value": 50 },
+    { "time": 3, "value": 30 }
+  ],
+  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
+}
+```
+14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"图表配置"]}],["$","$L2e",null,{"text":"$2f","label":"复制 Markdown"}]]}],[["$","span","visualization",{"id":"visualization"}]],["$","h1",null,{"className":"site-page-title","children":"JSON 与 Syntax"}],["$","p",null,{"className":"docs-description text-pretty","children":"使用结构化 JSON 或可读的 Syntax 描述图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":[["$","code",null,{"children":"render()"}]," 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。"]}],"\n",["$","span",null,{"id":"json-config"}],"\n",["$","h2",null,{"id":"json-configuration","children":"JSON 配置"}],"\n",["$","p",null,{"children":["配置必须包含 ",["$","code",null,{"children":"type"}],"，取值为",["$","$L30",null,{"href":"/zh/docs/charts","children":"支持的图表类型"}],"之一。具体的数据字段由图表类型决定。"]}],"\n","$L31","\n",["$","$L32",null,{"chartId":"syntax-line","json":{"type":"line","title":"Monthly revenue","data":[{"time":"Jan","value":120},{"time":"Feb","value":180},{"time":"Mar","value":150}]}}],"\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44"]}],"$L45","$L46","$L47"]}],"$L48"]
+4c:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
 
@@ -78,7 +190,7 @@ GPT-Vis 支持 [JSON 和 Syntax](/zh/docs/syntax)。处理流式响应时，随�
 <h2 id="next-steps">下一步</h2>
 
 [安装 Agent Skill](/zh/docs/agent-skill)、[通过 SDK 开始](/zh/docs/quickstart)，或浏览[全部图表类型](/zh/docs/charts)。
-32:T1e7e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+4d:T1e7e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
 
@@ -156,7 +268,7 @@ Use a shared theme configuration for the chart and table. Create report.html tha
 <h2 id="ask-for-an-analysis-annotation">生成分析标注</h2>
 
 Skill 包含独立的标注参考，说明分析标注、6 种基础标注、支持图表、数据目标及各项配置的 SDK 要求。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
-33:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
+4e:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="install">安装</h2>
 
@@ -251,7 +363,7 @@ chart.render({ type: 'table', data });
 组件卸载或不再需要图表时，调用 `chart.destroy()`。框架生命周期示例参见 [React 和 Vue](/zh/docs/integrations/frameworks)。
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
-34:Te80,import { ChartPreview } from '@/app/components/ChartPreview';
+4f:Te80,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
 
@@ -375,7 +487,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T3406,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+50:T3406,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
 
@@ -537,7 +649,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T7663,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+51:T7663,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -887,7 +999,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 <h2 id="annotation-styles">标注样式</h2>
 
 共享的 `label` 规则、`AnnotationStyle<Type>` 字段定义、各类型支持范围和 TypeScript 复用示例统一见[标注配置参考](/docs/reference/annotation-options)。报告整体外观使用[主题](/docs/themes)。
-37:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
+52:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。
 
@@ -925,7 +1037,7 @@ function onToken(token: string) {
 输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。
 
 主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。
-38:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+53:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 一份报告可以包含折线图、关系图、表格和文字摘要。通过 `theme` 传入可复用的 JSON 对象，统一颜色、字体和视觉细节。自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。
 
@@ -1070,7 +1182,7 @@ data
 <h2 id="next-steps">下一步</h2>
 
 受支持的字段请看[主题配置参考](/zh/docs/reference/theme-spec)，单张图表的覆盖方式请看[图表样式](/zh/docs/styles)。主题控制外观，数据、布局和图表行为仍由图表配置控制。
-39:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
+54:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
 
 使用 `theme` 统一整份报告的外观。如果某张图表需要不同的配色或图形样式，在渲染配置中设置 `style`。
 
@@ -1141,7 +1253,7 @@ style
 <h2 id="keep-node-category-colors">保留节点分类配色</h2>
 
 固定的 `style.node.fill` 优先于调色板，主题 `charts` 中的覆盖配置也是如此。如果希望关系图中的节点保持不同的分类颜色，请移除固定填充色；仍可统一设置描边、圆角和标签。
-3a:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+55:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
 
 <h2 id="react">React</h2>
 
@@ -1219,7 +1331,7 @@ onBeforeUnmount(() => chart?.destroy());
 容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
 
 需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
-3b:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
+56:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
 
 <h2 id="author-a-visualization-fence">编写图表代码块</h2>
 
@@ -1299,7 +1411,7 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 每个图表实例创建时传入统一主题。处理流式 Markdown 时，尽量保留实例，使用累积 Syntax 更新；反复替换整个 HTML 会导致图表重复创建。
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
-3c:T112b,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
+57:T112b,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
 
 <h2 id="base-component">基础组件</h2>
 
@@ -1456,7 +1568,7 @@ export default function MyChart() {
 - `organization-chart` — 组织层级
 
 - `indented-tree` — 缩进层级
-3d:Td1e,<h2 id="ava">AVA</h2>
+58:Td93,<h2 id="ava">AVA</h2>
 
 [AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
 
@@ -1479,7 +1591,7 @@ if (visualization) {
 
 <h3 id="analytical-expression">分析表达能力</h3>
 
-GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。[查看交互示例](/zh/examples/annotations)。误差线、分面和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。
+GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考、阈值、区间、中心和求交，可从传入的数据计算这些受支持的结果。你可以[查看标注示例](/zh/examples/annotations)，也可以用[组合图](/zh/examples/concat)并排排列图表，或用[分面图](/zh/examples/facet)对比分组。误差线和结构化选择事件仍在规划中；数据库查询、预测和业务解释仍由 AVA 或应用负责。
 
 <h2 id="mcp">MCP</h2>
 
@@ -1506,7 +1618,7 @@ GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考
 <h2 id="previous-major-version">旧版文档</h2>
 
 基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-3e:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
+59:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
 
 <h2 id="shape">配置结构</h2>
 
@@ -1574,7 +1686,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-3f:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+5a:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1639,142 +1751,133 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
 Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
-11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L30",null,{"searchable":[{"slug":"introduction","text":"$31"},{"slug":"agent-skill","text":"$32"},{"slug":"quickstart","text":"$33"},{"slug":"syntax","text":"$34"},{"slug":"charts","text":"$35"},{"slug":"annotations","text":"$36"},{"slug":"streaming","text":"$37"},{"slug":"themes","text":"$38"},{"slug":"styles","text":"$39"},{"slug":"integrations/frameworks","text":"$3a"},{"slug":"integrations/markdown","text":"$3b"},{"slug":"integrations/shadcn","text":"$3c"},{"slug":"integrations/ecosystem","text":"$3d"},{"slug":"reference/theme-spec","text":"$3e"},{"slug":"reference/annotation-options","text":"$3f"},{"slug":"reference/api","text":"<h2 id=\"constructor\">构造函数</h2>\n\n```js\nnew GPTVis(options: VisualizationOptions)\n```\n\n创建 GPTVis 实例，参数如下：\n\n- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。\n- width?: number — 图表宽度，单位为像素。\n- height?: number — 图表高度，单位为像素。\n- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。\n- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。\n- locale?: string — 包装器标签语言，默认 `zh-CN`。\n\n<h2 id=\"render\">render()</h2>\n\n```ts\ngptVis.render(config: string | GPTVisConfig): void\n```\n\n渲染可视化内容，接受以下两种输入：\n\n- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)\n- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)\n\n<h2 id=\"destroy\">destroy()</h2>\n\n```js\ngptVis.destroy(): void\n```\n\n销毁 GPTVis 实例并清理已分配的资源。\n"}]}]]}],"$L40"]}]
-42:Tcbb,# JSON 与 Syntax
+5b:T11a3,import { ChartPreview } from '@/app/components/ChartPreview';
 
-使用结构化 JSON 或可读的 Syntax 描述图表。
+<h2 id="constructor">构造函数</h2>
 
-`render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
-
-## JSON 配置
-
-配置必须包含 `type`，取值为[支持的图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
-
-```typescript
-chart.render({
-  type: 'line',
-  title: 'Monthly revenue',
-  data: [
-    { time: 'Jan', value: 120 },
-    { time: 'Feb', value: 180 },
-    { time: 'Mar', value: 150 },
-  ],
-});
+```js
+new GPTVis(options: VisualizationOptions)
 ```
 
-## 等价的 Syntax
+创建 GPTVis 实例，参数如下：
 
-以 `vis` 和图表类型开头，通过缩进表达嵌套对象和数组项。
+- container: `string | HTMLElement` — 容器元素或 CSS 选择器，必填。
+- width?: number — 图表宽度，单位为像素。
+- height?: number — 图表高度，单位为像素。
+- theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。
+- wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。
+- locale?: string — 包装器标签语言，默认 `zh-CN`。
 
-```text
-vis line
-title Monthly revenue
-data
-  - time Jan
-    value 120
-  - time Feb
-    value 180
-  - time Mar
-    value 150
+<h2 id="render">render()</h2>
+
+```ts
+gptVis.render(config: string | GPTVisConfig): void
 ```
 
-直接将字符串传给 `chart.render(syntax)`。流式场景每次传入完整的累积 Syntax，详见[流式渲染](/zh/docs/streaming)。
+渲染可视化内容，接受以下两种输入：
 
-## 数值与嵌套
+- 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)
+- GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)
 
-- 属性可写成 `key value` 或 `key: value`。
-- 数组项使用 `-`，其属性通过缩进表示。
-- 包含空格的文本使用引号。引号中的值保持字符串类型，例如 `"2026"` 和 `"true"`。
-- 引号内用 `\n` 换行，用 `\\` 表示一个反斜杠。例如，热力图数据项中的 `label "订单量\nz -3.5"` 会生成两行单元格文字。
-- 层级图中的 `children` 缩进到父项下方。
-- 视觉覆盖配置放在 `style` 中，数据和布局选项保留在文档规定的层级。
+<h2 id="panel-charts">组合与分面</h2>
 
-```text
-vis mindmap
-data
-  - name "Project plan"
-    children
-      - name Research
-        children
-          - name "Market analysis"
-          - name "Feasibility study"
-      - name Development
+将一个配置对象传给 `render()`。两种面板图均支持 `title`、`subtitle`、`theme`、`style`。子图可替换主题，局部样式覆盖继承的样式。面板按顺序换行，空间不足时整组高度可超过 `height`。以下示例基于当前源码，1.6.0 尚不支持。不能嵌套使用，也不接受 `vis` 语法。
+
+| 模式                                    | 支持的子图类型                                    |
+| --------------------------------------- | ------------------------------------------------- |
+| `concat`，各子图独立定标                | `bar`、`column`、`line`、`area`、`scatter`、`pie` |
+| `concat`，设置 `shareScales: ['value']` | `bar`、`column`、`line`、`area`                   |
+| `facet`，使用同一个 `chart` 模板        | `bar`、`column`、`line`、`area`、`scatter`        |
+| `facet`，设置 `includeOverall: true`    | 仅当 `chart.type` 为 `scatter` 时支持             |
+
+### 多张独立图：`concat`
+
+`charts` 中每张图自带数据，可混排上表支持的类型。默认各自定标。数值单位可比时，可对支持共享的子图设置 `shareScales: ['value']`，统一数值域和刻度。除纯折线组合外，共享范围包含零点。堆叠按各面板分别累计。
+
+<ChartPreview
+  chartId="api-concat"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'concat',
+    title: '订单概览',
+    charts: [
+      {
+        type: 'line',
+        title: '月度订单',
+        data: [
+          { time: '1 月', value: 95 },
+          { time: '2 月', value: 120 },
+          { time: '3 月', value: 85 },
+        ],
+      },
+      {
+        type: 'pie',
+        title: '渠道构成',
+        data: [
+          { category: '门店', value: 90 },
+          { category: '线上', value: 210 },
+        ],
+      },
+    ],
+  }}
+/>
+
+### 一份数据按字段拆分：`facet`
+
+`by` 指向每行上的非空字符串字段，`chart` 是不含 `title`、`data` 的单图模板。面板按字段值首次出现的顺序排列，共享坐标域，缺失类别留空。时间类型必须一致，字符串时间按期望顺序输入。行上的 `group` 决定系列，同一系列跨面板保持同色。
+
+当 `chart.type` 为 `scatter` 时，`includeOverall: true` 在首格用原始数据画出所有点，不聚合也不拟合。其他模板不接受此属性：同一类别或时间点可能在不同面板重复，直接合并会产生重叠柱条或错误连线，库也无法推断应求和、平均还是重新计算比例。需要这类总体图时，先按业务口径汇总，再用 `concat` 把总体和明细放在一起。
+
+设置 `group` 后，分面上方会按系列首次出现的顺序显示一份完整图例。图例仅用于说明颜色，不支持点击筛选。`concat` 各子图保留独立图例。
+
+<ChartPreview
+  chartId="api-facet"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'facet',
+    by: 'region',
+    chart: { type: 'column', axisYTitle: '订单数' },
+    data: [
+      { region: '华东', category: '门店', value: 90 },
+      { region: '华东', category: '线上', value: 130 },
+      { region: '华南', category: '线上', value: 80 },
+    ],
+  }}
+/>
+
+<h2 id="destroy">destroy()</h2>
+
+```js
+gptVis.destroy(): void
 ```
 
-## 各图表的数据结构
-
-不同图表使用不同字段。例如，折线图使用 `time` 和 `value`，条形图和柱状图使用 `category` 和 `value`，关系网络图使用 `nodes` 和 `edges`。
-
-```text
-vis dual-axes
-categories
-  - "North America"
-  - "Southeast Asia"
-  - Europe
-series
-  - type line
-    name Revenue
-    data
-      - 100
-      - 120
-      - 90
-  - type column
-    name Units
-    data
-      - 50
-      - 60
-      - 45
-```
-
-请在[图表类型参考](/zh/docs/charts)中查找符合数据结构的完整示例。
-
-## 文字摘要
-
-Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `render()`，在构造函数主题中配置外观。参见[摘要示例](/zh/examples/summary)。
-
-## 主题与局部样式
-
-向构造函数传入可复用的主题配置，统一整份报告的外观；单张图表支持的覆盖配置放在其 `style` 字段中。参见[主题](/zh/docs/themes)和[图表样式](/zh/docs/styles)。
-
-## 分析标注
-
-需要给图表加标注时，请使用 JSON 配置的 `annotations` 数组，图表 Syntax 不支持该数组。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。Summary 的文字强调使用 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
-
-```json
-{
-  "type": "line",
-  "data": [
-    { "time": 1, "value": 20 },
-    { "time": 2, "value": 50 },
-    { "time": 3, "value": 30 }
-  ],
-  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
-}
-```
-14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"图表配置"]}],["$","$L41",null,{"text":"$42","label":"复制 Markdown"}]]}],[["$","span","visualization",{"id":"visualization"}]],["$","h1",null,{"className":"site-page-title","children":"JSON 与 Syntax"}],["$","p",null,{"className":"docs-description text-pretty","children":"使用结构化 JSON 或可读的 Syntax 描述图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":[["$","code",null,{"children":"render()"}]," 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。"]}],"\n",["$","span",null,{"id":"json-config"}],"\n",["$","h2",null,{"id":"json-configuration","children":"JSON 配置"}],"\n",["$","p",null,{"children":["配置必须包含 ",["$","code",null,{"children":"type"}],"，取值为",["$","$L43",null,{"href":"/zh/docs/charts","children":"支持的图表类型"}],"之一。具体的数据字段由图表类型决定。"]}],"\n","$L44","\n",["$","$L45",null,{"chartId":"syntax-line","json":{"type":"line","title":"Monthly revenue","data":[{"time":"Jan","value":120},{"time":"Feb","value":180},{"time":"Mar","value":150}]}}],"\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57"]}],"$L58","$L59","$L5a"]}],"$L5b"]
-5c:I[40042,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"DocsToc"]
-5d:I[40126,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","193","$29","8946","$2a","1964","$2b","6337","$2c"],"CopyButton"]
-40:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L43",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2d",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L30",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2d",null,{"ref":"$undefined","icon":"$40:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-46:["$","h2",null,{"id":"equivalent-syntax","children":"等价的 Syntax"}]
-47:["$","p",null,{"children":["以 ",["$","code",null,{"children":"vis"}]," 和图表类型开头，通过缩进表达嵌套对象和数组项。"]}]
-49:["$","p",null,{"children":["直接将字符串传给 ",["$","code",null,{"children":"chart.render(syntax)"}],"。流式场景每次传入完整的累积 Syntax，详见",["$","$L43",null,{"href":"/zh/docs/streaming","children":"流式渲染"}],"。"]}]
-4a:["$","h2",null,{"id":"values-and-nesting","children":"数值与嵌套"}]
-4b:["$","ul",null,{"children":["\n",["$","li",null,{"children":["属性可写成 ",["$","code",null,{"children":"key value"}]," 或 ",["$","code",null,{"children":"key: value"}],"。"]}],"\n",["$","li",null,{"children":["数组项使用 ",["$","code",null,{"children":"-"}],"，其属性通过缩进表示。"]}],"\n",["$","li",null,{"children":["包含空格的文本使用引号。引号中的值保持字符串类型，例如 ",["$","code",null,{"children":"\"2026\""}]," 和 ",["$","code",null,{"children":"\"true\""}],"。"]}],"\n",["$","li",null,{"children":["引号内用 ",["$","code",null,{"children":"\\n"}]," 换行，用 ",["$","code",null,{"children":"\\\\"}]," 表示一个反斜杠。例如，热力图数据项中的 ",["$","code",null,{"children":"label \"订单量\\nz -3.5\""}]," 会生成两行单元格文字。"]}],"\n",["$","li",null,{"children":["层级图中的 ",["$","code",null,{"children":"children"}]," 缩进到父项下方。"]}],"\n",["$","li",null,{"children":["视觉覆盖配置放在 ",["$","code",null,{"children":"style"}]," 中，数据和布局选项保留在文档规定的层级。"]}],"\n"]}]
-4d:["$","h2",null,{"id":"chart-specific-data-shapes","children":"各图表的数据结构"}]
-4e:["$","p",null,{"children":["不同图表使用不同字段。例如，折线图使用 ",["$","code",null,{"children":"time"}]," 和 ",["$","code",null,{"children":"value"}],"，条形图和柱状图使用 ",["$","code",null,{"children":"category"}]," 和 ",["$","code",null,{"children":"value"}],"，关系网络图使用 ",["$","code",null,{"children":"nodes"}]," 和 ",["$","code",null,{"children":"edges"}],"。"]}]
-50:["$","p",null,{"children":["请在",["$","$L43",null,{"href":"/zh/docs/charts","children":"图表类型参考"}],"中查找符合数据结构的完整示例。"]}]
-51:["$","h2",null,{"id":"text-summaries","children":"文字摘要"}]
-52:["$","p",null,{"children":["Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 ",["$","code",null,{"children":"render()"}],"，在构造函数主题中配置外观。参见",["$","$L43",null,{"href":"/zh/examples/summary","children":"摘要示例"}],"。"]}]
-53:["$","h2",null,{"id":"themes-and-local-styles","children":"主题与局部样式"}]
-54:["$","p",null,{"children":["向构造函数传入可复用的主题配置，统一整份报告的外观；单张图表支持的覆盖配置放在其 ",["$","code",null,{"children":"style"}]," 字段中。参见",["$","$L43",null,{"href":"/zh/docs/themes","children":"主题"}],"和",["$","$L43",null,{"href":"/zh/docs/styles","children":"图表样式"}],"。"]}]
-55:["$","h2",null,{"id":"annotations","children":"分析标注"}]
-56:["$","p",null,{"children":["需要给图表加标注时，请使用 JSON 配置的 ",["$","code",null,{"children":"annotations"}]," 数组，图表 Syntax 不支持该数组。算法参数放在标注 ",["$","code",null,{"children":"data"}]," 外，详见",["$","$L43",null,{"href":"/zh/docs/annotations","children":"标注配置与图表支持"}],"。Summary 的文字强调使用 ",["$","code",null,{"children":"{ type: \"summary\", text, annotations }"}]," 对象，",["$","code",null,{"children":"text"}]," 仍为 T8。"]}]
-58:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
-59:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L43",null,{"href":"/docs/quickstart","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"SDK 快速开始"}]]}],["$","$L43",null,{"href":"/docs/charts","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"图表类型"}]]}]]}]
-5a:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
-5b:["$","$L5c","syntax",{}]
-44:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L5d",null,{"text":"chart.render({\n  type: 'line',\n  title: 'Monthly revenue',\n  data: [\n    { time: 'Jan', value: 120 },\n    { time: 'Feb', value: 180 },\n    { time: 'Mar', value: 150 },\n  ],\n});","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"chart."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","2",{"style":{"color":"#24292E"},"children":"({"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  type: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'line'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  title: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Monthly revenue'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  data: ["}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Jan'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"120"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Feb'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"180"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Mar'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"150"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ],"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"});"}]],false]}]]}]}]}]]}]
-48:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5d",null,{"text":"vis line\ntitle Monthly revenue\ndata\n  - time Jan\n    value 120\n  - time Feb\n    value 180\n  - time Mar\n    value 150","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis line"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"title Monthly revenue"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"data"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"  - time Jan"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"    value 120"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"  - time Feb"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"    value 180"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"  - time Mar"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"    value 150"}]],false]}]]}]}]}]]}]
-4c:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5d",null,{"text":"vis mindmap\ndata\n  - name \"Project plan\"\n    children\n      - name Research\n        children\n          - name \"Market analysis\"\n          - name \"Feasibility study\"\n      - name Development","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis mindmap"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"data"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"  - name \"Project plan\""}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"    children"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"      - name Research"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"        children"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"          - name \"Market analysis\""}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"          - name \"Feasibility study\""}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"      - name Development"}]],false]}]]}]}]}]]}]
-4f:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5d",null,{"text":"vis dual-axes\ncategories\n  - \"North America\"\n  - \"Southeast Asia\"\n  - Europe\nseries\n  - type line\n    name Revenue\n    data\n      - 100\n      - 120\n      - 90\n  - type column\n    name Units\n    data\n      - 50\n      - 60\n      - 45","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis dual-axes"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"categories"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"  - \"North America\""}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"  - \"Southeast Asia\""}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"  - Europe"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"series"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"  - type line"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"    name Revenue"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"    data"}]],"\n"]}],["$","span","9",{"children":[[["$","span","0",{"style":{},"children":"      - 100"}]],"\n"]}],["$","span","10",{"children":[[["$","span","0",{"style":{},"children":"      - 120"}]],"\n"]}],["$","span","11",{"children":[[["$","span","0",{"style":{},"children":"      - 90"}]],"\n"]}],["$","span","12",{"children":[[["$","span","0",{"style":{},"children":"  - type column"}]],"\n"]}],["$","span","13",{"children":[[["$","span","0",{"style":{},"children":"    name Units"}]],"\n"]}],["$","span","14",{"children":[[["$","span","0",{"style":{},"children":"    data"}]],"\n"]}],["$","span","15",{"children":[[["$","span","0",{"style":{},"children":"      - 50"}]],"\n"]}],["$","span","16",{"children":[[["$","span","0",{"style":{},"children":"      - 60"}]],"\n"]}],["$","span","17",{"children":[[["$","span","0",{"style":{},"children":"      - 45"}]],false]}]]}]}]}]]}]
-57:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"json"}],["$","$L5d",null,{"text":"{\n  \"type\": \"line\",\n  \"data\": [\n    { \"time\": 1, \"value\": 20 },\n    { \"time\": 2, \"value\": 50 },\n    { \"time\": 3, \"value\": 30 }\n  ],\n  \"annotations\": [{ \"type\": \"mean\" }, { \"type\": \"thresholdY\", \"threshold\": 40 }]\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"{"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#032F62"},"children":"\"line\""}],["$","span","4",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"data\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": ["}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"1"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"20"}],["$","span","8",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"2"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"50"}],["$","span","8",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"3"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"30"}],["$","span","8",{"style":{"color":"#24292E"},"children":" }"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ],"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"annotations\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": [{ "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","4",{"style":{"color":"#24292E"},"children":": "}],["$","span","5",{"style":{"color":"#032F62"},"children":"\"mean\""}],["$","span","6",{"style":{"color":"#24292E"},"children":" }, { "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","8",{"style":{"color":"#24292E"},"children":": "}],["$","span","9",{"style":{"color":"#032F62"},"children":"\"thresholdY\""}],["$","span","10",{"style":{"color":"#24292E"},"children":", "}],["$","span","11",{"style":{"color":"#005CC5"},"children":"\"threshold\""}],["$","span","12",{"style":{"color":"#24292E"},"children":": "}],["$","span","13",{"style":{"color":"#005CC5"},"children":"40"}],["$","span","14",{"style":{"color":"#24292E"},"children":" }]"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]]}]}]}]]}]
+销毁 GPTVis 实例并清理已分配的资源。
+11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L4b",null,{"searchable":[{"slug":"introduction","text":"$4c"},{"slug":"agent-skill","text":"$4d"},{"slug":"quickstart","text":"$4e"},{"slug":"syntax","text":"$4f"},{"slug":"charts","text":"$50"},{"slug":"annotations","text":"$51"},{"slug":"streaming","text":"$52"},{"slug":"themes","text":"$53"},{"slug":"styles","text":"$54"},{"slug":"integrations/frameworks","text":"$55"},{"slug":"integrations/markdown","text":"$56"},{"slug":"integrations/shadcn","text":"$57"},{"slug":"integrations/ecosystem","text":"$58"},{"slug":"reference/theme-spec","text":"$59"},{"slug":"reference/annotation-options","text":"$5a"},{"slug":"reference/api","text":"$5b"}]}]]}],"$L5c"]}]
+5d:I[40042,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"DocsToc"]
+5e:I[40126,["9185","$20","1600","$21","146","$22","422","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1964","$2b","6337","$2c"],"CopyButton"]
+33:["$","h2",null,{"id":"equivalent-syntax","children":"等价的 Syntax"}]
+34:["$","p",null,{"children":["以 ",["$","code",null,{"children":"vis"}]," 和图表类型开头，通过缩进表达嵌套对象和数组项。"]}]
+36:["$","p",null,{"children":["直接将字符串传给 ",["$","code",null,{"children":"chart.render(syntax)"}],"。流式场景每次传入完整的累积 Syntax，详见",["$","$L30",null,{"href":"/zh/docs/streaming","children":"流式渲染"}],"。"]}]
+37:["$","h2",null,{"id":"values-and-nesting","children":"数值与嵌套"}]
+38:["$","ul",null,{"children":["\n",["$","li",null,{"children":["属性可写成 ",["$","code",null,{"children":"key value"}]," 或 ",["$","code",null,{"children":"key: value"}],"。"]}],"\n",["$","li",null,{"children":["数组项使用 ",["$","code",null,{"children":"-"}],"，其属性通过缩进表示。"]}],"\n",["$","li",null,{"children":["包含空格的文本使用引号。引号中的值保持字符串类型，例如 ",["$","code",null,{"children":"\"2026\""}]," 和 ",["$","code",null,{"children":"\"true\""}],"。"]}],"\n",["$","li",null,{"children":["引号内用 ",["$","code",null,{"children":"\\n"}]," 换行，用 ",["$","code",null,{"children":"\\\\"}]," 表示一个反斜杠。例如，热力图数据项中的 ",["$","code",null,{"children":"label \"订单量\\nz -3.5\""}]," 会生成两行单元格文字。"]}],"\n",["$","li",null,{"children":["层级图中的 ",["$","code",null,{"children":"children"}]," 缩进到父项下方。"]}],"\n",["$","li",null,{"children":["视觉覆盖配置放在 ",["$","code",null,{"children":"style"}]," 中，数据和布局选项保留在文档规定的层级。"]}],"\n"]}]
+3a:["$","h2",null,{"id":"chart-specific-data-shapes","children":"各图表的数据结构"}]
+3b:["$","p",null,{"children":["不同图表使用不同字段。例如，折线图使用 ",["$","code",null,{"children":"time"}]," 和 ",["$","code",null,{"children":"value"}],"，条形图和柱状图使用 ",["$","code",null,{"children":"category"}]," 和 ",["$","code",null,{"children":"value"}],"，关系网络图使用 ",["$","code",null,{"children":"nodes"}]," 和 ",["$","code",null,{"children":"edges"}],"。"]}]
+3d:["$","p",null,{"children":["请在",["$","$L30",null,{"href":"/zh/docs/charts","children":"图表类型参考"}],"中查找符合数据结构的完整示例。"]}]
+3e:["$","h2",null,{"id":"text-summaries","children":"文字摘要"}]
+3f:["$","p",null,{"children":["Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 ",["$","code",null,{"children":"render()"}],"，在构造函数主题中配置外观。参见",["$","$L30",null,{"href":"/zh/examples/summary","children":"摘要示例"}],"。"]}]
+40:["$","h2",null,{"id":"themes-and-local-styles","children":"主题与局部样式"}]
+41:["$","p",null,{"children":["向构造函数传入可复用的主题配置，统一整份报告的外观；单张图表支持的覆盖配置放在其 ",["$","code",null,{"children":"style"}]," 字段中。参见",["$","$L30",null,{"href":"/zh/docs/themes","children":"主题"}],"和",["$","$L30",null,{"href":"/zh/docs/styles","children":"图表样式"}],"。"]}]
+42:["$","h2",null,{"id":"annotations","children":"分析标注"}]
+43:["$","p",null,{"children":["需要给图表加标注时，请使用 JSON 配置的 ",["$","code",null,{"children":"annotations"}]," 数组，图表 Syntax 不支持该数组。算法参数放在标注 ",["$","code",null,{"children":"data"}]," 外，详见",["$","$L30",null,{"href":"/zh/docs/annotations","children":"标注配置与图表支持"}],"。Summary 的文字强调使用 ",["$","code",null,{"children":"{ type: \"summary\", text, annotations }"}]," 对象，",["$","code",null,{"children":"text"}]," 仍为 T8。"]}]
+45:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
+46:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L30",null,{"href":"/docs/quickstart","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"SDK 快速开始"}]]}],["$","$L30",null,{"href":"/docs/charts","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"图表类型"}]]}]]}]
+47:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
+48:["$","$L5d","syntax",{}]
+5c:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L30",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2d",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L4b",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2d",null,{"ref":"$undefined","icon":"$5c:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+31:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"typescript"}],["$","$L5e",null,{"text":"chart.render({\n  type: 'line',\n  title: 'Monthly revenue',\n  data: [\n    { time: 'Jan', value: 120 },\n    { time: 'Feb', value: 180 },\n    { time: 'Mar', value: 150 },\n  ],\n});","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"chart."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","2",{"style":{"color":"#24292E"},"children":"({"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  type: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'line'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  title: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Monthly revenue'"}],["$","span","2",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  data: ["}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Jan'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"120"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Feb'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"180"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { time: "}],["$","span","1",{"style":{"color":"#032F62"},"children":"'Mar'"}],["$","span","2",{"style":{"color":"#24292E"},"children":", value: "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"150"}],["$","span","4",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ],"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"});"}]],false]}]]}]}]}]]}]
+35:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5e",null,{"text":"vis line\ntitle Monthly revenue\ndata\n  - time Jan\n    value 120\n  - time Feb\n    value 180\n  - time Mar\n    value 150","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis line"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"title Monthly revenue"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"data"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"  - time Jan"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"    value 120"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"  - time Feb"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"    value 180"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"  - time Mar"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"    value 150"}]],false]}]]}]}]}]]}]
+39:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5e",null,{"text":"vis mindmap\ndata\n  - name \"Project plan\"\n    children\n      - name Research\n        children\n          - name \"Market analysis\"\n          - name \"Feasibility study\"\n      - name Development","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis mindmap"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"data"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"  - name \"Project plan\""}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"    children"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"      - name Research"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"        children"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"          - name \"Market analysis\""}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"          - name \"Feasibility study\""}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"      - name Development"}]],false]}]]}]}]}]]}]
+3c:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"text"}],["$","$L5e",null,{"text":"vis dual-axes\ncategories\n  - \"North America\"\n  - \"Southeast Asia\"\n  - Europe\nseries\n  - type line\n    name Revenue\n    data\n      - 100\n      - 120\n      - 90\n  - type column\n    name Units\n    data\n      - 50\n      - 60\n      - 45","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{},"children":"vis dual-axes"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{},"children":"categories"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{},"children":"  - \"North America\""}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{},"children":"  - \"Southeast Asia\""}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{},"children":"  - Europe"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{},"children":"series"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{},"children":"  - type line"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{},"children":"    name Revenue"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{},"children":"    data"}]],"\n"]}],["$","span","9",{"children":[[["$","span","0",{"style":{},"children":"      - 100"}]],"\n"]}],["$","span","10",{"children":[[["$","span","0",{"style":{},"children":"      - 120"}]],"\n"]}],["$","span","11",{"children":[[["$","span","0",{"style":{},"children":"      - 90"}]],"\n"]}],["$","span","12",{"children":[[["$","span","0",{"style":{},"children":"  - type column"}]],"\n"]}],["$","span","13",{"children":[[["$","span","0",{"style":{},"children":"    name Units"}]],"\n"]}],["$","span","14",{"children":[[["$","span","0",{"style":{},"children":"    data"}]],"\n"]}],["$","span","15",{"children":[[["$","span","0",{"style":{},"children":"      - 50"}]],"\n"]}],["$","span","16",{"children":[[["$","span","0",{"style":{},"children":"      - 60"}]],"\n"]}],["$","span","17",{"children":[[["$","span","0",{"style":{},"children":"      - 45"}]],false]}]]}]}]}]]}]
+44:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"json"}],["$","$L5e",null,{"text":"{\n  \"type\": \"line\",\n  \"data\": [\n    { \"time\": 1, \"value\": 20 },\n    { \"time\": 2, \"value\": 50 },\n    { \"time\": 3, \"value\": 30 }\n  ],\n  \"annotations\": [{ \"type\": \"mean\" }, { \"type\": \"thresholdY\", \"threshold\": 40 }]\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"{"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#032F62"},"children":"\"line\""}],["$","span","4",{"style":{"color":"#24292E"},"children":","}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"data\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": ["}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"1"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"20"}],["$","span","8",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"2"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"50"}],["$","span","8",{"style":{"color":"#24292E"},"children":" },"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    { "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"time\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"3"}],["$","span","4",{"style":{"color":"#24292E"},"children":", "}],["$","span","5",{"style":{"color":"#005CC5"},"children":"\"value\""}],["$","span","6",{"style":{"color":"#24292E"},"children":": "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"30"}],["$","span","8",{"style":{"color":"#24292E"},"children":" }"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ],"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#005CC5"},"children":"\"annotations\""}],["$","span","2",{"style":{"color":"#24292E"},"children":": [{ "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","4",{"style":{"color":"#24292E"},"children":": "}],["$","span","5",{"style":{"color":"#032F62"},"children":"\"mean\""}],["$","span","6",{"style":{"color":"#24292E"},"children":" }, { "}],["$","span","7",{"style":{"color":"#005CC5"},"children":"\"type\""}],["$","span","8",{"style":{"color":"#24292E"},"children":": "}],["$","span","9",{"style":{"color":"#032F62"},"children":"\"thresholdY\""}],["$","span","10",{"style":{"color":"#24292E"},"children":", "}],["$","span","11",{"style":{"color":"#005CC5"},"children":"\"threshold\""}],["$","span","12",{"style":{"color":"#24292E"},"children":": "}],["$","span","13",{"style":{"color":"#005CC5"},"children":"40"}],["$","span","14",{"style":{"color":"#24292E"},"children":" }]"}]],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]]}]}]}]]}]
