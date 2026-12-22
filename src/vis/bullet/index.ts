@@ -9,6 +9,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
+  CompactConfig,
   DataLabelConfig,
   ThemeStyle,
   TooltipConfig,
@@ -44,6 +45,11 @@ export type BulletConfig = {
   data: readonly WithFields<BulletDataItem>[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
+  compact?: CompactConfig;
+  /** Show series keys, hidden by default in compact mode. */
+  legend?: boolean;
+  measureName?: string;
+  targetName?: string;
   annotations?: RendererAnnotation<BulletDataItem, 'g2', 'bullet'>[];
   label?: DataLabelConfig;
   title?: string;
@@ -82,8 +88,12 @@ export const Bullet = ({
     destroy();
     chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
+    const compact = !!config.compact;
+    const labels = typeof config.compact === 'object' && config.compact.axisLabels;
+    const legend = config.legend ?? !compact;
+    const thickness = compact ? 9 : 14;
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
-      prepareBulletRows(config.data ?? [], locale);
+      prepareBulletRows(config, locale);
     const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
     const { theme: rendererTheme } = appearance;
     const categories = rows.map(({ category }) => category);
@@ -111,7 +121,7 @@ export const Bullet = ({
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
     const {
       stroke: targetStroke = ink,
-      size: targetSize = 11,
+      size: targetSize = compact ? 6.5 : 11,
       ...pointStyle
     } = appearance.mark.point;
     const inactive = { animate: false, tooltip: false };
@@ -129,10 +139,10 @@ export const Bullet = ({
           source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
       ),
       style: {
-        fill: ink,
+        fill: compact ? (actualFill ?? colors[0]) : ink,
         fillOpacity: 0.09,
-        maxWidth: 26,
-        radius: 1,
+        maxWidth: compact ? thickness : 26,
+        radius: compact ? (intervalStyle.radius ?? thickness / 2) : 1,
         stroke: 'none',
         pointerEvents: 'none',
       },
@@ -155,7 +165,7 @@ export const Bullet = ({
     };
     const actuals = {
       ...inactive,
-      type: measureInterval(chart, measures, rendererTheme),
+      type: measureInterval(chart, measures, rendererTheme, thickness),
       data: measures,
       encode: { x: 'category', y: 'value', color: 'name' },
       scale: {
@@ -164,16 +174,16 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: getLegend({ visible: hasMeasureLegend, type: 'bullet-measure' }),
+      legend: getLegend({ visible: legend && hasMeasureLegend, type: 'bullet-measure' }),
       labels: getLabels(rendererTheme, {
         type: 'bullet',
         transposed,
-        label: config.label,
+        label: config.label ?? (compact ? false : undefined),
         locale,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
-        radius: 1,
+        radius: compact ? thickness / 2 : 1,
         ...intervalStyle,
         pointerEvents: 'none',
       },
@@ -192,14 +202,27 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: getLegend({ visible: true, type: 'bullet-target', shape }),
+      legend: getLegend({ visible: legend, type: 'bullet-target', shape }),
       style: {
         shape,
+        ...(compact && { lineCap: 'round' }),
         lineWidth: 2,
         ...pointStyle,
         pointerEvents: 'none',
       },
       zIndex: 1,
+    };
+    // Keep the separator independent of the target color scale and legend.
+    const separator = {
+      ...ticks,
+      encode: { x: 'category', y: 'value', size: targetSize },
+      scale: {},
+      legend: false,
+      style: {
+        ...ticks.style,
+        stroke: rendererTheme.view!.viewFill,
+        lineWidth: Number(ticks.style.lineWidth) + 2,
+      },
     };
 
     // Capture one hover band per row without adding synthetic values to the metric scale.
@@ -223,13 +246,32 @@ export const Bullet = ({
     };
     chart.options({
       type: 'view',
-      title: getChartTitle(config.title, config.subtitle),
+      title: getChartTitle(compact ? undefined : config.title, config.subtitle),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
-        x: { type: 'band', domain: categories },
-        y: { type: 'linear', ...cartesian.valueScale },
+        x: {
+          type: 'band',
+          domain: categories,
+          ...(compact && { paddingInner: 0, paddingOuter: 0 }),
+        },
+        y: { type: 'linear', ...cartesian.valueScale, ...(compact && { nice: false }) },
       },
-      axis: cartesian.axis,
+      axis: !compact
+        ? cartesian.axis
+        : labels
+          ? {
+              x: { ...cartesian.axis.x, title: false, grid: false, labelSpacing: 10 },
+              y: false,
+            }
+          : false,
+      ...(compact && {
+        margin: 0,
+        animate: false,
+        paddingLeft: labels && transposed ? 'auto' : 2,
+        paddingRight: 2,
+        paddingTop: legend ? 'auto' : 2,
+        paddingBottom: labels && !transposed ? 'auto' : 2,
+      }),
       interaction: getInteraction({ type: 'bullet' }),
       theme: rendererTheme,
       children: [
@@ -237,7 +279,7 @@ export const Bullet = ({
         bands,
         ...cartesian.referenceMarks,
         actuals,
-        ...(targets.length ? [ticks] : []),
+        ...(targets.length ? [separator, ticks] : []),
         hover,
       ],
     } as Parameters<Chart['options']>[0]);
@@ -245,6 +287,7 @@ export const Bullet = ({
       renderer: 'g2',
       chartType: 'bullet',
       locale,
+      compact,
       tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,
@@ -266,14 +309,14 @@ type PreparedRow = {
   ranges: Range[];
 };
 
-function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
+function prepareBulletRows({ data = [], measureName, targetName }: BulletConfig, locale?: string) {
   const names = getBulletMetricNames(locale);
   const candidates = new Map<string, PreparedRow | undefined>();
   for (const source of data) {
     if (typeof source?.category !== 'string') continue;
     const { category } = source;
-    const measures = metricList(source.measures, names.actual);
-    const targets = metricList(source.targets, names.target);
+    const measures = metricList(source.measures, measureName ?? names.actual);
+    const targets = metricList(source.targets, targetName ?? names.target);
     const ranges = rangeList(source.ranges, names.range);
     if (!measures.length && !targets.length && !ranges.length) continue;
     // A second usable row makes the category ambiguous; later rows cannot resolve it.
@@ -340,6 +383,7 @@ function measureInterval(
   chart: Chart,
   measures: readonly { order: number; count: number }[],
   theme: Theme,
+  baseWidth: number,
 ) {
   const interval = chart.getContext().library!['mark.interval'] as MarkComponent;
   const mark: MarkComponent = (options) => {
@@ -356,10 +400,11 @@ function measureInterval(
       const size = value.x.map((x, i) => {
         const available = band.getBandWidth(band.invert(Number(x))) * span;
         const { order, count } = measures[i];
-        const maxWidth = Math.min(23, 14 + 5 * (count - 1));
+        const maxWidth = Math.min(23, baseWidth + 5 * (count - 1));
         const fraction = count > 1 ? order / (count - 1) : 0;
         const thickness =
-          (14 + (maxWidth - 14) * fraction) * Math.min(1, (0.88 * available) / maxWidth);
+          (baseWidth + (maxWidth - baseWidth) * fraction) *
+          Math.min(1, (0.88 * available) / maxWidth);
         // G2 normalizes size by canvas width, even after transpose.
         return (thickness * nativeWidth) / span;
       });

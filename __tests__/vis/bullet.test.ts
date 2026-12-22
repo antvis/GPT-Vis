@@ -76,7 +76,11 @@ describe('bullet rendering', () => {
   it('uses a common metric scale, contiguous ranges, and neutral tracks for rows without ranges', () => {
     Bullet(options).render(config);
     const spec = chartOptions.at(-1);
-    const [track, bands, zero, actual, target] = spec.children;
+    const [track, bands, zero, actual, separator, target] = spec.children;
+    expect(separator.data).toEqual(target.data);
+    expect(separator.legend).toBe(false);
+    expect(separator.style.stroke).toBe(spec.theme.view.viewFill);
+    expect(separator.style.lineWidth).toBe(target.style.lineWidth + 2);
     expect(spec.coordinate.transform).toEqual([{ type: 'transpose' }]);
     expect(actual.scale.y).toMatchObject({ type: 'linear', domainMin: -10, domainMax: 55 });
     expect(actual.scale.x.domain).toEqual(['Center', 'West']);
@@ -94,6 +98,33 @@ describe('bullet rendering', () => {
 });
 
 describe('bullet layout', () => {
+  it('keeps a signed scale, themed target separators and custom series names in compact rows', () => {
+    Bullet({ ...options, width: 302, height: 76, theme: 'dark' }).render({
+      data: [{ category: 'A', measures: [-1], targets: [3], total: '-1 kg' }],
+      compact: { axisLabels: true },
+      measureName: 'Now',
+      targetName: 'Previous',
+    });
+    const spec = chartOptions.at(-1);
+    const [track, , , , separator, target, hover] = spec.children;
+    expect(spec.axis).toMatchObject({ x: { tick: false, line: false }, y: false });
+    expect(spec.scale.y).toMatchObject({ domainMin: -1, domainMax: 3, nice: false });
+    expect(track.style.maxWidth).toBe(9);
+    expect(target.legend).toBe(false);
+    expect(separator.style.stroke).toBe(spec.theme.view.viewFill);
+    expect(hover.tooltip.items[0](hover.data[0]).name).toBe('Now');
+    expect(hover.tooltip.items).toHaveLength(2);
+    expect(target.scale.color.domain).toEqual(['Previous']);
+  });
+
+  it('hides compact axes by default and allows opting back into the legend', () => {
+    Bullet(options).render({ data: config.data, compact: true, legend: true });
+    const spec = chartOptions.at(-1);
+    expect(spec.axis).toBe(false);
+    expect(spec.children.at(-2).legend.color).toMatchObject({ title: false });
+    expect(spec.animate).toBe(false);
+  });
+
   it.each(['horizontal', 'vertical'] as const)(
     'fits nested measures to the %s layout',
     (orientation) => {
@@ -130,7 +161,8 @@ describe('bullet interaction', () => {
     const data = [{ category: '001', measures: [12_345], targets: [15_000], ranges: [20_000] }];
     bullet.render({ data });
     const { axis, children } = chartOptions.at(-1);
-    const [, , actual, , hover] = children;
+    const [, , actual] = children;
+    const hover = children.at(-1);
     expect(axis.y.labelFormatter(12_345)).toBe('1.23万');
     expect(actual.labels[0].text(actual.data[0])).toBe('1.23万');
     expect(hover.tooltip.items[0](hover.data[0]).value).toBe('12,345');
@@ -181,7 +213,7 @@ describe('bullet data', () => {
       data: [input, { category: 'B', measures: [100] }, { category: 'B', targets: [200] }],
     });
     const { scale, children } = chartOptions.at(-1);
-    const [, bands, actual, target, hover] = children;
+    const [, bands, actual, , target, hover] = children;
     expect(hover.data).toMatchObject([{ source: input }]);
     expect(actual.data).toMatchObject([
       { order: 2, value: 2 },

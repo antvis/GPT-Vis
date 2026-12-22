@@ -84,6 +84,8 @@
 
 子弹图自 GPT-Vis `1.6.1` 起支持。
 
+指标卡可用 `compact: true` 或 `compact: { axisLabels: true }` 保留类目文字。紧凑模式默认关闭图例和数值标签，按需设置 `legend: true`、`label: true`。`measureName`、`targetName` 指定默认系列名。
+
 严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
 
 ```json
