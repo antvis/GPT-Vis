@@ -253,6 +253,29 @@
   overflow-x: auto;
 }
 
+.tableBanner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.tableBanner h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tableBanner span {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .tableWrap table {
   width: 100%;
   border-collapse: collapse;

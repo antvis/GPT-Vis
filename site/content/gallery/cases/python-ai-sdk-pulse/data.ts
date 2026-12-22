@@ -90,14 +90,32 @@ export const summaries: PackageSummary[] = snapshot.packages.map((pkg) => {
   };
 });
 
-export const mcpFlipDates: string[] = (() => {
+export interface FlipRow {
+  date: string;
+  mcpM: number;
+  openaiM: number;
+  diffM: number;
+}
+
+export const mcpFlipRows: FlipRow[] = (() => {
   const oai = snapshot.packages.find((p) => p.name === 'openai');
   const mcp = snapshot.packages.find((p) => p.name === 'mcp');
   if (!oai || !mcp) return [];
   return mcp.series
-    .filter((d, i) => d.downloads > (oai.series[i]?.downloads ?? Infinity))
-    .map((d) => d.date);
+    .map((d, i) => {
+      const oaiDl = oai.series[i]?.downloads ?? Infinity;
+      return { date: d.date, mcpDl: d.downloads, oaiDl };
+    })
+    .filter((r) => r.mcpDl > r.oaiDl)
+    .map((r) => ({
+      date: r.date,
+      mcpM: round(r.mcpDl / 1e6, 2),
+      openaiM: round(r.oaiDl / 1e6, 2),
+      diffM: round((r.mcpDl - r.oaiDl) / 1e6, 2),
+    }));
 })();
+
+export const mcpFlipDates: string[] = mcpFlipRows.map((r) => r.date);
 
 export function buildWeeklyLineData(mode: 'all' | 'steady'): LinePoint[] {
   const startCutoff = mode === 'steady' ? '2026-09-01' : '0000-00-00';

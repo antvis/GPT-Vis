@@ -9,6 +9,7 @@ import {
   buildWeeklyLineData,
   fetchedAt,
   mcpFlipDates,
+  mcpFlipRows,
   packagePalette,
   period,
   summaries,
@@ -90,18 +91,19 @@ export default function Dashboard() {
         <div>
           <h2>MCP 单日下载量，开始超过 OpenAI SDK 了</h2>
           <p>
-            基于 PyPI 官方统计（剔除镜像），近半年里 <strong>mcp</strong> 的 30 天下载量从{' '}
-            {mcp.first30M}M 涨到 {mcp.last30M}M（+{mcp.growthPct}%），增速约为{' '}
-            <strong>openai</strong>（+{openai.growthPct}%）的三倍。从 {mcpFlipDates[0]} 起，已有{' '}
-            {mcpFlipDates.length} 天单日下载量高于 openai；同期 <strong>litellm</strong> 在 7–8
-            月出现异常高峰后回落，提示不能只看总量下结论。
+            基于 PyPI 官方统计（剔除镜像），按近 30 天累计口径 <strong>mcp</strong>（{mcp.last30M}
+            M）仍略低于 <strong>openai</strong>（{openai.last30M}M，差{' '}
+            {(openai.last30M - mcp.last30M).toFixed(1)}M），7 日周均桶也尚未交叉；但按单日口径，自{' '}
+            {mcpFlipDates[0]} 起已有 {mcpFlipDates.length} 天反超 openai（详见下方明细表）。同期{' '}
+            <strong>litellm</strong> 在 7–8 月出现异常高峰后回落，提示不能只看总量下结论。
           </p>
         </div>
         <aside className={styles.callout}>
-          <span>Crossover Days</span>
+          <span>Crossover Days (Daily)</span>
           <strong>{mcpFlipDates.length} 天</strong>
           <small>
-            2026 年 11 月末起，mcp 单日下载量超过 openai 的天数（最近一次：{mcpFlipDates.at(-1)}）
+            单日反超最近一次：{mcpFlipDates.at(-1)}；近 30 天累计仍为 {mcp.last30M}M 对{' '}
+            {openai.last30M}M
           </small>
         </aside>
       </section>
@@ -165,9 +167,43 @@ export default function Dashboard() {
         />
         <p className={styles.cardNote}>
           {mode === 'steady'
-            ? '切换至平稳期后，可以清楚看到 openai 与 mcp 在 11 月末交汇；litellm 回到 3–4M/日区间并缓慢回升。'
-            : '7–8 月 litellm 单日峰值高达 34.7M（2026-08-10），远高于其余包；点击上方“平稳期”可排除异常峰观察常态竞争。'}
+            ? '切换至平稳期后，mcp 的 7 日周均线持续逼近 openai（12 月中旬几乎贴合但周均桶尚未交叉），5 次单日反超见下表；litellm 回到 3–4M/日区间并缓慢回升。'
+            : '7–8 月 litellm 单日峰值高达 34.7M（2026-08-10），远高于其余包；点击上方“平稳期”可排除异常峰观察常态竞争。周均桶同样未交叉，5 次单日反超见下表。'}
         </p>
+      </section>
+
+      <section className={styles.tableWrap} aria-label="mcp 单日下载量超过 openai 的 5 天明细">
+        <div className={styles.tableBanner}>
+          <h3>5 次单日反超明细（单日原始快照）</h3>
+          <span>
+            近 30 天累计：mcp {mcp.last30M}M vs openai {openai.last30M}M（差{' '}
+            {(openai.last30M - mcp.last30M).toFixed(1)}M）
+          </span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>口径说明</th>
+              <th>mcp (M)</th>
+              <th>openai (M)</th>
+              <th>单日差额 (M)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mcpFlipRows.map((r) => (
+              <tr key={r.date}>
+                <td>
+                  <strong>{r.date}</strong>
+                </td>
+                <td>without_mirrors 单日</td>
+                <td>{r.mcpM.toFixed(2)}</td>
+                <td>{r.openaiM.toFixed(2)}</td>
+                <td className={styles.pos}>+{r.diffM.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <div className={styles.splitGrid}>
@@ -190,7 +226,7 @@ export default function Dashboard() {
           />
           <p className={styles.cardNote}>
             {mode === 'steady'
-              ? '9 月之后全员回升，其中 mcp 与 litellm 增幅最靠前。'
+              ? '9 月之后全员回升，增速依次为 mcp（+69.2%）、anthropic（+49.8%）、openai（+39.9%）、litellm（+39.5%）、langgraph（+38.8%）、langchain-core（+9.0%）。'
               : '若按首尾 30 天直接比较，litellm 因夏季异常峰值退潮呈现 -80.8%，容易被误判为“生态衰退”。'}
           </p>
         </section>
