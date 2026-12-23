@@ -4,6 +4,15 @@ import { getThemeObject } from '../../../src/theme/g2';
 import { getLabels } from '../../../src/util/component/label';
 
 describe('getLabels', () => {
+  it('opts scatter into outside labels with boundary and overlap handling', () => {
+    const scatter = { type: 'scatter', text: 'x' } as const;
+    expect(getLabels({}, scatter)).toBeUndefined();
+    const [label] = getLabels({}, { ...scatter, label: true })!;
+    expect(label.position).toBe('outside');
+    expect(label.transform).toEqual(
+      expect.arrayContaining([{ type: 'exceedAdjust' }, { type: 'overlapHide' }]),
+    );
+  });
   const base = { id: 'test', label: 'Test' } as const;
   const pie = { type: 'pie', count: 2, text: 'value' } as const;
   const column = { type: 'column', text: 'value' } as const;

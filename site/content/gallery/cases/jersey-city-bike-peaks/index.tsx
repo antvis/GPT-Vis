@@ -311,14 +311,13 @@ export default function JerseyCityBikePeaks() {
           <span>
             数据来源：Citi Bike Trip Data — Jersey City 月度文件（含 Hoboken 起点，S3 tripdata）·{' '}
             {dataMeta.window.replace(' .. ', ' ~ ')} · 已剔除 Labor Day、Columbus Day、Veterans
-            Day、Thanksgiving Day · 有效 {summary.weekdayDays} 个工作日 /{' '}
-            {summary.weekendDays} 个周末日
+            Day、Thanksgiving Day · 有效 {summary.weekdayDays} 个工作日 / {summary.weekendDays}{' '}
+            个周末日
           </span>
           <span>
             口径：按 started_at 所在小时聚合的日均出行量，样本含 Hoboken
-            起点，峰值仅描述行程分布；扫描{' '}
-            {dataMeta.stats.scannedRows.toLocaleString('en-US')} 行，超窗口{' '}
-            {dataMeta.stats.outsideWindowRows} 行、节假日{' '}
+            起点，峰值仅描述行程分布；扫描 {dataMeta.stats.scannedRows.toLocaleString('en-US')}{' '}
+            行，超窗口 {dataMeta.stats.outsideWindowRows} 行、节假日{' '}
             {dataMeta.stats.holidayRows.toLocaleString('en-US')} 行已剔除
           </span>
         </footer>

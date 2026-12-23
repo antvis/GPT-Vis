@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
 import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
+import * as busWait from '../../content/gallery/cases/bus-wait';
+import busWaitPreview from '../../content/gallery/cases/bus-wait/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
 import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
@@ -19,6 +21,8 @@ import * as capacityShift from '../../content/gallery/cases/performance-capacity
 import capacityShiftPreview from '../../content/gallery/cases/performance-capacity-shift/preview.webp';
 import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
 import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
+import * as pythonAiSdkPulse from '../../content/gallery/cases/python-ai-sdk-pulse';
+import pythonAiSdkPulsePreview from '../../content/gallery/cases/python-ai-sdk-pulse/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -194,6 +198,7 @@ type GalleryWorkModule = {
 
 const cases = {
   'inside-codex': [insideCodex, insideCodexPreview],
+  'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
   'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
@@ -282,6 +287,7 @@ const cases = {
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
   'performance-capacity-shift': [capacityShift, capacityShiftPreview],
+  'bus-wait': [busWait, busWaitPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);

@@ -4,6 +4,7 @@ export type SdkAvailability = 'unreleased' | `${number}.${number}.${number}`;
 const CONTINUOUS_HISTOGRAM_SDK = 'unreleased';
 
 export const SDK_AVAILABILITY = {
+  panels: 'unreleased',
   histogramBin: CONTINUOUS_HISTOGRAM_SDK,
   histogramBinColor: CONTINUOUS_HISTOGRAM_SDK,
   histogramSeparateZero: CONTINUOUS_HISTOGRAM_SDK,

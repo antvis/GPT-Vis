@@ -8,7 +8,7 @@ import { ExampleCard } from './components/ExampleCard';
 import { ExamplesHero } from './components/ExamplesHero';
 import { LibraryNavigation } from './components/LibraryNavigation';
 import { chartIcons } from './exampleIcons';
-import { groupedExamplesData } from './examplesData';
+import { basicExampleCount, groupedExamplesData, panelExampleGroup } from './examplesData';
 
 export const pageMetadataFor = (locale: Locale) =>
   pageMetadata({
@@ -23,16 +23,21 @@ const groupDescriptions: Record<string, string> = {
   statistics: 'Compare values, follow trends, and see how your data is distributed.',
   relationship: 'Make connections, hierarchies, and processes easier to follow.',
   text: 'Keep the exact values and the written takeaway alongside your charts.',
+  'multi-panel': 'Arrange independent charts together or repeat one chart across groups.',
 };
 
 export default function ExamplesGallery({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
-  const total = groupedExamplesData.reduce((count, group) => count + group.charts.length, 0);
   return (
     <main className="examples-main" id="examples-content">
       <Breadcrumb items={[{ label: t('Examples') }]} />
       <LibraryNavigation active="charts" locale={locale} />
-      <ExamplesHero kind="charts" locale={locale} count={total} />
+      <ExamplesHero
+        kind="charts"
+        locale={locale}
+        count={basicExampleCount}
+        panelCount={panelExampleGroup.charts.length}
+      />
       <nav className="examples-category-links" aria-label={t('Chart categories')}>
         {groupedExamplesData.map((group) => (
           <a key={group.id} href={`#${group.id}`}>

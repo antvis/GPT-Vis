@@ -48,6 +48,34 @@
 - 不要同时设置 `group: true` 和 `stack: true`。
 - 数值标签默认显示；设置 `label: false` 可关闭，主题中的标签样式不会覆盖该选择。
 - 只有 `group` 数据字段而没有布局参数时，各系列会占用同一位置并相互遮挡。
+- 用 `annotations: [{ "type": "sideColumns", "columns": [{ "field": "gapText", "title": "差距" }] }]` 绑定类目信息。同一类目的字段值唯一才显示，冲突时留空；空间不足时在 Tooltip 中查阅。排序或过滤后传入新的 `data`。
+
+## `bullet`
+
+严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
+
+```json
+{
+  "type": "bullet",
+  "axisYTitle": "激活率（%）",
+  "data": [
+    {
+      "category": "成都",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "gainText": "+112 人"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "gainText", "title": "潜在增量" }] }
+  ]
+}
+```
+
+- 首个实绩画在最上层且显示数值；可以用 `label: false` 关闭，或用 `label.format` 设数值格式。
+- 业绩、目标和区间边界使用同一数值轴。`ranges` 填严格递增的连续区间边界，首项为正时从零起画；没有业务档位时省略 `ranges`，无效边界不画分段也不补轨道。无效实绩或目标不画且不改变剩余项的主次；同一类目有多条有效记录时不代选。
+- 默认横向，`orientation: 'vertical'` 竖向。整行 Tooltip 显示实绩、目标、区间和附列。普通条柱图不用 `target` 接口模拟子弹图。
 
 ## `dual-axes`
 
