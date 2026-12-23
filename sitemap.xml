@@ -1135,6 +1135,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/inside-codex</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/python-ai-sdk-pulse</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
