@@ -10,6 +10,7 @@ export type VisualFixture = {
   chart: ChartType;
   input: Config | string;
   theme?: VisualizationTheme;
+  locale?: string;
   narrow?: boolean;
   viewport?: { width: number; height: number };
   wrapper?: boolean;
@@ -25,7 +26,10 @@ export const slug = (value: string) =>
 
 export function fixture(
   input: VisualFixture['input'],
-  options?: Pick<VisualFixture, 'theme' | 'narrow' | 'viewport' | 'wrapper' | 'tooltipAt'>,
+  options?: Pick<
+    VisualFixture,
+    'theme' | 'locale' | 'narrow' | 'viewport' | 'wrapper' | 'tooltipAt'
+  >,
 ): VisualFixture {
   return { chart: typeof input === 'string' ? 'summary' : input.type, input, ...options };
 }

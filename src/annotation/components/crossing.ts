@@ -129,7 +129,9 @@ export const crossing: AnnotationComponent<'crossing'> = {
           : path.create({
               data: axisPosition(mapping.y, annotation.threshold),
               label:
-                annotation.label === '' ? '' : `Threshold: ${formatNumber(annotation.threshold)}`,
+                annotation.label === ''
+                  ? ''
+                  : `Threshold: ${formatNumber(annotation.threshold, annotation.format, context.locale)}`,
               style: { lineDash: [4, 4], stroke: annotation.style?.stroke },
             });
       const createBand = (

@@ -96,7 +96,7 @@ interface AnnotationSources<T extends object> {
   g2: Pick<G2AnnotationContext<T>, 'mapping' | 'defaults' | 'chartType' | 'locale'> &
     Partial<Pick<G2AnnotationContext<T>, 'sourceMarks' | 'isVisible'>>;
   g6: Pick<G6AnnotationContext<T>, 'chartType' | 'data'>;
-  table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults'>;
+  table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults' | 'locale'>;
   summary: SummaryContext;
 }
 

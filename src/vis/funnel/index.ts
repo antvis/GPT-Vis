@@ -3,6 +3,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -11,7 +12,9 @@ import {
   CHART_STYLE_DEFAULTS,
   getChartVisualTokens,
   getLabels,
+  getTooltip,
   resolveChartLocale,
+  subtractSafe,
 } from '../../util';
 
 /**
@@ -33,6 +36,7 @@ export interface FunnelConfig {
   subtitle?: string;
   conversionRateLabel?: string;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -115,7 +119,6 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     } = config;
     const chartLocale = resolveChartLocale(locale);
     const labels = FUNNEL_LABELS[chartLocale];
-    const numberFormatter = new Intl.NumberFormat(chartLocale);
     const stageConversionRateLabel = conversionRateLabel ?? labels.conversionRate;
     const overallConversionRateLabel = conversionRateLabel ?? labels.overallConversionRate;
 
@@ -149,8 +152,6 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
 
     const connectorMark = connectorStyle;
 
-    const formatTooltipValue = (value: number): string =>
-      Number.isFinite(value) ? numberFormatter.format(value) : '—';
     const isInverted = data.length > 1 && data[0].value < data[data.length - 1].value;
     const metricsByCategory = new Map(
       data.map((item, index) => {
@@ -161,34 +162,28 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
             conversion: previous
               ? formatConversionRate(previous.value, item.value)
               : labels.baseline,
-            dropOff: previous ? Math.max(0, previous.value - item.value) : null,
+            dropOff: previous ? Math.max(0, subtractSafe(previous.value, item.value)) : null,
           },
         ];
       }),
     );
-    const funnelTooltip = {
+    const funnelTooltip = getTooltip<FunnelDataItem>({
+      tooltip: config.tooltip,
+      locale: chartLocale,
       title: 'category',
       items: [
-        (d: FunnelDataItem) => ({
-          name: labels.currentValue,
-          value: formatTooltipValue(d.value),
-        }),
-        (d: FunnelDataItem) => ({
+        (d) => ({ name: labels.currentValue, value: d.value }),
+        (d) => ({
           name: labels.stageConversion,
-          value: metricsByCategory.get(d.category)?.conversion ?? '—',
+          value: metricsByCategory.get(d.category)?.conversion,
         }),
-        (d: FunnelDataItem) => ({
-          name: labels.dropOff,
-          value:
-            metricsByCategory.get(d.category)?.dropOff === null
-              ? '—'
-              : formatTooltipValue(metricsByCategory.get(d.category)?.dropOff ?? Number.NaN),
-        }),
+        (d) => ({ name: labels.dropOff, value: metricsByCategory.get(d.category)?.dropOff }),
       ],
-    };
+    });
     const primaryLabels =
       getLabels(rendererTheme, {
         type: 'funnel',
+        locale,
         label,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
         style: {

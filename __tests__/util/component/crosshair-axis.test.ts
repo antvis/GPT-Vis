@@ -85,6 +85,7 @@ vi.mock('@antv/g2', () => ({
 }));
 
 import { bindCrosshairAxisLabels } from '../../../src/util/component/crosshair-axis';
+import { getAxisFormatter } from '../../../src/util/number-format';
 
 describe('crosshair axis labels', () => {
   beforeEach(() => {
@@ -92,46 +93,56 @@ describe('crosshair axis labels', () => {
     mocks.tags.length = 0;
   });
 
-  it('removes floating-point noise from an interpolated numeric label', () => {
-    const handlers: Record<string, (event: unknown) => void> = {};
-    mocks.plot = {
-      getLocalPosition: () => [0, 0],
-      parentNode: { appendChild: () => undefined },
-      ruleX: { style: { x1: 0, x2: 100, y1: 50, y2: 50 } },
-      ruleY: { style: { x1: 50, x2: 50, y1: 0, y2: 100 } },
-    };
+  it.each([
+    { formatX: undefined, formatY: undefined, x: '2020', y: '0.95' },
+    { formatX: ',d', formatY: '.1%', x: '2,020', y: '95.0%' },
+    { formatX: '.2f', formatY: '.3f', x: '2020.00', y: '0.950' },
+  ])(
+    'formats interpolated coordinates with X=$formatX and Y=$formatY',
+    ({ formatX, formatY, x, y }) => {
+      const handlers: Record<string, (event: unknown) => void> = {};
+      mocks.plot = {
+        getLocalPosition: () => [0, 0],
+        parentNode: { appendChild: () => undefined },
+        ruleX: { style: { x1: 0, x2: 100, y1: 50, y2: 50 } },
+        ruleY: { style: { x1: 50, x2: 50, y1: 0, y2: 100 } },
+      };
 
-    const chart = {
-      getContext: () => ({
-        canvas: { getRoot: () => ({}), getConfig: () => ({ width: 200, height: 140 }) },
-        views: [
-          {
-            coordinate: { invert: (point: [number, number]) => point },
-            scale: {
-              x: {
-                getFormatter: () => (value: unknown) => value,
-                invert: () => 2020,
-              },
-              y: {
-                getFormatter: () => (value: unknown) => value,
-                getTicks: () => [0.8, 0.9, 1, 1.1],
-                invert: () => 0.9500000000000001,
+      const chart = {
+        getContext: () => ({
+          canvas: { getRoot: () => ({}), getConfig: () => ({ width: 200, height: 140 }) },
+          views: [
+            {
+              coordinate: { invert: (point: [number, number]) => point },
+              scale: {
+                x: {
+                  getFormatter: () => (value: unknown) => value,
+                  invert: () => 2020,
+                },
+                y: {
+                  getFormatter: () => (value: unknown) => value,
+                  getTicks: () => [0.8, 0.9, 1, 1.1],
+                  invert: () => 0.9500000000000001,
+                },
               },
             },
-          },
-        ],
-      }),
-      off: () => undefined,
-      on: (name: string, handler: (event: unknown) => void) => {
-        handlers[name] = handler;
-      },
-    };
+          ],
+        }),
+        off: () => undefined,
+        on: (name: string, handler: (event: unknown) => void) => {
+          handlers[name] = handler;
+        },
+      };
 
-    bindCrosshairAxisLabels(chart as never, 'default');
-    handlers['plot:pointermove']({ offsetY: 50 });
+      bindCrosshairAxisLabels(chart as never, 'default', {
+        formatX: formatX ? getAxisFormatter(formatX) : undefined,
+        formatY: formatY ? getAxisFormatter(formatY) : undefined,
+      });
+      handlers['plot:pointermove']({ offsetY: 50 });
 
-    expect(mocks.crosshairs[1].text).toBe('0.95');
-  });
+      expect(mocks.crosshairs.map(({ text }) => text)).toEqual([x, y]);
+    },
+  );
 
   it('uses the requested line scale and places its label on the right axis', () => {
     const handlers: Record<string, (event: unknown) => void> = {};
@@ -186,11 +197,12 @@ describe('crosshair axis labels', () => {
       useStandaloneYLabel: true,
       yAxisPosition: 'right',
       yField: 'value_2',
+      formatY: getAxisFormatter('.2f'),
     });
     handlers['plot:pointermove']({ offsetY: 50 });
 
     expect(mocks.crosshairs).toHaveLength(1);
-    expect(mocks.tags[0].text).toBe('14%');
+    expect(mocks.tags[0].text).toBe('14.00');
     expect(mocks.tags[0].pointer).toEqual([175, 50]);
   });
 

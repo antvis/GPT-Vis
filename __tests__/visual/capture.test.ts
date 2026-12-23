@@ -160,7 +160,7 @@ async function renderCase(context: BrowserContext, spec: VisualFixture) {
     await page.addScriptTag({ path: bundle });
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(
-      ({ input, width, height, theme, wrapper }) => {
+      ({ input, width, height, theme, wrapper, locale }) => {
         const { GPTVis } = (window as unknown as { GPTVis: { GPTVis: typeof GPTVisConstructor } })
           .GPTVis;
         const chart = new GPTVis({
@@ -169,7 +169,7 @@ async function renderCase(context: BrowserContext, spec: VisualFixture) {
           height,
           theme,
           wrapper,
-          locale: 'en-US',
+          locale,
         });
         chart.render(input);
       },
@@ -179,6 +179,7 @@ async function renderCase(context: BrowserContext, spec: VisualFixture) {
         height: spec.wrapper ? height - 48 : height,
         theme: spec.theme,
         wrapper: spec.wrapper,
+        locale: spec.locale ?? 'en-US',
       },
     );
     if (frozen) await page.clock.runFor(480);

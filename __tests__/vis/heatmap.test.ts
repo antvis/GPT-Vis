@@ -189,7 +189,7 @@ data
     expect(spec.tooltip.items).toEqual([
       { field: 'value', name: 'Value', valueFormatter: expect.any(Function) },
     ]);
-    expect(spec.tooltip.items[0].valueFormatter(12345.6789)).toBe('12345.6789');
+    expect(spec.tooltip.items[0].valueFormatter(12345.6789)).toBe('12,345.6789');
     expect(spec.tooltip.items[0].valueFormatter(0)).toBe('0');
     chart.render({ data, label: false });
     expect(chartOptions.at(-1).labels).toEqual([]);

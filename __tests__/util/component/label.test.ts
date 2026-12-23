@@ -33,7 +33,7 @@ describe('getLabels', () => {
     (format) => {
       const [label] = getLabels({}, { ...column, label: { format } })!;
       const formatter = label.formatter as (value: number) => string;
-      expect(formatter(1234)).toBe('1.234k');
+      expect(formatter(1234)).toBe('1.23K');
     },
   );
 

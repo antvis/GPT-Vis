@@ -41,7 +41,7 @@ export function ChartExample({
   const isPanelLayout = json?.type === 'concat' || json?.type === 'facet';
   const input = syntax === 'json' && supportsJson ? json : (dsl ?? json);
   const code = useMemo(
-    () => (input ? exampleCode(localizeSample(input, locale), theme) : ''),
+    () => (input ? exampleCode(localizeSample(input, locale), theme, locale) : ''),
     [input, locale, theme],
   );
   const syntaxLabel = !supportsJson || !presetThemeId(theme) ? 'Syntax + JavaScript' : 'Syntax';

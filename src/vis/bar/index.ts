@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
   WithFields,
@@ -16,13 +17,12 @@ import {
   getCategoryHighlightInteraction,
   getColorLegend,
   getLabels,
-} from '../../util';
-import {
+  getTooltip,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
+} from '../../util';
 
 /**
  * BarDataItem is the type for each data item in the bar chart.
@@ -47,6 +47,8 @@ export interface BarConfig {
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<BarDataItem, 'g2', 'bar'>[];
@@ -91,7 +93,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => createBar(opt
 /** The composition host supplies a locked value scale instead of exposing new Bar options. */
 export function createBar(options: VisualizationOptions, panel?: PanelContext) {
   const sharedScale = panel?.y;
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -166,6 +168,8 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
     const cartesianAxis = getAxis(
       {
         chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel, sharedScale },
+        locale,
+        axisYFormat: config.axisYFormat,
         xValues: panel?.x?.domain ?? data.map(({ category }) => category),
         container,
         chartWidth: width,
@@ -186,19 +190,19 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
       transform,
       labels: getLabels(rendererTheme, {
         type: 'bar',
+        locale,
         label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        type: 'bar',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
@@ -229,6 +233,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bar',
+      locale,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,

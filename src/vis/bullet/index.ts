@@ -11,14 +11,12 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
   WithFields,
 } from '../../types';
-import { getAxis, getLabels } from '../../util';
-import { resolveContainer } from '../../util/container';
-import { resolveChartLocale } from '../../util/locale';
-import { formatCompactNumber } from '../../util/number-format';
+import { getAxis, getLabels, getTooltip, resolveChartLocale, resolveContainer } from '../../util';
 
 const hoverKey = 'bullet-hover';
 
@@ -42,6 +40,8 @@ export type BulletConfig = {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 };
@@ -87,6 +87,8 @@ export const Bullet = ({
         xValues: categories,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
+        axisYFormat: config.axisYFormat,
+        locale,
       },
       rendererTheme,
     );
@@ -157,6 +159,7 @@ export const Bullet = ({
       labels: getLabels(rendererTheme, {
         type: transposed ? 'bar' : 'column',
         label: config.label,
+        locale,
         buildText: (format) => (row: (typeof measures)[number]) =>
           row.order === 0 ? format(row.value) : '',
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
@@ -200,26 +203,28 @@ export const Bullet = ({
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
       state: { active: { fill: ink, fillOpacity: 0.045 } },
-      tooltip: {
-        title: (row: (typeof rows)[number]) => row.category,
-        items: [
+      tooltip: getTooltip<PreparedRow>({
+        tooltip: config.tooltip,
+        locale,
+        title: (row) => row.category,
+        buildItems: (formatValue) => [
           ...tooltipSlots(rows, 'measures', (item) => ({
             name: item.name,
-            value: formatCompactNumber(item.value),
+            value: formatValue(item.value),
             color: actualFill ?? colors[measureNames.indexOf(item.name) % colors.length],
           })),
           ...tooltipSlots(rows, 'targets', (item) => ({
             name: item.name,
-            value: formatCompactNumber(item.value),
+            value: formatValue(item.value),
             color: targetColor(item.order),
           })),
           ...tooltipSlots(rows, 'ranges', (item) => ({
             name: item.name,
-            value: `${formatCompactNumber(item.from)} - ${formatCompactNumber(item.to)}`,
+            value: `${formatValue(item.from)} - ${formatValue(item.to)}`,
             color: ink,
           })),
         ],
-      },
+      }),
     };
     chart.options({
       type: 'view',
@@ -253,6 +258,7 @@ export const Bullet = ({
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bullet',
+      locale,
       tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,

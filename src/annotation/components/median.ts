@@ -10,7 +10,7 @@ import {
 import { path } from './path';
 
 export const median: AnnotationComponent<'median'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { mapping, locale }) =>
     annotations.flatMap((annotation) => {
       const field = annotationField(mapping, annotation.axis);
       const values = numericRows(selectRows(mapping.data, annotation.data), field).map(
@@ -23,7 +23,9 @@ export const median: AnnotationComponent<'median'> = {
       );
       return path.create({
         data: axisPosition(field, value),
-        label: annotation.label ?? `Median: ${formatNumber(value)}`,
+        label:
+          annotation.label ??
+          `Median: ${formatNumber(value, annotation.format, locale, field, 'computed')}`,
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

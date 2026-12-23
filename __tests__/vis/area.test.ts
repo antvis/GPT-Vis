@@ -93,6 +93,30 @@ describe('render - area theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('formats numeric times but leaves category axes alone', () => {
+    const value = 71_154_055_238;
+    const chart = Area({ ...options, locale: 'zh-CN' });
+    chart.render({
+      data: [
+        { time: 2024, value },
+        { time: 2025, value: 2 },
+      ],
+    });
+    expect(chartOptions.at(-1).axis.x.labelFormatter).toBeUndefined();
+    expect(chartOptions.at(-1).axis.y.labelFormatter(value)).toBe('711.54亿');
+    const data = [{ time: 1234, value: 0.125 }];
+    chart.render({ data, axisXFormat: ',d', axisYFormat: '.1%', tooltip: { format: '.4f' } });
+    const { axis, children } = chartOptions.at(-1);
+    expect(axis.x.labelFormatter(1234)).toBe('1,234');
+    expect(axis.y.labelFormatter(0.125)).toBe('12.5%');
+    const line = children.find(({ type }: { type: string }) => type === 'line');
+    expect(line.tooltip.items[0](data[0]).value).toBe('0.1250');
+    chart.render({ data: [{ time: '001234', value }], axisXFormat: ',d' });
+    expect(chartOptions.at(-1).axis.x.labelFormatter).toBeUndefined();
+    expect(chartOptions.at(-1).axis.y.labelFormatter(value)).toBe('711.54亿');
+  });
+
   it('maps area styles to its area, line and point children', () => {
     Area(options).render({
       data: [

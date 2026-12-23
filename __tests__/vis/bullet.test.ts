@@ -108,6 +108,27 @@ describe('bullet layout', () => {
 });
 
 describe('bullet interaction', () => {
+  it('formats measures, targets and range bounds independently of the axis and labels', () => {
+    const bullet = Bullet({ ...options, locale: 'zh-CN' });
+    const data = [{ category: '001', measures: [12_345], targets: [15_000], ranges: [20_000] }];
+    bullet.render({ data });
+    const { axis, children } = chartOptions.at(-1);
+    const [, , actual, , hover] = children;
+    expect(axis.y.labelFormatter(12_345)).toBe('1.23万');
+    expect(actual.labels[0].text(actual.data[0])).toBe('1.23万');
+    expect(hover.tooltip.items[0](hover.data[0]).value).toBe('12,345');
+
+    bullet.render({ data, axisYFormat: 'd', tooltip: { format: '.1f' } });
+    const spec = chartOptions.at(-1);
+    const detail = spec.children.at(-1);
+    expect(spec.axis.y.labelFormatter(12_345)).toBe('12345');
+    expect(
+      detail.tooltip.items.map(
+        (item: (row: object) => { value: string }) => item(detail.data[0]).value,
+      ),
+    ).toEqual(['12345.0', '15000.0', '0.0 - 20000.0']);
+  });
+
   it('projects vertical ticks and gives each hover band all available row facts', () => {
     Bullet({ ...options, width: 320 }).render({ ...config, orientation: 'vertical' });
     const spec = chartOptions.at(-1);
@@ -125,7 +146,7 @@ describe('bullet interaction', () => {
       { name: 'Actual', value: '27' },
       { name: 'Actual 2', value: '19' },
       { name: 'Target', value: '55' },
-      { name: 'Range 1', value: '−10 - 16' },
+      { name: 'Range 1', value: '-10 - 16' },
       { name: 'Range 2', value: '16 - 40' },
       { name: 'Sample', value: '1,200' },
     ]);
