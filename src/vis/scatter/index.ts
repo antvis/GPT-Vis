@@ -15,7 +15,9 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getChartAnimation,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLabels,
   getPointHighlightState,
   getTooltip,
@@ -222,7 +224,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
       type: 'point',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
       legend: legend && scale.size ? { ...legend, size: false } : legend,
@@ -285,10 +287,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
               { channel: 'y', name: axisYTitle ?? 'y' },
             ],
       }),
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-      },
+      interaction: getInteraction({ type: 'scatter' }),
 
       theme: rendererTheme,
     };

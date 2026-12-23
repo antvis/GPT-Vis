@@ -2,7 +2,7 @@ import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
 import type { DataLabelConfig } from '../../types';
 import { resolveChartLocale } from '../locale';
-import { formatCompactNumber, resolveNumberFormatter } from '../number-format';
+import { formatCompactNumber, getPercentFormatter, resolveNumberFormatter } from '../number-format';
 
 const LIGHT_LABEL = '#FFFFFF';
 const DARK_LABEL = '#333333';
@@ -157,22 +157,15 @@ function getPieLabelRules(count: number): LabelRules {
   return {
     defaultVisible: count <= 8,
     position: 'outside',
-    formatTextValue: formatPieShare,
+    formatTextValue: getPercentFormatter({ type: 'pie' }),
     transforms: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
   };
 }
 
-function formatPieShare(share: number) {
-  const precision = 10_000;
-  const percentage = Math.round(share * 100 * precision) / precision;
-  return `${Number(percentage.toFixed(1))}%`;
-}
-
 function getLiquidLabel({ label, percent }: LiquidLabelOptions): LiquidLabel {
   if (label === false) return { contentText: '' };
-  const formatter = resolveLabelFormatter(label);
-  if (formatter) return { contentText: formatter(percent) };
-  return { contentText: `${Number((percent * 100).toFixed(1))}%` };
+  const formatter = resolveLabelFormatter(label) ?? getPercentFormatter({ type: 'liquid' });
+  return { contentText: formatter(percent) };
 }
 
 function formatWaterfallLabel(

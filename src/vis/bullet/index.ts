@@ -16,7 +16,16 @@ import type {
   VisualizationTheme,
   WithFields,
 } from '../../types';
-import { getAxis, getLabels, getTooltip, resolveChartLocale, resolveContainer } from '../../util';
+import {
+  bindTouchTooltip,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getTooltip,
+  resolveChartLocale,
+  resolveContainer,
+} from '../../util';
 
 const hoverKey = 'bullet-hover';
 
@@ -228,23 +237,14 @@ export const Bullet = ({
     };
     chart.options({
       type: 'view',
-      title: config.title ? { title: config.title, subtitle: config.subtitle } : '',
+      title: getChartTitle(config.title, config.subtitle),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
         x: { type: 'band', domain: categories },
         y: { type: 'linear', ...cartesian.valueScale },
       },
       axis: cartesian.axis,
-      interaction: {
-        tooltip: {
-          shared: false,
-          series: false,
-          wait: 0,
-          filter: ({ value }: { value: unknown }) => value !== '',
-        },
-        elementHighlight: { background: false },
-        legendFilter: false,
-      },
+      interaction: getInteraction({ type: 'bullet' }),
       theme: rendererTheme,
       children: [
         track,
@@ -265,7 +265,7 @@ export const Bullet = ({
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
-    bindTouchTooltip(chart);
+    bindTouchTooltip<PreparedRow>(chart, (row) => Boolean(row.source));
     chart.render();
   };
   return { render, destroy };
@@ -395,40 +395,6 @@ function measureInterval(
   });
   mark.props = { ...props, shape: Object.fromEntries(shapes) };
   return mark;
-}
-
-/** G2 hides hover tooltips on pointerup. Reopen the tapped row after that native event. */
-function bindTouchTooltip(chart: Chart) {
-  if (typeof document === 'undefined') return;
-  const element = chart.getContainer();
-  const { ownerDocument } = element;
-  const window = ownerDocument.defaultView!;
-  let frame = 0;
-  const hide = () => {
-    window.cancelAnimationFrame(frame);
-    chart.emit('tooltip:hide');
-  };
-  const onOutside = ({ target }: PointerEvent) => {
-    if (!element.contains(target as Node)) hide();
-  };
-  const onEscape = ({ key }: KeyboardEvent) => {
-    if (key === 'Escape') hide();
-  };
-  chart.on(
-    'element:pointertap',
-    (event: { pointerType?: string; data?: { data?: PreparedRow } }) => {
-      if (event.pointerType !== 'touch' || !event.data?.data?.source) return;
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => chart.emit('tooltip:show', { data: event.data }));
-    },
-  );
-  ownerDocument.addEventListener('pointerdown', onOutside);
-  ownerDocument.addEventListener('keydown', onEscape);
-  chart.on('beforedestroy', () => {
-    window.cancelAnimationFrame(frame);
-    ownerDocument.removeEventListener('pointerdown', onOutside);
-    ownerDocument.removeEventListener('keydown', onEscape);
-  });
 }
 
 function tooltipSlots<K extends 'measures' | 'targets' | 'ranges'>(

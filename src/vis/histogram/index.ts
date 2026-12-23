@@ -11,7 +11,9 @@ import type {
 } from '../../types';
 import {
   getAxis,
+  getChartTitle,
   getChartVisualTokens,
+  getInteraction,
   getLabels,
   getTooltip,
   resolveChartLocale,
@@ -223,7 +225,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
 
     const chartOptions: any = {
       ...(zeroCount ? { type: 'view', children, insetTop: ZERO_LABEL_INSET } : bins),
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       axis: getAxis(
         {
           axisXTitle,
@@ -239,7 +241,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
         coloring && binSamples.length
           ? { color: { title: isChinese ? '箱中心' : 'Bin center', showTitle: true } }
           : false,
-      ...(coloring ? { interaction: { legendFilter: false } } : {}),
+      ...(coloring ? { interaction: getInteraction({ type: 'histogram' }) } : {}),
 
       theme: rendererTheme,
     };

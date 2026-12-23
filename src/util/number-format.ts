@@ -51,6 +51,48 @@ export function resolveNumberFormatter(specifier?: string): NumberFormatter | un
   }
 }
 
+const defaultShare = new Intl.NumberFormat('en-US', {
+  style: 'percent',
+  maximumFractionDigits: 1,
+});
+
+type PercentOptions =
+  | { type: 'pie' | 'liquid' }
+  | { type: 'word-cloud'; locale?: string }
+  | { type: 'share'; format?: string; defaultFormat?: string };
+
+export function getPercentFormatter(options: PercentOptions): (share: number) => string;
+export function getPercentFormatter(options: {
+  type: 'funnel';
+}): (start: number, end: number) => string;
+export function getPercentFormatter(options: PercentOptions | { type: 'funnel' }) {
+  switch (options.type) {
+    case 'funnel':
+      return (start: number, end: number) => {
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start === 0) return '\u2014';
+        return `${((end / start) * 100).toFixed(1)}%`;
+      };
+    case 'word-cloud':
+      return new Intl.NumberFormat(resolveChartLocale(options.locale), {
+        style: 'percent',
+        maximumFractionDigits: 2,
+      }).format;
+    case 'share':
+      return (
+        resolveNumberFormatter(options.format) ??
+        (options.defaultFormat ? format(options.defaultFormat) : defaultShare.format)
+      );
+    case 'pie':
+    case 'liquid':
+      return (share: number) => {
+        const percent = share * 100;
+        // Remove division noise from slice shares, but preserve the supplied liquid level.
+        const value = options.type === 'pie' ? Math.round(percent * 10_000) / 10_000 : percent;
+        return `${Number(value.toFixed(1))}%`;
+      };
+  }
+}
+
 export function getAxisFormatter(specifier?: string, locale?: string) {
   const custom = resolveNumberFormatter(specifier);
   if (custom) return custom;

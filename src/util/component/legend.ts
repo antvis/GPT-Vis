@@ -1,8 +1,15 @@
 import type { Theme } from '@antv/g2';
 import { formatCompactNumber } from '../number-format';
 
-export const getColorLegend = (visible: boolean): false | { color: Record<string, never> } =>
-  visible ? { color: {} } : false;
+export function getColorLegend(visible: boolean): false | { color: Record<string, never> };
+export function getColorLegend(
+  visible: boolean,
+  preset: 'distribution',
+): { color: false | { position: 'top' } };
+export function getColorLegend(visible: boolean, preset?: 'distribution') {
+  if (preset === 'distribution') return { color: visible ? { position: 'top' } : false } as const;
+  return visible ? { color: {} } : false;
+}
 
 /** The ribbon ticks and the interactive indicator share one number format. */
 export function getContinuousLegend(theme: Theme, span: number, locale?: string) {

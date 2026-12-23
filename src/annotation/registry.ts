@@ -1,3 +1,4 @@
+import type { DataLabelConfig, TooltipConfig } from '../types';
 import type { Annotation, RendererAnnotationOptions } from '../types/annotation';
 import type { ChartType } from '../types/theme';
 import {
@@ -234,6 +235,40 @@ export function getAnnotationSupport() {
   return Object.entries(components).map(([type, { charts }]) => ({ type, charts }));
 }
 
+function getRegisteredComponent(chartType: ChartType, type: AnnotationType) {
+  if (!Object.prototype.hasOwnProperty.call(components, type)) return;
+  const { component, charts } = components[type];
+  if ((charts as readonly ChartType[]).includes(chartType)) return component;
+}
+
+/** An annotation can supply a measure default, independently of its own label format. */
+export function resolveAnnotationFormats(
+  chartType: ChartType,
+  {
+    annotations,
+    axisYFormat,
+    label,
+    tooltip,
+  }: {
+    annotations?: readonly Pick<Annotation, 'type'>[];
+    axisYFormat?: string;
+    label?: DataLabelConfig;
+    tooltip?: TooltipConfig;
+  },
+) {
+  for (const { type } of annotations ?? []) {
+    const component = getRegisteredComponent(chartType, type);
+    if (!component || !('defaultValueFormat' in component)) continue;
+    const format = component.defaultValueFormat;
+    return {
+      axisYFormat: axisYFormat ?? format,
+      label: label === undefined || label === true ? { format } : label,
+      tooltip: tooltip ?? { format },
+    };
+  }
+  return { axisYFormat, label, tooltip };
+}
+
 export function renderAnnotations<T extends object, R extends AnnotationRenderer>(
   renderer: R,
   annotations: RendererAnnotation<T, R>[],
@@ -284,17 +319,11 @@ function resolveAnnotationPreparation(
   chartType: ChartType,
   type: AnnotationType,
 ) {
-  const registration = Object.hasOwn(components, type) ? components[type] : undefined;
+  const component = getRegisteredComponent(chartType, type);
   // The registry preserves the type/renderer pairing; erase it only at this dynamic lookup.
   const prepare =
-    registration &&
-    (registration.component as Partial<AnnotationComponent<AnnotationType>>)[renderer];
-  if (
-    !registration ||
-    !prepare ||
-    !(registration.charts as readonly ChartType[]).includes(chartType)
-  )
-    throw new Error(`Unsupported ${chartType} annotation type: ${type}.`);
+    component && (component as Partial<AnnotationComponent<AnnotationType>>)[renderer];
+  if (!prepare) throw new Error(`Unsupported ${chartType} annotation type: ${type}.`);
   return prepare;
 }
 
@@ -315,7 +344,7 @@ function expandAnnotations<T extends object, R extends AnnotationRenderer>(
   }));
   return entries.flatMap((entry) => {
     const { annotation, prepare } = entry;
-    if (Object.hasOwn(drawingComponents, annotation.type)) return [entry];
+    if (Object.prototype.hasOwnProperty.call(drawingComponents, annotation.type)) return [entry];
     const result = prepare([annotation], context);
     if (typeof result === 'function')
       throw new Error('Semantic annotations must return configurations.');

@@ -72,13 +72,67 @@ type RadarAxisOptions = {
   locale?: string;
 };
 
+type MatrixAxisOptions = Pick<
+  CartesianAxisOptions,
+  'container' | 'chartWidth' | 'axisXTitle' | 'axisYTitle'
+> & { rows: ReadonlySet<string>; columnCount: number };
+
+export function getAxis(
+  options: MatrixAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getMatrixAxis>;
 export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<typeof getRadarAxis>;
 export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
-export function getAxis(options: CartesianAxisOptions | RadarAxisOptions, theme: Theme = {}) {
+export function getAxis(
+  options: CartesianAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  theme: Theme = {},
+) {
+  if ('rows' in options) return getMatrixAxis(options, theme);
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
+}
+
+function getMatrixAxis(options: MatrixAxisOptions, theme: Theme) {
+  const { rows, columnCount, axisXTitle, axisYTitle } = options;
+  const containerWidth = () => getCartesianSize(options).width;
+  const yAxis = { ...theme.axis, ...theme.axisY };
+  const font = {
+    fontFamily: yAxis.labelFontFamily ?? CHART_FONT_FAMILY,
+    fontSize: yAxis.labelFontSize ?? 12,
+    fontWeight: yAxis.labelFontWeight,
+  };
+  let longestRow: number | undefined;
+  const rowWidth = () => Math.max(32, Math.min(140, containerWidth() * 0.26));
+  const columnWidth = () => {
+    if (longestRow === undefined) {
+      longestRow = 0;
+      for (const row of rows) longestRow = Math.max(longestRow, measureTextWidth(row, font));
+    }
+    const titleWidth = axisYTitle ? (yAxis.titleFontSize ?? 12) + (yAxis.titleSpacing ?? 16) : 0;
+    // Reserve G2's horizontal margins, ticks and axis-label gap before measuring a column slot.
+    const gutter = Math.min(longestRow, rowWidth()) + titleWidth + 40;
+    return Math.max(16, (containerWidth() - gutter) / Math.max(1, columnCount) - 4);
+  };
+  const labels = {
+    grid: false,
+    labelAutoRotate: false,
+    labelWordWrap: true,
+    labelTextOverflow: '…',
+    transform: [{ type: 'hide' }],
+  };
+  const axis = {
+    x: {
+      ...labels,
+      title: axisXTitle || false,
+      labelWordWrapWidth: columnWidth,
+      labelMaxLines: 2,
+      labelTextAlign: 'center',
+    },
+    y: { ...labels, title: axisYTitle || false, labelWordWrapWidth: rowWidth, labelMaxLines: 1 },
+  };
+  return { axis };
 }
 
 function getRadarAxis({ positions, align, axisYFormat, locale }: RadarAxisOptions, theme: Theme) {

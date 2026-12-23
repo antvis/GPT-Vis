@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getColorLegend, getTooltip } from '../../util';
+import { getAxis, getChartTitle, getColorLegend, getTooltip } from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -136,7 +136,6 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
           ...prefixMarkStyle('point', resolvedPointStyle),
         }
       : { ...boxStyle, point: false };
-    const legend = getColorLegend(hasGroupField);
 
     // Create chart
     chart = new Chart({
@@ -153,7 +152,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       animate: false,
       type: 'boxplot',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: encode,
       tooltip: getTooltip({ type: 'boxplot', tooltip: config.tooltip, locale: options.locale }),
       axis: getAxis(
@@ -179,7 +178,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       // Grouped boxplots keep outliers disabled because G2's point child does
       // not inherit the composite color scale used by legend filtering.
       style: { stroke: 'black', ...markStyle },
-      legend: legend === false ? { color: false } : { color: { position: 'top', ...legend.color } },
+      legend: getColorLegend(hasGroupField, 'distribution'),
 
       theme: rendererTheme,
     };

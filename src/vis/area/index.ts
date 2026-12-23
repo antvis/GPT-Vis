@@ -13,10 +13,10 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getChartAnimation,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
   getTooltip,
   panelAxis,
   panelColor,
@@ -271,7 +271,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode,
       transform,
       children,
@@ -280,10 +280,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       ...cartesianAxis.layout(),
       ...panelPadding(panel, cartesianAxis.measureBottom),
       legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-        ...(hasGroupField ? getSeriesHighlightByColorInteraction() : {}),
-      },
+      interaction: getInteraction({ type: 'area', grouped: hasGroupField }),
 
       theme: rendererTheme,
     };

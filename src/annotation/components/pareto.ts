@@ -1,20 +1,23 @@
-import { format } from '@antv/vendor/d3-format';
 import type { AnnotationData } from '../../types/annotation';
-import { getTooltip, resolveChartLocale } from '../../util';
+import { getPercentFormatter, getTooltip, resolveChartLocale } from '../../util';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
-import type { MarkOptions } from '../runtime/g2';
-import { getShareFormatter } from '../utils';
+import type { MarkOptions } from '../runtime';
 import { point } from './point';
 
-const shareFormat = { format: '.1~%' };
-const formatShare = format(shareFormat.format);
+const defaultValueFormat = '.1~%';
+const formatShare = getPercentFormatter({ type: 'share', defaultFormat: defaultValueFormat });
 const SHARE_EPSILON = 1e-12;
 
-export const pareto: AnnotationComponent<'pareto'> = {
+export const pareto: AnnotationComponent<'pareto'> & { readonly defaultValueFormat: string } = {
+  defaultValueFormat,
   g2: (annotations, { mapping, defaults, locale }) => {
     if (annotations.length !== 1) throw new Error('A column chart supports one Pareto annotation.');
     const [{ threshold, label, style, format }] = annotations;
-    const formatAnnotation = getShareFormatter(format, formatShare);
+    const formatAnnotation = getPercentFormatter({
+      type: 'share',
+      format,
+      defaultFormat: defaultValueFormat,
+    });
     if (!isRatio(threshold)) throw new Error('Pareto threshold must be between 0 and 1.');
     const { x, y, data, series } = mapping;
     type Row = (typeof data)[number];
@@ -39,7 +42,7 @@ export const pareto: AnnotationComponent<'pareto'> = {
 
     const drawSeries: AnnotationDraw<'pareto', 'g2'> = (
       _,
-      { sourceMarks: [column], tooltip = shareFormat },
+      { sourceMarks: [column], tooltip = { format: defaultValueFormat } },
     ) => {
       const fill = typeof column.style?.fill === 'string' ? column.style.fill : defaults.stroke;
       const scale = {

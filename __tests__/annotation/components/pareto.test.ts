@@ -56,6 +56,21 @@ describe('column Pareto annotation', () => {
     expect(line.tooltip.items[0]({ share: 1 }).value).toBe('1.000');
   });
 
+  it('respects hidden labels and drops share defaults when Pareto is removed', () => {
+    const chart = Column({ container: {} as HTMLElement });
+    chart.render({ data: rows, label: false, annotations: [{ type: 'pareto', threshold: 0.8 }] });
+    const pareto = chartOptions.at(-1);
+    expect(pareto.children[0].labels).toEqual([]);
+    expect(pareto.axis.y.labelFormatter(0.25)).toBe('25%');
+    expect(pareto.children[0].tooltip.items[0](rows[1]).value).toBe('25%');
+
+    chart.render({ data: rows });
+    const plain = chartOptions.at(-1);
+    expect(plain.axis.y.labelFormatter(0.25)).toBe('0.25');
+    expect(plain.labels[0].formatter(0.25)).toBe('0.25');
+    expect(plain.tooltip.items[0](rows[1]).value).toBe('0.25');
+  });
+
   it('keeps axis, label, tooltip and annotation overrides independent', () => {
     const { children, axis } = render(rows, 0.8, {
       axisYFormat: '.2f',

@@ -11,10 +11,10 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getChartAnimation,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
   getTooltip,
 } from '../../util';
 
@@ -248,7 +248,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       children,
       axis: { x: xAxis },
       scale: {
@@ -269,10 +269,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
                   seriesByField.get(value)?.type === 'line' ? 'smooth' : 'rect',
               },
             },
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-        ...getSeriesHighlightByColorInteraction(),
-      },
+      interaction: getInteraction({ type: 'dual-axes' }),
 
       theme: rendererTheme,
     };

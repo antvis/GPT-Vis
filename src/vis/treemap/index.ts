@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getTooltip } from '../../util';
+import { getChartTitle, getTooltip } from '../../util';
 
 /**
  * TreemapDataItem is the type for each data item in the treemap chart.
@@ -118,7 +118,7 @@ export const Treemap = (options: VisualizationOptions): TreemapInstance => {
           children: data,
         },
       },
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       layout: {
         tile: 'treemapBinary',
         paddingInner: 2,

@@ -10,11 +10,11 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
-  CHART_STYLE_DEFAULTS,
   getChartAnimation,
+  getChartTitle,
   getChartVisualTokens,
   getColorLegend,
-  getElementHoverScaleInteraction,
+  getInteraction,
   getLabels,
   getTooltip,
 } from '../../util';
@@ -129,7 +129,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
       animate: getChartAnimation(hasRendered, 'waveIn'),
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: {
         y: 'value',
         color: 'category',
@@ -163,15 +163,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
         locale: options.locale,
         items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
       }),
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-        elementHoverScale: {
-          ...getElementHoverScaleInteraction(rendererTheme.type),
-          shadow: false,
-        },
-        elementSelect: { single: true },
-      },
+      interaction: getInteraction({ type: 'pie', theme: rendererTheme.type }),
       state: {
         active: { fillOpacity: 1 },
         inactive: { fillOpacity: 0.3 },

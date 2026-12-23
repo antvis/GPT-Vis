@@ -1,7 +1,7 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getLabels } from '../../util';
+import { getChartTitle, getLabels } from '../../util';
 
 /**
  * VennDataItem is the type for each data item in the venn chart.
@@ -121,7 +121,7 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
           },
         ],
       },
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: { d: 'path', color: 'key' },
       scale: {
         color: { range: colors },

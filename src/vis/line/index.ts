@@ -13,8 +13,9 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getChartAnimation,
+  getChartTitle,
   getColorLegend,
-  getSharedTooltipInteraction,
+  getInteraction,
   getTooltip,
   panelAxis,
   panelColor,
@@ -207,7 +208,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode,
       children,
       scale: scaleConfig,
@@ -215,9 +216,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       ...cartesianAxis.layout(),
       ...panelPadding(panel, cartesianAxis.measureBottom),
       legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-      },
+      interaction: getInteraction({ type: 'line' }),
 
       theme: rendererTheme,
     };

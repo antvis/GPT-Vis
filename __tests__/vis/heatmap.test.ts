@@ -50,6 +50,22 @@ data
     });
   });
 
+  it('remeasures both label widths when the container shrinks after render', () => {
+    const container = Object.assign(createContainer(), { clientWidth: 640 });
+    Heatmap({ ...options, container }).render({
+      data: [
+        { row: 'Northern region', column: 'Online', value: 2 },
+        { row: 'Northern region', column: 'Retail', value: 4 },
+      ],
+    });
+    const { x, y } = chartOptions.at(-1).axis;
+    const columnWidth = x.labelWordWrapWidth();
+    const rowWidth = y.labelWordWrapWidth();
+    container.clientWidth = 320;
+    expect(x.labelWordWrapWidth()).toBeLessThan(columnWidth);
+    expect(y.labelWordWrapWidth()).toBeLessThan(rowWidth);
+  });
+
   it('reserves row and column bands for missing cells without drawing marks for them', () => {
     const zero = { row: 'First', column: 'Z', value: 0 };
     const present = { row: 'Last', column: 'A', value: 4 };

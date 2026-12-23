@@ -1,5 +1,5 @@
 import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, resolveAnnotationFormats } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -14,8 +14,9 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLabels,
   getTooltip,
   panelAxis,
@@ -106,7 +107,6 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       theme = chartTheme,
       title,
       subtitle,
-      label,
       axisXTitle,
       axisYTitle,
       group = false,
@@ -121,12 +121,10 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const share = config.annotations?.some((a) => a.type === 'pareto')
-      ? { format: '.1~%' }
-      : undefined;
+    const { axisYFormat, label, tooltip } = resolveAnnotationFormats('column', config);
     const cartesianAxisOptions = {
       locale,
-      axisYFormat: config.axisYFormat ?? share?.format,
+      axisYFormat,
       ...panelAxis(panel, data, 'category'),
       axisXTitle,
       axisYTitle,
@@ -209,14 +207,14 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       labels: getLabels(rendererTheme, {
         type: 'column',
         locale,
-        label: share && (label === true || label === undefined) ? share : label,
+        label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: getTooltip({
         type: 'column',
-        tooltip: config.tooltip,
+        tooltip,
         locale,
         grouped: hasGroupField,
         axisYTitle,
@@ -229,15 +227,12 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       ...(referenceMarks.length
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: true,
-        elementHighlight: getCategoryHighlightInteraction(),
-      },
+      interaction: getInteraction({ type: 'column' }),
       theme: rendererTheme,
     };
 
@@ -248,7 +243,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       layout: panel?.layout,
       chart,
       locale,
-      tooltip: config.tooltip ?? share,
+      tooltip,
       annotations: config.annotations,
       mapping: {
         x: 'category',

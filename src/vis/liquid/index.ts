@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { CHART_FONT_FAMILY, getLabels } from '../../util';
+import { CHART_FONT_FAMILY, getChartTitle, getLabels } from '../../util';
 
 // Default dimensions used for font size calculation when not explicitly provided
 const DEFAULT_WIDTH = 640;
@@ -114,7 +114,7 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
       animate: false,
       type: 'liquid',
       data: normalizedPercent,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       inset: 20,
       style: {
         contentFontSize: fontSize,

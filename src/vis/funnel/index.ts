@@ -9,9 +9,11 @@ import type {
 } from '../../types';
 import {
   CHART_FONT_FAMILY,
-  CHART_STYLE_DEFAULTS,
+  getChartTitle,
   getChartVisualTokens,
+  getInteraction,
   getLabels,
+  getPercentFormatter,
   getTooltip,
   resolveChartLocale,
   subtractSafe,
@@ -67,10 +69,7 @@ const FUNNEL_LABELS = {
   },
 } as const;
 
-const formatConversionRate = (start: number, end: number): string => {
-  if (!Number.isFinite(start) || !Number.isFinite(end) || start === 0) return '—';
-  return `${((end / start) * 100).toFixed(1)}%`;
-};
+const formatConversionRate = getPercentFormatter({ type: 'funnel' });
 
 const formatMetricLabel = (label: string, value: string, locale: string): string =>
   locale === 'zh-CN' ? `${label}：${value}` : `${label}: ${value}`;
@@ -215,7 +214,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       animate: false,
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       children: [
         {
           type: 'interval',
@@ -327,10 +326,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
           : []),
       ],
       axis: false,
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-      },
+      interaction: getInteraction({ type: 'funnel' }),
 
       theme: rendererTheme,
     };

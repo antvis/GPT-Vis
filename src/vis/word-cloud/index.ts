@@ -7,8 +7,9 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
-  CHART_STYLE_DEFAULTS,
-  getElementHoverScaleInteraction,
+  getChartTitle,
+  getInteraction,
+  getPercentFormatter,
   getTooltip,
   resolveChartLocale,
 } from '../../util';
@@ -174,10 +175,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
     } = config;
     const chartLocale = resolveChartLocale(renderLocale);
     const labels = WORD_CLOUD_LABELS[chartLocale];
-    const percentageFormatter = new Intl.NumberFormat(chartLocale, {
-      style: 'percent',
-      maximumFractionDigits: 2,
-    });
+    const formatShare = getPercentFormatter({ type: 'word-cloud', locale: chartLocale });
 
     // Clean up previous chart if exists
     if (chart) {
@@ -209,7 +207,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
       animate: false,
       type: 'wordCloud',
       data: preparedData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       layout: {
         font: fontFamily,
         fontSize: [11, 44],
@@ -253,14 +251,10 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
         items: [
           (d) => ({ name: labels.weight, value: d.value }),
           (d) => ({ name: labels.rank, value: `#${d.rank}` }),
-          (d) => ({ name: labels.share, value: percentageFormatter.format(d.share) }),
+          (d) => ({ name: labels.share, value: formatShare(d.share) }),
         ],
       }),
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-        elementHoverScale: getElementHoverScaleInteraction(rendererTheme.type),
-      },
+      interaction: getInteraction({ type: 'word-cloud', theme: rendererTheme.type }),
 
       theme: rendererTheme,
     };

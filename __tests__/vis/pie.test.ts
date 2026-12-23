@@ -137,6 +137,15 @@ describe('render - pie theme', () => {
     );
   });
 
+  it('removes division noise before rounding slice percentages', () => {
+    const data = [
+      { category: 'Research', value: 211 },
+      { category: 'Design', value: 1789 },
+    ];
+    Pie(options).render({ data });
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 10.6%');
+  });
+
   it('formats shares without changing category names', () => {
     const data = [
       { category: 'Research', value: 3 },

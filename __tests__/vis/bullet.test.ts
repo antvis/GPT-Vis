@@ -30,6 +30,15 @@ beforeEach(() => {
 });
 
 describe('bullet rendering', () => {
+  it('clears the title on rerender even when a subtitle remains', () => {
+    const chart = Bullet(options);
+    const data = [{ category: 'West', measures: [30] }];
+    chart.render({ data, title: 'Sales', subtitle: 'Q1' });
+    expect(chartOptions.at(-1).title).toEqual({ title: 'Sales', subtitle: 'Q1' });
+    chart.render({ data, subtitle: 'Q2' });
+    expect(chartOptions.at(-1).title).toBe('');
+  });
+
   it('uses the same ordered colors for target ticks, legend and tooltip across missing slots', () => {
     Bullet(options).render({
       data: [

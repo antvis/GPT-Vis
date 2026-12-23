@@ -7,7 +7,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getColorLegend, getTooltip } from '../../util';
+import { getAxis, getChartTitle, getColorLegend, getInteraction, getTooltip } from '../../util';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -110,8 +110,6 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     const startAtZero = localStyle.startAtZero || false;
     const densityStyle = appearance.mark.density;
 
-    const legend = getColorLegend(hasGroupField);
-
     // Create chart
     chart = new Chart({
       container,
@@ -202,7 +200,7 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
       animate: false,
       type: 'view',
       data: samples,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       axis: getAxis(
         {
           chart: { type: 'violin' },
@@ -221,9 +219,8 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
         y: { nice: true, zero: startAtZero },
       },
       children,
-      legend: legend === false ? { color: false } : { color: { position: 'top', ...legend.color } },
-      // Do not drop the move that leaves a mark and lands in empty plot space.
-      interaction: { tooltip: { wait: 0 } },
+      legend: getColorLegend(hasGroupField, 'distribution'),
+      interaction: getInteraction({ type: 'violin' }),
 
       theme: rendererTheme,
     };

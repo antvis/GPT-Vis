@@ -9,9 +9,10 @@ import type {
 import {
   CHART_STYLE_DEFAULTS,
   getAxis,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
   getTooltip,
 } from '../../util';
 
@@ -160,7 +161,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       animate: false,
       type: 'line',
       data: parallelData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       coordinate: { type: 'radar' },
       inset: 24,
       encode: {
@@ -200,11 +201,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       }),
       state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
       legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
-      interaction: {
-        // Each polygon is one datum with position channels, not a series of x/y samples.
-        tooltip: { series: false },
-        ...(hasMultipleSeries ? getSeriesHighlightByColorInteraction() : {}),
-      },
+      interaction: getInteraction({ type: 'radar', grouped: hasMultipleSeries }),
 
       theme: rendererTheme,
     };

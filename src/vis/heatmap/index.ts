@@ -1,5 +1,5 @@
-import { measureTextWidth, type Continuous } from '@antv/component';
-import { Chart, type G2Context, type Theme } from '@antv/g2';
+import type { Continuous } from '@antv/component';
+import { Chart, type G2Context } from '@antv/g2';
 import { interpolateRgb } from '@antv/vendor/d3-interpolate';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
@@ -12,8 +12,10 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
-  CHART_FONT_FAMILY,
+  getAxis,
+  getChartTitle,
   getContinuousLegend,
+  getInteraction,
   getLabels,
   getTooltip,
   resolveChartLocale,
@@ -52,51 +54,6 @@ const heatmapColors = {
   light: { negative: '#a82765', neutral: '#e8edf3', positive: '#1754a3' },
   dark: { negative: '#e27bad', neutral: '#31394a', positive: '#6aa9ff' },
 };
-
-function matrixAxes(
-  containerWidth: () => number,
-  rows: Set<string>,
-  columnCount: number,
-  theme: Theme,
-  axisXTitle?: string,
-  axisYTitle?: string,
-) {
-  const yAxis = { ...theme.axis, ...theme.axisY };
-  const font = {
-    fontFamily: yAxis.labelFontFamily ?? CHART_FONT_FAMILY,
-    fontSize: yAxis.labelFontSize ?? 12,
-    fontWeight: yAxis.labelFontWeight,
-  };
-  let longestRow: number | undefined;
-  const rowWidth = () => Math.max(32, Math.min(140, containerWidth() * 0.26));
-  const columnWidth = () => {
-    if (longestRow === undefined) {
-      longestRow = 0;
-      for (const row of rows) longestRow = Math.max(longestRow, measureTextWidth(row, font));
-    }
-    const titleWidth = axisYTitle ? (yAxis.titleFontSize ?? 12) + (yAxis.titleSpacing ?? 16) : 0;
-    // Reserve G2's horizontal margins, ticks and axis-label gap before measuring a column slot.
-    const gutter = Math.min(longestRow, rowWidth()) + titleWidth + 40;
-    return Math.max(16, (containerWidth() - gutter) / Math.max(1, columnCount) - 4);
-  };
-  const labels = {
-    grid: false,
-    labelAutoRotate: false,
-    labelWordWrap: true,
-    labelTextOverflow: '…',
-    transform: [{ type: 'hide' }],
-  };
-  return {
-    x: {
-      ...labels,
-      title: axisXTitle || false,
-      labelWordWrapWidth: columnWidth,
-      labelMaxLines: 2,
-      labelTextAlign: 'center',
-    },
-    y: { ...labels, title: axisYTitle || false, labelWordWrapWidth: rowWidth, labelMaxLines: 1 },
-  };
-}
 
 /** Draw a matrix of precomputed values; missing cells never become zero-valued marks. */
 export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
@@ -189,20 +146,16 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
       shadowBlur: 12,
       shadowOffsetY: 3,
     };
-    const axis = matrixAxes(
-      () => container.clientWidth || width || 640,
-      rows,
-      columns.size,
+    const { axis } = getAxis(
+      { container, chartWidth: width, rows, columnCount: columns.size, axisXTitle, axisYTitle },
       rendererTheme,
-      axisXTitle,
-      axisYTitle,
     );
 
     chart.options({
       type: 'cell',
       animate: false,
       data: cells,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       // The native horizontal legend places its value indicator above the ribbon.
       marginTop: limit > 0 && !title ? 26 : undefined,
       encode: { x: 'column', y: 'row', color: 'value' },
@@ -238,11 +191,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         title: (cell: HeatmapDataItem) => `${cell.row} / ${cell.column}`,
         items: [{ field: 'value', name: isChinese ? '数值' : 'Value' }],
       }),
-      interaction: {
-        legendFilter: limit > 0,
-        elementHighlight: true,
-        tooltip: { series: false },
-      },
+      interaction: getInteraction({ type: 'heatmap', legendFilter: limit > 0 }),
       theme: rendererTheme,
     });
     cleanupAnnotations = bindAnnotations<HeatmapDataItem>({

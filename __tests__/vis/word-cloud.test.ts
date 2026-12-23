@@ -91,6 +91,22 @@ describe('render - word-cloud theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+  it('formats weight independently from the localized share and rank', () => {
+    WordCloud(options).render({
+      data: [
+        { text: 'A', value: 2 },
+        { text: 'B', value: 1 },
+      ],
+      locale: 'zh-CN',
+      tooltip: { format: '.1f' },
+    });
+    const { data, tooltip } = chartOptions.at(-1);
+    const [weight, rank, share] = tooltip.items;
+    expect(weight(data[0]).value).toBe('2.0');
+    expect(rank(data[0]).value).toBe('#1');
+    expect(share(data[0])).toEqual({ name: '占总权重', value: '66.67%' });
+  });
+
   it('maps word-cloud typography without exposing layout controls', () => {
     WordCloud(options).render({
       data: [{ text: 'Theme', value: 10 }],

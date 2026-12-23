@@ -7,7 +7,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { addSafe, getAxis, getLabels, getTooltip, subtractSafe } from '../../util';
+import { addSafe, getAxis, getChartTitle, getLabels, getTooltip, subtractSafe } from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -211,7 +211,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       animate: false,
       type: 'view',
       data: transformedData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       axis: cartesianAxis.axis,
       scale: { y: cartesianAxis.valueScale },
       children: [

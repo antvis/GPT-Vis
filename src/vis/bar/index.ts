@@ -14,8 +14,9 @@ import {
   CHART_STYLE_DEFAULTS,
   getAxis,
   getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
+  getChartTitle,
   getColorLegend,
+  getInteraction,
   getLabels,
   getTooltip,
   panelColor,
@@ -211,7 +212,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
       ...(referenceMarks.length
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       coordinate: { transform: [{ type: 'transpose' }] },
       ...panelPadding(panel),
       scale: {
@@ -222,10 +223,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
       },
       axis: cartesianAxis.axis,
       legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: true,
-        elementHighlight: getCategoryHighlightInteraction(),
-      },
+      interaction: getInteraction({ type: 'bar' }),
       theme: rendererTheme,
     };
 
