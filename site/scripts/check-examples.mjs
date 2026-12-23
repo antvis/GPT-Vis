@@ -199,7 +199,14 @@ for (const chart of charts) {
     if (example.json.annotations?.length)
       assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
-    if (example.dsl && (example.json.type === 'heatmap' || example.json.type === 'histogram')) {
+    const compactTrend = example.json.compact && ['line', 'area'].includes(example.json.type);
+    if (compactTrend) {
+      assert.equal(availability(example), SDK_AVAILABILITY.compactTrends);
+    }
+    if (
+      example.dsl &&
+      (compactTrend || example.json.type === 'heatmap' || example.json.type === 'histogram')
+    ) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
           parse(localizeSample(example.dsl, locale)),

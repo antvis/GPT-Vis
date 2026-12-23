@@ -39,6 +39,9 @@ export function ChartExample({
   const [showCode, setShowCode] = useState(false);
   const hasCode = Boolean(dsl);
   const isPanelLayout = json?.type === 'concat' || json?.type === 'facet';
+  const compact = (json?.type === 'line' || json?.type === 'area') && json.compact;
+  const showLabels =
+    compact && typeof compact === 'object' && 'axisLabels' in compact && compact.axisLabels;
   const input = syntax === 'json' && supportsJson ? json : (dsl ?? json);
   const code = useMemo(
     () => (input ? exampleCode(localizeSample(input, locale), theme, locale) : ''),
@@ -90,6 +93,7 @@ export function ChartExample({
         <p className="example-sdk-note">{sdkAvailabilityLabel(sdkAvailability, t)}</p>
       )}
       <div
+        data-compact={compact ? (showLabels ? 'detail' : 'mini') : undefined}
         className={
           isPanelLayout ? 'example-live-preview example-live-panels' : 'example-live-preview'
         }

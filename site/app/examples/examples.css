@@ -718,6 +718,23 @@
   position: relative;
   height: 440px;
 }
+.example-live-preview[data-compact]:not(:has(.example-live-code)) {
+  height: 184px;
+}
+.example-live-preview[data-compact] .gpt-vis-wrapper-content {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.example-live-preview[data-compact] .gpt-vis-wrapper-chart {
+  min-width: 0;
+  width: min(100%, 240px);
+  height: 64px;
+}
+.example-live-preview[data-compact='detail'] .gpt-vis-wrapper-chart {
+  width: min(100%, 380px);
+  height: 132px;
+}
 .example-live-preview.example-live-panels,
 .example-live-panels .gpt-vis-wrapper-container,
 .example-live-panels .gpt-vis-wrapper-chart,

@@ -1,4 +1,5 @@
 import type { Annotation } from '../../../../src';
+import { compactTrendExample, compactTrendOptions } from './compact-trends';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
   time: index + 1,
@@ -73,6 +74,7 @@ export const lineChartData = {
             valueType: 'number',
             description: 'Data value.',
           },
+          ...compactTrendOptions,
           {
             property: 'data.group',
             type: 'optional',
@@ -156,6 +158,8 @@ export const lineChartData = {
       },
       dsl: 'vis line\ndata\n  - time 2015\n    value 0.87\n  - time 2016\n    value 0.99\n  - time 2017\n    value 0.91\n  - time 2018\n    value 0.83\n  - time 2019\n    value 0.98\n  - time 2020\n    value 1.02\n  - time 2021\n    value 0.85\n  - time 2022\n    value 0.89\n  - time 2023\n    value 1.17\n  - time 2024\n    value 1.29\ntitle "Temperature Anomaly Trend"\naxisXTitle Year\naxisYTitle "Anomaly (°C)"',
     },
+    compactTrendExample('Conversion rate in a metric card', 'line', 'metric'),
+    compactTrendExample('Static trend in a table cell', 'line', 'static'),
     {
       title: 'Compare multiple series',
       description: 'Compare multiple series',
