@@ -5,6 +5,8 @@ import * as busWait from '../../content/gallery/cases/bus-wait';
 import busWaitPreview from '../../content/gallery/cases/bus-wait/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
 import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
+import * as coffeeGrowthContribution from '../../content/gallery/cases/coffee-growth-contribution';
+import coffeeGrowthContributionPreview from '../../content/gallery/cases/coffee-growth-contribution/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -289,6 +291,7 @@ const cases = {
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
+  'coffee-growth-contribution': [coffeeGrowthContribution, coffeeGrowthContributionPreview],
   'performance-capacity-shift': [capacityShift, capacityShiftPreview],
   'bus-wait': [busWait, busWaitPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
