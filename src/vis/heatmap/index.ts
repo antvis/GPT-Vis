@@ -11,10 +11,14 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { CHART_FONT_FAMILY, getLabels } from '../../util';
-import { resolveContainer } from '../../util/container';
-import { resolveChartLocale } from '../../util/locale';
-import { formatCompactNumber, getTooltipFormatter } from '../../util/number-format';
+import {
+  CHART_FONT_FAMILY,
+  getContinuousLegend,
+  getLabels,
+  getTooltip,
+  resolveChartLocale,
+  resolveContainer,
+} from '../../util';
 
 export type HeatmapDataItem = {
   row: string;
@@ -47,18 +51,6 @@ type HeatmapCell = HeatmapDataItem & { value: number };
 const heatmapColors = {
   light: { negative: '#a82765', neutral: '#e8edf3', positive: '#1754a3' },
   dark: { negative: '#e27bad', neutral: '#31394a', positive: '#6aa9ff' },
-};
-const legendHandleSymbol = (x: number, y: number, r: number) => {
-  const radius = 2.5;
-  const top = y - r + radius;
-  const bottom = y + r - radius;
-  return [
-    ['M', x - radius, top],
-    ['A', radius, radius, 0, 0, 1, x + radius, top],
-    ['L', x + radius, bottom],
-    ['A', radius, radius, 0, 0, 1, x - radius, bottom],
-    ['Z'],
-  ];
 };
 
 function matrixAxes(
@@ -166,7 +158,6 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
       palette: themePalette,
     } = appearance;
     const dark = rendererTheme.type === 'dark';
-    const legendInk = rendererTheme.axisX?.labelFill;
     const defaults = heatmapColors[dark ? 'dark' : 'light'];
     const diverging = min < 0 && max > 0;
     const palette =
@@ -191,6 +182,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         ? { domain: [min, 0], range: [negative, neutral] }
         : { domain: [0, max || 1], range: [neutral, positive] };
     const span = colorScale.domain.at(-1)! - colorScale.domain[0];
+    const { legend, formatValue } = getContinuousLegend(rendererTheme, span, locale);
     const hoverPaint = {
       zIndex: 2,
       shadowColor: dark ? 'rgba(0, 0, 0, 0.85)' : 'rgba(0, 0, 0, 0.48)',
@@ -220,35 +212,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         color: { type: 'linear', nice: false, ...colorScale, tickMethod: () => colorScale.domain },
       },
       axis,
-      legend:
-        limit > 0
-          ? {
-              color: {
-                position: 'top',
-                orientation: 'horizontal',
-                layout: { justifyContent: 'flex-end' },
-                title: false,
-                labelFill: legendInk,
-                labelFillOpacity: 1,
-                labelFormatter: ({ label }: { label: number }) =>
-                  formatCompactNumber(Number(label), locale),
-                showHandle: true,
-                handleShape: 'basic',
-                handleMarkerSymbol: legendHandleSymbol,
-                handleMarkerSize: 16,
-                handleMarkerFill: legendInk,
-                handleMarkerStroke: legendInk,
-                handleMarkerStrokeOpacity: 1,
-                handleMarkerLineWidth: 1,
-                handleMarkerPointerEvents: 'stroke',
-                handleMarkerIncreasedLineWidthForHitTesting: 16,
-                handleMarkerCursor: 'ew-resize',
-                showIndicator: true,
-                slidable: true,
-                step: Math.max(Number.MIN_VALUE, span / 256),
-              },
-            }
-          : false,
+      legend: limit > 0 ? legend : false,
       labels: getLabels(rendererTheme, {
         type: 'heatmap',
         locale,
@@ -268,16 +232,12 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         ...(limit > 0 && { heatmapValue: (cell: HeatmapCell) => cell.value }),
       },
       state: { active: hoverPaint },
-      tooltip: {
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale,
         title: (cell: HeatmapDataItem) => `${cell.row} / ${cell.column}`,
-        items: [
-          {
-            field: 'value',
-            name: isChinese ? '数值' : 'Value',
-            valueFormatter: getTooltipFormatter(config.tooltip, locale),
-          },
-        ],
-      },
+        items: [{ field: 'value', name: isChinese ? '数值' : 'Value' }],
+      }),
       interaction: {
         legendFilter: limit > 0,
         elementHighlight: true,
@@ -295,7 +255,13 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
       themeObject: appearance,
     });
     if (limit > 0)
-      cleanupLegend = bindLegendProbe(chart, container.ownerDocument, span, hoverPaint, locale);
+      cleanupLegend = bindLegendProbe(
+        chart,
+        container.ownerDocument,
+        span,
+        hoverPaint,
+        formatValue,
+      );
     chart.render();
   };
 
@@ -351,7 +317,7 @@ function bindLegendProbe(
   ownerDocument: Document,
   span: number,
   paint: HoverPaint,
-  locale?: string,
+  formatValue: (value: number) => string,
 ) {
   const scene = () => chart.getContext().canvas?.document;
   let legend: Legend | undefined;
@@ -440,7 +406,7 @@ function bindLegendProbe(
       activeValue = match;
     }
     // Override the continuous component's interpolated readout with the observed value.
-    legend.showIndicator(match, formatCompactNumber(match, locale));
+    legend.showIndicator(match, formatValue(match));
   };
 
   const detach = () => {
@@ -487,7 +453,7 @@ function bindLegendProbe(
   }) => {
     const value = event.data?.data?.value;
     if (event.nativeEvent && typeof value === 'number')
-      legend?.showIndicator(value, formatCompactNumber(value, locale));
+      legend?.showIndicator(value, formatValue(value));
   };
 
   chart.on('afterrender', sync);

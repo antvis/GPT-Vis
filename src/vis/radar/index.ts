@@ -8,11 +8,12 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  getAxis,
   getColorLegend,
   getLineHighlightState,
   getSeriesHighlightByColorInteraction,
+  getTooltip,
 } from '../../util';
-import { getAxisFormatter, getTooltipFormatter } from '../../util/number-format';
 
 /**
  * RadarDataItem is the type for each data item in the radar chart.
@@ -143,7 +144,6 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
     const legend = getColorLegend(parallelData.length > 1);
-    const valueFormatter = getTooltipFormatter(config.tooltip, options.locale);
 
     // Create chart
     chart = new Chart({
@@ -182,21 +182,22 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
           range: colors,
         },
       },
-      axis: Object.fromEntries(
-        Array.from({ length: position.length }, (_, i) => {
-          const defaults = {
-            label: align ? i === 0 : true,
-            labelFormatter: getAxisFormatter(config.axisYFormat, options.locale),
-            tickFilter: (_: string, idx: number) => {
-              return !(i !== 0 && idx === 0);
-            },
-            grid: i === 0,
-          };
-          return [`position${i === 0 ? '' : i}`, { ...defaults, ...rendererTheme.axis }];
-        }),
-      ),
+      axis: getAxis(
+        {
+          positions: position.length,
+          align,
+          axisYFormat: config.axisYFormat,
+          locale: options.locale,
+        },
+        rendererTheme,
+      ).axis,
       style: lineMark,
-      tooltip: { title: 'group', items: position.map((field) => ({ field, valueFormatter })) },
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
+        title: 'group',
+        items: position.map((field) => ({ field })),
+      }),
       state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
       legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
       interaction: {

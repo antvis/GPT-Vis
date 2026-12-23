@@ -65,8 +65,40 @@ type CategoryLayoutOptions = CategoryRules & {
 };
 type GridTick = { label: string };
 
+type RadarAxisOptions = {
+  positions: number;
+  align: boolean;
+  axisYFormat?: string;
+  locale?: string;
+};
+
+export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<typeof getRadarAxis>;
+export function getAxis(
+  options: CartesianAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getCartesianAxis>;
+export function getAxis(options: CartesianAxisOptions | RadarAxisOptions, theme: Theme = {}) {
+  return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
+}
+
+function getRadarAxis({ positions, align, axisYFormat, locale }: RadarAxisOptions, theme: Theme) {
+  const axis = Object.fromEntries(
+    Array.from({ length: positions }, (_, index) => [
+      index === 0 ? 'position' : `position${index}`,
+      {
+        label: !align || index === 0,
+        labelFormatter: getAxisFormatter(axisYFormat, locale),
+        tickFilter: (_: string, tick: number) => index === 0 || tick !== 0,
+        grid: index === 0,
+        ...theme.axis,
+      },
+    ]),
+  );
+  return { axis };
+}
+
 /** GPT-Vis policy only; component handles text truncation and overlap hiding. */
-export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
+function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
   const { value, xType, ...rules } = getAxisRules(options.chart);
   const { axisXTitle, axisYTitle, xValues = [] } = options;
   const numericX =
@@ -129,6 +161,21 @@ export function getAxis(options: CartesianAxisOptions, theme: Theme = {}) {
   const layout = category?.layout ?? (() => ({ marginRight: undefined }));
   return {
     axis,
+    // A dual-axis series owns its tick precision; its crosshair reuses this formatter.
+    seriesAxis(
+      series: { type: 'column' | 'line'; axisYTitle?: string; axisYFormat?: string },
+      color: string,
+    ) {
+      return {
+        ...axis.y,
+        title: series.axisYTitle || false,
+        titleFill: color,
+        titleFontWeight: 500,
+        ...(series.type === 'line' && { position: 'right', grid: false }),
+        ...theme.axis,
+        labelFormatter: getAxisFormatter(series.axisYFormat, options.locale),
+      };
+    },
     crosshair: { formatX: numericX ? formatX : undefined, formatY },
     valueScale: value?.scale,
     referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],

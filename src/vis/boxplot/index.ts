@@ -6,8 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getColorLegend } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
+import { getAxis, getColorLegend, getTooltip } from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -138,7 +137,6 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
         }
       : { ...boxStyle, point: false };
     const legend = getColorLegend(hasGroupField);
-    const valueFormatter = getTooltipFormatter(config.tooltip, options.locale);
 
     // Create chart
     chart = new Chart({
@@ -157,14 +155,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode: encode,
-      tooltip: {
-        boxItems: ['min', 'q1', 'q2', 'q3', 'max'].map((name, i) => ({
-          name,
-          channel: i ? `y${i}` : 'y',
-          valueFormatter,
-        })),
-        pointItems: [{ name: 'outlier', channel: 'y', valueFormatter }],
-      },
+      tooltip: getTooltip({ type: 'boxplot', tooltip: config.tooltip, locale: options.locale }),
       axis: getAxis(
         {
           chart: { type: 'boxplot' },

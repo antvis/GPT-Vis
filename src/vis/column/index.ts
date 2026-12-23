@@ -17,15 +17,13 @@ import {
   getCategoryHighlightInteraction,
   getColorLegend,
   getLabels,
-} from '../../util';
-import {
+  getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
-import { getTooltipFormatter } from '../../util/number-format';
+} from '../../util';
 
 /**
  * ColumnDataItem is the type for each data item in the column chart.
@@ -126,7 +124,6 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
     const share = config.annotations?.some((a) => a.type === 'pareto')
       ? { format: '.1~%' }
       : undefined;
-    const formatValue = getTooltipFormatter(config.tooltip ?? share, locale);
     const cartesianAxisOptions = {
       locale,
       axisYFormat: config.axisYFormat ?? share?.format,
@@ -217,14 +214,13 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: formatValue(d.value),
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        type: 'column',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
@@ -252,7 +248,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       layout: panel?.layout,
       chart,
       locale,
-      formatTooltipValue: formatValue,
+      tooltip: config.tooltip ?? share,
       annotations: config.annotations,
       mapping: {
         x: 'category',

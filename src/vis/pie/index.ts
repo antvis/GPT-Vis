@@ -16,8 +16,8 @@ import {
   getColorLegend,
   getElementHoverScaleInteraction,
   getLabels,
+  getTooltip,
 } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * PieDataItem is the type for each data item in the pie chart.
@@ -104,7 +104,6 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
     }
 
     const sumValue = data.reduce((sum, item) => sum + item.value, 0);
-    const formatValue = getTooltipFormatter(config.tooltip, options.locale);
     const appearance = getThemeObject('pie', theme, localStyle);
     const { theme: rendererTheme } = appearance;
     const intervalMark = {
@@ -159,14 +158,11 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
           },
         style: { annotationNativePercentage: true },
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: d.category,
-            value: formatValue(d.value),
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
+        items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },

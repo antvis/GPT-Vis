@@ -9,9 +9,13 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getChartVisualTokens } from '../../util';
-import { resolveChartLocale } from '../../util/locale';
-import { formatCompactNumber, getTooltipFormatter } from '../../util/number-format';
+import {
+  getAxis,
+  getChartVisualTokens,
+  getLabels,
+  getTooltip,
+  resolveChartLocale,
+} from '../../util';
 
 type HistogramPosition = { value: number; count: number };
 type RegisteredAnnotation = RendererAnnotation<HistogramPosition, 'g2', 'histogram'>;
@@ -139,7 +143,11 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       autoFit: true,
     });
 
-    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
+    const tooltip = getTooltip({
+      tooltip: config.tooltip,
+      locale,
+      items: [{ channel: 'y', name: '频数' }],
+    });
     const bins = {
       animate: false,
       // Unlike interval, rect places both bin edges on a quantitative scale.
@@ -164,9 +172,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           ? { type: 'ordinal', domain: coloring.domain, range: coloring.range }
           : { range: colors },
       },
-      tooltip: {
-        items: [{ channel: 'y', name: '频数', valueFormatter }],
-      },
+      tooltip,
     };
 
     const children: object[] = binSamples.length ? [bins] : [];
@@ -190,10 +196,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           encode: { x: 'value', y: 'count', y1: () => 0 },
           zIndex: 1,
           style: { stroke: zeroColor, lineWidth: 5 },
-          tooltip: {
-            title: () => 'x = 0',
-            items: [{ channel: 'y', name: '频数', valueFormatter }],
-          },
+          tooltip: { ...tooltip, title: () => 'x = 0' },
         },
         {
           ...zero,
@@ -207,16 +210,12 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
             lineWidth: 1.5,
             pointerEvents: 'none',
           },
-          labels: [
-            {
-              text: () =>
-                `${isChinese ? '零值：' : 'Zeros: '}${formatCompactNumber(zeroCount, locale)}`,
-              position: 'right',
-              fontWeight: 600,
-              pointerEvents: 'none',
-              transform: [{ type: layoutZeroLabel }],
-            },
-          ],
+          labels: getLabels(rendererTheme, {
+            type: 'histogram',
+            zeroCount,
+            locale,
+            style: { transform: [{ type: layoutZeroLabel }] },
+          }),
           tooltip: false,
         },
       );

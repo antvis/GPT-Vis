@@ -15,15 +15,13 @@ import {
   getChartAnimation,
   getColorLegend,
   getSharedTooltipInteraction,
-} from '../../util';
-import {
+  getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
-import { getTooltipFormatter } from '../../util/number-format';
+} from '../../util';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -145,15 +143,13 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     };
     const baseTheme = rendererTheme.type;
 
-    const formatValue = getTooltipFormatter(config.tooltip, locale);
-    const tooltip = {
-      items: [
-        (d: any) => ({
-          name: hasGroupField ? d.group : axisYTitle || d.time,
-          value: formatValue(d.value),
-        }),
-      ],
-    };
+    const tooltip = getTooltip({
+      type: 'line',
+      tooltip: config.tooltip,
+      locale,
+      grouped: hasGroupField,
+      axisYTitle,
+    });
     const lineAnimation = getChartAnimation(hasRendered, 'pathIn');
     const pointAnimation = getChartAnimation(hasRendered, 'fadeIn');
 

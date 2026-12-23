@@ -12,10 +12,10 @@ import {
   CHART_STYLE_DEFAULTS,
   getChartVisualTokens,
   getLabels,
+  getTooltip,
   resolveChartLocale,
+  subtractSafe,
 } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
-import { subtractSafe } from '../../util/number-precision';
 
 /**
  * FunnelDataItem is the type for each data item in the funnel chart.
@@ -119,7 +119,6 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     } = config;
     const chartLocale = resolveChartLocale(locale);
     const labels = FUNNEL_LABELS[chartLocale];
-    const numberFormatter = getTooltipFormatter(config.tooltip, chartLocale);
     const stageConversionRateLabel = conversionRateLabel ?? labels.conversionRate;
     const overallConversionRateLabel = conversionRateLabel ?? labels.overallConversionRate;
 
@@ -153,8 +152,6 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
 
     const connectorMark = connectorStyle;
 
-    const formatTooltipValue = (value: number): string =>
-      Number.isFinite(value) ? numberFormatter(value) : '—';
     const isInverted = data.length > 1 && data[0].value < data[data.length - 1].value;
     const metricsByCategory = new Map(
       data.map((item, index) => {
@@ -170,26 +167,19 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
         ];
       }),
     );
-    const funnelTooltip = {
+    const funnelTooltip = getTooltip<FunnelDataItem>({
+      tooltip: config.tooltip,
+      locale: chartLocale,
       title: 'category',
       items: [
-        (d: FunnelDataItem) => ({
-          name: labels.currentValue,
-          value: formatTooltipValue(d.value),
-        }),
-        (d: FunnelDataItem) => ({
+        (d) => ({ name: labels.currentValue, value: d.value }),
+        (d) => ({
           name: labels.stageConversion,
-          value: metricsByCategory.get(d.category)?.conversion ?? '—',
+          value: metricsByCategory.get(d.category)?.conversion,
         }),
-        (d: FunnelDataItem) => ({
-          name: labels.dropOff,
-          value:
-            metricsByCategory.get(d.category)?.dropOff === null
-              ? '—'
-              : formatTooltipValue(metricsByCategory.get(d.category)?.dropOff ?? Number.NaN),
-        }),
+        (d) => ({ name: labels.dropOff, value: metricsByCategory.get(d.category)?.dropOff }),
       ],
-    };
+    });
     const primaryLabels =
       getLabels(rendererTheme, {
         type: 'funnel',

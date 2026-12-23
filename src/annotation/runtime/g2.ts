@@ -9,7 +9,7 @@ import type {
 } from '@antv/g2';
 import { getAnnotationStyle } from '../../theme/annotation';
 import type { getThemeObject } from '../../theme/g2';
-import type { ChartType } from '../../types';
+import type { ChartType, TooltipConfig } from '../../types';
 import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
 import { drawLabelColors } from '../label';
@@ -57,7 +57,7 @@ export interface G2AnnotationContext<T extends object> {
   viewOptions: MarkOptions;
   chartType: ChartType;
   locale?: string;
-  formatTooltipValue?: (value: number) => string;
+  tooltip?: TooltipConfig;
   defaults: ReturnType<typeof getAnnotationStyle>;
   sourceMarks: MarkOptions[];
   /** Original fields and data remain internal to the chart runtime. */
@@ -222,7 +222,7 @@ export interface G2AnnotationOptions<T extends object> {
   chartType: ChartType;
   chart: Chart;
   locale?: string;
-  formatTooltipValue?: (value: number) => string;
+  tooltip?: TooltipConfig;
   annotations?: RendererAnnotation<T, 'g2'>[];
   mapping: G2AnnotationContext<T>['mapping'];
   themeObject: ReturnType<typeof getThemeObject>;
@@ -485,7 +485,7 @@ export function bindAnnotations<T extends object>(
     viewOptions,
     chartType,
     locale,
-    formatTooltipValue: binding.formatTooltipValue,
+    tooltip: binding.tooltip,
     defaults,
     sourceMarks: baseMarks,
     mapping,

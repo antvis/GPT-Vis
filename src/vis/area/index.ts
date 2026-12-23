@@ -17,15 +17,13 @@ import {
   getLineHighlightState,
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
-} from '../../util';
-import {
+  getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
-import { getTooltipFormatter } from '../../util/number-format';
+} from '../../util';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
@@ -167,15 +165,13 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const backgroundColor = rendererTheme.view!.viewFill as string;
     const fillColor = getLinearGradientColor(colors[0] || DEFAULT_COLOR, backgroundColor);
     const areaOpacity = areaMark.fillOpacity ?? CHART_STYLE_DEFAULTS.areaOpacity;
-    const formatValue = getTooltipFormatter(config.tooltip, locale);
-    const tooltip = {
-      items: [
-        (d: any) => ({
-          name: hasGroupField ? d.group : axisYTitle || d.time,
-          value: formatValue(d.value),
-        }),
-      ],
-    };
+    const tooltip = getTooltip({
+      type: 'area',
+      tooltip: config.tooltip,
+      locale,
+      grouped: hasGroupField,
+      axisYTitle,
+    });
 
     // Create chart
     chart = new Chart({

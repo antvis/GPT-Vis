@@ -1,6 +1,7 @@
 import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
 import type { DataLabelConfig } from '../../types';
+import { resolveChartLocale } from '../locale';
 import { formatCompactNumber, resolveNumberFormatter } from '../number-format';
 
 const LIGHT_LABEL = '#FFFFFF';
@@ -45,14 +46,35 @@ type LiquidLabelOptions = {
 };
 type MarkLabels = Record<string, unknown>[] | undefined;
 type LiquidLabel = { contentText: string };
+type HistogramLabelOptions = {
+  type: 'histogram';
+  zeroCount: number;
+  locale?: string;
+  style: LabelStyle;
+};
 
 export function getLabels(theme: Theme, options: LiquidLabelOptions): LiquidLabel;
-export function getLabels(theme: Theme, options: MarkLabelOptions): MarkLabels;
 export function getLabels(
   theme: Theme,
-  options: MarkLabelOptions | LiquidLabelOptions,
+  options: MarkLabelOptions | HistogramLabelOptions,
+): MarkLabels;
+export function getLabels(
+  theme: Theme,
+  options: MarkLabelOptions | LiquidLabelOptions | HistogramLabelOptions,
 ): MarkLabels | LiquidLabel {
   if (options.type === 'liquid') return getLiquidLabel(options);
+  if (options.type === 'histogram') {
+    const prefix = resolveChartLocale(options.locale) === 'zh-CN' ? '零值：' : 'Zeros: ';
+    return [
+      {
+        text: () => prefix + formatCompactNumber(options.zeroCount, options.locale),
+        position: 'right',
+        fontWeight: 600,
+        pointerEvents: 'none',
+        ...options.style,
+      },
+    ];
+  }
 
   const { label, hasExplicitLabelFill, style } = options;
   if (label === false) return [];

@@ -16,10 +16,7 @@ import type {
   VisualizationTheme,
   WithFields,
 } from '../../types';
-import { getAxis, getLabels } from '../../util';
-import { resolveContainer } from '../../util/container';
-import { resolveChartLocale } from '../../util/locale';
-import { getTooltipFormatter } from '../../util/number-format';
+import { getAxis, getLabels, getTooltip, resolveChartLocale, resolveContainer } from '../../util';
 
 const hoverKey = 'bullet-hover';
 
@@ -197,7 +194,6 @@ export const Bullet = ({
       zIndex: 1,
     };
 
-    const formatValue = getTooltipFormatter(config.tooltip, locale);
     // Capture one hover band per row without adding synthetic values to the metric scale.
     const hover = {
       key: hoverKey,
@@ -207,9 +203,11 @@ export const Bullet = ({
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
       state: { active: { fill: ink, fillOpacity: 0.045 } },
-      tooltip: {
-        title: (row: (typeof rows)[number]) => row.category,
-        items: [
+      tooltip: getTooltip<PreparedRow>({
+        tooltip: config.tooltip,
+        locale,
+        title: (row) => row.category,
+        buildItems: (formatValue) => [
           ...tooltipSlots(rows, 'measures', (item) => ({
             name: item.name,
             value: formatValue(item.value),
@@ -226,7 +224,7 @@ export const Bullet = ({
             color: ink,
           })),
         ],
-      },
+      }),
     };
     chart.options({
       type: 'view',

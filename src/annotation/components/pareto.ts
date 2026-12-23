@@ -1,19 +1,20 @@
 import { format } from '@antv/vendor/d3-format';
 import type { AnnotationData } from '../../types/annotation';
-import { resolveChartLocale } from '../../util/locale';
-import { resolveNumberFormatter } from '../../util/number-format';
+import { getTooltip, resolveChartLocale } from '../../util';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { MarkOptions } from '../runtime/g2';
+import { getShareFormatter } from '../utils';
 import { point } from './point';
 
-const formatShare = format('.1~%');
+const shareFormat = { format: '.1~%' };
+const formatShare = format(shareFormat.format);
 const SHARE_EPSILON = 1e-12;
 
 export const pareto: AnnotationComponent<'pareto'> = {
   g2: (annotations, { mapping, defaults, locale }) => {
     if (annotations.length !== 1) throw new Error('A column chart supports one Pareto annotation.');
     const [{ threshold, label, style, format }] = annotations;
-    const formatAnnotation = resolveNumberFormatter(format) ?? formatShare;
+    const formatAnnotation = getShareFormatter(format, formatShare);
     if (!isRatio(threshold)) throw new Error('Pareto threshold must be between 0 and 1.');
     const { x, y, data, series } = mapping;
     type Row = (typeof data)[number];
@@ -38,7 +39,7 @@ export const pareto: AnnotationComponent<'pareto'> = {
 
     const drawSeries: AnnotationDraw<'pareto', 'g2'> = (
       _,
-      { sourceMarks: [column], formatTooltipValue: tooltipValue = formatShare },
+      { sourceMarks: [column], tooltip = shareFormat },
     ) => {
       const fill = typeof column.style?.fill === 'string' ? column.style.fill : defaults.stroke;
       const scale = {
@@ -56,9 +57,11 @@ export const pareto: AnnotationComponent<'pareto'> = {
       column.encode = { ...column.encode, color: () => 'individual' };
       column.scale = { ...column.scale, ...scale };
       column.legend = legend;
-      column.tooltip = {
-        items: [(row: Row) => ({ name: individualName, value: tooltipValue(Number(row[y])) })],
-      };
+      column.tooltip = getTooltip({
+        tooltip,
+        locale,
+        items: [(row: Row) => ({ name: individualName, value: Number(row[y]) })],
+      });
 
       if (cutoff >= 0 && cutoff < categories.length - 1) {
         const dimmed = new Set(categories.slice(cutoff + 1));
@@ -77,11 +80,11 @@ export const pareto: AnnotationComponent<'pareto'> = {
         encode: { x: 'category', y: 'share', color: () => 'cumulative' },
         scale,
         legend,
-        tooltip: {
-          items: [
-            (row: { share: number }) => ({ name: cumulativeName, value: tooltipValue(row.share) }),
-          ],
-        },
+        tooltip: getTooltip({
+          tooltip,
+          locale,
+          items: [(row: { share: number }) => ({ name: cumulativeName, value: row.share })],
+        }),
         style: { stroke, lineWidth, lineJoin: 'round' },
         animate: false,
         // G2 passes the line's geometry after legend filtering, before drawing the marker.

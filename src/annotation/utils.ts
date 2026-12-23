@@ -279,6 +279,15 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
   return { [field]: bounds } as Extract<Annotation<T>, { type: 'range'; range?: never }>['data'];
 }
 
+const percentage = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
+
+export function getShareFormatter(
+  format?: string,
+  fallback: (value: number) => string = percentage.format,
+) {
+  return resolveNumberFormatter(format) ?? fallback;
+}
+
 export function formatNumber(
   value: unknown,
   format?: string,

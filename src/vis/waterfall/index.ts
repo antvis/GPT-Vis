@@ -7,9 +7,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getLabels } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
-import { addSafe, subtractSafe } from '../../util/number-precision';
+import { addSafe, getAxis, getLabels, getTooltip, subtractSafe } from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -183,7 +181,6 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
 
     // Generate link data for connecting lines
     const linkData = generateLinkData(transformedData);
-    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
     const cartesianAxis = getAxis(
       {
         chart: { type: 'waterfall', data: transformedData },
@@ -248,14 +245,16 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             },
             text: '__value__',
           }),
-          tooltip: {
-            title: (d: any) => d.category,
+          tooltip: getTooltip({
+            tooltip: config.tooltip,
+            locale,
+            title: (d: WaterfallDataItem) => d.category,
             items: [
-              { field: '__value__', name: '数值', valueFormatter },
-              { field: '__start__', name: '起始', valueFormatter },
-              { field: '__end__', name: '结束', valueFormatter },
+              { field: '__value__', name: '数值' },
+              { field: '__start__', name: '起始' },
+              { field: '__end__', name: '结束' },
             ],
-          },
+          }),
         },
         {
           type: 'link',

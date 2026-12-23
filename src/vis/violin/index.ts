@@ -7,8 +7,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getColorLegend } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
+import { getAxis, getColorLegend, getTooltip } from '../../util';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -148,12 +147,13 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
       ),
     );
     // Keep the boxplot's min/max whiskers and quartiles as the source for both marks.
-    const valueFormatter = getTooltipFormatter(config.tooltip, options.locale);
-    const tooltip = {
+    const tooltip = getTooltip({
+      tooltip: config.tooltip,
+      locale: options.locale,
       title: ({ category, group }: Pick<ViolinDataItem, 'category' | 'group'>) =>
         hasGroupField && group ? `${category} / ${group}` : category,
-      items: Object.values(boxChannels).map((field) => ({ field, valueFormatter })),
-    };
+      items: Object.values(boxChannels).map((field) => ({ field })),
+    });
     const encode = {
       x: 'category',
       color: hasGroupField ? 'group' : 'category',

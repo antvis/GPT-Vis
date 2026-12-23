@@ -17,14 +17,12 @@ import {
   getCategoryHighlightInteraction,
   getColorLegend,
   getLabels,
-} from '../../util';
-import {
+  getTooltip,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
-import { getTooltipFormatter } from '../../util/number-format';
+} from '../../util';
 
 /**
  * BarDataItem is the type for each data item in the bar chart.
@@ -167,7 +165,6 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
       stacked: hasGroupField && stack,
     };
     const showLabel = label !== false;
-    const formatValue = getTooltipFormatter(config.tooltip, locale);
     const cartesianAxis = getAxis(
       {
         chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel, sharedScale },
@@ -199,14 +196,13 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: formatValue(d.value),
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        type: 'bar',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };

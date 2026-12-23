@@ -15,8 +15,8 @@ import {
   getLineHighlightState,
   getSeriesHighlightByColorInteraction,
   getSharedTooltipInteraction,
+  getTooltip,
 } from '../../util';
-import { getAxisFormatter, getTooltipFormatter } from '../../util/number-format';
 
 /**
  * DualAxesSeriesItem defines a single series in the dual-axes chart.
@@ -137,8 +137,8 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
 
     const appearance = getThemeObject('dual-axes', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { axis: cartesianAxis } = getAxis(
-      { ...cartesianAxisOptions, chart: { type: 'dual-axes' } },
+    const { axis: cartesianAxis, seriesAxis } = getAxis(
+      { ...cartesianAxisOptions, locale, chart: { type: 'dual-axes' } },
       rendererTheme,
     );
     const intervalMark = {
@@ -178,40 +178,30 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
         const order = ['column', 'line'];
         return order.indexOf(a.item.type) - order.indexOf(b.item.type);
       });
-    const seriesMeta = sortedSeries.map(({ item, originalIndex }, index) => ({
-      item,
-      yField: getSeriesField(originalIndex),
-      labelFormatter: getAxisFormatter(item.axisYFormat, locale),
-      displayName: item.axisYTitle || getSeriesField(originalIndex),
-      color: colors[index % colors.length],
-    }));
+    const seriesMeta = sortedSeries.map(({ item, originalIndex }, index) => {
+      const color = colors[index % colors.length];
+      const yField = getSeriesField(originalIndex);
+      return {
+        item,
+        yField,
+        axis: { y: seriesAxis(item, color) },
+        displayName: item.axisYTitle || yField,
+        color,
+      };
+    });
     const seriesByField = new Map(
       seriesMeta.map(({ item, yField, displayName }) => [yField, { type: item.type, displayName }]),
     );
 
     // Create children configurations for each series
-    const formatValue = getTooltipFormatter(config.tooltip, locale);
-    const children = seriesMeta.map(({ item, yField, displayName, color, labelFormatter }) => {
-      const tooltip = {
-        items: [
-          (datum: Record<string, unknown>) => ({
-            name: displayName,
-            value: formatValue(datum[yField]),
-          }),
-        ],
-      };
+    const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
+      const tooltip = getTooltip({
+        tooltip: config.tooltip,
+        locale,
+        items: [(row: Record<string, unknown>) => ({ name: displayName, value: row[yField] })],
+      });
 
       if (item.type === 'column') {
-        const axis = {
-          y: {
-            ...cartesianAxis.y,
-            title: item.axisYTitle || false,
-            titleFill: color,
-            titleFontWeight: 500,
-            ...rendererTheme.axis,
-            labelFormatter,
-          },
-        };
         return {
           type: 'interval',
           encode: {
@@ -223,24 +213,12 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             y: { nice: true, zero: startAtZero },
           },
           tooltip,
-          axis: { y: axis.y },
+          axis,
           style: { fill: color, ...intervalMark },
           animate: getChartAnimation(hasRendered, 'growInY'),
         };
       } else {
         const lineWidth = lineMark.lineWidth;
-        const axis = {
-          y: {
-            ...cartesianAxis.y,
-            title: item.axisYTitle || false,
-            position: 'right',
-            titleFill: color,
-            titleFontWeight: 500,
-            grid: false,
-            ...rendererTheme.axis,
-            labelFormatter,
-          },
-        };
         // line type
         return {
           type: 'line',
@@ -253,7 +231,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             y: { independent: true, zero: startAtZero },
           },
           tooltip,
-          axis: { y: axis.y },
+          axis,
           style: { stroke: color, ...lineMark },
           state: getLineHighlightState(lineWidth),
           animate: getChartAnimation(hasRendered, 'pathIn'),
@@ -303,9 +281,9 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const lineSeries = seriesMeta.filter(({ item }) => item.type === 'line');
     if (lineSeries.length) {
       const currentChart = chart;
-      const cleanups = lineSeries.map(({ yField, labelFormatter }, index) =>
+      const cleanups = lineSeries.map(({ yField, axis }, index) =>
         bindCrosshairAxisLabels(currentChart, baseTheme, {
-          formatY: labelFormatter,
+          formatY: axis.y.labelFormatter,
           showXLabel: index === 0,
           useStandaloneYLabel: true,
           yAxisPosition: 'right',

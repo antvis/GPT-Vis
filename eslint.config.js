@@ -86,6 +86,24 @@ export default tseslint.config(
     },
   },
 
+  {
+    files: ['src/vis/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/util/**'],
+              message:
+                'Use the shared src/util entry point instead of importing its implementation files.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // react tsx files linting
   {
     files: ['**/*.{tsx}'],

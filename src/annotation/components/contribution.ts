@@ -1,9 +1,8 @@
 import type { ChartType } from '../../types';
-import { resolveNumberFormatter } from '../../util/number-format';
 import { labelConnectors, nativePercentageLabels, type LabelConnector } from '../label';
 import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
-import { numericRows, selectedRows } from '../utils';
+import { getShareFormatter, numericRows, selectedRows } from '../utils';
 import { connector } from './connector';
 import { highlight } from './highlight';
 
@@ -128,12 +127,7 @@ function getLabel(
   count: number,
 ) {
   if (label !== undefined) return label;
-  const percentage =
-    resolveNumberFormatter(format)?.(share) ??
-    new Intl.NumberFormat('en-US', {
-      style: 'percent',
-      maximumFractionDigits: 1,
-    }).format(share);
+  const percentage = getShareFormatter(format)(share);
   return `${count > 1 ? `Selected ${count} items` : 'Contribution'}: ${percentage}`;
 }
 

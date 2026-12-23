@@ -9,9 +9,9 @@ import type {
 import {
   CHART_STYLE_DEFAULTS,
   getElementHoverScaleInteraction,
+  getTooltip,
   resolveChartLocale,
 } from '../../util';
-import { getTooltipFormatter } from '../../util/number-format';
 
 const WORD_CLOUD_MAX_WORDS = 50;
 const WORD_CLOUD_FONT_FAMILY = 'Impact';
@@ -174,7 +174,6 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
     } = config;
     const chartLocale = resolveChartLocale(renderLocale);
     const labels = WORD_CLOUD_LABELS[chartLocale];
-    const valueFormatter = getTooltipFormatter(config.tooltip, chartLocale);
     const percentageFormatter = new Intl.NumberFormat(chartLocale, {
       style: 'percent',
       maximumFractionDigits: 2,
@@ -247,23 +246,16 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
           strokeOpacity: 0.3,
         },
       },
-      tooltip: {
+      tooltip: getTooltip<PreparedWordCloudDataItem>({
+        tooltip: config.tooltip,
+        locale: chartLocale,
         title: 'text',
         items: [
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.weight,
-            value: valueFormatter(d.value),
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.rank,
-            value: `#${d.rank}`,
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.share,
-            value: percentageFormatter.format(d.share),
-          }),
+          (d) => ({ name: labels.weight, value: d.value }),
+          (d) => ({ name: labels.rank, value: `#${d.rank}` }),
+          (d) => ({ name: labels.share, value: percentageFormatter.format(d.share) }),
         ],
-      },
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },

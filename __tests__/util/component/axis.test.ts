@@ -19,6 +19,18 @@ vi.mock('@antv/component', async (original) => ({
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers')).MockChart }));
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
+it('keeps independent precision on each radar axis and dual-axis series', () => {
+  const { axis } = getAxis({ positions: 2, align: false });
+  const { seriesAxis } = getAxis({ chart: { type: 'dual-axes' } });
+  const left = seriesAxis({ type: 'column' }, 'red');
+  const right = seriesAxis({ type: 'line' }, 'blue');
+  const ticks = [1_000_000, 1_001_000];
+  expect(ticks.map(axis.position.labelFormatter)).toEqual(['1M', '1.001M']);
+  expect(axis.position1.labelFormatter(ticks[1])).toBe('1M');
+  expect(ticks.map(left.labelFormatter)).toEqual(['1M', '1.001M']);
+  expect(right.labelFormatter(ticks[1])).toBe('1M');
+});
+
 describe('Cartesian axis label policy', () => {
   it('shares localized tick precision with crosshairs without formatting category keys', () => {
     const { axis, crosshair } = getAxis({

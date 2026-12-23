@@ -18,9 +18,11 @@ import {
   getColorLegend,
   getLabels,
   getPointHighlightState,
+  getTooltip,
+  panelColor,
+  renderChart,
+  type PanelContext,
 } from '../../util';
-import { panelColor, renderChart, type PanelContext } from '../../util/component/panel';
-import { getTooltipFormatter } from '../../util/number-format';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
@@ -215,7 +217,6 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
     const legend = getColorLegend(hasGroupField && !panel?.groups);
-    const valueFormatter = getTooltipFormatter(config.tooltip, locale);
 
     const chartOptions: any = {
       animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
@@ -267,20 +268,22 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       // A same-color stroke enlarges the rendered path without changing its transform or
       // hit area, so repeated pointer events cannot accumulate scale.
       state: getPointHighlightState(),
-      tooltip: {
-        title: category ? (d: ScatterDatum) => d.y : (d: ScatterDatum) => d?.group || false,
+      tooltip: getTooltip<ScatterDatum>({
+        tooltip: config.tooltip,
+        locale,
+        title: category ? (d) => d.y : (d) => d?.group || false,
         items: category
           ? [
-              (d: ScatterDatum) => ({
+              (d) => ({
                 name: d.group ?? axisXTitle ?? 'x',
-                value: valueFormatter(d.x),
+                value: d.x,
               }),
             ]
           : [
-              { channel: 'x', name: axisXTitle ?? 'x', valueFormatter },
-              { channel: 'y', name: axisYTitle ?? 'y', valueFormatter },
+              { channel: 'x', name: axisXTitle ?? 'x' },
+              { channel: 'y', name: axisYTitle ?? 'y' },
             ],
-      },
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
