@@ -9,6 +9,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as insideCodex from '../../content/gallery/cases/inside-codex';
+import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
 import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
 import fcmLightingPreview from '../../content/gallery/cases/fcm-lighting-segmentation/preview.webp';
 import * as jerseyCityBikePeaks from '../../content/gallery/cases/jersey-city-bike-peaks';
@@ -197,6 +199,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'inside-codex': [insideCodex, insideCodexPreview],
   'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
   'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
