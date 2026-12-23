@@ -13,7 +13,7 @@ Creates a new GPTVis instance. Parameters:
 - height?: number — chart height in pixels (optional)
 - theme?: BuiltinThemeName | ThemeSpec — built-in theme name (for example, 'pop' or 'midnight') or reusable custom theme object (default: 'default'). See [themes and supported names](/docs/themes).
 - wrapper?: boolean — enable wrapper UI with tabs, download and copy controls (default: false)
-- locale?: string — locale for wrapper labels (default: 'zh-CN')
+- locale?: string — wrapper labels and [number formats](/docs/charts#number-format). Defaults to `en-US`. Use `zh-CN` for 万, 亿 and 万亿.
 
 ## render()
 

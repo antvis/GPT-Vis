@@ -9,7 +9,7 @@ import { point } from './point';
 type EventAnchor<T extends object> = { data: AnnotationData<T>; useSourceGeometry: boolean };
 
 export const event: AnnotationComponent<'event'> = {
-  g2: (annotations, { chartType, mapping }) =>
+  g2: (annotations, { chartType, mapping, locale }) =>
     annotations.flatMap((annotation) => {
       const axis = annotation.axis ?? 'x';
       const field = annotationField(mapping, axis);
@@ -37,7 +37,8 @@ export const event: AnnotationComponent<'event'> = {
         const data = axisPosition(field, value);
         const reference = path.create({
           data,
-          label: annotation.label ?? `Event: ${value}`,
+          label:
+            annotation.label ?? `Event: ${formatNumber(value, annotation.format, locale, field)}`,
           style: { lineDash: [4, 4], ...annotation.style },
         });
         if (anchors.length) {
@@ -81,7 +82,12 @@ export const event: AnnotationComponent<'event'> = {
                 position: index === 0 ? [at, value] : [value, at],
                 label: overlap
                   ? undefined
-                  : intersectionLabel(context.axisInvert(other, value, tolerance)),
+                  : intersectionLabel(
+                      context.axisInvert(other, value, tolerance),
+                      annotation.format,
+                      locale,
+                      otherField,
+                    ),
               }));
             },
           },
@@ -91,8 +97,9 @@ export const event: AnnotationComponent<'event'> = {
     }),
 };
 
-function intersectionLabel(value: unknown) {
-  if (typeof value === 'number' && Number.isFinite(value)) return formatNumber(value);
+function intersectionLabel(value: unknown, format?: string, locale?: string, field?: string) {
+  if (typeof value === 'number' && Number.isFinite(value))
+    return formatNumber(value, format, locale, field, 'computed');
   if (typeof value === 'string' && value.length) return value;
   if (value instanceof Date && Number.isFinite(value.getTime())) return String(value);
   return undefined;

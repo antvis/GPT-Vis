@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -15,6 +16,7 @@ import {
   getColorLegend,
   getElementHoverScaleInteraction,
   getLabels,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -33,6 +35,7 @@ export interface PieConfig {
   data: PieDataItem[];
   innerRadius?: number;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -155,14 +158,11 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
           },
         style: { annotationNativePercentage: true },
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: d.category,
-            value: d.value,
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
+        items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
@@ -186,6 +186,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'pie',
+      locale: options.locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'value', data },

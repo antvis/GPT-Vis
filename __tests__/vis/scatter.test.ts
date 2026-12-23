@@ -242,6 +242,36 @@ describe('render - scatter coordinates and labels', () => {
     );
   });
 
+  it('formats categorical scatter values without changing category keys', () => {
+    const row = { x: 12_345, y: '001' };
+    Scatter({ ...options, locale: 'zh-CN' }).render({
+      data: [row],
+      axisYFormat: 'd',
+      label: true,
+      tooltip: { format: ',.1f' },
+    });
+    const { axis, labels, tooltip } = chartOptions.at(-1);
+    expect(axis.x.labelFormatter(row.x)).toBe('1.23万');
+    expect(axis.y.labelFormatter).toBeUndefined();
+    expect(labels[0].text(row)).toBe('1.23万');
+    expect(tooltip.title(row)).toBe('001');
+    expect(tooltip.items[0](row)).toEqual({ name: 'x', value: '12,345.0' });
+  });
+
+  it('uses independent scatter axes and one tooltip format for both channels', () => {
+    Scatter(options).render({
+      data: [{ x: 0.25, y: 20 }],
+      axisXFormat: '.0%',
+      axisYFormat: '+d',
+      tooltip: { format: '.2f' },
+    });
+    const { axis, tooltip } = chartOptions.at(-1);
+    expect(axis.x.labelFormatter(0.25)).toBe('25%');
+    expect(axis.y.labelFormatter(20)).toBe('+20');
+    expect(tooltip.items[0].valueFormatter(0.25)).toBe('0.25');
+    expect(tooltip.items[1].valueFormatter(20)).toBe('20.00');
+  });
+
   it('passes the group mapping and category axis titles to the renderer', () => {
     const data = [
       { y: 'Pair', x: -2, group: 'B' },

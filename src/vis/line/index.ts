@@ -2,7 +2,12 @@ import { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
@@ -10,14 +15,13 @@ import {
   getChartAnimation,
   getColorLegend,
   getSharedTooltipInteraction,
-} from '../../util';
-import {
+  getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
   type PanelContext,
-} from '../../util/component/panel';
+} from '../../util';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -38,6 +42,9 @@ export interface LineConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
@@ -80,7 +87,7 @@ export interface LineInstance {
 export const Line = (options: VisualizationOptions): LineInstance => createLine(options);
 
 export function createLine(options: VisualizationOptions, panel?: PanelContext) {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupCrosshairAxisLabels: (() => void) | null = null;
@@ -110,6 +117,9 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const cartesianAxisOptions = {
+      locale,
+      axisXFormat: config.axisXFormat,
+      axisYFormat: config.axisYFormat,
       axisXTitle,
       axisYTitle,
       ...panelAxis(panel, data, 'time'),
@@ -133,14 +143,13 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     };
     const baseTheme = rendererTheme.type;
 
-    const tooltip = {
-      items: [
-        (d: any) => ({
-          name: hasGroupField ? d.group : axisYTitle || d.time,
-          value: d.value,
-        }),
-      ],
-    };
+    const tooltip = getTooltip({
+      type: 'line',
+      tooltip: config.tooltip,
+      locale,
+      grouped: hasGroupField,
+      axisYTitle,
+    });
     const lineAnimation = getChartAnimation(hasRendered, 'pathIn');
     const pointAnimation = getChartAnimation(hasRendered, 'fadeIn');
 
@@ -218,13 +227,14 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
+      locale,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme);
+    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
     renderChart(chart, panel);
     hasRendered = true;
   };

@@ -49,13 +49,13 @@ chart.destroy();
 
 构造参数 `options`：
 
-| 字段               | 类型                    | 默认值 / 用途                                               |
-| ------------------ | ----------------------- | ----------------------------------------------------------- |
-| `container`        | `string \| HTMLElement` | 必填，CSS 选择器或 DOM 元素                                 |
-| `width` / `height` | `number`                | 可选，像素尺寸；确保容器有可计算的宽高                      |
-| `theme`            | `VisualizationTheme`    | `'default'`，内置名称或完整 ThemeSpec 对象                  |
-| `wrapper`          | `boolean`               | `false`，开启外层工具栏与标签页等 UI                        |
-| `locale`           | `string`                | `'en-US'`，wrapper 与支持本地化的图表文案；中文用 `'zh-CN'` |
+| 字段               | 类型                    | 默认值 / 用途                                                            |
+| ------------------ | ----------------------- | ------------------------------------------------------------------------ |
+| `container`        | `string \| HTMLElement` | 必填，CSS 选择器或 DOM 元素                                              |
+| `width` / `height` | `number`                | 可选，像素尺寸；确保容器有可计算的宽高                                   |
+| `theme`            | `VisualizationTheme`    | `'default'`，内置名称或完整 ThemeSpec 对象                               |
+| `wrapper`          | `boolean`               | `false`，开启外层工具栏与标签页等 UI                                     |
+| `locale`           | `string`                | 默认 `'en-US'`，控制数值单位、wrapper 和本地化文案；中文页面传 `'zh-CN'` |
 
 除 Summary 外，配置都包含 `type`，并支持以下通用字段；各参考只列出图表数据和特有参数：
 
@@ -73,7 +73,9 @@ type CommonConfig = {
 
 `ChartType` 是上表的类型集合。`ThemeStyle` 提供 `backgroundColor`、`palette`、`title`、`axis`、`legend`、`label`、`mark`、`node`、`edge`、`table`、`summary`、`texture` 等命名空间，各图表只消费支持的字段。需要精确样式字段时查看 [Theme Creator 的配置表](references/theme-creator.md#style-namespaces-style-and-chartstypestyle)。
 
-数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例（例如 `.2%` 将 `0.375` 显示为 `37.50%`）。数值格式不影响坐标轴、Tooltip、文本标签或标注；外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
+传原始数值，不提前除以万或亿。默认紧凑单位由构造函数的 `locale` 决定（省略或 `en-US` 为 K/M/B/T，`zh-CN` 为万/亿/万亿），Tooltip 默认保留完整数值。用户明确指定时，按组件单独设置 D3 字符串：数值轴 `axisXFormat` / `axisYFormat`（条形图的数值仍是 Y，双轴图用 `series[n].axisYFormat`）、数据标签 `label.format`、提示框 `tooltip.format`、自动标注数值 `annotations[n].format`。不用全局 `numberFormat`，不生成 `axis.y.format`。`.1%` 会将 `0.125` 显示为 `12.5%`，不要用于已经乘以 100 的数据。`.4~s` 明确要求 SI 单位，十亿用 G，不是 B。
+
+数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`bullet`、`scatter`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 或 `tooltip` 块，下一行缩进写 `format ",.2f"`；轴格式直接写 `axisYFormat ".0%"`。饼图和水波图标签格式化的是比例。外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
 
 需要标注时生成 JSON 配置的 `annotations` 数组，不要生成标注 Syntax。公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有图表都已接入标注，生成前读取标注参考。
 

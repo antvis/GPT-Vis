@@ -11,6 +11,8 @@ import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-da
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
 import * as insideCodex from '../../content/gallery/cases/inside-codex';
 import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
+import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
+import fcmLightingPreview from '../../content/gallery/cases/fcm-lighting-segmentation/preview.webp';
 import * as jerseyCityBikePeaks from '../../content/gallery/cases/jersey-city-bike-peaks';
 import jerseyCityBikePeaksPreview from '../../content/gallery/cases/jersey-city-bike-peaks/preview.webp';
 import * as libraryUsage from '../../content/gallery/cases/library-usage';
@@ -202,6 +204,7 @@ const cases = {
   'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
+  'fcm-lighting-segmentation': [fcmLighting, fcmLightingPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],

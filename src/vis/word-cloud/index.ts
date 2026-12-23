@@ -1,9 +1,15 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
   getElementHoverScaleInteraction,
+  getTooltip,
   resolveChartLocale,
 } from '../../util';
 
@@ -114,6 +120,7 @@ export interface WordCloudConfig {
   title?: string;
   subtitle?: string;
   locale?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -167,9 +174,6 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
     } = config;
     const chartLocale = resolveChartLocale(renderLocale);
     const labels = WORD_CLOUD_LABELS[chartLocale];
-    const valueFormatter = new Intl.NumberFormat(chartLocale, {
-      maximumFractionDigits: 2,
-    });
     const percentageFormatter = new Intl.NumberFormat(chartLocale, {
       style: 'percent',
       maximumFractionDigits: 2,
@@ -242,23 +246,16 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
           strokeOpacity: 0.3,
         },
       },
-      tooltip: {
+      tooltip: getTooltip<PreparedWordCloudDataItem>({
+        tooltip: config.tooltip,
+        locale: chartLocale,
         title: 'text',
         items: [
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.weight,
-            value: valueFormatter.format(d.value),
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.rank,
-            value: `#${d.rank}`,
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.share,
-            value: percentageFormatter.format(d.share),
-          }),
+          (d) => ({ name: labels.weight, value: d.value }),
+          (d) => ({ name: labels.rank, value: `#${d.rank}` }),
+          (d) => ({ name: labels.share, value: percentageFormatter.format(d.share) }),
         ],
-      },
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },

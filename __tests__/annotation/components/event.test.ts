@@ -20,6 +20,13 @@ function resolve(options: Omit<Extract<Annotation<Row>, { type: 'event' }>, 'typ
 }
 
 describe('event', () => {
+  it('preserves the supplied precision of an explicit time position', () => {
+    expect(resolve({ data: { time: 1.23456789 } })).toMatchObject([
+      { type: 'path', label: 'Event: 1.23456789' },
+      { type: 'point' },
+    ]);
+  });
+
   it('resolves a unique business selector onto the requested axis', () => {
     expect(resolve({ data: { time: 2, group: 'A' }, axis: 'y' })).toMatchObject([
       { type: 'path', data: { revenue: 30 } },

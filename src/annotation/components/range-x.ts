@@ -1,13 +1,15 @@
 import type { AnnotationComponent } from '../registry';
-import { axisRange } from '../utils';
+import { axisRange, formatNumber } from '../utils';
 import { range } from './range';
 
 export const rangeX: AnnotationComponent<'rangeX'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { mapping, locale }) =>
     annotations.flatMap((annotation) =>
       range.create({
         data: axisRange(mapping.x, annotation.range),
-        label: annotation.label ?? `X range: ${annotation.range.join('–')}`,
+        label:
+          annotation.label ??
+          `X range: ${annotation.range.map((value) => formatNumber(value, annotation.format, locale, mapping.x)).join('–')}`,
         style: annotation.style,
       }),
     ),

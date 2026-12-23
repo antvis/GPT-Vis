@@ -3,10 +3,11 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getLabels } from '../../util';
+import { addSafe, getAxis, getLabels, getTooltip, subtractSafe } from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -29,6 +30,8 @@ export interface WaterfallConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   label?: DataLabelConfig;
   style?: ThemeStyle & {
     /**
@@ -55,7 +58,6 @@ export interface WaterfallInstance {
 function transformWaterfallData(data: WaterfallDataItem[]) {
   let cumulative = 0;
   let lastIntermediateTotalEnd = 0;
-  let totalSum = 0;
 
   return data.map((item) => {
     const value = item.value || 0;
@@ -64,23 +66,26 @@ function transformWaterfallData(data: WaterfallDataItem[]) {
 
     if (item.isTotal) {
       start = 0;
-      end = totalSum;
+      end = cumulative;
     } else if (item.isIntermediateTotal) {
       start = lastIntermediateTotalEnd;
       end = cumulative;
       lastIntermediateTotalEnd = end;
     } else {
       start = cumulative;
-      end = cumulative + value;
+      end = addSafe(cumulative, value);
       cumulative = end;
-      totalSum += value;
     }
 
     return {
       ...item,
       __start__: start,
       __end__: end,
-      __value__: item.isTotal ? totalSum : item.isIntermediateTotal ? end - start : value,
+      __value__: item.isTotal
+        ? cumulative
+        : item.isIntermediateTotal
+          ? subtractSafe(end, start)
+          : value,
     };
   });
 }
@@ -129,7 +134,7 @@ function generateLinkData(data: any[]) {
  * ```
  */
 export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
 
   /**
@@ -179,6 +184,8 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
     const cartesianAxis = getAxis(
       {
         chart: { type: 'waterfall', data: transformedData },
+        axisYFormat: config.axisYFormat,
+        locale,
         xValues: data.map(({ category }) => category),
         container,
         chartWidth: width,
@@ -229,6 +236,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
           },
           labels: getLabels(rendererTheme, {
             type: 'waterfall',
+            locale,
             label,
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
             style: {
@@ -237,14 +245,16 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             },
             text: '__value__',
           }),
-          tooltip: {
-            title: (d: any) => d.category,
+          tooltip: getTooltip({
+            tooltip: config.tooltip,
+            locale,
+            title: (d: WaterfallDataItem) => d.category,
             items: [
               { field: '__value__', name: '数值' },
               { field: '__start__', name: '起始' },
               { field: '__end__', name: '结束' },
             ],
-          },
+          }),
         },
         {
           type: 'link',

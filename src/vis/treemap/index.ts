@@ -1,6 +1,12 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import { getTooltip } from '../../util';
 
 /**
  * TreemapDataItem is the type for each data item in the treemap chart.
@@ -20,6 +26,7 @@ export interface TreemapConfig {
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -126,14 +133,16 @@ export const Treemap = (options: VisualizationOptions): TreemapInstance => {
         ...treemapStyle,
       },
       legend: false,
-      tooltip: {
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
         items: [
-          (d: any) => ({
+          (d: TreemapDataItem & { data?: TreemapDataItem }) => ({
             name: d.data?.name || d.name,
-            value: d.data?.value || d.value,
+            value: d.data?.value ?? d.value,
           }),
         ],
-      },
+      }),
 
       theme: rendererTheme,
       scale: {

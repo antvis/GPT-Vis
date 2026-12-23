@@ -6,6 +6,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
   WithFields,
@@ -17,8 +18,11 @@ import {
   getColorLegend,
   getLabels,
   getPointHighlightState,
+  getTooltip,
+  panelColor,
+  renderChart,
+  type PanelContext,
 } from '../../util';
-import { panelColor, renderChart, type PanelContext } from '../../util/component/panel';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
@@ -98,6 +102,9 @@ export interface ScatterConfig<T extends ScatterDatum = WithFields<ScatterDataIt
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   label?: DataLabelConfig;
@@ -138,7 +145,7 @@ export interface ScatterInstance {
 export const Scatter = (options: VisualizationOptions): ScatterInstance => createScatter(options);
 
 export function createScatter(options: VisualizationOptions, panel?: PanelContext) {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupAnnotations: (() => void) | undefined;
@@ -227,6 +234,9 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
           chartHeight: height,
           axisXTitle,
           axisYTitle,
+          axisXFormat: config.axisXFormat,
+          axisYFormat: config.axisYFormat,
+          locale,
           chart: {
             type: 'scatter',
             categories: category ? data.map(({ y }) => String(y)) : undefined,
@@ -236,6 +246,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       ).axis,
       labels: getLabels(rendererTheme, {
         type: 'scatter',
+        locale,
         label,
         buildText: (format) => (row: ScatterDatum) => {
           const value = row.label ?? (category ? row.x : row.y);
@@ -257,11 +268,13 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       // A same-color stroke enlarges the rendered path without changing its transform or
       // hit area, so repeated pointer events cannot accumulate scale.
       state: getPointHighlightState(),
-      tooltip: {
-        title: category ? (d: ScatterDatum) => d.y : (d: ScatterDatum) => d?.group || false,
+      tooltip: getTooltip<ScatterDatum>({
+        tooltip: config.tooltip,
+        locale,
+        title: category ? (d) => d.y : (d) => d?.group || false,
         items: category
           ? [
-              (d: ScatterDatum) => ({
+              (d) => ({
                 name: d.group ?? axisXTitle ?? 'x',
                 value: d.x,
               }),
@@ -270,7 +283,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
               { channel: 'x', name: axisXTitle ?? 'x' },
               { channel: 'y', name: axisYTitle ?? 'y' },
             ],
-      },
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
@@ -283,6 +296,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
     cleanupAnnotations = bindAnnotations<AnnotationRow>({
       renderer: 'g2',
       chartType: 'scatter',
+      locale,
       layout: panel?.layout,
       chart,
       annotations,

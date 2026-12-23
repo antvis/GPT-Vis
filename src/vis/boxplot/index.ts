@@ -1,7 +1,12 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getAxis, getColorLegend } from '../../util';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import { getAxis, getColorLegend, getTooltip } from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -23,6 +28,8 @@ export interface BoxplotConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & {
     startAtZero?: boolean;
   };
@@ -148,9 +155,12 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       data,
       title: title ? { title, subtitle } : '',
       encode: encode,
+      tooltip: getTooltip({ type: 'boxplot', tooltip: config.tooltip, locale: options.locale }),
       axis: getAxis(
         {
           chart: { type: 'boxplot' },
+          locale: options.locale,
+          axisYFormat: config.axisYFormat,
           xValues: data.map(({ category }) => category),
           container,
           chartWidth: width,

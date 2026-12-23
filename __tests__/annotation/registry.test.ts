@@ -17,6 +17,50 @@ const source = {
 };
 
 describe('annotation preparation', () => {
+  it('formats generated measures without changing source values or user-authored labels', () => {
+    const data = [{ time: 1, value: 71154055238 }];
+    const prepared = prepareAnnotations<Row, 'g2'>(
+      'g2',
+      [
+        { type: 'maxY' },
+        { type: 'minY', format: '.4~s' },
+        { type: 'mean', format: ',.0f' },
+        { type: 'thresholdY', threshold: 0.125, format: '.1%' },
+        { type: 'thresholdY', threshold: 0.125, format: '.1%', label: 'Custom 0.125' },
+        { type: 'median', label: '', format: '.2f' },
+      ],
+      { ...source, locale: 'zh-CN', mapping: { ...source.mapping, data } },
+    );
+    expect(prepared.map(({ annotation }) => annotation.label)).toEqual(
+      expect.arrayContaining([
+        'Max Y: 711.54亿',
+        'Min Y: 71.15G',
+        'Mean: 71,154,055,238',
+        'Threshold: 12.5%',
+        'Custom 0.125',
+        '',
+      ]),
+    );
+    expect(data[0].value).toBe(71154055238);
+  });
+
+  it('keeps dates literal and applies an explicit format only to numeric bounds', () => {
+    const prepared = prepareAnnotations<Row, 'g2'>(
+      'g2',
+      [
+        { type: 'thresholdX', threshold: '2026-12-02', format: '.2f' },
+        { type: 'thresholdX', threshold: 2024 },
+        { type: 'rangeY', range: [0.125, 0.25], format: '.1%' },
+      ],
+      source,
+    );
+    expect(prepared.map(({ annotation }) => annotation.label)).toEqual([
+      'Threshold: 2026-12-02',
+      'Threshold: 2024',
+      'Y range: 12.5%–25.0%',
+    ]);
+  });
+
   it('expands real semantic components and groups highlights without losing styles, labels or mark order', () => {
     const annotations: RendererAnnotation<Row, 'g2'>[] = [
       { type: 'point', data: { time: 1 }, label: 'First' },
