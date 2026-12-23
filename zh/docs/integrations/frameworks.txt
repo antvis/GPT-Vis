@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-b2e645cab4a35557.js"
+8:"static/chunks/2243-ceed4d955eb3b337.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -27,7 +27,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","integrations","frameworks"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"AhmKeaIMHxMQhCccWOfwc"}
+0:{"P":null,"c":["","zh","docs","integrations","frameworks"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"2lhAk08Uk8BFAyX0SecI-"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -35,23 +35,106 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 1d:[["$","title","0",{"children":"React & Vue | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"在前端框架中挂载、更新和销毁图表。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/integrations/frameworks"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/integrations/frameworks"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/integrations/frameworks"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/integrations/frameworks"}],["$","meta","8",{"property":"og:title","content":"React & Vue | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"在前端框架中挂载、更新和销毁图表。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/integrations/frameworks"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"React & Vue | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"在前端框架中挂载、更新和销毁图表。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L1f","23",{}]]
 20:"static/chunks/2e647965-6739eae3b572a4ac.js"
 21:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-22:"static/chunks/a059b547-6feb6608c28cc793.js"
+22:"static/chunks/06192fbd-94f7f16e5b94bc99.js"
 23:"static/chunks/8409-dd6fe13bd71068cc.js"
 24:"static/chunks/3765-e25005370d1cf020.js"
-25:"static/chunks/8530-dfd9d3bf1e16b8e4.js"
+25:"static/chunks/3754-629dc7baf771ce0e.js"
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
-28:"static/chunks/2625-28ce317206f68eea.js"
-29:"static/chunks/9681-a0d69ec598bd11fb.js"
-2a:"static/chunks/8946-b0f3b360c8e9412a.js"
-2b:"static/chunks/1508-5cc43130628ae729.js"
-2c:"static/chunks/app/(zh)/zh/docs/page-b7dd57ec2aabed27.js"
-2d:I[90209,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
-2e:"static/chunks/6643-04f9443207f25c06.js"
-2f:"static/chunks/app/(zh)/zh/docs/layout-53b20f19bda72abd.js"
-30:I[86699,["2348","$6","2243","$8","6643","$2e","7858","$2f"],"DocsNavigation"]
-42:I[96680,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyAction"]
-31:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
+28:"static/chunks/2625-22ad5a091aa9e221.js"
+29:"static/chunks/9681-7dc299f7cb83c2ad.js"
+2a:"static/chunks/8946-10f3023605f6239f.js"
+2b:"static/chunks/1508-79dec695f94b3ff4.js"
+2c:"static/chunks/app/(zh)/zh/docs/page-a93425f567de94ba.js"
+2d:I[90209,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
+2e:I[96680,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyAction"]
+39:"static/chunks/6643-04f9443207f25c06.js"
+3a:"static/chunks/app/(zh)/zh/docs/layout-53b20f19bda72abd.js"
+3b:I[86699,["2348","$6","2243","$8","6643","$39","7858","$3a"],"DocsNavigation"]
+2f:Ta0a,# React & Vue
+
+在前端框架中挂载、更新和销毁图表。
+
+GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+
+## React
+
+在 Next.js 中，将此封装放在客户端组件中。下面的示例在每次挂载时创建一个实例，并在 Syntax 变化时复用它。
+
+```tsx
+'use client';
+
+import { GPTVis } from '@antv/gpt-vis';
+import { useEffect, useRef } from 'react';
+
+export function Chart({ syntax }: { syntax: string }) {
+  const container = useRef<HTMLDivElement>(null);
+  const chart = useRef<GPTVis | null>(null);
+
+  useEffect(() => {
+    if (!container.current) return;
+    chart.current = new GPTVis({ container: container.current });
+    return () => {
+      chart.current?.destroy();
+      chart.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (syntax) chart.current?.render(syntax);
+  }, [syntax]);
+
+  return <div ref={container} style={{ height: 360 }} />;
+}
+```
+
+通过构造函数传入主题配置，统一报告风格。如果主题变化，需要销毁实例，以新配置重新创建，再渲染当前输入。使用 JSON 时，可将 `syntax` 属性替换为配置对象。
+
+## Vue 3
+
+使用 `onMounted`、`watch` 和 `onBeforeUnmount` 管理同样的生命周期。
+
+```vue
+<template>
+  <div ref="container" style="height: 360px"></div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
+import { GPTVis } from '@antv/gpt-vis';
+
+const props = defineProps<{ syntax: string }>();
+const container = ref<HTMLElement | null>(null);
+let chart: GPTVis | undefined;
+
+onMounted(() => {
+  if (!container.value) return;
+  chart = new GPTVis({ container: container.value });
+  if (props.syntax) chart.render(props.syntax);
+});
+
+watch(
+  () => props.syntax,
+  (syntax) => {
+    if (syntax) chart?.render(syntax);
+  },
+);
+
+onBeforeUnmount(() => chart?.destroy());
+</script>
+```
+
+## 包装器控件
+
+在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。默认语言为 `en-US`，设置 `locale: 'zh-CN'` 使用中文标签和万、亿等数值单位。
+
+## 隐藏容器
+
+容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
+
+需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
+14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"集成"]}],["$","$L2e",null,{"text":"$2f","label":"复制 Markdown"}]]}],[["$","span","framework",{"id":"framework"}]],["$","h1",null,{"className":"site-page-title","children":"React & Vue"}],["$","p",null,{"className":"docs-description text-pretty","children":"在前端框架中挂载、更新和销毁图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":"GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。"}],"\n",["$","h2",null,{"id":"react","children":"React"}],"\n",["$","p",null,{"children":"在 Next.js 中，将此封装放在客户端组件中。下面的示例在每次挂载时创建一个实例，并在 Syntax 变化时复用它。"}],"\n","$L30","\n",["$","p",null,{"children":["通过构造函数传入主题配置，统一报告风格。如果主题变化，需要销毁实例，以新配置重新创建，再渲染当前输入。使用 JSON 时，可将 ",["$","code",null,{"children":"syntax"}]," 属性替换为配置对象。"]}],"\n",["$","h2",null,{"id":"vue-3","children":"Vue 3"}],"\n",["$","p",null,{"children":["使用 ",["$","code",null,{"children":"onMounted"}],"、",["$","code",null,{"children":"watch"}]," 和 ",["$","code",null,{"children":"onBeforeUnmount"}]," 管理同样的生命周期。"]}],"\n","$L31","\n",["$","h2",null,{"id":"wrapper-controls","children":"包装器控件"}],"\n",["$","p",null,{"children":["在构造函数中设置 ",["$","code",null,{"children":"wrapper: true"}],"，显示图表 / 代码页签以及复制、下载控件。默认语言为 ",["$","code",null,{"children":"en-US"}],"，设置 ",["$","code",null,{"children":"locale: 'zh-CN'"}]," 使用中文标签和万、亿等数值单位。"]}],"\n","$L32","\n","$L33","\n","$L34"]}],"$L35","$L36","$L37"]}],"$L38"]
+3c:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
 
@@ -76,7 +159,7 @@ GPT-Vis 支持 [JSON 和 Syntax](/zh/docs/syntax)。处理流式响应时，随�
 <h2 id="next-steps">下一步</h2>
 
 [安装 Agent Skill](/zh/docs/agent-skill)、[通过 SDK 开始](/zh/docs/quickstart)，或浏览[全部图表类型](/zh/docs/charts)。
-32:T1e7e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
+3d:T1e7e,import { SkillGuide } from '@/app/docs/components/SkillGuide';
 
 chart-visualization Skill 为兼容的 Agent 提供图表选择、JSON 或 Syntax 生成、集成代码和品牌主题创建指南，使用的是 Agent 已有的模型。
 
@@ -154,7 +237,7 @@ Use a shared theme configuration for the chart and table. Create report.html tha
 <h2 id="ask-for-an-analysis-annotation">生成分析标注</h2>
 
 Skill 包含独立的标注参考，说明分析标注、6 种基础标注、支持图表、数据目标及各项配置的 SDK 要求。可以要求折线添加均值参考、表格标出 Top N，或计算阈值穿越。[查看标注指南](/zh/docs/annotations)与[交互示例](/zh/examples/annotations)。
-33:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
+3e:T92a,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="install">安装</h2>
 
@@ -249,7 +332,7 @@ chart.render({ type: 'table', data });
 组件卸载或不再需要图表时，调用 `chart.destroy()`。框架生命周期示例参见 [React 和 Vue](/zh/docs/integrations/frameworks)。
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
-34:Te80,import { ChartPreview } from '@/app/components/ChartPreview';
+3f:Te80,import { ChartPreview } from '@/app/components/ChartPreview';
 
 `render()` 接受 JSON 配置对象或 Syntax 字符串，均可描述图表类型、数据和配置项。结构化应用数据适合 JSON，模型生成和流式输出适合 Syntax。
 
@@ -373,11 +456,31 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T3406,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+40:T38e9,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
-显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
+<h2 id="number-format">数值格式</h2>
 
-条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
+官网示例会跟随页面语言切换默认单位。在自己的应用中，请将页面语言通过构造函数的 `locale` 传入，而不是写入图表数据。
+
+传入原始数值，无需提前换算单位。数值轴、数据标签和自动生成的分析标注默认使用紧凑格式。`new GPTVis({ container, locale: 'zh-CN' })` 使用万、亿、万亿；省略 `locale` 或设为 `en-US` 使用 K、M、B、T。例如 `71154055238` 分别显示为 `711.54亿` 和 `71.15B`，Tooltip 默认显示 `71,154,055,238`。绝对值小于 `1` 的小数默认保留至多四位有效数字，数值轴可增加精度以区分相邻刻度。
+
+只配置需要修改的组件。`axisXFormat` 和 `axisYFormat` 控制对应逻辑数值轴。横向条形图和子弹图的数值用 `axisYFormat`，类目散点图用 `axisXFormat`，双轴图则用 `series[n].axisYFormat`。`tooltip.format` 只控制提示框数值，`annotations[n].format` 只控制该标注自动生成的数值。所有显式格式均为 D3 字符串，不做本地化替换：例如 `.4~s` 仍输出 `71.15G`。要恢复原有大数 SI 标签，可设置 `label: { format: '.4~s' }`。
+
+```ts
+chart.render({
+  type: 'column',
+  data: [{ category: 'Q1', value: 0.1286 }, { category: 'Q2', value: 0.2439 }],
+  axisYTitle: 'Growth',
+  axisYFormat: '.0%',
+  label: { format: '.1%' },
+  tooltip: { format: '.2%' },
+  annotations: [{ type: 'maxY', format: '.2%' }],
+});
+```
+
+在 Syntax 中，轴格式写成顶层 `axisYFormat ".0%"`，提示框写成 `tooltip` 块，下一行缩进写 `format ".2%"`。分析标注仍使用 JSON。
+
+条形图、柱状图、子弹图、散点图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
 查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
 
@@ -535,7 +638,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T7663,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+41:T774f,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -562,6 +665,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 - `data` 描述原始数据目标、位置或表格字段。使用图表原始字段，不传渲染库内部配置。对象选择器按全部给定字段等值匹配；对象数组取并集，重复目标不重复计数。
 - `n`、`threshold`、`range`、`p`、`weight`、`minProminence`、`minDistance` 等算法参数放在 `data` 外层。
 - [`label`](/docs/reference/annotation-options#label) 遵循共用标签规则：省略时使用分析标注默认说明，传完整字符串覆盖，传 `""` 隐藏。
+- 自动生成的数值可通过 D3 `format` 单独设置，例如 `{ type: 'maxY', format: '.2%' }`。它不改写自定义文字、日期字符串或名次，也不影响其他组件的[数值格式](/zh/docs/charts#number-format)。
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
 
@@ -885,7 +989,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 <h2 id="annotation-styles">标注样式</h2>
 
 共享的 `label` 规则、`AnnotationStyle<Type>` 字段定义、各类型支持范围和 TypeScript 复用示例统一见[标注配置参考](/docs/reference/annotation-options)。报告整体外观使用[主题](/docs/themes)。
-37:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
+42:T745,import { GenerationDemo } from '@/app/components/GenerationDemo';
 
 当模型分段输出 Syntax 时，每次调用 `render()` 都应传入**当前累积的完整文本**。同一个容器复用一个 GPTVis 实例，图表就能随着数据到达持续更新。
 
@@ -923,7 +1027,7 @@ function onToken(token: string) {
 输出较快时，可在应用层合并更新，避免大型图表每收到一个字符就重绘。始终传入累积结果，而不是最新的单个 Token。视图关闭后停止输出流，并调用 `destroy()` 释放图表。
 
 主题属于实例，更新时会复用，不必在每个 Token 或每次渲染中重复传入。
-38:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
+43:T170f,import { ThemeExamplesPreview } from '@/app/docs/components/ThemeExamplesPreview';
 
 一份报告可以包含折线图、关系图、表格和文字摘要。通过 `theme` 传入可复用的 JSON 对象，统一颜色、字体和视觉细节。自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。
 
@@ -1068,7 +1172,7 @@ data
 <h2 id="next-steps">下一步</h2>
 
 受支持的字段请看[主题配置参考](/zh/docs/reference/theme-spec)，单张图表的覆盖方式请看[图表样式](/zh/docs/styles)。主题控制外观，数据、布局和图表行为仍由图表配置控制。
-39:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
+44:T8e0,import { ChartPreview } from '@/app/components/ChartPreview';
 
 使用 `theme` 统一整份报告的外观。如果某张图表需要不同的配色或图形样式，在渲染配置中设置 `style`。
 
@@ -1139,7 +1243,7 @@ style
 <h2 id="keep-node-category-colors">保留节点分类配色</h2>
 
 固定的 `style.node.fill` 优先于调色板，主题 `charts` 中的覆盖配置也是如此。如果希望关系图中的节点保持不同的分类颜色，请移除固定填充色；仍可统一设置描边、圆角和标签。
-3a:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+45:Ta21,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
 
 <h2 id="react">React</h2>
 
@@ -1210,14 +1314,14 @@ onBeforeUnmount(() => chart?.destroy());
 
 <h2 id="wrapper-controls">包装器控件</h2>
 
-在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。`locale: 'en-US'` 使用英文标签，默认语言为 `zh-CN`。
+在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。默认语言为 `en-US`，设置 `locale: 'zh-CN'` 使用中文标签和万、亿等数值单位。
 
 <h2 id="hidden-containers">隐藏容器</h2>
 
 容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
 
 需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
-3b:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
+46:Ta8a,通过浏览器 SDK 渲染可视化代码块，普通文字和代码仍由 Markdown 渲染器处理。可视化代码块使用 `vis` 加图表类型作为语言标识。
 
 <h2 id="author-a-visualization-fence">编写图表代码块</h2>
 
@@ -1297,7 +1401,7 @@ MDX 可以直接导入图表组件。在服务端渲染框架中，GPTVis 的初
 每个图表实例创建时传入统一主题。处理流式 Markdown 时，尽量保留实例，使用累积 Syntax 更新；反复替换整个 HTML 会导致图表重复创建。
 
 相关适配器参见[流式渲染](/zh/docs/streaming)和 [Markdown 生态](/zh/docs/integrations/ecosystem)。
-3c:T112b,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
+47:T112b,通过 `npx shadcn@latest add` 将 GPT-Vis React 组件复制到项目中。可选择通用基础组件，通过 Syntax 或配置对象渲染任意图表；也可选择带有专用 `config` 类型的单图表组件。
 
 <h2 id="base-component">基础组件</h2>
 
@@ -1454,7 +1558,7 @@ export default function MyChart() {
 - `organization-chart` — 组织层级
 
 - `indented-tree` — 缩进层级
-3d:Td93,<h2 id="ava">AVA</h2>
+48:Td93,<h2 id="ava">AVA</h2>
 
 [AVA](https://ava.antv.vision/) 是 AntV 面向 AI 数据分析的框架，负责接入数据、执行查询和计算、推荐可视化方案，其可视化流程通过 GPT-Vis 渲染图表配置。
 
@@ -1504,7 +1608,7 @@ GPT-Vis 提供[分析标注](/zh/docs/annotations)，包括排名、统计参考
 <h2 id="previous-major-version">旧版文档</h2>
 
 基于 React 的 0.x API 有独立的[文档网站](https://gpt-vis-0.x-site.antv.vision/)，当前网站介绍的是 1.x 浏览器 SDK。
-3e:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
+49:Tc66,通过 `theme` 选项传入主题配置对象。`id` 只是元信息，不会注册新的主题名称，对应的 TypeScript 类型为 `ThemeSpec`。
 
 <h2 id="shape">配置结构</h2>
 
@@ -1572,7 +1676,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-3f:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+4a:T1807,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1637,7 +1741,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
 Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
-40:T11a3,import { ChartPreview } from '@/app/components/ChartPreview';
+4b:T11f7,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="constructor">构造函数</h2>
 
@@ -1652,7 +1756,7 @@ new GPTVis(options: VisualizationOptions)
 - height?: number — 图表高度，单位为像素。
 - theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。
 - wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。
-- locale?: string — 包装器标签语言，默认 `zh-CN`。
+- locale?: string — 包装器语言与[数值格式](/zh/docs/charts#number-format)，默认 `en-US`；使用 `zh-CN` 显示万、亿、万亿。
 
 <h2 id="render">render()</h2>
 
@@ -1740,147 +1844,65 @@ gptVis.destroy(): void
 ```
 
 销毁 GPTVis 实例并清理已分配的资源。
-11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L30",null,{"searchable":[{"slug":"introduction","text":"$31"},{"slug":"agent-skill","text":"$32"},{"slug":"quickstart","text":"$33"},{"slug":"syntax","text":"$34"},{"slug":"charts","text":"$35"},{"slug":"annotations","text":"$36"},{"slug":"streaming","text":"$37"},{"slug":"themes","text":"$38"},{"slug":"styles","text":"$39"},{"slug":"integrations/frameworks","text":"$3a"},{"slug":"integrations/markdown","text":"$3b"},{"slug":"integrations/shadcn","text":"$3c"},{"slug":"integrations/ecosystem","text":"$3d"},{"slug":"reference/theme-spec","text":"$3e"},{"slug":"reference/annotation-options","text":"$3f"},{"slug":"reference/api","text":"$40"}]}]]}],"$L41"]}]
-43:T9e8,# React & Vue
-
-在前端框架中挂载、更新和销毁图表。
-
-GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
-
-## React
-
-在 Next.js 中，将此封装放在客户端组件中。下面的示例在每次挂载时创建一个实例，并在 Syntax 变化时复用它。
-
-```tsx
-'use client';
-
-import { GPTVis } from '@antv/gpt-vis';
-import { useEffect, useRef } from 'react';
-
-export function Chart({ syntax }: { syntax: string }) {
-  const container = useRef<HTMLDivElement>(null);
-  const chart = useRef<GPTVis | null>(null);
-
-  useEffect(() => {
-    if (!container.current) return;
-    chart.current = new GPTVis({ container: container.current });
-    return () => {
-      chart.current?.destroy();
-      chart.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (syntax) chart.current?.render(syntax);
-  }, [syntax]);
-
-  return <div ref={container} style={{ height: 360 }} />;
-}
-```
-
-通过构造函数传入主题配置，统一报告风格。如果主题变化，需要销毁实例，以新配置重新创建，再渲染当前输入。使用 JSON 时，可将 `syntax` 属性替换为配置对象。
-
-## Vue 3
-
-使用 `onMounted`、`watch` 和 `onBeforeUnmount` 管理同样的生命周期。
-
-```vue
-<template>
-  <div ref="container" style="height: 360px"></div>
-</template>
-
-<script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
-import { GPTVis } from '@antv/gpt-vis';
-
-const props = defineProps<{ syntax: string }>();
-const container = ref<HTMLElement | null>(null);
-let chart: GPTVis | undefined;
-
-onMounted(() => {
-  if (!container.value) return;
-  chart = new GPTVis({ container: container.value });
-  if (props.syntax) chart.render(props.syntax);
-});
-
-watch(
-  () => props.syntax,
-  (syntax) => {
-    if (syntax) chart?.render(syntax);
-  },
-);
-
-onBeforeUnmount(() => chart?.destroy());
-</script>
-```
-
-## 包装器控件
-
-在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。`locale: 'en-US'` 使用英文标签，默认语言为 `zh-CN`。
-
-## 隐藏容器
-
-容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。
-
-需要将组件复制到 React 项目中，可参考 [shadcn/ui](/zh/docs/integrations/shadcn)；在聊天或报告中嵌入图表代码块，可参考 [Markdown](/zh/docs/integrations/markdown)。
-14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"集成"]}],["$","$L42",null,{"text":"$43","label":"复制 Markdown"}]]}],[["$","span","framework",{"id":"framework"}]],["$","h1",null,{"className":"site-page-title","children":"React & Vue"}],["$","p",null,{"className":"docs-description text-pretty","children":"在前端框架中挂载、更新和销毁图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","p",null,{"children":"GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。"}],"\n",["$","h2",null,{"id":"react","children":"React"}],"\n",["$","p",null,{"children":"在 Next.js 中，将此封装放在客户端组件中。下面的示例在每次挂载时创建一个实例，并在 Syntax 变化时复用它。"}],"\n","$L44","\n",["$","p",null,{"children":["通过构造函数传入主题配置，统一报告风格。如果主题变化，需要销毁实例，以新配置重新创建，再渲染当前输入。使用 JSON 时，可将 ",["$","code",null,{"children":"syntax"}]," 属性替换为配置对象。"]}],"\n",["$","h2",null,{"id":"vue-3","children":"Vue 3"}],"\n",["$","p",null,{"children":["使用 ",["$","code",null,{"children":"onMounted"}],"、",["$","code",null,{"children":"watch"}]," 和 ",["$","code",null,{"children":"onBeforeUnmount"}]," 管理同样的生命周期。"]}],"\n","$L45","\n",["$","h2",null,{"id":"wrapper-controls","children":"包装器控件"}],"\n",["$","p",null,{"children":["在构造函数中设置 ",["$","code",null,{"children":"wrapper: true"}],"，显示图表 / 代码页签以及复制、下载控件。",["$","code",null,{"children":"locale: 'en-US'"}]," 使用英文标签，默认语言为 ",["$","code",null,{"children":"zh-CN"}],"。"]}],"\n",["$","h2",null,{"id":"hidden-containers","children":"隐藏容器"}],"\n","$L46","\n","$L47"]}],"$L48","$L49","$L4a"]}],"$L4b"]
-4c:I[22243,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
-4d:I[40042,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"DocsToc"]
-4e:I[40126,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyButton"]
-41:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L4c",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2d",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L30",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2d",null,{"ref":"$undefined","icon":"$41:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-46:["$","p",null,{"children":"容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。"}]
-47:["$","p",null,{"children":["需要将组件复制到 React 项目中，可参考 ",["$","$L4c",null,{"href":"/zh/docs/integrations/shadcn","children":"shadcn/ui"}],"；在聊天或报告中嵌入图表代码块，可参考 ",["$","$L4c",null,{"href":"/zh/docs/integrations/markdown","children":"Markdown"}],"。"]}]
-48:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
-49:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L4c",null,{"href":"/docs/styles","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"图表样式"}]]}],["$","$L4c",null,{"href":"/docs/integrations/markdown","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"Markdown"}]]}]]}]
-4a:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
-4b:["$","$L4d","integrations/frameworks",{}]
-44:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"tsx"}],["$","$L4e",null,{"text":"'use client';\n\nimport { GPTVis } from '@antv/gpt-vis';\nimport { useEffect, useRef } from 'react';\n\nexport function Chart({ syntax }: { syntax: string }) {\n  const container = useRef<HTMLDivElement>(null);\n  const chart = useRef<GPTVis | null>(null);\n\n  useEffect(() => {\n    if (!container.current) return;\n    chart.current = new GPTVis({ container: container.current });\n    return () => {\n      chart.current?.destroy();\n      chart.current = null;\n    };\n  }, []);\n\n  useEffect(() => {\n    if (syntax) chart.current?.render(syntax);\n  }, [syntax]);\n\n  return <div ref={container} style={{ height: 360 }} />;\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#032F62"},"children":"'use client'"}],["$","span","1",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { useEffect, useRef } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'react'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","4",{"children":[[],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"export"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"function"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"Chart"}],["$","span","5",{"style":{"color":"#24292E"},"children":"({ "}],["$","span","6",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","7",{"style":{"color":"#24292E"},"children":" }"}],["$","span","8",{"style":{"color":"#D73A49"},"children":":"}],["$","span","9",{"style":{"color":"#24292E"},"children":" { "}],["$","span","10",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","11",{"style":{"color":"#D73A49"},"children":":"}],["$","span","12",{"style":{"color":"#24292E"},"children":" "}],["$","span","13",{"style":{"color":"#005CC5"},"children":"string"}],["$","span","14",{"style":{"color":"#24292E"},"children":" }) {"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"container"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"="}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"useRef"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#6F42C1"},"children":"HTMLDivElement"}],["$","span","10",{"style":{"color":"#24292E"},"children":">("}],["$","span","11",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","12",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"chart"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"="}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"useRef"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],"$L4f","$L50","$L51","$L52","$L53","$L54","$L55"],"\n"]}],"$L56","$L57","$L58","$L59","$L5a","$L5b","$L5c","$L5d","$L5e","$L5f","$L60","$L61","$L62","$L63","$L64","$L65"]}]}]}]]}]
-45:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"vue"}],["$","$L4e",null,{"text":"<template>\n  <div ref=\"container\" style=\"height: 360px\"></div>\n</template>\n\n<script setup lang=\"ts\">\nimport { ref, onMounted, onBeforeUnmount, watch } from 'vue';\nimport { GPTVis } from '@antv/gpt-vis';\n\nconst props = defineProps<{ syntax: string }>();\nconst container = ref<HTMLElement | null>(null);\nlet chart: GPTVis | undefined;\n\nonMounted(() => {\n  if (!container.value) return;\n  chart = new GPTVis({ container: container.value });\n  if (props.syntax) chart.render(props.syntax);\n});\n\nwatch(\n  () => props.syntax,\n  (syntax) => {\n    if (syntax) chart?.render(syntax);\n  },\n);\n\nonBeforeUnmount(() => chart?.destroy());\n</script>","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"<"}],["$","span","1",{"style":{"color":"#22863A"},"children":"template"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  <"}],["$","span","1",{"style":{"color":"#22863A"},"children":"div"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","4",{"style":{"color":"#24292E"},"children":"="}],["$","span","5",{"style":{"color":"#032F62"},"children":"\"container\""}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"style"}],["$","span","8",{"style":{"color":"#24292E"},"children":"="}],["$","span","9",{"style":{"color":"#032F62"},"children":"\""}],["$","span","10",{"style":{"color":"#005CC5"},"children":"height"}],["$","span","11",{"style":{"color":"#24292E"},"children":": "}],["$","span","12",{"style":{"color":"#005CC5"},"children":"360"}],["$","span","13",{"style":{"color":"#D73A49"},"children":"px"}],["$","span","14",{"style":{"color":"#032F62"},"children":"\""}],["$","span","15",{"style":{"color":"#24292E"},"children":"></"}],["$","span","16",{"style":{"color":"#22863A"},"children":"div"}],["$","span","17",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"</"}],["$","span","1",{"style":{"color":"#22863A"},"children":"template"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","3",{"children":[[],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"<"}],["$","span","1",{"style":{"color":"#22863A"},"children":"script"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"setup"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"lang"}],["$","span","6",{"style":{"color":"#24292E"},"children":"="}],["$","span","7",{"style":{"color":"#032F62"},"children":"\"ts\""}],["$","span","8",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { ref, onMounted, onBeforeUnmount, watch } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'vue'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","7",{"children":[[],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"props"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],"$L66","$L67","$L68","$L69","$L6a","$L6b","$L6c"],"\n"]}],"$L6d","$L6e","$L6f","$L70","$L71","$L72","$L73","$L74","$L75","$L76","$L77","$L78","$L79","$L7a","$L7b","$L7c","$L7d","$L7e"]}]}]}]]}]
-4f:["$","span","10",{"style":{"color":"#24292E"},"children":" "}]
-50:["$","span","11",{"style":{"color":"#D73A49"},"children":"|"}]
-51:["$","span","12",{"style":{"color":"#24292E"},"children":" "}]
-52:["$","span","13",{"style":{"color":"#005CC5"},"children":"null"}]
-53:["$","span","14",{"style":{"color":"#24292E"},"children":">("}]
-54:["$","span","15",{"style":{"color":"#005CC5"},"children":"null"}]
-55:["$","span","16",{"style":{"color":"#24292E"},"children":");"}]
-56:["$","span","8",{"children":[[],"\n"]}]
-57:["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"useEffect"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
-58:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#D73A49"},"children":"!"}],["$","span","4",{"style":{"color":"#24292E"},"children":"container.current) "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","6",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
-59:["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    chart.current "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"new"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","6",{"style":{"color":"#24292E"},"children":"({ container: container.current });"}]],"\n"]}]
-5a:["$","span","12",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","2",{"style":{"color":"#24292E"},"children":" () "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
-5b:["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"      chart.current?."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"destroy"}],["$","span","2",{"style":{"color":"#24292E"},"children":"();"}]],"\n"]}]
-5c:["$","span","14",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"      chart.current "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","4",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
-5d:["$","span","15",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    };"}]],"\n"]}]
-5e:["$","span","16",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  }, []);"}]],"\n"]}]
-5f:["$","span","17",{"children":[[],"\n"]}]
-60:["$","span","18",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"useEffect"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
-61:["$","span","19",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (syntax) chart.current?."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(syntax);"}]],"\n"]}]
-62:["$","span","20",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  }, [syntax]);"}]],"\n"]}]
-63:["$","span","21",{"children":[[],"\n"]}]
-64:["$","span","22",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","2",{"style":{"color":"#24292E"},"children":" <"}],["$","span","3",{"style":{"color":"#22863A"},"children":"div"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","6",{"style":{"color":"#D73A49"},"children":"="}],["$","span","7",{"style":{"color":"#24292E"},"children":"{container} "}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"style"}],["$","span","9",{"style":{"color":"#D73A49"},"children":"="}],["$","span","10",{"style":{"color":"#24292E"},"children":"{{ height: "}],["$","span","11",{"style":{"color":"#005CC5"},"children":"360"}],["$","span","12",{"style":{"color":"#24292E"},"children":" }} />;"}]],"\n"]}]
-65:["$","span","23",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]
-66:["$","span","6",{"style":{"color":"#6F42C1"},"children":"defineProps"}]
-67:["$","span","7",{"style":{"color":"#24292E"},"children":"<{ "}]
-68:["$","span","8",{"style":{"color":"#E36209"},"children":"syntax"}]
-69:["$","span","9",{"style":{"color":"#D73A49"},"children":":"}]
-6a:["$","span","10",{"style":{"color":"#24292E"},"children":" "}]
-6b:["$","span","11",{"style":{"color":"#005CC5"},"children":"string"}]
-6c:["$","span","12",{"style":{"color":"#24292E"},"children":" }>();"}]
-6d:["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"container"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","7",{"style":{"color":"#24292E"},"children":"<"}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"HTMLElement"}],["$","span","9",{"style":{"color":"#24292E"},"children":" "}],["$","span","10",{"style":{"color":"#D73A49"},"children":"|"}],["$","span","11",{"style":{"color":"#24292E"},"children":" "}],["$","span","12",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","13",{"style":{"color":"#24292E"},"children":">("}],["$","span","14",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","15",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}]
-6e:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"let"}],["$","span","1",{"style":{"color":"#24292E"},"children":" chart"}],["$","span","2",{"style":{"color":"#D73A49"},"children":":"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"|"}],["$","span","7",{"style":{"color":"#24292E"},"children":" "}],["$","span","8",{"style":{"color":"#005CC5"},"children":"undefined"}],["$","span","9",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
-6f:["$","span","11",{"children":[[],"\n"]}]
-70:["$","span","12",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"onMounted"}],["$","span","1",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","3",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
-71:["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#D73A49"},"children":"!"}],["$","span","4",{"style":{"color":"#24292E"},"children":"container.value) "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","6",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
-72:["$","span","14",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  chart "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"new"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","6",{"style":{"color":"#24292E"},"children":"({ container: container.value });"}]],"\n"]}]
-73:["$","span","15",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (props.syntax) chart."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(props.syntax);"}]],"\n"]}]
-74:["$","span","16",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"});"}]],"\n"]}]
-75:["$","span","17",{"children":[[],"\n"]}]
-76:["$","span","18",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"watch"}],["$","span","1",{"style":{"color":"#24292E"},"children":"("}]],"\n"]}]
-77:["$","span","19",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  () "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","2",{"style":{"color":"#24292E"},"children":" props.syntax,"}]],"\n"]}]
-78:["$","span","20",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ("}],["$","span","1",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","2",{"style":{"color":"#24292E"},"children":") "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
-79:["$","span","21",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (syntax) chart?."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(syntax);"}]],"\n"]}]
-7a:["$","span","22",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  },"}]],"\n"]}]
-7b:["$","span","23",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}]
-7c:["$","span","24",{"children":[[],"\n"]}]
-7d:["$","span","25",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"onBeforeUnmount"}],["$","span","1",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","3",{"style":{"color":"#24292E"},"children":" chart?."}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"destroy"}],["$","span","5",{"style":{"color":"#24292E"},"children":"());"}]],"\n"]}]
-7e:["$","span","26",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"</"}],["$","span","1",{"style":{"color":"#22863A"},"children":"script"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],false]}]
+11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L3b",null,{"searchable":[{"slug":"introduction","text":"$3c"},{"slug":"agent-skill","text":"$3d"},{"slug":"quickstart","text":"$3e"},{"slug":"syntax","text":"$3f"},{"slug":"charts","text":"$40"},{"slug":"annotations","text":"$41"},{"slug":"streaming","text":"$42"},{"slug":"themes","text":"$43"},{"slug":"styles","text":"$44"},{"slug":"integrations/frameworks","text":"$45"},{"slug":"integrations/markdown","text":"$46"},{"slug":"integrations/shadcn","text":"$47"},{"slug":"integrations/ecosystem","text":"$48"},{"slug":"reference/theme-spec","text":"$49"},{"slug":"reference/annotation-options","text":"$4a"},{"slug":"reference/api","text":"$4b"}]}]]}],"$L4c"]}]
+4d:I[22243,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
+4e:I[40042,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"DocsToc"]
+4f:I[40126,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyButton"]
+32:["$","h2",null,{"id":"hidden-containers","children":"隐藏容器"}]
+33:["$","p",null,{"children":"容器可见且尺寸可测量时再初始化。页签或弹窗初始隐藏时，等打开后再渲染。视图关闭后停止应用中的输出流，并释放实例。"}]
+34:["$","p",null,{"children":["需要将组件复制到 React 项目中，可参考 ",["$","$L4d",null,{"href":"/zh/docs/integrations/shadcn","children":"shadcn/ui"}],"；在聊天或报告中嵌入图表代码块，可参考 ",["$","$L4d",null,{"href":"/zh/docs/integrations/markdown","children":"Markdown"}],"。"]}]
+35:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
+36:["$","nav",null,{"className":"docs-pagination","aria-label":"章节导航","children":[["$","$L4d",null,{"href":"/docs/styles","children":[["$","span",null,{"children":"← 上一篇"}],["$","strong",null,{"children":"图表样式"}]]}],["$","$L4d",null,{"href":"/docs/integrations/markdown","children":[["$","span",null,{"children":"下一篇 →"}],["$","strong",null,{"children":"Markdown"}]]}]]}]
+37:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
+38:["$","$L4e","integrations/frameworks",{}]
+4c:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L4d",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2d",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L3b",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2d",null,{"ref":"$undefined","icon":"$4c:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+30:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"tsx"}],["$","$L4f",null,{"text":"'use client';\n\nimport { GPTVis } from '@antv/gpt-vis';\nimport { useEffect, useRef } from 'react';\n\nexport function Chart({ syntax }: { syntax: string }) {\n  const container = useRef<HTMLDivElement>(null);\n  const chart = useRef<GPTVis | null>(null);\n\n  useEffect(() => {\n    if (!container.current) return;\n    chart.current = new GPTVis({ container: container.current });\n    return () => {\n      chart.current?.destroy();\n      chart.current = null;\n    };\n  }, []);\n\n  useEffect(() => {\n    if (syntax) chart.current?.render(syntax);\n  }, [syntax]);\n\n  return <div ref={container} style={{ height: 360 }} />;\n}","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#032F62"},"children":"'use client'"}],["$","span","1",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","1",{"children":[[],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","3",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { useEffect, useRef } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'react'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","4",{"children":[[],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"export"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"function"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"Chart"}],["$","span","5",{"style":{"color":"#24292E"},"children":"({ "}],["$","span","6",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","7",{"style":{"color":"#24292E"},"children":" }"}],["$","span","8",{"style":{"color":"#D73A49"},"children":":"}],["$","span","9",{"style":{"color":"#24292E"},"children":" { "}],["$","span","10",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","11",{"style":{"color":"#D73A49"},"children":":"}],["$","span","12",{"style":{"color":"#24292E"},"children":" "}],["$","span","13",{"style":{"color":"#005CC5"},"children":"string"}],["$","span","14",{"style":{"color":"#24292E"},"children":" }) {"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"container"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"="}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"useRef"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#6F42C1"},"children":"HTMLDivElement"}],["$","span","10",{"style":{"color":"#24292E"},"children":">("}],["$","span","11",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","12",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}],["$","span","7",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"chart"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"="}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"useRef"}],["$","span","8",{"style":{"color":"#24292E"},"children":"<"}],["$","span","9",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],"$L50","$L51","$L52","$L53","$L54","$L55","$L56"],"\n"]}],"$L57","$L58","$L59","$L5a","$L5b","$L5c","$L5d","$L5e","$L5f","$L60","$L61","$L62","$L63","$L64","$L65","$L66"]}]}]}]]}]
+31:["$","div",null,{"className":"code-block-shell overflow-hidden rounded-lg bg-white border border-outline-variant","data-code-theme":"light","children":[["$","div",null,{"className":"code-block-toolbar","children":[["$","span",null,{"children":"vue"}],["$","$L4f",null,{"text":"<template>\n  <div ref=\"container\" style=\"height: 360px\"></div>\n</template>\n\n<script setup lang=\"ts\">\nimport { ref, onMounted, onBeforeUnmount, watch } from 'vue';\nimport { GPTVis } from '@antv/gpt-vis';\n\nconst props = defineProps<{ syntax: string }>();\nconst container = ref<HTMLElement | null>(null);\nlet chart: GPTVis | undefined;\n\nonMounted(() => {\n  if (!container.value) return;\n  chart = new GPTVis({ container: container.value });\n  if (props.syntax) chart.render(props.syntax);\n});\n\nwatch(\n  () => props.syntax,\n  (syntax) => {\n    if (syntax) chart?.render(syntax);\n  },\n);\n\nonBeforeUnmount(() => chart?.destroy());\n</script>","theme":"light"}]]}],["$","div",null,{"className":"code-block-body","children":["$","pre",null,{"className":"m-0 overflow-x-auto text-left","style":{"background":"transparent","color":"#24292e"},"children":["$","code",null,{"className":"text-sm","children":[["$","span","0",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"<"}],["$","span","1",{"style":{"color":"#22863A"},"children":"template"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","1",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  <"}],["$","span","1",{"style":{"color":"#22863A"},"children":"div"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","4",{"style":{"color":"#24292E"},"children":"="}],["$","span","5",{"style":{"color":"#032F62"},"children":"\"container\""}],["$","span","6",{"style":{"color":"#24292E"},"children":" "}],["$","span","7",{"style":{"color":"#6F42C1"},"children":"style"}],["$","span","8",{"style":{"color":"#24292E"},"children":"="}],["$","span","9",{"style":{"color":"#032F62"},"children":"\""}],["$","span","10",{"style":{"color":"#005CC5"},"children":"height"}],["$","span","11",{"style":{"color":"#24292E"},"children":": "}],["$","span","12",{"style":{"color":"#005CC5"},"children":"360"}],["$","span","13",{"style":{"color":"#D73A49"},"children":"px"}],["$","span","14",{"style":{"color":"#032F62"},"children":"\""}],["$","span","15",{"style":{"color":"#24292E"},"children":"></"}],["$","span","16",{"style":{"color":"#22863A"},"children":"div"}],["$","span","17",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","2",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"</"}],["$","span","1",{"style":{"color":"#22863A"},"children":"template"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","3",{"children":[[],"\n"]}],["$","span","4",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"<"}],["$","span","1",{"style":{"color":"#22863A"},"children":"script"}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"setup"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"lang"}],["$","span","6",{"style":{"color":"#24292E"},"children":"="}],["$","span","7",{"style":{"color":"#032F62"},"children":"\"ts\""}],["$","span","8",{"style":{"color":"#24292E"},"children":">"}]],"\n"]}],["$","span","5",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { ref, onMounted, onBeforeUnmount, watch } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'vue'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","6",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"import"}],["$","span","1",{"style":{"color":"#24292E"},"children":" { GPTVis } "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"from"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#032F62"},"children":"'@antv/gpt-vis'"}],["$","span","5",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}],["$","span","7",{"children":[[],"\n"]}],["$","span","8",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"props"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],"$L67","$L68","$L69","$L6a","$L6b","$L6c","$L6d"],"\n"]}],"$L6e","$L6f","$L70","$L71","$L72","$L73","$L74","$L75","$L76","$L77","$L78","$L79","$L7a","$L7b","$L7c","$L7d","$L7e","$L7f"]}]}]}]]}]
+50:["$","span","10",{"style":{"color":"#24292E"},"children":" "}]
+51:["$","span","11",{"style":{"color":"#D73A49"},"children":"|"}]
+52:["$","span","12",{"style":{"color":"#24292E"},"children":" "}]
+53:["$","span","13",{"style":{"color":"#005CC5"},"children":"null"}]
+54:["$","span","14",{"style":{"color":"#24292E"},"children":">("}]
+55:["$","span","15",{"style":{"color":"#005CC5"},"children":"null"}]
+56:["$","span","16",{"style":{"color":"#24292E"},"children":");"}]
+57:["$","span","8",{"children":[[],"\n"]}]
+58:["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"useEffect"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
+59:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#D73A49"},"children":"!"}],["$","span","4",{"style":{"color":"#24292E"},"children":"container.current) "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","6",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
+5a:["$","span","11",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    chart.current "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"new"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","6",{"style":{"color":"#24292E"},"children":"({ container: container.current });"}]],"\n"]}]
+5b:["$","span","12",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","2",{"style":{"color":"#24292E"},"children":" () "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
+5c:["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"      chart.current?."}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"destroy"}],["$","span","2",{"style":{"color":"#24292E"},"children":"();"}]],"\n"]}]
+5d:["$","span","14",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"      chart.current "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","4",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
+5e:["$","span","15",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    };"}]],"\n"]}]
+5f:["$","span","16",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  }, []);"}]],"\n"]}]
+60:["$","span","17",{"children":[[],"\n"]}]
+61:["$","span","18",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#6F42C1"},"children":"useEffect"}],["$","span","2",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
+62:["$","span","19",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (syntax) chart.current?."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(syntax);"}]],"\n"]}]
+63:["$","span","20",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  }, [syntax]);"}]],"\n"]}]
+64:["$","span","21",{"children":[[],"\n"]}]
+65:["$","span","22",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","2",{"style":{"color":"#24292E"},"children":" <"}],["$","span","3",{"style":{"color":"#22863A"},"children":"div"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","6",{"style":{"color":"#D73A49"},"children":"="}],["$","span","7",{"style":{"color":"#24292E"},"children":"{container} "}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"style"}],["$","span","9",{"style":{"color":"#D73A49"},"children":"="}],["$","span","10",{"style":{"color":"#24292E"},"children":"{{ height: "}],["$","span","11",{"style":{"color":"#005CC5"},"children":"360"}],["$","span","12",{"style":{"color":"#24292E"},"children":" }} />;"}]],"\n"]}]
+66:["$","span","23",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"}"}]],false]}]
+67:["$","span","6",{"style":{"color":"#6F42C1"},"children":"defineProps"}]
+68:["$","span","7",{"style":{"color":"#24292E"},"children":"<{ "}]
+69:["$","span","8",{"style":{"color":"#E36209"},"children":"syntax"}]
+6a:["$","span","9",{"style":{"color":"#D73A49"},"children":":"}]
+6b:["$","span","10",{"style":{"color":"#24292E"},"children":" "}]
+6c:["$","span","11",{"style":{"color":"#005CC5"},"children":"string"}]
+6d:["$","span","12",{"style":{"color":"#24292E"},"children":" }>();"}]
+6e:["$","span","9",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"const"}],["$","span","1",{"style":{"color":"#24292E"},"children":" "}],["$","span","2",{"style":{"color":"#005CC5"},"children":"container"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#D73A49"},"children":"="}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#6F42C1"},"children":"ref"}],["$","span","7",{"style":{"color":"#24292E"},"children":"<"}],["$","span","8",{"style":{"color":"#6F42C1"},"children":"HTMLElement"}],["$","span","9",{"style":{"color":"#24292E"},"children":" "}],["$","span","10",{"style":{"color":"#D73A49"},"children":"|"}],["$","span","11",{"style":{"color":"#24292E"},"children":" "}],["$","span","12",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","13",{"style":{"color":"#24292E"},"children":">("}],["$","span","14",{"style":{"color":"#005CC5"},"children":"null"}],["$","span","15",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}]
+6f:["$","span","10",{"children":[[["$","span","0",{"style":{"color":"#D73A49"},"children":"let"}],["$","span","1",{"style":{"color":"#24292E"},"children":" chart"}],["$","span","2",{"style":{"color":"#D73A49"},"children":":"}],["$","span","3",{"style":{"color":"#24292E"},"children":" "}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","5",{"style":{"color":"#24292E"},"children":" "}],["$","span","6",{"style":{"color":"#D73A49"},"children":"|"}],["$","span","7",{"style":{"color":"#24292E"},"children":" "}],["$","span","8",{"style":{"color":"#005CC5"},"children":"undefined"}],["$","span","9",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
+70:["$","span","11",{"children":[[],"\n"]}]
+71:["$","span","12",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"onMounted"}],["$","span","1",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","3",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
+72:["$","span","13",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" ("}],["$","span","3",{"style":{"color":"#D73A49"},"children":"!"}],["$","span","4",{"style":{"color":"#24292E"},"children":"container.value) "}],["$","span","5",{"style":{"color":"#D73A49"},"children":"return"}],["$","span","6",{"style":{"color":"#24292E"},"children":";"}]],"\n"]}]
+73:["$","span","14",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  chart "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"="}],["$","span","2",{"style":{"color":"#24292E"},"children":" "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"new"}],["$","span","4",{"style":{"color":"#24292E"},"children":" "}],["$","span","5",{"style":{"color":"#6F42C1"},"children":"GPTVis"}],["$","span","6",{"style":{"color":"#24292E"},"children":"({ container: container.value });"}]],"\n"]}]
+74:["$","span","15",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (props.syntax) chart."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(props.syntax);"}]],"\n"]}]
+75:["$","span","16",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"});"}]],"\n"]}]
+76:["$","span","17",{"children":[[],"\n"]}]
+77:["$","span","18",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"watch"}],["$","span","1",{"style":{"color":"#24292E"},"children":"("}]],"\n"]}]
+78:["$","span","19",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  () "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","2",{"style":{"color":"#24292E"},"children":" props.syntax,"}]],"\n"]}]
+79:["$","span","20",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  ("}],["$","span","1",{"style":{"color":"#E36209"},"children":"syntax"}],["$","span","2",{"style":{"color":"#24292E"},"children":") "}],["$","span","3",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","4",{"style":{"color":"#24292E"},"children":" {"}]],"\n"]}]
+7a:["$","span","21",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"    "}],["$","span","1",{"style":{"color":"#D73A49"},"children":"if"}],["$","span","2",{"style":{"color":"#24292E"},"children":" (syntax) chart?."}],["$","span","3",{"style":{"color":"#6F42C1"},"children":"render"}],["$","span","4",{"style":{"color":"#24292E"},"children":"(syntax);"}]],"\n"]}]
+7b:["$","span","22",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"  },"}]],"\n"]}]
+7c:["$","span","23",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":");"}]],"\n"]}]
+7d:["$","span","24",{"children":[[],"\n"]}]
+7e:["$","span","25",{"children":[[["$","span","0",{"style":{"color":"#6F42C1"},"children":"onBeforeUnmount"}],["$","span","1",{"style":{"color":"#24292E"},"children":"(() "}],["$","span","2",{"style":{"color":"#D73A49"},"children":"=>"}],["$","span","3",{"style":{"color":"#24292E"},"children":" chart?."}],["$","span","4",{"style":{"color":"#6F42C1"},"children":"destroy"}],["$","span","5",{"style":{"color":"#24292E"},"children":"());"}]],"\n"]}]
+7f:["$","span","26",{"children":[[["$","span","0",{"style":{"color":"#24292E"},"children":"</"}],["$","span","1",{"style":{"color":"#22863A"},"children":"script"}],["$","span","2",{"style":{"color":"#24292E"},"children":">"}]],false]}]

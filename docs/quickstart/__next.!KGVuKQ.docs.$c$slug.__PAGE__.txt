@@ -3,21 +3,21 @@
 6:I[74581,[],""]
 b:"static/chunks/2e647965-6739eae3b572a4ac.js"
 c:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-d:"static/chunks/a059b547-6feb6608c28cc793.js"
+d:"static/chunks/06192fbd-94f7f16e5b94bc99.js"
 e:"static/chunks/2348-468f976bd1205b6e.js"
 f:"static/chunks/8409-dd6fe13bd71068cc.js"
 10:"static/chunks/3765-e25005370d1cf020.js"
-11:"static/chunks/8530-dfd9d3bf1e16b8e4.js"
-12:"static/chunks/2243-b2e645cab4a35557.js"
+11:"static/chunks/3754-629dc7baf771ce0e.js"
+12:"static/chunks/2243-ceed4d955eb3b337.js"
 13:"static/chunks/1639-4132ab974ef60aba.js"
 14:"static/chunks/6128-851d4f207e922d27.js"
-15:"static/chunks/2625-28ce317206f68eea.js"
-16:"static/chunks/9681-a0d69ec598bd11fb.js"
-17:"static/chunks/8946-b0f3b360c8e9412a.js"
-18:"static/chunks/app/(en)/docs/%5B...slug%5D/page-fb1d50de19d69fe0.js"
-19:I[90209,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"default"]
-1a:I[96680,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"CopyAction"]
-1c:I[40126,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"CopyButton"]
+15:"static/chunks/2625-22ad5a091aa9e221.js"
+16:"static/chunks/9681-7dc299f7cb83c2ad.js"
+17:"static/chunks/8946-10f3023605f6239f.js"
+18:"static/chunks/app/(en)/docs/%5B...slug%5D/page-058cb18e8cd0e2b5.js"
+19:I[90209,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"default"]
+1a:I[96680,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"CopyAction"]
+1c:I[40126,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"CopyButton"]
 36:"ViewportBoundary"
 37:I[90484,[],"$36"]
 38:"MetadataBoundary"
@@ -114,10 +114,10 @@ a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[[["$"
 3:[["children",{"s":{"n":"slug","t":"c","k":"quickstart","s":[]},"h":131136,"d":{"r":["$","$4","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 2:[["children",{"s":"docs","h":262176,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L37",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L39",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"SDK quickstart | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/quickstart"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","meta","8",{"property":"og:title","content":"SDK quickstart | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"SDK quickstart | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L3b","23",{}]]}]}],null]}],null]}],"p":"$@3c","v":null,"s":"$9"}},"u":"$@3d","b":"AhmKeaIMHxMQhCccWOfwc"}
-40:I[35801,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"ChartPreview"]
-41:I[22243,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"default"]
-42:I[40042,["9185","$b","1600","$c","146","$d","2348","$e","8409","$f","3765","$10","8530","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"DocsToc"]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$L37",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L39",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$3a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"SDK quickstart | GPT-Vis Docs"}],["$","meta","1",{"name":"description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/quickstart"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","meta","8",{"property":"og:title","content":"SDK quickstart | GPT-Vis Docs"}],["$","meta","9",{"property":"og:description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"en_US"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"SDK quickstart | GPT-Vis Docs"}],["$","meta","20",{"name":"twitter:description","content":"Install GPT-Vis and render a chart in JavaScript or TypeScript."}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L3b","23",{}]]}]}],null]}],null]}],"p":"$@3c","v":null,"s":"$9"}},"u":"$@3d","b":"2lhAk08Uk8BFAyX0SecI-"}
+40:I[35801,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"ChartPreview"]
+41:I[22243,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"default"]
+42:I[40042,["9185","$b","1600","$c","3645","$d","2348","$e","8409","$f","3765","$10","3754","$11","2243","$12","1639","$13","6128","$14","2625","$15","9681","$16","8946","$17","3259","$18"],"DocsToc"]
 43:I[90484,[],"OutletBoundary"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/31740e316c8e43ab.css","style"]

@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-b2e645cab4a35557.js"
+8:"static/chunks/2243-ceed4d955eb3b337.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -27,7 +27,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","quickstart"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"AhmKeaIMHxMQhCccWOfwc"}
+0:{"P":null,"c":["","zh","docs","quickstart"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"2lhAk08Uk8BFAyX0SecI-"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -35,24 +35,24 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 1d:[["$","title","0",{"children":"SDK 快速开始 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"安装 GPT-Vis，在 JavaScript 或 TypeScript 中绘制图表。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/quickstart"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/quickstart"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/quickstart"}],["$","meta","8",{"property":"og:title","content":"SDK 快速开始 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"安装 GPT-Vis，在 JavaScript 或 TypeScript 中绘制图表。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/quickstart"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"SDK 快速开始 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"安装 GPT-Vis，在 JavaScript 或 TypeScript 中绘制图表。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L1f","23",{}]]
 20:"static/chunks/2e647965-6739eae3b572a4ac.js"
 21:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-22:"static/chunks/a059b547-6feb6608c28cc793.js"
+22:"static/chunks/06192fbd-94f7f16e5b94bc99.js"
 23:"static/chunks/8409-dd6fe13bd71068cc.js"
 24:"static/chunks/3765-e25005370d1cf020.js"
-25:"static/chunks/8530-dfd9d3bf1e16b8e4.js"
+25:"static/chunks/3754-629dc7baf771ce0e.js"
 26:"static/chunks/1639-4132ab974ef60aba.js"
 27:"static/chunks/6128-851d4f207e922d27.js"
-28:"static/chunks/2625-28ce317206f68eea.js"
-29:"static/chunks/9681-a0d69ec598bd11fb.js"
-2a:"static/chunks/8946-b0f3b360c8e9412a.js"
-2b:"static/chunks/1508-5cc43130628ae729.js"
-2c:"static/chunks/app/(zh)/zh/docs/page-b7dd57ec2aabed27.js"
-2d:I[90209,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
+28:"static/chunks/2625-22ad5a091aa9e221.js"
+29:"static/chunks/9681-7dc299f7cb83c2ad.js"
+2a:"static/chunks/8946-10f3023605f6239f.js"
+2b:"static/chunks/1508-79dec695f94b3ff4.js"
+2c:"static/chunks/app/(zh)/zh/docs/page-a93425f567de94ba.js"
+2d:I[90209,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
 2e:"static/chunks/6643-04f9443207f25c06.js"
 2f:"static/chunks/app/(zh)/zh/docs/layout-53b20f19bda72abd.js"
 30:I[86699,["2348","$6","2243","$8","6643","$2e","7858","$2f"],"DocsNavigation"]
-42:I[96680,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyAction"]
-47:I[35801,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"ChartPreview"]
-49:I[22243,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
+42:I[96680,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyAction"]
+47:I[35801,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"ChartPreview"]
+49:I[22243,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"default"]
 31:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
@@ -375,11 +375,31 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T3406,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+35:T38e9,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
-显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
+<h2 id="number-format">数值格式</h2>
 
-条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
+官网示例会跟随页面语言切换默认单位。在自己的应用中，请将页面语言通过构造函数的 `locale` 传入，而不是写入图表数据。
+
+传入原始数值，无需提前换算单位。数值轴、数据标签和自动生成的分析标注默认使用紧凑格式。`new GPTVis({ container, locale: 'zh-CN' })` 使用万、亿、万亿；省略 `locale` 或设为 `en-US` 使用 K、M、B、T。例如 `71154055238` 分别显示为 `711.54亿` 和 `71.15B`，Tooltip 默认显示 `71,154,055,238`。绝对值小于 `1` 的小数默认保留至多四位有效数字，数值轴可增加精度以区分相邻刻度。
+
+只配置需要修改的组件。`axisXFormat` 和 `axisYFormat` 控制对应逻辑数值轴。横向条形图和子弹图的数值用 `axisYFormat`，类目散点图用 `axisXFormat`，双轴图则用 `series[n].axisYFormat`。`tooltip.format` 只控制提示框数值，`annotations[n].format` 只控制该标注自动生成的数值。所有显式格式均为 D3 字符串，不做本地化替换：例如 `.4~s` 仍输出 `71.15G`。要恢复原有大数 SI 标签，可设置 `label: { format: '.4~s' }`。
+
+```ts
+chart.render({
+  type: 'column',
+  data: [{ category: 'Q1', value: 0.1286 }, { category: 'Q2', value: 0.2439 }],
+  axisYTitle: 'Growth',
+  axisYFormat: '.0%',
+  label: { format: '.1%' },
+  tooltip: { format: '.2%' },
+  annotations: [{ type: 'maxY', format: '.2%' }],
+});
+```
+
+在 Syntax 中，轴格式写成顶层 `axisYFormat ".0%"`，提示框写成 `tooltip` 块，下一行缩进写 `format ".2%"`。分析标注仍使用 JSON。
+
+条形图、柱状图、子弹图、散点图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
 查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
 
@@ -537,7 +557,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T7663,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+36:T774f,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -564,6 +584,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 - `data` 描述原始数据目标、位置或表格字段。使用图表原始字段，不传渲染库内部配置。对象选择器按全部给定字段等值匹配；对象数组取并集，重复目标不重复计数。
 - `n`、`threshold`、`range`、`p`、`weight`、`minProminence`、`minDistance` 等算法参数放在 `data` 外层。
 - [`label`](/docs/reference/annotation-options#label) 遵循共用标签规则：省略时使用分析标注默认说明，传完整字符串覆盖，传 `""` 隐藏。
+- 自动生成的数值可通过 D3 `format` 单独设置，例如 `{ type: 'maxY', format: '.2%' }`。它不改写自定义文字、日期字符串或名次，也不影响其他组件的[数值格式](/zh/docs/charts#number-format)。
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
 
@@ -1141,7 +1162,7 @@ style
 <h2 id="keep-node-category-colors">保留节点分类配色</h2>
 
 固定的 `style.node.fill` 优先于调色板，主题 `charts` 中的覆盖配置也是如此。如果希望关系图中的节点保持不同的分类颜色，请移除固定填充色；仍可统一设置描边、圆角和标签。
-3a:T9ff,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
+3a:Ta21,GPTVis 渲染到浏览器元素中。元素挂载后创建实例，输入变化时更新，视图卸载时销毁。请为容器设置可见的高度。
 
 <h2 id="react">React</h2>
 
@@ -1212,7 +1233,7 @@ onBeforeUnmount(() => chart?.destroy());
 
 <h2 id="wrapper-controls">包装器控件</h2>
 
-在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。`locale: 'en-US'` 使用英文标签，默认语言为 `zh-CN`。
+在构造函数中设置 `wrapper: true`，显示图表 / 代码页签以及复制、下载控件。默认语言为 `en-US`，设置 `locale: 'zh-CN'` 使用中文标签和万、亿等数值单位。
 
 <h2 id="hidden-containers">隐藏容器</h2>
 
@@ -1639,7 +1660,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 生成的各个部分消费对应图形支持的字段，例如象限的 fill 控制区域填充，stroke 控制分界线。表格、摘要强调使用对应渲染器支持的字段，不增加统计图标记或参考带。交叉标记默认保留表示方向的颜色。
 
 Highlight 默认保留图形填充。热力图默认以主题的标注文字色添加描边，不淡化未选中的格子，可用 `style.stroke` 和 `style.dimOpacity` 分别覆盖。数据标签文字描边与标注图形描边相互独立。图表共用外观使用[主题](/docs/themes)，各标注的效果可查看[交互示例](/examples/annotations)。
-40:T11a3,import { ChartPreview } from '@/app/components/ChartPreview';
+40:T11f7,import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="constructor">构造函数</h2>
 
@@ -1654,7 +1675,7 @@ new GPTVis(options: VisualizationOptions)
 - height?: number — 图表高度，单位为像素。
 - theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。
 - wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。
-- locale?: string — 包装器标签语言，默认 `zh-CN`。
+- locale?: string — 包装器语言与[数值格式](/zh/docs/charts#number-format)，默认 `en-US`；使用 `zh-CN` 显示万、亿、万亿。
 
 <h2 id="render">render()</h2>
 
@@ -1827,8 +1848,8 @@ chart.render({ type: 'table', data });
 
 继续阅读 [API 参考](/zh/docs/reference/api)、[Syntax 指南](/zh/docs/syntax)或[主题与样式](/zh/docs/themes)。
 14:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"开始使用"]}],["$","$L42",null,{"text":"$43","label":"复制 Markdown"}]]}],[["$","span","quick-start",{"id":"quick-start"}]],["$","h1",null,{"className":"site-page-title","children":"SDK 快速开始"}],["$","p",null,{"className":"docs-description text-pretty","children":"安装 GPT-Vis，在 JavaScript 或 TypeScript 中绘制图表。"}]]}],["$","article",null,{"className":"docs-prose","children":[["$","h2",null,{"id":"install","children":"安装"}],"\n","$L44","\n",["$","p",null,{"children":["也可以使用 ",["$","code",null,{"children":"pnpm add @antv/gpt-vis"}]," 或 ",["$","code",null,{"children":"yarn add @antv/gpt-vis"}],"。"]}],"\n",["$","h2",null,{"id":"render-a-chart","children":"绘制图表"}],"\n",["$","p",null,{"children":"在页面中添加可见容器，挂载后再创建实例。GPT-Vis 在浏览器中渲染。"}],"\n","$L45","\n","$L46","\n",["$","$L47",null,{"chartId":"quickstart-revenue","json":{"type":"line","title":"Monthly revenue (USD)","data":[{"time":"Jan","value":12000},{"time":"Feb","value":18000},{"time":"Mar","value":15000},{"time":"Apr","value":24000}]}}],"\n",["$","h2",null,{"id":"use-syntax-instead","children":"改用 Syntax"}],"\n",["$","p",null,{"children":["同一个 ",["$","code",null,{"children":"render()"}]," 方法也接受 Syntax 字符串，可根据模型或应用选择格式。"]}],"\n","$L48","\n",["$","h2",null,{"id":"reuse-a-theme","children":"复用主题"}],"\n",["$","p",null,{"children":["从",["$","$L49",null,{"href":"/zh/themes","children":"主题工作台"}],"下载 JSON 文件，再传给构造函数。实例会在后续 ",["$","code",null,{"children":"render()"}]," 调用中保留该主题。"]}],"\n","$L4a","\n",["$","p",null,{"children":"每个实例渲染到一个容器。同时显示多张图表时，为每个容器创建实例，并复用同一主题对象。"}],"\n",["$","h2",null,{"id":"clean-up","children":"清理"}],"\n",["$","p",null,{"children":["组件卸载或不再需要图表时，调用 ",["$","code",null,{"children":"chart.destroy()"}],"。框架生命周期示例参见 ",["$","$L49",null,{"href":"/zh/docs/integrations/frameworks","children":"React 和 Vue"}],"。"]}],"\n",["$","p",null,{"children":["继续阅读 ",["$","$L49",null,{"href":"/zh/docs/reference/api","children":"API 参考"}],"、",["$","$L49",null,{"href":"/zh/docs/syntax","children":"Syntax 指南"}],"或","$L4b","。"]}]]}],"$L4c","$L4d","$L4e"]}],"$L4f"]
-50:I[40042,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"DocsToc"]
-51:I[40126,["9185","$20","1600","$21","146","$22","2348","$6","8409","$23","3765","$24","8530","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyButton"]
+50:I[40042,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"DocsToc"]
+51:I[40126,["9185","$20","1600","$21","3645","$22","2348","$6","8409","$23","3765","$24","3754","$25","2243","$8","1639","$26","6128","$27","2625","$28","9681","$29","8946","$2a","1508","$2b","6337","$2c"],"CopyButton"]
 41:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L49",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2d",null,{"ref":"$undefined","icon":"$14:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L30",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2d",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2d",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2d",null,{"ref":"$undefined","icon":"$41:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 4b:["$","$L49",null,{"href":"/zh/docs/themes","children":"主题与样式"}]
 4c:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
