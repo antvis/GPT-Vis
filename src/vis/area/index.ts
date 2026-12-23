@@ -16,7 +16,7 @@ import {
   getChartTitle,
   getColorLegend,
   getInteraction,
-  getLineHighlightState,
+  getState,
   getTooltip,
   panelAxis,
   panelColor,
@@ -239,11 +239,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       tooltip: child.type === 'line' ? tooltip : false,
       state: hasGroupField
         ? child.type === 'area'
-          ? {
-              active: { fillOpacity: Math.min(areaOpacity + 0.1, 1) },
-              inactive: { fillOpacity: 0.07 },
-            }
-          : getLineHighlightState(lineWidth)
+          ? getState({ type: 'area', opacity: areaOpacity })
+          : getState({ type: 'line', lineWidth })
         : undefined,
     }));
 

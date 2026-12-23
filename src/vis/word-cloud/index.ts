@@ -10,6 +10,7 @@ import {
   getChartTitle,
   getInteraction,
   getPercentFormatter,
+  getState,
   getTooltip,
   resolveChartLocale,
 } from '../../util';
@@ -234,16 +235,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
         color: { range: colors },
       },
       legend: false,
-      state: {
-        active: {
-          fillOpacity: 1,
-          strokeOpacity: 1,
-        },
-        inactive: {
-          fillOpacity: 0.3,
-          strokeOpacity: 0.3,
-        },
-      },
+      state: getState({ type: 'word-cloud' }),
       tooltip: getTooltip<PreparedWordCloudDataItem>({
         tooltip: config.tooltip,
         locale: chartLocale,

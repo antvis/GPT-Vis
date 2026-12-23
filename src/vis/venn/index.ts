@@ -134,7 +134,6 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
       labels: getLabels(rendererTheme, {
         type: 'venn',
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
-        style: { fillOpacity: 0.85, fontSize: 10 },
         text: (d: VennDataItem) => d.label || '',
       }),
 

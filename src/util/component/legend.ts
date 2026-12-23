@@ -1,14 +1,53 @@
-import type { Theme } from '@antv/g2';
+import type { Chart, Theme } from '@antv/g2';
+import { resolveChartLocale } from '../locale';
 import { formatCompactNumber } from '../number-format';
+import { bindLegendProbe } from './legend-probe';
+import type { getCellHighlight } from './state';
 
-export function getColorLegend(visible: boolean): false | { color: Record<string, never> };
-export function getColorLegend(
-  visible: boolean,
-  preset: 'distribution',
-): { color: false | { position: 'top' } };
-export function getColorLegend(visible: boolean, preset?: 'distribution') {
-  if (preset === 'distribution') return { color: visible ? { position: 'top' } : false } as const;
-  return visible ? { color: {} } : false;
+type ColorLegendOptions =
+  | { type: 'distribution' | 'radar' | 'bullet-measure' }
+  | { type: 'bullet-target'; shape: 'line' | 'hyphen' }
+  | { type: 'scatter'; sized: boolean }
+  | { type: 'histogram'; locale?: string }
+  | {
+      type: 'dual-axes';
+      series: ReadonlyMap<string, { type: 'line' | 'column'; displayName: string }>;
+    };
+
+export function getColorLegend(visible: boolean, options?: ColorLegendOptions) {
+  // Composite marks disable only their own color guide, not sibling legends.
+  if (options?.type === 'distribution')
+    return { color: visible ? { position: 'top' } : false } as const;
+  if (options?.type === 'bullet-measure')
+    return { color: visible ? { title: false, itemMarker: 'square' } : false } as const;
+  if (!visible) return false;
+  switch (options?.type) {
+    case 'bullet-target':
+      return {
+        color: { title: false, itemMarker: options.shape, itemMarkerLineWidth: 2 },
+      } as const;
+    case 'radar':
+      return { color: { itemMarker: 'smooth' } };
+    case 'scatter':
+      return options.sized ? ({ color: {}, size: false } as const) : { color: {} };
+    case 'histogram':
+      return {
+        color: {
+          title: resolveChartLocale(options.locale) === 'zh-CN' ? '箱中心' : 'Bin center',
+          showTitle: true,
+        },
+      };
+    case 'dual-axes':
+      return {
+        color: {
+          labelFormatter: (value: string) => options.series.get(value)?.displayName || value,
+          itemMarker: (value: string) =>
+            options.series.get(value)?.type === 'line' ? 'smooth' : 'rect',
+        },
+      };
+    default:
+      return { color: {} };
+  }
 }
 
 /** The ribbon ticks and the interactive indicator share one number format. */
@@ -17,6 +56,11 @@ export function getContinuousLegend(theme: Theme, span: number, locale?: string)
   const formatValue = (value: number) => formatCompactNumber(value, locale);
   return {
     formatValue,
+    bindProbe: (
+      chart: Chart,
+      ownerDocument: Document,
+      paint: ReturnType<typeof getCellHighlight>['state']['active'],
+    ) => bindLegendProbe(chart, ownerDocument, span, paint, formatValue),
     legend: {
       color: {
         position: 'top',

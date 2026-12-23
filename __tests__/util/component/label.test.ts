@@ -8,13 +8,13 @@ describe('getLabels', () => {
     const scatter = { type: 'scatter', text: 'x' } as const;
     expect(getLabels({}, scatter)).toBeUndefined();
     const [label] = getLabels({}, { ...scatter, label: true })!;
-    expect(label.position).toBe('outside');
+    expect(label).toMatchObject({ position: 'top', textAlign: 'center', textBaseline: 'bottom' });
     expect(label.transform).toEqual(
       expect.arrayContaining([{ type: 'exceedAdjust' }, { type: 'overlapHide' }]),
     );
   });
   const base = { id: 'test', label: 'Test' } as const;
-  const pie = { type: 'pie', count: 2, text: 'value' } as const;
+  const pie = { type: 'pie', count: 2, total: 100 } as const;
   const column = { type: 'column', text: 'value' } as const;
 
   it('formats finite numbers without changing text labels', () => {

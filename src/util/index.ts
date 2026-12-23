@@ -11,17 +11,12 @@ export {
   type PanelContext,
   type PanelScales,
 } from './component/panel';
+export { getCellHighlight, getState } from './component/state';
 export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
-export {
-  bindTouchTooltip,
-  getCategoryBackgroundHighlightState,
-  getInteraction,
-  getLineHighlightState,
-  getPointHighlightState,
-} from './interaction';
+export { bindTouchTooltip, getInteraction } from './interaction';
 export { resolveChartLocale } from './locale';
 export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';

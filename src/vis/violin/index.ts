@@ -219,7 +219,7 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
         y: { nice: true, zero: startAtZero },
       },
       children,
-      legend: getColorLegend(hasGroupField, 'distribution'),
+      legend: getColorLegend(hasGroupField, { type: 'distribution' }),
       interaction: getInteraction({ type: 'violin' }),
 
       theme: rendererTheme,

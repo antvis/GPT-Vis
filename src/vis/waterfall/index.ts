@@ -239,10 +239,6 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             locale,
             label,
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
-            style: {
-              fontSize: 10,
-              fontWeight: 600,
-            },
             text: '__value__',
           }),
           tooltip: getTooltip({

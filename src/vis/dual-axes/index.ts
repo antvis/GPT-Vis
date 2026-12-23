@@ -14,7 +14,7 @@ import {
   getChartTitle,
   getColorLegend,
   getInteraction,
-  getLineHighlightState,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -233,14 +233,13 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           tooltip,
           axis,
           style: { stroke: color, ...lineMark },
-          state: getLineHighlightState(lineWidth),
+          state: getState({ type: 'line', lineWidth }),
           animate: getChartAnimation(hasRendered, 'pathIn'),
         };
       }
     });
 
     const xAxis = cartesianAxis.x;
-    const legend = getColorLegend(series.length > 0);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -258,17 +257,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           range: seriesMeta.map(({ color }) => color),
         },
       },
-      legend:
-        legend === false
-          ? false
-          : {
-              color: {
-                ...legend.color,
-                labelFormatter: (value: string) => seriesByField.get(value)?.displayName || value,
-                itemMarker: (value: string) =>
-                  seriesByField.get(value)?.type === 'line' ? 'smooth' : 'rect',
-              },
-            },
+      legend: getColorLegend(series.length > 0, { type: 'dual-axes', series: seriesByField }),
       interaction: getInteraction({ type: 'dual-axes' }),
 
       theme: rendererTheme,

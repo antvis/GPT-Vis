@@ -13,11 +13,11 @@ import type {
 import {
   CHART_STYLE_DEFAULTS,
   getAxis,
-  getCategoryBackgroundHighlightState,
   getChartTitle,
   getColorLegend,
   getInteraction,
   getLabels,
+  getState,
   getTooltip,
   panelAxis,
   panelColor,
@@ -219,7 +219,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
         grouped: hasGroupField,
         axisYTitle,
       }),
-      state: getCategoryBackgroundHighlightState(baseTheme),
+      state: getState({ type: 'column', theme: baseTheme }),
       style: intervalMark,
     };
     const { referenceMarks } = cartesianAxis;

@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { CHART_STYLE_DEFAULTS, getChartVisualTokens } from './tokens';
+import { CHART_STYLE_DEFAULTS } from './tokens';
 
 type InteractionOptions =
   | { type: 'line' | 'dual-axes' | 'bar' | 'column' | 'funnel' | 'scatter' }
@@ -7,11 +7,6 @@ type InteractionOptions =
   | { type: 'pie' | 'word-cloud'; theme: string }
   | { type: 'heatmap'; legendFilter: boolean }
   | { type: 'bullet' | 'violin' | 'histogram' | 'sankey' };
-
-export type PointHighlightStateOptions = {
-  activeLineWidth?: number;
-  inactiveOpacity?: number;
-};
 
 /** Configure how G2 responds to input; getTooltip owns the content of each mark. */
 export function getInteraction(options: InteractionOptions) {
@@ -72,45 +67,6 @@ export function getInteraction(options: InteractionOptions) {
       return { elementHighlight: true };
   }
 }
-
-export const getCategoryBackgroundHighlightState = (theme: string): Record<string, any> => {
-  const tokens = getChartVisualTokens(theme);
-  return {
-    active: {
-      backgroundFill: tokens.grid,
-      backgroundFillOpacity: theme === 'dark' ? 0.56 : 0.58,
-      backgroundLineWidth: 0,
-      backgroundPadding: 0.08,
-      backgroundRadius: 4,
-    },
-  };
-};
-
-export const getPointHighlightState = ({
-  activeLineWidth = CHART_STYLE_DEFAULTS.pointActiveLineWidth,
-  inactiveOpacity,
-}: PointHighlightStateOptions = {}): Record<string, any> => ({
-  active: {
-    lineWidth: activeLineWidth,
-    stroke: (_datum: unknown, _index: number, _data: unknown[], element: any) =>
-      element?.style?.fill || element?.style?.stroke,
-    fillOpacity: 1,
-    zIndex: 10,
-  },
-  ...(inactiveOpacity === undefined
-    ? {}
-    : {
-        inactive: {
-          fillOpacity: inactiveOpacity,
-          strokeOpacity: inactiveOpacity,
-        },
-      }),
-});
-
-export const getLineHighlightState = (lineWidth: number): Record<string, any> => ({
-  active: { lineWidth: lineWidth + 1, strokeOpacity: 1 },
-  inactive: { strokeOpacity: CHART_STYLE_DEFAULTS.inactiveOpacity },
-});
 
 /** Preserve GPT-Vis hover feedback independently of the visual theme. */
 const getElementHoverScaleInteraction = (theme: string, shadow: boolean) => ({

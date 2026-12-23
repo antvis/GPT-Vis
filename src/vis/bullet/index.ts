@@ -20,8 +20,10 @@ import {
   bindTouchTooltip,
   getAxis,
   getChartTitle,
+  getColorLegend,
   getInteraction,
   getLabels,
+  getState,
   getTooltip,
   resolveChartLocale,
   resolveContainer,
@@ -164,7 +166,7 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: { color: hasMeasureLegend ? { title: false, itemMarker: 'square' } : false },
+      legend: getColorLegend(hasMeasureLegend, { type: 'bullet-measure' }),
       labels: getLabels(rendererTheme, {
         type: transposed ? 'bar' : 'column',
         label: config.label,
@@ -193,7 +195,7 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: { color: { title: false, itemMarker: shape, itemMarkerLineWidth: 2 } },
+      legend: getColorLegend(true, { type: 'bullet-target', shape }),
       style: {
         shape,
         lineWidth: 2,
@@ -211,7 +213,7 @@ export const Bullet = ({
       animate: false,
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
-      state: { active: { fill: ink, fillOpacity: 0.045 } },
+      state: getState({ type: 'bullet', ink }),
       tooltip: getTooltip<PreparedRow>({
         tooltip: config.tooltip,
         locale,

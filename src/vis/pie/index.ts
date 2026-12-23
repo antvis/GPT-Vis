@@ -16,6 +16,7 @@ import {
   getColorLegend,
   getInteraction,
   getLabels,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -147,16 +148,8 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
         type: 'pie',
         label,
         count: data.length,
-        buildText:
-          (formatShare) =>
-          ({ category, value }: PieDataItem) => {
-            const share = formatShare(sumValue ? value / sumValue : 0);
-            // On narrow panels the legend already identifies each slice.
-            return inPanel && typeof container !== 'string' && container.clientWidth < 380
-              ? share
-              : `${category}: ${share}`;
-          },
-        style: { annotationNativePercentage: true },
+        total: sumValue,
+        panel: inPanel && typeof container !== 'string' ? container : undefined,
       }),
       tooltip: getTooltip({
         tooltip: config.tooltip,
@@ -164,11 +157,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
         items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
       }),
       interaction: getInteraction({ type: 'pie', theme: rendererTheme.type }),
-      state: {
-        active: { fillOpacity: 1 },
-        inactive: { fillOpacity: 0.3 },
-        selected: { fillOpacity: 1 },
-      },
+      state: getState({ type: 'pie' }),
       style: intervalMark,
 
       theme: rendererTheme,

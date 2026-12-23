@@ -12,7 +12,7 @@ import {
   getChartTitle,
   getColorLegend,
   getInteraction,
-  getLineHighlightState,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -144,7 +144,6 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     // Transform data to parallel format
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
-    const legend = getColorLegend(parallelData.length > 1);
 
     // Create chart
     chart = new Chart({
@@ -199,8 +198,8 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
         title: 'group',
         items: position.map((field) => ({ field })),
       }),
-      state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
-      legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
+      state: hasMultipleSeries ? getState({ type: 'line', lineWidth }) : undefined,
+      legend: getColorLegend(hasMultipleSeries, { type: 'radar' }),
       interaction: getInteraction({ type: 'radar', grouped: hasMultipleSeries }),
 
       theme: rendererTheme,

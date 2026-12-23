@@ -1,7 +1,7 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getChartTitle, getInteraction } from '../../util';
+import { getChartTitle, getInteraction, getState } from '../../util';
 
 /**
  * SankeyDataItem is the type for each data item in the sankey chart.
@@ -126,15 +126,7 @@ export const Sankey = (options: VisualizationOptions): SankeyInstance => {
         linkFillOpacity: 0.5,
         ...sankeyStyle,
       },
-      state: {
-        active: {
-          fillOpacity: 1,
-        },
-        inactive: {
-          nodeFillOpacity: sankeyStyle.nodeFillOpacity ?? 0.5,
-          linkFillOpacity: sankeyStyle.linkFillOpacity ?? 0.5,
-        },
-      },
+      state: getState({ type: 'sankey', style: sankeyStyle }),
       interaction: getInteraction({ type: 'sankey' }),
       theme: rendererTheme,
       legend: false,

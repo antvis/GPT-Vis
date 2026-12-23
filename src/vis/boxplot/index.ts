@@ -178,7 +178,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       // Grouped boxplots keep outliers disabled because G2's point child does
       // not inherit the composite color scale used by legend filtering.
       style: { stroke: 'black', ...markStyle },
-      legend: getColorLegend(hasGroupField, 'distribution'),
+      legend: getColorLegend(hasGroupField, { type: 'distribution' }),
 
       theme: rendererTheme,
     };

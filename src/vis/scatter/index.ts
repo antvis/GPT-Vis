@@ -19,7 +19,7 @@ import {
   getColorLegend,
   getInteraction,
   getLabels,
-  getPointHighlightState,
+  getState,
   getTooltip,
   panelColor,
   renderChart,
@@ -218,7 +218,6 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
-    const legend = getColorLegend(hasGroupField && !panel?.groups);
 
     const chartOptions: any = {
       animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
@@ -227,7 +226,10 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       title: getChartTitle(title, subtitle),
       ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
-      legend: legend && scale.size ? { ...legend, size: false } : legend,
+      legend: getColorLegend(hasGroupField && !panel?.groups, {
+        type: 'scatter',
+        sized: !!scale.size,
+      }),
       scale,
       axis: getAxis(
         {
@@ -255,12 +257,6 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
           if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
           return format(typeof row.y === 'string' ? row.x : row.y);
         },
-        style: {
-          position: 'top',
-          textAlign: 'center',
-          textBaseline: 'bottom',
-          style: { transform: 'translate(0px, -3px)' },
-        },
       }),
       style: {
         ...pointMark,
@@ -268,9 +264,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         // G2 falls back to its default radius when the encoded radius is zero.
         ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
-      // A same-color stroke enlarges the rendered path without changing its transform or
-      // hit area, so repeated pointer events cannot accumulate scale.
-      state: getPointHighlightState(),
+      state: getState({ type: 'scatter' }),
       tooltip: getTooltip<ScatterDatum>({
         tooltip: config.tooltip,
         locale,
