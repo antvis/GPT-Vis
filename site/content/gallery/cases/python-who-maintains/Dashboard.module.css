@@ -1,0 +1,359 @@
+.sheet {
+  --ledger-serif:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'Noto Serif SC',
+    serif;
+}
+
+.sheet :where(h2, h3) {
+  font-family: var(--ledger-serif);
+}
+
+.sheet .hero h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sheet .heroStat strong {
+  letter-spacing: -0.03em;
+}
+
+.hint {
+  margin-top: 12px;
+  color: var(--demo-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.chartRow {
+  margin-top: 16px;
+}
+
+.chartNote {
+  margin: 0 0 8px;
+  color: var(--demo-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 03 项目档案 */
+.detail {
+  margin-top: 16px;
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+  padding: clamp(12px, 2cqi, 22px);
+}
+
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 18px;
+  border-bottom: 1px solid var(--demo-rule);
+  padding-bottom: 12px;
+}
+
+.detailHead h3 {
+  color: var(--demo-ink);
+  font-size: clamp(19px, 2.4cqi, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.detailHead .step {
+  display: inline-block;
+  margin-inline-end: 8px;
+  padding: 2px 5px;
+  background: var(--demo-tint);
+  font: 700 12px/1.2 var(--demo-mono);
+  vertical-align: 0.15em;
+}
+
+.picker {
+  display: grid;
+  gap: 4px;
+  color: var(--demo-muted);
+  font-size: 12px;
+}
+
+.picker select {
+  min-height: 36px;
+  min-width: 190px;
+  border: 1px solid var(--demo-ink);
+  border-radius: 0;
+  padding: 4px 8px;
+  background: var(--demo-surface);
+  color: var(--demo-ink);
+  font: inherit;
+  font-size: 13px;
+  font-family: var(--demo-mono);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(12px, 2.4cqi, 28px);
+  align-items: center;
+  padding-top: 12px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  border: 1px solid var(--demo-rule);
+  padding: 2px 8px;
+  background: var(--demo-paper);
+  color: var(--demo-muted);
+  font: 12px/1.5 var(--demo-mono);
+}
+
+.badge strong {
+  color: var(--demo-ink);
+  font-weight: 700;
+}
+
+.finding {
+  margin: 0;
+  color: #3a342a;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.finding strong {
+  color: var(--demo-ink);
+}
+
+.finding + .finding {
+  margin-top: 8px;
+}
+
+.accountList {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--demo-muted);
+}
+
+.accountList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dotted var(--demo-rule);
+  padding-bottom: 3px;
+}
+
+.accountList b {
+  color: var(--demo-ink);
+  font-family: var(--demo-mono);
+  font-weight: 600;
+}
+
+/* 表格 */
+.tableBox {
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+}
+
+.tableTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  border-bottom: 1px solid var(--demo-ink);
+  padding: 12px 14px;
+}
+
+.tableTitle p {
+  color: var(--demo-muted);
+  font-size: 12px;
+}
+
+.tableScroll {
+  padding-inline: 12px;
+}
+
+.repoBtn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--demo-ink);
+  font: 600 13px/1.5 var(--demo-mono);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--demo-rule);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.repoBtn:hover {
+  text-decoration-color: var(--demo-accent);
+  color: var(--demo-accent);
+}
+
+.repoBtn[aria-pressed='true'] {
+  color: var(--demo-rust);
+  text-decoration-color: var(--demo-rust);
+}
+
+.tableRow td {
+  transition: background-color 120ms ease;
+}
+
+.tableRow:hover td {
+  background: #f6efdc;
+}
+
+.tableRow[data-selected='true'] td {
+  background: #f9ead0;
+}
+
+.num {
+  font-family: var(--demo-mono);
+}
+
+.tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.tier::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--demo-accent);
+  content: '';
+}
+
+.tier[data-tier='high']::before {
+  background: var(--demo-rust);
+}
+
+.tier[data-tier='mid']::before {
+  background: var(--demo-gold);
+}
+
+/* 发现与口径 */
+.notes {
+  margin-top: clamp(28px, 5cqi, 58px);
+}
+
+.notes > h3,
+.method h3 {
+  color: var(--demo-ink);
+  font-size: clamp(21px, 3cqi, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.notesLead {
+  max-width: 42em;
+  margin-top: 6px;
+  color: var(--demo-muted);
+  font-size: 13.5px;
+}
+
+.noteGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.noteCard {
+  border: 1px solid var(--demo-rule);
+  border-top: 3px solid var(--demo-ink);
+  background: var(--demo-surface);
+  padding: 16px;
+}
+
+.noteCard:nth-child(2) {
+  border-top-color: var(--demo-rust);
+}
+
+.noteCard:nth-child(3) {
+  border-top-color: var(--demo-gold);
+}
+
+.noteCard h4 {
+  margin: 0 0 8px;
+  color: var(--demo-ink);
+  font-family: var(--ledger-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.noteCard p {
+  margin: 0;
+  color: #443d31;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.noteCard p + p {
+  margin-top: 6px;
+}
+
+.noteCard strong {
+  color: var(--demo-rust);
+  font-family: var(--demo-mono);
+  font-weight: 700;
+}
+
+.method {
+  margin-top: clamp(26px, 4cqi, 44px);
+  border: 1px solid var(--demo-ink);
+  background: var(--demo-surface);
+  padding: clamp(14px, 2.4cqi, 26px);
+}
+
+.method ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding-left: 1.2em;
+  color: #443d31;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.method li::marker {
+  color: var(--demo-accent);
+}
+
+.method code {
+  background: var(--demo-paper);
+  padding: 1px 5px;
+  font-family: var(--demo-mono);
+  font-size: 12px;
+}
+
+.methodMeta {
+  margin-top: 12px;
+  border-top: 1px dashed var(--demo-rule);
+  padding-top: 10px;
+  color: var(--demo-muted);
+  font-size: 12px;
+}
+
+@container (max-width: 760px) {
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .noteGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
