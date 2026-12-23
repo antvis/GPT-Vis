@@ -2,14 +2,8 @@ import type { Chart } from '@antv/g2';
 import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type {
-  CompactConfig,
-  ThemeStyle,
-  TooltipConfig,
-  VisualizationOptions,
-  VisualizationTheme,
-} from '../../types';
-import type { TrendDataItem, TrendTooltipControls } from '../../types/trend';
+import type { VisualizationOptions } from '../../types';
+import type { TrendConfig, TrendDataItem, TrendTooltipControls } from '../../types/trend';
 import {
   CHART_STYLE_DEFAULTS,
   createChart,
@@ -29,22 +23,9 @@ export type AreaDataItem = TrendDataItem;
 /**
  * AreaConfig defines the configuration for rendering the area chart.
  */
-export interface AreaConfig {
+export interface AreaConfig extends TrendConfig {
   type?: 'area';
-  data: AreaDataItem[];
-  /** Render an inline trend for a metric or table cell. */
-  compact?: CompactConfig;
-  /** Show the native tooltip, crosshair and marker. Defaults to true. */
-  tooltip?: boolean | TooltipConfig;
-  axisXFormat?: string;
-  axisYFormat?: string;
   stack?: boolean;
-  title?: string;
-  subtitle?: string;
-  axisXTitle?: string;
-  axisYTitle?: string;
-  theme?: VisualizationTheme;
-  style?: ThemeStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
 }
 
@@ -100,7 +81,6 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
    */
   const render = (config: AreaConfig): void => {
     const { data = [], theme = chartTheme, stack = false, style: localStyle = {} } = config;
-    const compact = !!config.compact;
 
     // Clean up previous chart if exists
     if (chart) {
@@ -111,10 +91,11 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const stacked = hasGroupField && stack;
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { view, bind, baseline, tooltip, points } = getTrendView(
-      'area',
+    const { compact, view, bind, baseline, tooltip, points } = getTrendView(
+      { type: 'area', stacked },
       config,
       options,
       rendererTheme,
@@ -147,7 +128,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     chart = createChart({ container, width, height });
 
     const encode = { x: 'time', y: 'value', ...(hasGroupField ? { color: 'group' } : {}) };
-    const transform = hasGroupField && stack ? [{ type: 'stackY' }] : [];
+    const transform = stacked ? [{ type: 'stackY' }] : [];
+    const skipAnimation = hasRendered || compact;
     const highlight = hasGroupField && !compact;
     const children: any[] = [
       {
@@ -155,7 +137,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         // Zero can be far outside a compact chart's visible domain.
         ...(baseline !== undefined ? { encode: { y1: () => baseline } } : {}),
         style: hasGroupField ? areaMark : { ...areaMark, fill: fillColor },
-        animate: getChartAnimation(hasRendered || compact, 'fadeIn'),
+        animate: getChartAnimation(skipAnimation, 'fadeIn'),
         tooltip: false,
         state: highlight ? getState({ type: 'area', opacity: areaOpacity }) : undefined,
       },
@@ -164,7 +146,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: hasGroupField
           ? lineMark
           : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
-        animate: getChartAnimation(hasRendered || compact, 'pathIn'),
+        animate: getChartAnimation(skipAnimation, 'pathIn'),
         tooltip,
         state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
       },
@@ -179,7 +161,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
           y: 'value',
           size: pointSize,
         },
-        animate: getChartAnimation(hasRendered || compact, 'fadeIn'),
+        animate: getChartAnimation(skipAnimation, 'fadeIn'),
         tooltip: false,
         style: {
           ...pointMark,

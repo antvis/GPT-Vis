@@ -373,7 +373,8 @@ export function bindAnnotations<T extends object>(
     };
   }
 
-  const layers = chartType === 'line' || chartType === 'area' ? lineLayers : markLayers;
+  const layers =
+    chartType === 'line' || (chartType === 'area' && binding.compact) ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */

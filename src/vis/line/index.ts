@@ -2,14 +2,8 @@ import type { Chart } from '@antv/g2';
 import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type {
-  CompactConfig,
-  ThemeStyle,
-  TooltipConfig,
-  VisualizationOptions,
-  VisualizationTheme,
-} from '../../types';
-import type { TrendDataItem, TrendTooltipControls } from '../../types/trend';
+import type { VisualizationOptions } from '../../types';
+import type { TrendConfig, TrendDataItem, TrendTooltipControls } from '../../types/trend';
 import {
   CHART_STYLE_DEFAULTS,
   createChart,
@@ -28,21 +22,8 @@ export type LineDataItem = TrendDataItem;
 /**
  * LineConfig defines the configuration for rendering the line chart.
  */
-export interface LineConfig {
+export interface LineConfig extends TrendConfig {
   type?: 'line';
-  data: LineDataItem[];
-  /** Render an inline trend for a metric or table cell. */
-  compact?: CompactConfig;
-  /** Show the native tooltip, crosshair and marker. Defaults to true. */
-  tooltip?: boolean | TooltipConfig;
-  axisXFormat?: string;
-  axisYFormat?: string;
-  title?: string;
-  subtitle?: string;
-  axisXTitle?: string;
-  axisYTitle?: string;
-  theme?: VisualizationTheme;
-  style?: ThemeStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
 }
 
@@ -94,7 +75,6 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
    */
   const render = (config: LineConfig): void => {
     const { data = [], theme = chartTheme, style: localStyle = {} } = config;
-    const compact = !!config.compact;
 
     // Clean up previous chart if exists
     if (chart) {
@@ -107,8 +87,8 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { view, bind, tooltip, points } = getTrendView(
-      'line',
+    const { compact, view, bind, tooltip, points } = getTrendView(
+      { type: 'line' },
       config,
       options,
       rendererTheme,
@@ -122,8 +102,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     };
     const colors = rendererTheme.category10 as string[];
 
-    const lineAnimation = getChartAnimation(hasRendered || compact, 'pathIn');
-    const pointAnimation = getChartAnimation(hasRendered || compact, 'fadeIn');
+    const skipAnimation = hasRendered || compact;
 
     // Create chart
     chart = createChart({ container, width, height });
@@ -139,7 +118,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           ...lineMark,
           ...(!hasGroupField ? { stroke: colors[0] } : {}),
         },
-        animate: lineAnimation,
+        animate: getChartAnimation(skipAnimation, 'pathIn'),
       },
     ];
 
@@ -153,7 +132,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           size: pointSize,
           ...(hasGroupField ? { color: 'group' } : {}),
         },
-        animate: pointAnimation,
+        animate: getChartAnimation(skipAnimation, 'fadeIn'),
         tooltip: false,
         style: { ...pointMark, ...points },
       });
