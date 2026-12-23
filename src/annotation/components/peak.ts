@@ -1,9 +1,9 @@
 import type { AnnotationComponent } from '../registry';
-import { selectLocalExtrema, selectRows } from '../utils';
+import { formatNumber, selectLocalExtrema, selectRows } from '../utils';
 import { highlight } from './highlight';
 
 export const peak: AnnotationComponent<'peak', 'g2'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { mapping, locale }) =>
     annotations.flatMap((annotation) => {
       const selected = new Set(selectRows(mapping.data, annotation.data));
       return selectLocalExtrema(mapping.data, mapping.y, true, mapping.series, annotation)
@@ -12,7 +12,9 @@ export const peak: AnnotationComponent<'peak', 'g2'> = {
           highlight.create({
             scope: 'observation',
             data: [row],
-            label: annotation.label ?? `Peak: ${row[mapping.y]}`,
+            label:
+              annotation.label ??
+              `Peak: ${formatNumber(row[mapping.y], annotation.format, locale)}`,
             style: annotation.style,
           }),
         );

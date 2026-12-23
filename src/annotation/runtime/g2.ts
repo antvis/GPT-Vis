@@ -9,14 +9,14 @@ import type {
 } from '@antv/g2';
 import { getAnnotationStyle } from '../../theme/annotation';
 import type { getThemeObject } from '../../theme/g2';
-import type { ChartType } from '../../types';
+import type { ChartType, TooltipConfig } from '../../types';
 import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
 import { drawLabelColors } from '../label';
 import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
-import { extendSourceScales } from '../scale';
+import { applySourceDomains, extendSourceScales, type AxisExtent, type Domains } from '../scale';
 import { createPointPulse, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
@@ -47,9 +47,17 @@ export type LabelElement = Shape & {
   __data__: { dependentElement?: MarkElement };
 };
 
+type MeasureLayout = () => { insetTop: number; marginRight?: number };
+type TooltipItem<T> = (row: T) => { name: string; value: string };
+
 export interface G2AnnotationContext<T extends object> {
+  reserveLayout(measure: MeasureLayout): void;
+  appendTooltipItems(items: TooltipItem<T>[]): void;
+  chart: Chart;
+  viewOptions: MarkOptions;
   chartType: ChartType;
   locale?: string;
+  tooltip?: TooltipConfig;
   defaults: ReturnType<typeof getAnnotationStyle>;
   sourceMarks: MarkOptions[];
   /** Original fields and data remain internal to the chart runtime. */
@@ -81,7 +89,6 @@ export interface G2AnnotationContext<T extends object> {
   bandWidth(axis: 'x' | 'y', value: unknown): number;
   onlyAxisFields(data: object): boolean;
   createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions;
-  formatValueAxis(labelFormatter: (value: number) => string): void;
   getTextStyle(
     annotation: MarkAnnotation<T>,
   ): Record<string, unknown> & { wordWrapWidth(): number };
@@ -210,12 +217,23 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
+  /** Composite charts can route annotation details to a dedicated hover mark. */
+  tooltipMarkKey?: string;
   chartType: ChartType;
   chart: Chart;
   locale?: string;
+  tooltip?: TooltipConfig;
   annotations?: RendererAnnotation<T, 'g2'>[];
   mapping: G2AnnotationContext<T>['mapping'];
   themeObject: ReturnType<typeof getThemeObject>;
+  layout?: AnnotationLayout;
+}
+
+export interface AnnotationLayout {
+  extents?: AxisExtent[];
+  paddingRight?: number;
+  insetTop?: number;
+  apply?: (domains: Domains) => void;
 }
 
 /** Bind native marks, source coordinates and shared label layout to a G2 chart. */
@@ -223,7 +241,7 @@ export function bindAnnotations<T extends object>(
   binding: AnnotationBindingOptions<T>,
 ): (() => void) | undefined {
   if (binding.renderer !== 'g2') return;
-  const { chart, chartType, locale, annotations, mapping, themeObject } = binding;
+  const { chart, chartType, locale, annotations, mapping, themeObject, layout } = binding;
   if (!annotations?.length) return () => {};
   const options = chart.options() as MarkOptions;
   const { baseMarks, viewOptions } = splitSourceOptions(options);
@@ -293,8 +311,8 @@ export function bindAnnotations<T extends object>(
         : Object.entries(row).every(([key, value]) => datum[key as keyof T] === value);
     if (!visibleData.some(same)) return undefined;
     if (!mapping.interval && source.type !== 'interval') {
-      if (useSourceGeometry && source.type === 'point') {
-        const points = sourceGeometry.find(({ data }) => same(data))?.points;
+      if (source.type === 'point' && (useSourceGeometry || source.encode?.dy)) {
+        const points = sourceGeometry.find(({ data }) => data && same(data))?.points;
         if (points?.length) {
           const position = coordinate.invert(pointCenter(points)) as Point;
           return position.every(Number.isFinite) ? position : undefined;
@@ -458,9 +476,16 @@ export function bindAnnotations<T extends object>(
   }
 
   const getScene = () => chart.getContext().canvas!.document;
+  const layouts: MeasureLayout[] = [];
+  const tooltipItems: TooltipItem<T>[] = [];
   const context: G2AnnotationContext<T> = {
+    reserveLayout: (measure) => layouts.push(measure),
+    appendTooltipItems: (items) => tooltipItems.push(...items),
+    chart,
+    viewOptions,
     chartType,
     locale,
+    tooltip: binding.tooltip,
     defaults,
     sourceMarks: baseMarks,
     mapping,
@@ -490,11 +515,6 @@ export function bindAnnotations<T extends object>(
     },
     bandWidth: (axis, value) => scaleFor(axis).getBandWidth?.(value) ?? 0,
     createMark,
-    formatValueAxis: (labelFormatter) => {
-      const axis = viewOptions.axis;
-      if (axis === false || axis?.y === false) return;
-      viewOptions.axis = { ...axis, y: { ...axis?.y, labelFormatter } };
-    },
     getTextStyle,
     getSourceData: (element) =>
       element.__data__.seriesIndex
@@ -522,7 +542,16 @@ export function bindAnnotations<T extends object>(
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
-  extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
+  // Apply extensions after annotations such as Pareto have formatted the base series.
+  if (tooltipItems.length) {
+    const mark = binding.tooltipMarkKey
+      ? baseMarks.find(({ key }) => key === binding.tooltipMarkKey)
+      : source;
+    if (mark)
+      mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
+  }
+  if (layout) layout.extents = result.scaleExtents;
+  else extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
 
@@ -583,11 +612,10 @@ export function bindAnnotations<T extends object>(
   };
 
   // Keep aggregate brackets and cards in the plot without compressing the source labels.
-  if (
-    marks.some((mark) =>
-      mark.labels?.some((label: Record<string, unknown>) => label.annotationBracket),
-    )
-  ) {
+  const bracket = marks.some((mark) =>
+    mark.labels?.some((label: Record<string, unknown>) => label.annotationBracket),
+  );
+  if (bracket) {
     if (chartType === 'pie') {
       viewOptions.coordinate = {
         ...viewOptions.coordinate,
@@ -598,9 +626,30 @@ export function bindAnnotations<T extends object>(
       // Include the reserved gutter in label layout, outside the data coordinate.
       labelGutter = 120;
       viewOptions.paddingRight = Math.max(Number(viewOptions.paddingRight ?? 0), labelGutter);
+      if (layout) layout.paddingRight = viewOptions.paddingRight;
     } else {
       viewOptions.insetTop = Math.max(Number(viewOptions.insetTop ?? 0), 54);
+      if (layout) layout.insetTop = viewOptions.insetTop;
     }
+  }
+  // Always start from the static reservations, not the previous viewport's measurements.
+  const { insetTop = 0, marginRight = 0 } = viewOptions;
+  const measureView = () => {
+    const space: ReturnType<MeasureLayout> = { insetTop: Number(insetTop) };
+    for (const measure of layouts) {
+      const request = measure();
+      space.insetTop = Math.max(space.insetTop, request.insetTop);
+      if (request.marginRight !== undefined)
+        space.marginRight = Math.max(space.marginRight ?? Number(marginRight), request.marginRight);
+    }
+    return space;
+  };
+  const resize = () => {
+    for (const [key, value] of Object.entries(measureView())) chart.attr(key, value);
+  };
+  if (layouts.length) {
+    Object.assign(viewOptions, measureView());
+    chart.on('beforechangesize', resize);
   }
   // G2's legend filter expects named transforms, so store chart-local state in its options.
   library['transform.annotationSource'] = annotationSource;
@@ -612,19 +661,25 @@ export function bindAnnotations<T extends object>(
     plotHeight = layout.innerHeight ?? 0;
     return [];
   };
-  replaceOptions(chart, {
-    ...viewOptions,
-    type: 'view',
-    // Derived native series can opt into a legend even when their base chart has none.
-    ...(viewOptions.legend === false && marks.some(({ legend }) => legend) && { legend: {} }),
-    children: [...baseMarks, ...marks],
-    labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
-  } as G2Spec);
+  const apply = (domains: Domains) => {
+    applySourceDomains(baseMarks, domains);
+    replaceOptions(chart, {
+      ...viewOptions,
+      type: 'view',
+      // Derived native series can opt into a legend even when their base chart has none.
+      ...(viewOptions.legend === false && marks.some(({ legend }) => legend) && { legend: {} }),
+      children: [...baseMarks, ...marks],
+      labelTransform: [...(options.labelTransform ?? []), { type: updateAnnotations }],
+    } as G2Spec);
+  };
+  if (layout) layout.apply = apply;
+  else apply({});
 
   const cleanup = () => {
     if (disposed) return;
     disposed = true;
     chart.off('beforedestroy', cleanup);
+    if (layouts.length) chart.off('beforechangesize', resize);
     result.cleanup?.();
     pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);

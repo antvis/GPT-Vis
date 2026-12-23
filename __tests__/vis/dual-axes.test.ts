@@ -96,6 +96,26 @@ describe('render - dual-axes theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('keeps each dual-axis format attached to its series after mark sorting', () => {
+    DualAxes(options).render({
+      categories: ['A'],
+      series: [
+        { type: 'line', data: [0.125], axisYFormat: '.1%' },
+        { type: 'column', data: [1234], axisYFormat: ',d' },
+      ],
+      tooltip: { format: '.3f' },
+    });
+    const {
+      children: [column, line],
+      data,
+    } = chartOptions.at(-1);
+    expect(column.axis.y.labelFormatter(1234)).toBe('1,234');
+    expect(line.axis.y.labelFormatter(0.125)).toBe('12.5%');
+    expect(column.tooltip.items[0](data[0]).value).toBe('1234.000');
+    expect(line.tooltip.items[0](data[0]).value).toBe('0.125');
+  });
+
   it('maps dual-axis component styles and both mark families', () => {
     DualAxes(options).render({
       categories: ['Jan', 'Feb'],

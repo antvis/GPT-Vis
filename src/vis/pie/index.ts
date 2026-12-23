@@ -5,6 +5,7 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
@@ -15,6 +16,7 @@ import {
   getColorLegend,
   getElementHoverScaleInteraction,
   getLabels,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -33,6 +35,7 @@ export interface PieConfig {
   data: PieDataItem[];
   innerRadius?: number;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -72,7 +75,9 @@ export interface PieInstance {
  * pie.destroy();
  * ```
  */
-export const Pie = (options: VisualizationOptions): PieInstance => {
+export const Pie = (options: VisualizationOptions): PieInstance => createPie(options);
+
+export function createPie(options: VisualizationOptions, inPanel = false) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -144,18 +149,20 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
         count: data.length,
         buildText:
           (formatShare) =>
-          ({ category, value }: PieDataItem) =>
-            `${category}: ${formatShare(sumValue ? value / sumValue : 0)}`,
+          ({ category, value }: PieDataItem) => {
+            const share = formatShare(sumValue ? value / sumValue : 0);
+            // On narrow panels the legend already identifies each slice.
+            return inPanel && typeof container !== 'string' && container.clientWidth < 380
+              ? share
+              : `${category}: ${share}`;
+          },
         style: { annotationNativePercentage: true },
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: d.category,
-            value: d.value,
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
+        items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
+      }),
       interaction: {
         tooltip: true,
         elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
@@ -179,6 +186,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'pie',
+      locale: options.locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'value', data },
@@ -204,5 +212,6 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

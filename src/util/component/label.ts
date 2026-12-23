@@ -1,8 +1,8 @@
 import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
-import { format, formatSpecifier } from '@antv/vendor/d3-format';
 import type { DataLabelConfig } from '../../types';
-import { formatCompactNumber } from '../number-format';
+import { resolveChartLocale } from '../locale';
+import { formatCompactNumber, resolveNumberFormatter } from '../number-format';
 
 const LIGHT_LABEL = '#FFFFFF';
 const DARK_LABEL = '#333333';
@@ -17,13 +17,14 @@ type Point = [number, number];
 type Box = { left: number; top: number; right: number; bottom: number };
 type InkBounds = (label: Label) => Box | undefined;
 type LabelStyle = Record<string, unknown>;
-type NumberFormatter = (value: unknown) => string;
 type IntervalLayout = {
   type: 'bar' | 'column' | 'waterfall';
   grouped?: boolean;
 };
 type LabelLayout =
-  IntervalLayout | { type: 'pie'; count: number } | { type: 'funnel' | 'heatmap' | 'venn' };
+  | IntervalLayout
+  | { type: 'pie'; count: number }
+  | { type: 'funnel' | 'heatmap' | 'venn' | 'scatter' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
@@ -34,6 +35,7 @@ type LabelRules = {
 };
 type MarkLabelOptions = LabelLayout & {
   label?: DataLabelConfig;
+  locale?: string;
   hasExplicitLabelFill?: boolean;
   style?: LabelStyle;
 } & ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
@@ -44,25 +46,47 @@ type LiquidLabelOptions = {
 };
 type MarkLabels = Record<string, unknown>[] | undefined;
 type LiquidLabel = { contentText: string };
+type HistogramLabelOptions = {
+  type: 'histogram';
+  zeroCount: number;
+  locale?: string;
+  style: LabelStyle;
+};
 
 export function getLabels(theme: Theme, options: LiquidLabelOptions): LiquidLabel;
-export function getLabels(theme: Theme, options: MarkLabelOptions): MarkLabels;
 export function getLabels(
   theme: Theme,
-  options: MarkLabelOptions | LiquidLabelOptions,
+  options: MarkLabelOptions | HistogramLabelOptions,
+): MarkLabels;
+export function getLabels(
+  theme: Theme,
+  options: MarkLabelOptions | LiquidLabelOptions | HistogramLabelOptions,
 ): MarkLabels | LiquidLabel {
   if (options.type === 'liquid') return getLiquidLabel(options);
+  if (options.type === 'histogram') {
+    const prefix = resolveChartLocale(options.locale) === 'zh-CN' ? '零值：' : 'Zeros: ';
+    return [
+      {
+        text: () => prefix + formatCompactNumber(options.zeroCount, options.locale),
+        position: 'right',
+        fontWeight: 600,
+        pointerEvents: 'none',
+        ...options.style,
+      },
+    ];
+  }
 
   const { label, hasExplicitLabelFill, style } = options;
   if (label === false) return [];
-  const rules = getLabelRules(options);
+  const rules = getLabelRules(options, options.locale);
   if (!label && !rules.defaultVisible) return undefined;
 
   const formatLabel = resolveLabelFormatter(label);
+  const compact = (value: unknown) => formatCompactNumber(value, options.locale);
   const content =
     'buildText' in options
-      ? { text: options.buildText(formatLabel ?? rules.formatTextValue ?? formatCompactNumber) }
-      : { text: options.text, formatter: formatLabel ?? rules.formatter ?? formatCompactNumber };
+      ? { text: options.buildText(formatLabel ?? rules.formatTextValue ?? compact) }
+      : { text: options.text, formatter: formatLabel ?? rules.formatter ?? compact };
   const inside = rules.position === 'inside';
   const paint = inside ? theme.innerLabel : theme.label;
   const autoStroke =
@@ -99,13 +123,16 @@ export function getLabels(
   ];
 }
 
-function getLabelRules(layout: LabelLayout): LabelRules {
+function getLabelRules(layout: LabelLayout, locale?: string): LabelRules {
   switch (layout.type) {
     case 'bar':
     case 'column':
       return getIntervalLabelRules(layout);
     case 'waterfall':
-      return { ...getIntervalLabelRules(layout), formatter: formatWaterfallLabel };
+      return {
+        ...getIntervalLabelRules(layout),
+        formatter: (value, datum, index) => formatWaterfallLabel(value, datum, index, locale),
+      };
     case 'pie':
       return getPieLabelRules(layout.count);
     case 'heatmap':
@@ -117,6 +144,12 @@ function getLabelRules(layout: LabelLayout): LabelRules {
     case 'funnel':
     case 'venn':
       return { defaultVisible: true, position: 'inside' };
+    case 'scatter':
+      return {
+        defaultVisible: false,
+        position: 'outside',
+        transforms: [{ type: 'exceedAdjust' }, { type: 'overlapHide' }],
+      };
   }
 }
 
@@ -142,8 +175,13 @@ function getLiquidLabel({ label, percent }: LiquidLabelOptions): LiquidLabel {
   return { contentText: `${Number((percent * 100).toFixed(1))}%` };
 }
 
-function formatWaterfallLabel(value: unknown, datum: Record<string, unknown>, index: number) {
-  const text = formatCompactNumber(value);
+function formatWaterfallLabel(
+  value: unknown,
+  datum: Record<string, unknown>,
+  index: number,
+  locale?: string,
+) {
+  const text = formatCompactNumber(value, locale);
   const isIncrease =
     index > 0 &&
     !datum.isTotal &&
@@ -154,20 +192,8 @@ function formatWaterfallLabel(value: unknown, datum: Record<string, unknown>, in
   return isIncrease ? `+${text}` : text;
 }
 
-function resolveLabelFormatter(label?: DataLabelConfig): NumberFormatter | undefined {
-  const specifier = typeof label === 'object' ? label?.format : undefined;
-  if (typeof specifier !== 'string' || !specifier) return undefined;
-  try {
-    const parsed = formatSpecifier(specifier);
-    if ((parsed.width ?? 0) > 100) return undefined;
-    const formatNumber = format(specifier);
-    return (value) =>
-      typeof value === 'number' && Number.isFinite(value)
-        ? formatNumber(value)
-        : formatCompactNumber(value);
-  } catch {
-    return undefined;
-  }
+function resolveLabelFormatter(label?: DataLabelConfig) {
+  return resolveNumberFormatter(typeof label === 'object' ? label?.format : undefined);
 }
 
 function containsLabel(label: Box, mark: Box) {
@@ -307,19 +333,29 @@ function getIntervalLabelRules(layout: IntervalLayout): LabelRules {
     defaultVisible: true,
     position: 'inside',
     inkBounds: (label) => inkBoxes.get(label),
-    transforms: [{ type: createIntervalLayout(layout, inkBoxes) }],
+    transforms: [{ type: createIntervalLayout(layout, inkBoxes) }, { type: 'overlapHide' }],
   };
 }
 
 function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakMap<Label, Box>) {
   let meter: CanvasRenderingContext2D | null | undefined;
+  const field = type === 'waterfall' ? '__value__' : 'value';
   return (): View['labelTransform'] => (labels) => {
     meter ??=
       typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+    let min = Infinity;
+    let max = -Infinity;
+    const values = new Map<Label, number>();
     for (const label of labels) {
       inkBoxes.delete(label);
       const mark = label.attr('dependentElement') as Label | undefined;
       if (!mark || !label.getElementById('text')) continue;
+      const value = label.attr('datum')?.[field];
+      if (Number.isFinite(value)) {
+        values.set(label, value);
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+      }
       const box = bounds(mark.getLocalBounds());
       const configuredFont = Number(label.attr('fontSize') ?? 12);
       const font = Number.isFinite(configuredFont) ? configuredFont : 12;
@@ -338,7 +374,15 @@ function createIntervalLayout({ type, grouped }: IntervalLayout, inkBoxes: WeakM
         inkBoxes.set(label, translate(measured, left, top));
       }
     }
-    return labels;
+    // G2 keeps the first label in a collision. Prioritize raw extrema without
+    // changing the mark order or interpreting rounded, formatted text.
+    const extrema: Label[] = [];
+    const rest: Label[] = [];
+    for (const label of labels) {
+      const value = values.get(label);
+      (value === min || value === max ? extrema : rest).push(label);
+    }
+    return extrema.concat(rest);
   };
 }
 

@@ -1,4 +1,8 @@
 import type { ComponentType } from 'react';
+import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
+import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
+import * as busWait from '../../content/gallery/cases/bus-wait';
+import busWaitPreview from '../../content/gallery/cases/bus-wait/preview.webp';
 import * as campusBudget from '../../content/gallery/cases/campus-budget';
 import campusBudgetPreview from '../../content/gallery/cases/campus-budget/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
@@ -7,12 +11,22 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as insideCodex from '../../content/gallery/cases/inside-codex';
+import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
+import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
+import fcmLightingPreview from '../../content/gallery/cases/fcm-lighting-segmentation/preview.webp';
+import * as jerseyCityBikePeaks from '../../content/gallery/cases/jersey-city-bike-peaks';
+import jerseyCityBikePeaksPreview from '../../content/gallery/cases/jersey-city-bike-peaks/preview.webp';
 import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
 import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
+import * as capacityShift from '../../content/gallery/cases/performance-capacity-shift';
+import capacityShiftPreview from '../../content/gallery/cases/performance-capacity-shift/preview.webp';
 import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
 import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
+import * as pythonAiSdkPulse from '../../content/gallery/cases/python-ai-sdk-pulse';
+import pythonAiSdkPulsePreview from '../../content/gallery/cases/python-ai-sdk-pulse/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -187,13 +201,18 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'inside-codex': [insideCodex, insideCodexPreview],
+  'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
+  'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
+  'fcm-lighting-segmentation': [fcmLighting, fcmLightingPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
+  'jersey-city-bike-peaks': [jerseyCityBikePeaks, jerseyCityBikePeaksPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
   'seeconf-2026-29': [seeconf202629, seeconf202629Preview],
   'seeconf-2026-30': [seeconf202630, seeconf202630Preview],
@@ -273,6 +292,8 @@ const cases = {
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
   'campus-budget': [campusBudget, campusBudgetPreview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
+  'performance-capacity-shift': [capacityShift, capacityShiftPreview],
+  'bus-wait': [busWait, busWaitPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);

@@ -326,6 +326,7 @@ export const Table = (options: VisualizationOptions): TableInstance => {
       wrapper.appendChild(content);
       cleanupAnnotations = bindAnnotations({
         renderer: 'table',
+        locale: options.locale,
         container: wrapper,
         content,
         data,

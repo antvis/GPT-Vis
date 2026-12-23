@@ -24,7 +24,7 @@ export function mergeAnnotations<E extends { annotation: { type: string } }>(ent
     const group = { ...operation, annotations: [annotation] };
     groups.push(group);
     // Native appearance changes share a pass even when reference marks separate their configs.
-    if (['highlight', 'thresholdHighlight', 'pareto'].includes(annotation.type))
+    if (['highlight', 'thresholdHighlight', 'pareto', 'sideColumns'].includes(annotation.type))
       shared.set(annotation.type, group);
   }
   return groups;

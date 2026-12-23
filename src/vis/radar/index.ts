@@ -1,11 +1,18 @@
 import { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  getAxis,
   getColorLegend,
   getLineHighlightState,
   getSeriesHighlightByColorInteraction,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -26,6 +33,8 @@ export interface RadarConfig {
   title?: string;
   subtitle?: string;
   align?: boolean;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 }
@@ -173,19 +182,22 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
           range: colors,
         },
       },
-      axis: Object.fromEntries(
-        Array.from({ length: position.length }, (_, i) => {
-          const defaults = {
-            label: align ? i === 0 : true,
-            tickFilter: (_: string, idx: number) => {
-              return !(i !== 0 && idx === 0);
-            },
-            grid: i === 0,
-          };
-          return [`position${i === 0 ? '' : i}`, { ...defaults, ...rendererTheme.axis }];
-        }),
-      ),
+      axis: getAxis(
+        {
+          positions: position.length,
+          align,
+          axisYFormat: config.axisYFormat,
+          locale: options.locale,
+        },
+        rendererTheme,
+      ).axis,
       style: lineMark,
+      tooltip: getTooltip({
+        tooltip: config.tooltip,
+        locale: options.locale,
+        title: 'group',
+        items: position.map((field) => ({ field })),
+      }),
       state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
       legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
       interaction: {

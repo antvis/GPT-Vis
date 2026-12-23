@@ -1,12 +1,12 @@
 import type { AnnotationComponent } from '../registry';
-import { axisPosition, axisRange, finiteValue } from '../utils';
+import { axisPosition, axisRange, finiteValue, formatNumber } from '../utils';
 import { path } from './path';
 import { range } from './range';
 import { text } from './text';
 
 /** Four named decision regions share the chart's numeric dividers and theme. */
 export const quadrant: AnnotationComponent<'quadrant'> = {
-  g2: (annotations, { mapping, defaults }) =>
+  g2: (annotations, { mapping, defaults, locale }) =>
     annotations.flatMap((annotation) => {
       if (
         !annotation.data ||
@@ -72,7 +72,9 @@ export const quadrant: AnnotationComponent<'quadrant'> = {
         const value = axis === 'x' ? x : y;
         return path.create({
           data: axisPosition(field, value),
-          label: annotation.label ?? `${axis.toUpperCase()}: ${value}`,
+          label:
+            annotation.label ??
+            `${axis.toUpperCase()}: ${formatNumber(value, annotation.format, locale)}`,
           style: { lineDash: [4, 4], ...annotation.style },
         });
       });

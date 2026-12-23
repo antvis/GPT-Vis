@@ -1,10 +1,10 @@
 import type { AnnotationComponent } from '../registry';
-import { numericRows, quantileValue, selectRows } from '../utils';
+import { formatNumber, numericRows, quantileValue, selectRows } from '../utils';
 import { highlight } from './highlight';
 
 /** Tukey's IQR fences, matching G2 boxplots; each series is analyzed independently. */
 export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
-  g2: (annotations, { mapping }) => {
+  g2: (annotations, { mapping, locale }) => {
     const field = mapping.value ?? mapping.y;
     return annotations.flatMap((annotation) =>
       selectOutliers(
@@ -16,13 +16,14 @@ export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
         highlight.create({
           scope: 'observation',
           data: [row],
-          label: annotation.label ?? `Outlier: ${row[field]}`,
+          label:
+            annotation.label ?? `Outlier: ${formatNumber(row[field], annotation.format, locale)}`,
           style: annotation.style,
         }),
       ),
     );
   },
-  table: (annotations, { data }) =>
+  table: (annotations, { data, locale }) =>
     annotations.flatMap((annotation) =>
       selectOutliers(
         selectRows(data, annotation.data.row),
@@ -32,7 +33,9 @@ export const outlier: AnnotationComponent<'outlier', 'g2' | 'table'> = {
         highlight.create({
           scope: 'element',
           data: [{ row, column: annotation.data.column }],
-          label: annotation.label ?? `Outlier: ${row[annotation.data.field]}`,
+          label:
+            annotation.label ??
+            `Outlier: ${formatNumber(row[annotation.data.field], annotation.format, locale)}`,
           style: annotation.style,
         }),
       ),

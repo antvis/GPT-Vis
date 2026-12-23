@@ -78,6 +78,30 @@ describe('render - column theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('keeps number-like categories and raw values separate from display text', () => {
+    const value = 71_154_055_238;
+    const data = [{ category: '00123', value }];
+    const chart = Column({ ...options, locale: 'zh-CN' });
+    chart.render({ data });
+    const spec = chartOptions.at(-1);
+    expect(spec.axis.x.labelFormatter).toBeUndefined();
+    expect(spec.axis.y.labelFormatter(value)).toBe('711.54亿');
+    expect(spec.labels[0].formatter(value)).toBe('711.54亿');
+    expect(spec.tooltip.items[0](data[0])).toEqual({ name: '00123', value: '71,154,055,238' });
+    expect(spec.data[0].value).toBe(value);
+    chart.render({
+      data,
+      axisYFormat: '.0f',
+      label: { format: '.1f' },
+      tooltip: { format: ',.2f' },
+    });
+    const next = chartOptions.at(-1);
+    expect(next.axis.y.labelFormatter(value)).toBe('71154055238');
+    expect(next.labels[0].formatter(value)).toBe('71154055238.0');
+    expect(next.tooltip.items[0](data[0]).value).toBe('71,154,055,238.00');
+  });
+
   it('applies interval, axis, legend and label styles', () => {
     Column(options).render({
       data: [
@@ -129,7 +153,7 @@ describe('render - column theme', () => {
     Column(options).render({ data: [{ category: 'A', value: 1234 }], label: { format: ',.2f' } });
     const { labels, axis } = chartOptions.at(-1);
     expect(labels[0].formatter(1234)).toBe('1,234.00');
-    expect(axis.y.labelFormatter(1234)).toBe('1.234k');
+    expect(axis.y.labelFormatter(1234)).toBe('1.23K');
   });
 
   it('draws a solid zero baseline for mixed signs even when labels are disabled', () => {

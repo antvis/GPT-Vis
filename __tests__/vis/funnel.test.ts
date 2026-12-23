@@ -82,6 +82,17 @@ describe('render - funnel theme', () => {
     chartOptions.length = 0;
   });
 
+  it('corrects the drop-off without rounding the original stage value', () => {
+    const data = [0.3, 0.1, 0.01234567890123456].map((value, i) => ({
+      category: String(i),
+      value,
+    }));
+    Funnel(options).render({ data });
+    const [current, , dropOff] = chartOptions.at(-1).children[0].tooltip.items;
+    expect(dropOff(data[1]).value).toBe('0.2');
+    expect(current(data[2]).value).toBe('0.01234567890123456');
+  });
+
   it('formats stage values without changing conversion rates', () => {
     const data = [
       { category: 'Visit', value: 1000 },
@@ -89,7 +100,7 @@ describe('render - funnel theme', () => {
     ];
     const chart = Funnel(options);
     chart.render({ data });
-    expect(chartOptions.at(-1).children[0].labels[0].text(data[0])).toBe('Visit\n1k');
+    expect(chartOptions.at(-1).children[0].labels[0].text(data[0])).toBe('Visit\n1K');
     chart.render({ data, label: { format: ',.2f' } });
     const [stages, overall] = chartOptions.at(-1).children;
     expect(stages.labels[0].text(data[0])).toBe('Visit\n1,000.00');

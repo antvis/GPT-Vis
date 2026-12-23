@@ -20,7 +20,9 @@ for (const extension of ['.ts', '.tsx']) {
     module._compile(outputText, path);
   };
 }
-const { groupedExamplesData } = require(join(site, 'app/examples/examplesData/index.tsx'));
+const { basicExampleGroups, groupedExamplesData, panelExampleGroup } = require(
+  join(site, 'app/examples/examplesData/index.tsx'),
+);
 const {
   annotationsData,
   annotationVariants,
@@ -33,7 +35,7 @@ const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName
 );
 const { THEME_EXAMPLES } = require(join(site, 'app/themes/examples.ts'));
 const galleryTypes = new Set(
-  groupedExamplesData.flatMap(({ charts }) => charts.map(({ galleryJson }) => galleryJson.type)),
+  basicExampleGroups.flatMap(({ charts }) => charts.map(({ galleryJson }) => galleryJson.type)),
 );
 assert.deepEqual(
   new Set(THEME_EXAMPLES.map(({ type }) => type)),
@@ -65,6 +67,13 @@ assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), SDK_AVAILABILIT
 const charts = groupedExamplesData.flatMap((group) => group.charts);
 const histogram = charts.find(({ id }) => id === 'histogram');
 const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
+for (const chart of panelExampleGroup.charts) {
+  for (const example of chart.examples) {
+    assert.equal(availability(example), SDK_AVAILABILITY.panels);
+    assert.equal(example.dsl, undefined, `Multi-panel examples must use JSON: ${example.title}`);
+    assert.ok(example.context, `Missing data source: ${example.title}`);
+  }
+}
 assert.ok(
   histogram.examples.every((example) => availability(example) === SDK_AVAILABILITY.histogramBin),
 );
@@ -107,8 +116,8 @@ for (const [type, chart, variant, expected] of [
     expected,
   );
 
-function checkCode(input, theme) {
-  const code = exampleCode(input, theme);
+function checkCode(input, theme, locale = 'en') {
+  const code = exampleCode(input, theme, locale);
   const expectedTheme = THEME_PRESETS.some(
     (preset) => JSON.stringify(preset) === JSON.stringify(theme),
   )
@@ -132,7 +141,11 @@ function checkCode(input, theme) {
         }
       },
     );
-    assert.deepEqual(options, { container: '#chart', theme: expectedTheme });
+    assert.deepEqual(options, {
+      container: '#chart',
+      ...(locale === 'zh' ? { locale: 'zh-CN' } : {}),
+      theme: expectedTheme,
+    });
     assert.equal(rendered, input, 'Constructor snippets must preserve the complete input');
   }
 }
@@ -143,6 +156,10 @@ for (const chart of charts) {
   for (const example of chart.examples) {
     chartCases++;
     assert.ok(messages[example.title], `Missing Chinese title: ${example.title}`);
+    if (example.context) {
+      assert.ok(messages[example.context.summary], `Missing Chinese context: ${example.title}`);
+      assert.equal(new URL(example.context.source.href).protocol, 'https:');
+    }
     assert.equal(example.json.theme, undefined, 'Functional examples use the shared theme');
     for (const capability of example.sdkCapabilities ?? [])
       assert.ok(
@@ -184,7 +201,7 @@ for (const chart of charts) {
     for (const theme of [DEFAULT_THEME, custom]) {
       const inputs = example.json.type === 'summary' ? [example.dsl] : [example.json];
       if (example.json.type !== 'summary' && example.dsl) inputs.push(example.dsl);
-      for (const input of inputs) checkCode(localizeSample(input, 'zh'), theme);
+      for (const input of inputs) checkCode(localizeSample(input, 'zh'), theme, 'zh');
     }
   }
 }

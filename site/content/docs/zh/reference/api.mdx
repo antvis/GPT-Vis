@@ -1,3 +1,5 @@
+import { ChartPreview } from '@/app/components/ChartPreview';
+
 <h2 id="constructor">构造函数</h2>
 
 ```js
@@ -11,7 +13,7 @@ new GPTVis(options: VisualizationOptions)
 - height?: number — 图表高度，单位为像素。
 - theme?: BuiltinThemeName | ThemeSpec — 内置主题名（如 `pop`、`midnight`）或可复用的自定义主题对象，默认 `default`。参见[主题与支持的名称](/zh/docs/themes)。
 - wrapper?: boolean — 是否启用页签、下载和复制控件，默认 false。
-- locale?: string — 包装器标签语言，默认 `zh-CN`。
+- locale?: string — 包装器语言与[数值格式](/zh/docs/charts#number-format)，默认 `en-US`；使用 `zh-CN` 显示万、亿、万亿。
 
 <h2 id="render">render()</h2>
 
@@ -23,6 +25,74 @@ gptVis.render(config: string | GPTVisConfig): void
 
 - 字符串 — 以 vis [chart-type] 开头的类 Markdown 语法 · [Syntax 指南 →](/zh/docs/syntax#visualization)
 - GPTVisConfig 对象 — 包含 type 和图表数据的配置对象 · [JSON 配置 →](/zh/docs/syntax#json-config)
+
+<h2 id="panel-charts">组合与分面</h2>
+
+将一个配置对象传给 `render()`。两种面板图均支持 `title`、`subtitle`、`theme`、`style`。子图可替换主题，局部样式覆盖继承的样式。面板按顺序换行，空间不足时整组高度可超过 `height`。以下示例基于当前源码，1.6.0 尚不支持。不能嵌套使用，也不接受 `vis` 语法。
+
+| 模式                                    | 支持的子图类型                                    |
+| --------------------------------------- | ------------------------------------------------- |
+| `concat`，各子图独立定标                | `bar`、`column`、`line`、`area`、`scatter`、`pie` |
+| `concat`，设置 `shareScales: ['value']` | `bar`、`column`、`line`、`area`                   |
+| `facet`，使用同一个 `chart` 模板        | `bar`、`column`、`line`、`area`、`scatter`        |
+| `facet`，设置 `includeOverall: true`    | 仅当 `chart.type` 为 `scatter` 时支持             |
+
+### 多张独立图：`concat`
+
+`charts` 中每张图自带数据，可混排上表支持的类型。默认各自定标。数值单位可比时，可对支持共享的子图设置 `shareScales: ['value']`，统一数值域和刻度。除纯折线组合外，共享范围包含零点。堆叠按各面板分别累计。
+
+<ChartPreview
+  chartId="api-concat"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'concat',
+    title: '订单概览',
+    charts: [
+      {
+        type: 'line',
+        title: '月度订单',
+        data: [
+          { time: '1 月', value: 95 },
+          { time: '2 月', value: 120 },
+          { time: '3 月', value: 85 },
+        ],
+      },
+      {
+        type: 'pie',
+        title: '渠道构成',
+        data: [
+          { category: '门店', value: 90 },
+          { category: '线上', value: 210 },
+        ],
+      },
+    ],
+  }}
+/>
+
+### 一份数据按字段拆分：`facet`
+
+`by` 指向每行上的非空字符串字段，`chart` 是不含 `title`、`data` 的单图模板。面板按字段值首次出现的顺序排列，共享坐标域，缺失类别留空。时间类型必须一致，字符串时间按期望顺序输入。行上的 `group` 决定系列，同一系列跨面板保持同色。
+
+当 `chart.type` 为 `scatter` 时，`includeOverall: true` 在首格用原始数据画出所有点，不聚合也不拟合。其他模板不接受此属性：同一类别或时间点可能在不同面板重复，直接合并会产生重叠柱条或错误连线，库也无法推断应求和、平均还是重新计算比例。需要这类总体图时，先按业务口径汇总，再用 `concat` 把总体和明细放在一起。
+
+设置 `group` 后，分面上方会按系列首次出现的顺序显示一份完整图例。图例仅用于说明颜色，不支持点击筛选。`concat` 各子图保留独立图例。
+
+<ChartPreview
+  chartId="api-facet"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'facet',
+    by: 'region',
+    chart: { type: 'column', axisYTitle: '订单数' },
+    data: [
+      { region: '华东', category: '门店', value: 90 },
+      { region: '华东', category: '线上', value: 130 },
+      { region: '华南', category: '线上', value: 80 },
+    ],
+  }}
+/>
 
 <h2 id="destroy">destroy()</h2>
 

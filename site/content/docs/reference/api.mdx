@@ -1,3 +1,5 @@
+import { ChartPreview } from '@/app/components/ChartPreview';
+
 ## Constructor
 
 ```js
@@ -11,7 +13,7 @@ Creates a new GPTVis instance. Parameters:
 - height?: number — chart height in pixels (optional)
 - theme?: BuiltinThemeName | ThemeSpec — built-in theme name (for example, 'pop' or 'midnight') or reusable custom theme object (default: 'default'). See [themes and supported names](/docs/themes).
 - wrapper?: boolean — enable wrapper UI with tabs, download and copy controls (default: false)
-- locale?: string — locale for wrapper labels (default: 'zh-CN')
+- locale?: string — wrapper labels and [number formats](/docs/charts#number-format). Defaults to `en-US`. Use `zh-CN` for 万, 亿 and 万亿.
 
 ## render()
 
@@ -23,6 +25,74 @@ Renders a visualization. Accepts either:
 
 - A string — GPT-Vis markdown-like syntax starting with vis [chart-type] · [Syntax Guide →](/docs/syntax#visualization)
 - A GPTVisConfig object — plain config object with a type field and chart data · [JSON Config →](/docs/syntax#json-config)
+
+## Panel charts
+
+Pass one object to `render()`. Both panel types support `title`, `subtitle`, `theme` and `style`. Child themes replace the parent theme; local styles override inherited styles. Panels wrap in order and grow beyond `height` if needed. These source-build examples require a version newer than 1.6.0. Neither nesting nor `vis` Syntax is supported.
+
+| Mode                                   | Supported child chart types                       |
+| -------------------------------------- | ------------------------------------------------- |
+| `concat` with independent scales       | `bar`, `column`, `line`, `area`, `scatter`, `pie` |
+| `concat` with `shareScales: ['value']` | `bar`, `column`, `line`, `area`                   |
+| `facet` with one `chart` template      | `bar`, `column`, `line`, `area`, `scatter`        |
+| `facet` with `includeOverall: true`    | Only when `chart.type` is `scatter`               |
+
+### Independent charts: `concat`
+
+Give each entry in `charts` its own data and mix the supported types above. Scales are independent by default. When all child types support sharing and their units are comparable, set `shareScales: ['value']` to use the same value domain and ticks. The shared domain includes zero unless all are lines. Stacks are measured separately per panel.
+
+<ChartPreview
+  chartId="api-concat"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'concat',
+    title: 'Orders',
+    charts: [
+      {
+        type: 'line',
+        title: 'Monthly',
+        data: [
+          { time: 'Jan', value: 95 },
+          { time: 'Feb', value: 120 },
+          { time: 'Mar', value: 85 },
+        ],
+      },
+      {
+        type: 'pie',
+        title: 'Channels',
+        data: [
+          { category: 'Retail', value: 90 },
+          { category: 'Online', value: 210 },
+        ],
+      },
+    ],
+  }}
+/>
+
+### One dataset: `facet`
+
+Set `by` to a literal row field with a nonblank string on every row. Use one `chart` template without `title` or `data`. Facets follow first appearance, share axes and preserve missing categories as empty positions. Use a consistent time type and supply string periods in display order. `group` identifies series and keeps their colors consistent across panels.
+
+When `chart.type` is `scatter`, `includeOverall: true` draws all raw points in the first panel, without aggregation or fitting. Other templates do not accept this option: combining rows with repeated categories or times can overlap bars or connect unrelated points, and the renderer cannot infer whether to sum, average, or recompute a rate. To display a summary for one of these types, aggregate it yourself and use `concat` to show it alongside the detail charts.
+
+With `group`, one legend above the facets lists all series in order of first appearance. It explains the colors but does not filter the panels. Charts in `concat` keep their own legends.
+
+<ChartPreview
+  chartId="api-facet"
+  wrapper
+  style={{ minHeight: 330 }}
+  json={{
+    type: 'facet',
+    by: 'region',
+    chart: { type: 'column', axisYTitle: 'Orders' },
+    data: [
+      { region: 'East', category: 'Retail', value: 90 },
+      { region: 'East', category: 'Online', value: 130 },
+      { region: 'West', category: 'Online', value: 80 },
+    ],
+  }}
+/>
 
 ## destroy()
 

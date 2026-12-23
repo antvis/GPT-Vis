@@ -6,6 +6,7 @@ import {
   connector,
   contribution,
   crossing,
+  dumbbell,
   event,
   first,
   group,
@@ -29,6 +30,7 @@ import {
   rangeOutside,
   rangeX,
   rangeY,
+  sideColumns,
   target,
   text,
   thresholdHighlight,
@@ -94,7 +96,7 @@ interface AnnotationSources<T extends object> {
   g2: Pick<G2AnnotationContext<T>, 'mapping' | 'defaults' | 'chartType' | 'locale'> &
     Partial<Pick<G2AnnotationContext<T>, 'sourceMarks' | 'isVisible'>>;
   g6: Pick<G6AnnotationContext<T>, 'chartType' | 'data'>;
-  table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults'>;
+  table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults' | 'locale'>;
   summary: SummaryContext;
 }
 
@@ -154,6 +156,8 @@ const drawingComponents = {
   highlight,
   thresholdHighlight,
   pareto,
+  dumbbell,
+  sideColumns,
 };
 
 const cartesianCharts = ['line', 'area', 'column', 'bar', 'scatter'] as const;
@@ -169,6 +173,8 @@ const components = {
     component: connector as AnnotationComponent<'connector', 'g2' | 'g6'>,
     charts: [...cartesianCharts, 'network-graph'],
   },
+  dumbbell: { component: dumbbell, charts: ['scatter'] },
+  sideColumns: { component: sideColumns, charts: ['bar', 'column', 'scatter', 'bullet'] },
   point: {
     component: point as AnnotationComponent<'point', 'g2' | 'g6'>,
     charts: [...cartesianCharts, 'network-graph'],
