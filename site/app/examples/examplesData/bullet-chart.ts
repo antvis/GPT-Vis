@@ -197,7 +197,7 @@ export const bulletChartData = {
             type: 'optional',
             valueType: 'boolean | { format: string }',
             description:
-              'Set to false to hide the tooltip, or use a D3 format for measures, targets, and range boundaries.',
+              'Set to false to hide the tooltip or use a D3 number format. Ranges appear only when a row has no measures or targets.',
             sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {

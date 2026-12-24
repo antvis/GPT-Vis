@@ -79,34 +79,40 @@ function boxplotTooltip(valueFormatter: FormatValue) {
 
 function bulletTooltip(options: BulletOptions, format: FormatValue) {
   // G2 expects the same number of callbacks for every row, including sparse rows.
-  function slots<K extends 'measures' | 'targets' | 'ranges'>(
-    key: K,
-    itemOf: RowItem<BulletRow[K][number], string>,
-  ) {
-    const count = options.rows.reduce((max, row) => Math.max(max, row[key].length), 0);
+  function slots<T>(itemsOf: (row: BulletRow) => T[], itemOf: RowItem<T, string>) {
+    const count = options.rows.reduce((max, row) => Math.max(max, itemsOf(row).length), 0);
     return Array.from({ length: count }, (_, i) => (row: BulletRow) => {
-      const item = row[key][i];
+      const item = itemsOf(row)[i];
       return item ? itemOf(item) : { name: '', value: '' };
     });
   }
   return {
     title: (row: BulletRow) => row.category,
     items: [
-      ...slots('measures', ({ name, value }) => ({
-        name,
-        value: format(value),
-        color: options.measureColor(name),
-      })),
-      ...slots('targets', ({ name, value, order }) => ({
-        name,
-        value: format(value),
-        color: options.targetColor(order),
-      })),
-      ...slots('ranges', ({ name, from, to }) => ({
-        name,
-        value: `${format(from)} - ${format(to)}`,
-        color: options.ink,
-      })),
+      ...slots(
+        (row) => row.measures,
+        ({ name, value }) => ({
+          name,
+          value: format(value),
+          color: options.measureColor(name),
+        }),
+      ),
+      ...slots(
+        (row) => row.targets,
+        ({ name, value, order }) => ({
+          name,
+          value: format(value),
+          color: options.targetColor(order),
+        }),
+      ),
+      ...slots(
+        (row) => (row.measures.length || row.targets.length ? [] : row.ranges),
+        ({ name, from, to }) => ({
+          name,
+          value: `${format(from)} - ${format(to)}`,
+          color: options.ink,
+        }),
+      ),
     ],
   };
 }

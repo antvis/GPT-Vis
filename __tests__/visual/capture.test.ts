@@ -414,10 +414,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       await page.mouse.move(track.x, track.y);
       await tip.waitFor({ state: 'visible' });
       const text = (await tip.innerText()).replace(/\s+/g, ' ');
-      assert.match(
-        text,
-        /North Actual 15 Target 68 Range 1 0 - 25 Range 2 25 - 80 Range 3 80 - 100 Gain 112 users/,
-      );
+      assert.equal(text, 'North Actual 15 Target 68 Gain 112 users');
       await page.getByRole('button', { name: 'Outside' }).hover();
       await tip.waitFor({ state: 'hidden' });
       await page.touchscreen.tap(track.x, track.y);
@@ -445,7 +442,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         chart.render({
           compact: true,
           data: [
-            { category: 'Jan', measures: [820], targets: [740, 900] },
+            { category: 'Jan', measures: [820], targets: [740, 900], ranges: [500, 1000] },
             { category: 'Feb', measures: [410], targets: [370] },
           ],
           tooltip: { format: '.1f' },
@@ -456,9 +453,9 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       const tip = page.locator('body > .g2-tooltip');
       await page.mouse.move(150, 18);
       await tip.waitFor({ state: 'visible' });
-      assert.match(
+      assert.equal(
         (await tip.innerText()).replace(/\s+/g, ' '),
-        /Jan Actual 820.0 Target 740.0 Target 2 900.0/,
+        'Jan Actual 820.0 Target 740.0 Target 2 900.0',
       );
       const box = await tip.boundingBox();
       assert.ok(box && box.y >= 44 && box.y + box.height <= VIEWPORT.height);

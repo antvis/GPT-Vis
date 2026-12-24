@@ -226,7 +226,7 @@ describe('bullet interaction', () => {
     expect(children.find(({ key }: { key: string }) => key === 'bullet-hover').tooltip).toBe(false);
   });
 
-  it('formats measures, targets and range bounds independently of the axis and labels', () => {
+  it('formats measures and targets independently of the axis and labels', () => {
     const bullet = Bullet({ ...options, locale: 'zh-CN' });
     const data = [{ category: '001', measures: [12_345], targets: [15_000], ranges: [20_000] }];
     bullet.render({ data });
@@ -245,10 +245,34 @@ describe('bullet interaction', () => {
       detail.tooltip.items.map(
         (item: (row: object) => { value: string }) => item(detail.data[0]).value,
       ),
-    ).toEqual(['12345.0', '15000.0', '0.0 - 20000.0']);
+    ).toEqual(['12345.0', '15000.0']);
   });
 
-  it('projects vertical ticks and gives each hover band all available row facts', () => {
+  it.each([true, false])('only lists ranges for rows without metrics (compact: %s)', (compact) => {
+    Bullet(options).render({
+      compact,
+      tooltip: { format: '.1f' },
+      data: [
+        { category: 'A', measures: [0], ranges: [10, 20] },
+        { category: 'B', targets: [5], ranges: [10, 20] },
+        { category: 'C', ranges: [-5, 10, 20] },
+      ],
+    });
+    const { children, interaction } = chartOptions.at(-1);
+    const hover = children.at(-1);
+    const items = (index: number) =>
+      hover.tooltip.items
+        .map((get: (row: object) => unknown) => get(hover.data[index]))
+        .filter(interaction.tooltip.filter);
+    expect(items(0)).toMatchObject([{ name: 'Actual', value: '0.0' }]);
+    expect(items(1)).toMatchObject([{ name: 'Target', value: '5.0' }]);
+    expect(items(2)).toMatchObject([
+      { name: 'Range 1', value: '\u22125.0 - 10.0' },
+      { name: 'Range 2', value: '10.0 - 20.0' },
+    ]);
+  });
+
+  it('projects vertical ticks and keeps side column details alongside metrics', () => {
     Bullet({ ...options, width: 320 }).render({ ...config, orientation: 'vertical' });
     const spec = chartOptions.at(-1);
     const hover = spec.children.find(({ tooltip }: { tooltip: unknown }) => tooltip);
@@ -265,8 +289,6 @@ describe('bullet interaction', () => {
       { name: 'Actual', value: '27' },
       { name: 'Actual 2', value: '19' },
       { name: 'Target', value: '55' },
-      { name: 'Range 1', value: '-10 - 16' },
-      { name: 'Range 2', value: '16 - 40' },
       { name: 'Sample', value: '1,200' },
     ]);
     expect(renderItems(1)).toMatchObject([
