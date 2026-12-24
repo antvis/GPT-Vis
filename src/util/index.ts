@@ -15,6 +15,8 @@ export {
 export { getCellHighlight, getState } from './component/state';
 export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
+export { getTrendView } from './component/trend';
+export { trendTooltipControls } from './component/trend-tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
 export { getInteraction } from './interaction';

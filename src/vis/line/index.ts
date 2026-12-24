@@ -3,36 +3,27 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
+  CompactConfig,
   ThemeStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
+import type { TrendDataItem, TrendTooltipControls } from '../../types/trend';
 import {
-  bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
   createChart,
-  getAxis,
   getChartAnimation,
-  getChartTitle,
-  getInteraction,
-  getLegend,
-  getTooltip,
-  panelAxis,
-  panelColor,
-  panelPadding,
+  getTrendView,
   renderChart,
+  trendTooltipControls,
   type PanelContext,
 } from '../../util';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
  */
-export type LineDataItem = {
-  time: string | number;
-  value: number;
-  group?: string;
-};
+export type LineDataItem = TrendDataItem;
 
 /**
  * LineConfig defines the configuration for rendering the line chart.
@@ -40,13 +31,16 @@ export type LineDataItem = {
 export interface LineConfig {
   type?: 'line';
   data: LineDataItem[];
+  /** Render an inline trend for a metric or table cell. */
+  compact?: CompactConfig;
+  /** Show the native tooltip, crosshair and marker. Defaults to true. */
+  tooltip?: boolean | TooltipConfig;
+  axisXFormat?: string;
+  axisYFormat?: string;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
-  axisXFormat?: string;
-  axisYFormat?: string;
-  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
@@ -55,7 +49,7 @@ export interface LineConfig {
 /**
  * LineInstance represents a line chart instance with render and destroy methods.
  */
-export interface LineInstance {
+export interface LineInstance extends TrendTooltipControls {
   render: (config: LineConfig) => void;
   destroy: () => void;
 }
@@ -89,53 +83,36 @@ export interface LineInstance {
 export const Line = (options: VisualizationOptions): LineInstance => createLine(options);
 
 export function createLine(options: VisualizationOptions, panel?: PanelContext) {
-  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
+  const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
-  let cleanupCrosshairAxisLabels: (() => void) | null = null;
+  let cleanupInteraction: (() => void) | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
   /**
    * Render the line chart with the given configuration.
    */
   const render = (config: LineConfig): void => {
-    const {
-      data = [],
-      theme = chartTheme,
-      title,
-      subtitle,
-      axisXTitle,
-      axisYTitle,
-      style: localStyle = {},
-    } = config;
+    const { data = [], theme = chartTheme, style: localStyle = {} } = config;
+    const compact = !!config.compact;
 
     // Clean up previous chart if exists
     if (chart) {
       cleanupAnnotations?.();
-      cleanupCrosshairAxisLabels?.();
-      cleanupCrosshairAxisLabels = null;
+      cleanupInteraction?.();
+      cleanupInteraction = null;
       chart.destroy();
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const cartesianAxisOptions = {
-      locale,
-      axisXFormat: config.axisXFormat,
-      axisYFormat: config.axisYFormat,
-      axisXTitle,
-      axisYTitle,
-      ...panelAxis(panel, data, 'time'),
-      container,
-      chartWidth: width,
-      chartHeight: height,
-    };
-
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const colors = rendererTheme.category10 as string[];
-    const cartesianAxis = getAxis(
-      { ...cartesianAxisOptions, chart: { type: 'line' } },
+    const { view, bind, tooltip, points } = getTrendView(
+      'line',
+      config,
+      options,
       rendererTheme,
+      panel,
     );
     const lineMark = {
       lineWidth: CHART_STYLE_DEFAULTS.lineWidth,
@@ -143,31 +120,16 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       lineJoin: 'round',
       ...appearance.mark.line,
     };
-    const baseTheme = rendererTheme.type;
+    const colors = rendererTheme.category10 as string[];
 
-    const tooltip = getTooltip({
-      type: 'line',
-      tooltip: config.tooltip,
-      locale,
-      grouped: hasGroupField,
-      axisYTitle,
-    });
-    const lineAnimation = getChartAnimation(hasRendered, 'pathIn');
-    const pointAnimation = getChartAnimation(hasRendered, 'fadeIn');
+    const lineAnimation = getChartAnimation(hasRendered || compact, 'pathIn');
+    const pointAnimation = getChartAnimation(hasRendered || compact, 'fadeIn');
 
     // Create chart
     chart = createChart({ container, width, height });
 
     // Configure chart encode based on whether there's a group field
-    let encode: any = {};
-    const scaleConfig: any = { y: panel?.y ?? { nice: true }, ...(panel?.x && { x: panel.x }) };
-
-    if (hasGroupField) {
-      encode = { x: 'time', y: 'value', color: 'group' };
-      scaleConfig.color = panelColor(data, colors, panel);
-    } else {
-      encode = { x: 'time', y: 'value' };
-    }
+    const encode = { x: 'time', y: 'value', ...(hasGroupField ? { color: 'group' } : {}) };
 
     const children: any[] = [
       {
@@ -181,8 +143,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       },
     ];
 
-    const showPoints = data.length <= (hasGroupField ? 36 : 24);
-    if (showPoints) {
+    if (points) {
       const { size: pointSize, ...pointMark } = appearance.point.markStyle(hasGroupField);
       children.push({
         type: 'point',
@@ -194,7 +155,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
         },
         animate: pointAnimation,
         tooltip: false,
-        style: pointMark,
+        style: { ...pointMark, ...points },
       });
     }
 
@@ -204,32 +165,25 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: getChartTitle(title, subtitle),
       encode,
       children,
-      scale: scaleConfig,
-      axis: cartesianAxis.axis,
-      ...cartesianAxis.layout(),
-      ...panelPadding(panel, cartesianAxis.measureBottom),
-      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
-      interaction: getInteraction({ type: 'line' }),
-
+      ...view,
       theme: rendererTheme,
     };
 
     chart.options(chartOptions);
-    cartesianAxis.bind(chart);
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'line',
-      locale,
+      locale: options.locale,
+      compact,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
+    cleanupInteraction = bind?.(chart) ?? null;
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -241,8 +195,8 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     cleanupAnnotations?.();
     cleanupAnnotations = undefined;
     if (chart) {
-      cleanupCrosshairAxisLabels?.();
-      cleanupCrosshairAxisLabels = null;
+      cleanupInteraction?.();
+      cleanupInteraction = null;
       chart.destroy();
       chart = null;
     }
@@ -250,6 +204,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
+    ...trendTooltipControls(() => chart),
     render: withAnnotationDefaults('line', render),
     destroy,
     fit: () => chart?.forceFit(),

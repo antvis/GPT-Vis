@@ -2,6 +2,8 @@
 
 下列配置继承主 Skill 的通用字段，代码块只列出各图表的数据和特有参数。
 
+`line`、`area` 用于指标卡时设置 `compact: true`，表格静态缩图再设置 `tooltip: false`，详情图可用 `compact: { axisLabels: true }` 显示少量刻度文字。带单位的展示文本放在 `data[].valueLabel`，`value` 保留数值。
+
 ## `line`
 
 ```ts

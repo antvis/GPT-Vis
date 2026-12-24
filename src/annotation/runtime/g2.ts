@@ -51,6 +51,7 @@ type MeasureLayout = () => { insetTop: number; marginRight?: number };
 type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
+  compact?: boolean;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -107,6 +108,7 @@ export interface G2AnnotationContext<T extends object> {
 }
 
 type PointEffect = {
+  inheritStroke?: boolean;
   size: number;
   radius: number;
   fallbackColor: string;
@@ -217,6 +219,7 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
+  compact?: boolean;
   /** Composite charts can route annotation details to a dedicated hover mark. */
   tooltipMarkKey?: string;
   chartType: ChartType;
@@ -370,7 +373,7 @@ export function bindAnnotations<T extends object>(
     };
   }
 
-  const layers = chartType === 'line' ? lineLayers : markLayers;
+  const layers = chartType === 'line' || chartType === 'area' ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */
@@ -479,6 +482,7 @@ export function bindAnnotations<T extends object>(
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
   const context: G2AnnotationContext<T> = {
+    compact: binding.compact,
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
@@ -844,10 +848,16 @@ function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
 function resolvePointColors<T extends object>(
   context: G2AnnotationContext<T>,
   element: MarkElement,
-  { anchor, baseColor, fill, outline, colorChannel, reuseNative }: RenderedPoint,
+  { anchor, baseColor, fill, outline, colorChannel, reuseNative, inheritStroke }: RenderedPoint,
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
+  const ink = context.compact && !context.mapping.series ? context.defaults.stroke : undefined;
+  if (ink && !reuseNative) {
+    if (colorChannel === 'stroke' || fill !== undefined)
+      return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };
+    return { fill: ink, stroke: outline ?? context.defaults.pointStroke };
+  }
   if (context.chartType !== 'line') {
     const covered =
       (reuseNative || fill === undefined) &&

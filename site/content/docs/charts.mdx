@@ -28,6 +28,26 @@ See live label examples for [bar](/examples/bar-chart#visual-examples), [column]
 
 Bar, column, and waterfall charts hide overlapping value labels, giving priority to the minimum and maximum values. This also applies to grouped and stacked bars and columns. Enabling labels does not guarantee that every value fits. Hover over a mark to see its value in the tooltip, or enlarge the chart to let hidden labels reappear.
 
+<h2 id="compact">Compact trends</h2>
+
+For a metric card, set `compact: true` (Syntax: `compact true`) on `line` or `area`. It hides titles, axes, legends and entrance animations while keeping themes and annotations. Tooltips sit at the bottom for high points and at the top for low points. For a static table cell, add `tooltip: false` to disable the tooltip, crosshair and hover marker.
+
+For a detail view, `compact: { axisLabels: true }` shows the first, middle and last times and the value range without axis lines or tick marks.
+
+```json
+{
+  "type": "area",
+  "compact": { "axisLabels": true },
+  "data": [
+    { "time": "12/01", "value": 1200, "valueLabel": "1,200 visits" },
+    { "time": "12/02", "value": 1500, "valueLabel": "1,500 visits" },
+    { "time": "12/03", "value": 1320, "valueLabel": "1,320 visits" }
+  ]
+}
+```
+
+`valueLabel` supplies tooltip text without changing calculations. Compact trends fit the observed range and use the corresponding `valueLabel` for extrema when provided. Stacked areas keep their baseline and format ticks from the stacked range. Instances created directly with `Line()` or `Area()` support `showTooltip(time)` and `hideTooltip()` using the original `time` value.
+
 <h2 id="bubble-scatter">Bubble scatter plots</h2>
 
 `scatter.data[].size` is supported since GPT-Vis `1.6.0`.

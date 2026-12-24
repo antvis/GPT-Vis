@@ -28,6 +28,26 @@ chart.render({
 
 条形图、柱状图和瀑布图会自动隐藏相互重叠的数值标签，优先保留最大值和最小值。分组和堆叠条形图、柱状图也遵循这一规则。启用标签不保证每个数值都能显示。可悬停在图形上通过 Tooltip 查看数值，或放大图表，让有足够空间的标签重新显示。
 
+<h2 id="compact">紧凑趋势图</h2>
+
+指标卡中的 `line` 和 `area` 设置 `compact: true`（Syntax：`compact true`），隐藏标题、坐标轴、图例和入场动画，保留主题与标注。高点的提示框贴底，低点的提示框贴顶。静态表格缩图可加 `tooltip: false`，同时关闭提示框、探针和悬浮标记。
+
+详情图用 `compact: { axisLabels: true }` 显示首、中、末时间和数值范围，不显示轴线和刻度短线。
+
+```json
+{
+  "type": "area",
+  "compact": { "axisLabels": true },
+  "data": [
+    { "time": "12/01", "value": 1200, "valueLabel": "1,200 人" },
+    { "time": "12/02", "value": 1500, "valueLabel": "1,500 人" },
+    { "time": "12/03", "value": 1320, "valueLabel": "1,320 人" }
+  ]
+}
+```
+
+`valueLabel` 提供提示文本，不影响数值计算。紧凑模式按数据范围缩放，极值刻度优先使用对应的 `valueLabel`；堆叠面积图保留堆叠基线，刻度按堆叠结果格式化。直接使用 `Line()` 或 `Area()` 创建的实例支持 `showTooltip(time)` 和 `hideTooltip()`，传入原始 `time` 值。
+
 <h2 id="bubble-scatter">气泡散点图</h2>
 
 `scatter.data[].size` 自 GPT-Vis `1.6.0` 起支持。

@@ -53,7 +53,10 @@ function seriesTooltip(options: SeriesOptions, formatValue: FormatValue) {
     items: [
       (row: Record<string, unknown>) => ({
         name: options.grouped ? row.group : options.axisYTitle || row[key],
-        value: formatValue(row.value),
+        value:
+          key === 'time' && typeof row.valueLabel === 'string'
+            ? row.valueLabel
+            : formatValue(row.value),
       }),
     ],
   };
