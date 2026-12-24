@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-ceed4d955eb3b337.js"
+8:"static/chunks/2243-e94574b78b8d0f92.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -12,19 +12,19 @@ d:I[93638,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"$c"]
 e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"]
 13:"static/chunks/2e647965-6739eae3b572a4ac.js"
 14:"static/chunks/b3ad760f-5fafb13196d1a785.js"
-15:"static/chunks/06192fbd-94f7f16e5b94bc99.js"
+15:"static/chunks/1809e309-068dfb90b483c674.js"
 16:"static/chunks/8409-dd6fe13bd71068cc.js"
 17:"static/chunks/3765-e25005370d1cf020.js"
-18:"static/chunks/3754-629dc7baf771ce0e.js"
+18:"static/chunks/7821-da971dd4acf58153.js"
 19:"static/chunks/1639-4132ab974ef60aba.js"
 1a:"static/chunks/6128-851d4f207e922d27.js"
 1b:"static/chunks/2625-22ad5a091aa9e221.js"
-1c:"static/chunks/9681-7dc299f7cb83c2ad.js"
-1d:"static/chunks/8946-10f3023605f6239f.js"
+1c:"static/chunks/9681-2f713e4531b8c895.js"
+1d:"static/chunks/8946-878ffcfcef8e6a1a.js"
 1e:"static/chunks/1508-79dec695f94b3ff4.js"
-1f:"static/chunks/app/(zh)/zh/docs/page-a93425f567de94ba.js"
+1f:"static/chunks/app/(zh)/zh/docs/page-b60934d23cdff2f0.js"
 20:"LegacyDocRedirect"
-21:I[13646,["9185","$13","1600","$14","3645","$15","2348","$6","8409","$16","3765","$17","3754","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"$20"]
+21:I[13646,["9185","$13","1600","$14","6228","$15","2348","$6","8409","$16","3765","$17","7821","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"$20"]
 23:I[90484,[],"OutletBoundary"]
 24:"$Sreact.suspense"
 26:"ViewportBoundary"
@@ -41,18 +41,18 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 10:[["children",{"s":"docs","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.0"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L27",null,{"children":"$L28"}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":"$L2b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$2c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"OasGmITkuzUF3fKVI6nmO"}
+0:{"P":null,"c":["","zh","docs"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L27",null,{"children":"$L28"}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":"$L2b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$2c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"olRMno72IXtbxkiBXLgJ0"}
 4:C
 28:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 2d:I[86869,[],"IconMark"]
 25:null
 2b:[["$","title","0",{"children":"介绍 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2d","23",{}]]
-2e:I[90209,["9185","$13","1600","$14","3645","$15","2348","$6","8409","$16","3765","$17","3754","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"default"]
+2e:I[90209,["9185","$13","1600","$14","6228","$15","2348","$6","8409","$16","3765","$17","7821","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"default"]
 2f:"static/chunks/6643-04f9443207f25c06.js"
 30:"static/chunks/app/(zh)/zh/docs/layout-53b20f19bda72abd.js"
 31:I[86699,["2348","$6","2243","$8","6643","$2f","7858","$30"],"DocsNavigation"]
-43:I[96680,["9185","$13","1600","$14","3645","$15","2348","$6","8409","$16","3765","$17","3754","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"CopyAction"]
-44:I[22243,["9185","$13","1600","$14","3645","$15","2348","$6","8409","$16","3765","$17","3754","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"default"]
+43:I[96680,["9185","$13","1600","$14","6228","$15","2348","$6","8409","$16","3765","$17","7821","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"CopyAction"]
+44:I[22243,["9185","$13","1600","$14","6228","$15","2348","$6","8409","$16","3765","$17","7821","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"default"]
 32:T7b4,GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。
 
 <h2 id="choose-a-starting-point">选择起点</h2>
@@ -375,7 +375,7 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-36:T38e9,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+36:T38f5,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 <h2 id="number-format">数值格式</h2>
 
@@ -421,18 +421,18 @@ chart.render({
 {
   "type": "scatter",
   "data": [
-    { "x": 0.34, "y": "App", "group": "调整前", "sample": "1,240", "change": "+8 pp" },
-    { "x": 0.42, "y": "App", "group": "调整后" },
-    { "x": 0.3, "y": "网页", "group": "调整前", "sample": "860", "change": "0 pp" },
-    { "x": 0.3, "y": "网页", "group": "调整后" }
+    { "x": 0.34, "y": "App", "group": "Before", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "After" },
+    { "x": 0.3, "y": "Web", "group": "Before", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "Web", "group": "After" }
   ],
   "annotations": [
     { "type": "dumbbell" },
     {
       "type": "sideColumns",
       "columns": [
-        { "field": "sample", "title": "样本数" },
-        { "field": "change", "title": "变化" }
+        { "field": "sample", "title": "Sample" },
+        { "field": "change", "title": "Change" }
       ]
     }
   ],
@@ -440,7 +440,7 @@ chart.render({
 }
 ```
 
-只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或数值；省略时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
+只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或有限数值。省略、传 `null` 或值无效时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
 
 标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>` 标注类型。
 
@@ -453,17 +453,17 @@ chart.render({
   "type": "bullet",
   "data": [
     {
-      "category": "成都",
+      "category": "Chengdu",
       "measures": [28],
       "targets": [36],
       "ranges": [25, 36, 50],
-      "extra": "+112 人"
+      "extra": "+112 users"
     }
   ],
   "annotations": [
-    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "潜在增量" }] }
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "Potential gain" }] }
   ],
-  "axisYTitle": "激活率（%）"
+  "axisYTitle": "Activation (%)"
 }
 ```
 
@@ -1765,7 +1765,7 @@ gptVis.destroy(): void
 销毁 GPTVis 实例并清理已分配的资源。
 11:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["跳到正文"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"浏览文档"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L31",null,{"searchable":[{"slug":"introduction","text":"$32"},{"slug":"agent-skill","text":"$33"},{"slug":"quickstart","text":"$34"},{"slug":"syntax","text":"$35"},{"slug":"charts","text":"$36"},{"slug":"annotations","text":"$37"},{"slug":"streaming","text":"$38"},{"slug":"themes","text":"$39"},{"slug":"styles","text":"$3a"},{"slug":"integrations/frameworks","text":"$3b"},{"slug":"integrations/markdown","text":"$3c"},{"slug":"integrations/shadcn","text":"$3d"},{"slug":"integrations/ecosystem","text":"$3e"},{"slug":"reference/theme-spec","text":"$3f"},{"slug":"reference/annotation-options","text":"$40"},{"slug":"reference/api","text":"$41"}]}]]}],"$L42"]}]
 22:[["$","main",null,{"className":"docs-main","id":"docs-content","children":[["$","header",null,{"className":"docs-page-header site-paper-heading","children":[["$","div",null,{"className":"docs-page-toolbar","children":[["$","span",null,{"className":"site-eyebrow","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-3.5","aria-hidden":"true"}],"开始使用"]}],["$","$L43",null,{"text":"# 介绍\n\n面向 AI Agent 与应用的可视化库。\n\nGPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。\n\n## 选择起点\n\n- **在 Agent 中使用：** 安装 [chart-visualization Skill](/zh/docs/agent-skill)，选择图表、生成配置并创建可复用的主题。\n- **开发应用：** 按照 [SDK 快速开始](/zh/docs/quickstart)，在 JavaScript 或 TypeScript 中绘制第一张图表。\n- **查看效果：** 浏览[图表示例](/zh/examples)，或在[首页主题预览](/zh/#charts)中切换风格。\n\n## 统一可视化风格\n\n`theme` 支持统一颜色、字体和受支持的样式设置。同一个对象可用于统计图、关系图、表格和摘要。在[主题工作台](/zh/themes)中预览并下载 JSON，也可以让 Agent 根据品牌参考创建主题。\n\n自 **@antv/gpt-vis 1.3.0** 起支持自定义主题对象。内置预设可通过 `pop`、`midnight` 等名称使用；自定义风格需要传入完整的 JSON 对象。详见[主题与支持的名称](/zh/docs/themes)。\n\n## 模型输出，逐步呈现\n\nGPT-Vis 支持 [JSON 和 Syntax](/zh/docs/syntax)。处理流式响应时，随着文本到达，将累积的 Syntax 传给同一个实例。详见[流式渲染](/zh/docs/streaming)。\n\n## GPT-Vis 负责什么\n\n应用提供数据，GPT-Vis 负责绘制、默认样式和受支持的图表交互。[分析标注](/zh/docs/annotations)可计算排名、均值、求交等受支持的结果，并在相应图表中展示。数据库查询、预测和业务原因解释由使用它的 Agent 或应用负责。\n\n## 下一步\n\n[安装 Agent Skill](/zh/docs/agent-skill)、[通过 SDK 开始](/zh/docs/quickstart)，或浏览[全部图表类型](/zh/docs/charts)。\n","label":"复制 Markdown"}]]}],[["$","span","getting-started",{"id":"getting-started"}]],["$","h1",null,{"className":"site-page-title","children":"介绍"}],["$","p",null,{"className":"docs-description text-pretty","children":"面向 AI Agent 与应用的可视化库。"}]]}],["$","article",null,{"className":"docs-prose docs-introduction","children":[["$","p",null,{"children":"GPT-Vis 是面向 AI Agent 与应用的开源可视化库，通过简洁的 JSON 配置或可读的 Syntax 绘制多种可视化类型，包括统计图、关系图、表格和文字摘要。"}],"\n",["$","h2",null,{"id":"choose-a-starting-point","children":"选择起点"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"在 Agent 中使用："}]," 安装 ",["$","$L44",null,{"href":"/zh/docs/agent-skill","children":"chart-visualization Skill"}],"，选择图表、生成配置并创建可复用的主题。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"开发应用："}]," 按照 ",["$","$L44",null,{"href":"/zh/docs/quickstart","children":"SDK 快速开始"}],"，在 JavaScript 或 TypeScript 中绘制第一张图表。"]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"查看效果："}]," 浏览",["$","$L44",null,{"href":"/zh/examples","children":"图表示例"}],"，或在",["$","$L44",null,{"href":"/zh/#charts","children":"首页主题预览"}],"中切换风格。"]}],"\n"]}],"\n",["$","h2",null,{"id":"one-theme-across-your-visualizations","children":"统一可视化风格"}],"\n",["$","p",null,{"children":[["$","code",null,{"children":"theme"}]," 支持统一颜色、字体和受支持的样式设置。同一个对象可用于统计图、关系图、表格和摘要。在",["$","$L44",null,{"href":"/zh/themes","children":"主题工作台"}],"中预览并下载 JSON，也可以让 Agent 根据品牌参考创建主题。"]}],"\n",["$","p",null,{"children":["自 ",["$","strong",null,{"children":"@antv/gpt-vis 1.3.0"}]," 起支持自定义主题对象。内置预设可通过 ",["$","code",null,{"children":"pop"}],"、",["$","code",null,{"children":"midnight"}]," 等名称使用；自定义风格需要传入完整的 JSON 对象。详见",["$","$L44",null,{"href":"/zh/docs/themes","children":"主题与支持的名称"}],"。"]}],"\n",["$","h2",null,{"id":"model-output-rendered-as-it-arrives","children":"模型输出，逐步呈现"}],"\n",["$","p",null,{"children":["GPT-Vis 支持 ",["$","$L44",null,{"href":"/zh/docs/syntax","children":"JSON 和 Syntax"}],"。处理流式响应时，随着文本到达，将累积的 Syntax 传给同一个实例。详见",["$","$L44",null,{"href":"/zh/docs/streaming","children":"流式渲染"}],"。"]}],"\n",["$","h2",null,{"id":"what-gpt-vis-handles","children":"GPT-Vis 负责什么"}],"\n",["$","p",null,{"children":["应用提供数据，GPT-Vis 负责绘制、默认样式和受支持的图表交互。",["$","$L44",null,{"href":"/zh/docs/annotations","children":"分析标注"}],"可计算排名、均值、求交等受支持的结果，并在相应图表中展示。数据库查询、预测和业务原因解释由使用它的 Agent 或应用负责。"]}],"\n",["$","h2",null,{"id":"next-steps","children":"下一步"}],"\n",["$","p",null,{"children":[["$","$L44",null,{"href":"/zh/docs/agent-skill","children":"安装 Agent Skill"}],"、",["$","$L44",null,{"href":"/zh/docs/quickstart","children":"通过 SDK 开始"}],"，或浏览","$L45","。"]}]]}],"$L46","$L47","$L48"]}],"$L49"]
-4a:I[40042,["9185","$13","1600","$14","3645","$15","2348","$6","8409","$16","3765","$17","3754","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"DocsToc"]
+4a:I[40042,["9185","$13","1600","$14","6228","$15","2348","$6","8409","$16","3765","$17","7821","$18","2243","$8","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","6337","$1f"],"DocsToc"]
 42:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L44",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L2e",null,{"ref":"$undefined","icon":"$22:0:props:children:0:props:children:0:props:children:0:props:children:0:props:icon","className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"文档"}],["$","small",null,{"children":"16 篇使用指南"}]]}]]}],["$","$L31",null,{"searchable":"$11:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L2e",null,{"ref":"$undefined","icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"随时查阅文档。"}],["$","a",null,{"href":"/llms.txt","children":["AI 文档索引"," ",["$","$L2e",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["旧版文档：0.x"," ",["$","$L2e",null,{"ref":"$undefined","icon":"$42:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 45:["$","$L44",null,{"href":"/zh/docs/charts","children":"全部图表类型"}]
 46:["$","div",null,{"className":"docs-page-meta","children":["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/issues/new/choose","target":"_blank","rel":"noopener noreferrer","children":["反馈文档问题 ↗"," "]}]}]
