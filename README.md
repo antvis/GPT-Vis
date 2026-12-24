@@ -213,7 +213,7 @@ chart.render({
 **Panel charts:**
 
 Use `concat` for independent charts, or `facet` for one dataset split by a field. Both take
-objects only (no `vis` syntax or nesting). These examples target the source build, not 1.6.0.
+objects only (no `vis` syntax or nesting). Both layouts require GPT-Vis `1.6.1` or later.
 
 ```typescript
 import { GPTVis, type ConcatConfig, type FacetConfig } from '@antv/gpt-vis';
