@@ -174,6 +174,36 @@ describe('G2 native annotation adapter', () => {
     cleanup();
   });
 
+  it('reserves a right column when G2 wraps a transposed interval in a view', () => {
+    const data = [{ x: 'App', y: 42, sample: 1240 }];
+    const { chart } = setup(data);
+    chart.getContainer = () => ({ clientWidth: 480, clientHeight: 320 }) as HTMLElement;
+    chart.options({
+      type: 'view',
+      theme: theme.theme,
+      children: [
+        {
+          type: 'interval',
+          data,
+          encode: { x: 'x', y: 'y' },
+          coordinate: { transform: [{ type: 'transpose' }] },
+        },
+      ],
+    });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bar',
+      chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data, interval: true },
+      annotations: [{ type: 'sideColumns', columns: [{ field: 'sample', title: 'Sample' }] }],
+    });
+    const { marginRight, children } = chart.options() as Options;
+    expect(marginRight).toBeGreaterThan(0);
+    expect(children[1].data).toEqual([{ category: 'App', text: '1240' }]);
+    expect(children[2].data).toEqual([{ text: 'Sample' }]);
+  });
+
   it('preserves contribution space while side columns collapse and expand', () => {
     const data = [
       { x: 'A', y: 3 },
