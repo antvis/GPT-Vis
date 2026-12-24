@@ -7,8 +7,7 @@ import localStyles from './Dashboard.module.css';
 import { firstRecord, latestRecord, oilRecords, SOURCE_NOTE } from './data';
 import { oilChartTheme, oilColors } from './theme';
 
-const fmtNumber = (value: number) =>
-  value.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+const fmtNumber = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
 const fmtPct = (value: number) => `${value.toFixed(2)}%`;
 
 export default function CrudeOilDashboard() {
@@ -25,7 +24,9 @@ export default function CrudeOilDashboard() {
     { time: String(row.year), value: row.importDependencePct, group: '对外依存度' },
   ]);
 
-  const productionGrowth = ((latestRecord.production / firstRecord.production - 1) * 100).toFixed(1);
+  const productionGrowth = ((latestRecord.production / firstRecord.production - 1) * 100).toFixed(
+    1,
+  );
   const consumptionGrowth = (
     (latestRecord.apparentConsumption / firstRecord.apparentConsumption - 1) *
     100
@@ -152,9 +153,11 @@ export default function CrudeOilDashboard() {
           <p>
             十年间国内产量增长 {productionGrowth}%，表观消费量增长 {consumptionGrowth}
             %，产消缺口由 {fmtNumber(firstRecord.netImports)} 万吨扩大到{' '}
-            {fmtNumber(latestRecord.netImports)} 万吨。自给率从 {fmtPct(firstRecord.selfSufficiencyPct)}
+            {fmtNumber(latestRecord.netImports)} 万吨。自给率从{' '}
+            {fmtPct(firstRecord.selfSufficiencyPct)}
             降至 {fmtPct(latestRecord.selfSufficiencyPct)}，对外依存度升至{' '}
-            {fmtPct(latestRecord.importDependencePct)}（{peakYear} 年曾达 {fmtPct(peakDependence)} 峰值）。
+            {fmtPct(latestRecord.importDependencePct)}（{peakYear} 年曾达 {fmtPct(peakDependence)}{' '}
+            峰值）。
           </p>
         </aside>
 
@@ -163,7 +166,12 @@ export default function CrudeOilDashboard() {
             <h3 id="oil-detail">年度明细</h3>
             <p className={styles.muted}>2016—2025 · 单位万吨，自给率与依存度单位为 %</p>
           </header>
-          <div className={styles.tableScroll} role="region" aria-label="年度原油供需明细表" tabIndex={0}>
+          <div
+            className={styles.tableScroll}
+            role="region"
+            aria-label="年度原油供需明细表"
+            tabIndex={0}
+          >
             <table aria-labelledby="oil-detail">
               <thead>
                 <tr>
@@ -198,8 +206,9 @@ export default function CrudeOilDashboard() {
         <details className={styles.disclosure}>
           <summary>数据与指标口径</summary>
           <p>
-            研究对象为中国国内原油，时间范围为 2016—2025 年，数量单位统一为万吨。原油产量为国内原油年度生产量；
-            净进口量 = 进口量 − 出口量；表观消费量 = 国内原油产量 + 净进口量；自给率 = 产量 ÷ 表观消费量 ×
+            研究对象为中国国内原油，时间范围为 2016—2025
+            年，数量单位统一为万吨。原油产量为国内原油年度生产量； 净进口量 = 进口量 −
+            出口量；表观消费量 = 国内原油产量 + 净进口量；自给率 = 产量 ÷ 表观消费量 ×
             100%；对外依存度 = 100% − 自给率。{SOURCE_NOTE}
           </p>
         </details>
