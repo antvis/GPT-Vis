@@ -827,6 +827,20 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/examples/bullet-chart</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/bullet-chart" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/bullet-chart" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/examples/bullet-chart</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/bullet-chart" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/bullet-chart" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/examples/histogram</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/histogram" />
 <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/histogram" />

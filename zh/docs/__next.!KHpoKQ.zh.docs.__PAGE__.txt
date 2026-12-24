@@ -6,11 +6,11 @@
 a:"static/chunks/8409-dd6fe13bd71068cc.js"
 b:"static/chunks/3765-e25005370d1cf020.js"
 c:"static/chunks/7821-da971dd4acf58153.js"
-d:"static/chunks/2243-e94574b78b8d0f92.js"
+d:"static/chunks/2243-f31c6fa48875144f.js"
 e:"static/chunks/1639-4132ab974ef60aba.js"
 f:"static/chunks/6128-851d4f207e922d27.js"
 10:"static/chunks/2625-22ad5a091aa9e221.js"
-11:"static/chunks/9681-b4401a3a3ee82811.js"
+11:"static/chunks/9681-849102bde2530f2c.js"
 12:"static/chunks/8946-878ffcfcef8e6a1a.js"
 13:"static/chunks/1508-79dec695f94b3ff4.js"
 14:"static/chunks/app/(zh)/zh/docs/page-b60934d23cdff2f0.js"
@@ -30,11 +30,11 @@ f:"static/chunks/6128-851d4f207e922d27.js"
 3:[["children",{"s":"docs","h":32,"c":"$Q4"}]]
 2:[["children",{"s":"zh","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(zh)","h":112,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L27",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L29",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"介绍 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2b","23",{}]]}]}],null]}],null]}],"p":"$@2c","v":null,"s":"$25"}},"u":"$@2d","b":"9HqdI04b_5jyU01qx5Bru"}
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L27",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L29",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"介绍 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs"}],["$","meta","8",{"property":"og:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"介绍 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"面向 AI Agent 与应用的可视化库。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2b","23",{}]]}]}],null]}],null]}],"p":"$@2c","v":null,"s":"$25"}},"u":"$@2d","b":"9Ub1Ksd7wlR97oJJLL9-n"}
 2e:I[40042,["9185","$6","1600","$7","6228","$8","2348","$9","8409","$a","3765","$b","7821","$c","2243","$d","1639","$e","6128","$f","2625","$10","9681","$11","8946","$12","1508","$13","6337","$14"],"DocsToc"]
 2f:I[90484,[],"OutletBoundary"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
-:HL["/_next/static/css/31740e316c8e43ab.css","style"]
+:HL["/_next/static/css/172d7345073ba30f.css","style"]
 1a:["$","$L19",null,{"href":"/zh/docs/agent-skill","children":"安装 Agent Skill"}]
 1b:["$","$L19",null,{"href":"/zh/docs/quickstart","children":"通过 SDK 开始"}]
 1c:["$","$L19",null,{"href":"/zh/docs/charts","children":"全部图表类型"}]
@@ -43,7 +43,7 @@ f:"static/chunks/6128-851d4f207e922d27.js"
 1f:["$","footer",null,{"className":"docs-footer","children":"GPT-Vis · AntV 开源项目 · MIT 许可协议"}]
 20:["$","$L2e","introduction",{}]
 21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bb878ce11e45ccf6.css","precedence":"next"}]
-22:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/31740e316c8e43ab.css","precedence":"next"}]
+22:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/172d7345073ba30f.css","precedence":"next"}]
 23:["$","$L2f",null,{"children":["$","$2a",null,{"name":"Next.MetadataOutlet","children":"$@30"}]}]
 2d:true
 30:null

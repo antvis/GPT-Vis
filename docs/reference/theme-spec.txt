@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-e94574b78b8d0f92.js"
+8:"static/chunks/2243-f31c6fa48875144f.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -20,13 +20,13 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 :HL["/_next/static/css/757452cfab2caa48.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
-:HL["/_next/static/css/31740e316c8e43ab.css","style"]
+:HL["/_next/static/css/172d7345073ba30f.css","style"]
 4:X
-12:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bb878ce11e45ccf6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/31740e316c8e43ab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":false,"v":null}}]]
+12:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bb878ce11e45ccf6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/172d7345073ba30f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":false,"v":null}}]]
 11:[["children",{"s":{"n":"slug","t":"c","k":"reference/theme-spec","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q12"}]]
 f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
 5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs","reference","theme-spec"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"9HqdI04b_5jyU01qx5Bru"}
+0:{"P":null,"c":["","docs","reference","theme-spec"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"9Ub1Ksd7wlR97oJJLL9-n"}
 4:C
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1e:I[86869,[],"IconMark"]
@@ -41,7 +41,7 @@ f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$",
 25:"static/chunks/1639-4132ab974ef60aba.js"
 26:"static/chunks/6128-851d4f207e922d27.js"
 27:"static/chunks/2625-22ad5a091aa9e221.js"
-28:"static/chunks/9681-b4401a3a3ee82811.js"
+28:"static/chunks/9681-849102bde2530f2c.js"
 29:"static/chunks/8946-878ffcfcef8e6a1a.js"
 2a:"static/chunks/1508-79dec695f94b3ff4.js"
 2b:"static/chunks/app/(en)/docs/page-7a84b30e03b5488c.js"
@@ -370,7 +370,7 @@ Use a JSON configuration to add an `annotations` array to a supported chart. Cha
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-34:T3b4e,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+34:T3c7b,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 <h2 id="number-format">Number formats</h2>
 
@@ -441,6 +441,8 @@ Axis-specific annotations refer to the same `x` and `y`. With categories on `y`,
 
 ## Bullet charts
 
+Available from GPT-Vis `1.6.1`. Try the [live bullet chart examples](/examples/bullet-chart#visual-examples) or see the [configuration options](/examples/bullet-chart#options).
+
 Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
 
 ```json
@@ -476,6 +478,7 @@ For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ 
 | ----------------------- | -------------------------------------------------------------------------------------------- |
 | Change over time        | [Line](/examples/line-chart), [Area](/examples/area-chart)                                   |
 | Compare categories      | [Bar](/examples/bar-chart), [Column](/examples/column-chart), [Radar](/examples/radar-chart) |
+| Compare against targets | [Bullet](/examples/bullet-chart)                                                             |
 | Combine two measures    | [Dual axes](/examples/dual-axes)                                                             |
 | Show sequential changes | [Waterfall](/examples/waterfall-chart)                                                       |
 
@@ -552,7 +555,7 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-35:T7f82,GPT-Vis provides **31 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
+35:T800d,GPT-Vis provides **31 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
 [Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -585,7 +588,7 @@ The mean uses the chart’s existing `value` mapping. It draws a dashed referenc
 
 Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y` even when one axis contains categories. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
 
-Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/docs/charts#bullet-charts) works on categorical scatter, bullet, bar, and column charts.
+Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/examples/annotations/sideColumns) works on categorical scatter, bullet, bar, and column charts. The [bullet chart example](/examples/annotations/sideColumns#chart-example-bullet) displays the gap to target supplied in each row.
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
@@ -1311,7 +1314,7 @@ MDX can import your chart component directly. In server-rendered frameworks, kee
 Pass the shared theme configuration when each chart instance is created. For streamed Markdown, preserve chart instances where possible and update them with the accumulated Syntax; repeatedly replacing the entire HTML also recreates the charts.
 
 See [streaming rendering](/docs/streaming) and the [Markdown ecosystem](/docs/integrations/ecosystem) for related adapters.
-3b:T11d0,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
+3b:T124d,Use `npx shadcn@latest add` to copy GPT-Vis React components into your project. Two options: the base component (accepts any chart via vis syntax or config objects), or typed individual components for each chart type with dedicated `config` props.
 
 ## Base Component
 
@@ -1365,9 +1368,10 @@ Install any chart component by name. The base component is automatically include
 ```bash
 npx shadcn@latest add @gpt-vis/line
 npx shadcn@latest add @gpt-vis/heatmap
+npx shadcn@latest add @gpt-vis/bullet
 ```
 
-Each command copies the chart component and the base `gpt-vis.tsx` into `src/components/ui/`. There is no separate npm package for the component. The `@gpt-vis/heatmap` component requires `@antv/gpt-vis` `1.6.0` or later for `HeatmapConfig`.
+Each command copies the chart component and the base `gpt-vis.tsx` into `src/components/ui/`. There is no separate npm package for the component. The `@antv/gpt-vis` SDK provides `HeatmapConfig` from `1.6.0` and `BulletConfig` from `1.6.1`.
 
 ### Using typed components
 
@@ -1420,6 +1424,8 @@ Install name pattern: `@gpt-vis/<type>`
 - `pie` — Proportions & donuts
 
 - `bar` — Horizontal comparison
+
+- `bullet` — [Actual values, targets, and performance bands](/examples/bullet-chart)
 
 - `column` — Vertical comparison
 

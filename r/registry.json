@@ -75,6 +75,25 @@
       ]
     },
     {
+      "name": "bullet",
+      "type": "registry:ui",
+      "title": "GPT-Vis Bullet Chart",
+      "description": "Compare actual values with targets and performance bands for each category.",
+      "dependencies": ["@antv/gpt-vis", "clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "cn/block/gpt-vis/gpt-vis.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gpt-vis.tsx"
+        },
+        {
+          "path": "cn/block/gpt-vis/bullet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bullet.tsx"
+        }
+      ]
+    },
+    {
       "name": "column",
       "type": "registry:ui",
       "title": "GPT-Vis Column Chart",
