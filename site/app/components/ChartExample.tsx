@@ -3,6 +3,7 @@
 import { useLocale, useTranslation } from './I18nProvider';
 
 import { useMemo, useState } from 'react';
+import { ExampleScene, type Scene } from '../examples/components/ExampleScene';
 import { exampleCode, presetThemeId } from '../examples/example-code';
 import { sdkAvailabilityLabel, type SdkAvailability } from '../examples/sdk-availability';
 import { localizeSample } from '../lib/i18n';
@@ -19,6 +20,7 @@ interface ChartExampleProps {
   dsl?: string;
   json?: Record<string, unknown>;
   chartId: string;
+  scene?: Scene;
   context?: { summary: string; source: { name: string; href: string } };
   sdkAvailability?: SdkAvailability;
 }
@@ -28,6 +30,7 @@ export function ChartExample({
   dsl,
   json,
   chartId,
+  scene,
   context,
   sdkAvailability,
 }: ChartExampleProps) {
@@ -45,9 +48,20 @@ export function ChartExample({
     [input, locale, theme],
   );
   const syntaxLabel = !supportsJson || !presetThemeId(theme) ? 'Syntax + JavaScript' : 'Syntax';
+  const chart = (
+    <ChartPreview
+      wrapper
+      deferUntilVisible
+      dsl={dsl}
+      json={json}
+      codeFormat={syntax}
+      chartId={chartId}
+      className="h-full min-h-0"
+    />
+  );
 
   return (
-    <div className="example-live-card">
+    <div className="example-live-card" id={scene?.id}>
       <div className="example-live-toolbar">
         <p>
           <span className="example-live-dot" aria-hidden="true" />
@@ -90,6 +104,7 @@ export function ChartExample({
         <p className="example-sdk-note">{sdkAvailabilityLabel(sdkAvailability, t)}</p>
       )}
       <div
+        data-scene={scene?.type}
         className={
           isPanelLayout ? 'example-live-preview example-live-panels' : 'example-live-preview'
         }
@@ -105,15 +120,13 @@ export function ChartExample({
           inert={showCode}
           style={{ visibility: showCode ? 'hidden' : undefined }}
         >
-          <ChartPreview
-            wrapper
-            deferUntilVisible
-            dsl={dsl}
-            json={json}
-            codeFormat={syntax}
-            chartId={chartId}
-            className="h-full min-h-0"
-          />
+          {scene ? (
+            <ExampleScene scene={scene} codeFormat={syntax} chartId={chartId}>
+              {chart}
+            </ExampleScene>
+          ) : (
+            chart
+          )}
         </div>
       </div>
     </div>

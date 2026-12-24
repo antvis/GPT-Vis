@@ -113,6 +113,42 @@ style
   });
 });
 
+describe('render - compact line', () => {
+  it('shows a lone point without duplicating its tooltip', () => {
+    const chart = Line(options);
+    const item = { time: 1, value: 1000, valueLabel: '1,000' };
+    chart.render({ data: [item], compact: true });
+    const [line, point] = chartOptions.at(-1).children;
+    expect(line.tooltip.items[0](item)).toEqual({ name: 1, value: '1,000' });
+    expect(point).toMatchObject({ type: 'point', tooltip: false });
+    expect(point.style.visibility(item)).toBe('visible');
+    chart.destroy();
+  });
+
+  it('restores the regular line and its points after a static thumbnail', () => {
+    const chart = Line({ ...options, width: 120, height: 28 });
+    const data = [
+      { time: 1, value: 1000 },
+      { time: 2, value: 1001 },
+    ];
+    chart.render({ data, compact: true, tooltip: false });
+    expect(chartOptions.at(-1)).toMatchObject({
+      interaction: { tooltip: false },
+      children: [{ type: 'line', animate: false, tooltip: false }],
+    });
+
+    chart.render({ data, title: 'Visible' });
+    expect(chartOptions.at(-1)).toMatchObject({
+      title: { title: 'Visible' },
+      axis: { x: {}, y: {} },
+      interaction: { tooltip: { crosshairs: true } },
+      scale: { y: { nice: true } },
+      children: [{ type: 'line' }, { type: 'point' }],
+    });
+    chart.destroy();
+  });
+});
+
 describe('render - line theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;

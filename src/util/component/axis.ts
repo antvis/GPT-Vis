@@ -1,6 +1,7 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
+import type { CompactMode } from '../compact';
 import { resolveContainer } from '../container';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
@@ -17,6 +18,13 @@ type CartesianAxisOptions = {
   axisYFormat?: string;
   locale?: string;
   maxRotatedLabelWidth?: number;
+};
+
+type TimeAxisOptions = CartesianAxisOptions & {
+  chart: { type: 'line' | 'area' };
+  compact: CompactMode;
+  data: readonly { time: string | number; value: number; valueLabel?: string }[];
+  extent?: ReturnType<typeof getPaddedExtent>;
 };
 
 type IntervalAxisChart = {
@@ -84,15 +92,74 @@ export function getAxis(
 ): ReturnType<typeof getMatrixAxis>;
 export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<typeof getRadarAxis>;
 export function getAxis(
+  options: TimeAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getCompactTimeAxis> | ReturnType<typeof getCartesianAxis>;
+export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | TimeAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
+  if ('compact' in options && options.compact.enabled) {
+    switch (options.chart.type) {
+      case 'line':
+      case 'area':
+        return getCompactTimeAxis(options);
+    }
+  }
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
+}
+
+function getCompactTimeAxis(options: TimeAxisOptions) {
+  const { compact, data, extent } = options;
+  return {
+    axis: compact.axisLabels && data.length > 0 && sparseTimeLabels(options),
+    timeScale: data.every(({ time }) => typeof time === 'number')
+      ? { nice: false }
+      : { type: 'point', padding: 0 },
+    valueScale: { nice: false, zero: !extent, domain: extent?.domain },
+    layout: () => (compact.axisLabels ? { paddingTop: 4, paddingRight: 6 } : { padding: 4 }),
+    bind: undefined,
+    crosshair: undefined,
+    measureBottom: undefined,
+  };
+}
+
+function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: TimeAxisOptions) {
+  const ticks = extent?.ticks;
+  const formatY = getAxisFormatter(axisYFormat, locale);
+  const axis = { title: false, line: false, tick: false, labelAutoRotate: false, labelSpacing: 4 };
+  const times = [...new Set(data.map((d) => d.time))];
+  if (times.every((time): time is number => typeof time === 'number')) times.sort((a, b) => a - b);
+  const last = times.length - 1;
+  const dates = times.filter((_, i) => i === 0 || i === Math.floor(last / 2) || i === last);
+  return {
+    x: {
+      ...axis,
+      grid: false,
+      labelFormatter: resolveNumberFormatter(axisXFormat),
+      tickMethod: () => dates,
+      labelTextAlign: (_: unknown, i: number) =>
+        dates.length === 1
+          ? 'center'
+          : i === 0
+            ? 'left'
+            : i === dates.length - 1
+              ? 'right'
+              : 'center',
+    },
+    y: {
+      ...axis,
+      gridFilter: () => true,
+      tickMethod: (min: number, max: number) => ticks ?? [min, max],
+      labelFormatter: (value: number, i: number) =>
+        (ticks && data.find((d) => d.value === ticks[i])?.valueLabel) ?? formatY(value, i, ticks),
+    },
+  };
 }
 
 function getMatrixAxis(options: MatrixAxisOptions, theme: Theme) {
@@ -232,6 +299,7 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
       };
     },
     crosshair: { formatX: numericX ? formatX : undefined, formatY },
+    timeScale: undefined,
     valueScale: value?.scale,
     referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],
     measureBottom: category?.measureBottom,
@@ -282,6 +350,21 @@ function getAxisRules(chart?: AxisChart): AxisRules {
     default:
       return {};
   }
+}
+
+/** Fit a padded domain while keeping tick labels at the observed extrema. */
+export function getPaddedExtent(data: readonly { value: number }[]) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const { value } of data) {
+    if (!Number.isFinite(value)) continue;
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  if (min > max) return;
+  const span = max - min;
+  const gap = span ? span / 10 : Math.abs(min) * 0.01 || 1;
+  return { domain: [min - gap, max + gap], ticks: span ? [min, max] : [min] };
 }
 
 export function getIntervalExtent({ type, data, stacked }: IntervalAxisChart): [number, number] {

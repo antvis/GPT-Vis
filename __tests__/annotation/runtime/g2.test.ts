@@ -1176,6 +1176,31 @@ describe('G2 native annotation adapter', () => {
     expect(markers[0][1]).toBeCloseTo(60, 5);
   });
 
+  it.each([false, true])(
+    'raises area points above reference lines only in compact mode (%s)',
+    (compact) => {
+      const data = [
+        { x: 2, y: 4 },
+        { x: 3, y: 5 },
+      ];
+      const { chart, marks } = setup(data, { view: true });
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'area',
+        compact,
+        chart,
+        annotations: [
+          { type: 'point', data: data[0], label: '' },
+          { type: 'path', data: { x: 2 } },
+        ],
+        mapping: { x: 'x', y: 'y', data },
+        themeObject: theme,
+      });
+      const [point, reference] = marks();
+      expect(point.zIndex > reference.zIndex).toBe(compact);
+    },
+  );
+
   it.each(['line', 'area'] as const)(
     'draws merged %s observation highlights through point with native positions and paint',
     (chartType) => {

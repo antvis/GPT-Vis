@@ -7,7 +7,7 @@ type ChartConfig = {
   annotations?: readonly Pick<Annotation, 'type'>[];
   axisYFormat?: string;
   label?: DataLabelConfig;
-  tooltip?: TooltipConfig;
+  tooltip?: boolean | TooltipConfig;
 };
 
 /** Apply registered defaults before the renderer constructs any component options. */
@@ -24,7 +24,7 @@ export function withAnnotationDefaults<T extends ChartConfig, Args extends unkno
         ...config,
         axisYFormat: axisYFormat ?? format,
         label: label === undefined || label === true ? { format } : label,
-        tooltip: tooltip ?? { format },
+        tooltip: tooltip === undefined || tooltip === true ? { format } : tooltip,
       },
       ...args,
     );

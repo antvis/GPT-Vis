@@ -89,6 +89,58 @@ data
   });
 });
 
+describe('render - compact area', () => {
+  const data = [
+    { time: 1, value: 1000 },
+    { time: 2, value: 1001 },
+  ];
+
+  it('uses the padded lower bound only while rendering a compact area', () => {
+    const chart = Area({ ...options, width: 120, height: 28 });
+    chart.render({ data, compact: true, tooltip: false });
+    const mini = chartOptions.at(-1);
+    expect(mini).toMatchObject({
+      interaction: { tooltip: false },
+      children: [
+        { type: 'area', animate: false, tooltip: false },
+        { type: 'line', animate: false, tooltip: false },
+      ],
+    });
+    expect(mini.children[0].encode.y1()).toBe(999.9);
+
+    chart.render({ data, title: 'Visible' });
+    const regular = chartOptions.at(-1);
+    expect(regular.children[0].encode?.y1).toBeUndefined();
+    expect(regular).toMatchObject({
+      title: { title: 'Visible' },
+      axis: { x: {}, y: {} },
+      interaction: { tooltip: { crosshairs: true } },
+      scale: { y: { nice: true } },
+      children: [{ type: 'area' }, { type: 'line' }, { type: 'point' }],
+    });
+    chart.destroy();
+  });
+
+  it('keeps every row for stacking while marking only isolated observations', () => {
+    const chart = Area(options);
+    const series = [
+      { time: 1, group: 'A', value: 20 },
+      { time: 1, group: 'B', value: 80 },
+      { time: 2, group: 'A', value: 30 },
+    ];
+    chart.render({ compact: true, stack: true, data: series });
+    const view = chartOptions.at(-1);
+    expect(view.transform).toEqual([{ type: 'stackY' }]);
+    expect(view.scale.y.domain).toBeUndefined();
+    expect(view.children[0].encode?.y1).toBeUndefined();
+    const point = view.children.find(({ type }: { type: string }) => type === 'point');
+    expect(point.data).toBeUndefined();
+    expect(point.tooltip).toBe(false);
+    expect(series.map(point.style.visibility)).toEqual(['hidden', 'visible', 'hidden']);
+    chart.destroy();
+  });
+});
+
 describe('render - area theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;

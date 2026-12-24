@@ -1,3 +1,4 @@
+import type { CompactMode } from './compact';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
 export type ChartEnterAnimation = 'fadeIn' | 'pathIn' | 'growInX' | 'growInY' | 'waveIn';
@@ -10,8 +11,9 @@ const prefersReducedMotion = (): boolean =>
 export const getChartAnimation = (
   hasRendered: boolean,
   enterType?: ChartEnterAnimation,
+  compact?: CompactMode,
 ): false | Record<string, unknown> => {
-  if (hasRendered || prefersReducedMotion()) return false;
+  if (compact?.enabled || hasRendered || prefersReducedMotion()) return false;
 
   return {
     enter: {

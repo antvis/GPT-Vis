@@ -1,6 +1,7 @@
 import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
 import type { DataLabelConfig } from '../../types';
+import type { CompactMode } from '../compact';
 import { resolveChartLocale } from '../locale';
 import { formatCompactNumber, getPercentFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY, getChartVisualTokens } from '../tokens';
@@ -71,7 +72,7 @@ type HistogramLabelOptions = {
   locale?: string;
 };
 
-type SingleMarkOptions =
+type SingleMarkOptions = { compact?: CompactMode } & (
   | PieLabelOptions
   | (LabelOptions &
       (
@@ -80,7 +81,8 @@ type SingleMarkOptions =
         | { type: 'venn' }
         | { type: 'scatter' }
         | { type: 'bullet'; transposed: boolean }
-      ));
+      ))
+);
 
 export function getLabels(
   theme: Theme,
@@ -99,6 +101,7 @@ export function getLabels(
   if (options.type === 'liquid') return getLiquidLabel(options);
   if (options.type === 'funnel') return getFunnelLabels(theme, options);
   if (options.type === 'histogram') return getZeroLabels(options);
+  if (options.compact?.enabled && options.label === undefined) return [];
   if (options.type === 'bullet') {
     return getMarkLabels(theme, {
       ...options,

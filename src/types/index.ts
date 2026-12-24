@@ -12,6 +12,9 @@ export type DataLabelConfig = boolean | { format: string };
 /** D3 number format applied only to numeric tooltip values. */
 export type TooltipConfig = { format: string };
 
+/** Inline layout with optional sparse axis labels, without axis lines or ticks. */
+export type CompactConfig = boolean | { axisLabels?: boolean };
+
 /** Allow extra business fields on literals without requiring an index signature on interfaces. */
 export type WithFields<T> = T | (T & Record<string, unknown>);
 

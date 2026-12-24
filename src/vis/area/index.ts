@@ -3,26 +3,31 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
+  CompactConfig,
   ThemeStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
 import {
-  bindCrosshairAxisLabels,
+  bindSeriesInteraction,
   CHART_STYLE_DEFAULTS,
   createChart,
   getAxis,
   getChartAnimation,
   getChartTitle,
+  getCompact,
   getInteraction,
+  getIsolatedPoints,
   getLegend,
+  getPaddedExtent,
   getState,
   getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
+  seriesTooltipControls,
   type PanelContext,
 } from '../../util';
 
@@ -32,6 +37,8 @@ import {
 export type AreaDataItem = {
   time: string | number;
   value: number;
+  /** Preformatted value for tooltips and compact axis extrema. */
+  valueLabel?: string;
   group?: string;
 };
 
@@ -42,13 +49,15 @@ export interface AreaConfig {
   type?: 'area';
   data: AreaDataItem[];
   stack?: boolean;
+  compact?: CompactConfig;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
   axisXFormat?: string;
   axisYFormat?: string;
-  tooltip?: TooltipConfig;
+  legend?: boolean;
+  tooltip?: boolean | TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
@@ -60,6 +69,8 @@ export interface AreaConfig {
 export interface AreaInstance {
   render: (config: AreaConfig) => void;
   destroy: () => void;
+  showTooltip(time: string | number): void;
+  hideTooltip(): void;
 }
 
 const getLinearGradientColor = (color: string, backgroundColor = 'white') =>
@@ -99,50 +110,63 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
-  let cleanupCrosshairAxisLabels: (() => void) | null = null;
+  let cleanupInteraction: (() => void) | null = null;
 
   /**
    * Render the area chart with the given configuration.
    */
   const render = (config: AreaConfig): void => {
-    const {
-      data = [],
-      theme = chartTheme,
-      title,
-      subtitle,
-      axisXTitle,
-      axisYTitle,
-      stack = false,
-      style: localStyle = {},
-    } = config;
+    const { data = [], theme = chartTheme, stack = false, style: localStyle = {} } = config;
 
     // Clean up previous chart if exists
     if (chart) {
       cleanupAnnotations?.();
-      cleanupCrosshairAxisLabels?.();
-      cleanupCrosshairAxisLabels = null;
+      cleanupInteraction?.();
+      cleanupInteraction = null;
       chart.destroy();
     }
 
-    const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const cartesianAxisOptions = {
-      locale,
-      axisXFormat: config.axisXFormat,
-      axisYFormat: config.axisYFormat,
-      axisXTitle,
-      axisYTitle,
-      ...panelAxis(panel, data, 'time'),
-      container,
-      chartWidth: width,
-      chartHeight: height,
-    };
-
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const cartesianAxis = getAxis(
-      { ...cartesianAxisOptions, chart: { type: 'area' } },
+    const compact = getCompact(config.compact);
+    const hasGroupField = data[0]?.group !== undefined;
+    const stacked = stack && hasGroupField;
+    // Stacks derive the range after stackY. A shared panel owns its own domain.
+    const extent = compact.enabled && !stacked && !panel ? getPaddedExtent(data) : undefined;
+    const baseline = extent?.domain[0];
+    const axis = getAxis(
+      {
+        chart: { type: 'area' },
+        compact,
+        data,
+        extent,
+        axisXTitle: config.axisXTitle,
+        axisYTitle: config.axisYTitle,
+        axisXFormat: config.axisXFormat,
+        axisYFormat: config.axisYFormat,
+        ...panelAxis(panel, data, 'time'),
+        locale,
+        container,
+        chartWidth: width,
+        chartHeight: height,
+      },
       rendererTheme,
     );
+    const legend = getLegend({
+      visible: hasGroupField && !panel?.groups,
+      legend: config.legend,
+      compact,
+    });
+    const series = { type: 'area', grouped: hasGroupField, compact } as const;
+    const showTooltip = config.tooltip !== false;
+    const tooltip =
+      showTooltip &&
+      getTooltip({
+        ...series,
+        locale,
+        axisYTitle: config.axisYTitle,
+        tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
+      });
     const areaMark = {
       fillOpacity: CHART_STYLE_DEFAULTS.areaOpacity,
       ...appearance.mark.area,
@@ -159,88 +183,41 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       stroke: rendererTheme.view!.viewFill as string,
       ...appearance.mark.point,
     };
-    const baseTheme = rendererTheme.type;
 
     const lineWidth = lineMark.lineWidth;
     const colors = rendererTheme.category10 as string[];
     const backgroundColor = rendererTheme.view!.viewFill as string;
     const fillColor = getLinearGradientColor(colors[0] || DEFAULT_COLOR, backgroundColor);
     const areaOpacity = areaMark.fillOpacity ?? CHART_STYLE_DEFAULTS.areaOpacity;
-    const tooltip = getTooltip({
-      type: 'area',
-      tooltip: config.tooltip,
-      locale,
-      grouped: hasGroupField,
-      axisYTitle,
-    });
 
     // Create chart
     chart = createChart({ container, width, height });
 
-    // Configure chart encode and transform based on stack and group
-    let encode: any = {};
-    let transform: any = [];
-    const scaleConfig: any = { y: panel?.y ?? { nice: true }, ...(panel?.x && { x: panel.x }) };
-    let children: any = [];
+    const transform = stacked ? [{ type: 'stackY' }] : [];
+    const highlight = hasGroupField && !compact.enabled;
+    const children: any[] = [
+      {
+        type: 'area',
+        // Zero can be far outside a compact chart's visible domain.
+        ...(baseline !== undefined ? { encode: { y1: () => baseline } } : {}),
+        style: hasGroupField ? areaMark : { ...areaMark, fill: fillColor },
+        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
+        tooltip: false,
+        state: highlight ? getState({ type: 'area', opacity: areaOpacity }) : undefined,
+      },
+      {
+        type: 'line',
+        style: hasGroupField
+          ? lineMark
+          : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
+        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        tooltip,
+        state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
+      },
+    ];
 
-    if (hasGroupField && stack) {
-      // Stacked area chart
-      encode = { x: 'time', y: 'value', color: 'group' };
-      transform = [{ type: 'stackY' }];
-      scaleConfig.color = panelColor(data, colors, panel);
-      children = [
-        {
-          type: 'area',
-          style: areaMark,
-        },
-        { type: 'line', style: lineMark },
-      ];
-    } else if (hasGroupField) {
-      // Multi-line area chart (not stacked)
-      encode = { x: 'time', y: 'value', color: 'group' };
-      scaleConfig.color = panelColor(data, colors, panel);
-      children = [
-        {
-          type: 'area',
-          style: areaMark,
-        },
-        { type: 'line', style: lineMark },
-      ];
-    } else {
-      // Single area chart
-      encode = { x: 'time', y: 'value' };
-      children = [
-        {
-          type: 'area',
-          style: {
-            ...areaMark,
-            fill: fillColor,
-          },
-        },
-        {
-          type: 'line',
-          style: {
-            lineCap: 'round',
-            lineJoin: 'round',
-            ...lineMark,
-            stroke: colors[0],
-          },
-        },
-      ];
-    }
-
-    children = children.map((child: any) => ({
-      ...child,
-      animate: getChartAnimation(hasRendered, child.type === 'line' ? 'pathIn' : 'fadeIn'),
-      tooltip: child.type === 'line' ? tooltip : false,
-      state: hasGroupField
-        ? child.type === 'area'
-          ? getState({ type: 'area', opacity: areaOpacity })
-          : getState({ type: 'line', lineWidth })
-        : undefined,
-    }));
-
-    if (!hasGroupField && data.length <= 24) {
+    const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
+    if (compact.enabled ? isolated : !hasGroupField && data.length <= 24) {
       const { size: pointSize, ...pointMark } = pointStyle;
       children.push({
         type: 'point',
@@ -249,11 +226,12 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
           y: 'value',
           size: pointSize,
         },
-        animate: getChartAnimation(hasRendered, 'fadeIn'),
+        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
         tooltip: false,
         style: {
           ...pointMark,
-          fill: colors[0],
+          ...(!hasGroupField && { fill: colors[0] }),
+          ...isolated,
         },
       });
     }
@@ -264,17 +242,22 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: getChartTitle(title, subtitle),
-      encode,
+      encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       transform,
       children,
-      scale: scaleConfig,
-      axis: cartesianAxis.axis,
-      ...cartesianAxis.layout(),
-      ...panelPadding(panel, cartesianAxis.measureBottom),
-      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
-      interaction: getInteraction({ type: 'area', grouped: hasGroupField }),
-
+      ...compact.layout,
+      title: getChartTitle(config.title, config.subtitle, compact),
+      scale: {
+        ...(hasGroupField && { color: panelColor(data, colors, panel) }),
+        y: panel?.y ?? axis.valueScale ?? { nice: true },
+        ...((panel?.x || axis.timeScale) && { x: panel?.x ?? axis.timeScale }),
+      },
+      axis: axis.axis,
+      ...axis.layout(),
+      ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
+      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      legend,
+      interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
       theme: rendererTheme,
     };
 
@@ -283,14 +266,21 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       renderer: 'g2',
       chartType: 'area',
       locale,
+      compact: compact.enabled,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cartesianAxis.bind(chart);
-    cleanupCrosshairAxisLabels = bindCrosshairAxisLabels(chart, baseTheme, cartesianAxis.crosshair);
+    axis.bind?.(chart);
+    if (showTooltip)
+      cleanupInteraction = bindSeriesInteraction(
+        chart,
+        compact,
+        rendererTheme.type,
+        axis.crosshair,
+      );
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -302,8 +292,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     cleanupAnnotations?.();
     cleanupAnnotations = undefined;
     if (chart) {
-      cleanupCrosshairAxisLabels?.();
-      cleanupCrosshairAxisLabels = null;
+      cleanupInteraction?.();
+      cleanupInteraction = null;
       chart.destroy();
       chart = null;
     }
@@ -311,6 +301,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
+    ...seriesTooltipControls(() => chart),
     render: withAnnotationDefaults('area', render),
     destroy,
     fit: () => chart?.forceFit(),

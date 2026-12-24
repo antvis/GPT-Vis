@@ -31,6 +31,7 @@ description: 当用户需要根据数据和分析目标生成可视化、明确�
 无法用上表中的图表准确表达时，说明限制并选择合适的替代方案，不编造 `type`。
 
 - 无序分类比较用 `column` / `bar`，时间趋势用 `line` / `area`。
+- 指标卡或表格单元格里的迷你趋势图（sparkline）仍用 `line` / `area`。按[紧凑模式](references/trend-comparison.md#紧凑模式)选择交互和刻度，不生成 `type: 'sparkline'`。
 - 比较类目内的两个观测点时，用类目散点加 `dumbbell` 标注；对照实际值、逐类目标和绩效区间用 `bullet`。样本数、相对变化、判定等行级信息用 `sideColumns` 标注，不需要用透明条形借轴，也不需要逐点手写标注。
 - `pie` 用于同一整体的构成，通常不超过 5 类；类别多时考虑 `bar` 或 `treemap`。
 - 连续原始样本的分布用 `histogram`，多组分布比较用 `boxplot` / `violin`。

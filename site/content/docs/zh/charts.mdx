@@ -28,6 +28,35 @@ chart.render({
 
 条形图、柱状图和瀑布图会自动隐藏相互重叠的数值标签，优先保留最大值和最小值。分组和堆叠条形图、柱状图也遵循这一规则。启用标签不保证每个数值都能显示。可悬停在图形上通过 Tooltip 查看数值，或放大图表，让有足够空间的标签重新显示。
 
+<h2 id="compact">紧凑趋势图</h2>
+
+以下为源码预览，`1.6.1` 尚不支持。在[折线图](/zh/examples/line-chart#visual-examples)和[面积图](/zh/examples/area-chart#visual-examples)示例中可切换 JSON 和 Syntax。`compact` 是顶层布局选项，不改变容器尺寸，也不需要新的图表类型。
+
+| 场景 | 配置 | 效果 |
+| --- | --- | --- |
+| 指标卡 | `compact: true` | 隐藏标题、坐标轴、图例和入场动画，保留提示框、主题与标注 |
+| 静态表格缩图 | `compact: true, tooltip: false` | 同时关闭提示框、探针和悬浮标记 |
+| 分组趋势图 | `compact: true, legend: true` | 显示系列图例，面板已有共享图例时不重复显示 |
+| 详情图 | `compact: { axisLabels: true }` | 保留首、中、末时间和数值范围，不画轴线和刻度短线 |
+
+![紧凑折线图高点的提示框贴底，面积图低点的提示框贴顶](/images/compact-trends.png)
+
+点在绘图区上半部时提示框贴底，下半部时贴顶。各图默认独立缩放，不能用不同单元格中的曲线高度比较绝对值。
+
+```json
+{
+  "type": "area",
+  "compact": { "axisLabels": true },
+  "data": [
+    { "time": "06/01", "value": 42, "valueLabel": "42%" },
+    { "time": "06/02", "value": 49, "valueLabel": "49%" },
+    { "time": "06/03", "value": 46, "valueLabel": "46%" }
+  ]
+}
+```
+
+`valueLabel` 提供提示文本，不影响数值计算。极值刻度优先使用对应的 `valueLabel`；堆叠面积图保留堆叠基线，刻度按堆叠结果格式化。需要从外部选中时间点时，参见[趋势图实例方法](/zh/docs/reference/api#trend-tooltip)。
+
 <h2 id="bubble-scatter">气泡散点图</h2>
 
 `scatter.data[].size` 自 GPT-Vis `1.6.0` 起支持。

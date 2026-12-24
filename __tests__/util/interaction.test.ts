@@ -1,7 +1,62 @@
 import type { Chart } from '@antv/g2';
 import { EventEmitter } from 'node:events';
 import { expect, it, vi } from 'vitest';
-import { bindTouchTooltip } from '../../src/util/interaction';
+import { getCompact } from '../../src/util/compact';
+import {
+  bindSeriesInteraction,
+  bindTouchTooltip,
+  getInteraction,
+  seriesTooltipControls,
+} from '../../src/util/interaction';
+
+it('keeps only the latest keyboard selection until first paint and cancels it on close', () => {
+  const chart = new EventEmitter();
+  const emit = vi.spyOn(chart, 'emit');
+  const instance = Object.assign(chart, { getContext: () => ({ views: [] }) });
+  const controls = seriesTooltipControls(() => instance as unknown as Chart);
+  controls.showTooltip(1);
+  controls.hideTooltip();
+  expect(chart.listenerCount('afterrender')).toBe(0);
+  controls.showTooltip(2);
+  controls.showTooltip(3);
+  expect(chart.listenerCount('afterrender')).toBe(1);
+  expect(emit).toHaveBeenCalledTimes(1);
+  chart.emit('afterrender');
+  expect(emit).toHaveBeenLastCalledWith('tooltip:show', { data: { data: { x: 3 } } });
+});
+
+it('positions native tooltips without duplicating shared touch handlers and detaches listeners', () => {
+  const querySelector = vi.fn();
+  const chart = Object.assign(new EventEmitter(), {
+    getContainer: () => ({ querySelector }),
+    getContext: () => ({ views: [{}] }),
+  });
+  const cleanup = bindSeriesInteraction(chart as unknown as Chart, getCompact(true), 'default');
+  expect(chart.listenerCount('plot:pointerup')).toBe(0);
+  chart.emit('tooltip:show', { nativeEvent: false });
+  expect(querySelector).not.toHaveBeenCalled();
+  chart.emit('tooltip:show', { nativeEvent: true });
+  expect(querySelector).toHaveBeenCalledWith('.g2-tooltip');
+  cleanup();
+  expect(chart.eventNames()).toEqual([]);
+});
+
+it('does not enable a disabled tooltip when configuring touch interactions', () => {
+  vi.stubGlobal('navigator', { maxTouchPoints: 1 });
+  try {
+    const options = {
+      type: 'area',
+      grouped: true,
+      compact: getCompact(true),
+      color: 'blue',
+    } as const;
+    expect(getInteraction({ ...options, tooltip: false })).toEqual({ tooltip: false });
+    expect(getInteraction(options)).toMatchObject({ tooltip: { wait: 0, series: true } });
+    expect(getInteraction({ type: 'bullet' })).toMatchObject({ tooltip: { series: false } });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 it.each(['pointermove', 'pointercancel', 'beforedestroy'])(
   'cancels a pending tap on %s',

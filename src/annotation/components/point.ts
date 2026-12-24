@@ -63,7 +63,8 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
       const { colorChannel, outline: defaultOutline } = defaults.getAnnotationPointStyle(shape);
       const fill = annotation.style?.fill;
       const outline = preset?.outline ?? annotation.style?.stroke ?? defaultOutline;
-      const radius = size * (preset?.halo === false ? 1 : defaults.pulse.endScale);
+      const halo = preset?.halo ?? !(context.compact && annotation.pulse === false);
+      const radius = size * (halo ? defaults.pulse.endScale : 1);
       const data = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
       const positionsOf = (coordinate: Parameters<typeof context.position>[1]) =>
         preset?.visible?.() === false
@@ -106,6 +107,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
         shape,
         layer: preset?.layer,
         point: {
+          inheritStroke: annotation.style?.stroke === undefined && preset?.outline === undefined,
           size,
           radius,
           fallbackColor: stroke,
@@ -116,7 +118,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           outline,
           dimOpacity: preset?.dimOpacity,
           pulse: annotation.pulse,
-          halo: preset?.halo !== false,
+          halo,
         },
         encode: { size },
         data:
@@ -140,7 +142,7 @@ const drawG2: AnnotationDraw<'point', 'g2'> = (annotations, context) => {
           stroke: outline ?? stroke,
           lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.point,
           fill: fill ?? (line && colorChannel === 'fill' ? stroke : 'transparent'),
-          fillOpacity: preset?.fillOpacity ?? (line ? 1 : undefined),
+          fillOpacity: preset?.fillOpacity ?? (line || context.compact ? 1 : undefined),
         },
         geometry: (native) => (_index, scale, value, coordinate) => {
           const positions = resolve

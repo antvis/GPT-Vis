@@ -7,7 +7,10 @@
 ```ts
 {
   type: 'line';
-  data: { time: string | number; value: number; group?: string }[];
+  data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
+  compact?: boolean | { axisLabels?: boolean };
+  legend?: boolean;
+  tooltip?: boolean | { format: string };
   axisXTitle?: string;
   axisYTitle?: string;
 }
@@ -20,7 +23,10 @@
 ```ts
 {
   type: 'area';
-  data: { time: string | number; value: number; group?: string }[];
+  data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
+  compact?: boolean | { axisLabels?: boolean };
+  legend?: boolean;
+  tooltip?: boolean | { format: string };
   stack?: boolean;
   axisXTitle?: string;
   axisYTitle?: string;
@@ -28,6 +34,28 @@
 ```
 
 多系列累计趋势设置 `stack: true`。
+
+## 紧凑模式
+
+以下能力需要支持紧凑趋势图的 SDK，`1.6.1` 尚不支持。`compact` 放在图表顶层，不放进 `style`。集成时由宿主提供容器尺寸，`compact` 不设置宽高。
+
+- 指标卡：`compact: true`，保留悬浮提示。分组数据可设置 `legend: true` 显示系列图例，面板已有共享图例时不重复显示。
+- 表格静态缩图：再加 `tooltip: false`，同时关闭探针与悬浮标记。
+- 详情图：`compact: { axisLabels: true }` 显示少量时间和数值刻度，不显示轴线。Syntax 写顶层 `compact`，下一行缩进写 `axisLabels true`。
+
+```json
+{
+  "type": "line",
+  "compact": true,
+  "data": [
+    { "time": "06/01", "value": 42, "valueLabel": "42%" },
+    { "time": "06/02", "value": 49, "valueLabel": "49%" },
+    { "time": "06/03", "value": 46, "valueLabel": "46%" }
+  ]
+}
+```
+
+`valueLabel` 只控制展示，计算仍使用 `value`。普通紧凑图按本组数据缩放，不要依据不同单元格中曲线的高度比较绝对值。堆叠面积图由堆叠结果确定范围，不能把单项的 `valueLabel` 当作合计。
 
 ## `column` / `bar`
 

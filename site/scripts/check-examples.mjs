@@ -199,7 +199,32 @@ for (const chart of charts) {
     if (example.json.annotations?.length)
       assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
-    if (example.dsl && (example.json.type === 'heatmap' || example.json.type === 'histogram')) {
+    const compactTrend = example.json.compact && ['line', 'area'].includes(example.json.type);
+    if (compactTrend) assert.equal(availability(example), SDK_AVAILABILITY.compactTrends);
+    if (example.scene) {
+      const { scene, json } = example;
+      const table = scene.type === 'table';
+      const labels = table ? [scene.caption, ...scene.columns] : [scene.comparison];
+      for (const label of labels) assert.ok(messages[label], label);
+      const rows = table ? [{ ...scene.first, json }, ...scene.rows] : [{ ...scene, json }];
+      for (const row of rows) {
+        assert.ok(messages[row.label], row.label);
+        if (row.dsl) assert.deepEqual(parse(row.dsl), row.json);
+        if (!compactTrend) continue;
+        const { data } = row.json;
+        assert.equal(row.value, data.at(-1).valueLabel);
+        assert.equal(row.change, (data.at(-1).value / data.at(-2).value - 1) * 100);
+        if (table) assert.equal(row.json.tooltip, false);
+        assert.deepEqual(
+          data.map((d) => d.time),
+          json.data.map((d) => d.time),
+        );
+      }
+    }
+    if (
+      example.dsl &&
+      (compactTrend || example.json.type === 'heatmap' || example.json.type === 'histogram')
+    ) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
           parse(localizeSample(example.dsl, locale)),
