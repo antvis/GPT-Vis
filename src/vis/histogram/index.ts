@@ -153,6 +153,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       },
       transform: [
         ...(intervals ? [] : [{ type: 'binX', y: 'count', thresholds: targetCount }]),
+        ...(continuous ? [] : [{ type: orderBins }]),
         ...(coloring ? [{ type: coloring.transform }] : []),
       ],
       style: continuous ? { minWidth: 1, ...intervalMark } : intervalMark,
@@ -398,6 +399,14 @@ function fixedBins(samples: number[], options: FixedWidth): Bin[] {
   }
   return [...bins.values()].sort((a, b) => a.x - b.x);
 }
+
+// Intervals use a band scale, whose domain otherwise keeps the order of the samples.
+const orderBins = (): ReturnType<typeof BinX> => (index, mark) => {
+  const { x, x1 } = mark.encode as { x: { value: number[] }; x1: { value: number[] } };
+  const edges = new Set(index.flatMap((i) => [x.value[i], x1.value[i]]));
+  const domain = [...edges].sort((a, b) => a - b);
+  return [index, { ...mark, scale: { ...mark.scale, x: { ...mark.scale?.x, domain } } }];
+};
 
 const bisectBin = bisector((threshold: number, [left, right]: [number, number]) => {
   const delta = threshold - (left / 2 + right / 2);

@@ -229,10 +229,18 @@ describe('render - histogram', () => {
     const mark = chartOptions.at(-1);
     expect(mark).toMatchObject({
       type: 'interval',
-      transform: [{ type: 'binX', y: 'count', thresholds: 2 }],
+      transform: [{ type: 'binX', y: 'count', thresholds: 2 }, { type: expect.any(Function) }],
     });
     expect(mark.data.map(mark.encode.x)).toEqual([0, 0, 1, 4]);
     expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(4);
+  });
+
+  it('orders interval bins by value for unsorted samples', async () => {
+    Histogram(options).render({ data: [78, 88, 60, 100, 95], binNumber: 5 });
+    const mark = chartOptions.at(-1);
+    const [, orderBins] = mark.transform;
+    const [, { scale }] = orderBins.type()(...(await automaticBins(mark)));
+    expect(scale.x.domain).toEqual([60, 70, 80, 90, 100, 110]);
   });
 
   it('uses the same G2 bins for targetCount and legacy binNumber', async () => {
@@ -265,7 +273,7 @@ describe('render - histogram', () => {
     Histogram(options).render({ data: [0, 1], binNumber: 1_001 });
     expect(chartOptions.at(-1)).toMatchObject({
       type: 'interval',
-      transform: [{ type: 'binX', y: 'count', thresholds: 1_001 }],
+      transform: [{ type: 'binX', y: 'count', thresholds: 1_001 }, { type: expect.any(Function) }],
     });
   });
 
