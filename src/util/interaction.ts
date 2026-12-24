@@ -6,10 +6,19 @@ type InteractionOptions =
   | { type: 'area' | 'radar'; grouped: boolean }
   | { type: 'pie' | 'word-cloud'; theme: string }
   | { type: 'heatmap'; legendFilter: boolean }
-  | { type: 'bullet' | 'violin' | 'histogram' | 'sankey' };
+  | { type: 'bullet' | 'violin' | 'histogram' | 'sankey' | 'waterfall' | 'boxplot' | 'treemap' };
 
 /** Configure how G2 responds to input; getTooltip owns the content of each mark. */
 export function getInteraction(options: InteractionOptions) {
+  const interaction = interactionDefaults(options);
+  // G2 throttles pointerenter, pointerdown and programmatic shows together. On
+  // touch screens the replay and a second tap must both reach the hit test.
+  if (!globalThis.navigator?.maxTouchPoints) return interaction;
+  const tooltip = 'tooltip' in interaction ? interaction.tooltip : undefined;
+  return { ...interaction, tooltip: { ...(typeof tooltip === 'object' && tooltip), wait: 0 } };
+}
+
+function interactionDefaults(options: InteractionOptions) {
   const delay = CHART_STYLE_DEFAULTS.interactionDelay;
   switch (options.type) {
     case 'line':
@@ -65,6 +74,10 @@ export function getInteraction(options: InteractionOptions) {
       return { legendFilter: false };
     case 'sankey':
       return { elementHighlight: true };
+    case 'waterfall':
+    case 'boxplot':
+    case 'treemap':
+      return {};
   }
 }
 
@@ -85,33 +98,63 @@ const getElementHoverScaleInteraction = (theme: string, shadow: boolean) => ({
   zIndex: 10,
 });
 
-/** G2 hides hover tooltips on pointerup. Reopen the tapped row after that native event. */
-export function bindTouchTooltip<T>(chart: Chart, accepts: (row: T) => boolean) {
-  if (typeof document === 'undefined') return;
-  const element = chart.getContainer();
+/** Replay G2's own hit (a datum or a series x) after its pointerup handler hides the tooltip. */
+export function bindTouchTooltip(chart: Chart, element: HTMLElement) {
   const { ownerDocument } = element;
-  const window = ownerDocument.defaultView!;
+  const view = ownerDocument?.defaultView;
+  if (!view || !view.navigator.maxTouchPoints) return;
+
+  let start: PointerEvent | undefined;
+  let hit: unknown;
   let frame = 0;
-  const hide = () => {
-    window.cancelAnimationFrame(frame);
-    chart.emit('tooltip:hide');
+  const reset = () => {
+    view.cancelAnimationFrame(frame);
+    start = undefined;
+    hit = undefined;
+    ownerDocument.removeEventListener('pointerdown', dismiss, true);
+    ownerDocument.removeEventListener('keydown', onKey);
   };
-  const onOutside = ({ target }: PointerEvent) => {
-    if (!element.contains(target as Node)) hide();
+  const dismiss = () => {
+    if (hit) chart.emit('tooltip:hide');
+    reset();
   };
-  const onEscape = ({ key }: KeyboardEvent) => {
-    if (key === 'Escape') hide();
+  const onKey = ({ key }: KeyboardEvent) => {
+    if (key === 'Escape') dismiss();
   };
-  chart.on('element:pointertap', (event: { pointerType?: string; data?: { data?: T } }) => {
-    if (event.pointerType !== 'touch' || !event.data?.data || !accepts(event.data.data)) return;
-    window.cancelAnimationFrame(frame);
-    frame = window.requestAnimationFrame(() => chart.emit('tooltip:show', { data: event.data }));
-  });
-  ownerDocument.addEventListener('pointerdown', onOutside);
-  ownerDocument.addEventListener('keydown', onEscape);
+  const onDown = (event: PointerEvent) => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    start = event;
+    ownerDocument.addEventListener('pointerdown', dismiss, true);
+    ownerDocument.addEventListener('keydown', onKey);
+  };
+  const onShow = (event: { nativeEvent?: boolean; data?: unknown }) => {
+    if (start && event.nativeEvent) hit = event.data;
+  };
+  const onMove = (event: PointerEvent) => {
+    if (
+      start &&
+      event.pointerId === start.pointerId &&
+      Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) > 8
+    )
+      reset();
+  };
+  const onUp = (event: PointerEvent) => {
+    if (!start || event.pointerId !== start.pointerId) return;
+    if (!hit) return reset();
+    start = undefined;
+    frame = view.requestAnimationFrame(() => chart.emit('tooltip:show', { data: hit }));
+  };
+  element.addEventListener('pointerdown', onDown, true);
+  element.addEventListener('pointermove', onMove, true);
+  element.addEventListener('pointercancel', dismiss, true);
+  element.addEventListener('pointerup', onUp, true);
+  chart.on('tooltip:show', onShow);
   chart.on('beforedestroy', () => {
-    window.cancelAnimationFrame(frame);
-    ownerDocument.removeEventListener('pointerdown', onOutside);
-    ownerDocument.removeEventListener('keydown', onEscape);
+    reset();
+    chart.off('tooltip:show', onShow);
+    element.removeEventListener('pointerdown', onDown, true);
+    element.removeEventListener('pointermove', onMove, true);
+    element.removeEventListener('pointercancel', dismiss, true);
+    element.removeEventListener('pointerup', onUp, true);
   });
 }

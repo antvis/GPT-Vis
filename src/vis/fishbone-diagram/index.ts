@@ -1,7 +1,7 @@
 import { Graph, treeToGraphData } from '@antv/g6';
 import { getThemeObject } from '../../theme/g6';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getGraphTitle } from '../../util';
+import { getGraphTitle, resolveContainer } from '../../util';
 
 export interface FishboneNode {
   name: string;
@@ -125,10 +125,7 @@ export const FishboneDiagram = (options: VisualizationOptions): FishboneDiagramI
       graph = null;
     }
 
-    const containerEl =
-      typeof container === 'string' ? document.querySelector<HTMLElement>(container) : container;
-
-    if (!containerEl) throw new Error('FishboneDiagram: container element not found');
+    const containerEl = resolveContainer(container);
 
     containerEl.innerHTML = '';
 

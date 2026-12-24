@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
@@ -8,6 +8,7 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
+  createChart,
   getChartTitle,
   getChartVisualTokens,
   getInteraction,
@@ -179,14 +180,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     });
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-      paddingLeft: 56,
-      paddingRight: 118,
-    });
+    chart = createChart({ container, width, height, paddingLeft: 56, paddingRight: 118 });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations

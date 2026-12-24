@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
@@ -12,6 +12,7 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartTitle,
   getColorLegend,
@@ -134,12 +135,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode and transform based on group/stack
     let encode: any = {};

@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -8,6 +8,7 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartTitle,
   getColorLegend,
@@ -146,12 +147,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     const hasMultipleSeries = parallelData.length > 1;
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations

@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { interpolateRgb } from '@antv/vendor/d3-interpolate';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
@@ -11,6 +11,7 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
+  createChart,
   getAxis,
   getCellHighlight,
   getChartTitle,
@@ -106,7 +107,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
     }
 
     destroy();
-    chart = new Chart({ container, width, height, autoFit: true });
+    chart = createChart({ container, width, height });
     const appearance = getThemeObject('heatmap', theme, style);
     const {
       theme: rendererTheme,

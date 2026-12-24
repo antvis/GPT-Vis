@@ -1,4 +1,4 @@
-import { Chart, type BinX } from '@antv/g2';
+import type { BinX, Chart } from '@antv/g2';
 import { bisector } from '@antv/vendor/d3-array';
 import { bindAnnotations } from '../../annotation';
 import { validateAnnotationTypes, type RendererAnnotation } from '../../annotation/registry';
@@ -10,6 +10,7 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
+  createChart,
   getAxis,
   getChartTitle,
   getChartVisualTokens,
@@ -136,12 +137,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     if (activeAnnotations) validateAnnotationTypes('g2', 'histogram', activeAnnotations);
 
     chart?.destroy();
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     const tooltip = getTooltip({
       tooltip: config.tooltip,

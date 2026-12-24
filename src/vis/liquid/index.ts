@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { CHART_FONT_FAMILY, getChartTitle, getLabels } from '../../util';
+import { CHART_FONT_FAMILY, createChart, getChartTitle, getLabels } from '../../util';
 
 // Default dimensions used for font size calculation when not explicitly provided
 const DEFAULT_WIDTH = 640;
@@ -100,12 +100,7 @@ export const Liquid = (options: VisualizationOptions): LiquidInstance => {
       baseTheme === 'dark' ? 'rgba(0, 0, 0, 0.32)' : 'rgba(15, 23, 42, 0.10)';
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations

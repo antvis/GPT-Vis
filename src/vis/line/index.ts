@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
@@ -11,6 +11,7 @@ import type {
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
   getChartTitle,
@@ -155,12 +156,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const pointAnimation = getChartAnimation(hasRendered, 'fadeIn');
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode based on whether there's a group field
     let encode: any = {};

@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
@@ -7,7 +7,16 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { addSafe, getAxis, getChartTitle, getLabels, getTooltip, subtractSafe } from '../../util';
+import {
+  addSafe,
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getTooltip,
+  subtractSafe,
+} from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -197,12 +206,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
     );
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -212,6 +216,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       type: 'view',
       data: transformedData,
       title: getChartTitle(title, subtitle),
+      interaction: getInteraction({ type: 'waterfall' }),
       axis: cartesianAxis.axis,
       scale: { y: cartesianAxis.valueScale },
       children: [

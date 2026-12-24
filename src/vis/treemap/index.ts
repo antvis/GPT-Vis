@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getChartTitle, getTooltip } from '../../util';
+import { createChart, getChartTitle, getInteraction, getTooltip } from '../../util';
 
 /**
  * TreemapDataItem is the type for each data item in the treemap chart.
@@ -98,12 +98,7 @@ export const Treemap = (options: VisualizationOptions): TreemapInstance => {
     const treemapStyle = appearance.mark.treemap;
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -119,6 +114,7 @@ export const Treemap = (options: VisualizationOptions): TreemapInstance => {
         },
       },
       title: getChartTitle(title, subtitle),
+      interaction: getInteraction({ type: 'treemap' }),
       layout: {
         tile: 'treemapBinary',
         paddingInner: 2,

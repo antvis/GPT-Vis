@@ -1,5 +1,5 @@
 import {
-  Chart,
+  type Chart,
   type MarkComponent,
   type ShapeComponent,
   type SingleMark,
@@ -17,7 +17,7 @@ import type {
   WithFields,
 } from '../../types';
 import {
-  bindTouchTooltip,
+  createChart,
   getAxis,
   getChartTitle,
   getColorLegend,
@@ -26,7 +26,6 @@ import {
   getState,
   getTooltip,
   resolveChartLocale,
-  resolveContainer,
 } from '../../util';
 
 const hoverKey = 'bullet-hover';
@@ -63,13 +62,12 @@ export interface BulletInstance {
 }
 
 export const Bullet = ({
-  container: target,
+  container,
   width,
   height,
   theme,
   locale,
 }: VisualizationOptions): BulletInstance => {
-  const container = resolveContainer(target);
   let chart: Chart | undefined;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -82,7 +80,7 @@ export const Bullet = ({
 
   const render = (config: BulletConfig) => {
     destroy();
-    chart = new Chart({ container, width, height, autoFit: true });
+    chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
       prepareBulletRows(config.data ?? [], locale);
@@ -267,7 +265,6 @@ export const Bullet = ({
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
-    bindTouchTooltip<PreparedRow>(chart, (row) => Boolean(row.source));
     chart.render();
   };
   return { render, destroy };

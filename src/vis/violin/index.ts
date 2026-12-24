@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { group, max, min, quantile } from '@antv/vendor/d3-array';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -7,7 +7,14 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getChartTitle, getColorLegend, getInteraction, getTooltip } from '../../util';
+import {
+  createChart,
+  getAxis,
+  getChartTitle,
+  getColorLegend,
+  getInteraction,
+  getTooltip,
+} from '../../util';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -111,12 +118,7 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     const densityStyle = appearance.mark.density;
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // KDE concatenates grouping fields with '-', so pass a single unambiguous key.
     const samples = data.map((datum) => ({

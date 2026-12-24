@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
@@ -10,6 +10,7 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
+  createChart,
   getChartAnimation,
   getChartTitle,
   getChartVisualTokens,
@@ -116,12 +117,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations

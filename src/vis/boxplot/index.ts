@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -6,7 +6,14 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getChartTitle, getColorLegend, getTooltip } from '../../util';
+import {
+  createChart,
+  getAxis,
+  getChartTitle,
+  getColorLegend,
+  getInteraction,
+  getTooltip,
+} from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -138,12 +145,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       : { ...boxStyle, point: false };
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -153,6 +155,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       type: 'boxplot',
       data,
       title: getChartTitle(title, subtitle),
+      interaction: getInteraction({ type: 'boxplot' }),
       encode: encode,
       tooltip: getTooltip({ type: 'boxplot', tooltip: config.tooltip, locale: options.locale }),
       axis: getAxis(

@@ -1,4 +1,5 @@
 export { getChartAnimation } from './animation';
+export { createChart } from './chart';
 export { getAxis } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
 export { getLabels } from './component/label';
@@ -16,7 +17,7 @@ export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
-export { bindTouchTooltip, getInteraction } from './interaction';
+export { getInteraction } from './interaction';
 export { resolveChartLocale } from './locale';
 export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';

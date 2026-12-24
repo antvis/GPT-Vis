@@ -1,4 +1,5 @@
 import { snapdom } from '@zumer/snapdom';
+import { resolveContainer } from '../util/container';
 import {
   createCheckIcon,
   createCopyIcon,
@@ -65,12 +66,7 @@ export function createVisWrapper(
   injectWrapperStyles();
 
   // Get container element
-  const containerElement =
-    typeof container === 'string' ? document.querySelector<HTMLElement>(container) : container;
-
-  if (!containerElement) {
-    throw new Error('Container element not found');
-  }
+  const containerElement = resolveContainer(container);
 
   const { syntax = '', locale = 'zh-CN' } = config;
   let chartType = config.chartType ?? '';

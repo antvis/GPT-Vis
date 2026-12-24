@@ -1,7 +1,7 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getChartTitle, getInteraction, getState } from '../../util';
+import { createChart, getChartTitle, getInteraction, getState } from '../../util';
 
 /**
  * SankeyDataItem is the type for each data item in the sankey chart.
@@ -87,12 +87,7 @@ export const Sankey = (options: VisualizationOptions): SankeyInstance => {
     const sankeyStyle = appearance.mark.sankey;
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations

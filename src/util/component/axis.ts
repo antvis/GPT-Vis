@@ -1,6 +1,7 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
+import { resolveContainer } from '../container';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
 
@@ -441,7 +442,7 @@ export function getCartesianSize({ container, chartWidth, chartHeight }: Cartesi
     typeof container === 'string'
       ? typeof document === 'undefined'
         ? null
-        : document.getElementById(container) || document.querySelector(container)
+        : resolveContainer(container)
       : container;
   return {
     width: element?.clientWidth || chartWidth || 640,

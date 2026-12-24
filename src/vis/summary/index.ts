@@ -4,6 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getAnnotationDefaults } from '../../theme/annotation';
 import { getThemeObject } from '../../theme/summary';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import { resolveContainer } from '../../util';
 
 /**
  * T8 syntax, or an object pairing syntax with text highlight annotations.
@@ -55,14 +56,7 @@ export interface SummaryInstance {
  * ```
  */
 export const Summary = (options: VisualizationOptions): SummaryInstance => {
-  const container =
-    typeof options.container === 'string'
-      ? document.querySelector(options.container)
-      : options.container;
-
-  if (!container) {
-    throw new Error('Container not found');
-  }
+  const container = resolveContainer(options.container);
 
   // Create a wrapper element for padding and theme background
   const wrapper = document.createElement('div');

@@ -306,6 +306,63 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
+  it.each(['Column', 'Line'] as const)(
+    'keeps the tapped %s tooltip until dismissal',
+    async (type) => {
+      const touch = await browser!.newContext({ ...browserOptions, hasTouch: true });
+      try {
+        const page = await touch.newPage();
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        page.setDefaultTimeout(3000);
+        await page.setContent(
+          '<style>body{margin:0}#chart{width:320px;height:320px}</style><div id="chart"></div>',
+        );
+        await page.addScriptTag({ path: bundle });
+        await page.evaluate((type) => {
+          const { Column, Line } = (window as unknown as { GPTVis: typeof import('../../src') })
+            .GPTVis;
+          if (type === 'Column') {
+            Column({ container: 'body > #chart' }).render({
+              data: [
+                { category: 'North', value: 15 },
+                { category: 'South', value: 14 },
+              ],
+            });
+          } else {
+            Line({ container: 'chart' }).render({
+              data: [
+                { time: 'North', value: 15 },
+                { time: 'South', value: 14 },
+              ],
+            });
+          }
+        }, type);
+        await stableScreenshot(page, errors);
+        const tip = page.locator('#chart .g2-tooltip');
+        for (const [x, text] of [
+          [125, 'North'],
+          [215, 'South'],
+        ] as const) {
+          await page.touchscreen.tap(x, 160);
+          await tip.filter({ hasText: text }).waitFor({ state: 'visible' });
+          await nextPaint(page);
+          assert.ok(await tip.isVisible());
+        }
+        await page.keyboard.press('Escape');
+        await tip.waitFor({ state: 'hidden' });
+        await page.touchscreen.tap(125, 160);
+        await tip.waitFor({ state: 'visible' });
+        await page.touchscreen.tap(2, 2);
+        await tip.waitFor({ state: 'hidden' });
+        assert.deepEqual(errors, []);
+      } finally {
+        await touch.close();
+      }
+    },
+    15000,
+  );
+
   it('shows a bullet row beyond the measure and keeps its tooltip open after a tap', async () => {
     const touch = await browser!.newContext({
       ...browserOptions,

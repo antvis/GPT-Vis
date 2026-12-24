@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -9,6 +9,7 @@ import type {
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
   getChartTitle,
@@ -164,12 +165,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const data = transformData(series, categories);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Sort series: column first, then line (line rendered last appears on top)
     const sortedSeries = series

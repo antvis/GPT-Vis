@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { bindAnnotations } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { parseKeyValue } from '../../syntax/parser';
@@ -13,6 +13,7 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
   getChartTitle,
@@ -195,12 +196,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     const hidePoints = pointSize === 0;
     const size = hidePoints
