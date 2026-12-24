@@ -1,8 +1,8 @@
-:HL["/_next/static/css/757452cfab2caa48.css","style"]
-:HL["/_next/static/css/172d7345073ba30f.css","style"]
+:HL["/_next/static/css/fdb35ca93ee59ce7.css","style"]
+:HL["/_next/static/css/31740e316c8e43ab.css","style"]
 :HL["/_next/static/css/6839419961af3301.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"demo-community-report","s":["collections","contribute"]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"gallery","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"b":"9Ub1Ksd7wlR97oJJLL9-n","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"P5Y6IZWy4hgJuaTMKUX0a","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

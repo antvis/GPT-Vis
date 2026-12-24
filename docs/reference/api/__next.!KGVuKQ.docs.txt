@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 8:"static/chunks/2348-468f976bd1205b6e.js"
 9:"static/chunks/8437-a99bc353990c8d42.js"
-a:"static/chunks/2243-f31c6fa48875144f.js"
+a:"static/chunks/2243-d3a35721ad642d75.js"
 b:"static/chunks/4856-6415dd7c99cebaf2.js"
 c:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 d:I[64790,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"I18nProvider"]
@@ -18,8 +18,8 @@ f:I[93638,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"$e"]
 18:"static/chunks/7821-da971dd4acf58153.js"
 19:"static/chunks/1639-4132ab974ef60aba.js"
 1a:"static/chunks/6128-851d4f207e922d27.js"
-1b:"static/chunks/2625-22ad5a091aa9e221.js"
-1c:"static/chunks/9681-849102bde2530f2c.js"
+1b:"static/chunks/2625-02f66053944e3592.js"
+1c:"static/chunks/9681-aac7cca6fe5b2ae5.js"
 1d:"static/chunks/8946-878ffcfcef8e6a1a.js"
 1e:"static/chunks/1508-79dec695f94b3ff4.js"
 1f:"static/chunks/app/(en)/docs/page-7a84b30e03b5488c.js"
@@ -27,7 +27,7 @@ f:I[93638,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"$e"]
 21:"static/chunks/6643-04f9443207f25c06.js"
 22:"static/chunks/app/(en)/docs/layout-6a4394caf655e15b.js"
 23:I[86699,["2348","$8","2243","$a","6643","$21","1058","$22"],"DocsNavigation"]
-:HL["/_next/static/css/757452cfab2caa48.css","style"]
+:HL["/_next/static/css/fdb35ca93ee59ce7.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 5:X
 5:C
@@ -352,7 +352,7 @@ Use a JSON configuration to add an `annotations` array to a supported chart. Cha
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-28:T3c7b,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+28:T437c,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 <h2 id="number-format">Number formats</h2>
 
@@ -381,6 +381,35 @@ Bar, column, bullet, scatter, waterfall, funnel, pie, liquid, and heatmap charts
 See live label examples for [bar](/examples/bar-chart#visual-examples), [column](/examples/column-chart#visual-examples), [waterfall](/examples/waterfall-chart#visual-examples), [funnel](/examples/funnel-chart#visual-examples), [pie](/examples/pie-chart#visual-examples), and [liquid](/examples/liquid-chart#visual-examples).
 
 Bar, column, and waterfall charts hide overlapping value labels, giving priority to the minimum and maximum values. This also applies to grouped and stacked bars and columns. Enabling labels does not guarantee that every value fits. Hover over a mark to see its value in the tooltip, or enlarge the chart to let hidden labels reappear.
+
+<h2 id="compact">Compact trends</h2>
+
+Source preview, not available in `1.6.1`. Try the [line](/examples/line-chart#visual-examples) and [area](/examples/area-chart#visual-examples) examples in JSON or Syntax. `compact` is a top-level layout option, not a new chart type. The host still sets the container size.
+
+| Context | Configuration | Result |
+| --- | --- | --- |
+| Metric card | `compact: true` | Hide titles, axes, legends and entrance animations. Keep tooltips, themes and annotations. |
+| Static table cell | `compact: true, tooltip: false` | Also disable the tooltip, crosshair and hover marker. |
+| Grouped trend | `compact: true, legend: true` | Show the series legend unless the panel already provides one. |
+| Detail view | `compact: { axisLabels: true }` | Show the first, middle and last times and the value range without axis lines or tick marks. |
+
+![A high point places the line tooltip at the bottom; a low point places the area tooltip at the top.](/images/compact-trends.png)
+
+The tooltip sits at the bottom for points in the upper half of the plot and at the top for points in the lower half. Charts scale independently by default, so do not compare absolute values by height across cells.
+
+```json
+{
+  "type": "area",
+  "compact": { "axisLabels": true },
+  "data": [
+    { "time": "06/01", "value": 42, "valueLabel": "42%" },
+    { "time": "06/02", "value": 49, "valueLabel": "49%" },
+    { "time": "06/03", "value": 46, "valueLabel": "46%" }
+  ]
+}
+```
+
+`valueLabel` supplies tooltip text without changing calculations. Compact trends use the corresponding `valueLabel` for extrema when provided. Stacked areas keep their baseline and format ticks from the stacked range. For external selection, see [trend chart instance methods](/docs/reference/api#trend-tooltip).
 
 <h2 id="bubble-scatter">Bubble scatter plots</h2>
 
@@ -1639,7 +1668,7 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
 Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
-33:T11cc,import { ChartPreview } from '@/app/components/ChartPreview';
+33:T155c,import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## Constructor
 
@@ -1666,6 +1695,28 @@ Renders a visualization. Accepts either:
 
 - A string — GPT-Vis markdown-like syntax starting with vis [chart-type] · [Syntax Guide →](/docs/syntax#visualization)
 - A GPTVisConfig object — plain config object with a type field and chart data · [JSON Config →](/docs/syntax#json-config)
+
+<h2 id="trend-tooltip">Trend chart instance methods</h2>
+
+Source preview: `showTooltip(time)` and `hideTooltip()` are methods on instances returned by `Line()` and `Area()`, not on `new GPTVis()`. Pass the original `time` value, including its type. For example, to select a point from an external control:
+
+```ts
+import { Line } from '@antv/gpt-vis';
+
+function mountTrend(container: HTMLElement, button: HTMLButtonElement) {
+  const chart = Line({ container, width: 240, height: 64 });
+  const data = [{ time: 'Mon', value: 42 }, { time: 'Tue', value: 49 }];
+  chart.render({ compact: true, data });
+  const select = () => chart.showTooltip(data[1].time);
+  button.addEventListener('focus', select);
+  button.addEventListener('blur', chart.hideTooltip);
+  return () => {
+    button.removeEventListener('focus', select);
+    button.removeEventListener('blur', chart.hideTooltip);
+    chart.destroy();
+  };
+}
+```
 
 ## Panel charts
 
@@ -1743,8 +1794,8 @@ gptVis.destroy(): void
 
 Destroys the GPTVis instance and cleans up all allocated resources.
 12:[["children",{"s":"docs","h":262176,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next"}]],["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L20",null,{"icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L20",null,{"icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L23",null,{"searchable":[{"slug":"introduction","text":"$24"},{"slug":"agent-skill","text":"$25"},{"slug":"quickstart","text":"$26"},{"slug":"syntax","text":"$27"},{"slug":"charts","text":"$28"},{"slug":"annotations","text":"$29"},{"slug":"streaming","text":"$2a"},{"slug":"themes","text":"$2b"},{"slug":"styles","text":"$2c"},{"slug":"integrations/frameworks","text":"$2d"},{"slug":"integrations/markdown","text":"$2e"},{"slug":"integrations/shadcn","text":"$2f"},{"slug":"integrations/ecosystem","text":"$30"},{"slug":"reference/theme-spec","text":"$31"},{"slug":"reference/annotation-options","text":"$32"},{"slug":"reference/api","text":"$33"}]}]]}],"$L34"]}]]}],"p":"$@35","v":null,"s":"$6"}}]]
-7:[["children",{"s":"(en)","h":262256,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"en","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
-0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"}},"u":"$@36","b":"9Ub1Ksd7wlR97oJJLL9-n"}
+7:[["children",{"s":"(en)","h":262256,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fdb35ca93ee59ce7.css","precedence":"next"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"en","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"}},"u":"$@36","b":"P5Y6IZWy4hgJuaTMKUX0a"}
 37:I[22243,["9185","$13","1600","$14","6228","$15","2348","$8","8409","$16","3765","$17","7821","$18","2243","$a","1639","$19","6128","$1a","2625","$1b","9681","$1c","8946","$1d","1508","$1e","4193","$1f"],"default"]
 34:["$","div",null,{"className":"docs-layout","children":[["$","aside",null,{"className":"docs-sidebar","children":[["$","$L37",null,{"href":"/docs","className":"docs-sidebar-heading","children":[["$","span",null,{"className":"docs-sidebar-mark","children":["$","$L20",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"size-4","aria-hidden":"true"}]}],["$","span",null,{"children":[["$","strong",null,{"children":"Documentation"}],["$","small",null,{"children":"16 guides to get you started"}]]}]]}],["$","$L23",null,{"searchable":"$12:0:1:d:r:props:children:1:props:children:1:props:children:1:props:searchable"}],["$","div",null,{"className":"docs-sidebar-footer","children":[["$","$L20",null,{"icon":{"name":"file-text","size":24,"node":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z","key":"1oefj6"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5","key":"wfsgrz"}],["path",{"d":"M10 9H8","key":"b1mrlr"}],["path",{"d":"M16 13H8","key":"t4e002"}],["path",{"d":"M16 17H8","key":"z1uh3a"}]]},"className":"size-4","aria-hidden":"true"}],["$","strong",null,{"children":"Take the docs with you."}],["$","a",null,{"href":"/llms.txt","children":["AI documentation index"," ",["$","$L20",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","a",null,{"href":"https://gpt-vis-0.x-site.antv.vision/","children":["Previous version: 0.x"," ",["$","$L20",null,{"icon":"$34:props:children:0:props:children:2:props:children:2:props:children:2:props:icon","className":"size-3.5","aria-hidden":"true"}]]}]]}]]}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}]
 6:300
