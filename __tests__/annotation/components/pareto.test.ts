@@ -3,17 +3,8 @@ import { Column, type ColumnConfig } from '../../../src/vis/column';
 import { chartOptions } from '../../helpers/renderers';
 
 vi.mock('@antv/g2', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@antv/g2')>();
-  const { MockChart } = await import('../../helpers/renderers');
-  return {
-    ...original,
-    Chart: class extends MockChart {
-      private library = original.stdlib();
-      getContext() {
-        return { library: this.library };
-      }
-    },
-  };
+  const { mockAnnotationRenderer } = await import('../../helpers/renderers');
+  return mockAnnotationRenderer(await importOriginal());
 });
 
 const rows = [
@@ -34,6 +25,49 @@ function render(data = rows, threshold = 0.8, options: Partial<ColumnConfig> = {
 describe('column Pareto annotation', () => {
   beforeEach(() => {
     chartOptions.length = 0;
+  });
+
+  it('uses percentages for Pareto unless overridden separately', () => {
+    const chart = Column({ container: {} as HTMLElement, locale: 'zh-CN' });
+    const data = [
+      { category: 'A', value: 0.75 },
+      { category: 'B', value: 0.25 },
+    ];
+    const annotations = [{ type: 'pareto' as const, threshold: 0.8 }];
+    chart.render({ data, annotations, label: true });
+    const spec = chartOptions.at(-1);
+    expect(spec.axis.y.labelFormatter(0.75)).toBe('75%');
+    expect(spec.children[0].labels[0].formatter(0.75)).toBe('75%');
+    expect(spec.children[0].tooltip.items[0](data[0])).toEqual({ name: '单项占比', value: '75%' });
+    chart.render({
+      data,
+      annotations,
+      axisYFormat: '.1%',
+      label: { format: '.2%' },
+      tooltip: { format: '.3f' },
+    });
+    const {
+      axis,
+      children: [column, line],
+    } = chartOptions.at(-1);
+    expect(axis.y.labelFormatter(0.75)).toBe('75.0%');
+    expect(column.labels[0].formatter(0.75)).toBe('75.00%');
+    expect(column.tooltip.items[0](data[0]).value).toBe('0.750');
+    expect(line.tooltip.items[0]({ share: 1 }).value).toBe('1.000');
+  });
+
+  it('keeps axis, label, tooltip and annotation overrides independent', () => {
+    const { children, axis } = render(rows, 0.8, {
+      axisYFormat: '.2f',
+      label: { format: '.1%' },
+      tooltip: { format: '.2%' },
+      annotations: [{ type: 'pareto', threshold: 0.8, format: '.3%' }],
+    });
+    expect(axis.y.labelFormatter(0.25)).toBe('0.25');
+    expect(children[0].labels[0].formatter(0.25)).toBe('25.0%');
+    expect(children[0].tooltip.items[0](rows[1]).value).toBe('25.00%');
+    expect(children[1].tooltip.items[0]({ share: 0.8 }).value).toBe('80.00%');
+    expect(children[4].labels[0].text()).toBe('80.000% threshold');
   });
 
   it('computes the native cumulative series and cutoff in column order', () => {
@@ -163,6 +197,24 @@ describe('column Pareto annotation', () => {
       label ? [label] : [],
     );
     expect(children[4].labels[0].text()).toBe('80% threshold');
+  });
+
+  it.each([true, false])('keeps the detail tooltip with Pareto (details first: %s)', (first) => {
+    const pareto = { type: 'pareto', threshold: 0.8 } as const;
+    const sideColumns = {
+      type: 'sideColumns',
+      columns: [{ field: 'context', title: 'Context' }],
+    } as const;
+    const data = [{ category: 'A', value: 1, context: '120 orders' }];
+    const {
+      children: [column],
+    } = render(data, 0.8, {
+      annotations: first ? [sideColumns, pareto] : [pareto, sideColumns],
+    });
+    expect(column.tooltip.items.map((item: (row: object) => unknown) => item(data[0]))).toEqual([
+      { name: 'Individual share', value: '100%' },
+      { name: 'Context', value: '120 orders' },
+    ]);
   });
 
   it('localizes both built-in legend entries without adding a naming option', () => {

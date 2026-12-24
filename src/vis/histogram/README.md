@@ -30,7 +30,7 @@
 | style.backgroundColor | string   | 选填     | -         | 背景颜色，合法颜色值                                |
 | style.palette         | string[] | 选填     | -         | 颜色映射，合法颜色值数组                            |
 
-`bin`（尚未随 SDK 发布）只接受一种模式：`{ mode: 'targetCount', count: 5 }` 指定大致箱数（`count` 为 1 到 1000 的整数），或 `{ mode: 'fixedWidth', width: 10, boundary: 0 }` 指定固定箱宽。`boundary` 可省略，默认 `0`，表示对齐边界，不是 X 轴起点。
+`bin`（自 GPT-Vis `1.6.1` 起支持）只接受一种模式：`{ mode: 'targetCount', count: 5 }` 指定大致箱数（`count` 为 1 到 1000 的整数），或 `{ mode: 'fixedWidth', width: 10, boundary: 0 }` 指定固定箱宽。`boundary` 可省略，默认 `0`，表示对齐边界，不是 X 轴起点。
 
 ## 示例
 

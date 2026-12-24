@@ -5,8 +5,10 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -15,6 +17,11 @@ import {
   getCategoryHighlightInteraction,
   getColorLegend,
   getLabels,
+  getTooltip,
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
 } from '../../util';
 
 /**
@@ -31,7 +38,7 @@ export type BarDataItem = {
  */
 export interface BarConfig {
   type?: 'bar';
-  data: BarDataItem[];
+  data: WithFields<BarDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;
@@ -40,6 +47,8 @@ export interface BarConfig {
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<BarDataItem, 'g2', 'bar'>[];
@@ -79,8 +88,12 @@ export interface BarInstance {
  * bar.destroy();
  * ```
  */
-export const Bar = (options: VisualizationOptions): BarInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+export const Bar = (options: VisualizationOptions): BarInstance => createBar(options);
+
+/** The composition host supplies a locked value scale instead of exposing new Bar options. */
+export function createBar(options: VisualizationOptions, panel?: PanelContext) {
+  const sharedScale = panel?.y;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -154,8 +167,10 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     const showLabel = label !== false;
     const cartesianAxis = getAxis(
       {
-        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel },
-        xValues: data.map(({ category }) => category),
+        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel, sharedScale },
+        locale,
+        axisYFormat: config.axisYFormat,
+        xValues: panel?.x?.domain ?? data.map(({ category }) => category),
         container,
         chartWidth: width,
         chartHeight: height,
@@ -175,19 +190,19 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       transform,
       labels: getLabels(rendererTheme, {
         type: 'bar',
+        locale,
         label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        type: 'bar',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
@@ -198,13 +213,15 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
         : interval),
       title: title ? { title, subtitle } : '',
       coordinate: { transform: [{ type: 'transpose' }] },
+      ...panelPadding(panel),
       scale: {
         y: cartesianAxis.valueScale,
-        ...(layout.grouped && showLabel ? { x: { paddingInner: 0.44 } } : {}),
-        ...(hasGroupField ? { color: { range: colors } } : {}),
+        ...(panel?.x ? { x: panel.x } : {}),
+        ...(layout.grouped && showLabel ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+        ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       },
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
@@ -216,6 +233,8 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bar',
+      locale,
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: {
@@ -227,7 +246,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**
@@ -245,5 +264,6 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

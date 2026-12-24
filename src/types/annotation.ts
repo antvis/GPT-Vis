@@ -42,6 +42,11 @@ export interface AnnotationOptions<TStyle extends LabelStyle = LabelStyle> {
   style?: TStyle;
 }
 
+type NumericAnnotationOptions<TStyle extends LabelStyle> = AnnotationOptions<TStyle> & {
+  /** D3 format for generated numeric values only. Explicit label text takes precedence. */
+  format?: string;
+};
+
 /** Select original observations without exposing renderer-specific fields. */
 type Selection<T extends object> = AnnotationData<T> | AnnotationData<T>[];
 
@@ -99,7 +104,7 @@ type TextOptions<T extends object> = AnnotationOptions & {
   label: string;
 };
 
-type SelectionOptions<T extends object> = AnnotationOptions<HighlightStyle> & {
+type SelectionOptions<T extends object> = NumericAnnotationOptions<HighlightStyle> & {
   /** Omit to analyze all input observations. */
   data?: Selection<T>;
 };
@@ -116,7 +121,9 @@ type RankOptions = AnnotationOptions<HighlightStyle> & {
   n: number;
 };
 
-type ThresholdOptions = AnnotationOptions<Omit<HighlightStyle, 'fillOpacity' | 'dimOpacity'>> & {
+type ThresholdOptions = NumericAnnotationOptions<
+  Omit<HighlightStyle, 'fillOpacity' | 'dimOpacity'>
+> & {
   threshold: number;
   /** Emphasize values above or below the threshold. Defaults to above. */
   direction?: 'above' | 'below';
@@ -124,7 +131,7 @@ type ThresholdOptions = AnnotationOptions<Omit<HighlightStyle, 'fillOpacity' | '
   inclusive?: boolean;
 };
 
-type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
+type AxisRangeOptions = NumericAnnotationOptions<RangeStyle> & {
   /** Numeric bounds are ordered; strings identify time or category boundaries. */
   range: [number, number] | [string, string];
 };
@@ -136,10 +143,10 @@ type FixedRangeBounds = {
 
 type RangeHighlightDefinition<T extends object> = {
   g2: SelectionOptions<T> & (FixedRangeBounds | BandOptions);
-  table: AnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
+  table: NumericAnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
 };
 
-type OutlierOptions = AnnotationOptions<HighlightStyle> & {
+type OutlierOptions = NumericAnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
   factor?: number;
 };
@@ -155,8 +162,8 @@ type CalculationDefinition<T extends object, Options> = {
   table: Options & { data: TableMapping<T> };
 };
 
-type StatisticOptions<T extends object> = AnnotationOptions<LineStyle> & {
-  /** Logical data axis, independent of chart transposition. Defaults to y. */
+type StatisticOptions<T extends object> = NumericAnnotationOptions<LineStyle> & {
+  /** Logical axis before transposition. Defaults to y, or x for categorical scatter. */
   axis?: 'x' | 'y';
   data?: Selection<T>;
 };
@@ -168,7 +175,7 @@ type CrossingOptions<T extends object> = AnnotationOptions<PointStyle> & {
   /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
   pulse?: boolean;
 } & (
-    | { threshold: number; data?: Selection<T> }
+    | { threshold: number; data?: Selection<T>; format?: string }
     | {
         threshold?: never;
         /** Compare the first selected series against the second. */
@@ -184,6 +191,10 @@ interface AnnotationDefinitions<T extends object> {
   };
   range: { g2: RangeOptions<T> };
   connector: { g2: ConnectorOptions<T>; g6: ConnectorOptions<T> };
+  dumbbell: { g2: { label?: never; style?: Omit<LineStyle, keyof LabelStyle> } };
+  sideColumns: {
+    g2: { columns: readonly { field: string; title?: string }[]; label?: never; style?: never };
+  };
   point: {
     g2: PointOptions<T> & {
       /** Draw dashed guides from the marker to the specified logical axes. */
@@ -214,13 +225,13 @@ interface AnnotationDefinitions<T extends object> {
   outlier: CalculationDefinition<T, OutlierOptions>;
   contribution: {
     /** Selected values are summed and divided by the total of all input observations. */
-    g2: AnnotationOptions<HighlightStyle> & { data: Selection<T> };
-    table: AnnotationOptions<HighlightStyle> & {
+    g2: NumericAnnotationOptions<HighlightStyle> & { data: Selection<T> };
+    table: NumericAnnotationOptions<HighlightStyle> & {
       data: TableMapping<T> & { row: Selection<T> };
     };
   };
   pareto: {
-    g2: AnnotationOptions<StrokeStyle> & {
+    g2: NumericAnnotationOptions<StrokeStyle> & {
       /** Inclusive cutoff in [0, 1]. The ranked column shares must cover the full total. */
       threshold: number;
     };
@@ -234,9 +245,9 @@ interface AnnotationDefinitions<T extends object> {
       p: number;
     };
   };
-  thresholdX: { g2: AnnotationOptions<LineStyle> & { threshold: string | number } };
+  thresholdX: { g2: NumericAnnotationOptions<LineStyle> & { threshold: string | number } };
   thresholdY: {
-    g2: AnnotationOptions<LineStyle> & {
+    g2: NumericAnnotationOptions<LineStyle> & {
       threshold: number;
       /** X-axis endpoints of the line. Omit to span the plot. */
       span?: AxisRangeOptions['range'];
@@ -244,11 +255,12 @@ interface AnnotationDefinitions<T extends object> {
   };
   target: {
     g2: AnnotationOptions<LineStyle> & { axis?: 'x' | 'y' } & (
-        { target: number; data?: never } | { target?: never; data: AnnotationData<T>[] }
+        | { target: number; data?: never; format?: string }
+        | { target?: never; data: AnnotationData<T>[] }
       );
   };
   event: {
-    g2: AnnotationOptions<LineStyle> & {
+    g2: NumericAnnotationOptions<LineStyle> & {
       /** An axis position, a complete coordinate, or a unique observation selector. */
       data: Selection<T>;
       axis?: 'x' | 'y';
@@ -257,7 +269,7 @@ interface AnnotationDefinitions<T extends object> {
   rangeX: { g2: AxisRangeOptions };
   rangeY: { g2: AxisRangeOptions };
   quadrant: {
-    g2: AnnotationOptions<RangeStyle> & {
+    g2: NumericAnnotationOptions<RangeStyle> & {
       /** Intersection of the two numeric dividers, using the chart's original axis fields. */
       data: AnnotationData<T>;
       /** Fill only this region. Omit to fill all four regions. */

@@ -7,13 +7,43 @@
 ```ts
 {
   type: 'scatter';
-  data: { x: number; y: number; group?: string; size?: number }[];
+  data: { x: number; y: number; group?: string; size?: number; label?: string | number | null }[];
   axisXTitle?: string;
   axisYTitle?: string;
+  label?: boolean | { format: string };
 }
 ```
 
 `group` 用于区分点的类别系列。`data[].size` 自 GPT-Vis `1.6.0` 起支持，可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小；`style.mark.point.size` 仍是点的像素样式，不是数据量。
+
+### 类目散点和哑铃图
+
+类目散点、点标签、`dumbbell` 和 `sideColumns` 自 GPT-Vis `1.6.1` 起支持。
+
+类目散点也使用 `{ x, y, group?, size? }`。`x` 始终是有限数字，类目固定写入 `y` 并逐行排列。`y` 使用字符串时不转换数字字符串，也不能与数字混用；全是数字时仍为普通数值散点。`axisXTitle` 和 `axisYTitle` 分别对应实际横轴与纵轴。
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.35, "y": "华东 App", "group": "发现", "sample": 3100 },
+    { "x": 0.42, "y": "华东 App", "group": "验证" },
+    { "x": 0.3, "y": "沉默用户", "group": "发现", "sample": 1250 },
+    { "x": 0.3, "y": "沉默用户", "group": "验证" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    { "type": "sideColumns", "columns": [{ "field": "sample", "title": "样本数" }] }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+- `dumbbell` 对同类目恰好两个不同 `group` 的观测连线；缺失或配对不明确时只画点。相等的端点沿类目方向错开，不连线，数值不变。
+- 顶层 `label` 默认关闭，用 `true` 或 `{ "format": ".0%" }` 开启。各点可用 `data[].label` 提供文本或有限数值，省略、传 `null` 或值无效时类目散点取 `x`，数值散点取 `y`；空字符串隐藏该点标签。`format` 只格式化数值。
+- `sideColumns.columns` 用于样本量、投入、收入等类目级信息。每列写 `{ "field": "sample", "title": "样本数" }`；每个类目、字段只显示唯一的有效值，冲突时留空。附列在右侧按行对齐，空间不足时只在 Tooltip 中显示。排序或过滤应先更新 `data`。
+- 类目散点的 `mean`、`median`、`quantile` 和固定 `target` 省略 `axis` 时使用唯一的数值轴 `x`；明确指定类目轴 `y` 时不画标注。
+- 使用严格 JSON。比较实际值与目标刻线时改用 [`bullet`](trend-comparison.md#bullet)。
 
 ## `histogram`
 
@@ -35,7 +65,7 @@
 }
 ```
 
-`bin`、`binColor`、`separateZero` 和直方图上的 `thresholdX`、`path` **尚未随 SDK 发布**。只有目标 SDK 从包含这些能力的源码构建时才生成这些字段；已发布的 SDK 不要传这些选项。
+`bin`、`binColor`、`separateZero` 和直方图上的 `thresholdX`、`path` 自 GPT-Vis `1.6.1` 起支持。旧版本不要传这些选项。
 
 传入原始连续样本，不要传入已经聚合的 `{区间, 频数}` 数据。没有分箱要求时省略 `bin`；否则只选一种模式，不混用字段。结构化生成可用 [`bin` 的 JSON Schema](histogram-bin.schema.json)。
 

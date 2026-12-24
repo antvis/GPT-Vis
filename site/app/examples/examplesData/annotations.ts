@@ -34,7 +34,7 @@ export const annotationGroups = [
     headline: ['See what leads.', 'Know its share.'],
     preview: 'topN',
     chart: 'column',
-    types: ['topN', 'bottomN', 'group', 'contribution', 'pareto'],
+    types: ['topN', 'bottomN', 'group', 'contribution', 'pareto', 'dumbbell', 'sideColumns'],
   },
   {
     id: 'statistics',
@@ -198,6 +198,20 @@ export const annotationsData = {
       options: { threshold: 0.8, name: 'Cumulative share' },
     },
     {
+      type: 'dumbbell',
+      sdkCapability: 'dumbbell',
+      description: 'Connect paired observations within each category.',
+      charts: ['scatter'],
+      options: {},
+    },
+    {
+      type: 'sideColumns',
+      sdkCapability: 'sideColumns',
+      description: 'Align extra data fields with each category.',
+      charts: ['bar', 'column', 'scatter'],
+      options: { columns: [{ field: 'sample', title: 'Sample' }] },
+    },
+    {
       type: 'mean',
       description: 'Compute an arithmetic mean and draw a dashed axis reference.',
       charts: cartesian,
@@ -297,6 +311,8 @@ const previewCharts = {
   group: 'column',
   contribution: 'pie',
   pareto: 'column',
+  dumbbell: 'scatter',
+  sideColumns: 'bar',
   mean: 'column',
   median: 'bar',
   quantile: 'line',
@@ -413,6 +429,8 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   group: [{ variant: 'stacked', title: 'Highlight a stacked series' }],
   contribution: [{ variant: 'single', title: 'Contribution of one observation' }],
   pareto: [],
+  dumbbell: [],
+  sideColumns: [],
   mean: [
     {
       variant: 'x-axis',
@@ -561,6 +579,26 @@ export function annotationExample(
   }));
   const annotation: Record<string, unknown> = { type: example.type, ...example.options };
   const options: Record<string, unknown> = {};
+
+  if (example.type === 'dumbbell') {
+    data = [
+      { y: 'App', x: 34, group: 'Before' },
+      { y: 'App', x: 42, group: 'After' },
+      { y: 'Web', x: 32, group: 'Before' },
+      { y: 'Web', x: 28, group: 'After' },
+      { y: 'Email', x: 18, group: 'Before' },
+      { y: 'Email', x: 26, group: 'After' },
+    ];
+  }
+  if (example.type === 'sideColumns') {
+    data = [
+      { category: 'App', value: 42, sample: 1240 },
+      { category: 'Web', value: 28, sample: 860 },
+      { category: 'Email', value: 26, sample: 620 },
+    ].map(({ category, value, sample }) =>
+      chart === 'scatter' ? { x: value, y: category, sample } : { category, value, sample },
+    );
+  }
 
   if (
     example.type === 'maxX' ||

@@ -210,6 +210,54 @@ chart.render({
 });
 ```
 
+**Panel charts:**
+
+Use `concat` for independent charts, or `facet` for one dataset split by a field. Both take
+objects only (no `vis` syntax or nesting). Both layouts require GPT-Vis `1.6.1` or later.
+
+```typescript
+import { GPTVis, type ConcatConfig, type FacetConfig } from '@antv/gpt-vis';
+
+const overview: ConcatConfig = {
+  type: 'concat',
+  title: 'Orders',
+  charts: [
+    {
+      type: 'line',
+      title: 'Monthly',
+      data: [
+        { time: 'Jan', value: 120 },
+        { time: 'Feb', value: 180 },
+      ],
+    },
+    {
+      type: 'pie',
+      title: 'By channel',
+      data: [
+        { category: 'Online', value: 210 },
+        { category: 'Retail', value: 90 },
+      ],
+    },
+  ],
+};
+const regions: FacetConfig = {
+  type: 'facet',
+  by: 'region',
+  chart: { type: 'column' },
+  data: [
+    { region: 'East', category: 'Online', value: 130 },
+    { region: 'East', category: 'Retail', value: 90 },
+    { region: 'West', category: 'Online', value: 80 },
+  ],
+};
+new GPTVis({ container: '#overview' }).render(overview);
+new GPTVis({ container: '#regions' }).render(regions);
+```
+
+- `concat.charts` accepts `bar`, `column`, `line`, `area`, `scatter` and `pie` in any order. Each uses its own data and scales. With comparable units, `shareScales: ['value']` locks the value domain and ticks for the first four types only. Bar, column and area scales include zero. Categories and times remain independent.
+- `facet.chart.type` accepts `bar`, `column`, `line`, `area` and `scatter`. Supply the single-chart rows plus a nonblank string field named by `by`. Leave `data` and `title` out of `chart`. Panels share axis domains; missing categories stay empty. The optional row field `group` controls series colors independently of `by`. When `chart.type` is `scatter`, `includeOverall: true` shows all input points in the first panel without aggregation. For other templates, prepare the overall data yourself and use `concat` to display it alongside the detail charts.
+- Both support `title`, `subtitle`, `theme` and `style`. Child settings override inherited styles. Panels wrap automatically, so allow the container to grow beyond the requested height.
+
 For theme names, custom ThemeSpec objects, and style overrides, see [Themes and styles](#themes-and-styles).
 
 **Custom Styles:**

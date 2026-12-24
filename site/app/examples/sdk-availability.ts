@@ -1,9 +1,12 @@
 import type { getTranslator } from '../lib/i18n';
 
 export type SdkAvailability = 'unreleased' | `${number}.${number}.${number}`;
-const CONTINUOUS_HISTOGRAM_SDK = 'unreleased';
+const CONTINUOUS_HISTOGRAM_SDK = '1.6.1';
 
 export const SDK_AVAILABILITY = {
+  panels: '1.6.1',
+  dumbbell: '1.6.1',
+  sideColumns: '1.6.1',
   histogramBin: CONTINUOUS_HISTOGRAM_SDK,
   histogramBinColor: CONTINUOUS_HISTOGRAM_SDK,
   histogramSeparateZero: CONTINUOUS_HISTOGRAM_SDK,
@@ -28,7 +31,8 @@ export function requiredSdkAvailability(
   let latest: Exclude<SdkAvailability, 'unreleased'> | undefined;
   for (const capability of capabilities) {
     if (capability === undefined) continue;
-    const version = SDK_AVAILABILITY[capability];
+    // A release can temporarily leave the catalog without any preview entries.
+    const version = SDK_AVAILABILITY[capability] as SdkAvailability;
     if (version === 'unreleased') return version;
     if (!latest || version.localeCompare(latest, 'en', { numeric: true }) > 0) latest = version;
   }

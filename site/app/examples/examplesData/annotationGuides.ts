@@ -21,6 +21,9 @@ export const commonAnnotationOptions = [
 ] satisfies readonly ExampleOption[];
 
 export function getAnnotationOptions(type: AnalysisType): readonly ExampleOption[] {
+  if (type === 'sideColumns') return [];
+  if (type === 'dumbbell')
+    return [{ ...commonAnnotationOptions[1], valueType: "AnnotationStyle<'dumbbell'>" }];
   return commonAnnotationOptions.map((option) =>
     option.property === 'style' ? { ...option, valueType: `AnnotationStyle<'${type}'>` } : option,
   );
@@ -58,6 +61,25 @@ const intervalGuide = {
 };
 
 export const annotationGuides = {
+  dumbbell: {
+    useCases: ['Compare before and after values across categories.'],
+    notes: [
+      'Use a string Y and two distinct groups per category. Ties keep both points without a line.',
+    ],
+    options: [],
+  },
+  sideColumns: {
+    useCases: ['Show sample sizes alongside the values they describe.'],
+    notes: ['Supply the field values in the data. Bullet charts also support sideColumns.'],
+    options: [
+      {
+        property: 'columns',
+        valueType: '{ field: string; title?: string }[]',
+        type: 'required',
+        description: 'Choose the source field and an optional heading for each column.',
+      },
+    ],
+  },
   maxX: {
     useCases: [
       'Identify the boundary observations on a numeric or time axis.',

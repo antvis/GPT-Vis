@@ -474,6 +474,10 @@
   border-radius: 5px;
   overflow: hidden;
 }
+.example-card[data-category='multi-panel'] .example-gallery-chart {
+  height: auto;
+  min-height: 260px;
+}
 .example-card-caption {
   display: flex;
   flex: 1;
@@ -686,7 +690,7 @@
   font-weight: 500;
   line-height: 1.5;
 }
-.example-live-toolbar > p > span {
+.example-live-dot {
   display: block;
   width: 6px;
   height: 6px;
@@ -699,9 +703,32 @@
   padding-block: 5px;
   font-size: 11px;
 }
+.example-live-context {
+  color: var(--site-muted);
+  font-weight: 400;
+  margin-inline-start: 6px;
+}
+.example-live-title a {
+  display: inline-block;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .example-live-preview {
   position: relative;
   height: 440px;
+}
+.example-live-preview.example-live-panels,
+.example-live-panels .gpt-vis-wrapper-container,
+.example-live-panels .gpt-vis-wrapper-chart,
+.example-live-panels .gpt-vis-wrapper-chart-container {
+  height: auto;
+}
+.example-live-panels {
+  min-height: 320px;
+}
+.example-live-panels .gpt-vis-site-wrapper {
+  min-height: 280px;
 }
 .example-live-card .gpt-vis-wrapper-header {
   background: #fff;

@@ -170,7 +170,14 @@ describe('render - violin tooltip', () => {
         children: [density, box],
       } = chartOptions.at(-1);
       expect(density.tooltip).toBe(box.tooltip);
-      expect(box.tooltip.items).toEqual(['min', 'q1', 'q2', 'q3', 'max']);
+      expect(box.tooltip.items.map(({ field }: { field: string }) => field)).toEqual([
+        'min',
+        'q1',
+        'q2',
+        'q3',
+        'max',
+      ]);
+      expect(box.tooltip.items[0].valueFormatter(12345.6789)).toBe('12,345.6789');
       expect(box.encode).toMatchObject({ y: 'min', y1: 'q1', y2: 'q2', y3: 'q3', y4: 'max' });
       expect(box.data).toMatchObject([
         { category: 'A-B', min: 0, q1: 1.5, q2: 3, q3: 5, max: 8 },

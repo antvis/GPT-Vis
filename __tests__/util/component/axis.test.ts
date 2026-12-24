@@ -19,7 +19,48 @@ vi.mock('@antv/component', async (original) => ({
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../../helpers/renderers')).MockChart }));
 const options = { container: {} as HTMLElement, width: 320, height: 300 };
 
+it('keeps independent precision on each radar axis and dual-axis series', () => {
+  const { axis } = getAxis({ positions: 2, align: false });
+  const { seriesAxis } = getAxis({ chart: { type: 'dual-axes' } });
+  const left = seriesAxis({ type: 'column' }, 'red');
+  const right = seriesAxis({ type: 'line' }, 'blue');
+  const ticks = [1_000_000, 1_001_000];
+  expect(ticks.map(axis.position.labelFormatter)).toEqual(['1M', '1.001M']);
+  expect(axis.position1.labelFormatter(ticks[1])).toBe('1M');
+  expect(ticks.map(left.labelFormatter)).toEqual(['1M', '1.001M']);
+  expect(right.labelFormatter(ticks[1])).toBe('1M');
+});
+
 describe('Cartesian axis label policy', () => {
+  it('shares localized tick precision with crosshairs without formatting category keys', () => {
+    const { axis, crosshair } = getAxis({
+      chart: { type: 'line' },
+      xValues: ['00123'],
+      axisXFormat: ',d',
+      locale: 'zh-CN',
+    });
+    expect(crosshair.formatX).toBeUndefined();
+    const ticks = [100_000_000, 100_100_000, 100_200_000];
+    expect(ticks.map(axis.y.labelFormatter)).toEqual(['1亿', '1.001亿', '1.002亿']);
+    expect(crosshair.formatY(ticks[1])).toBe('1.001亿');
+  });
+
+  it('puts the grid on the numeric axis for categorical scatter only', () => {
+    const { axis } = getAxis({ chart: { type: 'scatter', categories: ['001', '002'] } });
+    expect(axis.x.grid).toBe(true);
+    expect(axis.y).toMatchObject({ grid: false, labelWordWrap: true });
+    expect(getAxis({ chart: { type: 'scatter' } }).axis.y.labelWordWrap).toBeUndefined();
+  });
+
+  it('includes zero and only adds a reference mark for signed bullet domains', () => {
+    const options = (values: number[]) =>
+      getAxis({ chart: { type: 'bullet', transposed: true, values } });
+    expect(options([0]).valueScale).toMatchObject({ domainMin: 0, domainMax: 1 });
+    expect(options([-8]).valueScale).toMatchObject({ domainMin: -8, domainMax: 0 });
+    expect(options([8]).referenceMarks).toHaveLength(0);
+    expect(options([-8, 4]).referenceMarks).toHaveLength(1);
+  });
+
   it.each([
     [0, 15],
     [-15, 0],
@@ -47,7 +88,7 @@ describe('Cartesian axis label policy', () => {
     expect(domainMin).toBeLessThan(-20_000);
     expect(nice).toBe(true);
     expect(axis.y.tickMethod).toBeUndefined();
-    expect(axis.y.labelFormatter(1500)).toBe('1.5k');
+    expect(axis.y.labelFormatter(1500)).toBe('1.5K');
   });
 
   it('selects horizontal, 45° and 90° category layouts as the same container narrows', () => {
@@ -234,7 +275,8 @@ describe('Cartesian axis label policy', () => {
     expect(config.axis.x.labelTextAlign('1000000', 0)).toBe('center');
     expect(config.axis.x.labelTextAlign({}, 0, [{}, {}])).toBe('left');
     expect(config.axis.x.labelTextAlign({}, 1, [{}, {}])).toBe('right');
-    expect(config.axis.y.labelFormatter).toBeUndefined();
+    expect(config.axis.y.labelFormatter(0.125)).toBe('0.125');
+    expect(config.axis.x.labelFormatter(1000000)).toBe('1M');
     expect(config.scale.x).toEqual({ nice: true });
     expect(config.data[0]).toEqual({ x: 1000000, y: 0.125 });
   });
@@ -294,7 +336,7 @@ describe('Cartesian axis label policy', () => {
   it('does not truncate continuous numeric ticks or inherit category rotation', () => {
     const { x } = getAxis({ chart: { type: 'histogram' } }).axis;
     expect(x.labelWordWrap).toBeUndefined();
-    expect(x.labelFormatter).toBeUndefined();
+    expect(x.labelFormatter(12345)).toBe('12.35K');
     expect(x.transform).toEqual([{ type: 'hide' }]);
   });
 

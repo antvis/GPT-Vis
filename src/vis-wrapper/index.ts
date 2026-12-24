@@ -48,7 +48,7 @@ export interface WrapperInstance {
   chartContainer: HTMLElement;
   destroy: () => void;
   setChartRef: (chart: any) => void;
-  update: (syntax: string | object) => void;
+  update: (syntax: string | object, type?: string) => void;
 }
 
 /**
@@ -72,8 +72,9 @@ export function createVisWrapper(
     throw new Error('Container element not found');
   }
 
-  const { chartType = '', syntax = '', locale = 'zh-CN' } = config;
-  const syntaxString = typeof syntax === 'string' ? syntax : JSON.stringify(syntax, null, 2);
+  const { syntax = '', locale = 'zh-CN' } = config;
+  let chartType = config.chartType ?? '';
+  let syntaxString = typeof syntax === 'string' ? syntax : JSON.stringify(syntax, null, 2);
   const labels = DEFAULT_LABELS[locale] || DEFAULT_LABELS['en-US'];
 
   let chartRef: any = null;
@@ -220,7 +221,10 @@ export function createVisWrapper(
   async function handleDownload() {
     try {
       if (chartContainer) {
-        const result = await snapdom(chartContainer, { scale: 2 });
+        const target =
+          chartContainer.querySelector<HTMLElement>(':scope > .gpt-vis-composition') ??
+          chartContainer;
+        const result = await snapdom(target, { scale: 2 });
         await result.download({
           format: 'png',
           filename: `chart-${chartType}-${Date.now()}`,
@@ -259,10 +263,10 @@ export function createVisWrapper(
   // Return wrapper instance
   return {
     chartContainer,
-    update: (newSyntax: string | object) => {
-      const newSyntaxString =
-        typeof newSyntax === 'string' ? newSyntax : JSON.stringify(newSyntax, null, 2);
-      codeContainer.textContent = newSyntaxString;
+    update: (newSyntax: string | object, type = chartType) => {
+      chartType = type;
+      syntaxString = typeof newSyntax === 'string' ? newSyntax : JSON.stringify(newSyntax, null, 2);
+      codeContainer.textContent = syntaxString;
     },
     setChartRef: (chart: any) => {
       chartRef = chart;

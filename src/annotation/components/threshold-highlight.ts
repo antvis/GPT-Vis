@@ -2,7 +2,7 @@ import type { AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext, MarkElement } from '../runtime/g2';
-import { numericRows, selectRows } from '../utils';
+import { formatNumber, numericRows, selectRows } from '../utils';
 import { highlight } from './highlight';
 import { path } from './path';
 
@@ -16,7 +16,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         highlight.create({
           scope: 'element',
           data: selectThreshold(selectRows(mapping, annotation.data), field, annotation),
-          label: annotation.label ?? thresholdLabel(annotation),
+          label: annotation.label ?? thresholdLabel(annotation, context.locale),
           style: annotation.style,
         }),
       );
@@ -30,7 +30,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         data: { [mapping.y]: annotation.threshold } as AnnotationData<
           (typeof mapping.data)[number]
         >,
-        label: annotation.label ?? thresholdLabel(annotation),
+        label: annotation.label ?? thresholdLabel(annotation, context.locale),
         style: {
           stroke: annotation.style?.stroke,
           lineDash: [4, 4],
@@ -56,7 +56,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         return [drawG2, ...references];
     }
   },
-  table: (annotations, { data, defaults }) =>
+  table: (annotations, { data, defaults, locale }) =>
     annotations.flatMap((annotation) => {
       const rows = selectThreshold(
         selectRows(data, annotation.data.row),
@@ -67,14 +67,17 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
       return highlight.create({
         scope: 'element',
         data: rows.map((row) => ({ row, column: annotation.data.column })),
-        label: annotation.label ?? thresholdLabel(annotation),
+        label: annotation.label ?? thresholdLabel(annotation, locale),
         style: { fill: color, stroke: color, ...annotation.style },
       });
     }),
 };
 
-function thresholdLabel({ direction, threshold }: { direction?: string; threshold: number }) {
-  return `${direction === 'below' ? 'Below' : 'Above'} threshold: ${threshold}`;
+function thresholdLabel(
+  { direction, threshold, format }: { direction?: string; threshold: number; format?: string },
+  locale?: string,
+) {
+  return `${direction === 'below' ? 'Below' : 'Above'} threshold: ${formatNumber(threshold, format, locale)}`;
 }
 
 /** Paint original native elements after G2 resolves scales, stacking and coordinate transforms. */

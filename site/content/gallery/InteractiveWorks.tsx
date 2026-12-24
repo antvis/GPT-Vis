@@ -9,5 +9,6 @@ export const EnergyTransition = dynamic(() => import('./cases/energy-transition-
 export const LibraryUsage = dynamic(() => import('./cases/library-usage/Dashboard'));
 export const ServingEngines = dynamic(() => import('./cases/llm-serving-engines-pulse/Dashboard'));
 export const ReviewClock = dynamic(() => import('./cases/pr-review-clock/Report'));
+export const PythonAiSdkPulse = dynamic(() => import('./cases/python-ai-sdk-pulse/Dashboard'));
 export const SteamPricing = dynamic(() => import('./cases/steam-indie-pricing/Report'));
 export const WinterDaylight = dynamic(() => import('./cases/winter-daylight/Almanac'));
