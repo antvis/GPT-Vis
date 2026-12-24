@@ -13,6 +13,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as energyTransitionPaths from '../../content/gallery/cases/energy-transition-paths';
+import energyTransitionPathsPreview from '../../content/gallery/cases/energy-transition-paths/preview.webp';
 import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
 import fcmLightingPreview from '../../content/gallery/cases/fcm-lighting-segmentation/preview.webp';
 import * as insideCodex from '../../content/gallery/cases/inside-codex';
@@ -215,6 +217,7 @@ const cases = {
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
+  'energy-transition-paths': [energyTransitionPaths, energyTransitionPathsPreview],
   'jersey-city-bike-peaks': [jerseyCityBikePeaks, jerseyCityBikePeaksPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
   'seeconf-2026-29': [seeconf202629, seeconf202629Preview],
