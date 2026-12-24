@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import * as agentRetryCost from '../../content/gallery/cases/agent-retry-cost';
+import agentRetryCostPreview from '../../content/gallery/cases/agent-retry-cost/preview.webp';
 import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
 import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
 import * as busWait from '../../content/gallery/cases/bus-wait';
@@ -209,6 +211,7 @@ const cases = {
   'fcm-lighting-segmentation': [fcmLighting, fcmLightingPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
+  'agent-retry-cost': [agentRetryCost, agentRetryCostPreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
