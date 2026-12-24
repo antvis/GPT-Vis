@@ -1163,6 +1163,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/china-crude-oil-dashboard</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/inside-codex</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
@@ -1624,6 +1629,11 @@
 </url>
 <url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/campus-job-skill-demand</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/coffee-growth-contribution</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
 </url>

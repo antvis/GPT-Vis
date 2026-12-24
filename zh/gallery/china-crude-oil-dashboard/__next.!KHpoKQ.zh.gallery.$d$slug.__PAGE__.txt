@@ -1,0 +1,58 @@
+1:"$Sreact.fragment"
+2:I[57121,[],""]
+3:I[74581,[],""]
+8:"static/chunks/2348-468f976bd1205b6e.js"
+9:"static/chunks/8437-a99bc353990c8d42.js"
+a:"static/chunks/2243-e94574b78b8d0f92.js"
+b:"static/chunks/4856-6415dd7c99cebaf2.js"
+c:"static/chunks/app/(zh)/layout-97970553d2847466.js"
+d:I[64790,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"I18nProvider"]
+e:"ScrollbarManager"
+f:I[93638,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"$e"]
+10:I[30359,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"TopBar"]
+19:"static/chunks/8409-dd6fe13bd71068cc.js"
+1a:"static/chunks/1639-4132ab974ef60aba.js"
+1b:"static/chunks/2966-42759877c62a1659.js"
+1c:"static/chunks/2675-2282362c646f7e8a.js"
+1d:"static/chunks/app/(zh)/zh/gallery/%5Bslug%5D/page-4a9a02ded418d35e.js"
+1e:I[22243,["2348","$8","8409","$19","2243","$a","1639","$1a","2966","$1b","2675","$1c","3300","$1d"],"default"]
+27:"ViewportBoundary"
+28:I[90484,[],"$27"]
+29:"MetadataBoundary"
+2a:I[90484,[],"$29"]
+2b:"$Sreact.suspense"
+2c:I[86869,[],"IconMark"]
+:HL["/_next/static/css/757452cfab2caa48.css","style"]
+5:X
+5:C
+6:X
+18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"gallery_main__m57qt","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"CreativeWork\",\"name\":\"中国原油供需驾驶舱：2016—2025 产消与自给率\",\"headline\":\"中国原油供需驾驶舱：2016—2025 产消与自给率\",\"description\":\"基于国家统计局等公开数据，对比 2016—2025 年中国原油生产量与表观消费量趋势，拆解产消缺口与净进口，观察自给率与对外依存度的变化。\",\"url\":\"https://gpt-vis.antv.vision/zh/gallery/china-crude-oil-dashboard\",\"inLanguage\":\"zh-CN\",\"creator\":{\"@type\":\"Person\",\"name\":\"luoyu-xian\",\"url\":\"https://github.com/luoyu-xian\"}}"}}],["$","nav",null,{"className":"gallery_breadcrumb__P3pr2","aria-label":"面包屑导航","children":[["$","$L1e",null,{"href":"/gallery","children":"社区作品"}],["$","span",null,{"aria-hidden":"true","children":"/"}],"$undefined",["$","span",null,{"aria-current":"page","lang":"zh","children":"中国原油供需驾驶舱：2016—2025 产消与自给率"}]]}],["$","header",null,{"className":"gallery_detailHeader__WSLsj site-paper-heading","children":[["$","h1",null,{"className":"site-page-title","lang":"zh","children":"中国原油供需驾驶舱：2016—2025 产消与自给率"}],["$","p",null,{"className":"gallery_detailDescription___dGAj","lang":"zh","children":"基于国家统计局等公开数据，对比 2016—2025 年中国原油生产量与表观消费量趋势，拆解产消缺口与净进口，观察自给率与对外依存度的变化。"}],"$L1f"]}],"$L20","$L21","$L22"]}],["$L23","$L24"],"$L25"]}],"p":"$@26","v":null,"s":"$6"}}]]
+16:[["children",{"s":{"n":"slug","t":"d","k":"china-crude-oil-dashboard","s":["collections","contribute"]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@17","v":"$5","s":"$6"},"c":"$Q18"}]]
+14:[["children",{"s":"gallery","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@15","v":"$5","s":"$6"},"c":"$Q16"}]]
+12:[["children",{"s":"zh","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@13","v":"$5","s":"$6"},"c":"$Q14"}]]
+7:[["children",{"s":"(zh)","h":262256,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/757452cfab2caa48.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"zh","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"中国原油供需驾驶舱：2016—2025 产消与自给率 · luoyu-xian | GPT-Vis"}],["$","meta","1",{"name":"description","content":"基于国家统计局等公开数据，对比 2016—2025 年中国原油生产量与表观消费量趋势，拆解产消缺口与净进口，观察自给率与对外依存度的变化。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/gallery/china-crude-oil-dashboard"}],["$","meta","5",{"property":"og:title","content":"中国原油供需驾驶舱：2016—2025 产消与自给率 · luoyu-xian | GPT-Vis"}],["$","meta","6",{"property":"og:description","content":"基于国家统计局等公开数据，对比 2016—2025 年中国原油生产量与表观消费量趋势，拆解产消缺口与净进口，观察自给率与对外依存度的变化。"}],["$","meta","7",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/gallery/china-crude-oil-dashboard"}],["$","meta","8",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","9",{"property":"og:locale","content":"zh_CN"}],["$","meta","10",{"property":"og:image","content":"https://gpt-vis.antv.vision/_next/static/media/preview.36122aaa.webp"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"1440"}],["$","meta","13",{"property":"og:image:alt","content":"中国原油供需驾驶舱：2016—2025 产消与自给率"}],["$","meta","14",{"property":"og:type","content":"article"}],["$","meta","15",{"name":"twitter:card","content":"summary"}],["$","meta","16",{"name":"twitter:title","content":"中国原油供需驾驶舱：2016—2025 产消与自给率 · luoyu-xian | GPT-Vis"}],["$","meta","17",{"name":"twitter:description","content":"基于国家统计局等公开数据，对比 2016—2025 年中国原油生产量与表观消费量趋势，拆解产消缺口与净进口，观察自给率与对外依存度的变化。"}],["$","meta","18",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/_next/static/media/preview.36122aaa.webp"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2c","20",{}]]}]}],null]}],null]}],"p":"$@2d","v":null,"s":"$6"}},"u":"$@2e","b":"fwTXIUdrnvRHAUSVUs8oz"}
+2f:I[90209,["2348","$8","8409","$19","2243","$a","1639","$1a","2966","$1b","2675","$1c","3300","$1d"],"default"]
+30:"CrudeOilDashboard"
+31:I[70279,["2348","$8","8409","$19","2243","$a","1639","$1a","2966","$1b","2675","$1c","3300","$1d"],"$30"]
+32:I[90484,[],"OutletBoundary"]
+:HL["/_next/static/css/31740e316c8e43ab.css","style"]
+:HL["/_next/static/css/6839419961af3301.css","style"]
+1f:["$","div",null,{"className":"gallery_detailByline__skBDs","children":[["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/tree/ai/site/content/gallery/cases/china-crude-oil-dashboard","className":"site-button site-button-secondary","children":[["$","$L2f",null,{"icon":{"name":"code-xml","size":24,"node":[["path",{"d":"m18 16 4-4-4-4","key":"1inbqp"}],["path",{"d":"m6 8-4 4 4 4","key":"15zrgr"}],["path",{"d":"m14.5 4-5 16","key":"e7oirm"}]],"aliases":["code-2"]},"size":14,"aria-hidden":"true"}],"查看源码"]}],["$","span",null,{"className":"gallery_detailCreator__QgGTU","children":["$","a",null,{"href":"https://github.com/luoyu-xian","children":"创作者：luoyu-xian"}]}]]}]
+20:["$","div",null,{"className":"gallery_workContent__ukFVj","data-gallery-work":"china-crude-oil-dashboard","children":["$","$L31",null,{"locale":"zh"}]}]
+21:["$","section",null,{"className":"gallery_workSources__a2U4a","aria-labelledby":"work-sources-heading","children":[["$","h2",null,{"id":"work-sources-heading","children":"来源与署名"}],["$","ul",null,{"children":[["$","li","0",{"children":["中研网 · 全国各年度原油平衡表（2016—2022 年）","$undefined"]}],["$","li","1",{"children":["国家统计局 · 2023 年国民经济和社会发展统计公报","$undefined"]}],["$","li","2",{"children":["国家统计局 · 2024 年国民经济和社会发展统计公报","$undefined"]}],["$","li","3",{"children":["国家统计局 · 2025 年国民经济和社会发展统计公报","$undefined"]}],["$","li","4",{"children":["隆众资讯 · 2024 年 12 月中国原油进出口数据分析报告","$undefined"]}],["$","li","5",{"children":["隆众资讯 · 2025 年 12 月中国原油进出口数据分析报告","$undefined"]}]]}]]}]
+22:["$","nav",null,{"className":"gallery_workNavigation__XO94y","aria-label":"作品导航","children":[["$","span",null,{}],["$","$L1e",null,{"href":"/gallery#artworks-heading","children":"全部作品"}],["$","$L1e",null,{"href":"/gallery/inside-codex","children":["下一件作品",["$","$L2f",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"size":16,"aria-hidden":"true"}]]}]]}]
+23:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/31740e316c8e43ab.css","precedence":"next"}]
+24:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/6839419961af3301.css","precedence":"next"}]
+25:["$","$L32",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@33"}]}]
+6:300
+33:null
+2e:true
+6:C
+17:"$undefined"
+15:"$undefined"
+13:"$undefined"
+11:"$undefined"
+4:"$undefined"
+2d:"$undefined"
+26:"$undefined"
