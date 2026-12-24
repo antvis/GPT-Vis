@@ -25,6 +25,8 @@ import * as insideCodex from '../../content/gallery/cases/inside-codex';
 import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
 import * as jerseyCityBikePeaks from '../../content/gallery/cases/jersey-city-bike-peaks';
 import jerseyCityBikePeaksPreview from '../../content/gallery/cases/jersey-city-bike-peaks/preview.webp';
+import * as kaoyanRegistrationTurningPoint from '../../content/gallery/cases/kaoyan-registration-turning-point';
+import kaoyanRegistrationTurningPointPreview from '../../content/gallery/cases/kaoyan-registration-turning-point/preview.webp';
 import * as libraryUsage from '../../content/gallery/cases/library-usage';
 import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
 import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
@@ -306,6 +308,10 @@ const cases = {
   'coffee-growth-contribution': [coffeeGrowthContribution, coffeeGrowthContributionPreview],
   'performance-capacity-shift': [capacityShift, capacityShiftPreview],
   'bus-wait': [busWait, busWaitPreview],
+  'kaoyan-registration-turning-point': [
+    kaoyanRegistrationTurningPoint,
+    kaoyanRegistrationTurningPointPreview,
+  ],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);
