@@ -1203,6 +1203,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/agent-retry-cost</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/steam-indie-pricing</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
