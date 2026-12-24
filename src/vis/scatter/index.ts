@@ -33,8 +33,8 @@ export type ScatterDataItem<Y extends number | string = number> = {
   group?: string;
   /** Optional positive observation value (e.g. population) for point area, not a pixel radius. */
   size?: number;
-  /** Optional point label. An empty string hides this point's label. */
-  label?: string | number;
+  /** Null uses the numeric coordinate. An empty string hides this point's label. */
+  label?: string | number | null;
 };
 
 type ScatterDatum = ScatterDataItem | ScatterDataItem<string>;
@@ -249,8 +249,9 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         locale,
         label,
         buildText: (format) => (row: ScatterDatum) => {
-          const value = row.label ?? (category ? row.x : row.y);
-          return typeof value === 'string' ? value : format(value);
+          if (typeof row.label === 'string') return row.label;
+          if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
+          return format(typeof row.y === 'string' ? row.x : row.y);
         },
         style: {
           position: 'top',

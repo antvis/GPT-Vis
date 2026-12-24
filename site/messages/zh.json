@@ -1,4 +1,11 @@
 {
+  "Connect paired observations within each category.": "连接每个类目内成对的观测值。",
+  "Align extra data fields with each category.": "按类目对齐额外的数据字段。",
+  "Compare before and after values across categories.": "比较不同类目调整前后的数值。",
+  "Use a string Y and two distinct groups per category. Ties keep both points without a line.": "Y 用字符串表示类目，每个类目有两个不同的分组。数值相同时保留两个点，不连线。",
+  "Show sample sizes alongside the values they describe.": "在各项数值旁显示对应样本量。",
+  "Supply the field values in the data. Bullet charts also support sideColumns.": "在数据中提供附列字段的值。子弹图也支持 sideColumns。",
+  "Choose the source field and an optional heading for each column.": "为每个附列指定数据字段，也可以设置列标题。",
   "Multi-panel layouts": "多图布局",
   "{charts} basic visualizations · {layouts} multi-panel layouts": "{charts} 种基础可视化 · {layouts} 种多图布局",
   "Arrange independent charts together or repeat one chart across groups.": "组合多张独立图表，或按数据分组复用同一图表。",
