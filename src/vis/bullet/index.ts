@@ -22,6 +22,7 @@ import {
   getAxis,
   getBulletMetricNames,
   getChartTitle,
+  getChartVisualTokens,
   getInteraction,
   getLabels,
   getLegend,
@@ -119,10 +120,6 @@ export const Bullet = ({
     const hasMeasureLegend =
       measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
-    const { stroke = ink, size, ...pointStyle } = appearance.mark.point;
-    const targetSize = Math.max(compact ? 6.5 : 11, Number.isFinite(size) ? size : 0);
-    // Point outlines often match the background, but here the stroke is the entire tick.
-    const targetStroke = stroke === rendererTheme.view!.viewFill ? ink : stroke;
     const inactive = { animate: false, tooltip: false };
     const fixedSpan = {
       type: 'interval',
@@ -187,6 +184,10 @@ export const Bullet = ({
         pointerEvents: 'none',
       },
     };
+    // G2 draws ticks with a point mark, but they are not themed as data points.
+    const targetSize = compact ? 6.5 : 11;
+    const targetStroke =
+      appearance.tokens.colorText ?? getChartVisualTokens(rendererTheme.type).textPrimary;
     const targetColor = (order: number) =>
       order === 0 ? targetStroke : colors[(measureNames.length + order - 1) % colors.length];
     const ticks = {
@@ -205,7 +206,6 @@ export const Bullet = ({
       style: {
         ...(compact && { lineCap: 'round' }),
         lineWidth: 2,
-        ...pointStyle,
         shape,
         pointerEvents: 'none',
       },
@@ -220,7 +220,7 @@ export const Bullet = ({
       style: {
         ...ticks.style,
         stroke: rendererTheme.view!.viewFill,
-        lineWidth: Number(ticks.style.lineWidth) + 2,
+        lineWidth: ticks.style.lineWidth + 2,
       },
     };
 

@@ -31,23 +31,48 @@ beforeEach(() => {
 });
 
 describe('bullet rendering', () => {
-  it.each(THEME_PRESETS)('keeps target ticks perpendicular to the bars in $id', ({ id }) => {
-    const chart = Bullet({ ...options, theme: id });
-    const data = [{ category: 'A', measures: [5], targets: [8] }];
-    for (const orientation of ['horizontal', 'vertical'] as const) {
-      chart.render({ data, orientation, compact: orientation === 'horizontal', legend: true });
-      const { children, theme } = chartOptions.at(-1);
-      const [separator, target, hover] = children.slice(-3);
-      const shape = orientation === 'horizontal' ? 'line' : 'hyphen';
-      expect(target.style.shape).toBe(shape);
-      expect(target.encode.size).toBeGreaterThanOrEqual(orientation === 'horizontal' ? 6.5 : 11);
-      expect(separator.style.shape).toBe(shape);
-      expect(separator.encode.size).toBe(target.encode.size);
-      expect(target.legend.color.itemMarker).toBe(shape);
-      const color = target.scale.color.range[0];
-      expect(color).not.toBe(theme.view.viewFill);
-      expect(hover.tooltip.items[1](hover.data[0]).color).toBe(color);
-    }
+  it.each(THEME_PRESETS)(
+    'keeps target ticks perpendicular to the bars in $id',
+    ({ id, tokens }) => {
+      const chart = Bullet({ ...options, theme: id });
+      const data = [{ category: 'A', measures: [5], targets: [8] }];
+      for (const orientation of ['horizontal', 'vertical'] as const) {
+        chart.render({ data, orientation, compact: orientation === 'horizontal', legend: true });
+        const { children, theme } = chartOptions.at(-1);
+        const [separator, target, hover] = children.slice(-3);
+        const shape = orientation === 'horizontal' ? 'line' : 'hyphen';
+        expect(target.style.shape).toBe(shape);
+        expect(target.encode.size).toBe(orientation === 'horizontal' ? 6.5 : 11);
+        expect(separator.style.shape).toBe(shape);
+        expect(separator.encode.size).toBe(target.encode.size);
+        expect(target.legend.color.itemMarker).toBe(shape);
+        const color = target.scale.color.range[0];
+        expect(color).toBe(tokens?.colorText);
+        expect(color).not.toBe(theme.view.viewFill);
+        expect(hover.tooltip.items[1](hover.data[0]).color).toBe(color);
+      }
+    },
+  );
+
+  it.each([true, false])('ignores point and label overrides for ticks (compact: %s)', (compact) => {
+    Bullet(options).render({
+      data: [{ category: 'A', measures: [5], targets: [8] }],
+      compact,
+      theme: { id: 'custom', label: 'Custom', tokens: { colorText: '#183452' } },
+      style: {
+        label: { fill: '#ffffff' },
+        mark: {
+          point: { shape: 'diamond', stroke: '#ff0000', size: 30, lineWidth: 0, opacity: 0 },
+        },
+      },
+    });
+    const { children, theme } = chartOptions.at(-1);
+    const [separator, target] = children.slice(-3);
+    expect(target.scale.color.range).toEqual(['#183452']);
+    expect(target.encode.size).toBe(compact ? 6.5 : 11);
+    expect(target.style).toMatchObject({ shape: 'line', lineWidth: 2 });
+    expect(target.style).not.toHaveProperty('opacity');
+    expect(separator.style).toMatchObject({ stroke: theme.view.viewFill, lineWidth: 4 });
   });
 
   it('keeps the first target in the theme ink color without a data point outline', () => {
