@@ -1,0 +1,188 @@
+{
+  "version": "1.6.1",
+  "previousVersion": "1.6.0",
+  "title": {
+    "en": "Small multiples, bullet charts, and continuous histograms",
+    "zh": "分面图、子弹图与连续直方图"
+  },
+  "summary": {
+    "en": "Compare groups on the same axes, check results against targets, and separate zero counts from the rest of a distribution. Chart numbers now follow the selected locale.",
+    "zh": "在同一刻度下比较不同分组，用子弹图核对目标完成情况，或在直方图中单独统计零值。图表数值现在会按所选语言环境显示。"
+  },
+  "highlights": [
+    {
+      "id": "panels",
+      "title": { "en": "Compare groups on shared axes", "zh": "用共享坐标轴比较分组" },
+      "description": {
+        "en": "Use facet to split a dataset by a field and apply the same chart to each group. Use concat to arrange independent charts with an optional shared value scale. Both layouts accept JSON and wrap when space is limited.",
+        "zh": "facet 按字段拆分数据，每组使用相同的图表模板。concat 可组合独立图表，也可共享数值刻度。两种布局都接收 JSON 配置，宽度不足时自动换行。"
+      },
+      "link": {
+        "path": "/examples/facet",
+        "label": { "en": "Faceting examples", "zh": "分面图示例" }
+      },
+      "image": {
+        "file": "facet.png",
+        "width": 830,
+        "height": 340,
+        "alt": {
+          "en": "East and West quarterly orders compared on a shared scale",
+          "zh": "东部和西部各季度订单量使用相同刻度对比"
+        }
+      },
+      "example": {
+        "type": "facet",
+        "by": "region",
+        "title": "Quarterly orders",
+        "chart": { "type": "column" },
+        "data": [
+          { "region": "East", "category": "Q1", "value": 38 },
+          { "region": "East", "category": "Q2", "value": 56 },
+          { "region": "East", "category": "Q3", "value": 47 },
+          { "region": "East", "category": "Q4", "value": 82 },
+          { "region": "West", "category": "Q1", "value": 65 },
+          { "region": "West", "category": "Q2", "value": 48 },
+          { "region": "West", "category": "Q3", "value": 72 },
+          { "region": "West", "category": "Q4", "value": 60 }
+        ]
+      }
+    },
+    {
+      "id": "bullet",
+      "title": { "en": "Check each result against its own target", "zh": "逐项核对实际值和目标值" },
+      "description": {
+        "en": "Bullet charts show measurements, targets, and performance bands for each category. Use sideColumns to display a supplied field such as the gap to target alongside each row.",
+        "zh": "子弹图在每个类目中同时展示实际值、目标和绩效区间。用 sideColumns 在对应行旁显示数据中已有的目标差距等字段。"
+      },
+      "link": {
+        "path": "/docs/charts",
+        "label": { "en": "Chart configuration guide", "zh": "图表配置指南" }
+      },
+      "image": {
+        "file": "bullet.png",
+        "width": 830,
+        "height": 320,
+        "alt": {
+          "en": "Three teams compared against resolution targets with a gap column",
+          "zh": "三个团队的解决率与目标对比，附列显示差距"
+        }
+      },
+      "example": {
+        "type": "bullet",
+        "title": "First-contact resolution (%)",
+        "data": [
+          {
+            "category": "Billing",
+            "measures": [82],
+            "targets": [85],
+            "ranges": [60, 80, 100],
+            "gap": "-3 pp"
+          },
+          {
+            "category": "Accounts",
+            "measures": [92],
+            "targets": [90],
+            "ranges": [60, 80, 100],
+            "gap": "+2 pp"
+          },
+          {
+            "category": "Delivery",
+            "measures": [68],
+            "targets": [80],
+            "ranges": [60, 80, 100],
+            "gap": "-12 pp"
+          }
+        ],
+        "annotations": [{ "type": "sideColumns", "columns": [{ "field": "gap", "title": "Gap" }] }]
+      }
+    },
+    {
+      "id": "paired-observations",
+      "title": { "en": "Connect before and after values", "zh": "连接同一类目调整前后的数值" },
+      "description": {
+        "en": "Scatter charts accept category names on Y. The dumbbell annotation joins two observations from distinct groups within a category. Ties remain visible as separate points, and incomplete pairs stay unconnected.",
+        "zh": "散点图的 Y 轴支持类目名称。dumbbell 标注连接同一类目中来自不同组的两个观测值。相同数值保留两个点，缺少配对时不连线。"
+      },
+      "link": {
+        "path": "/examples/annotations/dumbbell",
+        "label": { "en": "Paired scatter examples", "zh": "哑铃图示例" }
+      },
+      "image": {
+        "file": "dumbbell.png",
+        "width": 830,
+        "height": 310,
+        "alt": {
+          "en": "Conversion rates before and after a change on three channels",
+          "zh": "三个渠道调整前后的转化率"
+        }
+      },
+      "example": {
+        "type": "scatter",
+        "title": "Conversion by channel",
+        "axisXFormat": ".0%",
+        "label": { "format": ".0%" },
+        "data": [
+          { "y": "App", "x": 0.34, "group": "Before" },
+          { "y": "App", "x": 0.42, "group": "After" },
+          { "y": "Web", "x": 0.32, "group": "Before" },
+          { "y": "Web", "x": 0.28, "group": "After" },
+          { "y": "Email", "x": 0.18, "group": "Before" },
+          { "y": "Email", "x": 0.26, "group": "After" }
+        ],
+        "annotations": [{ "type": "dumbbell" }]
+      }
+    },
+    {
+      "id": "histogram",
+      "title": {
+        "en": "Count zeros separately and mark thresholds",
+        "zh": "单独统计零值，按实际数值标出阈值"
+      },
+      "description": {
+        "en": "Set a target bin count or a fixed width with bin. Color bins by their centers with binColor, separate exact zeros with separateZero, and add thresholdX or path references. Existing binNumber configurations still work; do not combine binNumber with bin.",
+        "zh": "用 bin 指定目标箱数或固定箱宽，binColor 按箱中心着色，separateZero 单独统计零值。可用 thresholdX 或 path 添加参考线。原有 binNumber 仍有效，请勿与 bin 同时使用。"
+      },
+      "link": {
+        "path": "/examples/histogram",
+        "label": { "en": "Histogram examples", "zh": "直方图示例" }
+      },
+      "image": {
+        "file": "histogram.png",
+        "width": 830,
+        "height": 350,
+        "alt": {
+          "en": "Delivery delays in five-minute bins, with zero delays counted separately and a 15-minute threshold",
+          "zh": "配送延迟按五分钟分箱，单独统计零延迟，标出 15 分钟阈值"
+        }
+      },
+      "example": {
+        "type": "histogram",
+        "title": "Delivery delay (minutes)",
+        "data": [
+          0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 12, 12,
+          14, 15, 17, 18, 18, 21, 23, 28
+        ],
+        "bin": { "mode": "fixedWidth", "width": 5 },
+        "binColor": { "thresholds": [15] },
+        "style": { "palette": ["#3576b5", "#db7941"] },
+        "separateZero": true,
+        "annotations": [{ "type": "thresholdX", "threshold": 15, "label": "15 min" }]
+      }
+    },
+    {
+      "id": "numbers-and-labels",
+      "title": { "en": "Format numbers where they appear", "zh": "按组件设置数字格式" },
+      "description": {
+        "en": "Compact numbers use local units such as B in English or 亿 in Chinese. Axes, labels, tooltips, and numeric annotations can each use a D3 format. Dense bar, column, and waterfall charts hide overlapping labels and give priority to extrema. Point annotations now highlight observations more consistently.",
+        "zh": "大数缩写随语言环境变化，例如英文用 B，中文用亿。坐标轴、标签、提示框和数值标注可以分别指定 D3 格式。条形图、柱状图和瀑布图会隐藏重叠标签，优先保留极值。点标注的高亮方式也更加一致。"
+      }
+    }
+  ],
+  "migration": {
+    "description": {
+      "en": "Scatter now reserves data[].label for strings, numbers, or null. If an existing business field named label holds booleans or objects, rename it and update annotation selectors, even if labels are off. When labels are on, missing, null, or invalid values use the numeric coordinate. An empty string hides just that label.",
+      "zh": "散点图现在将 data[].label 用作点标签，类型为字符串、数值或 null。如果原来的 label 是布尔值或对象，即使未开启标签，也请重命名该字段并同步更新标注选择器。开启标签后，缺失、null 或无效值会回退到数值坐标，空字符串只隐藏该点的标签。"
+    },
+    "code": "import type { ScatterConfig } from '@antv/gpt-vis';\n\nconst rows = [{ x: 1, y: 2, label: true }];\nconst config: ScatterConfig = {\n  type: 'scatter',\n  data: rows.map(({ label: flagged, ...row }) => ({ ...row, flagged })),\n  annotations: [{ type: 'highlight', data: { flagged: true } }],\n};"
+  }
+}

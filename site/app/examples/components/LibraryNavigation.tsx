@@ -1,7 +1,7 @@
 import { ArrowUpRight, ChartNoAxesCombined, ScanLine } from 'lucide-react';
 import Link from '../../components/LocaleLink';
 import { getTranslator, type Locale } from '../../lib/i18n';
-import { groupedExamplesData } from '../examplesData';
+import { basicExampleCount, panelExampleGroup } from '../examplesData';
 import { annotationsData } from '../examplesData/annotations';
 
 export function LibraryNavigation({
@@ -16,7 +16,7 @@ export function LibraryNavigation({
     {
       id: 'charts',
       href: '/examples',
-      count: groupedExamplesData.flatMap((group) => group.charts).length,
+      count: `${basicExampleCount} + ${panelExampleGroup.charts.length}`,
       name: 'Visualizations',
       description: 'Choose how to show your data.',
       Icon: ChartNoAxesCombined,

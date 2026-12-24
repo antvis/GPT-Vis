@@ -24,6 +24,27 @@ describe('isVisSyntax', () => {
 });
 
 describe('parse - basic functionality', () => {
+  it('keeps D3 formats as strings, including numeric precisions and series axes', () => {
+    expect(
+      parse(
+        'vis line\naxisXFormat 08\naxisYFormat .2%\ntooltip\n  format ",.4f"\nlabel\n  format .3',
+      ),
+    ).toEqual({
+      type: 'line',
+      axisXFormat: '08',
+      axisYFormat: '.2%',
+      tooltip: { format: ',.4f' },
+      label: { format: '.3' },
+    });
+    expect(
+      parse('vis dual-axes\nseries\n  - type line\n    axisYFormat .2\n    data\n      - .25')
+        .series,
+    ).toEqual([{ type: 'line', axisYFormat: '.2', data: [0.25] }]);
+    expect(parse('vis table\ndata\n  - format 12\n    axisYFormat 1').data).toEqual([
+      { format: 12, axisYFormat: 1 },
+    ]);
+  });
+
   it('parses a top-level label format block without changing the boolean shorthand', () => {
     expect(parse('vis bar\nlabel\n  format "+.2f"\ntitle Growth')).toEqual({
       type: 'bar',

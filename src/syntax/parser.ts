@@ -81,7 +81,7 @@ export interface ParsedConfig {
 const ARRAY_SECTIONS = new Set(['data', 'categories', 'series', 'children', 'nodes', 'edges']);
 
 // Known section names that contain objects
-const OBJECT_SECTIONS = new Set(['style', 'label', 'bin', 'binColor']);
+const OBJECT_SECTIONS = new Set(['style', 'label', 'tooltip', 'bin', 'binColor']);
 
 /**
  * Try to parse a value as number, boolean, or keep as string
@@ -93,7 +93,7 @@ function isQuotedString(s: string): boolean {
   return s.endsWith(quote) && s.indexOf(quote, 1) === s.length - 1;
 }
 
-function parseValue(value: string): unknown {
+function parseValue(value: string, asText = false): unknown {
   // Trim the value
   const trimmed = value.trim();
 
@@ -108,6 +108,9 @@ function parseValue(value: string): unknown {
       .slice(1, -1)
       .replace(/\\([\\n])/g, (_, escape) => (escape === 'n' ? '\n' : '\\'));
   }
+
+  // A D3 precision or padded width (e.g. .3 or 08) is a string, not a number.
+  if (asText) return trimmed;
 
   // Boolean values
   if (trimmed === 'true') return true;
@@ -127,7 +130,7 @@ function parseValue(value: string): unknown {
  * Supports Unicode characters (Chinese, Japanese, Korean, etc.) in key names
  * Also supports special characters like parentheses, percent signs in key names
  */
-function parseKeyValue(raw: string): { key: string; value: string } | null {
+export function parseKeyValue(raw: string): { key: string; value: string } | null {
   const text = raw.trim();
   if (!text) return null;
   const match = text.match(/^([^:\s=]+)\s*[:=]\s*(.*)$/);
@@ -281,7 +284,10 @@ function parseArraySection(
   lines: LineInfo[],
   startIndex: number,
   baseIndent: number,
+  series = false,
 ): { items: unknown[]; nextIndex: number } {
+  const parseProperty = ({ key, value }: { key: string; value: string }) =>
+    parseValue(value, series && key === 'axisYFormat');
   const items: unknown[] = [];
   let currentItem: Record<string, unknown> | null = null;
   let isSimpleArray = false;
@@ -334,7 +340,7 @@ function parseArraySection(
           currentItem = {};
           const kv = parseKeyValue(itemContent);
           if (kv) {
-            currentItem[kv.key] = parseValue(kv.value);
+            currentItem[kv.key] = parseProperty(kv);
           }
         }
       } else {
@@ -359,7 +365,7 @@ function parseArraySection(
         currentItem = {};
         const kv = parseKeyValue(itemContent);
         if (kv) {
-          currentItem[kv.key] = parseValue(kv.value);
+          currentItem[kv.key] = parseProperty(kv);
         }
         firstItemIndent = indent;
         i++;
@@ -374,7 +380,7 @@ function parseArraySection(
         currentItem = {};
         const kv = parseKeyValue(itemContent);
         if (kv) {
-          currentItem[kv.key] = parseValue(kv.value);
+          currentItem[kv.key] = parseProperty(kv);
         }
         firstItemIndent = indent;
         i++;
@@ -403,7 +409,7 @@ function parseArraySection(
           i = nextIndex;
           continue;
         }
-        currentItem[kv.key] = parseValue(kv.value);
+        currentItem[kv.key] = parseProperty(kv);
       }
     }
 
@@ -495,7 +501,12 @@ export function parse(syntax: string): ParsedConfig {
         }
 
         // Parse array section (standard behavior)
-        const { items, nextIndex: arrNext } = parseArraySection(lines, i + 1, indent);
+        const { items, nextIndex: arrNext } = parseArraySection(
+          lines,
+          i + 1,
+          indent,
+          sectionName === 'series',
+        );
         if (items.length > 0) {
           result[sectionName] = items;
         }
@@ -535,7 +546,10 @@ export function parse(syntax: string): ParsedConfig {
                 continue;
               }
             }
-            sectionObj[kv.key] = parseValue(kv.value);
+            sectionObj[kv.key] = parseValue(
+              kv.value,
+              kv.key === 'format' && (sectionName === 'label' || sectionName === 'tooltip'),
+            );
           }
           i++;
         }
@@ -547,7 +561,7 @@ export function parse(syntax: string): ParsedConfig {
     if (indent === 0) {
       const kv = parseKeyValue(trimmed);
       if (kv) {
-        result[kv.key] = parseValue(kv.value);
+        result[kv.key] = parseValue(kv.value, kv.key === 'axisXFormat' || kv.key === 'axisYFormat');
       }
     }
 

@@ -1,6 +1,11 @@
 import type { ShapeComponent } from '@antv/g2';
 import type { getAnnotationDefaults } from '../theme/annotation';
 import type { Annotation, AnnotationData, NumericBounds } from '../types/annotation';
+import {
+  formatCompactNumber,
+  formatCoordinate,
+  resolveNumberFormatter,
+} from '../util/number-format';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
@@ -274,8 +279,28 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
   return { [field]: bounds } as Extract<Annotation<T>, { type: 'range'; range?: never }>['data'];
 }
 
-export function formatNumber(value: number) {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+const percentage = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
+
+export function getShareFormatter(
+  format?: string,
+  fallback: (value: number) => string = percentage.format,
+) {
+  return resolveNumberFormatter(format) ?? fallback;
+}
+
+export function formatNumber(
+  value: unknown,
+  format?: string,
+  locale?: string,
+  field?: string,
+  source: 'input' | 'computed' = 'input',
+) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
+  // A numeric time coordinate such as 2024 is not a measure to abbreviate.
+  const explicit = resolveNumberFormatter(format);
+  if (explicit) return explicit(value);
+  if (field === 'time') return source === 'computed' ? formatCoordinate(value) : String(value);
+  return formatCompactNumber(value, locale);
 }
 
 /** G2 and G6 share the native AntV scene and animation API. */

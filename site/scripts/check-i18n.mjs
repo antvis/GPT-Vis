@@ -18,7 +18,7 @@ require.extensions['.ts'] = (module, path) => {
   });
   module._compile(outputText, path);
 };
-const { localeHref, stripLocale, getLocale, getTranslator, localizeSample } = require(
+const { localeHref, stripLocale, getLocale, chartLocale, getTranslator, localizeSample } = require(
   join(site, 'app/lib/i18n.ts'),
 );
 
@@ -33,6 +33,8 @@ for (const path of [
   assert.equal(localeHref(zh, 'en'), path);
   assert.equal(localeHref(zh, 'zh'), zh);
   assert.equal(getLocale(zh.split(/[?#]/)[0]), 'zh');
+  assert.equal(chartLocale(getLocale(zh)), 'zh-CN');
+  assert.equal(chartLocale(getLocale(path)), 'en-US');
 }
 for (const path of [
   'https://example.com/docs',

@@ -1,61 +1,65 @@
-import { isVisSyntax, parse } from '../syntax/parser';
 import type { VisualizationOptions } from '../types';
 import { resolveContainer } from '../util/container';
 import { createVisWrapper, type WrapperInstance } from '../vis-wrapper';
-import type { AreaConfig, AreaInstance } from '../vis/area';
+import type { AreaConfig } from '../vis/area';
 import { Area } from '../vis/area';
-import type { BarConfig, BarInstance } from '../vis/bar';
+import type { BarConfig } from '../vis/bar';
 import { Bar } from '../vis/bar';
-import type { BoxplotConfig, BoxplotInstance } from '../vis/boxplot';
+import type { BoxplotConfig } from '../vis/boxplot';
 import { Boxplot } from '../vis/boxplot';
-import type { ColumnConfig, ColumnInstance } from '../vis/column';
+import type { BulletConfig } from '../vis/bullet';
+import { Bullet } from '../vis/bullet';
+import type { ColumnConfig } from '../vis/column';
 import { Column } from '../vis/column';
-import type { DualAxesConfig, DualAxesInstance } from '../vis/dual-axes';
+import { Concat, type ConcatConfig } from '../vis/concat';
+import type { DualAxesConfig } from '../vis/dual-axes';
 import { DualAxes } from '../vis/dual-axes';
-import type { FishboneDiagramConfig, FishboneDiagramInstance } from '../vis/fishbone-diagram';
+import { Facet, type FacetConfig } from '../vis/facet';
+import type { FishboneDiagramConfig } from '../vis/fishbone-diagram';
 import { FishboneDiagram } from '../vis/fishbone-diagram';
-import type { FlowDiagramConfig, FlowDiagramInstance } from '../vis/flow-diagram';
+import type { FlowDiagramConfig } from '../vis/flow-diagram';
 import { FlowDiagram } from '../vis/flow-diagram';
-import type { FunnelConfig, FunnelInstance } from '../vis/funnel';
+import type { FunnelConfig } from '../vis/funnel';
 import { Funnel } from '../vis/funnel';
-import type { HeatmapConfig, HeatmapInstance } from '../vis/heatmap';
+import type { HeatmapConfig } from '../vis/heatmap';
 import { Heatmap } from '../vis/heatmap';
-import type { HistogramConfig, HistogramInstance } from '../vis/histogram';
+import type { HistogramConfig } from '../vis/histogram';
 import { Histogram } from '../vis/histogram';
-import type { IndentedTreeConfig, IndentedTreeInstance } from '../vis/indented-tree';
+import type { IndentedTreeConfig } from '../vis/indented-tree';
 import { IndentedTree } from '../vis/indented-tree';
-import type { LineConfig, LineInstance } from '../vis/line';
+import type { LineConfig } from '../vis/line';
 import { Line } from '../vis/line';
-import type { LiquidConfig, LiquidInstance } from '../vis/liquid';
+import type { LiquidConfig } from '../vis/liquid';
 import { Liquid } from '../vis/liquid';
-import type { MindmapConfig, MindmapInstance } from '../vis/mindmap';
+import type { MindmapConfig } from '../vis/mindmap';
 import { Mindmap } from '../vis/mindmap';
-import type { NetworkGraphConfig, NetworkGraphInstance } from '../vis/network-graph';
+import type { NetworkGraphConfig } from '../vis/network-graph';
 import { NetworkGraph } from '../vis/network-graph';
-import type { OrganizationChartConfig, OrganizationChartInstance } from '../vis/organization-chart';
+import type { OrganizationChartConfig } from '../vis/organization-chart';
 import { OrganizationChart } from '../vis/organization-chart';
-import type { PieConfig, PieInstance } from '../vis/pie';
+import type { PieConfig } from '../vis/pie';
 import { Pie } from '../vis/pie';
-import type { RadarConfig, RadarInstance } from '../vis/radar';
+import type { RadarConfig } from '../vis/radar';
 import { Radar } from '../vis/radar';
-import type { SankeyConfig, SankeyInstance } from '../vis/sankey';
+import type { SankeyConfig } from '../vis/sankey';
 import { Sankey } from '../vis/sankey';
-import type { ScatterConfig, ScatterInstance } from '../vis/scatter';
+import type { ScatterConfig, ScatterDataItem } from '../vis/scatter';
 import { Scatter } from '../vis/scatter';
-import type { SummaryConfig, SummaryInstance } from '../vis/summary';
+import type { SummaryConfig } from '../vis/summary';
 import { Summary } from '../vis/summary';
-import type { TableConfig, TableInstance } from '../vis/table';
+import type { TableConfig } from '../vis/table';
 import { Table } from '../vis/table';
-import type { TreemapConfig, TreemapInstance } from '../vis/treemap';
+import type { TreemapConfig } from '../vis/treemap';
 import { Treemap } from '../vis/treemap';
-import type { VennConfig, VennInstance } from '../vis/venn';
+import type { VennConfig } from '../vis/venn';
 import { Venn } from '../vis/venn';
-import type { ViolinConfig, ViolinInstance } from '../vis/violin';
+import type { ViolinConfig } from '../vis/violin';
 import { Violin } from '../vis/violin';
-import type { WaterfallConfig, WaterfallInstance } from '../vis/waterfall';
+import type { WaterfallConfig } from '../vis/waterfall';
 import { Waterfall } from '../vis/waterfall';
-import type { WordCloudConfig, WordCloudInstance } from '../vis/word-cloud';
+import type { WordCloudConfig } from '../vis/word-cloud';
 import { WordCloud } from '../vis/word-cloud';
+import { processConfig } from './process-config';
 
 /**
  * Union type for all supported chart configurations
@@ -64,8 +68,11 @@ export type GPTVisConfig =
   | AreaConfig
   | BarConfig
   | BoxplotConfig
+  | BulletConfig
   | ColumnConfig
+  | ConcatConfig
   | DualAxesConfig
+  | FacetConfig
   | FlowDiagramConfig
   | FunnelConfig
   | HeatmapConfig
@@ -80,6 +87,7 @@ export type GPTVisConfig =
   | RadarConfig
   | SankeyConfig
   | ScatterConfig
+  | ScatterConfig<ScatterDataItem<string>>
   | SummaryConfig
   | TableConfig
   | TreemapConfig
@@ -89,37 +97,10 @@ export type GPTVisConfig =
   | WordCloudConfig
   | FishboneDiagramConfig;
 
-/**
- * Union type for all chart instances
- */
-type ChartInstance =
-  | AreaInstance
-  | BarInstance
-  | BoxplotInstance
-  | ColumnInstance
-  | DualAxesInstance
-  | FlowDiagramInstance
-  | FunnelInstance
-  | HeatmapInstance
-  | HistogramInstance
-  | IndentedTreeInstance
-  | LineInstance
-  | LiquidInstance
-  | MindmapInstance
-  | NetworkGraphInstance
-  | OrganizationChartInstance
-  | PieInstance
-  | RadarInstance
-  | SankeyInstance
-  | ScatterInstance
-  | SummaryInstance
-  | TableInstance
-  | TreemapInstance
-  | VennInstance
-  | ViolinInstance
-  | WaterfallInstance
-  | WordCloudInstance
-  | FishboneDiagramInstance;
+interface ChartInstance {
+  render(config: unknown, syntax?: string): void;
+  destroy(): void;
+}
 
 /**
  * GPTVis is the unified API for all chart types.
@@ -177,8 +158,11 @@ export class GPTVis {
     area: Area,
     bar: Bar,
     boxplot: Boxplot,
+    bullet: Bullet,
     column: Column,
+    concat: Concat,
     'dual-axes': DualAxes,
+    facet: Facet,
     'flow-diagram': FlowDiagram,
     funnel: Funnel,
     heatmap: Heatmap,
@@ -238,75 +222,48 @@ export class GPTVis {
    * `);
    * ```
    */
-  render(config: string | Record<string, unknown>): void {
-    let type = '';
-    let chartConfig: any;
-    // If config is a string, parse it as syntax
-    if (!isVisSyntax(config) && typeof config === 'string') {
-      // Parse the syntax string by `Summary` component directly
-      type = 'summary';
-      chartConfig = config;
-    } else {
-      // Otherwise, parse the config object or syntax string
-      chartConfig = typeof config === 'string' ? parse(config) : config;
-      type = chartConfig.type as string;
-    }
-
-    if (!type) {
-      throw new Error(
-        'Chart type is required. Please provide a "type" field in the config object or use syntax string starting with "vis [type]".',
-      );
-    }
-
-    if (!type) {
-      throw new Error('Chart type is required');
-    }
-
-    const chartFactory = GPTVis.chartRegistry[type];
-
-    if (!chartFactory) {
+  render(config: string | GPTVisConfig | Record<string, unknown>): void {
+    const { type, chartConfig, isPanel, syntax } = processConfig(config, this.options.locale);
+    if (!Object.hasOwn(GPTVis.chartRegistry, type)) {
       const availableTypes = Object.keys(GPTVis.chartRegistry).join(', ');
       throw new Error(`Unsupported chart type: "${type}". Available types: ${availableTypes}`);
     }
 
-    // Create or reuse wrapper
-    let chartContainer = this.options.container;
-    if (this.options.wrapper) {
-      if (!this.wrapperInstance) {
-        this.wrapperInstance = createVisWrapper(this.options.container, {
-          chartType: type,
-          syntax: config,
-          locale: this.options.locale || 'en-US',
-        });
-      } else {
-        this.wrapperInstance.update(config);
-      }
-      chartContainer = this.wrapperInstance.chartContainer;
+    if (this.options.wrapper && !this.wrapperInstance) {
+      this.wrapperInstance = createVisWrapper(this.options.container, {
+        locale: this.options.locale || 'en-US',
+      });
     }
 
     // Reuse existing chart instance if the chart type hasn't changed
     if (this.currentChart && this.currentChartType === type) {
-      (this.currentChart as any).render(chartConfig);
+      this.currentChart.render(chartConfig, syntax);
     } else {
-      // Destroy previous chart if type changed
-      if (this.currentChart) {
-        this.currentChart.destroy();
+      // Grids mount an isolated root and clean it up on failure. Other renderers
+      // may clear the whole container and still need exclusive ownership.
+      const previous = this.currentChart;
+      if (!isPanel) {
+        previous?.destroy();
+        this.currentChart = null;
       }
-
-      // Create chart options with the appropriate container and theme
-      const chartOptions: VisualizationOptions = {
+      const next = GPTVis.chartRegistry[type]({
         ...this.options,
-        container: chartContainer,
-      };
-
-      // Create new chart instance and render
-      this.currentChart = chartFactory(chartOptions);
+        container: this.wrapperInstance?.chartContainer ?? this.options.container,
+      });
+      try {
+        next.render(chartConfig, syntax);
+      } catch (error) {
+        next.destroy();
+        throw error;
+      }
+      if (isPanel) previous?.destroy();
+      this.currentChart = next;
       this.currentChartType = type;
-      (this.currentChart as any).render(chartConfig);
     }
 
     // Set chart reference in wrapper if wrapper is enabled
     if (this.wrapperInstance) {
+      this.wrapperInstance.update(config, type);
       this.wrapperInstance.setChartRef(this.currentChart);
     }
   }

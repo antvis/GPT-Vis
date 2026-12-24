@@ -9,7 +9,7 @@ import Link from '../../components/LocaleLink';
 import { cn } from '../../lib/cn';
 import { annotationIcons } from '../annotationIcons';
 import { chartIcons } from '../exampleIcons';
-import { groupedExamplesData } from '../examplesData';
+import { basicExampleCount, groupedExamplesData, panelExampleGroup } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
 
 const HEADER_OFFSET = 88;
@@ -75,7 +75,9 @@ export function Sidebar({
         <Link href="/examples" aria-current={!isAnalysis ? 'page' : undefined}>
           <LayoutGrid className="size-4" aria-hidden="true" />
           <span>{t('Visualizations')}</span>
-          <b>{allChartIds.length}</b>
+          <b>
+            {basicExampleCount} + {panelExampleGroup.charts.length}
+          </b>
         </Link>
         <Link href="/examples/annotations" aria-current={isAnalysis ? 'page' : undefined}>
           <Braces className="size-4" aria-hidden="true" />

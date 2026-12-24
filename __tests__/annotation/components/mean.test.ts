@@ -18,6 +18,16 @@ function calculate(
 }
 
 describe('mean', () => {
+  it('rounds only the computed time label and honors explicit precision', () => {
+    const rows = [1, 2, 4].map((time) => ({ time, revenue: 10 }));
+    expect(calculate(rows, { axis: 'x' })).toMatchObject([
+      { data: { time: expect.closeTo(7 / 3, 12) }, label: 'Mean: 2.3333' },
+    ]);
+    expect(calculate(rows, { axis: 'x', format: '.6f' })).toMatchObject([
+      { label: 'Mean: 2.333333' },
+    ]);
+  });
+
   it('calculates the selected logical axis without reordering the source', () => {
     const rows = [
       { time: 4, revenue: 10, group: 'A' },

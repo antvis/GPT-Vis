@@ -5,8 +5,10 @@ import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
   ThemeStyle,
+  TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
+  WithFields,
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
@@ -15,6 +17,12 @@ import {
   getCategoryHighlightInteraction,
   getColorLegend,
   getLabels,
+  getTooltip,
+  panelAxis,
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
 } from '../../util';
 
 /**
@@ -31,7 +39,7 @@ export type ColumnDataItem = {
  */
 export interface ColumnConfig {
   type?: 'column';
-  data: ColumnDataItem[];
+  data: WithFields<ColumnDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;
@@ -40,6 +48,8 @@ export interface ColumnConfig {
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<ColumnDataItem, 'g2', 'column'>[];
@@ -79,7 +89,10 @@ export interface ColumnInstance {
  * column.destroy();
  * ```
  */
-export const Column = (options: VisualizationOptions): ColumnInstance => {
+export const Column = (options: VisualizationOptions): ColumnInstance => createColumn(options);
+
+export function createColumn(options: VisualizationOptions, panel?: PanelContext) {
+  const sharedScale = panel?.y;
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
@@ -108,8 +121,13 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const share = config.annotations?.some((a) => a.type === 'pareto')
+      ? { format: '.1~%' }
+      : undefined;
     const cartesianAxisOptions = {
-      xValues: data.map(({ category }) => category),
+      locale,
+      axisYFormat: config.axisYFormat ?? share?.format,
+      ...panelAxis(panel, data, 'category'),
       axisXTitle,
       axisYTitle,
       container,
@@ -162,14 +180,21 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     const cartesianAxis = getAxis(
       {
         ...cartesianAxisOptions,
-        chart: { type: 'column', data, stacked: layout.stacked, labels: label !== false },
+        chart: {
+          type: 'column',
+          data,
+          stacked: layout.stacked,
+          labels: label !== false,
+          sharedScale,
+        },
       },
       rendererTheme,
     );
     const scaleConfig = {
       y: cartesianAxis.valueScale,
-      ...(layout.grouped && label !== false ? { x: { paddingInner: 0.44 } } : {}),
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+      ...(panel?.x ? { x: panel.x } : {}),
+      ...(layout.grouped && label !== false ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+      ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
     };
 
     const interval = {
@@ -183,19 +208,19 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       transform,
       labels: getLabels(rendererTheme, {
         type: 'column',
-        label,
+        locale,
+        label: share && (label === true || label === undefined) ? share : label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
-          }),
-        ],
-      },
+      tooltip: getTooltip({
+        type: 'column',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
       state: getCategoryBackgroundHighlightState(baseTheme),
       style: intervalMark,
     };
@@ -205,9 +230,10 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
       title: title ? { title, subtitle } : '',
+      ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField),
+      legend: getColorLegend(hasGroupField && !panel?.groups),
       interaction: {
         tooltip: true,
         elementHighlight: getCategoryHighlightInteraction(),
@@ -219,8 +245,10 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'column',
+      layout: panel?.layout,
       chart,
       locale,
+      tooltip: config.tooltip ?? share,
       annotations: config.annotations,
       mapping: {
         x: 'category',
@@ -231,7 +259,7 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**
@@ -249,5 +277,6 @@ export const Column = (options: VisualizationOptions): ColumnInstance => {
   return {
     render,
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

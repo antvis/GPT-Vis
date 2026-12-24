@@ -1,11 +1,11 @@
 import { cellEndpointLabels } from '../label';
 import type { AnnotationComponent } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
-import { selectRows } from '../utils';
+import { formatNumber, selectRows } from '../utils';
 import { highlight } from './highlight';
 
 export const last: AnnotationComponent<'last', 'g2'> = {
-  g2: (annotations, { chartType, mapping }) =>
+  g2: (annotations, { chartType, mapping, locale }) =>
     annotations.flatMap((annotation) => {
       const { series, y } = mapping;
       const heatmap = chartType === 'heatmap';
@@ -20,7 +20,9 @@ export const last: AnnotationComponent<'last', 'g2'> = {
           data: [row],
           label:
             annotation.label ??
-            (heatmap ? 'Last' : `${automatic && series ? row[series] : 'Last'}: ${row[y]}`),
+            (heatmap
+              ? 'Last'
+              : `${automatic && series ? row[series] : 'Last'}: ${formatNumber(row[y], annotation.format, locale)}`),
           style: annotation.style,
         });
         if (heatmap) highlights.forEach((item) => cellEndpointLabels.add(item));

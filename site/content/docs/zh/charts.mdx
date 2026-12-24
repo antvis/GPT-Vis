@@ -1,10 +1,32 @@
 根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
-显示原始数值的标签默认最多保留四位有效数字，省略末尾多余的零。绝对值小于 `1` 时使用 D3 的 `.4~r` 格式，`0.125` 和 `-0.375` 分别显示为 `0.125` 和 `−0.375`；其余数值使用 `.4~s`，例如 `1234.23` 显示为 `1.234k`，`12345678` 显示为 `12.35M`。`k` 表示千，`G` 表示十亿。配置中仍传原始数值；坐标轴刻度和 Tooltip 独立格式化。
+<h2 id="number-format">数值格式</h2>
 
-条形图、柱状图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
+官网示例会跟随页面语言切换默认单位。在自己的应用中，请将页面语言通过构造函数的 `locale` 传入，而不是写入图表数据。
+
+传入原始数值，无需提前换算单位。数值轴、数据标签和自动生成的分析标注默认使用紧凑格式。`new GPTVis({ container, locale: 'zh-CN' })` 使用万、亿、万亿；省略 `locale` 或设为 `en-US` 使用 K、M、B、T。例如 `71154055238` 分别显示为 `711.54亿` 和 `71.15B`，Tooltip 默认显示 `71,154,055,238`。绝对值小于 `1` 的小数默认保留至多四位有效数字，数值轴可增加精度以区分相邻刻度。
+
+只配置需要修改的组件。`axisXFormat` 和 `axisYFormat` 控制对应逻辑数值轴。横向条形图和子弹图的数值用 `axisYFormat`，类目散点图用 `axisXFormat`，双轴图则用 `series[n].axisYFormat`。`tooltip.format` 只控制提示框数值，`annotations[n].format` 只控制该标注自动生成的数值。所有显式格式均为 D3 字符串，不做本地化替换：例如 `.4~s` 仍输出 `71.15G`。要恢复原有大数 SI 标签，可设置 `label: { format: '.4~s' }`。
+
+```ts
+chart.render({
+  type: 'column',
+  data: [{ category: 'Q1', value: 0.1286 }, { category: 'Q2', value: 0.2439 }],
+  axisYTitle: 'Growth',
+  axisYFormat: '.0%',
+  label: { format: '.1%' },
+  tooltip: { format: '.2%' },
+  annotations: [{ type: 'maxY', format: '.2%' }],
+});
+```
+
+在 Syntax 中，轴格式写成顶层 `axisYFormat ".0%"`，提示框写成 `tooltip` 块，下一行缩进写 `format ".2%"`。分析标注仍使用 JSON。
+
+条形图、柱状图、子弹图、散点图、瀑布图、漏斗图、饼图、水波图和热力图共用 `label`。设置 `label: false` 可隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 块，下一行缩进写 `format ",.2f"`。饼图和水波图格式化的是比例，用 `.2%` 可将 `0.375` 显示为 `37.50%`。格式不影响类别名称、热力图单元格的自定义文字、漏斗转化率标注、坐标轴刻度或 Tooltip。
 
 查看标签交互示例：[条形](/zh/examples/bar-chart#visual-examples)、[柱状](/zh/examples/column-chart#visual-examples)、[瀑布](/zh/examples/waterfall-chart#visual-examples)、[漏斗](/zh/examples/funnel-chart#visual-examples)、[饼图](/zh/examples/pie-chart#visual-examples)和[水波](/zh/examples/liquid-chart#visual-examples)。
+
+条形图、柱状图和瀑布图会自动隐藏相互重叠的数值标签，优先保留最大值和最小值。分组和堆叠条形图、柱状图也遵循这一规则。启用标签不保证每个数值都能显示。可悬停在图形上通过 Tooltip 查看数值，或放大图表，让有足够空间的标签重新显示。
 
 <h2 id="bubble-scatter">气泡散点图</h2>
 
@@ -13,6 +35,68 @@
 在散点数据行中用有限正数 `size` 表达第三个变量，例如人口。传原始数值，不要先转为半径：有效值不同时，气泡**面积**与原始数值成正比。缺失、无效或所有有效值相同时使用普通散点大小。`style.mark.point.size` 控制普通点的像素半径，最大气泡的半径是它的两倍。样式尺寸设为 `0` 会隐藏散点，保留坐标轴和标注。参见[散点图交互示例](/zh/examples/scatter-chart#visual-examples)。
 
 气泡示例使用 [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/)（CC0）中 2009 年的 119 条完整观测。喙长和鳍肢长决定位置，体重决定气泡面积，颜色区分物种。
+
+<h2 id="category-dots-and-dumbbells">类目散点和哑铃图</h2>
+
+`scatter` 统一使用 `{ x, y }`。`x` 必须是有限数字；数值散点的 `y` 也是数字，类目散点的 `y` 则是字符串，类目沿纵轴逐行排列。`"2025"` 保持为类目标签；`y` 混用数字与字符串会报错。`axisXTitle` 对应横轴，`axisYTitle` 对应纵轴。需要连接成对的点时，加 `dumbbell` 标注：
+
+```json
+{
+  "type": "scatter",
+  "data": [
+    { "x": 0.34, "y": "App", "group": "Before", "sample": "1,240", "change": "+8 pp" },
+    { "x": 0.42, "y": "App", "group": "After" },
+    { "x": 0.3, "y": "Web", "group": "Before", "sample": "860", "change": "0 pp" },
+    { "x": 0.3, "y": "Web", "group": "After" }
+  ],
+  "annotations": [
+    { "type": "dumbbell" },
+    {
+      "type": "sideColumns",
+      "columns": [
+        { "field": "sample", "title": "Sample" },
+        { "field": "change", "title": "Change" }
+      ]
+    }
+  ],
+  "label": { "format": ".0%" }
+}
+```
+
+只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或有限数值。省略、传 `null` 或值无效时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
+
+标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>` 标注类型。
+
+<h2 id="bullet-charts">子弹图</h2>
+
+用 `type: 'bullet'` 对照实际值、逐类目标和绩效区间。每个类目一行；只有一个实际值和目标时，也用同一套数组配置：
+
+```json
+{
+  "type": "bullet",
+  "data": [
+    {
+      "category": "Chengdu",
+      "measures": [28],
+      "targets": [36],
+      "ranges": [25, 36, 50],
+      "extra": "+112 users"
+    }
+  ],
+  "annotations": [
+    { "type": "sideColumns", "columns": [{ "field": "extra", "title": "Potential gain" }] }
+  ],
+  "axisYTitle": "Activation (%)"
+}
+```
+
+`measures`、`targets`、`ranges` 都是数字数组。实绩从零起画，可叠放多条；首项是主实绩，画在上层且默认显示数值，可用 `label: false` 关闭。目标画成独立刻线。无效实绩或目标不画，其余项的顺序和主次不变。`ranges` 填严格递增的连续区间边界，不是每段长度；例如 `[25, 36, 50]` 从零开始，`[-10, 0, 36]` 从 `-10` 开始。没有业务档位时省略 `ranges`，使用中性轨道；边界无效时既不画分段，也不补画中性轨道。只有目标或区间时可省略 `measures`。实际绘制的值共用数值轴并参与定标。同一类目有多条可绘制的记录时，跳过该类目。
+
+类目默认纵向排列，`orientation: 'vertical'` 将类目放在底部。悬停或轻点绘图区的一行，可以一起查阅实绩、目标、区间和附列。轻点图外或按 Escape 可关闭提示。图例只识别系列，不隐藏数据。
+
+`sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，图例筛选后仍与有可见数据的类目对齐；窄屏时可在 Tooltip 查阅。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
+
+单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
 
@@ -51,7 +135,7 @@
 
 设 `separateZero: true` 时，精确零值（含 `-0`）只在 `x = 0` 处显示为一个带频数标签的独立标记，不占分箱配色。没有零值时不画标记；全零时只画标记。缺失、非数字和非有限值会被忽略。用数值型 `thresholdX` 标出已经算好的均值或分位数，参考线按实际 X 值定位，不吸附到箱中心，也不改变轴范围。
 
-复制示例前，请查看[各项直方图配置的支持版本](/zh/examples/histogram#options)。
+`bin`、`binColor`、`separateZero` 和直方图参考线自 GPT-Vis `1.6.1` 起支持。详见[直方图配置](/zh/examples/histogram#options)。
 
 ```json
 {
