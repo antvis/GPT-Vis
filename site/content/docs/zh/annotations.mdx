@@ -31,7 +31,7 @@ GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置�
 
 逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点无论是否有类目轴都用 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
 
-类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。`sideColumns` 可用于类目散点、子弹图和条／柱图，详见[类目附列示例](/zh/docs/charts#bullet-charts)。
+类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。[`sideColumns` 标注](/zh/examples/annotations/sideColumns)可用于类目散点、子弹图和条／柱图。[子弹图示例](/zh/examples/annotations/sideColumns#chart-example-bullet)在附列中显示每行数据里已算好的目标差距。
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';

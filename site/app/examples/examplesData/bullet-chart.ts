@@ -1,0 +1,175 @@
+import type { BulletConfig } from '../../../../src';
+import { SDK_AVAILABILITY } from '../sdk-availability';
+
+const resolution = {
+  type: 'bullet',
+  axisYTitle: 'First-contact resolution (%)',
+  data: [
+    { category: 'Billing', measures: [82], targets: [85], ranges: [60, 80, 100] },
+    { category: 'Accounts', measures: [92], targets: [90], ranges: [60, 80, 100] },
+    { category: 'Delivery', measures: [68], targets: [80], ranges: [60, 80, 100] },
+  ],
+} satisfies BulletConfig;
+
+export const bulletWithGaps = {
+  ...resolution,
+  data: resolution.data.map((row) => ({ ...row, gap: row.measures[0] - row.targets[0] })),
+  annotations: [{ type: 'sideColumns', columns: [{ field: 'gap', title: 'Gap (pp)' }] }],
+} satisfies BulletConfig;
+
+const multiple = {
+  type: 'bullet',
+  axisYTitle: 'Orders',
+  data: [
+    { category: 'North', measures: [72, 88], targets: [80, 110] },
+    { category: 'South', measures: [91, 76], targets: [85, 105] },
+    { category: 'East', measures: [64, 83], targets: [75, 95] },
+    { category: 'West', measures: [86, 69], targets: [80, 100] },
+  ],
+} satisfies BulletConfig;
+
+const vertical = {
+  type: 'bullet',
+  orientation: 'vertical',
+  axisYTitle: 'On-time delivery',
+  axisYFormat: '.0%',
+  label: { format: '.0%' },
+  tooltip: { format: '.0%' },
+  data: [
+    { category: 'Jan', measures: [0.78], targets: [0.85] },
+    { category: 'Feb', measures: [0.84], targets: [0.88] },
+    { category: 'Mar', measures: [0.94], targets: [0.9] },
+    { category: 'Apr', measures: [0.89], targets: [0.92] },
+  ],
+} satisfies BulletConfig;
+
+const description =
+  'A bullet chart compares actual values with targets and performance bands for each category.';
+
+export const bulletChartData = {
+  id: 'bullet-chart',
+  name: 'Bullet Chart',
+  galleryDsl: undefined,
+  galleryJson: resolution,
+  description,
+  knowledge: {
+    introduction: description,
+    useCases: [
+      'Check which teams met their individual targets.',
+      'Compare two periods against a baseline and a stretch goal on the same scale.',
+    ],
+    config: [
+      {
+        name: 'Configuration Options',
+        config: [
+          {
+            property: 'type',
+            type: 'required',
+            valueType: 'string',
+            description: 'Value must be "bullet".',
+            sdkAvailability: SDK_AVAILABILITY.bullet,
+          },
+          {
+            property: 'data',
+            type: 'required',
+            valueType: 'Object[]',
+            description: 'One row per category. Supply at least one measure, target, or range.',
+          },
+          {
+            property: 'data.category',
+            type: 'required',
+            valueType: 'string',
+            description: 'Unique category name. Duplicate valid rows hide that category.',
+          },
+          {
+            property: 'data.measures',
+            type: 'optional',
+            valueType: 'number[]',
+            description:
+              'Actual values drawn from zero. The first is on top and labeled by default.',
+          },
+          {
+            property: 'data.targets',
+            type: 'optional',
+            valueType: 'number[]',
+            description: 'One tick per target. Use an array even for a single target.',
+          },
+          {
+            property: 'data.ranges',
+            type: 'optional',
+            valueType: 'number[]',
+            description:
+              'Strictly increasing band boundaries, not widths. A positive first boundary starts the bands at zero. Omit for a neutral track.',
+          },
+          {
+            property: 'orientation',
+            type: 'optional',
+            valueType: "'horizontal' | 'vertical'",
+            description: 'Horizontal by default. Vertical places categories along the bottom.',
+          },
+          {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Use false to hide value labels, or set a D3 format for the displayed numbers.',
+          },
+          {
+            property: 'axisXTitle',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Category axis title, regardless of orientation.',
+          },
+          {
+            property: 'axisYTitle',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Value axis title, regardless of orientation.',
+          },
+          {
+            property: 'axisYFormat',
+            type: 'optional',
+            valueType: 'string',
+            description: 'D3 format for value axis ticks.',
+          },
+          {
+            property: 'tooltip',
+            type: 'optional',
+            valueType: '{ format: string }',
+            description: 'D3 format for measures, targets, and range boundaries in the tooltip.',
+          },
+          {
+            property: 'title',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Chart title.',
+          },
+          {
+            property: 'subtitle',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Subtitle shown with the chart title.',
+          },
+          {
+            property: 'theme',
+            type: 'optional',
+            valueType: 'BuiltinThemeName | ThemeSpec',
+            description: 'Built-in theme name or custom theme object.',
+          },
+          {
+            property: 'style',
+            type: 'optional',
+            valueType: 'ThemeStyle',
+            description: 'Chart style.',
+          },
+        ],
+      },
+    ],
+  },
+  examples: [
+    { title: 'Resolution rates against team targets and performance bands', json: resolution },
+    { title: 'Gap to target in percentage points', json: bulletWithGaps },
+    { title: 'Orders this month and last month against two targets', json: multiple },
+    { title: 'Vertical bullets with percentage labels', json: vertical },
+  ].map((example) => ({ ...example, sdkCapabilities: ['bullet'] as const, dsl: undefined })),
+};

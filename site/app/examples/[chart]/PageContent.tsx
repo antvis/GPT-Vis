@@ -58,11 +58,18 @@ export default function ChartDocContent({
   const previous = allCharts[index - 1];
   const next = allCharts[index + 1];
   const overview = t(chartData.description).split(/(?<=\.)\s/)[0];
+  const jsonGuide =
+    chart === 'bullet-chart'
+      ? '/docs/charts#bullet-charts'
+      : group === panelExampleGroup
+        ? '/docs/reference/api'
+        : undefined;
   const annotationCharts: Record<string, string> = {
     'line-chart': 'line',
     'area-chart': 'area',
     'column-chart': 'column',
     'bar-chart': 'bar',
+    'bullet-chart': 'bullet',
     'scatter-chart': 'scatter',
     'pie-chart': 'pie',
     heatmap: 'heatmap',
@@ -109,8 +116,8 @@ export default function ChartDocContent({
         </a>
         <a href="#options">{t('Configuration')}</a>
         {hasAnnotations && <a href="#annotations">{t('Analysis annotations')}</a>}
-        <Link href={group === panelExampleGroup ? '/docs/reference/api' : '/docs/syntax'}>
-          {t(group === panelExampleGroup ? 'JSON configuration' : 'JSON & Syntax guide')}{' '}
+        <Link href={jsonGuide ?? '/docs/syntax'}>
+          {t(jsonGuide ? 'JSON configuration' : 'JSON & Syntax guide')}{' '}
           <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </Link>
       </nav>

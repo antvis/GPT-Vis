@@ -55,8 +55,8 @@
         "zh": "子弹图在每个类目中同时展示实际值、目标和绩效区间。用 sideColumns 在对应行旁显示数据中已有的目标差距等字段。"
       },
       "link": {
-        "path": "/docs/charts",
-        "label": { "en": "Chart configuration guide", "zh": "图表配置指南" }
+        "path": "/examples/bullet-chart",
+        "label": { "en": "Bullet chart examples", "zh": "子弹图示例" }
       },
       "image": {
         "file": "bullet.png",

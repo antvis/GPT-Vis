@@ -52,9 +52,10 @@ Install any chart component by name. The base component is automatically include
 ```bash
 npx shadcn@latest add @gpt-vis/line
 npx shadcn@latest add @gpt-vis/heatmap
+npx shadcn@latest add @gpt-vis/bullet
 ```
 
-Each command copies the chart component and the base `gpt-vis.tsx` into `src/components/ui/`. There is no separate npm package for the component. The `@gpt-vis/heatmap` component requires `@antv/gpt-vis` `1.6.0` or later for `HeatmapConfig`.
+Each command copies the chart component and the base `gpt-vis.tsx` into `src/components/ui/`. There is no separate npm package for the component. The `@antv/gpt-vis` SDK provides `HeatmapConfig` from `1.6.0` and `BulletConfig` from `1.6.1`.
 
 ### Using typed components
 
@@ -107,6 +108,8 @@ Install name pattern: `@gpt-vis/<type>`
 - `pie` — Proportions & donuts
 
 - `bar` — Horizontal comparison
+
+- `bullet` — [Actual values, targets, and performance bands](/examples/bullet-chart)
 
 - `column` — Vertical comparison
 

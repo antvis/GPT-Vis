@@ -5,6 +5,7 @@ const CONTINUOUS_HISTOGRAM_SDK = '1.6.1';
 
 export const SDK_AVAILABILITY = {
   panels: '1.6.1',
+  bullet: '1.6.1',
   dumbbell: '1.6.1',
   sideColumns: '1.6.1',
   histogramBin: CONTINUOUS_HISTOGRAM_SDK,

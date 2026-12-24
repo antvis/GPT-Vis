@@ -44,9 +44,11 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
   if (!columns.length || !data.length) return {};
 
   const categoryOnY = chartType === 'scatter';
+  // G2 keeps the coordinate on the interval when it wraps a single mark in a view.
+  const coordinate = viewOptions.coordinate ?? context.sourceMarks[0].coordinate;
   const horizontal =
     categoryOnY ||
-    viewOptions.coordinate?.transform?.some(({ type }: { type: string }) => type === 'transpose');
+    coordinate?.transform?.some(({ type }: { type: string }) => type === 'transpose');
   const categoryField = categoryOnY ? mapping.y : mapping.x;
   const categoryOf = (row: Row) => String(row[categoryField]);
   const rows = new Map<string, (string | null | undefined)[]>();

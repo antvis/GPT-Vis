@@ -1,6 +1,7 @@
 import { areaChartData } from './area-chart';
 import { barChartData } from './bar-chart';
 import { boxplotData } from './boxplot';
+import { bulletChartData } from './bullet-chart';
 import { columnChartData } from './column-chart';
 import { concatData } from './concat';
 import { dualAxesData } from './dual-axes';
@@ -34,6 +35,7 @@ export type ChartEntry =
   | typeof pieChartData
   | typeof areaChartData
   | typeof barChartData
+  | typeof bulletChartData
   | typeof histogramData
   | typeof scatterChartData
   | typeof heatmapData
@@ -69,6 +71,7 @@ export const basicExampleGroups = [
       pieChartData,
       areaChartData,
       barChartData,
+      bulletChartData,
       histogramData,
       scatterChartData,
       heatmapData,
