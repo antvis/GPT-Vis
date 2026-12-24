@@ -74,6 +74,11 @@ assert.equal(bullet.galleryJson.orientation, undefined, 'Show the default horizo
 assert.deepEqual(bullet.examples[0].json, bullet.galleryJson);
 assert.ok(bullet.examples.some(({ json }) => json.orientation === 'vertical'));
 assert.ok(bullet.examples.some(({ json }) => json.compact?.axisLabels));
+const bulletMetric = bullet.examples.find(({ scene }) => scene?.type === 'metric');
+assert.equal(bulletMetric.json.compact, true);
+const [{ measures, targets }] = bulletMetric.json.data;
+assert.equal(bulletMetric.scene.value, String(measures[0]));
+assert.equal(bulletMetric.scene.change, (measures[0] / targets[0] - 1) * 100);
 assert.equal(
   bullet.knowledge.config
     .flatMap(({ config }) => config)

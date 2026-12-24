@@ -65,6 +65,15 @@ const compact = {
   ],
 } satisfies BulletConfig;
 
+const january = compact.data[0];
+const metric = {
+  type: 'bullet',
+  compact: true,
+  measureName: compact.measureName,
+  targetName: compact.targetName,
+  data: [january],
+} satisfies BulletConfig;
+
 const description =
   'A bullet chart compares actual values with targets and performance bands for each category.';
 
@@ -223,6 +232,20 @@ export const bulletChartData = {
     { title: 'Orders this month and last month against two targets', json: multiple },
     { title: 'Vertical bullets with percentage labels', json: vertical },
     { title: 'Compact bullets comparing monthly orders year over year', json: compact },
+    {
+      title: 'January orders in a metric card',
+      json: metric,
+      scene: {
+        id: 'compact-metric',
+        type: 'metric',
+        layout: 'inline',
+        label: 'Orders',
+        period: `${metric.measureName}-01`,
+        value: String(january.measures[0]),
+        change: (january.measures[0] / january.targets[0] - 1) * 100,
+        comparison: 'vs. last January',
+      } as const,
+    },
   ].map((example) => ({
     ...example,
     sdkCapabilities:
