@@ -43,6 +43,28 @@ const vertical = {
   ],
 } satisfies BulletConfig;
 
+const compact = {
+  type: 'bullet',
+  compact: { axisLabels: true },
+  legend: true,
+  measureName: '2025',
+  targetName: '2024',
+  data: [
+    { category: 'Jan', measures: [820], targets: [740] },
+    { category: 'Feb', measures: [760], targets: [810] },
+    { category: 'Mar', measures: [940], targets: [880] },
+    { category: 'Apr', measures: [890], targets: [920] },
+    { category: 'May', measures: [1050], targets: [910] },
+    { category: 'Jun', measures: [1120], targets: [980] },
+    { category: 'Jul', measures: [930], targets: [1020] },
+    { category: 'Aug', measures: [980], targets: [940] },
+    { category: 'Sep', measures: [1160], targets: [1050] },
+    { category: 'Oct', measures: [1240], targets: [1090] },
+    { category: 'Nov', measures: [1510], targets: [1280] },
+    { category: 'Dec', measures: [1430], targets: [1460] },
+  ],
+} satisfies BulletConfig;
+
 const description =
   'A bullet chart compares actual values with targets and performance bands for each category.';
 
@@ -108,6 +130,35 @@ export const bulletChartData = {
             description: 'Horizontal by default. Vertical places categories along the bottom.',
           },
           {
+            property: 'compact',
+            type: 'optional',
+            valueType: 'boolean | { axisLabels?: boolean }',
+            description:
+              'Hide the title, axes, legend and value labels. Set axisLabels to true to keep category names.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
+            property: 'legend',
+            type: 'optional',
+            valueType: 'boolean',
+            description: 'Show the series legend. Hidden by default in compact mode.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
+            property: 'measureName',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Name for the bars in the legend and tooltip.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
+            property: 'targetName',
+            type: 'optional',
+            valueType: 'string',
+            description: 'Name for the target ticks in the legend and tooltip.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
@@ -171,5 +222,11 @@ export const bulletChartData = {
     { title: 'Gap to target in percentage points', json: bulletWithGaps },
     { title: 'Orders this month and last month against two targets', json: multiple },
     { title: 'Vertical bullets with percentage labels', json: vertical },
-  ].map((example) => ({ ...example, sdkCapabilities: ['bullet'] as const, dsl: undefined })),
+    { title: 'Compact bullets comparing monthly orders year over year', json: compact },
+  ].map((example) => ({
+    ...example,
+    sdkCapabilities:
+      'compact' in example.json ? (['bullet', 'compactBullet'] as const) : (['bullet'] as const),
+    dsl: undefined,
+  })),
 };

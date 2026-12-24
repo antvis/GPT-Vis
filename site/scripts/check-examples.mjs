@@ -73,6 +73,7 @@ assert.equal(bullet.galleryJson.type, 'bullet');
 assert.equal(bullet.galleryJson.orientation, undefined, 'Show the default horizontal layout');
 assert.deepEqual(bullet.examples[0].json, bullet.galleryJson);
 assert.ok(bullet.examples.some(({ json }) => json.orientation === 'vertical'));
+assert.ok(bullet.examples.some(({ json }) => json.compact?.axisLabels));
 assert.equal(
   bullet.knowledge.config
     .flatMap(({ config }) => config)
@@ -80,7 +81,10 @@ assert.equal(
   '1.6.1',
 );
 for (const example of bullet.examples) {
-  assert.equal(availability(example), '1.6.1');
+  assert.equal(
+    availability(example),
+    example.json.compact ? SDK_AVAILABILITY.compactBullet : '1.6.1',
+  );
   assert.equal(example.dsl, undefined, `Bullet examples must use JSON: ${example.title}`);
 }
 const sideColumns = annotationsData.examples.find(({ type }) => type === 'sideColumns');
