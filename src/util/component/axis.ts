@@ -24,7 +24,7 @@ type TimeAxisOptions = CartesianAxisOptions & {
   chart: { type: 'line' | 'area' };
   compact: CompactMode;
   data: readonly { time: string | number; value: number; valueLabel?: string }[];
-  extent?: { domain: number[]; ticks: number[] };
+  extent?: ReturnType<typeof getPaddedExtent>;
 };
 
 type IntervalAxisChart = {
@@ -350,6 +350,21 @@ function getAxisRules(chart?: AxisChart): AxisRules {
     default:
       return {};
   }
+}
+
+/** Fit a padded domain while keeping tick labels at the observed extrema. */
+export function getPaddedExtent(data: readonly { value: number }[]) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const { value } of data) {
+    if (!Number.isFinite(value)) continue;
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  if (min > max) return;
+  const span = max - min;
+  const gap = span ? span / 10 : Math.abs(min) * 0.01 || 1;
+  return { domain: [min - gap, max + gap], ticks: span ? [min, max] : [min] };
 }
 
 export function getIntervalExtent({ type, data, stacked }: IntervalAxisChart): [number, number] {
