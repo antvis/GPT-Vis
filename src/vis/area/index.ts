@@ -2,39 +2,75 @@ import type { Chart } from '@antv/g2';
 import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { VisualizationOptions } from '../../types';
-import type { TrendConfig, TrendDataItem, TrendTooltipControls } from '../../types/trend';
+import type {
+  CompactConfig,
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
+  bindSeriesInteraction,
   CHART_STYLE_DEFAULTS,
   createChart,
+  getAxis,
   getChartAnimation,
+  getChartTitle,
+  getCompact,
+  getInteraction,
+  getIsolatedPoints,
+  getLegend,
+  getPaddedExtent,
   getState,
+  getTooltip,
+  panelAxis,
+  panelColor,
+  panelPadding,
   renderChart,
   seriesTooltipControls,
   type PanelContext,
 } from '../../util';
-import { prepareTrend } from '../trend';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
  */
-export type AreaDataItem = TrendDataItem;
+export type AreaDataItem = {
+  time: string | number;
+  value: number;
+  /** Preformatted value for tooltips and compact axis extrema. */
+  valueLabel?: string;
+  group?: string;
+};
 
 /**
  * AreaConfig defines the configuration for rendering the area chart.
  */
-export interface AreaConfig extends TrendConfig {
+export interface AreaConfig {
   type?: 'area';
+  data: AreaDataItem[];
   stack?: boolean;
+  compact?: CompactConfig;
+  title?: string;
+  subtitle?: string;
+  axisXTitle?: string;
+  axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  legend?: boolean;
+  tooltip?: boolean | TooltipConfig;
+  theme?: VisualizationTheme;
+  style?: ThemeStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
 }
 
 /**
  * AreaInstance represents an area chart instance with render and destroy methods.
  */
-export interface AreaInstance extends TrendTooltipControls {
+export interface AreaInstance {
   render: (config: AreaConfig) => void;
   destroy: () => void;
+  showTooltip(time: string | number): void;
+  hideTooltip(): void;
 }
 
 const getLinearGradientColor = (color: string, backgroundColor = 'white') =>
@@ -70,7 +106,7 @@ const DEFAULT_COLOR = '#3A95FF';
 export const Area = (options: VisualizationOptions): AreaInstance => createArea(options);
 
 export function createArea(options: VisualizationOptions, panel?: PanelContext) {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
@@ -92,17 +128,45 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
 
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const {
+    const compact = getCompact(config.compact);
+    const hasGroupField = data[0]?.group !== undefined;
+    const stacked = stack && hasGroupField;
+    // Stacks derive the range after stackY. A shared panel owns its own domain.
+    const extent = compact.enabled && !stacked && !panel ? getPaddedExtent(data) : undefined;
+    const baseline = extent?.domain[0];
+    const axis = getAxis(
+      {
+        chart: { type: 'area' },
+        compact,
+        data,
+        extent,
+        axisXTitle: config.axisXTitle,
+        axisYTitle: config.axisYTitle,
+        axisXFormat: config.axisXFormat,
+        axisYFormat: config.axisYFormat,
+        ...panelAxis(panel, data, 'time'),
+        locale,
+        container,
+        chartWidth: width,
+        chartHeight: height,
+      },
+      rendererTheme,
+    );
+    const legend = getLegend({
+      visible: hasGroupField && !panel?.groups,
+      legend: config.legend,
       compact,
-      grouped: hasGroupField,
-      encode,
-      stacked,
-      view,
-      bind,
-      baseline,
-      tooltip,
-      points,
-    } = prepareTrend({ type: 'area', stack }, config, options, rendererTheme, panel);
+    });
+    const series = { type: 'area', grouped: hasGroupField, compact } as const;
+    const showTooltip = config.tooltip !== false;
+    const tooltip =
+      showTooltip &&
+      getTooltip({
+        ...series,
+        locale,
+        axisYTitle: config.axisYTitle,
+        tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
+      });
     const areaMark = {
       fillOpacity: CHART_STYLE_DEFAULTS.areaOpacity,
       ...appearance.mark.area,
@@ -152,7 +216,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       },
     ];
 
-    if (points) {
+    const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
+    if (compact.enabled ? isolated : !hasGroupField && data.length <= 24) {
       const { size: pointSize, ...pointMark } = pointStyle;
       children.push({
         type: 'point',
@@ -166,7 +231,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: {
           ...pointMark,
           ...(!hasGroupField && { fill: colors[0] }),
-          ...points,
+          ...isolated,
         },
       });
     }
@@ -177,10 +242,22 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      encode,
+      encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       transform,
       children,
-      ...view,
+      ...compact.layout,
+      title: getChartTitle(config.title, config.subtitle, compact),
+      scale: {
+        ...(hasGroupField && { color: panelColor(data, colors, panel) }),
+        y: panel?.y ?? axis.valueScale ?? { nice: true },
+        ...((panel?.x || axis.timeScale) && { x: panel?.x ?? axis.timeScale }),
+      },
+      axis: axis.axis,
+      ...axis.layout(),
+      ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
+      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      legend,
+      interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
       theme: rendererTheme,
     };
 
@@ -188,7 +265,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'area',
-      locale: options.locale,
+      locale,
       compact: compact.enabled,
       layout: panel?.layout,
       chart,
@@ -196,7 +273,14 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupInteraction = bind(chart);
+    axis.bind?.(chart);
+    if (showTooltip)
+      cleanupInteraction = bindSeriesInteraction(
+        chart,
+        compact,
+        rendererTheme.type,
+        axis.crosshair,
+      );
     renderChart(chart, panel);
     hasRendered = true;
   };

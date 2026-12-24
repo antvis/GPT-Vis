@@ -4,7 +4,7 @@ import {
   bindCrosshairAxisLabels,
   type CrosshairAxisLabelsOptions,
 } from './component/crosshair-axis';
-import { createCompactTooltipPlacement, getCompactTooltipStyle } from './component/tooltip-compact';
+import { createCompactTooltipPlacement, getCompactTooltipStyle } from './component/tooltip';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
 type SeriesInteraction = {

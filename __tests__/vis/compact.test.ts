@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { TrendConfig, TrendDataItem } from '../../src/types/trend';
 import { createArea } from '../../src/vis/area';
-import { createLine } from '../../src/vis/line';
+import { createLine, type LineConfig, type LineDataItem } from '../../src/vis/line';
 import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
@@ -12,7 +11,10 @@ describe.each([
   { type: 'line', create: createLine },
   { type: 'area', create: createArea },
 ])('compact $type', ({ create }) => {
-  function render(config: TrendConfig, panel?: Parameters<typeof createLine>[1]) {
+  function render(
+    config: Omit<LineConfig, 'type' | 'annotations'>,
+    panel?: Parameters<typeof createLine>[1],
+  ) {
     const chart = create(options, panel);
     chart.render({ compact: true, ...config });
     const view = chartOptions.at(-1);
@@ -21,7 +23,7 @@ describe.each([
     chart.destroy();
     return { view, tooltip, points };
   }
-  const compactView = (data: TrendDataItem[]) => render({ data });
+  const compactView = (data: LineDataItem[]) => render({ data });
 
   it('fits the data and uses the native tooltip with formatted values', () => {
     const data = [
@@ -99,10 +101,8 @@ describe.each([
   });
 
   it('labels sparse dates and actual extremes without drawing axes or tick marks', () => {
-    const axes = (data: TrendDataItem[]) => {
-      const trend = render({ compact: { axisLabels: true }, data });
-      return trend.view.axis;
-    };
+    const axes = (data: LineDataItem[]) =>
+      render({ compact: { axisLabels: true }, data }).view.axis;
     const series = Array.from({ length: 14 }, (_, i) => ({
       time: `Day ${i + 1}`,
       value: 100 - i,

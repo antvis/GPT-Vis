@@ -17,6 +17,7 @@ export { getCellHighlight, getState } from './component/state';
 export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
+export { getIsolatedPoints, getPaddedExtent } from './data';
 export { escapeHtml } from './html';
 export { bindSeriesInteraction, getInteraction, seriesTooltipControls } from './interaction';
 export { getBulletMetricNames, resolveChartLocale } from './locale';

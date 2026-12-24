@@ -1,7 +1,6 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
-import type { TrendDataItem } from '../../types/trend';
 import type { CompactMode } from '../compact';
 import { resolveContainer } from '../container';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
@@ -21,11 +20,11 @@ type CartesianAxisOptions = {
   maxRotatedLabelWidth?: number;
 };
 
-type TrendAxisOptions = CartesianAxisOptions & {
+type TimeAxisOptions = CartesianAxisOptions & {
   chart: { type: 'line' | 'area' };
   compact: CompactMode;
-  data: TrendDataItem[];
-  ticks?: number[];
+  data: readonly { time: string | number; value: number; valueLabel?: string }[];
+  extent?: { domain: number[]; ticks: number[] };
 };
 
 type IntervalAxisChart = {
@@ -93,26 +92,36 @@ export function getAxis(
 ): ReturnType<typeof getMatrixAxis>;
 export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<typeof getRadarAxis>;
 export function getAxis(
-  options: TrendAxisOptions,
+  options: TimeAxisOptions,
   theme?: Theme,
-): ReturnType<typeof getCompactTrendAxis> | ReturnType<typeof getCartesianAxis>;
+): ReturnType<typeof getCompactTimeAxis> | ReturnType<typeof getCartesianAxis>;
 export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | TrendAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | TimeAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
-  if ('compact' in options && options.compact.enabled) return getCompactTrendAxis(options);
+  if ('compact' in options && options.compact.enabled) {
+    switch (options.chart.type) {
+      case 'line':
+      case 'area':
+        return getCompactTimeAxis(options);
+    }
+  }
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
 }
 
-function getCompactTrendAxis(options: TrendAxisOptions) {
-  const { compact, data } = options;
+function getCompactTimeAxis(options: TimeAxisOptions) {
+  const { compact, data, extent } = options;
   return {
-    axis: compact.axisLabels && data.length > 0 && sparseTrendLabels(options),
+    axis: compact.axisLabels && data.length > 0 && sparseTimeLabels(options),
+    timeScale: data.every(({ time }) => typeof time === 'number')
+      ? { nice: false }
+      : { type: 'point', padding: 0 },
+    valueScale: { nice: false, zero: !extent, domain: extent?.domain },
     layout: () => (compact.axisLabels ? { paddingTop: 4, paddingRight: 6 } : { padding: 4 }),
     bind: undefined,
     crosshair: undefined,
@@ -120,7 +129,8 @@ function getCompactTrendAxis(options: TrendAxisOptions) {
   };
 }
 
-function sparseTrendLabels({ data, axisXFormat, axisYFormat, locale, ticks }: TrendAxisOptions) {
+function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: TimeAxisOptions) {
+  const ticks = extent?.ticks;
   const formatY = getAxisFormatter(axisYFormat, locale);
   const axis = { title: false, line: false, tick: false, labelAutoRotate: false, labelSpacing: 4 };
   const times = [...new Set(data.map((d) => d.time))];
@@ -289,6 +299,7 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
       };
     },
     crosshair: { formatX: numericX ? formatX : undefined, formatY },
+    timeScale: undefined,
     valueScale: value?.scale,
     referenceMarks: value?.zeroLine ? [getZeroLine(theme)] : [],
     measureBottom: category?.measureBottom,
