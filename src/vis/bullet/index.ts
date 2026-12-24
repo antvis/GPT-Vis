@@ -18,6 +18,7 @@ import type {
   WithFields,
 } from '../../types';
 import {
+  bindCompactTooltip,
   createChart,
   getAxis,
   getBulletMetricNames,
@@ -59,7 +60,7 @@ export type BulletConfig = {
   axisXTitle?: string;
   axisYTitle?: string;
   axisYFormat?: string;
-  tooltip?: TooltipConfig;
+  tooltip?: boolean | TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 };
@@ -78,10 +79,13 @@ export const Bullet = ({
 }: VisualizationOptions): BulletInstance => {
   let chart: Chart | undefined;
   let cleanupAnnotations: (() => void) | undefined;
+  let cleanupInteraction: (() => void) | undefined;
 
   const destroy = () => {
     cleanupAnnotations?.();
     cleanupAnnotations = undefined;
+    cleanupInteraction?.();
+    cleanupInteraction = undefined;
     chart?.destroy();
     chart = undefined;
   };
@@ -131,10 +135,13 @@ export const Bullet = ({
     const track = {
       ...fixedSpan,
       ...inactive,
-      data: rows.filter(
-        ({ source }) =>
-          source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
-      ),
+      // G2 replays taps by datum. Only the hover band should match the full row.
+      data: rows
+        .filter(
+          ({ source }) =>
+            source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
+        )
+        .map(({ category }) => ({ category })),
       style: {
         fill: compact.enabled ? (actualFill ?? colors[0]) : ink,
         fillOpacity: 0.09,
@@ -231,6 +238,7 @@ export const Bullet = ({
       },
     };
 
+    const showTooltip = config.tooltip !== false;
     // Capture one hover band per row without adding synthetic values to the metric scale.
     const hover = {
       key: hoverKey,
@@ -240,15 +248,17 @@ export const Bullet = ({
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
       state: getState({ type: 'bullet', ink }),
-      tooltip: getTooltip({
-        type: 'bullet',
-        tooltip: config.tooltip,
-        locale,
-        rows,
-        measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
-        targetColor,
-        ink,
-      }),
+      tooltip:
+        showTooltip &&
+        getTooltip({
+          type: 'bullet',
+          tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
+          locale,
+          rows,
+          measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
+          targetColor,
+          ink,
+        }),
     };
     chart.options({
       type: 'view',
@@ -266,7 +276,12 @@ export const Bullet = ({
       axis: axis.axis,
       ...(compact.enabled && axis.layout()),
       ...(compact.enabled && config.legend && { paddingTop: 'auto' }),
-      interaction: getInteraction({ type: 'bullet' }),
+      interaction: getInteraction({
+        type: 'bullet',
+        compact,
+        singleRow: rows.length === 1,
+        tooltip: showTooltip,
+      }),
       theme: rendererTheme,
       children: [
         track,
@@ -288,6 +303,7 @@ export const Bullet = ({
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
+    if (showTooltip && compact.enabled) cleanupInteraction = bindCompactTooltip(chart, 'band');
     chart.render();
   };
   return { render: withAnnotationDefaults('bullet', render), destroy };

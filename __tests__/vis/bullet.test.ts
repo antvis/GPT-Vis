@@ -219,6 +219,13 @@ describe('bullet layout', () => {
 });
 
 describe('bullet interaction', () => {
+  it.each([true, false])('keeps annotated tooltips disabled (compact: %s)', (compact) => {
+    Bullet(options).render({ ...config, compact, tooltip: false });
+    const { children, interaction } = chartOptions.at(-1);
+    expect(interaction.tooltip).toBe(false);
+    expect(children.find(({ key }: { key: string }) => key === 'bullet-hover').tooltip).toBe(false);
+  });
+
   it('formats measures, targets and range bounds independently of the axis and labels', () => {
     const bullet = Bullet({ ...options, locale: 'zh-CN' });
     const data = [{ category: '001', measures: [12_345], targets: [15_000], ranges: [20_000] }];

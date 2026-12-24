@@ -296,7 +296,7 @@ export function getTooltip<T>(
   return options.title === undefined ? { items } : { title: options.title, items };
 }
 
-export function getCompactTooltipStyle(grouped: boolean) {
+export function getCompactTooltipStyle(layout: 'single' | 'grouped' | 'inline') {
   return {
     position: 'top' as const,
     offset: [0, 6] as [number, number],
@@ -311,16 +311,23 @@ export function getCompactTooltipStyle(grouped: boolean) {
         'font-size': '12px',
         transition: 'none',
       },
-      '.g2-tooltip-list-item-value': { 'white-space': 'nowrap', 'font-weight': '500' },
-      ...(!grouped && {
+      '.g2-tooltip-list-item-value': {
+        'white-space': layout === 'inline' ? 'normal' : 'nowrap',
+        'font-weight': '500',
+      },
+      ...(layout !== 'grouped' && {
         '.g2-tooltip-title': { display: 'none' },
         '.g2-tooltip-list-item-marker': { display: 'none' },
+      }),
+      ...(layout === 'inline' && {
+        '.g2-tooltip-list': { display: 'flex', 'flex-wrap': 'wrap', gap: '2px 12px' },
+        '.g2-tooltip-list-item': { 'column-gap': '4px', 'max-width': '100%' },
       }),
     },
   };
 }
 
-/** Position G2's native marker tooltip without assuming a data field or a series type. */
+/** Anchor the native tooltip to a hovered band or the active series marker. */
 export function createCompactTooltipPlacement(chart: Chart) {
   let floating: HTMLElement | undefined;
   const dismiss = (event: Event) => {
@@ -336,14 +343,16 @@ export function createCompactTooltipPlacement(chart: Chart) {
     chart.getContainer().appendChild(floating);
     floating = undefined;
   };
-  const position = () => {
+  const position = (band?: { getBounds(): { center: ArrayLike<number> } }) => {
     const container = chart.getContainer();
     const tip = floating ?? container.querySelector<HTMLElement>('.g2-tooltip');
     const { canvas, views } = chart.getContext();
-    const marker = canvas?.getRoot().querySelector('.g2-tooltip-marker');
+    const anchor = band ?? canvas?.getRoot().querySelector('.g2-tooltip-marker');
     const layout = views?.[0]?.layout;
-    if (!tip || !marker || !layout?.innerWidth || !layout.innerHeight) return;
-    const [x, y] = marker.getBounds().center;
+    if (!tip || !anchor || !layout?.innerWidth || !layout.innerHeight) return;
+    const { center } = anchor.getBounds();
+    const x = center[0];
+    const y = center[1];
     const {
       paddingLeft: left = 0,
       paddingTop: top = 0,
@@ -351,8 +360,14 @@ export function createCompactTooltipPlacement(chart: Chart) {
       innerHeight: height,
     } = layout;
     const { offsetWidth: w, offsetHeight: h } = tip;
-    // Reuse G2's cached node outside clipped table cells only while it cannot fit.
-    if (h > container.clientHeight) {
+    const preferBottom = y < top + height / 2;
+    const tipY = Math.max(
+      0,
+      Math.min(preferBottom ? top + height - h : top, container.clientHeight - h),
+    );
+    const overlaps = y + 5 > tipY && y - 5 < tipY + h;
+    // A full-width band, unlike a point, cannot be cleared by shifting horizontally.
+    if (h > container.clientHeight || (band && overlaps)) {
       const doc = container.ownerDocument;
       const viewport = doc.documentElement;
       const rect = container.getBoundingClientRect();
@@ -367,7 +382,6 @@ export function createCompactTooltipPlacement(chart: Chart) {
       tip.style.pointerEvents = scrollable ? 'auto' : 'none';
       if (scrollable) tip.addEventListener('pointerleave', dismiss);
       const below = viewport.clientHeight - rect.bottom;
-      const preferBottom = y < top + height / 2;
       const fitsBelow = below >= h + 4;
       const fitsAbove = rect.top >= h + 4;
       const bottom = fitsBelow === fitsAbove ? preferBottom : fitsBelow;
@@ -378,10 +392,7 @@ export function createCompactTooltipPlacement(chart: Chart) {
     }
     restore();
     if (tip.style.pointerEvents === 'auto') tip.style.pointerEvents = 'none';
-    const edge = y < top + height / 2 ? top + height - h : top;
-    const tipY = Math.max(0, Math.min(edge, container.clientHeight - h));
     // In short cells, try to clear the marker horizontally instead.
-    const overlaps = y + 5 > tipY && y - 5 < tipY + h;
     const preferredX = overlaps ? (x < left + width / 2 ? x + 6 : x - w - 6) : x - w / 2;
     const right = Math.min(container.clientWidth, left + width);
     tip.style.top = `${tipY}px`;

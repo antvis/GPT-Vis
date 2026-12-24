@@ -552,7 +552,7 @@ export function bindAnnotations<T extends object>(
     const mark = binding.tooltipMarkKey
       ? baseMarks.find(({ key }) => key === binding.tooltipMarkKey)
       : source;
-    if (mark)
+    if (mark && mark.tooltip !== false)
       mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
   }
   if (layout) layout.extents = result.scaleExtents;

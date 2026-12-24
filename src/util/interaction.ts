@@ -20,7 +20,8 @@ type InteractionOptions =
   | { type: 'radar'; grouped: boolean }
   | { type: 'pie' | 'word-cloud'; theme: string }
   | { type: 'heatmap'; legendFilter: boolean }
-  | { type: 'bullet' | 'violin' | 'histogram' | 'sankey' | 'waterfall' | 'boxplot' | 'treemap' };
+  | { type: 'bullet'; compact?: CompactMode; singleRow?: boolean }
+  | { type: 'violin' | 'histogram' | 'sankey' | 'waterfall' | 'boxplot' | 'treemap' };
 
 /** Configure how G2 responds to input; getTooltip owns the content of each mark. */
 export function getInteraction(options: InteractionOptions & { tooltip?: boolean }) {
@@ -58,7 +59,7 @@ function interactionDefaults(options: InteractionOptions) {
             ...(!grouped && { markerFill: color }),
             wait: 0,
             enterable: grouped,
-            ...getCompactTooltipStyle(grouped),
+            ...getCompactTooltipStyle(grouped ? 'grouped' : 'single'),
           },
         };
       }
@@ -101,6 +102,8 @@ function interactionDefaults(options: InteractionOptions) {
           shared: false,
           series: false,
           wait: 0,
+          ...(options.compact?.enabled &&
+            getCompactTooltipStyle(options.singleRow ? 'inline' : 'grouped')),
           filter: ({ value }: { value?: unknown }) => value !== '',
         },
         elementHighlight: { background: false },
@@ -127,9 +130,17 @@ export function bindSeriesInteraction(
   crosshair?: CrosshairAxisLabelsOptions,
 ) {
   if (!compact.enabled) return bindCrosshairAxisLabels(chart, theme, crosshair);
+  return bindCompactTooltip(chart, 'marker');
+}
+
+export function bindCompactTooltip(chart: Chart, anchor: 'marker' | 'band') {
   const placement = createCompactTooltipPlacement(chart);
-  const onShow = (event: { nativeEvent?: boolean }) => {
-    if (event.nativeEvent) placement.position();
+  const onShow = (event: {
+    nativeEvent?: boolean;
+    target?: Parameters<typeof placement.position>[0];
+  }) => {
+    if (!event.nativeEvent) return;
+    placement.position(anchor === 'band' ? event.target : undefined);
   };
   chart.on('tooltip:show', onShow);
   chart.on('tooltip:hide', placement.hide);

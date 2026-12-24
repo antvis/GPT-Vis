@@ -45,7 +45,7 @@ describe('parse - basic functionality', () => {
     ]);
   });
 
-  it.each(['line', 'area'])('parses compact shorthand and axis labels for %s', (type) => {
+  it.each(['line', 'area', 'bullet'])('parses compact shorthand and axis labels for %s', (type) => {
     expect(parse(`vis ${type}\ncompact true\ntooltip false`)).toEqual({
       type,
       compact: true,

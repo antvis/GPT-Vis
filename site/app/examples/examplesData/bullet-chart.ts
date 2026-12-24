@@ -195,8 +195,10 @@ export const bulletChartData = {
           {
             property: 'tooltip',
             type: 'optional',
-            valueType: '{ format: string }',
-            description: 'D3 format for measures, targets, and range boundaries in the tooltip.',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Set to false to hide the tooltip, or use a D3 format for measures, targets, and range boundaries.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {
             property: 'title',

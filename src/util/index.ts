@@ -18,7 +18,12 @@ export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
-export { bindSeriesInteraction, getInteraction, seriesTooltipControls } from './interaction';
+export {
+  bindCompactTooltip,
+  bindSeriesInteraction,
+  getInteraction,
+  seriesTooltipControls,
+} from './interaction';
 export { getBulletMetricNames, resolveChartLocale } from './locale';
 export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';
