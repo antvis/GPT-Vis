@@ -153,10 +153,12 @@ describe('bullet layout', () => {
       targetName: 'Previous',
     });
     const spec = chartOptions.at(-1);
-    const [track, , , , separator, target, hover] = spec.children;
+    const [track, , , actual, separator, target, hover] = spec.children;
     expect(spec.axis).toMatchObject({ x: { tick: false, line: false }, y: false });
     expect(spec.scale.y).toMatchObject({ domainMin: -1, domainMax: 3, nice: false });
     expect(track.style.maxWidth).toBe(9);
+    expect(actual.labels).toEqual([]);
+    expect(actual.legend.color).toBe(false);
     expect(target.legend).toBe(false);
     expect(separator.style.stroke).toBe(spec.theme.view.viewFill);
     expect(hover.tooltip.items[0](hover.data[0]).name).toBe('Now');
@@ -164,12 +166,26 @@ describe('bullet layout', () => {
     expect(target.scale.color.domain).toEqual(['Previous']);
   });
 
-  it('hides compact axes by default and allows opting back into the legend', () => {
-    Bullet(options).render({ data: config.data, compact: true, legend: true });
+  it('applies compact defaults while allowing explicit legends and labels', () => {
+    Bullet(options).render({
+      data: config.data,
+      title: 'Hidden',
+      compact: true,
+      legend: true,
+      label: true,
+    });
     const spec = chartOptions.at(-1);
-    expect(spec.axis).toBe(false);
+    expect(spec).toMatchObject({
+      axis: false,
+      title: '',
+      margin: 0,
+      animate: false,
+      paddingTop: 'auto',
+    });
+    const actual = spec.children.at(-4);
+    expect(actual.labels).toHaveLength(1);
+    expect(actual.legend.color).toMatchObject({ title: false });
     expect(spec.children.at(-2).legend.color).toMatchObject({ title: false });
-    expect(spec.animate).toBe(false);
   });
 
   it.each(['horizontal', 'vertical'] as const)(

@@ -2,6 +2,7 @@ import type * as Component from '@antv/component';
 import { measureTextWidth } from '@antv/component';
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
+import { getCompact } from '../../../src/util/compact';
 import { getAxis } from '../../../src/util/component/axis';
 import { Area } from '../../../src/vis/area';
 import { Column } from '../../../src/vis/column';
@@ -60,6 +61,30 @@ describe('Cartesian axis label policy', () => {
     expect(options([8]).referenceMarks).toHaveLength(0);
     expect(options([-8, 4]).referenceMarks).toHaveLength(1);
   });
+
+  it.each([true, false])(
+    'reserves only the compact bullet category edge (transposed: %s)',
+    (transposed) => {
+      const chart = { type: 'bullet', transposed, values: [-8, 4] } as const;
+      const hidden = getAxis({ chart, compact: getCompact(true) });
+      expect(hidden.axis).toBe(false);
+      expect(hidden.valueScale).toMatchObject({ domainMin: -8, domainMax: 4, nice: false });
+      expect(hidden.referenceMarks).toHaveLength(1);
+      const labeled = getAxis({
+        chart,
+        compact: getCompact({ axisLabels: true }),
+        axisXTitle: 'Hidden',
+      });
+      expect(labeled.axis).toMatchObject({
+        x: { title: false, grid: false, tick: false, line: false },
+        y: false,
+      });
+      expect(labeled.layout()).toMatchObject({
+        paddingLeft: transposed ? 'auto' : 2,
+        paddingBottom: transposed ? 2 : 'auto',
+      });
+    },
+  );
 
   it.each([
     [0, 15],

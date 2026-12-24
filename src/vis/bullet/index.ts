@@ -23,6 +23,7 @@ import {
   getBulletMetricNames,
   getChartTitle,
   getChartVisualTokens,
+  getCompact,
   getInteraction,
   getLabels,
   getLegend,
@@ -89,21 +90,20 @@ export const Bullet = ({
     destroy();
     chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
-    const compact = !!config.compact;
-    const labels = typeof config.compact === 'object' && config.compact.axisLabels;
-    const legend = config.legend ?? !compact;
-    const thickness = compact ? 9 : 14;
+    const compact = getCompact(config.compact);
+    const thickness = compact.enabled ? 9 : 14;
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
       prepareBulletRows(config, locale);
     const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
     const { theme: rendererTheme } = appearance;
     const categories = rows.map(({ category }) => category);
-    const cartesian = getAxis(
+    const axis = getAxis(
       {
         container,
         chartWidth: width,
         chartHeight: height,
         chart: { type: 'bullet', transposed, values },
+        compact,
         xValues: categories,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
@@ -119,6 +119,7 @@ export const Bullet = ({
     const colors = rendererTheme.category10 as string[];
     const hasMeasureLegend =
       measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
+    const legendOptions = { compact, legend: config.legend };
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
     const inactive = { animate: false, tooltip: false };
     const fixedSpan = {
@@ -135,10 +136,10 @@ export const Bullet = ({
           source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
       ),
       style: {
-        fill: compact ? (actualFill ?? colors[0]) : ink,
+        fill: compact.enabled ? (actualFill ?? colors[0]) : ink,
         fillOpacity: 0.09,
-        maxWidth: compact ? thickness : 26,
-        radius: compact ? (intervalStyle.radius ?? thickness / 2) : 1,
+        maxWidth: compact.enabled ? thickness : 26,
+        radius: compact.enabled ? (intervalStyle.radius ?? thickness / 2) : 1,
         stroke: 'none',
         pointerEvents: 'none',
       },
@@ -170,22 +171,23 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: getLegend({ visible: legend && hasMeasureLegend, type: 'bullet-measure' }),
+      legend: getLegend({ type: 'bullet-measure', visible: hasMeasureLegend, ...legendOptions }),
       labels: getLabels(rendererTheme, {
         type: 'bullet',
         transposed,
-        label: config.label ?? (compact ? false : undefined),
+        compact,
+        label: config.label,
         locale,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
-        radius: compact ? thickness / 2 : 1,
+        radius: compact.enabled ? thickness / 2 : 1,
         ...intervalStyle,
         pointerEvents: 'none',
       },
     };
     // G2 draws ticks with a point mark, but they are not themed as data points.
-    const targetSize = compact ? 6.5 : 11;
+    const targetSize = compact.enabled ? 6.5 : 11;
     const targetStroke =
       appearance.tokens.colorText ?? getChartVisualTokens(rendererTheme.type).textPrimary;
     const targetColor = (order: number) =>
@@ -202,9 +204,14 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: getLegend({ visible: legend, type: 'bullet-target', shape }),
+      legend: getLegend({
+        type: 'bullet-target',
+        shape,
+        visible: targets.length > 0,
+        ...legendOptions,
+      }),
       style: {
-        ...(compact && { lineCap: 'round' }),
+        ...(compact.enabled && { lineCap: 'round' }),
         lineWidth: 2,
         shape,
         pointerEvents: 'none',
@@ -245,38 +252,26 @@ export const Bullet = ({
     };
     chart.options({
       type: 'view',
-      title: getChartTitle(compact ? undefined : config.title, config.subtitle),
+      ...compact.layout,
+      title: getChartTitle(config.title, config.subtitle, compact),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
         x: {
           type: 'band',
           domain: categories,
-          ...(compact && { paddingInner: 0, paddingOuter: 0 }),
+          ...(compact.enabled && { paddingInner: 0, paddingOuter: 0 }),
         },
-        y: { type: 'linear', ...cartesian.valueScale, ...(compact && { nice: false }) },
+        y: { type: 'linear', ...axis.valueScale },
       },
-      axis: !compact
-        ? cartesian.axis
-        : labels
-          ? {
-              x: { ...cartesian.axis.x, title: false, grid: false, labelSpacing: 10 },
-              y: false,
-            }
-          : false,
-      ...(compact && {
-        margin: 0,
-        animate: false,
-        paddingLeft: labels && transposed ? 'auto' : 2,
-        paddingRight: 2,
-        paddingTop: legend ? 'auto' : 2,
-        paddingBottom: labels && !transposed ? 'auto' : 2,
-      }),
+      axis: axis.axis,
+      ...(compact.enabled && axis.layout()),
+      ...(compact.enabled && config.legend && { paddingTop: 'auto' }),
       interaction: getInteraction({ type: 'bullet' }),
       theme: rendererTheme,
       children: [
         track,
         bands,
-        ...cartesian.referenceMarks,
+        ...axis.referenceMarks,
         actuals,
         ...(targets.length ? [separator, ticks] : []),
         hover,
@@ -286,7 +281,7 @@ export const Bullet = ({
       renderer: 'g2',
       chartType: 'bullet',
       locale,
-      compact,
+      compact: compact.enabled,
       tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,

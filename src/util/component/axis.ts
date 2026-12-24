@@ -27,6 +27,13 @@ type TimeAxisOptions = CartesianAxisOptions & {
   extent?: ReturnType<typeof getPaddedExtent>;
 };
 
+type BulletAxisOptions = CartesianAxisOptions & {
+  chart: Extract<AxisChart, { type: 'bullet' }>;
+  compact: CompactMode;
+};
+
+type CompactAxisOptions = TimeAxisOptions | BulletAxisOptions;
+
 type IntervalAxisChart = {
   type: 'bar' | 'column' | 'waterfall';
   data: readonly { category: string; value?: number; __start__?: number; __end__?: number }[];
@@ -96,22 +103,49 @@ export function getAxis(
   theme?: Theme,
 ): ReturnType<typeof getCompactTimeAxis> | ReturnType<typeof getCartesianAxis>;
 export function getAxis(
+  options: BulletAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getCompactBulletAxis> | ReturnType<typeof getCartesianAxis>;
+export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | TimeAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | CompactAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
   if ('compact' in options && options.compact.enabled) {
-    switch (options.chart.type) {
-      case 'line':
-      case 'area':
-        return getCompactTimeAxis(options);
-    }
+    return isBulletAxis(options)
+      ? getCompactBulletAxis(options, theme)
+      : getCompactTimeAxis(options);
   }
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
+}
+
+function isBulletAxis(options: CompactAxisOptions): options is BulletAxisOptions {
+  return options.chart.type === 'bullet';
+}
+
+function getCompactBulletAxis(options: BulletAxisOptions, theme: Theme) {
+  // Preserve the regular bullet domain and zero line even when both axes are hidden.
+  const { axis, valueScale, referenceMarks } = getCartesianAxis(options, theme);
+  const { axisLabels } = options.compact;
+  const { transposed } = options.chart;
+  return {
+    axis: axisLabels && {
+      x: { ...axis.x, title: false, grid: false, labelSpacing: 10 },
+      y: false,
+    },
+    valueScale: { ...valueScale, nice: false },
+    referenceMarks,
+    layout: () => ({
+      paddingLeft: axisLabels && transposed ? 'auto' : 2,
+      paddingRight: 2,
+      paddingTop: 2,
+      paddingBottom: axisLabels && !transposed ? 'auto' : 2,
+    }),
+  };
 }
 
 function getCompactTimeAxis(options: TimeAxisOptions) {
