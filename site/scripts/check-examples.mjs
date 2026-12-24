@@ -63,7 +63,8 @@ const custom = {
 };
 
 assert.equal(requiredSdkAvailability(), undefined);
-assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), SDK_AVAILABILITY.histogramBin);
+assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), '1.6.1');
+assert.equal(requiredSdkAvailability('panels'), '1.6.1');
 const charts = groupedExamplesData.flatMap((group) => group.charts);
 const histogram = charts.find(({ id }) => id === 'histogram');
 const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
@@ -97,6 +98,8 @@ assert.equal(
 
 for (const [type, chart, variant, expected] of [
   ['thresholdX', 'line', 'default', undefined],
+  ['dumbbell', 'scatter', 'default', '1.6.1'],
+  ['sideColumns', 'bar', 'default', '1.6.1'],
   ['thresholdY', 'line', 'default', undefined],
   ['thresholdY', 'line', 'numeric-span', SDK_AVAILABILITY.thresholdYSpan],
   ['rangeInside', 'line', 'default', undefined],

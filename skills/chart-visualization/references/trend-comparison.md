@@ -52,6 +52,8 @@
 
 ## `bullet`
 
+子弹图自 GPT-Vis `1.6.1` 起支持。
+
 严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
 
 ```json

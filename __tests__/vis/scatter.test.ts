@@ -214,11 +214,11 @@ describe('render - scatter coordinates and labels', () => {
     interface Row {
       x: number;
       y: string;
-      label?: string;
+      label?: string | null;
     }
     const data: Row[] = [
       { y: '001', x: 0.425, label: 'Strong' },
-      { y: '1', x: 0 },
+      { y: '1', x: 0, label: null },
       { y: '002', x: 0.1, label: '' },
     ];
     const config: ScatterConfig<Row> = {
@@ -378,6 +378,20 @@ describe('render - scatter coordinates and labels', () => {
       'x',
       'y',
     ]);
+  });
+
+  it('falls back to the numeric coordinate for invalid labels from untyped data', () => {
+    const scatter = Scatter(options);
+    for (const y of [0.25, 'A']) {
+      const data = [null, true, false, {}, NaN, Infinity, -Infinity].map((label) => ({
+        x: 0.5,
+        y,
+        label,
+      }));
+      scatter.render({ data: data as never, label: { format: '.0%' } });
+      const spec = chartOptions.at(-1);
+      expect(data.map(spec.labels[0].text)).toEqual(data.map(() => (y === 'A' ? '50%' : '25%')));
+    }
   });
 
   it('does not enable labels just because a data row has label text', () => {
