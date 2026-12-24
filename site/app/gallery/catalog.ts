@@ -9,6 +9,8 @@ import * as campusBudget from '../../content/gallery/cases/campus-budget';
 import campusBudgetPreview from '../../content/gallery/cases/campus-budget/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
 import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
+import * as coffeeGrowthContribution from '../../content/gallery/cases/coffee-growth-contribution';
+import coffeeGrowthContributionPreview from '../../content/gallery/cases/coffee-growth-contribution/preview.webp';
 import * as chinaCrudeOilDashboard from '../../content/gallery/cases/china-crude-oil-dashboard';
 import chinaCrudeOilDashboardPreview from '../../content/gallery/cases/china-crude-oil-dashboard/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
@@ -301,6 +303,7 @@ const cases = {
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
   'campus-budget': [campusBudget, campusBudgetPreview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
+  'coffee-growth-contribution': [coffeeGrowthContribution, coffeeGrowthContributionPreview],
   'performance-capacity-shift': [capacityShift, capacityShiftPreview],
   'bus-wait': [busWait, busWaitPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
