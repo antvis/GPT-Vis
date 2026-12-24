@@ -13,7 +13,6 @@ import {
   getChartTitle,
   getInteraction,
   getLegend,
-  getLineDashStyle,
   getState,
   getTooltip,
 } from '../../util';
@@ -59,27 +58,13 @@ function transformRadarToParallel(data: RadarDataItem[]) {
     return [];
   }
 
-  // Group data by group field
-  const groups: { [key: string]: RadarDataItem[] } = {};
-  data.forEach((item) => {
-    const groupKey = item.group || '';
-    if (!groups[groupKey]) {
-      groups[groupKey] = [];
-    }
-    groups[groupKey].push(item);
-  });
-
-  // Transform to parallel format
-  return Object.entries(groups).map(([group, values]) => {
-    const parallelValues: any = {};
-    values.forEach(({ name, value }) => {
-      parallelValues[name] = value;
-    });
-    return {
-      ...parallelValues,
-      group,
-    };
-  });
+  // Keep missing groups distinct from an explicitly named empty group.
+  const groups = new Map<string | undefined, Record<string, number>>();
+  for (const { group, name, value } of data) {
+    if (!groups.has(group)) groups.set(group, {});
+    groups.get(group)![name] = value;
+  }
+  return Array.from(groups, ([group, values]) => ({ ...values, group }));
 }
 
 /**
@@ -139,7 +124,6 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       lineJoin: 'round',
       strokeOpacity: CHART_STYLE_DEFAULTS.lineOpacity,
       ...appearance.mark.line,
-      ...getLineDashStyle(localStyle, appearance.mark.line, data),
     };
     const lineWidth = lineMark.lineWidth ?? CHART_STYLE_DEFAULTS.lineWidth;
     const colors = rendererTheme.category10 as string[];

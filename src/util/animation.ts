@@ -2,13 +2,8 @@ import type { Chart, stdlib } from '@antv/g2';
 import type { CompactMode } from './compact';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
-export type ChartEnterAnimation =
-  | 'fadeIn'
-  | 'pathIn'
-  | 'growInX'
-  | 'growInY'
-  | 'waveIn'
-  | ReturnType<typeof stdlib>['animation.pathIn'];
+export type ChartEnterAnimation = 'fadeIn' | 'pathIn' | 'growInX' | 'growInY' | 'waveIn';
+type LineAnimation = { type: 'line'; chart: Chart; style: Record<string, unknown> };
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
@@ -17,11 +12,12 @@ const prefersReducedMotion = (): boolean =>
 
 export const getChartAnimation = (
   hasRendered: boolean,
-  enterType?: ChartEnterAnimation,
+  enter?: ChartEnterAnimation | LineAnimation,
   compact?: CompactMode,
 ): false | Record<string, unknown> => {
   if (compact?.enabled || hasRendered || prefersReducedMotion()) return false;
 
+  const enterType = typeof enter === 'object' ? resolveLineEnter(enter) : enter;
   return {
     enter: {
       ...(enterType ? { type: enterType } : {}),
@@ -40,22 +36,14 @@ function isDashed(dash: unknown): boolean {
   return dash.some((length, index) => length > 0 && (repeats || index % 2 === 1));
 }
 
-export function getLineAnimation(
-  chart: Chart,
-  hasRendered: boolean,
-  lineDash: unknown,
-  compact?: CompactMode,
-) {
-  if (typeof lineDash !== 'function') {
-    return getChartAnimation(hasRendered, isDashed(lineDash) ? 'fadeIn' : 'pathIn', compact);
-  }
+function resolveLineEnter({
+  chart,
+  style,
+}: LineAnimation): ChartEnterAnimation | ReturnType<typeof stdlib>['animation.pathIn'] {
+  if (typeof style.lineDash !== 'function') return isDashed(style.lineDash) ? 'fadeIn' : 'pathIn';
   // pathIn animates lineDash itself. Inspect the resolved stroke without re-running callbacks.
-  return getChartAnimation(
-    hasRendered,
-    (options, context) => (from, to, defaults) => {
-      const key = isDashed(from[0].style.lineDash) ? 'animation.fadeIn' : 'animation.pathIn';
-      return chart.getContext().library![key](options, context)(from, to, defaults);
-    },
-    compact,
-  );
+  return (options, context) => (from, to, defaults) => {
+    const key = isDashed(from[0].style.lineDash) ? 'animation.fadeIn' : 'animation.pathIn';
+    return chart.getContext().library![key](options, context)(from, to, defaults);
+  };
 }

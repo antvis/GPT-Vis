@@ -1,5 +1,11 @@
 import type { Theme } from '@antv/g2';
-import type { ChartType, ThemeStyle, ThemeTokens, VisualizationTheme } from '../types';
+import type {
+  ChartType,
+  SeriesLineStyle,
+  ThemeStyle,
+  ThemeTokens,
+  VisualizationTheme,
+} from '../types';
 import { CHART_FONT_FAMILY, CHART_STYLE_DEFAULTS, getChartVisualTokens } from '../util';
 import { mergeTheme } from './merge';
 import { resolveTheme } from './resolve';
@@ -23,6 +29,31 @@ const FILLED_POINT_SHAPES = new Set([
   'hexagon',
   'bowtie',
 ]);
+
+type GroupRow = { group?: string };
+
+function applyLineDash(type: ChartType, line: Record<string, unknown>, local?: SeriesLineStyle) {
+  const dashed = local?.dashed;
+  if (dashed === undefined || local?.mark?.line?.lineDash !== undefined) return;
+  if (!['line', 'area', 'radar', 'dual-axes'].includes(type)) return;
+
+  const [length, gap] = CHART_STYLE_DEFAULTS.lineDash;
+  // Round and square caps extend into the gap by half a stroke on each side.
+  const width =
+    typeof line.lineWidth === 'number' ? line.lineWidth : CHART_STYLE_DEFAULTS.lineWidth;
+  const extra = line.lineCap === 'butt' ? 0 : Math.max(0, width - CHART_STYLE_DEFAULTS.lineWidth);
+  const pattern = [length, gap + extra];
+  if (typeof dashed === 'boolean') {
+    line.lineDash = dashed ? pattern : [];
+  } else if (type !== 'dual-axes' && Array.isArray(dashed)) {
+    const groups = new Set(dashed);
+    line.lineDash = (data: GroupRow | GroupRow[]) => {
+      // G2 passes a series for cartesian lines and one polygon record for radar.
+      const row = Array.isArray(data) ? data[0] : data;
+      return row?.group !== undefined && groups.has(row.group) ? pattern : [];
+    };
+  }
+}
 
 function getPointStyleRules(
   type: ChartType,
@@ -601,6 +632,7 @@ export function getThemeObject(
     const kind = name as keyof typeof MARK_KEYS | keyof typeof COMPOSITE_KEYS;
     mark[kind] = pickStyle(style.mark?.[kind], keys);
   }
+  applyLineDash(type, mark.line, localStyle);
   const axisStyle = pickStyle(style.axis, AXIS_KEYS);
   const titleStyle = pickStyle(style.title, TITLE_KEYS);
   const legendStyle = pickStyle(style.legend, LEGEND_KEYS);

@@ -1,21 +1,10 @@
-import type * as G2Module from '@antv/g2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
 import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Line, type LineConfig } from '../../src/vis/line';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async (importOriginal) => {
-  const { stdlib } = await importOriginal<typeof G2Module>();
-  const { MockChart } = await import('../helpers/renderers');
-  return {
-    Chart: class extends MockChart {
-      getContext() {
-        return { library: stdlib() };
-      }
-    },
-  };
-});
+vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
 vi.mock('@antv/component', async (original) => ({
   ...(await original<Record<string, unknown>>()),
   measureTextWidth: (text: string) => text.length * 7.2,
@@ -172,27 +161,13 @@ describe('line dash patterns', () => {
     { time, group: 'Prior year', value: time },
   ]);
 
-  it('ignores dashed in reusable theme layers', () => {
-    Line(options).render({
-      data,
-      theme: {
-        id: 'local-only',
-        label: 'Local only',
-        // @ts-expect-error Group selectors belong to a chart, not ThemeStyle.
-        style: { dashed: true },
-        // @ts-expect-error Even chart-specific theme overrides cannot select groups.
-        charts: { line: { style: { dashed: ['Recent'] } } },
-      },
-    });
-    expect(chartOptions.at(-1).children[0].style).not.toHaveProperty('lineDash');
-  });
-
   it('matches exact group names in interleaved rows without changing points', () => {
     Line(options).render({ data, style: { dashed: ['Prior', 'missing'] } });
     const [line, point] = chartOptions.at(-1).children;
     expect(line.style.lineDash([data[1], data[4]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
     expect(line.style.lineDash([data[0], data[3]])).toEqual([]);
     expect(line.style.lineDash([data[2], data[5]])).toEqual([]);
+    expect(line.animate.enter.type).toBeTypeOf('function');
     expect(point.style).not.toHaveProperty('lineDash');
   });
 
@@ -205,29 +180,12 @@ describe('line dash patterns', () => {
     expect(data.slice(0, 3).map((row) => lineDash([row]))).toEqual([pattern, [], pattern]);
   });
 
-  it('keeps visible gaps on wide square and round strokes', () => {
-    Line(options).render({ data, theme: 'pop', style: { dashed: ['Prior'] } });
-    const { style } = chartOptions.at(-1).children[0];
-    expect(style.lineDash([data[1]])[1]).toBeGreaterThan(style.lineWidth);
-    expect(style.lineDash([data[0]])).toEqual([]);
-
-    Line(options).render({ data, style: { dashed: true, mark: { line: { lineWidth: 8 } } } });
-    expect(chartOptions.at(-1).children[0].style.lineDash[1]).toBeGreaterThan(8);
-  });
-
-  it('supports ungrouped lines, local overrides and non-animated rerenders', () => {
+  it('supports ungrouped lines and non-animated rerenders', () => {
     const rows = [
       { time: 1, value: 1 },
       { time: 2, value: 2 },
     ];
-    const chart = Line({
-      ...options,
-      theme: {
-        id: 'test',
-        label: 'Test',
-        style: { mark: { line: { lineDash: [3, 2] } } },
-      },
-    });
+    const chart = Line(options);
     chart.render({ data: rows, style: { dashed: true } });
     expect(chartOptions.at(-1).children[0]).toMatchObject({
       style: { lineDash: CHART_STYLE_DEFAULTS.lineDash },
@@ -237,58 +195,11 @@ describe('line dash patterns', () => {
     const line = chartOptions.at(-1).children[0];
     expect(line.style.lineDash(rows)).toEqual([]);
     expect(line.animate).toBe(false);
-    chart.render({ data, style: { dashed: false } });
-    expect(chartOptions.at(-1).children[0].style.lineDash).toEqual([]);
-    chart.render({ data });
-    expect(chartOptions.at(-1).children[0].style.lineDash).toEqual([3, 2]);
   });
 
   it('preserves pathIn by default', () => {
     Line(options).render({ data });
     expect(chartOptions.at(-1).children[0].animate.enter.type).toBe('pathIn');
-  });
-
-  it.each([
-    { lineDash: [], animation: 'pathIn' },
-    { lineDash: [0, 0], animation: 'pathIn' },
-    { lineDash: [6, 0], animation: 'pathIn' },
-    { lineDash: [6, 0, 4, 0], animation: 'pathIn' },
-    { lineDash: [6], animation: 'fadeIn' },
-    { lineDash: [6, 0, 4], animation: 'fadeIn' },
-    { lineDash: [8, 3], animation: 'fadeIn' },
-  ])('uses $animation for explicit lineDash $lineDash', ({ lineDash, animation }) => {
-    Line(options).render({
-      data,
-      theme: 'pop',
-      style: { dashed: true, mark: { line: { lineDash } } },
-    });
-    const line = chartOptions.at(-1).children[0];
-    expect(line.style.lineDash).toEqual(lineDash);
-    expect(line.animate.enter.type).toBe(animation);
-  });
-
-  it('runs G2 enter keyframes per resolved series without overwriting dashes or recalling JS', () => {
-    const callback = vi.fn(([row]: typeof data) => (row.group === 'Prior' ? [8] : [6, 0]));
-    for (const style of [{ dashed: ['Prior'] }, { mark: { line: { lineDash: callback } } }]) {
-      Line(options).render({ data, style });
-      const line = chartOptions.at(-1).children[0];
-      const { type, ...timing } = line.animate.enter;
-      const enter = type(timing);
-      for (const row of data.slice(0, 2)) {
-        const animate = vi.fn();
-        const lineDash = line.style.lineDash([row]);
-        enter([{ style: { lineDash }, animate, getTotalLength: () => 100 }], [], {});
-        const [frames, options] = animate.mock.calls[0];
-        expect(options).toMatchObject(timing);
-        if (row.group === 'Prior') {
-          expect(frames.map((frame: { opacity: number }) => frame.opacity)).toEqual([0, 1]);
-          for (const frame of frames) expect(frame).not.toHaveProperty('lineDash');
-        } else {
-          expect(frames).toEqual([{ lineDash: [0, 100] }, { lineDash: [100, 0] }]);
-        }
-      }
-    }
-    expect(callback).toHaveBeenCalledTimes(2);
   });
 });
 

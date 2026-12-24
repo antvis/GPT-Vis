@@ -1,7 +1,53 @@
 import { describe, expect, it } from 'vitest';
 import { getThemeObject } from '../../src/theme/g2';
+import type { SeriesLineStyle } from '../../src/types';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 
 const base = { id: 'test', label: 'Test' } as const;
+
+describe('G2 line mark styles', () => {
+  const theme = { ...base, style: { mark: { line: { lineDash: [3, 2] } } } };
+  const line = (style?: SeriesLineStyle) => getThemeObject('line', theme, style).mark.line;
+
+  it('only accepts dashed on supported charts and never inherits group selectors', () => {
+    const { mark } = getThemeObject('line', {
+      ...base,
+      // @ts-expect-error Group selectors belong to a chart, not ThemeStyle.
+      style: { dashed: true },
+      // @ts-expect-error Even chart-specific theme overrides cannot select groups.
+      charts: { line: { style: { dashed: ['Recent'] } } },
+    });
+    expect(mark.line).not.toHaveProperty('lineDash');
+    const local: SeriesLineStyle = { dashed: true };
+    expect(getThemeObject('bar', base, local).mark.line).not.toHaveProperty('lineDash');
+  });
+
+  it('applies local dashes over theme defaults without modifying explicit mark styles', () => {
+    expect(line({ dashed: true }).lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line({ dashed: false }).lineDash).toEqual([]);
+    expect(line({ dashed: [] }).lineDash([{ group: 'Prior' }])).toEqual([]);
+    expect(line({ dashed: ['Prior'] }).lineDash([{ group: 'Current' }])).toEqual([]);
+    for (const lineDash of [[], [8, 3], () => [4, 2]]) {
+      expect(line({ dashed: true, mark: { line: { lineDash } } }).lineDash).toEqual(lineDash);
+    }
+    expect(line().lineDash).toEqual([3, 2]);
+  });
+
+  it('compensates for round and square caps only on preset dashes', () => {
+    const local: SeriesLineStyle = { dashed: ['Prior'] };
+    const pop = getThemeObject('line', 'pop', local).mark.line;
+    expect(pop.lineDash([{ group: 'Prior' }])[1]).toBeGreaterThan(pop.lineWidth);
+    expect(pop.lineDash([{ group: 'Current' }])).toEqual([]);
+    const wide = { lineWidth: 8, lineCap: 'round' };
+    expect(line({ dashed: true, mark: { line: wide } }).lineDash[1]).toBeGreaterThan(8);
+    expect(line({ dashed: true, mark: { line: { ...wide, lineCap: 'butt' } } }).lineDash).toEqual(
+      CHART_STYLE_DEFAULTS.lineDash,
+    );
+    expect(line({ dashed: true, mark: { line: { ...wide, lineDash: [5, 1] } } }).lineDash).toEqual([
+      5, 1,
+    ]);
+  });
+});
 
 describe('G2 theme mapping', () => {
   it.each(['gpt-vis', 'midnight', 'product', 'neon-circuit'] as const)(

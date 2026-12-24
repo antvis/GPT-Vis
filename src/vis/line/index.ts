@@ -20,8 +20,6 @@ import {
   getInteraction,
   getIsolatedPoints,
   getLegend,
-  getLineAnimation,
-  getLineDashStyle,
   getPaddedExtent,
   getTooltip,
   panelAxis,
@@ -165,7 +163,6 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       lineCap: 'round',
       lineJoin: 'round',
       ...appearance.mark.line,
-      ...getLineDashStyle(localStyle, appearance.mark.line, data),
     };
     const colors = rendererTheme.category10 as string[];
 
@@ -180,7 +177,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           ...lineMark,
           ...(!hasGroupField ? { stroke: colors[0] } : {}),
         },
-        animate: getLineAnimation(chart, hasRendered, lineMark.lineDash, compact),
+        animate: getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark }, compact),
       },
     ];
 

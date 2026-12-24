@@ -139,14 +139,14 @@ describe('render - radar theme', () => {
     expect(chartOptions.at(-1).style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
   });
 
-  it.each([
-    { group: undefined, expected: [] },
-    { group: '', expected: CHART_STYLE_DEFAULTS.lineDash },
-  ])('matches an empty name only when explicitly present (group=$group)', ({ group, expected }) => {
-    const data = ['A', 'B', 'C'].map((name) => ({ name, value: 3, group }));
+  it('distinguishes missing groups from explicitly empty group names', () => {
+    const data = ['A', 'B', 'C'].flatMap((name) => [
+      { name, value: 3 },
+      { name, value: 5, group: '' },
+    ]);
     Radar(options).render({ data, style: { dashed: [''] } });
     const chart = chartOptions.at(-1);
-    expect(chart.style.lineDash(chart.data[0])).toEqual(expected);
+    expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
   });
 
   it('applies line, axis and legend styles', () => {
