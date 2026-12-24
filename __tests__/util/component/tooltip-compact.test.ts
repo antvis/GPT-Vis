@@ -1,6 +1,6 @@
 import type { Chart } from '@antv/g2';
 import { expect, it, vi } from 'vitest';
-import { createCompactTooltipPlacement } from '../../../src/util/component/compact-tooltip';
+import { createCompactTooltipPlacement } from '../../../src/util/component/tooltip-compact';
 
 it('pins the native tooltip to the opposite plot edge and keeps both axes clear', () => {
   const tip = { style: {}, offsetWidth: 60, offsetHeight: 24 };

@@ -1,16 +1,31 @@
 import type { Chart } from '@antv/g2';
+import type { CompactMode } from './compact';
+import {
+  bindCrosshairAxisLabels,
+  type CrosshairAxisLabelsOptions,
+} from './component/crosshair-axis';
+import { createCompactTooltipPlacement, getCompactTooltipStyle } from './component/tooltip-compact';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
+type SeriesInteraction = {
+  type: 'line' | 'area';
+  grouped: boolean;
+  compact: CompactMode;
+  color: string;
+};
+
 type InteractionOptions =
-  | { type: 'line' | 'dual-axes' | 'bar' | 'column' | 'funnel' | 'scatter' }
-  | { type: 'area' | 'radar'; grouped: boolean }
+  | SeriesInteraction
+  | { type: 'dual-axes' | 'bar' | 'column' | 'funnel' | 'scatter' }
+  | { type: 'radar'; grouped: boolean }
   | { type: 'pie' | 'word-cloud'; theme: string }
   | { type: 'heatmap'; legendFilter: boolean }
   | { type: 'bullet' | 'violin' | 'histogram' | 'sankey' | 'waterfall' | 'boxplot' | 'treemap' };
 
 /** Configure how G2 responds to input; getTooltip owns the content of each mark. */
-export function getInteraction(options: InteractionOptions) {
+export function getInteraction(options: InteractionOptions & { tooltip?: boolean }) {
   const interaction = interactionDefaults(options);
+  if (options.tooltip === false) return { ...interaction, tooltip: false };
   // G2 throttles pointerenter, pointerdown and programmatic shows together. On
   // touch screens the replay and a second tap must both reach the hit test.
   if (!globalThis.navigator?.maxTouchPoints) return interaction;
@@ -25,7 +40,31 @@ function interactionDefaults(options: InteractionOptions) {
     case 'area':
     case 'dual-axes':
     case 'radar': {
-      const highlight = options.type === 'dual-axes' || ('grouped' in options && options.grouped);
+      if ('compact' in options && options.compact.enabled) {
+        const { grouped, color } = options;
+        return {
+          tooltip: {
+            shared: true,
+            series: true,
+            crosshairs: false,
+            // In G2 the Y rule runs vertically through the nearest sample.
+            crosshairsY: true,
+            crosshairsStroke: color,
+            crosshairsLineDash: [3, 3],
+            crosshairsStrokeOpacity: 0.7,
+            marker: true,
+            markerR: 3.5,
+            markerStroke: '#fff',
+            ...(!grouped && { markerFill: color }),
+            wait: 0,
+            enterable: grouped,
+            ...getCompactTooltipStyle(grouped),
+          },
+        };
+      }
+      const highlight =
+        options.type === 'dual-axes' ||
+        ((options.type === 'area' || options.type === 'radar') && options.grouped);
       return {
         // A radar polygon is a single datum, not a series of x/y samples.
         tooltip:
@@ -79,6 +118,53 @@ function interactionDefaults(options: InteractionOptions) {
     case 'treemap':
       return {};
   }
+}
+
+export function bindSeriesInteraction(
+  chart: Chart,
+  compact: CompactMode,
+  theme: string,
+  crosshair?: CrosshairAxisLabelsOptions,
+) {
+  if (!compact.enabled) return bindCrosshairAxisLabels(chart, theme, crosshair);
+  const placement = createCompactTooltipPlacement(chart);
+  const onShow = (event: { nativeEvent?: boolean }) => {
+    if (event.nativeEvent) placement.position();
+  };
+  chart.on('tooltip:show', onShow);
+  chart.on('tooltip:hide', placement.hide);
+  return () => {
+    placement.restore();
+    chart.off('tooltip:show', onShow);
+    chart.off('tooltip:hide', placement.hide);
+  };
+}
+
+/** Use G2's series lookup for external controls, including before the first paint. */
+export function seriesTooltipControls(current: () => Chart | null) {
+  let pending: (() => void) | undefined;
+  return {
+    showTooltip(time: string | number) {
+      const chart = current();
+      if (!chart) return;
+      const show = () => chart.emit('tooltip:show', { data: { data: { x: time } } });
+      if (chart.getContext().views?.length) {
+        show();
+        return;
+      }
+      if (pending) chart.off('afterrender', pending);
+      pending = () => {
+        pending = undefined;
+        if (current() === chart) show();
+      };
+      chart.once('afterrender', pending);
+    },
+    hideTooltip() {
+      if (pending) current()?.off('afterrender', pending);
+      pending = undefined;
+      current()?.emit('tooltip:hide', {});
+    },
+  };
 }
 
 /** Preserve GPT-Vis hover feedback independently of the visual theme. */

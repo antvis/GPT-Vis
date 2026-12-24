@@ -1,5 +1,6 @@
 export { getChartAnimation } from './animation';
 export { createChart } from './chart';
+export { getCompact, type CompactMode } from './compact';
 export { getAxis } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
 export { getLabels } from './component/label';
@@ -15,11 +16,9 @@ export {
 export { getCellHighlight, getState } from './component/state';
 export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
-export { getTrendView } from './component/trend';
-export { trendTooltipControls } from './component/trend-tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
-export { getInteraction } from './interaction';
+export { bindSeriesInteraction, getInteraction, seriesTooltipControls } from './interaction';
 export { getBulletMetricNames, resolveChartLocale } from './locale';
 export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';

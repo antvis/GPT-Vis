@@ -8,11 +8,11 @@ import {
   CHART_STYLE_DEFAULTS,
   createChart,
   getChartAnimation,
-  getTrendView,
   renderChart,
-  trendTooltipControls,
+  seriesTooltipControls,
   type PanelContext,
 } from '../../util';
+import { prepareTrend } from '../trend';
 
 /**
  * LineDataItem is the type for each data item in the line chart.
@@ -84,16 +84,17 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       chart.destroy();
     }
 
-    const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { compact, view, bind, tooltip, points } = getTrendView(
-      { type: 'line' },
-      config,
-      options,
-      rendererTheme,
-      panel,
-    );
+    const {
+      compact,
+      grouped: hasGroupField,
+      encode,
+      view,
+      bind,
+      tooltip,
+      points,
+    } = prepareTrend({ type: 'line' }, config, options, rendererTheme, panel);
     const lineMark = {
       lineWidth: CHART_STYLE_DEFAULTS.lineWidth,
       lineCap: 'round',
@@ -102,13 +103,8 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     };
     const colors = rendererTheme.category10 as string[];
 
-    const skipAnimation = hasRendered || compact;
-
     // Create chart
     chart = createChart({ container, width, height });
-
-    // Configure chart encode based on whether there's a group field
-    const encode = { x: 'time', y: 'value', ...(hasGroupField ? { color: 'group' } : {}) };
 
     const children: any[] = [
       {
@@ -118,7 +114,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           ...lineMark,
           ...(!hasGroupField ? { stroke: colors[0] } : {}),
         },
-        animate: getChartAnimation(skipAnimation, 'pathIn'),
+        animate: getChartAnimation(hasRendered, 'pathIn', compact),
       },
     ];
 
@@ -132,7 +128,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           size: pointSize,
           ...(hasGroupField ? { color: 'group' } : {}),
         },
-        animate: getChartAnimation(skipAnimation, 'fadeIn'),
+        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
         tooltip: false,
         style: { ...pointMark, ...points },
       });
@@ -155,14 +151,14 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       renderer: 'g2',
       chartType: 'line',
       locale: options.locale,
-      compact,
+      compact: compact.enabled,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupInteraction = bind?.(chart) ?? null;
+    cleanupInteraction = bind(chart);
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -183,7 +179,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    ...trendTooltipControls(() => chart),
+    ...seriesTooltipControls(() => chart),
     render: withAnnotationDefaults('line', render),
     destroy,
     fit: () => chart?.forceFit(),

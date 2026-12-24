@@ -12,9 +12,16 @@ export const compactTrendOptions = [
     sdkAvailability,
   },
   {
-    property: 'tooltip',
+    property: 'legend',
     type: 'optional',
     valueType: 'boolean',
+    description: 'Show the series legend for grouped data. Hidden by default in compact mode.',
+    sdkAvailability,
+  },
+  {
+    property: 'tooltip',
+    type: 'optional',
+    valueType: 'boolean | { format: string }',
     description: 'Set to false to disable the tooltip, crosshair and hover marker.',
     sdkAvailability,
   },

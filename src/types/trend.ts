@@ -13,6 +13,8 @@ export interface TrendConfig {
   data: TrendDataItem[];
   /** Render an inline trend for a metric or table cell. */
   compact?: CompactConfig;
+  /** Show a local series legend. Hidden by default in compact mode. */
+  legend?: boolean;
   /** Format numeric values, or disable the tooltip, crosshair and marker with false. */
   tooltip?: boolean | TooltipConfig;
   title?: string;

@@ -9,7 +9,8 @@
   type: 'line';
   data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
   compact?: boolean | { axisLabels?: boolean };
-  tooltip?: boolean;
+  legend?: boolean;
+  tooltip?: boolean | { format: string };
   axisXTitle?: string;
   axisYTitle?: string;
 }
@@ -24,7 +25,8 @@
   type: 'area';
   data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
   compact?: boolean | { axisLabels?: boolean };
-  tooltip?: boolean;
+  legend?: boolean;
+  tooltip?: boolean | { format: string };
   stack?: boolean;
   axisXTitle?: string;
   axisYTitle?: string;
@@ -37,7 +39,7 @@
 
 以下能力需要支持紧凑趋势图的 SDK，`1.6.1` 尚不支持。`compact` 放在图表顶层，不放进 `style`。集成时由宿主提供容器尺寸，`compact` 不设置宽高。
 
-- 指标卡：`compact: true`，保留悬浮提示。没有图例时，尽量用单系列或由宿主标明系列名称。
+- 指标卡：`compact: true`，保留悬浮提示。分组数据可设置 `legend: true` 显示系列图例，面板已有共享图例时不重复显示。
 - 表格静态缩图：再加 `tooltip: false`，同时关闭探针与悬浮标记。
 - 详情图：`compact: { axisLabels: true }` 显示少量时间和数值刻度，不显示轴线。Syntax 写顶层 `compact`，下一行缩进写 `axisLabels true`。
 

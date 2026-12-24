@@ -1,6 +1,8 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
+import type { TrendDataItem } from '../../types/trend';
+import type { CompactMode } from '../compact';
 import { resolveContainer } from '../container';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
@@ -17,6 +19,13 @@ type CartesianAxisOptions = {
   axisYFormat?: string;
   locale?: string;
   maxRotatedLabelWidth?: number;
+};
+
+type TrendAxisOptions = CartesianAxisOptions & {
+  chart: { type: 'line' | 'area' };
+  compact: CompactMode;
+  data: TrendDataItem[];
+  ticks?: number[];
 };
 
 type IntervalAxisChart = {
@@ -84,15 +93,63 @@ export function getAxis(
 ): ReturnType<typeof getMatrixAxis>;
 export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<typeof getRadarAxis>;
 export function getAxis(
+  options: TrendAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getCompactTrendAxis> | ReturnType<typeof getCartesianAxis>;
+export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | TrendAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
+  if ('compact' in options && options.compact.enabled) return getCompactTrendAxis(options);
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
+}
+
+function getCompactTrendAxis(options: TrendAxisOptions) {
+  const { compact, data } = options;
+  return {
+    axis: compact.axisLabels && data.length > 0 && sparseTrendLabels(options),
+    layout: () => (compact.axisLabels ? { paddingTop: 4, paddingRight: 6 } : { padding: 4 }),
+    bind: undefined,
+    crosshair: undefined,
+    measureBottom: undefined,
+  };
+}
+
+function sparseTrendLabels({ data, axisXFormat, axisYFormat, locale, ticks }: TrendAxisOptions) {
+  const formatY = getAxisFormatter(axisYFormat, locale);
+  const axis = { title: false, line: false, tick: false, labelAutoRotate: false, labelSpacing: 4 };
+  const times = [...new Set(data.map((d) => d.time))];
+  if (times.every((time): time is number => typeof time === 'number')) times.sort((a, b) => a - b);
+  const last = times.length - 1;
+  const dates = times.filter((_, i) => i === 0 || i === Math.floor(last / 2) || i === last);
+  return {
+    x: {
+      ...axis,
+      grid: false,
+      labelFormatter: resolveNumberFormatter(axisXFormat),
+      tickMethod: () => dates,
+      labelTextAlign: (_: unknown, i: number) =>
+        dates.length === 1
+          ? 'center'
+          : i === 0
+            ? 'left'
+            : i === dates.length - 1
+              ? 'right'
+              : 'center',
+    },
+    y: {
+      ...axis,
+      gridFilter: () => true,
+      tickMethod: (min: number, max: number) => ticks ?? [min, max],
+      labelFormatter: (value: number, i: number) =>
+        (ticks && data.find((d) => d.value === ticks[i])?.valueLabel) ?? formatY(value, i, ticks),
+    },
+  };
 }
 
 function getMatrixAxis(options: MatrixAxisOptions, theme: Theme) {

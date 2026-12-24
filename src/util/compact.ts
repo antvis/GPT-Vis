@@ -1,11 +1,13 @@
-import type { CompactConfig } from '../../types';
+import type { CompactConfig } from '../types';
 
-/** Shared view defaults. Each chart owns its padding, scales and optional labels. */
+export type CompactMode = ReturnType<typeof getCompact>;
+
+/** Normalize once per render. Component visibility and chart scales are not view defaults. */
 export function getCompact(config?: CompactConfig) {
   if (!config) return { enabled: false, axisLabels: false, layout: {} } as const;
   return {
     enabled: true,
     axisLabels: typeof config === 'object' && config.axisLabels === true,
-    layout: { title: '', legend: false, axis: false, margin: 0, animate: false },
+    layout: { margin: 0, animate: false },
   } as const;
 }

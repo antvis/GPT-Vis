@@ -1,5 +1,29 @@
 import type { Chart } from '@antv/g2';
 
+export function getCompactTooltipStyle(grouped: boolean) {
+  return {
+    position: 'top' as const,
+    offset: [0, 6] as [number, number],
+    css: {
+      '.g2-tooltip': {
+        padding: '2px 7px',
+        width: 'max-content',
+        'max-width': '100%',
+        'max-height': 'calc(100vh - 8px)',
+        'box-sizing': 'border-box',
+        'overflow-y': 'auto',
+        'font-size': '12px',
+        transition: 'none',
+      },
+      '.g2-tooltip-list-item-value': { 'white-space': 'nowrap', 'font-weight': '500' },
+      ...(!grouped && {
+        '.g2-tooltip-title': { display: 'none' },
+        '.g2-tooltip-list-item-marker': { display: 'none' },
+      }),
+    },
+  };
+}
+
 /** Position G2's native marker tooltip without assuming a data field or a series type. */
 export function createCompactTooltipPlacement(chart: Chart) {
   let floating: HTMLElement | undefined;

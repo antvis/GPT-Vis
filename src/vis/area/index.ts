@@ -9,11 +9,11 @@ import {
   createChart,
   getChartAnimation,
   getState,
-  getTrendView,
   renderChart,
-  trendTooltipControls,
+  seriesTooltipControls,
   type PanelContext,
 } from '../../util';
+import { prepareTrend } from '../trend';
 
 /**
  * AreaDataItem is the type for each data item in the area chart.
@@ -90,17 +90,19 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       chart.destroy();
     }
 
-    const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const stacked = hasGroupField && stack;
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { compact, view, bind, baseline, tooltip, points } = getTrendView(
-      { type: 'area', stacked },
-      config,
-      options,
-      rendererTheme,
-      panel,
-    );
+    const {
+      compact,
+      grouped: hasGroupField,
+      encode,
+      stacked,
+      view,
+      bind,
+      baseline,
+      tooltip,
+      points,
+    } = prepareTrend({ type: 'area', stack }, config, options, rendererTheme, panel);
     const areaMark = {
       fillOpacity: CHART_STYLE_DEFAULTS.areaOpacity,
       ...appearance.mark.area,
@@ -127,17 +129,15 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     // Create chart
     chart = createChart({ container, width, height });
 
-    const encode = { x: 'time', y: 'value', ...(hasGroupField ? { color: 'group' } : {}) };
     const transform = stacked ? [{ type: 'stackY' }] : [];
-    const skipAnimation = hasRendered || compact;
-    const highlight = hasGroupField && !compact;
+    const highlight = hasGroupField && !compact.enabled;
     const children: any[] = [
       {
         type: 'area',
         // Zero can be far outside a compact chart's visible domain.
         ...(baseline !== undefined ? { encode: { y1: () => baseline } } : {}),
         style: hasGroupField ? areaMark : { ...areaMark, fill: fillColor },
-        animate: getChartAnimation(skipAnimation, 'fadeIn'),
+        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
         tooltip: false,
         state: highlight ? getState({ type: 'area', opacity: areaOpacity }) : undefined,
       },
@@ -146,7 +146,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: hasGroupField
           ? lineMark
           : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
-        animate: getChartAnimation(skipAnimation, 'pathIn'),
+        animate: getChartAnimation(hasRendered, 'pathIn', compact),
         tooltip,
         state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
       },
@@ -161,7 +161,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
           y: 'value',
           size: pointSize,
         },
-        animate: getChartAnimation(skipAnimation, 'fadeIn'),
+        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
         tooltip: false,
         style: {
           ...pointMark,
@@ -189,14 +189,14 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       renderer: 'g2',
       chartType: 'area',
       locale: options.locale,
-      compact,
+      compact: compact.enabled,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: { x: 'time', y: 'value', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    cleanupInteraction = bind?.(chart) ?? null;
+    cleanupInteraction = bind(chart);
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -217,7 +217,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    ...trendTooltipControls(() => chart),
+    ...seriesTooltipControls(() => chart),
     render: withAnnotationDefaults('area', render),
     destroy,
     fit: () => chart?.forceFit(),

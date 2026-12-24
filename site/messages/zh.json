@@ -1758,6 +1758,7 @@
   "Static trend in a table cell": "表格单元格中的静态趋势图",
   "Conversion rate with time and range labels": "带时间和极值刻度的转化率趋势",
   "Hide titles, axes and legends. Set axisLabels to show sparse time and value labels.": "隐藏标题、坐标轴和图例。开启 axisLabels 可显示少量时间和数值刻度。",
+  "Show the series legend for grouped data. Hidden by default in compact mode.": "显示分组数据的系列图例。紧凑模式下默认隐藏。",
   "Set to false to disable the tooltip, crosshair and hover marker.": "设为 false 可关闭提示框、探针和悬浮标记。",
   "Display text for the tooltip and compact extrema. Keep value numeric.": "提示框和紧凑模式极值刻度的展示文本。value 仍需填写数值。",
   "Compare multiple series": "多序列比较",
