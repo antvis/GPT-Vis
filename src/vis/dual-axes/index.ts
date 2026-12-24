@@ -13,8 +13,8 @@ import {
   getAxis,
   getChartAnimation,
   getChartTitle,
-  getColorLegend,
   getInteraction,
+  getLegend,
   getState,
   getTooltip,
 } from '../../util';
@@ -192,9 +192,11 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     // Create children configurations for each series
     const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
       const tooltip = getTooltip({
+        type: 'dual-axes',
         tooltip: config.tooltip,
         locale,
-        items: [(row: Record<string, unknown>) => ({ name: displayName, value: row[yField] })],
+        displayName,
+        yField,
       });
 
       if (item.type === 'column') {
@@ -253,7 +255,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           range: seriesMeta.map(({ color }) => color),
         },
       },
-      legend: getColorLegend(series.length > 0, { type: 'dual-axes', series: seriesByField }),
+      legend: getLegend({ visible: series.length > 0, type: 'dual-axes', series: seriesByField }),
       interaction: getInteraction({ type: 'dual-axes' }),
 
       theme: rendererTheme,

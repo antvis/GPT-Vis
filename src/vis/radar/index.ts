@@ -11,8 +11,8 @@ import {
   createChart,
   getAxis,
   getChartTitle,
-  getColorLegend,
   getInteraction,
+  getLegend,
   getState,
   getTooltip,
 } from '../../util';
@@ -189,13 +189,13 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       ).axis,
       style: lineMark,
       tooltip: getTooltip({
+        type: 'radar',
         tooltip: config.tooltip,
         locale: options.locale,
-        title: 'group',
-        items: position.map((field) => ({ field })),
+        fields: position,
       }),
       state: hasMultipleSeries ? getState({ type: 'line', lineWidth }) : undefined,
-      legend: getColorLegend(hasMultipleSeries, { type: 'radar' }),
+      legend: getLegend({ visible: hasMultipleSeries, type: 'radar' }),
       interaction: getInteraction({ type: 'radar', grouped: hasMultipleSeries }),
 
       theme: rendererTheme,

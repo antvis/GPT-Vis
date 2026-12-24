@@ -11,8 +11,8 @@ import {
   createChart,
   getAxis,
   getChartTitle,
-  getColorLegend,
   getInteraction,
+  getLegend,
   getTooltip,
 } from '../../util';
 
@@ -148,11 +148,11 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     );
     // Keep the boxplot's min/max whiskers and quartiles as the source for both marks.
     const tooltip = getTooltip({
+      type: 'violin',
       tooltip: config.tooltip,
       locale: options.locale,
-      title: ({ category, group }: Pick<ViolinDataItem, 'category' | 'group'>) =>
-        hasGroupField && group ? `${category} / ${group}` : category,
-      items: Object.values(boxChannels).map((field) => ({ field })),
+      fields: Object.values(boxChannels),
+      grouped: hasGroupField,
     });
     const encode = {
       x: 'category',
@@ -221,7 +221,7 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
         y: { nice: true, zero: startAtZero },
       },
       children,
-      legend: getColorLegend(hasGroupField, { type: 'distribution' }),
+      legend: getLegend({ visible: hasGroupField, type: 'distribution' }),
       interaction: getInteraction({ type: 'violin' }),
 
       theme: rendererTheme,

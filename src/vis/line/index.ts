@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -15,8 +15,8 @@ import {
   getAxis,
   getChartAnimation,
   getChartTitle,
-  getColorLegend,
   getInteraction,
+  getLegend,
   getTooltip,
   panelAxis,
   panelColor,
@@ -211,7 +211,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
       ...panelPadding(panel, cartesianAxis.measureBottom),
-      legend: getColorLegend(hasGroupField && !panel?.groups),
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
       interaction: getInteraction({ type: 'line' }),
 
       theme: rendererTheme,
@@ -250,7 +250,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('line', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { bindAnnotations, resolveAnnotationFormats } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -15,9 +15,9 @@ import {
   createChart,
   getAxis,
   getChartTitle,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getState,
   getTooltip,
   panelAxis,
@@ -110,6 +110,9 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       subtitle,
       axisXTitle,
       axisYTitle,
+      axisYFormat,
+      label,
+      tooltip,
       group = false,
       stack = false,
       style: localStyle = {},
@@ -122,7 +125,6 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const { axisYFormat, label, tooltip } = resolveAnnotationFormats('column', config);
     const cartesianAxisOptions = {
       locale,
       axisYFormat,
@@ -227,7 +229,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField && !panel?.groups),
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
       interaction: getInteraction({ type: 'column' }),
       theme: rendererTheme,
     };
@@ -266,7 +268,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('column', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

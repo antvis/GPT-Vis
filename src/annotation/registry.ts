@@ -1,4 +1,3 @@
-import type { DataLabelConfig, TooltipConfig } from '../types';
 import type { Annotation, RendererAnnotationOptions } from '../types/annotation';
 import type { ChartType } from '../types/theme';
 import {
@@ -242,31 +241,14 @@ function getRegisteredComponent(chartType: ChartType, type: AnnotationType) {
 }
 
 /** An annotation can supply a measure default, independently of its own label format. */
-export function resolveAnnotationFormats(
+export function getAnnotationValueFormat(
   chartType: ChartType,
-  {
-    annotations,
-    axisYFormat,
-    label,
-    tooltip,
-  }: {
-    annotations?: readonly Pick<Annotation, 'type'>[];
-    axisYFormat?: string;
-    label?: DataLabelConfig;
-    tooltip?: TooltipConfig;
-  },
+  annotations: readonly Pick<Annotation, 'type'>[],
 ) {
-  for (const { type } of annotations ?? []) {
+  for (const { type } of annotations) {
     const component = getRegisteredComponent(chartType, type);
-    if (!component || !('defaultValueFormat' in component)) continue;
-    const format = component.defaultValueFormat;
-    return {
-      axisYFormat: axisYFormat ?? format,
-      label: label === undefined || label === true ? { format } : label,
-      tooltip: tooltip ?? { format },
-    };
+    if (component && 'defaultValueFormat' in component) return component.defaultValueFormat;
   }
-  return { axisYFormat, label, tooltip };
 }
 
 export function renderAnnotations<T extends object, R extends AnnotationRenderer>(

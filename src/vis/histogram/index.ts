@@ -1,6 +1,6 @@
 import type { BinX, Chart } from '@antv/g2';
 import { bisector } from '@antv/vendor/d3-array';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import { validateAnnotationTypes, type RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -14,9 +14,9 @@ import {
   getAxis,
   getChartTitle,
   getChartVisualTokens,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getTooltip,
 } from '../../util';
 
@@ -139,11 +139,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     chart?.destroy();
     chart = createChart({ container, width, height });
 
-    const tooltip = getTooltip({
-      tooltip: config.tooltip,
-      locale,
-      items: [{ channel: 'y', name: '频数' }],
-    });
+    const tooltip = getTooltip({ type: 'histogram', tooltip: config.tooltip, locale });
     const bins = {
       animate: false,
       // Unlike interval, rect places both bin edges on a quantitative scale.
@@ -195,7 +191,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           encode: { x: 'value', y: 'count', y1: () => 0 },
           zIndex: 1,
           style: { stroke: zeroColor, lineWidth: 5 },
-          tooltip: { ...tooltip, title: () => 'x = 0' },
+          tooltip: getTooltip({ type: 'histogram', tooltip: config.tooltip, locale, zero: true }),
         },
         {
           ...zero,
@@ -229,7 +225,11 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
         },
         rendererTheme,
       ).axis,
-      legend: getColorLegend(!!coloring && binSamples.length > 0, { type: 'histogram', locale }),
+      legend: getLegend({
+        visible: !!coloring && binSamples.length > 0,
+        type: 'histogram',
+        locale,
+      }),
       ...(coloring ? { interaction: getInteraction({ type: 'histogram' }) } : {}),
 
       theme: rendererTheme,
@@ -259,7 +259,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('histogram', render),
     destroy,
   };
 };

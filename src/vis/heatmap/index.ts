@@ -1,6 +1,6 @@
 import type { Chart } from '@antv/g2';
 import { interpolateRgb } from '@antv/vendor/d3-interpolate';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -15,12 +15,10 @@ import {
   getAxis,
   getCellHighlight,
   getChartTitle,
-  getContinuousLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getTooltip,
-  resolveChartLocale,
-  resolveContainer,
 } from '../../util';
 
 export type HeatmapDataItem = {
@@ -58,9 +56,7 @@ const heatmapColors = {
 
 /** Draw a matrix of precomputed values; missing cells never become zero-valued marks. */
 export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
-  const { width, height, theme: chartTheme = 'default', locale } = options;
-  const container = resolveContainer(options.container);
-  const isChinese = resolveChartLocale(locale) === 'zh-CN';
+  const { container, width, height, theme: chartTheme = 'default', locale } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
   let cleanupLegend: (() => void) | undefined;
@@ -140,7 +136,12 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         ? { domain: [min, 0], range: [negative, neutral] }
         : { domain: [0, max || 1], range: [neutral, positive] };
     const span = colorScale.domain.at(-1)! - colorScale.domain[0];
-    const { legend, bindProbe } = getContinuousLegend(rendererTheme, span, locale);
+    const { legend, bind: bindLegend } = getLegend({
+      type: 'continuous',
+      theme: rendererTheme,
+      span,
+      locale,
+    });
     const highlight = getCellHighlight(rendererTheme.type);
     const { axis } = getAxis(
       { container, chartWidth: width, rows, columnCount: columns.size, axisXTitle, axisYTitle },
@@ -167,7 +168,6 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         locale,
         label,
         hasExplicitLabelFill,
-        buildText: (format) => (cell: HeatmapCell) => cell.label ?? format(cell.value),
       }),
       style: {
         stroke: 'none',
@@ -176,12 +176,7 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
         ...(limit > 0 && { heatmapValue: (cell: HeatmapCell) => cell.value }),
       },
       state: highlight.state,
-      tooltip: getTooltip({
-        tooltip: config.tooltip,
-        locale,
-        title: (cell: HeatmapDataItem) => `${cell.row} / ${cell.column}`,
-        items: [{ field: 'value', name: isChinese ? '数值' : 'Value' }],
-      }),
+      tooltip: getTooltip({ type: 'heatmap', tooltip: config.tooltip, locale }),
       interaction: getInteraction({ type: 'heatmap', legendFilter: limit > 0 }),
       theme: rendererTheme,
     });
@@ -194,10 +189,9 @@ export const Heatmap = (options: VisualizationOptions): HeatmapInstance => {
       mapping: { x: 'column', y: 'row', value: 'value', data: cells, selectorData },
       themeObject: appearance,
     });
-    if (limit > 0)
-      cleanupLegend = bindProbe(chart, container.ownerDocument, highlight.state.active);
+    if (limit > 0) cleanupLegend = bindLegend(chart, highlight.state.active);
     chart.render();
   };
 
-  return { render, destroy };
+  return { render: withAnnotationDefaults('heatmap', render), destroy };
 };

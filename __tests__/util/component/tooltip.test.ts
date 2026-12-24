@@ -2,6 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { getTooltip } from '../../../src/util/component/tooltip';
 
 describe('getTooltip', () => {
+  it.each([
+    ['zh-CN', '数值', '起始', '结束', '频数'],
+    ['en-US', 'Value', 'Start', 'End', 'Frequency'],
+  ])('localizes native field and channel names for %s', (locale, value, start, end, count) => {
+    const options = { locale, tooltip: { format: '.2f' } };
+    const waterfall = getTooltip({ type: 'waterfall', ...options });
+    const heatmap = getTooltip({ type: 'heatmap', ...options });
+    const histogram = getTooltip({ type: 'histogram', ...options, zero: true });
+    expect(waterfall.items.map((item) => item.name)).toEqual([value, start, end]);
+    expect(heatmap.items[0]).toMatchObject({ field: 'value', name: value });
+    expect(histogram.items[0]).toMatchObject({ channel: 'y', name: count });
+    for (const item of [...waterfall.items, ...heatmap.items, ...histogram.items]) {
+      expect(item.valueFormatter(3)).toBe('3.00');
+    }
+  });
+
   it('keeps category and time names intact while formatting only the measure', () => {
     const row = { category: '001', group: 'Sales', time: 2024, value: 12345.6789 };
     const column = getTooltip({ type: 'column', grouped: false });

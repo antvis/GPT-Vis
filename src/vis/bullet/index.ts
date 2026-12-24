@@ -5,7 +5,7 @@ import {
   type SingleMark,
   type Theme,
 } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -19,13 +19,13 @@ import type {
 import {
   createChart,
   getAxis,
+  getBulletMetricNames,
   getChartTitle,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getState,
   getTooltip,
-  resolveChartLocale,
 } from '../../util';
 
 const hoverKey = 'bullet-hover';
@@ -164,13 +164,12 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: getColorLegend(hasMeasureLegend, { type: 'bullet-measure' }),
+      legend: getLegend({ visible: hasMeasureLegend, type: 'bullet-measure' }),
       labels: getLabels(rendererTheme, {
-        type: transposed ? 'bar' : 'column',
+        type: 'bullet',
+        transposed,
         label: config.label,
         locale,
-        buildText: (format) => (row: (typeof measures)[number]) =>
-          row.order === 0 ? format(row.value) : '',
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
@@ -193,7 +192,7 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: getColorLegend(true, { type: 'bullet-target', shape }),
+      legend: getLegend({ visible: true, type: 'bullet-target', shape }),
       style: {
         shape,
         lineWidth: 2,
@@ -212,27 +211,14 @@ export const Bullet = ({
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
       state: getState({ type: 'bullet', ink }),
-      tooltip: getTooltip<PreparedRow>({
+      tooltip: getTooltip({
+        type: 'bullet',
         tooltip: config.tooltip,
         locale,
-        title: (row) => row.category,
-        buildItems: (formatValue) => [
-          ...tooltipSlots(rows, 'measures', (item) => ({
-            name: item.name,
-            value: formatValue(item.value),
-            color: actualFill ?? colors[measureNames.indexOf(item.name) % colors.length],
-          })),
-          ...tooltipSlots(rows, 'targets', (item) => ({
-            name: item.name,
-            value: formatValue(item.value),
-            color: targetColor(item.order),
-          })),
-          ...tooltipSlots(rows, 'ranges', (item) => ({
-            name: item.name,
-            value: `${formatValue(item.from)} - ${formatValue(item.to)}`,
-            color: ink,
-          })),
-        ],
+        rows,
+        measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
+        targetColor,
+        ink,
       }),
     };
     chart.options({
@@ -267,7 +253,7 @@ export const Bullet = ({
     });
     chart.render();
   };
-  return { render, destroy };
+  return { render: withAnnotationDefaults('bullet', render), destroy };
 };
 
 type Metric = { value: number; name: string; order: number };
@@ -281,14 +267,14 @@ type PreparedRow = {
 };
 
 function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
-  const chinese = resolveChartLocale(locale) === 'zh-CN';
+  const names = getBulletMetricNames(locale);
   const candidates = new Map<string, PreparedRow | undefined>();
   for (const source of data) {
     if (typeof source?.category !== 'string') continue;
     const { category } = source;
-    const measures = metricList(source.measures, chinese ? '实际值' : 'Actual');
-    const targets = metricList(source.targets, chinese ? '目标' : 'Target');
-    const ranges = rangeList(source.ranges, chinese ? '区间' : 'Range');
+    const measures = metricList(source.measures, names.actual);
+    const targets = metricList(source.targets, names.target);
+    const ranges = rangeList(source.ranges, names.range);
     if (!measures.length && !targets.length && !ranges.length) continue;
     // A second usable row makes the category ambiguous; later rows cannot resolve it.
     candidates.set(
@@ -394,16 +380,4 @@ function measureInterval(
   });
   mark.props = { ...props, shape: Object.fromEntries(shapes) };
   return mark;
-}
-
-function tooltipSlots<K extends 'measures' | 'targets' | 'ranges'>(
-  rows: PreparedRow[],
-  key: K,
-  itemOf: (item: PreparedRow[K][number]) => { name: string; value: string; color: string },
-) {
-  const count = rows.reduce((max, row) => Math.max(max, row[key].length), 0);
-  return Array.from({ length: count }, (_, i) => (row: PreparedRow) => {
-    const item = row[key][i];
-    return item ? itemOf(item) : { name: '', value: '' };
-  });
 }

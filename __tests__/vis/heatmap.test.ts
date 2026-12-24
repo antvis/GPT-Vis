@@ -494,6 +494,7 @@ function setupLegend(
     destroy: vi.fn(),
     on: vi.fn(events.addEventListener.bind(events)),
     off: vi.fn(events.removeEventListener.bind(events)),
+    getContainer: () => container,
     getContext: () => ({ canvas: { document: scene }, views: layout ? [{ layout }] : undefined }),
     getScaleByChannel: () => ({ map: (value: number) => `rgb(${value}, 0, 0)` }),
   };

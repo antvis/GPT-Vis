@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -14,9 +14,9 @@ import {
   getChartAnimation,
   getChartTitle,
   getChartVisualTokens,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getState,
   getTooltip,
 } from '../../util';
@@ -139,7 +139,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
       scale: {
         color: { range: colors },
       },
-      legend: getColorLegend(true),
+      legend: getLegend({ visible: true }),
       labels: getLabels(rendererTheme, {
         type: 'pie',
         label,
@@ -147,11 +147,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
         total: sumValue,
         panel: inPanel && typeof container !== 'string' ? container : undefined,
       }),
-      tooltip: getTooltip({
-        tooltip: config.tooltip,
-        locale: options.locale,
-        items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
-      }),
+      tooltip: getTooltip({ type: 'pie', tooltip: config.tooltip, locale: options.locale }),
       interaction: getInteraction({ type: 'pie', theme: rendererTheme.type }),
       state: getState({ type: 'pie' }),
       style: intervalMark,
@@ -187,7 +183,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('pie', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

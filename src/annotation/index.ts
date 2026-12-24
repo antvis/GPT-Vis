@@ -1,2 +1,2 @@
-export { resolveAnnotationFormats } from './registry';
+export { withAnnotationDefaults } from './prepare';
 export { bindAnnotations } from './runtime';

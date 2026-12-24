@@ -3,7 +3,7 @@ export { createChart } from './chart';
 export { getAxis } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
 export { getLabels } from './component/label';
-export { getColorLegend, getContinuousLegend } from './component/legend';
+export { getLegend } from './component/legend';
 export {
   panelAxis,
   panelColor,
@@ -18,7 +18,7 @@ export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
 export { getInteraction } from './interaction';
-export { resolveChartLocale } from './locale';
+export { getBulletMetricNames, resolveChartLocale } from './locale';
 export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';
 export { CHART_FONT_FAMILY, CHART_STYLE_DEFAULTS, getChartVisualTokens } from './tokens';

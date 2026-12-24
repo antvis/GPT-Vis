@@ -13,10 +13,8 @@ import {
   getChartVisualTokens,
   getInteraction,
   getLabels,
-  getPercentFormatter,
   getState,
   getTooltip,
-  resolveChartLocale,
   subtractSafe,
 } from '../../util';
 
@@ -50,23 +48,6 @@ export interface FunnelInstance {
   render: (config: FunnelConfig) => void;
   destroy: () => void;
 }
-
-const FUNNEL_LABELS = {
-  'en-US': {
-    baseline: 'Baseline',
-    currentValue: 'Current value',
-    dropOff: 'Drop-off from previous',
-    stageConversion: 'Stage conversion',
-  },
-  'zh-CN': {
-    baseline: '基准',
-    currentValue: '当前值',
-    dropOff: '较上一步流失',
-    stageConversion: '阶段转化率',
-  },
-} as const;
-
-const formatConversionRate = getPercentFormatter({ type: 'funnel' });
 
 /**
  * Funnel chart component using G2 5.0.
@@ -110,8 +91,6 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       label,
       style: localStyle = {},
     } = config;
-    const chartLocale = resolveChartLocale(locale);
-    const labels = FUNNEL_LABELS[chartLocale];
 
     // Clean up previous chart if exists
     if (chart) {
@@ -148,26 +127,17 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
         return [
           item.category,
           {
-            conversion: previous
-              ? formatConversionRate(previous.value, item.value)
-              : labels.baseline,
+            previous: previous?.value,
             dropOff: previous ? Math.max(0, subtractSafe(previous.value, item.value)) : null,
           },
         ];
       }),
     );
-    const funnelTooltip = getTooltip<FunnelDataItem>({
+    const funnelTooltip = getTooltip({
+      type: 'funnel',
       tooltip: config.tooltip,
-      locale: chartLocale,
-      title: 'category',
-      items: [
-        (d) => ({ name: labels.currentValue, value: d.value }),
-        (d) => ({
-          name: labels.stageConversion,
-          value: metricsByCategory.get(d.category)?.conversion,
-        }),
-        (d) => ({ name: labels.dropOff, value: metricsByCategory.get(d.category)?.dropOff }),
-      ],
+      locale,
+      metrics: metricsByCategory,
     });
     const funnelLabels = getLabels(rendererTheme, {
       type: 'funnel',

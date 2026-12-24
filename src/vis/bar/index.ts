@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -15,9 +15,9 @@ import {
   createChart,
   getAxis,
   getChartTitle,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getState,
   getTooltip,
   panelColor,
@@ -218,7 +218,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
         ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       },
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField && !panel?.groups),
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
       interaction: getInteraction({ type: 'bar' }),
       theme: rendererTheme,
     };
@@ -256,7 +256,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('bar', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

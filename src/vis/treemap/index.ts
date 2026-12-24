@@ -129,16 +129,7 @@ export const Treemap = (options: VisualizationOptions): TreemapInstance => {
         ...treemapStyle,
       },
       legend: false,
-      tooltip: getTooltip({
-        tooltip: config.tooltip,
-        locale: options.locale,
-        items: [
-          (d: TreemapDataItem & { data?: TreemapDataItem }) => ({
-            name: d.data?.name || d.name,
-            value: d.data?.value ?? d.value,
-          }),
-        ],
-      }),
+      tooltip: getTooltip({ type: 'treemap', tooltip: config.tooltip, locale: options.locale }),
 
       theme: rendererTheme,
       scale: {

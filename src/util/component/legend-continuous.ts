@@ -1,5 +1,57 @@
 import type { Continuous } from '@antv/component';
-import type { Chart, G2Context } from '@antv/g2';
+import type { Chart, G2Context, Theme } from '@antv/g2';
+
+import { formatCompactNumber } from '../number-format';
+import type { getCellHighlight } from './state';
+
+/** The ribbon ticks and the interactive indicator share one number format. */
+export function getContinuousLegend(theme: Theme, span: number, locale?: string) {
+  const ink = theme.axisX?.labelFill;
+  const formatValue = (value: number) => formatCompactNumber(value, locale);
+  return {
+    formatValue,
+    bind: (chart: Chart, paint: ReturnType<typeof getCellHighlight>['state']['active']) =>
+      bindLegendProbe(chart, span, paint, formatValue),
+    legend: {
+      color: {
+        position: 'top',
+        orientation: 'horizontal',
+        layout: { justifyContent: 'flex-end' },
+        title: false,
+        labelFill: ink,
+        labelFillOpacity: 1,
+        labelFormatter: ({ label }: { label: number }) => formatValue(Number(label)),
+        showHandle: true,
+        handleShape: 'basic',
+        handleMarkerSymbol: legendHandleSymbol,
+        handleMarkerSize: 16,
+        handleMarkerFill: ink,
+        handleMarkerStroke: ink,
+        handleMarkerStrokeOpacity: 1,
+        handleMarkerLineWidth: 1,
+        handleMarkerPointerEvents: 'stroke',
+        handleMarkerIncreasedLineWidthForHitTesting: 16,
+        handleMarkerCursor: 'ew-resize',
+        showIndicator: true,
+        slidable: true,
+        step: Math.max(Number.MIN_VALUE, span / 256),
+      },
+    },
+  };
+}
+
+function legendHandleSymbol(x: number, y: number, r: number) {
+  const radius = 2.5;
+  const top = y - r + radius;
+  const bottom = y + r - radius;
+  return [
+    ['M', x - radius, top],
+    ['A', radius, radius, 0, 0, 1, x + radius, top],
+    ['L', x + radius, bottom],
+    ['A', radius, radius, 0, 0, 1, x - radius, bottom],
+    ['Z'],
+  ];
+}
 
 type Scene = NonNullable<G2Context['canvas']>['document'];
 type Cell = ReturnType<Scene['getElementsByClassName']>[number];
@@ -39,9 +91,8 @@ function sampleValue(
   return nearest;
 }
 
-export function bindLegendProbe(
+function bindLegendProbe(
   chart: Chart,
-  ownerDocument: Document,
   span: number,
   paint: Record<string, unknown>,
   formatValue: (value: number) => string,
@@ -50,7 +101,7 @@ export function bindLegendProbe(
   let legend: Legend | undefined;
   let cellsByValue: Map<number, Cell[]> | undefined;
   let activeValue: number | undefined;
-  let dragging = false;
+  let dragDocument: Document | undefined;
   const original = new Map<Cell, Record<string, unknown>>();
 
   const apply = (cell: Cell, style: Record<string, unknown>) => {
@@ -89,20 +140,20 @@ export function bindLegendProbe(
     paintHandles();
   };
   const endDrag = () => {
-    dragging = false;
-    ownerDocument?.removeEventListener('pointerup', endDrag);
-    ownerDocument?.removeEventListener('pointercancel', endDrag);
+    dragDocument?.removeEventListener('pointerup', endDrag);
+    dragDocument?.removeEventListener('pointercancel', endDrag);
+    dragDocument = undefined;
   };
   const startDrag = () => {
-    dragging = true;
+    dragDocument = chart.getContainer().ownerDocument;
     clearProbe();
-    ownerDocument?.addEventListener('pointerup', endDrag);
-    ownerDocument?.addEventListener('pointercancel', endDrag);
+    dragDocument.addEventListener('pointerup', endDrag);
+    dragDocument.addEventListener('pointercancel', endDrag);
   };
 
   const onSample = (event: { detail?: { value?: number } }) => {
     const value = event.detail?.value;
-    if (!legend || dragging || typeof value !== 'number' || !Number.isFinite(value)) {
+    if (!legend || dragDocument || typeof value !== 'number' || !Number.isFinite(value)) {
       clearProbe();
       return;
     }

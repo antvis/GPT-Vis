@@ -1,5 +1,5 @@
 import type { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { parseKeyValue } from '../../syntax/parser';
 import { getThemeObject } from '../../theme/g2';
@@ -17,9 +17,9 @@ import {
   getAxis,
   getChartAnimation,
   getChartTitle,
-  getColorLegend,
   getInteraction,
   getLabels,
+  getLegend,
   getState,
   getTooltip,
   panelColor,
@@ -222,7 +222,8 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       title: getChartTitle(title, subtitle),
       ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
-      legend: getColorLegend(hasGroupField && !panel?.groups, {
+      legend: getLegend({
+        visible: hasGroupField && !panel?.groups,
         type: 'scatter',
         sized: !!scale.size,
       }),
@@ -248,11 +249,6 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         type: 'scatter',
         locale,
         label,
-        buildText: (format) => (row: ScatterDatum) => {
-          if (typeof row.label === 'string') return row.label;
-          if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
-          return format(typeof row.y === 'string' ? row.x : row.y);
-        },
       }),
       style: {
         ...pointMark,
@@ -261,21 +257,13 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
       state: getState({ type: 'scatter' }),
-      tooltip: getTooltip<ScatterDatum>({
+      tooltip: getTooltip({
+        type: 'scatter',
         tooltip: config.tooltip,
         locale,
-        title: category ? (d) => d.y : (d) => d?.group || false,
-        items: category
-          ? [
-              (d) => ({
-                name: d.group ?? axisXTitle ?? 'x',
-                value: d.x,
-              }),
-            ]
-          : [
-              { channel: 'x', name: axisXTitle ?? 'x' },
-              { channel: 'y', name: axisYTitle ?? 'y' },
-            ],
+        category,
+        axisXTitle,
+        axisYTitle,
       }),
       interaction: getInteraction({ type: 'scatter' }),
 
@@ -311,7 +299,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('scatter', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

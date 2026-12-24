@@ -10,8 +10,8 @@ import {
   createChart,
   getAxis,
   getChartTitle,
-  getColorLegend,
   getInteraction,
+  getLegend,
   getTooltip,
 } from '../../util';
 
@@ -181,7 +181,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       // Grouped boxplots keep outliers disabled because G2's point child does
       // not inherit the composite color scale used by legend filtering.
       style: { stroke: 'black', ...markStyle },
-      legend: getColorLegend(hasGroupField, { type: 'distribution' }),
+      legend: getLegend({ visible: hasGroupField, type: 'distribution' }),
 
       theme: rendererTheme,
     };

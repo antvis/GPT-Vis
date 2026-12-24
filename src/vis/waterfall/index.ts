@@ -246,16 +246,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
             text: '__value__',
           }),
-          tooltip: getTooltip({
-            tooltip: config.tooltip,
-            locale,
-            title: (d: WaterfallDataItem) => d.category,
-            items: [
-              { field: '__value__', name: '数值' },
-              { field: '__start__', name: '起始' },
-              { field: '__end__', name: '结束' },
-            ],
-          }),
+          tooltip: getTooltip({ type: 'waterfall', tooltip: config.tooltip, locale }),
         },
         {
           type: 'link',

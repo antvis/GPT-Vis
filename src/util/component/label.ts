@@ -33,11 +33,14 @@ type LabelRules = {
   style?: LabelStyle;
   formatTextValue?: (value: number) => string;
 };
-type MarkLabelOptions<Layout = LabelLayout> = Layout & {
+type LabelOptions = {
   label?: DataLabelConfig;
   locale?: string;
   hasExplicitLabelFill?: boolean;
-} & ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
+};
+type MarkLabelOptions = LabelLayout &
+  LabelOptions &
+  ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
 type LiquidLabelOptions = {
   type: 'liquid';
   label?: DataLabelConfig;
@@ -68,7 +71,16 @@ type HistogramLabelOptions = {
   locale?: string;
 };
 
-type SingleMarkOptions = MarkLabelOptions<BasicLayout> | PieLabelOptions;
+type SingleMarkOptions =
+  | PieLabelOptions
+  | (LabelOptions &
+      (
+        | (IntervalLayout & { text: string })
+        | { type: 'heatmap' }
+        | { type: 'venn' }
+        | { type: 'scatter' }
+        | { type: 'bullet'; transposed: boolean }
+      ));
 
 export function getLabels(
   theme: Theme,
@@ -87,6 +99,34 @@ export function getLabels(
   if (options.type === 'liquid') return getLiquidLabel(options);
   if (options.type === 'funnel') return getFunnelLabels(theme, options);
   if (options.type === 'histogram') return getZeroLabels(options);
+  if (options.type === 'bullet') {
+    return getMarkLabels(theme, {
+      ...options,
+      type: options.transposed ? 'bar' : 'column',
+      buildText: (format) => (row: { order: number; value: number }) =>
+        row.order === 0 ? format(row.value) : '',
+    });
+  }
+  if (options.type === 'heatmap') {
+    return getMarkLabels(theme, {
+      ...options,
+      buildText: (format) => (cell: { label?: string; value: number }) =>
+        cell.label ?? format(cell.value),
+    });
+  }
+  if (options.type === 'scatter') {
+    return getMarkLabels(theme, {
+      ...options,
+      buildText: (format) => (row: { label?: unknown; x: number; y: string | number }) => {
+        if (typeof row.label === 'string') return row.label;
+        if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
+        return format(typeof row.y === 'string' ? row.x : row.y);
+      },
+    });
+  }
+  if (options.type === 'venn') {
+    return getMarkLabels(theme, { ...options, text: (row: { label?: string }) => row.label || '' });
+  }
   if (options.type === 'pie') {
     const { count, total, panel, label } = options;
     return getMarkLabels(theme, {

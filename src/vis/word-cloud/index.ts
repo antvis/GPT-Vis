@@ -6,32 +6,11 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import {
-  createChart,
-  getChartTitle,
-  getInteraction,
-  getPercentFormatter,
-  getState,
-  getTooltip,
-  resolveChartLocale,
-} from '../../util';
+import { createChart, getChartTitle, getInteraction, getState, getTooltip } from '../../util';
 
 const WORD_CLOUD_MAX_WORDS = 50;
 const WORD_CLOUD_FONT_FAMILY = 'Impact';
 const WORD_CLOUD_ROTATIONS = [-90, -60, -30, 0, 30, 60] as const;
-
-const WORD_CLOUD_LABELS = {
-  'en-US': {
-    rank: 'Rank',
-    share: 'Share of total weight',
-    weight: 'Weight / frequency',
-  },
-  'zh-CN': {
-    rank: '排名',
-    share: '占总权重',
-    weight: '权重 / 词频',
-  },
-} as const;
 
 type PreparedWordCloudDataItem = WordCloudDataItem & {
   fontWeight: number;
@@ -175,9 +154,6 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
       locale: renderLocale = locale,
       style: localStyle = {},
     } = config;
-    const chartLocale = resolveChartLocale(renderLocale);
-    const labels = WORD_CLOUD_LABELS[chartLocale];
-    const formatShare = getPercentFormatter({ type: 'word-cloud', locale: chartLocale });
 
     // Clean up previous chart if exists
     if (chart) {
@@ -232,16 +208,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
       },
       legend: false,
       state: getState({ type: 'word-cloud' }),
-      tooltip: getTooltip<PreparedWordCloudDataItem>({
-        tooltip: config.tooltip,
-        locale: chartLocale,
-        title: 'text',
-        items: [
-          (d) => ({ name: labels.weight, value: d.value }),
-          (d) => ({ name: labels.rank, value: `#${d.rank}` }),
-          (d) => ({ name: labels.share, value: formatShare(d.share) }),
-        ],
-      }),
+      tooltip: getTooltip({ type: 'word-cloud', tooltip: config.tooltip, locale: renderLocale }),
       interaction: getInteraction({ type: 'word-cloud', theme: rendererTheme.type }),
 
       theme: rendererTheme,
