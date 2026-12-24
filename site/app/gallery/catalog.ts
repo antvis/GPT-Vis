@@ -3,6 +3,8 @@ import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calli
 import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
 import * as busWait from '../../content/gallery/cases/bus-wait';
 import busWaitPreview from '../../content/gallery/cases/bus-wait/preview.webp';
+import * as campusBudget from '../../content/gallery/cases/campus-budget';
+import campusBudgetPreview from '../../content/gallery/cases/campus-budget/preview.webp';
 import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
 import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
@@ -288,6 +290,7 @@ const cases = {
   'seeconf-2026-102': [seeconf2026102, seeconf2026102Preview],
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
+  'campus-budget': [campusBudget, campusBudgetPreview],
   'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
   'performance-capacity-shift': [capacityShift, capacityShiftPreview],
   'bus-wait': [busWait, busWaitPreview],
