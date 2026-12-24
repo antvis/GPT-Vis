@@ -1,7 +1,7 @@
 import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -13,6 +13,7 @@ import {
   getChartTitle,
   getInteraction,
   getLegend,
+  getLineDashStyle,
   getState,
   getTooltip,
 } from '../../util';
@@ -38,7 +39,7 @@ export interface RadarConfig {
   axisYFormat?: string;
   tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
 }
 
 /**
@@ -138,6 +139,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       lineJoin: 'round',
       strokeOpacity: CHART_STYLE_DEFAULTS.lineOpacity,
       ...appearance.mark.line,
+      ...getLineDashStyle(localStyle, appearance.mark.line, data),
     };
     const lineWidth = lineMark.lineWidth ?? CHART_STYLE_DEFAULTS.lineWidth;
     const colors = rendererTheme.category10 as string[];

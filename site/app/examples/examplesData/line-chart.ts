@@ -1,5 +1,6 @@
 import type { Annotation } from '../../../../src';
 import { compactTrendExample, compactTrendOptions } from './compact-trends';
+import { dashedOption } from './line-style';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
   time: index + 1,
@@ -124,8 +125,9 @@ export const lineChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
+          dashedOption,
           {
-            property: 'style.lineWidth',
+            property: 'style.mark.line.lineWidth',
             type: 'optional',
             valueType: 'number',
             description: 'Value must be greater than 0.',
@@ -257,6 +259,33 @@ export const lineChartData = {
         axisYTitle: 'Visits (10K)',
       },
       dsl: 'vis line\ndata\n  - time 2026-01\n    value 42.8\n    group Organic\n  - time 2026-02\n    value 45.6\n    group Organic\n  - time 2026-03\n    value 48.1\n    group Organic\n  - time 2026-04\n    value 51.4\n    group Organic\n  - time 2026-05\n    value 54.2\n    group Organic\n  - time 2026-06\n    value 58.7\n    group Organic\n  - time 2026-07\n    value 61.5\n    group Organic\n  - time 2026-08\n    value 64.9\n    group Organic\n  - time 2026-09\n    value 68.3\n    group Organic\n  - time 2026-10\n    value 72.1\n    group Organic\n  - time 2026-11\n    value 75.8\n    group Organic\n  - time 2026-12\n    value 79.4\n    group Organic\n  - time 2026-01\n    value 31.2\n    group Paid\n  - time 2026-02\n    value 34.5\n    group Paid\n  - time 2026-03\n    value 39.8\n    group Paid\n  - time 2026-04\n    value 43.1\n    group Paid\n  - time 2026-05\n    value 47.6\n    group Paid\n  - time 2026-06\n    value 52.3\n    group Paid\n  - time 2026-07\n    value 49.7\n    group Paid\n  - time 2026-08\n    value 55.4\n    group Paid\n  - time 2026-09\n    value 59.2\n    group Paid\n  - time 2026-10\n    value 63.8\n    group Paid\n  - time 2026-11\n    value 67.1\n    group Paid\n  - time 2026-12\n    value 70.6\n    group Paid\ntitle "Monthly Traffic by Channel"\naxisXTitle Month\naxisYTitle "Visits (10K)"',
+    },
+    {
+      title: 'Dashed prior window',
+      description: 'Compare daily values and two rolling means on the same dates.',
+      sdkCapabilities: ['lineDashed'] as const,
+      dsl: undefined,
+      json: {
+        type: 'line',
+        axisYTitle: 'Active users',
+        data: [
+          [1001, 995.7, 968.6],
+          [1079, 1010.9, 970.3],
+          [1069, 1026, 973.6],
+          [1059, 1038.7, 970.7],
+          [1049, 1041.3, 977.1],
+          [1110, 1054, 985.1],
+          [1100, 1066.7, 994.7],
+        ].flatMap(([daily, recent, prior], i) => {
+          const time = `11/${17 + i}`;
+          return [
+            { time, group: 'Daily value', value: daily },
+            { time, group: 'Latest 7-day mean', value: recent },
+            { time, group: 'Prior 7-day mean', value: prior },
+          ];
+        }),
+        style: { dashed: ['Prior 7-day mean'], palette: ['#8898AC', '#225BA7', '#84652F'] },
+      },
     },
     {
       ...lineAnnotationExample('Point guides to both axes', [

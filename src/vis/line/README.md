@@ -17,23 +17,43 @@
 
 ## 配置
 
-| 属性                  | 类型             | 是否必填 | 默认值    | 说明                                                |
-| --------------------- | ---------------- | -------- | --------- | --------------------------------------------------- |
-| type                  | string           | 必填     | -         | 图表类型，值为 "line"                               |
-| data                  | LineDataItem[]   | 必填     | -         | 折线图数据                                          |
-| data[n].time          | string \| number | 必填     | -         | 时间或类别值                                        |
-| data[n].value         | number           | 必填     | -         | 数据数值                                            |
-| data[n].group         | string           | 选填     | -         | 分组名称，用于多折线图                              |
-| title                 | string           | 选填     | -         | 图表标题                                            |
-| axisXTitle            | string           | 选填     | -         | X 轴标题                                            |
-| axisYTitle            | string           | 选填     | -         | Y 轴标题                                            |
-| theme                 | string           | 选填     | "default" | 图表主题，可选值为 "default" \| "academy" \| "dark" |
-| style                 | object           | 选填     | -         | 图表样式                                            |
-| style.backgroundColor | string           | 选填     | -         | 背景颜色，合法颜色值                                |
-| style.palette         | string[]         | 选填     | -         | 颜色映射，合法颜色值数组                            |
-| style.lineWidth       | number           | 选填     | 2         | 折线宽度                                            |
+| 属性                      | 类型                | 是否必填 | 默认值    | 说明                                      |
+| ------------------------- | ------------------- | -------- | --------- | ----------------------------------------- |
+| type                      | string              | 必填     | -         | 图表类型，值为 "line"                     |
+| data                      | LineDataItem[]      | 必填     | -         | 折线图数据                                |
+| data[n].time              | string \| number    | 必填     | -         | 时间或类别值                              |
+| data[n].value             | number              | 必填     | -         | 数据数值                                  |
+| data[n].group             | string              | 选填     | -         | 分组名称，用于多折线图                    |
+| title                     | string              | 选填     | -         | 图表标题                                  |
+| axisXTitle                | string              | 选填     | -         | X 轴标题                                  |
+| axisYTitle                | string              | 选填     | -         | Y 轴标题                                  |
+| theme                     | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象              |
+| style                     | object              | 选填     | -         | 图表样式                                  |
+| style.backgroundColor     | string              | 选填     | -         | 背景颜色，合法颜色值                      |
+| style.palette             | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                  |
+| style.dashed              | boolean \| string[] | 选填     | -         | 全部或指定系列使用虚线（尚未随 SDK 发布） |
+| style.mark.line.lineWidth | number              | 选填     | 2.5       | 折线宽度（像素），可由主题覆盖            |
 
 ## 示例
+
+### 仅将对照系列画成虚线（源码预览）
+
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": "11/17", "group": "近 7 日均值", "value": 995.7 },
+    { "time": "11/17", "group": "此前 7 日均值", "value": 968.6 },
+    { "time": "11/18", "group": "近 7 日均值", "value": 1010.9 },
+    { "time": "11/18", "group": "此前 7 日均值", "value": 970.3 },
+    { "time": "11/19", "group": "近 7 日均值", "value": 1026 },
+    { "time": "11/19", "group": "此前 7 日均值", "value": 973.6 }
+  ],
+  "style": { "dashed": ["此前 7 日均值"] }
+}
+```
+
+`style.dashed` 是单图配置，不属于 ThemeSpec。数组按 `data[].group` 完整名称匹配，未命中的系列为实线。`true` 表示全部虚线（包括无分组的单线），`false` 或 `[]` 表示全部实线。省略时沿用主题。单图显式设置的 `style.mark.line.lineDash` 数组或 JavaScript 回调优先于 `style.dashed`。
 
 ### 展示出生人口变化趋势
 
@@ -146,7 +166,9 @@ style
     - #FF6B6B
     - #4ECDC4
     - #45B7D1
-  lineWidth 3
+  mark
+    line
+      lineWidth 3
   backgroundColor #F5F5F5
 `;
 

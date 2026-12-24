@@ -4,7 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
   CompactConfig,
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -20,6 +20,8 @@ import {
   getInteraction,
   getIsolatedPoints,
   getLegend,
+  getLineAnimation,
+  getLineDashStyle,
   getPaddedExtent,
   getTooltip,
   panelAxis,
@@ -57,7 +59,7 @@ export interface LineConfig {
   legend?: boolean;
   tooltip?: boolean | TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
 }
 
@@ -163,6 +165,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       lineCap: 'round',
       lineJoin: 'round',
       ...appearance.mark.line,
+      ...getLineDashStyle(localStyle, appearance.mark.line, data),
     };
     const colors = rendererTheme.category10 as string[];
 
@@ -177,7 +180,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           ...lineMark,
           ...(!hasGroupField ? { stroke: colors[0] } : {}),
         },
-        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        animate: getLineAnimation(chart, hasRendered, lineMark.lineDash, compact),
       },
     ];
 

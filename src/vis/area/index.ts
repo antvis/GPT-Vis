@@ -4,7 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
   CompactConfig,
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -20,6 +20,8 @@ import {
   getInteraction,
   getIsolatedPoints,
   getLegend,
+  getLineAnimation,
+  getLineDashStyle,
   getPaddedExtent,
   getState,
   getTooltip,
@@ -59,7 +61,7 @@ export interface AreaConfig {
   legend?: boolean;
   tooltip?: boolean | TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
 }
 
@@ -175,6 +177,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       lineWidth: CHART_STYLE_DEFAULTS.lineWidth,
       strokeOpacity: CHART_STYLE_DEFAULTS.lineOpacity,
       ...appearance.mark.line,
+      ...getLineDashStyle(localStyle, appearance.mark.line, data),
     };
 
     const lineWidth = lineMark.lineWidth;
@@ -203,7 +206,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: hasGroupField
           ? lineMark
           : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
-        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        animate: getLineAnimation(chart, hasRendered, lineMark.lineDash, compact),
         tooltip,
         state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
       },

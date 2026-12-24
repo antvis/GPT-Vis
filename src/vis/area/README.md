@@ -17,22 +17,25 @@
 
 ## 配置
 
-| 属性                  | 类型             | 是否必填 | 默认值    | 说明                                                |
-| --------------------- | ---------------- | -------- | --------- | --------------------------------------------------- |
-| type                  | string           | 必填     | -         | 图表类型，值为 "area"                               |
-| data                  | AreaDataItem[]   | 必填     | -         | 面积图数据                                          |
-| data[n].time          | string \| number | 必填     | -         | 时间或类别值                                        |
-| data[n].value         | number           | 必填     | -         | 数据数值                                            |
-| data[n].group         | string           | 选填     | -         | 分组名称，用于多面积或堆叠面积图                    |
-| stack                 | boolean          | 选填     | false     | 是否开启堆叠模式，需同时提供 group 字段             |
-| title                 | string           | 选填     | -         | 图表标题                                            |
-| axisXTitle            | string           | 选填     | -         | X 轴标题                                            |
-| axisYTitle            | string           | 选填     | -         | Y 轴标题                                            |
-| theme                 | string           | 选填     | "default" | 图表主题，可选值为 "default" \| "academy" \| "dark" |
-| style                 | object           | 选填     | -         | 图表样式                                            |
-| style.backgroundColor | string           | 选填     | -         | 背景颜色，合法颜色值                                |
-| style.palette         | string[]         | 选填     | -         | 颜色映射，合法颜色值数组                            |
-| style.lineWidth       | number           | 选填     | 2         | 面积边框线宽，单位为像素                            |
+| 属性                      | 类型                | 是否必填 | 默认值    | 说明                                            |
+| ------------------------- | ------------------- | -------- | --------- | ----------------------------------------------- |
+| type                      | string              | 必填     | -         | 图表类型，值为 "area"                           |
+| data                      | AreaDataItem[]      | 必填     | -         | 面积图数据                                      |
+| data[n].time              | string \| number    | 必填     | -         | 时间或类别值                                    |
+| data[n].value             | number              | 必填     | -         | 数据数值                                        |
+| data[n].group             | string              | 选填     | -         | 分组名称，用于多面积或堆叠面积图                |
+| stack                     | boolean             | 选填     | false     | 是否开启堆叠模式，需同时提供 group 字段         |
+| title                     | string              | 选填     | -         | 图表标题                                        |
+| axisXTitle                | string              | 选填     | -         | X 轴标题                                        |
+| axisYTitle                | string              | 选填     | -         | Y 轴标题                                        |
+| theme                     | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象                    |
+| style                     | object              | 选填     | -         | 图表样式                                        |
+| style.backgroundColor     | string              | 选填     | -         | 背景颜色，合法颜色值                            |
+| style.palette             | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                        |
+| style.dashed              | boolean \| string[] | 选填     | -         | 全部或指定系列的轮廓使用虚线（尚未随 SDK 发布） |
+| style.mark.line.lineWidth | number              | 选填     | 2.5       | 面积轮廓线宽（像素），可由主题覆盖              |
+
+单图配置 `style.dashed`（尚未随 SDK 发布）只改变面积轮廓，不改变填充。`true` 表示全部虚线，`false` 表示全部实线。`"style": { "dashed": ["对照组"] }` 仅将 `group` 为「对照组」的轮廓画成虚线，堆叠时同样适用。
 
 ## 示例
 
@@ -157,7 +160,9 @@ style
     - #FF6B6B
     - #4ECDC4
     - #45B7D1
-  lineWidth 3
+  mark
+    line
+      lineWidth 3
   backgroundColor #F5F5F5
 `;
 

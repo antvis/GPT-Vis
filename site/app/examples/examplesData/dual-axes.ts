@@ -1,3 +1,5 @@
+import { dashedOption } from './line-style';
+
 export const dualAxesData = {
   id: 'dual-axes',
   name: 'Dual Axes Chart',
@@ -120,6 +122,12 @@ export const dualAxesData = {
             type: 'optional',
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
+          },
+          {
+            ...dashedOption,
+            valueType: 'boolean',
+            description:
+              'Use true to dash all lines or false for solid lines. Columns are unchanged.',
           },
           {
             property: 'style.startAtZero',

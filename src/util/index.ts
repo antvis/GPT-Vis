@@ -1,10 +1,11 @@
-export { getChartAnimation } from './animation';
+export { getChartAnimation, getLineAnimation } from './animation';
 export { createChart } from './chart';
 export { getCompact, getIsolatedPoints, type CompactMode } from './compact';
 export { getAxis, getPaddedExtent } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
 export { getLabels } from './component/label';
 export { getLegend } from './component/legend';
+export { getLineDashStyle } from './component/line';
 export {
   panelAxis,
   panelColor,

@@ -15,6 +15,8 @@ import {
   getChartTitle,
   getInteraction,
   getLegend,
+  getLineAnimation,
+  getLineDashStyle,
   getState,
   getTooltip,
 } from '../../util';
@@ -43,6 +45,8 @@ export interface DualAxesConfig {
   theme?: VisualizationTheme;
   style?: ThemeStyle & {
     startAtZero?: boolean;
+    /** Apply to all line series, never columns. */
+    dashed?: boolean;
   };
 }
 
@@ -156,6 +160,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
       lineCap: 'round',
       lineJoin: 'round',
       ...appearance.mark.line,
+      ...getLineDashStyle(localStyle, appearance.mark.line),
     };
     const baseTheme = rendererTheme.type;
     const colors = rendererTheme.category10 as string[];
@@ -190,6 +195,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     );
 
     // Create children configurations for each series
+    const lineAnimation = getLineAnimation(chart, hasRendered, lineMark.lineDash);
     const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
       const tooltip = getTooltip({
         type: 'dual-axes',
@@ -232,7 +238,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           axis,
           style: { stroke: color, ...lineMark },
           state: getState({ type: 'line', lineWidth }),
-          animate: getChartAnimation(hasRendered, 'pathIn'),
+          animate: lineAnimation,
         };
       }
     });

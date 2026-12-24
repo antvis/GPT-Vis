@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
-import { DualAxes } from '../../src/vis/dual-axes';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
+import { DualAxes, type DualAxesConfig } from '../../src/vis/dual-axes';
 import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
@@ -134,6 +135,35 @@ describe('render - dual-axes theme', () => {
     expect(labelFormatter(column.encode.y)).toBe('Revenue');
     expect(itemMarker(column.encode.y)).toBe('rect');
     expect(labelFormatter('unknown')).toBe('unknown');
+  });
+
+  const config: DualAxesConfig = {
+    categories: ['Jan', 'Feb'],
+    series: [
+      { type: 'line', data: [1, 2], axisYTitle: 'Rate' },
+      { type: 'column', data: [20, 30] },
+      { type: 'line', data: [3, 4], axisYTitle: 'Target' },
+    ],
+  };
+  it.each([true, false])('applies dashed=%s only to lines', (dashed) => {
+    DualAxes(options).render({ ...config, style: { startAtZero: true, dashed } });
+    const [column, ...lines] = chartOptions.at(-1).children;
+    expect(column.style).not.toHaveProperty('lineDash');
+    expect(column.animate.enter.type).toBe('growInY');
+    expect(column.scale.y.zero).toBe(true);
+    expect(lines).toHaveLength(2);
+    for (const line of lines) {
+      expect(line.style.lineDash).toEqual(dashed ? CHART_STYLE_DEFAULTS.lineDash : []);
+      expect(line.animate.enter.type).toBe(dashed ? 'fadeIn' : 'pathIn');
+    }
+  });
+
+  it('does not interpret axis titles as group names in JSON', () => {
+    // @ts-expect-error Dual axes only accept boolean dashes.
+    DualAxes(options).render({ ...config, style: { dashed: ['Rate'] } });
+    const [, line] = chartOptions.at(-1).children;
+    expect(line.style).not.toHaveProperty('lineDash');
+    expect(line.animate.enter.type).toBe('pathIn');
   });
 
   it('maps dual-axis component styles and both mark families', () => {

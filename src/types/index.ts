@@ -1,4 +1,4 @@
-import type { BuiltinThemeName, ThemeSpec } from './theme';
+import type { BuiltinThemeName, ThemeSpec, ThemeStyle } from './theme';
 
 export type { Annotation, AnnotationOptions, AnnotationStyle } from './annotation';
 export type { BuiltinThemeName, ChartType, ThemeSpec, ThemeStyle, ThemeTokens } from './theme';
@@ -17,6 +17,12 @@ export type CompactConfig = boolean | { axisLabels?: boolean };
 
 /** Allow extra business fields on literals without requiring an index signature on interfaces. */
 export type WithFields<T> = T | (T & Record<string, unknown>);
+
+/** Local styles for charts with lines identified by data[].group. */
+export type SeriesLineStyle = ThemeStyle & {
+  /** Dash all lines, or only series whose group exactly matches a listed name. */
+  dashed?: boolean | string[];
+};
 
 /** Common construction options shared by every visualization. */
 export interface VisualizationOptions {

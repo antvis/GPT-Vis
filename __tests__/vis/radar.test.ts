@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Radar } from '../../src/vis/radar';
 import { chartOptions } from '../helpers/renderers';
 
@@ -124,6 +125,30 @@ describe('render - radar theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+  it('matches the group on a radar polygon, not a dimension name', () => {
+    const data = ['Actual', 'Plan'].flatMap((group) => [
+      { name: 'Speed', value: 10, group },
+      { name: 'Quality', value: 12, group },
+      { name: 'Cost', value: 8, group },
+    ]);
+    Radar(options).render({ data, style: { dashed: ['Plan', 'Cost'] } });
+    const chart = chartOptions.at(-1);
+    expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
+    expect(chart.animate).toBe(false);
+    Radar(options).render({ data, style: { dashed: true } });
+    expect(chartOptions.at(-1).style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+  });
+
+  it.each([
+    { group: undefined, expected: [] },
+    { group: '', expected: CHART_STYLE_DEFAULTS.lineDash },
+  ])('matches an empty name only when explicitly present (group=$group)', ({ group, expected }) => {
+    const data = ['A', 'B', 'C'].map((name) => ({ name, value: 3, group }));
+    Radar(options).render({ data, style: { dashed: [''] } });
+    const chart = chartOptions.at(-1);
+    expect(chart.style.lineDash(chart.data[0])).toEqual(expected);
+  });
+
   it('applies line, axis and legend styles', () => {
     Radar(options).render({
       data: [
