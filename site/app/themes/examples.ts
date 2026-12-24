@@ -18,6 +18,7 @@ const featuredCharts: [ChartType, number][] = [
   ['liquid', 260],
   ['area', 320],
   ['bar', 300],
+  ['bullet', 300],
   ['network-graph', 360],
   ['table', 330],
   ['scatter', 320],

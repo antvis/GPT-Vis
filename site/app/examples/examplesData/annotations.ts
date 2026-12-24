@@ -1,8 +1,9 @@
 import type { Annotation } from '../../../../src';
 import { requiredSdkAvailability, type SdkCapability } from '../sdk-availability';
+import { bulletWithGaps } from './bullet-chart';
 
 const cartesian = ['line', 'area', 'column', 'bar', 'scatter'] as const;
-export type AnnotationChart = (typeof cartesian)[number] | 'pie' | 'heatmap' | 'table';
+export type AnnotationChart = (typeof cartesian)[number] | 'bullet' | 'pie' | 'heatmap' | 'table';
 
 export type AnalysisExample = {
   type: Annotation['type'];
@@ -208,7 +209,7 @@ export const annotationsData = {
       type: 'sideColumns',
       sdkCapability: 'sideColumns',
       description: 'Align extra data fields with each category.',
-      charts: ['bar', 'column', 'scatter'],
+      charts: ['bar', 'column', 'scatter', 'bullet'],
       options: { columns: [{ field: 'sample', title: 'Sample' }] },
     },
     {
@@ -532,7 +533,7 @@ export function annotationExampleSdkAvailability(
   variant = 'default',
 ) {
   return requiredSdkAvailability(
-    chart === 'heatmap' ? 'heatmap' : undefined,
+    chart === 'heatmap' || chart === 'bullet' ? chart : undefined,
     example.sdkCapability,
     example.sdkCapabilityByChart?.[chart],
     variant === 'default'
@@ -548,6 +549,7 @@ export function annotationExample(
   chart: AnnotationChart,
   variant = 'default',
 ): Record<string, unknown> {
+  if (chart === 'bullet' && example.type === 'sideColumns') return bulletWithGaps;
   if (chart === 'heatmap') {
     const annotation: Record<string, unknown> = { type: example.type, ...example.options };
     if (['thresholdHighlight', 'rangeInside', 'rangeOutside', 'outlier'].includes(example.type))

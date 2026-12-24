@@ -52,9 +52,10 @@ export default function MyChart() {
 ```bash
 npx shadcn@latest add @gpt-vis/line
 npx shadcn@latest add @gpt-vis/heatmap
+npx shadcn@latest add @gpt-vis/bullet
 ```
 
-每条命令会把对应组件和基础 `gpt-vis.tsx` 复制到 `src/components/ui/`，无需安装独立的组件 npm 包。`@gpt-vis/heatmap` 组件需要 `@antv/gpt-vis` `1.6.0` 或以上版本提供的 `HeatmapConfig`。
+每条命令会把对应组件和基础 `gpt-vis.tsx` 复制到 `src/components/ui/`，无需安装独立的组件 npm 包。`@antv/gpt-vis` 从 `1.6.0` 起提供 `HeatmapConfig`，从 `1.6.1` 起提供 `BulletConfig`。
 
 <h3 id="using-typed-components">使用单图表组件</h3>
 
@@ -107,6 +108,8 @@ export default function MyChart() {
 - `pie` — 占比与环形图
 
 - `bar` — 横向比较
+
+- `bullet` — [对比实际值、目标和绩效区间](/zh/examples/bullet-chart)
 
 - `column` — 纵向比较
 

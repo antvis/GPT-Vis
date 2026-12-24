@@ -68,6 +68,32 @@ assert.equal(requiredSdkAvailability('panels'), '1.6.1');
 const charts = groupedExamplesData.flatMap((group) => group.charts);
 const histogram = charts.find(({ id }) => id === 'histogram');
 const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
+const bullet = charts.find(({ id }) => id === 'bullet-chart');
+assert.equal(bullet.galleryJson.type, 'bullet');
+assert.equal(bullet.galleryJson.orientation, undefined, 'Show the default horizontal layout');
+assert.deepEqual(bullet.examples[0].json, bullet.galleryJson);
+assert.ok(bullet.examples.some(({ json }) => json.orientation === 'vertical'));
+assert.equal(
+  bullet.knowledge.config
+    .flatMap(({ config }) => config)
+    .find(({ property }) => property === 'type').sdkAvailability,
+  '1.6.1',
+);
+for (const example of bullet.examples) {
+  assert.equal(availability(example), '1.6.1');
+  assert.equal(example.dsl, undefined, `Bullet examples must use JSON: ${example.title}`);
+}
+const sideColumns = annotationsData.examples.find(({ type }) => type === 'sideColumns');
+assert.ok(sideColumns.charts.includes('bullet'));
+const bulletPreview = annotationExample(sideColumns, 'bullet');
+assert.equal(bulletPreview.type, 'bullet');
+assert.equal(bulletPreview.annotations[0].type, 'sideColumns');
+for (const locale of ['en', 'zh']) {
+  const { data, annotations } = localizeSample(bulletPreview, locale);
+  const { field } = annotations[0].columns[0];
+  assert.ok(data.length);
+  for (const row of data) assert.equal(row[field], row.measures[0] - row.targets[0]);
+}
 for (const chart of panelExampleGroup.charts) {
   for (const example of chart.examples) {
     assert.equal(availability(example), SDK_AVAILABILITY.panels);
@@ -100,6 +126,7 @@ for (const [type, chart, variant, expected] of [
   ['thresholdX', 'line', 'default', undefined],
   ['dumbbell', 'scatter', 'default', '1.6.1'],
   ['sideColumns', 'bar', 'default', '1.6.1'],
+  ['sideColumns', 'bullet', 'default', '1.6.1'],
   ['thresholdY', 'line', 'default', undefined],
   ['thresholdY', 'line', 'numeric-span', SDK_AVAILABILITY.thresholdYSpan],
   ['rangeInside', 'line', 'default', undefined],

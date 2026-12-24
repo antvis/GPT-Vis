@@ -69,8 +69,13 @@ export const annotationGuides = {
     options: [],
   },
   sideColumns: {
-    useCases: ['Show sample sizes alongside the values they describe.'],
-    notes: ['Supply the field values in the data. Bullet charts also support sideColumns.'],
+    useCases: [
+      'Show sample sizes alongside the values they describe.',
+      'Show the gap between each actual value and its target on a bullet chart.',
+    ],
+    notes: [
+      'Supply the field values in the data. For example, calculate each gap before rendering.',
+    ],
     options: [
       {
         property: 'columns',
