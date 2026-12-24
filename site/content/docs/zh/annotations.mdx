@@ -143,7 +143,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="thresholds-and-intervals">阈值与区间</h2>
 
-**直方图上的 `thresholdX`（源码预览，尚未随 SDK 发布）：** 用有限数值型的 `thresholdX.threshold` 接收已计算的均值或分位数。参考线在连续轴上按真实数值定位，不改变轴范围；无效值或超出轴范围的值不绘制。
+**直方图上的 `thresholdX`（自 GPT-Vis `1.6.1` 起支持）：** 用有限数值型的 `thresholdX.threshold` 接收已计算的均值或分位数。参考线在连续轴上按真实数值定位，不改变轴范围；无效值或超出轴范围的值不绘制。
 
 `thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY.span`（自 GPT-Vis `1.6.0` 起支持）用 `[from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
@@ -294,7 +294,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 6 种基础标注均支持折线、面积、柱、条、散点。网络图支持 path、point、connector、text、highlight，path 必须使用锚点数组。饼图、热力图、表格、摘要在基础标注中仅支持 highlight。其他关系／层级图尚未接入。
 
-**直方图上的 `path`（源码预览，尚未随 SDK 发布）：** 用 `data: { value: 40 }` 画竖直参考线，用 `data: { count: 10 }` 画水平参考线，或用至少两个有序的 `{ value, count }` 坐标画路径。`value` 是连续样本轴上的数值，`count` 是分箱频数。标注坐标不参与分箱，也不改变轴范围。
+**直方图上的 `path`（自 GPT-Vis `1.6.1` 起支持）：** 用 `data: { value: 40 }` 画竖直参考线，用 `data: { count: 10 }` 画水平参考线，或用至少两个有序的 `{ value, count }` 坐标画路径。`value` 是连续样本轴上的数值，`count` 是分箱频数。标注坐标不参与分箱，也不改变轴范围。
 
 在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
