@@ -140,6 +140,7 @@ export default function ChartDocContent({
               dsl={example.dsl}
               json={example.json}
               chartId={`${chart}-${exampleIndex}`}
+              scene={'scene' in example ? example.scene : undefined}
               context={'context' in example ? example.context : undefined}
               sdkAvailability={
                 'sdkCapabilities' in example
