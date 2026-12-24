@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
-import { Pie } from '../../src/vis/pie';
+import { createPie, Pie } from '../../src/vis/pie';
 import { chartOptions } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
@@ -135,6 +135,35 @@ describe('render - pie theme', () => {
     expect(label.text({ category: 'Research and engineering', value: 20 })).toBe(
       'Research and engineering: 20%',
     );
+  });
+
+  it('only shortens labels on narrow panels and follows the current width', () => {
+    const container = Object.assign({} as HTMLElement, { clientWidth: 379 });
+    const data = [
+      { category: 'A', value: 1 },
+      { category: 'B', value: 3 },
+    ];
+    const config = { data, label: { format: '.1%' } };
+    createPie({ ...options, container }, true).render(config);
+    const { labels, state } = chartOptions.at(-1);
+    expect(labels[0].text(data[0])).toBe('25.0%');
+    container.clientWidth = 380;
+    expect(labels[0].text(data[0])).toBe('A: 25.0%');
+    expect(state.selected.fillOpacity).toBe(1);
+    expect(state.inactive.fillOpacity).toBe(0.3);
+
+    container.clientWidth = 320;
+    Pie({ ...options, container }).render(config);
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('A: 25.0%');
+  });
+
+  it('removes division noise before rounding slice percentages', () => {
+    const data = [
+      { category: 'Research', value: 211 },
+      { category: 'Design', value: 1789 },
+    ];
+    Pie(options).render({ data });
+    expect(chartOptions.at(-1).labels[0].text(data[0])).toBe('Research: 10.6%');
   });
 
   it('formats shares without changing category names', () => {

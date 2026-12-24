@@ -1,11 +1,11 @@
 import {
-  Chart,
+  type Chart,
   type MarkComponent,
   type ShapeComponent,
   type SingleMark,
   type Theme,
 } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -16,7 +16,17 @@ import type {
   VisualizationTheme,
   WithFields,
 } from '../../types';
-import { getAxis, getLabels, getTooltip, resolveChartLocale, resolveContainer } from '../../util';
+import {
+  createChart,
+  getAxis,
+  getBulletMetricNames,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getLegend,
+  getState,
+  getTooltip,
+} from '../../util';
 
 const hoverKey = 'bullet-hover';
 
@@ -52,13 +62,12 @@ export interface BulletInstance {
 }
 
 export const Bullet = ({
-  container: target,
+  container,
   width,
   height,
   theme,
   locale,
 }: VisualizationOptions): BulletInstance => {
-  const container = resolveContainer(target);
   let chart: Chart | undefined;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -71,7 +80,7 @@ export const Bullet = ({
 
   const render = (config: BulletConfig) => {
     destroy();
-    chart = new Chart({ container, width, height, autoFit: true });
+    chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
       prepareBulletRows(config.data ?? [], locale);
@@ -155,13 +164,12 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: { color: hasMeasureLegend ? { title: false, itemMarker: 'square' } : false },
+      legend: getLegend({ visible: hasMeasureLegend, type: 'bullet-measure' }),
       labels: getLabels(rendererTheme, {
-        type: transposed ? 'bar' : 'column',
+        type: 'bullet',
+        transposed,
         label: config.label,
         locale,
-        buildText: (format) => (row: (typeof measures)[number]) =>
-          row.order === 0 ? format(row.value) : '',
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
@@ -184,7 +192,7 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: { color: { title: false, itemMarker: shape, itemMarkerLineWidth: 2 } },
+      legend: getLegend({ visible: true, type: 'bullet-target', shape }),
       style: {
         shape,
         lineWidth: 2,
@@ -202,49 +210,27 @@ export const Bullet = ({
       animate: false,
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
-      state: { active: { fill: ink, fillOpacity: 0.045 } },
-      tooltip: getTooltip<PreparedRow>({
+      state: getState({ type: 'bullet', ink }),
+      tooltip: getTooltip({
+        type: 'bullet',
         tooltip: config.tooltip,
         locale,
-        title: (row) => row.category,
-        buildItems: (formatValue) => [
-          ...tooltipSlots(rows, 'measures', (item) => ({
-            name: item.name,
-            value: formatValue(item.value),
-            color: actualFill ?? colors[measureNames.indexOf(item.name) % colors.length],
-          })),
-          ...tooltipSlots(rows, 'targets', (item) => ({
-            name: item.name,
-            value: formatValue(item.value),
-            color: targetColor(item.order),
-          })),
-          ...tooltipSlots(rows, 'ranges', (item) => ({
-            name: item.name,
-            value: `${formatValue(item.from)} - ${formatValue(item.to)}`,
-            color: ink,
-          })),
-        ],
+        rows,
+        measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
+        targetColor,
+        ink,
       }),
     };
     chart.options({
       type: 'view',
-      title: config.title ? { title: config.title, subtitle: config.subtitle } : '',
+      title: getChartTitle(config.title, config.subtitle),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
         x: { type: 'band', domain: categories },
         y: { type: 'linear', ...cartesian.valueScale },
       },
       axis: cartesian.axis,
-      interaction: {
-        tooltip: {
-          shared: false,
-          series: false,
-          wait: 0,
-          filter: ({ value }: { value: unknown }) => value !== '',
-        },
-        elementHighlight: { background: false },
-        legendFilter: false,
-      },
+      interaction: getInteraction({ type: 'bullet' }),
       theme: rendererTheme,
       children: [
         track,
@@ -265,10 +251,9 @@ export const Bullet = ({
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
-    bindTouchTooltip(chart);
     chart.render();
   };
-  return { render, destroy };
+  return { render: withAnnotationDefaults('bullet', render), destroy };
 };
 
 type Metric = { value: number; name: string; order: number };
@@ -282,14 +267,14 @@ type PreparedRow = {
 };
 
 function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
-  const chinese = resolveChartLocale(locale) === 'zh-CN';
+  const names = getBulletMetricNames(locale);
   const candidates = new Map<string, PreparedRow | undefined>();
   for (const source of data) {
     if (typeof source?.category !== 'string') continue;
     const { category } = source;
-    const measures = metricList(source.measures, chinese ? '实际值' : 'Actual');
-    const targets = metricList(source.targets, chinese ? '目标' : 'Target');
-    const ranges = rangeList(source.ranges, chinese ? '区间' : 'Range');
+    const measures = metricList(source.measures, names.actual);
+    const targets = metricList(source.targets, names.target);
+    const ranges = rangeList(source.ranges, names.range);
     if (!measures.length && !targets.length && !ranges.length) continue;
     // A second usable row makes the category ambiguous; later rows cannot resolve it.
     candidates.set(
@@ -395,50 +380,4 @@ function measureInterval(
   });
   mark.props = { ...props, shape: Object.fromEntries(shapes) };
   return mark;
-}
-
-/** G2 hides hover tooltips on pointerup. Reopen the tapped row after that native event. */
-function bindTouchTooltip(chart: Chart) {
-  if (typeof document === 'undefined') return;
-  const element = chart.getContainer();
-  const { ownerDocument } = element;
-  const window = ownerDocument.defaultView!;
-  let frame = 0;
-  const hide = () => {
-    window.cancelAnimationFrame(frame);
-    chart.emit('tooltip:hide');
-  };
-  const onOutside = ({ target }: PointerEvent) => {
-    if (!element.contains(target as Node)) hide();
-  };
-  const onEscape = ({ key }: KeyboardEvent) => {
-    if (key === 'Escape') hide();
-  };
-  chart.on(
-    'element:pointertap',
-    (event: { pointerType?: string; data?: { data?: PreparedRow } }) => {
-      if (event.pointerType !== 'touch' || !event.data?.data?.source) return;
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => chart.emit('tooltip:show', { data: event.data }));
-    },
-  );
-  ownerDocument.addEventListener('pointerdown', onOutside);
-  ownerDocument.addEventListener('keydown', onEscape);
-  chart.on('beforedestroy', () => {
-    window.cancelAnimationFrame(frame);
-    ownerDocument.removeEventListener('pointerdown', onOutside);
-    ownerDocument.removeEventListener('keydown', onEscape);
-  });
-}
-
-function tooltipSlots<K extends 'measures' | 'targets' | 'ranges'>(
-  rows: PreparedRow[],
-  key: K,
-  itemOf: (item: PreparedRow[K][number]) => { name: string; value: string; color: string },
-) {
-  const count = rows.reduce((max, row) => Math.max(max, row[key].length), 0);
-  return Array.from({ length: count }, (_, i) => (row: PreparedRow) => {
-    const item = row[key][i];
-    return item ? itemOf(item) : { name: '', value: '' };
-  });
 }

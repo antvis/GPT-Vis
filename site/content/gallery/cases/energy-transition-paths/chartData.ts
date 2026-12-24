@@ -37,9 +37,7 @@ export function buildGenerationTrend(
       .map((row) => ({
         time: String(row.year),
         group: name,
-        value: Number(
-          (scale === 'absolute' ? row.total : (row.total / base) * 100).toFixed(2),
-        ),
+        value: Number((scale === 'absolute' ? row.total : (row.total / base) * 100).toFixed(2)),
       }));
   });
 }

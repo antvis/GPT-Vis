@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -8,10 +8,12 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
-  getColorLegend,
-  getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -143,15 +145,9 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     // Transform data to parallel format
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
-    const legend = getColorLegend(parallelData.length > 1);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -160,7 +156,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       animate: false,
       type: 'line',
       data: parallelData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       coordinate: { type: 'radar' },
       inset: 24,
       encode: {
@@ -193,18 +189,14 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       ).axis,
       style: lineMark,
       tooltip: getTooltip({
+        type: 'radar',
         tooltip: config.tooltip,
         locale: options.locale,
-        title: 'group',
-        items: position.map((field) => ({ field })),
+        fields: position,
       }),
-      state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
-      legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
-      interaction: {
-        // Each polygon is one datum with position channels, not a series of x/y samples.
-        tooltip: { series: false },
-        ...(hasMultipleSeries ? getSeriesHighlightByColorInteraction() : {}),
-      },
+      state: hasMultipleSeries ? getState({ type: 'line', lineWidth }) : undefined,
+      legend: getLegend({ visible: hasMultipleSeries, type: 'radar' }),
+      interaction: getInteraction({ type: 'radar', grouped: hasMultipleSeries }),
 
       theme: rendererTheme,
     };

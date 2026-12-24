@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   DataLabelConfig,
@@ -7,7 +7,16 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { addSafe, getAxis, getLabels, getTooltip, subtractSafe } from '../../util';
+import {
+  addSafe,
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getTooltip,
+  subtractSafe,
+} from '../../util';
 
 /**
  * WaterfallDataItem is the type for each data item in the waterfall chart.
@@ -197,12 +206,7 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
     );
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -211,7 +215,8 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
       animate: false,
       type: 'view',
       data: transformedData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
+      interaction: getInteraction({ type: 'waterfall' }),
       axis: cartesianAxis.axis,
       scale: { y: cartesianAxis.valueScale },
       children: [
@@ -239,22 +244,9 @@ export const Waterfall = (options: VisualizationOptions): WaterfallInstance => {
             locale,
             label,
             hasExplicitLabelFill: appearance.hasExplicitLabelFill,
-            style: {
-              fontSize: 10,
-              fontWeight: 600,
-            },
             text: '__value__',
           }),
-          tooltip: getTooltip({
-            tooltip: config.tooltip,
-            locale,
-            title: (d: WaterfallDataItem) => d.category,
-            items: [
-              { field: '__value__', name: '数值' },
-              { field: '__start__', name: '起始' },
-              { field: '__end__', name: '结束' },
-            ],
-          }),
+          tooltip: getTooltip({ type: 'waterfall', tooltip: config.tooltip, locale }),
         },
         {
           type: 'link',

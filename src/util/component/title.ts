@@ -1,5 +1,9 @@
 import type { PluginOptions } from '@antv/g6';
 
+export function getChartTitle(title?: string, subtitle?: string) {
+  return title ? { title, subtitle } : '';
+}
+
 /** Keep the title plugin's canvas and graph padding in step with its typography. */
 export function getGraphTitle(title?: string, subtitle?: string, style: Record<string, any> = {}) {
   if (!title)

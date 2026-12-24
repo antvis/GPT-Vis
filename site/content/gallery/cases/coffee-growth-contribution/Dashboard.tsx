@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { LiveChart } from '../../../../app/components/LiveChart';
 import styles from '../../../../app/gallery/official-example.module.css';
 import { cn } from '../../../../app/lib/cn';
+import type { CategoryGrowthRow, MonthPoint, StoreName } from './data';
 import {
   categoryGrowth,
   monthlyTotals,
@@ -12,7 +13,6 @@ import {
   storeMonthly,
   stores,
 } from './data';
-import type { CategoryGrowthRow, MonthPoint, StoreName } from './data';
 import { coffeeChartTheme, coffeeColors } from './theme';
 
 type Scope = 'all' | StoreName;

@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
   ThemeStyle,
@@ -9,12 +9,13 @@ import type {
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
-  getColorLegend,
-  getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -164,12 +165,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const data = transformData(series, categories);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Sort series: column first, then line (line rendered last appears on top)
     const sortedSeries = series
@@ -196,9 +192,11 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     // Create children configurations for each series
     const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
       const tooltip = getTooltip({
+        type: 'dual-axes',
         tooltip: config.tooltip,
         locale,
-        items: [(row: Record<string, unknown>) => ({ name: displayName, value: row[yField] })],
+        displayName,
+        yField,
       });
 
       if (item.type === 'column') {
@@ -233,14 +231,13 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           tooltip,
           axis,
           style: { stroke: color, ...lineMark },
-          state: getLineHighlightState(lineWidth),
+          state: getState({ type: 'line', lineWidth }),
           animate: getChartAnimation(hasRendered, 'pathIn'),
         };
       }
     });
 
     const xAxis = cartesianAxis.x;
-    const legend = getColorLegend(series.length > 0);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -248,7 +245,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       children,
       axis: { x: xAxis },
       scale: {
@@ -258,21 +255,8 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           range: seriesMeta.map(({ color }) => color),
         },
       },
-      legend:
-        legend === false
-          ? false
-          : {
-              color: {
-                ...legend.color,
-                labelFormatter: (value: string) => seriesByField.get(value)?.displayName || value,
-                itemMarker: (value: string) =>
-                  seriesByField.get(value)?.type === 'line' ? 'smooth' : 'rect',
-              },
-            },
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-        ...getSeriesHighlightByColorInteraction(),
-      },
+      legend: getLegend({ visible: series.length > 0, type: 'dual-axes', series: seriesByField }),
+      interaction: getInteraction({ type: 'dual-axes' }),
 
       theme: rendererTheme,
     };

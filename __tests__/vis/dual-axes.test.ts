@@ -116,6 +116,26 @@ describe('render - dual-axes theme', () => {
     expect(line.tooltip.items[0](data[0]).value).toBe('0.125');
   });
 
+  it('matches legend names and markers by field after sorting the marks', () => {
+    DualAxes(options).render({
+      categories: ['Jan'],
+      series: [
+        { type: 'line', data: [0.2], axisYTitle: 'Rate' },
+        { type: 'column', data: [10], axisYTitle: 'Revenue' },
+      ],
+    });
+    const {
+      legend,
+      children: [column, line],
+    } = chartOptions.at(-1);
+    const { labelFormatter, itemMarker } = legend.color;
+    expect(labelFormatter(line.encode.y)).toBe('Rate');
+    expect(itemMarker(line.encode.y)).toBe('smooth');
+    expect(labelFormatter(column.encode.y)).toBe('Revenue');
+    expect(itemMarker(column.encode.y)).toBe('rect');
+    expect(labelFormatter('unknown')).toBe('unknown');
+  });
+
   it('maps dual-axis component styles and both mark families', () => {
     DualAxes(options).render({
       categories: ['Jan', 'Feb'],

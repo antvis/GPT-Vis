@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -12,11 +12,13 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
-  getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
-  getColorLegend,
+  getChartTitle,
+  getInteraction,
   getLabels,
+  getLegend,
+  getState,
   getTooltip,
   panelColor,
   panelPadding,
@@ -133,12 +135,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode and transform based on group/stack
     let encode: any = {};
@@ -203,7 +200,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
         grouped: hasGroupField,
         axisYTitle,
       }),
-      state: getCategoryBackgroundHighlightState(baseTheme),
+      state: getState({ type: 'bar', theme: baseTheme }),
       style: intervalMark,
     };
     const { referenceMarks } = cartesianAxis;
@@ -211,7 +208,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
       ...(referenceMarks.length
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       coordinate: { transform: [{ type: 'transpose' }] },
       ...panelPadding(panel),
       scale: {
@@ -221,11 +218,8 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
         ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       },
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: true,
-        elementHighlight: getCategoryHighlightInteraction(),
-      },
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
+      interaction: getInteraction({ type: 'bar' }),
       theme: rendererTheme,
     };
 
@@ -262,7 +256,7 @@ export function createBar(options: VisualizationOptions, panel?: PanelContext) {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('bar', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

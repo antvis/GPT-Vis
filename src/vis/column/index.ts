@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -12,11 +12,13 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
-  getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
-  getColorLegend,
+  getChartTitle,
+  getInteraction,
   getLabels,
+  getLegend,
+  getState,
   getTooltip,
   panelAxis,
   panelColor,
@@ -106,9 +108,11 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       theme = chartTheme,
       title,
       subtitle,
-      label,
       axisXTitle,
       axisYTitle,
+      axisYFormat,
+      label,
+      tooltip,
       group = false,
       stack = false,
       style: localStyle = {},
@@ -121,12 +125,9 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
     }
 
     const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
-    const share = config.annotations?.some((a) => a.type === 'pareto')
-      ? { format: '.1~%' }
-      : undefined;
     const cartesianAxisOptions = {
       locale,
-      axisYFormat: config.axisYFormat ?? share?.format,
+      axisYFormat,
       ...panelAxis(panel, data, 'category'),
       axisXTitle,
       axisYTitle,
@@ -149,12 +150,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode and transform based on group/stack
     let encode: any = {};
@@ -209,19 +205,19 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       labels: getLabels(rendererTheme, {
         type: 'column',
         locale,
-        label: share && (label === true || label === undefined) ? share : label,
+        label,
         text: 'value',
         grouped: layout.grouped,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       tooltip: getTooltip({
         type: 'column',
-        tooltip: config.tooltip,
+        tooltip,
         locale,
         grouped: hasGroupField,
         axisYTitle,
       }),
-      state: getCategoryBackgroundHighlightState(baseTheme),
+      state: getState({ type: 'column', theme: baseTheme }),
       style: intervalMark,
     };
     const { referenceMarks } = cartesianAxis;
@@ -229,15 +225,12 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       ...(referenceMarks.length
         ? { type: 'view', children: [interval, ...referenceMarks] }
         : interval),
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       ...panelPadding(panel, cartesianAxis.measureBottom),
       scale: scaleConfig,
       axis: cartesianAxis.axis,
-      legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: true,
-        elementHighlight: getCategoryHighlightInteraction(),
-      },
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
+      interaction: getInteraction({ type: 'column' }),
       theme: rendererTheme,
     };
 
@@ -248,7 +241,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
       layout: panel?.layout,
       chart,
       locale,
-      tooltip: config.tooltip ?? share,
+      tooltip,
       annotations: config.annotations,
       mapping: {
         x: 'category',
@@ -275,7 +268,7 @@ export function createColumn(options: VisualizationOptions, panel?: PanelContext
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('column', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

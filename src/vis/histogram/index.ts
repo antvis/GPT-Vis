@@ -1,6 +1,6 @@
-import { Chart, type BinX, type G2Context } from '@antv/g2';
+import type { BinX, Chart } from '@antv/g2';
 import { bisector } from '@antv/vendor/d3-array';
-import { bindAnnotations } from '../../annotation';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import { validateAnnotationTypes, type RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -10,11 +10,14 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
+  createChart,
   getAxis,
+  getChartTitle,
   getChartVisualTokens,
+  getInteraction,
   getLabels,
+  getLegend,
   getTooltip,
-  resolveChartLocale,
 } from '../../util';
 
 type HistogramPosition = { value: number; count: number };
@@ -82,8 +85,6 @@ export interface HistogramInstance {
  */
 export const Histogram = (options: VisualizationOptions): HistogramInstance => {
   const { container, width, height, locale, theme: chartTheme = 'default' } = options;
-  const chartLocale = resolveChartLocale(locale);
-  const isChinese = chartLocale === 'zh-CN';
   let chart: Chart | null = null;
 
   /**
@@ -136,25 +137,17 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     if (activeAnnotations) validateAnnotationTypes('g2', 'histogram', activeAnnotations);
 
     chart?.destroy();
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
-    const tooltip = getTooltip({
-      tooltip: config.tooltip,
-      locale,
-      items: [{ channel: 'y', name: '频数' }],
-    });
+    const tooltip = getTooltip({ type: 'histogram', tooltip: config.tooltip, locale });
     const bins = {
       animate: false,
       // Unlike interval, rect places both bin edges on a quantitative scale.
       type: continuous ? 'rect' : 'interval',
-      data: intervals ?? binSamples,
+      // G2 matches a tooltip replay by datum fields. Bare numbers all match the first bin.
+      data: intervals ?? binSamples.map((value) => ({ value })),
       encode: {
-        ...(intervals ? { x: 'x', x1: 'x1' } : { x: (d: number) => d }),
+        ...(intervals ? { x: 'x', x1: 'x1' } : { x: (d: { value: number }) => d.value }),
         y: 'count',
         color: () => 'all',
       },
@@ -176,7 +169,10 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
     };
 
     const children: object[] = binSamples.length ? [bins] : [];
-    if (zeroCount) {
+    const zeroLabels = zeroCount
+      ? getLabels(rendererTheme, { type: 'histogram', zeroCount, locale })
+      : undefined;
+    if (zeroLabels) {
       const zeroColor =
         tokens.colorNeutral ??
         tokens.colorTextSecondary ??
@@ -196,7 +192,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
           encode: { x: 'value', y: 'count', y1: () => 0 },
           zIndex: 1,
           style: { stroke: zeroColor, lineWidth: 5 },
-          tooltip: { ...tooltip, title: () => 'x = 0' },
+          tooltip: getTooltip({ type: 'histogram', tooltip: config.tooltip, locale, zero: true }),
         },
         {
           ...zero,
@@ -210,20 +206,15 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
             lineWidth: 1.5,
             pointerEvents: 'none',
           },
-          labels: getLabels(rendererTheme, {
-            type: 'histogram',
-            zeroCount,
-            locale,
-            style: { transform: [{ type: layoutZeroLabel }] },
-          }),
+          labels: zeroLabels.labels,
           tooltip: false,
         },
       );
     }
 
     const chartOptions: any = {
-      ...(zeroCount ? { type: 'view', children, insetTop: ZERO_LABEL_INSET } : bins),
-      title: title ? { title, subtitle } : '',
+      ...(zeroLabels ? { type: 'view', children, insetTop: zeroLabels.insetTop } : bins),
+      title: getChartTitle(title, subtitle),
       axis: getAxis(
         {
           axisXTitle,
@@ -235,11 +226,12 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
         },
         rendererTheme,
       ).axis,
-      legend:
-        coloring && binSamples.length
-          ? { color: { title: isChinese ? '箱中心' : 'Bin center', showTitle: true } }
-          : false,
-      ...(coloring ? { interaction: { legendFilter: false } } : {}),
+      legend: getLegend({
+        visible: !!coloring && binSamples.length > 0,
+        type: 'histogram',
+        locale,
+      }),
+      interaction: getInteraction({ type: 'histogram' }),
 
       theme: rendererTheme,
     };
@@ -268,7 +260,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('histogram', render),
     destroy,
   };
 };
@@ -456,95 +448,4 @@ function binColors(thresholds: number[], palette: string[]) {
     return [index, { ...mark, encode: { ...mark.encode, color: { type: 'column', value } } }];
   };
   return { domain, range: palette.slice(0, domain.length), transform };
-}
-
-type LabelTransform = NonNullable<G2Context['views']>[number]['labelTransform'];
-type Shape = Parameters<LabelTransform>[0][number];
-type Box = { left: number; top: number; right: number; bottom: number };
-
-const ZERO_LABEL_INSET = 24;
-const clearance = 3;
-
-function bounds(shape: Shape): Box {
-  const { min, max } = shape.getBounds();
-  return { left: min[0], top: min[1], right: max[0], bottom: max[1] };
-}
-
-function zeroLabelPosition(cap: Box, width: number, height: number, plot: Box, bins: Box[]) {
-  const x = (cap.left + cap.right) / 2;
-  const y = (cap.top + cap.bottom) / 2;
-  const right = { left: cap.right + clearance, top: y - height / 2 };
-  const left = { left: cap.left - clearance - width, top: right.top };
-  const [first, second] = plot.right - x >= x - plot.left ? [right, left] : [left, right];
-  const clampedX = Math.max(
-    plot.left + clearance,
-    Math.min(x - width / 2, plot.right - clearance - width),
-  );
-  const above = { left: clampedX, top: cap.top - clearance - height };
-  const fits = ({ left, top }: { left: number; top: number }) =>
-    left >= plot.left + clearance &&
-    top >= plot.top &&
-    left + width <= plot.right - clearance &&
-    top + height <= plot.bottom - clearance &&
-    bins.every(
-      (bin) =>
-        left + width + clearance <= bin.left ||
-        left >= bin.right + clearance ||
-        top + height + clearance <= bin.top ||
-        top >= bin.bottom + clearance,
-    );
-
-  return (
-    [first, second, above].find(fits) ?? {
-      left: clampedX,
-      top: plot.top - (ZERO_LABEL_INSET + height) / 2,
-    }
-  );
-}
-
-function layoutZeroLabel(): LabelTransform {
-  return (labels, { layout }) => {
-    const {
-      x = 0,
-      y = 0,
-      marginLeft = 0,
-      marginTop = 0,
-      paddingLeft = 0,
-      paddingTop = 0,
-      innerWidth = 0,
-      innerHeight = 0,
-      insetTop = 0,
-    } = layout;
-    const plotLeft = x + marginLeft + paddingLeft;
-    const plotTop = y + marginTop + paddingTop;
-    const plot = {
-      left: plotLeft,
-      top: plotTop + insetTop,
-      right: plotLeft + innerWidth,
-      bottom: plotTop + innerHeight,
-    };
-    for (const label of labels) {
-      const cap = label.attr('dependentElement') as Shape | undefined;
-      const view = cap?.parentNode?.parentNode;
-      const text = label.getElementById('text') as Shape | null;
-      if (!cap || !view || !text) continue;
-      // Use painted rects so auto bins, explicit edges, and resize share the same layout.
-      const bins = (view.querySelectorAll('.element') as (Shape & { markType?: string })[])
-        .filter((element) => element.markType === 'rect')
-        .map(bounds);
-      const ink = bounds(text);
-      const { left, top } = zeroLabelPosition(
-        bounds(cap),
-        ink.right - ink.left,
-        ink.bottom - ink.top,
-        plot,
-        bins,
-      );
-      label.attr({
-        x: Number(label.style.x) + (left - ink.left),
-        y: Number(label.style.y) + (top - ink.top),
-      });
-    }
-    return labels;
-  };
 }

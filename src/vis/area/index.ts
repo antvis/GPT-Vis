@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -11,12 +11,13 @@ import type {
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
-  getColorLegend,
-  getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getState,
   getTooltip,
   panelAxis,
   panelColor,
@@ -174,12 +175,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     });
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode and transform based on stack and group
     let encode: any = {};
@@ -239,11 +235,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       tooltip: child.type === 'line' ? tooltip : false,
       state: hasGroupField
         ? child.type === 'area'
-          ? {
-              active: { fillOpacity: Math.min(areaOpacity + 0.1, 1) },
-              inactive: { fillOpacity: 0.07 },
-            }
-          : getLineHighlightState(lineWidth)
+          ? getState({ type: 'area', opacity: areaOpacity })
+          : getState({ type: 'line', lineWidth })
         : undefined,
     }));
 
@@ -271,7 +264,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode,
       transform,
       children,
@@ -279,11 +272,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
       ...panelPadding(panel, cartesianAxis.measureBottom),
-      legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-        ...(hasGroupField ? getSeriesHighlightByColorInteraction() : {}),
-      },
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
+      interaction: getInteraction({ type: 'area', grouped: hasGroupField }),
 
       theme: rendererTheme,
     };
@@ -321,7 +311,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('area', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

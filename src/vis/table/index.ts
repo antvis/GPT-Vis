@@ -4,7 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getAnnotationDefaults } from '../../theme/annotation';
 import { getThemeObject } from '../../theme/table';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { escapeHtml } from '../../util';
+import { escapeHtml, resolveContainer } from '../../util';
 
 /**
  * TableConfig defines the configuration for rendering the table.
@@ -244,14 +244,7 @@ const applyResolvedTableStyle = (
  */
 export const Table = (options: VisualizationOptions): TableInstance => {
   const { theme: chartTheme = 'default' } = options;
-  const container =
-    typeof options.container === 'string'
-      ? document.querySelector(options.container)
-      : options.container;
-
-  if (!container) {
-    throw new Error('Container not found');
-  }
+  const container = resolveContainer(options.container);
 
   let tableWrapper: HTMLDivElement | null = null;
   let cleanupAnnotations: (() => void) | undefined;

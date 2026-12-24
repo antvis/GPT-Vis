@@ -94,6 +94,26 @@ describe('render - area theme', () => {
     chartOptions.length = 0;
   });
 
+  it('keeps shared crosshairs but removes series highlighting when groups disappear', () => {
+    const chart = Area(options);
+    const data = [{ time: 'Jan', value: 10 }];
+    chart.render({ data: [{ ...data[0], group: 'North' }] });
+    const grouped = chartOptions.at(-1).interaction;
+    expect(grouped.elementHighlightByColor).toBeDefined();
+    const area = chartOptions
+      .at(-1)
+      .children.find((child: { type: string }) => child.type === 'area');
+    expect(area.state.inactive.fillOpacity).toBe(0.07);
+    expect(area.state.active.fillOpacity).toBe(Math.min(area.style.fillOpacity + 0.1, 1));
+
+    chart.render({ data });
+    const plain = chartOptions.at(-1).interaction;
+    for (const child of chartOptions.at(-1).children) expect(child.state).toBeUndefined();
+    expect(plain.elementHighlightByColor).toBeUndefined();
+    expect(plain.tooltip).toMatchObject({ shared: true, series: true, crosshairs: true });
+    expect(grouped.tooltip).toEqual(plain.tooltip);
+  });
+
   it('formats numeric times but leaves category axes alone', () => {
     const value = 71_154_055_238;
     const chart = Area({ ...options, locale: 'zh-CN' });

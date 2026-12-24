@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -11,10 +11,12 @@ import type {
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
-  getColorLegend,
-  getSharedTooltipInteraction,
+  getChartTitle,
+  getInteraction,
+  getLegend,
   getTooltip,
   panelAxis,
   panelColor,
@@ -154,12 +156,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const pointAnimation = getChartAnimation(hasRendered, 'fadeIn');
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode based on whether there's a group field
     let encode: any = {};
@@ -207,17 +204,15 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode,
       children,
       scale: scaleConfig,
       axis: cartesianAxis.axis,
       ...cartesianAxis.layout(),
       ...panelPadding(panel, cartesianAxis.measureBottom),
-      legend: getColorLegend(hasGroupField && !panel?.groups),
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-      },
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
+      interaction: getInteraction({ type: 'line' }),
 
       theme: rendererTheme,
     };
@@ -255,7 +250,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('line', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

@@ -17,44 +17,166 @@
   color: #fffdf8;
 }
 
-.kicker { margin: 0 0 10px; color: #eab268; font-size: 13px; letter-spacing: 0.08em; }
-.hero h2 { margin: 0; font-size: clamp(26px, 4.8vw, 47px); line-height: 1.14; }
-.hero p:last-child { margin: 12px 0 0; color: #e1eae1; }
-.heroMetric { display: grid; gap: 3px; min-width: 170px; padding-left: 18px; border-left: 2px solid #eab268; }
-.heroMetric span { color: #e1eae1; font-size: 13px; }
-.heroMetric strong { font-size: clamp(22px, 3.5vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
-.heroMetric small { font-size: 13px; font-weight: 500; }
-.heroMetric strong, .rounds strong, .controls strong, .readout strong { font-variant-numeric: tabular-nums; }
+.kicker {
+  margin: 0 0 10px;
+  color: #eab268;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.hero h2 {
+  margin: 0;
+  font-size: clamp(26px, 4.8vw, 47px);
+  line-height: 1.14;
+}
+.hero p:last-child {
+  margin: 12px 0 0;
+  color: #e1eae1;
+}
+.heroMetric {
+  display: grid;
+  gap: 3px;
+  min-width: 170px;
+  padding-left: 18px;
+  border-left: 2px solid #eab268;
+}
+.heroMetric span {
+  color: #e1eae1;
+  font-size: 13px;
+}
+.heroMetric strong {
+  font-size: clamp(22px, 3.5vw, 36px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.heroMetric small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.heroMetric strong,
+.rounds strong,
+.controls strong,
+.readout strong {
+  font-variant-numeric: tabular-nums;
+}
 
-.body { display: grid; gap: 14px; padding: clamp(15px, 3.3vw, 30px); }
+.body {
+  display: grid;
+  gap: 14px;
+  padding: clamp(15px, 3.3vw, 30px);
+}
 .controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   align-items: center;
   gap: 18px;
 }
-.controls label { min-width: 0; font-size: 14px; }
-.controls label span { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.controls input { display: block; width: 100%; margin: 8px 0 0; accent-color: #1b684f; }
-.controls strong { color: #1b684f; white-space: nowrap; }
+.controls label {
+  min-width: 0;
+  font-size: 14px;
+}
+.controls label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.controls input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: #1b684f;
+}
+.controls strong {
+  color: #1b684f;
+  white-space: nowrap;
+}
 
-.panel { min-width: 0; padding: clamp(13px, 2.8vw, 24px); border: 1px solid #d7ded3; border-radius: 15px; background: #fffdf8; }
-.chartHeading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
-.chartHeading h3 { margin: 0; font-size: 18px; }
-.chartHeading span { color: #51665d; font-size: 13px; }
-.empty { display: grid; place-items: center; min-height: 140px; text-align: center; }
-.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.rounds button, .reset { color: inherit; border: 1px solid #879f8e; border-radius: 8px; background: transparent; padding: 7px 10px; cursor: pointer; }
-.rounds button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 8px; text-align: left; }
-.rounds button[aria-pressed='true'] { border-color: #1b684f; background: #1b684f; color: white; }
-.experiment :is(button, input, summary):focus-visible { outline: 2px solid #94611d; outline-offset: 3px; }
-.readout { margin: 13px 0 0; padding: 10px 13px; border-radius: 8px; background: #e8efe5; }
-.method { padding: 0 4px; color: #3d574d; font-size: 14px; }
-.method summary { cursor: pointer; }
-.method p:last-child { margin-bottom: 0; }
+.panel {
+  min-width: 0;
+  padding: clamp(13px, 2.8vw, 24px);
+  border: 1px solid #d7ded3;
+  border-radius: 15px;
+  background: #fffdf8;
+}
+.chartHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.chartHeading h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.chartHeading span {
+  color: #51665d;
+  font-size: 13px;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  text-align: center;
+}
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.rounds button,
+.reset {
+  color: inherit;
+  border: 1px solid #879f8e;
+  border-radius: 8px;
+  background: transparent;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.rounds button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  text-align: left;
+}
+.rounds button[aria-pressed='true'] {
+  border-color: #1b684f;
+  background: #1b684f;
+  color: white;
+}
+.experiment :is(button, input, summary):focus-visible {
+  outline: 2px solid #94611d;
+  outline-offset: 3px;
+}
+.readout {
+  margin: 13px 0 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #e8efe5;
+}
+.method {
+  padding: 0 4px;
+  color: #3d574d;
+  font-size: 14px;
+}
+.method summary {
+  cursor: pointer;
+}
+.method p:last-child {
+  margin-bottom: 0;
+}
 
 @media (max-width: 680px) {
-  .hero, .controls { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 18px; }
-  .reset { justify-self: start; }
+  .hero,
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    gap: 18px;
+  }
+  .reset {
+    justify-self: start;
+  }
 }

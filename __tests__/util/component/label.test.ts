@@ -4,17 +4,30 @@ import { getThemeObject } from '../../../src/theme/g2';
 import { getLabels } from '../../../src/util/component/label';
 
 describe('getLabels', () => {
+  it('preserves explicit labels and formats only the fallback measure', () => {
+    const label = { format: '.2f' };
+    const text = (type: 'heatmap' | 'scatter') => {
+      const [spec] = getLabels({}, { type, label })!;
+      return spec.text as (row: Record<string, unknown>) => string;
+    };
+    const row = { x: 2, y: 'A', value: 3 };
+    expect(text('scatter')(row)).toBe('2.00');
+    expect(text('heatmap')(row)).toBe('3.00');
+    expect(text('scatter')({ ...row, label: '001' })).toBe('001');
+    expect(text('heatmap')({ ...row, label: '' })).toBe('');
+  });
+
   it('opts scatter into outside labels with boundary and overlap handling', () => {
-    const scatter = { type: 'scatter', text: 'x' } as const;
+    const scatter = { type: 'scatter' } as const;
     expect(getLabels({}, scatter)).toBeUndefined();
     const [label] = getLabels({}, { ...scatter, label: true })!;
-    expect(label.position).toBe('outside');
+    expect(label).toMatchObject({ position: 'top', textAlign: 'center', textBaseline: 'bottom' });
     expect(label.transform).toEqual(
       expect.arrayContaining([{ type: 'exceedAdjust' }, { type: 'overlapHide' }]),
     );
   });
   const base = { id: 'test', label: 'Test' } as const;
-  const pie = { type: 'pie', count: 2, text: 'value' } as const;
+  const pie = { type: 'pie', count: 2, total: 100 } as const;
   const column = { type: 'column', text: 'value' } as const;
 
   it('formats finite numbers without changing text labels', () => {
@@ -177,7 +190,7 @@ describe('getLabels', () => {
   it('uses only the native overflow transform for heatmap label layout', () => {
     const [spec] = getLabels(
       { innerLabel: { lineWidth: 0 } },
-      { type: 'heatmap', text: 'label', hasExplicitLabelFill: true },
+      { type: 'heatmap', hasExplicitLabelFill: true },
     )!;
     expect(spec.transform).toEqual([{ type: 'overflowHide' }]);
   });

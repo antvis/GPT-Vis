@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { parseKeyValue } from '../../syntax/parser';
 import { getThemeObject } from '../../theme/g2';
@@ -13,11 +13,14 @@ import type {
 } from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
+  createChart,
   getAxis,
   getChartAnimation,
-  getColorLegend,
+  getChartTitle,
+  getInteraction,
   getLabels,
-  getPointHighlightState,
+  getLegend,
+  getState,
   getTooltip,
   panelColor,
   renderChart,
@@ -193,12 +196,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     const hidePoints = pointSize === 0;
     const size = hidePoints
@@ -216,16 +214,19 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
       ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
-    const legend = getColorLegend(hasGroupField && !panel?.groups);
 
     const chartOptions: any = {
       animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
       type: 'point',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
-      legend: legend && scale.size ? { ...legend, size: false } : legend,
+      legend: getLegend({
+        visible: hasGroupField && !panel?.groups,
+        type: 'scatter',
+        sized: !!scale.size,
+      }),
       scale,
       axis: getAxis(
         {
@@ -248,17 +249,6 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         type: 'scatter',
         locale,
         label,
-        buildText: (format) => (row: ScatterDatum) => {
-          if (typeof row.label === 'string') return row.label;
-          if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
-          return format(typeof row.y === 'string' ? row.x : row.y);
-        },
-        style: {
-          position: 'top',
-          textAlign: 'center',
-          textBaseline: 'bottom',
-          style: { transform: 'translate(0px, -3px)' },
-        },
       }),
       style: {
         ...pointMark,
@@ -266,29 +256,16 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
         // G2 falls back to its default radius when the encoded radius is zero.
         ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
-      // A same-color stroke enlarges the rendered path without changing its transform or
-      // hit area, so repeated pointer events cannot accumulate scale.
-      state: getPointHighlightState(),
-      tooltip: getTooltip<ScatterDatum>({
+      state: getState({ type: 'scatter' }),
+      tooltip: getTooltip({
+        type: 'scatter',
         tooltip: config.tooltip,
         locale,
-        title: category ? (d) => d.y : (d) => d?.group || false,
-        items: category
-          ? [
-              (d) => ({
-                name: d.group ?? axisXTitle ?? 'x',
-                value: d.x,
-              }),
-            ]
-          : [
-              { channel: 'x', name: axisXTitle ?? 'x' },
-              { channel: 'y', name: axisYTitle ?? 'y' },
-            ],
+        category,
+        axisXTitle,
+        axisYTitle,
       }),
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-      },
+      interaction: getInteraction({ type: 'scatter' }),
 
       theme: rendererTheme,
     };
@@ -322,7 +299,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('scatter', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

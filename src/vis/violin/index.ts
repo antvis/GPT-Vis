@@ -1,4 +1,4 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { group, max, min, quantile } from '@antv/vendor/d3-array';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -7,7 +7,14 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getAxis, getColorLegend, getTooltip } from '../../util';
+import {
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getTooltip,
+} from '../../util';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -110,15 +117,8 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     const startAtZero = localStyle.startAtZero || false;
     const densityStyle = appearance.mark.density;
 
-    const legend = getColorLegend(hasGroupField);
-
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // KDE concatenates grouping fields with '-', so pass a single unambiguous key.
     const samples = data.map((datum) => ({
@@ -148,11 +148,11 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     );
     // Keep the boxplot's min/max whiskers and quartiles as the source for both marks.
     const tooltip = getTooltip({
+      type: 'violin',
       tooltip: config.tooltip,
       locale: options.locale,
-      title: ({ category, group }: Pick<ViolinDataItem, 'category' | 'group'>) =>
-        hasGroupField && group ? `${category} / ${group}` : category,
-      items: Object.values(boxChannels).map((field) => ({ field })),
+      fields: Object.values(boxChannels),
+      grouped: hasGroupField,
     });
     const encode = {
       x: 'category',
@@ -202,7 +202,7 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
       animate: false,
       type: 'view',
       data: samples,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       axis: getAxis(
         {
           chart: { type: 'violin' },
@@ -221,9 +221,8 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
         y: { nice: true, zero: startAtZero },
       },
       children,
-      legend: legend === false ? { color: false } : { color: { position: 'top', ...legend.color } },
-      // Do not drop the move that leaves a mark and lands in empty plot space.
-      interaction: { tooltip: { wait: 0 } },
+      legend: getLegend({ visible: hasGroupField, type: 'distribution' }),
+      interaction: getInteraction({ type: 'violin' }),
 
       theme: rendererTheme,
     };

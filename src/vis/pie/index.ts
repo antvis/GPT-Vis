@@ -1,5 +1,5 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
@@ -10,12 +10,14 @@ import type {
   VisualizationTheme,
 } from '../../types';
 import {
-  CHART_STYLE_DEFAULTS,
+  createChart,
   getChartAnimation,
+  getChartTitle,
   getChartVisualTokens,
-  getColorLegend,
-  getElementHoverScaleInteraction,
+  getInteraction,
   getLabels,
+  getLegend,
+  getState,
   getTooltip,
 } from '../../util';
 
@@ -115,12 +117,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -129,7 +126,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
       animate: getChartAnimation(hasRendered, 'waveIn'),
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: {
         y: 'value',
         color: 'category',
@@ -142,41 +139,17 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
       scale: {
         color: { range: colors },
       },
-      legend: getColorLegend(true),
+      legend: getLegend({ visible: true }),
       labels: getLabels(rendererTheme, {
         type: 'pie',
         label,
         count: data.length,
-        buildText:
-          (formatShare) =>
-          ({ category, value }: PieDataItem) => {
-            const share = formatShare(sumValue ? value / sumValue : 0);
-            // On narrow panels the legend already identifies each slice.
-            return inPanel && typeof container !== 'string' && container.clientWidth < 380
-              ? share
-              : `${category}: ${share}`;
-          },
-        style: { annotationNativePercentage: true },
+        total: sumValue,
+        panel: inPanel && typeof container !== 'string' ? container : undefined,
       }),
-      tooltip: getTooltip({
-        tooltip: config.tooltip,
-        locale: options.locale,
-        items: [(d: PieDataItem) => ({ name: d.category, value: d.value })],
-      }),
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-        elementHoverScale: {
-          ...getElementHoverScaleInteraction(rendererTheme.type),
-          shadow: false,
-        },
-        elementSelect: { single: true },
-      },
-      state: {
-        active: { fillOpacity: 1 },
-        inactive: { fillOpacity: 0.3 },
-        selected: { fillOpacity: 1 },
-      },
+      tooltip: getTooltip({ type: 'pie', tooltip: config.tooltip, locale: options.locale }),
+      interaction: getInteraction({ type: 'pie', theme: rendererTheme.type }),
+      state: getState({ type: 'pie' }),
       style: intervalMark,
 
       theme: rendererTheme,
@@ -210,7 +183,7 @@ export function createPie(options: VisualizationOptions, inPanel = false) {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('pie', render),
     destroy,
     fit: () => chart?.forceFit(),
   };

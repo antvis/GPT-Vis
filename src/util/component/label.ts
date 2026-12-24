@@ -2,7 +2,8 @@ import type { G2Context, Theme } from '@antv/g2';
 import { rgb } from '@antv/vendor/d3-color';
 import type { DataLabelConfig } from '../../types';
 import { resolveChartLocale } from '../locale';
-import { formatCompactNumber, resolveNumberFormatter } from '../number-format';
+import { formatCompactNumber, getPercentFormatter, resolveNumberFormatter } from '../number-format';
+import { CHART_FONT_FAMILY, getChartVisualTokens } from '../tokens';
 
 const LIGHT_LABEL = '#FFFFFF';
 const DARK_LABEL = '#333333';
@@ -21,28 +22,46 @@ type IntervalLayout = {
   type: 'bar' | 'column' | 'waterfall';
   grouped?: boolean;
 };
-type LabelLayout =
-  | IntervalLayout
-  | { type: 'pie'; count: number }
-  | { type: 'funnel' | 'heatmap' | 'venn' | 'scatter' };
+type BasicLayout = IntervalLayout | { type: 'heatmap' | 'venn' | 'scatter' };
+type LabelLayout = BasicLayout | { type: 'pie'; count: number } | { type: 'funnel' };
 type LabelRules = {
   defaultVisible: boolean;
   position: 'inside' | 'outside';
   inkBounds?: InkBounds;
   transforms?: Record<string, unknown>[];
   formatter?: (value: unknown, datum: Record<string, unknown>, index: number) => string;
+  style?: LabelStyle;
   formatTextValue?: (value: number) => string;
 };
-type MarkLabelOptions = LabelLayout & {
+type LabelOptions = {
   label?: DataLabelConfig;
   locale?: string;
   hasExplicitLabelFill?: boolean;
-  style?: LabelStyle;
-} & ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
+};
+type MarkLabelOptions = LabelLayout &
+  LabelOptions &
+  ({ text: unknown } | { buildText: (formatValue: (value: number) => string) => unknown });
 type LiquidLabelOptions = {
   type: 'liquid';
   label?: DataLabelConfig;
   percent: number;
+};
+type PieLabelOptions = {
+  type: 'pie';
+  count: number;
+  total: number;
+  panel?: HTMLElement;
+  label?: DataLabelConfig;
+};
+type CategoryValue = { category: string; value: number };
+type FunnelLabelOptions = {
+  type: 'funnel';
+  data: readonly CategoryValue[];
+  inverted: boolean;
+  conversionRateLabel?: string;
+  label?: DataLabelConfig;
+  hasExplicitLabelFill: boolean;
+  locale?: string;
 };
 type MarkLabels = Record<string, unknown>[] | undefined;
 type LiquidLabel = { contentText: string };
@@ -50,35 +69,88 @@ type HistogramLabelOptions = {
   type: 'histogram';
   zeroCount: number;
   locale?: string;
-  style: LabelStyle;
 };
 
+type SingleMarkOptions =
+  | PieLabelOptions
+  | (LabelOptions &
+      (
+        | (IntervalLayout & { text: string })
+        | { type: 'heatmap' }
+        | { type: 'venn' }
+        | { type: 'scatter' }
+        | { type: 'bullet'; transposed: boolean }
+      ));
+
+export function getLabels(
+  theme: Theme,
+  options: HistogramLabelOptions,
+): ReturnType<typeof getZeroLabels>;
+export function getLabels(
+  theme: Theme,
+  options: FunnelLabelOptions,
+): ReturnType<typeof getFunnelLabels>;
 export function getLabels(theme: Theme, options: LiquidLabelOptions): LiquidLabel;
+export function getLabels(theme: Theme, options: SingleMarkOptions): MarkLabels;
 export function getLabels(
   theme: Theme,
-  options: MarkLabelOptions | HistogramLabelOptions,
-): MarkLabels;
-export function getLabels(
-  theme: Theme,
-  options: MarkLabelOptions | LiquidLabelOptions | HistogramLabelOptions,
-): MarkLabels | LiquidLabel {
+  options: SingleMarkOptions | LiquidLabelOptions | FunnelLabelOptions | HistogramLabelOptions,
+) {
   if (options.type === 'liquid') return getLiquidLabel(options);
-  if (options.type === 'histogram') {
-    const prefix = resolveChartLocale(options.locale) === 'zh-CN' ? '零值：' : 'Zeros: ';
-    return [
-      {
-        text: () => prefix + formatCompactNumber(options.zeroCount, options.locale),
-        position: 'right',
-        fontWeight: 600,
-        pointerEvents: 'none',
-        ...options.style,
+  if (options.type === 'funnel') return getFunnelLabels(theme, options);
+  if (options.type === 'histogram') return getZeroLabels(options);
+  if (options.type === 'bullet') {
+    return getMarkLabels(theme, {
+      ...options,
+      type: options.transposed ? 'bar' : 'column',
+      buildText: (format) => (row: { order: number; value: number }) =>
+        row.order === 0 ? format(row.value) : '',
+    });
+  }
+  if (options.type === 'heatmap') {
+    return getMarkLabels(theme, {
+      ...options,
+      buildText: (format) => (cell: { label?: string; value: number }) =>
+        cell.label ?? format(cell.value),
+    });
+  }
+  if (options.type === 'scatter') {
+    return getMarkLabels(theme, {
+      ...options,
+      buildText: (format) => (row: { label?: unknown; x: number; y: string | number }) => {
+        if (typeof row.label === 'string') return row.label;
+        if (typeof row.label === 'number' && Number.isFinite(row.label)) return format(row.label);
+        return format(typeof row.y === 'string' ? row.x : row.y);
       },
-    ];
+    });
+  }
+  if (options.type === 'venn') {
+    return getMarkLabels(theme, { ...options, text: (row: { label?: string }) => row.label || '' });
+  }
+  if (options.type === 'pie') {
+    const { count, total, panel, label } = options;
+    return getMarkLabels(theme, {
+      type: 'pie',
+      count,
+      label,
+      buildText:
+        (format) =>
+        ({ category, value }: CategoryValue) => {
+          const share = format(total ? value / total : 0);
+          // On narrow panels the legend already identifies each slice.
+          return panel && panel.clientWidth < 380 ? share : `${category}: ${share}`;
+        },
+    });
   }
 
-  const { label, hasExplicitLabelFill, style } = options;
+  return getMarkLabels(theme, options);
+}
+
+function getMarkLabels(theme: Theme, options: MarkLabelOptions): MarkLabels {
+  const { label, hasExplicitLabelFill } = options;
   if (label === false) return [];
   const rules = getLabelRules(options, options.locale);
+  const { style } = rules;
   if (!label && !rules.defaultVisible) return undefined;
 
   const formatLabel = resolveLabelFormatter(label);
@@ -131,6 +203,7 @@ function getLabelRules(layout: LabelLayout, locale?: string): LabelRules {
     case 'waterfall':
       return {
         ...getIntervalLabelRules(layout),
+        style: { fontSize: 10, fontWeight: 600 },
         formatter: (value, datum, index) => formatWaterfallLabel(value, datum, index, locale),
       };
     case 'pie':
@@ -139,15 +212,31 @@ function getLabelRules(layout: LabelLayout, locale?: string): LabelRules {
       return {
         defaultVisible: true,
         position: 'inside',
+        style: { pointerEvents: 'none' },
         transforms: [{ type: 'overflowHide' }],
       };
     case 'funnel':
+      return {
+        defaultVisible: true,
+        position: 'inside',
+        style: { fontFamily: CHART_FONT_FAMILY, fontSize: 12, fontWeight: 500, lineHeight: 17 },
+      };
     case 'venn':
-      return { defaultVisible: true, position: 'inside' };
+      return {
+        defaultVisible: true,
+        position: 'inside',
+        style: { fillOpacity: 0.85, fontSize: 10 },
+      };
     case 'scatter':
       return {
         defaultVisible: false,
         position: 'outside',
+        style: {
+          position: 'top',
+          textAlign: 'center',
+          textBaseline: 'bottom',
+          style: { transform: 'translate(0px, -3px)' },
+        },
         transforms: [{ type: 'exceedAdjust' }, { type: 'overlapHide' }],
       };
   }
@@ -157,22 +246,179 @@ function getPieLabelRules(count: number): LabelRules {
   return {
     defaultVisible: count <= 8,
     position: 'outside',
-    formatTextValue: formatPieShare,
+    formatTextValue: getPercentFormatter({ type: 'pie' }),
+    style: { annotationNativePercentage: true },
     transforms: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
   };
 }
 
-function formatPieShare(share: number) {
-  const precision = 10_000;
-  const percentage = Math.round(share * 100 * precision) / precision;
-  return `${Number(percentage.toFixed(1))}%`;
+function getFunnelLabels(theme: Theme, options: FunnelLabelOptions) {
+  const { data, inverted, conversionRateLabel, locale, label, hasExplicitLabelFill } = options;
+  const tokens = getChartVisualTokens(typeof theme.type === 'string' ? theme.type : 'default');
+  const chinese = resolveChartLocale(locale) === 'zh-CN';
+  const stageTitle = conversionRateLabel ?? (chinese ? '转化率' : 'Conversion Rate');
+  const overallTitle = conversionRateLabel ?? (chinese ? '整体转化率' : 'Overall conversion');
+  const conversion = getPercentFormatter({ type: 'funnel' });
+  const metric = (name: string, from: CategoryValue, to: CategoryValue) =>
+    `${name}${chinese ? '：' : ': '}${conversion(from.value, to.value)}`;
+  const primary = getMarkLabels(theme, {
+    type: 'funnel',
+    locale,
+    label,
+    hasExplicitLabelFill,
+    buildText:
+      (format) =>
+      ({ category, value }: CategoryValue) =>
+        `${category}\n${Number.isFinite(value) ? format(value) : '\u2014'}`,
+  });
+  const position = inverted ? 'bottom-right' : 'top-right';
+  const rate = {
+    textBaseline: 'middle',
+    fill: tokens.textPrimary,
+    style: { fontFamily: CHART_FONT_FAMILY, fontSize: 11, fontWeight: 500 },
+  };
+  return {
+    stages: [
+      ...(primary ?? []),
+      {
+        text: (_d: CategoryValue, index: number, items: CategoryValue[]) =>
+          (inverted ? index < items.length - 1 : index > 0) ? '\u2014\u2014\u2014' : '',
+        position,
+        fill: tokens.textSecondary,
+        fillOpacity: 0.72,
+        dx: 8,
+        dy: inverted ? 6 : -6,
+        style: { fontFamily: CHART_FONT_FAMILY, fontSize: 8, fontWeight: 400, letterSpacing: -2 },
+      },
+      {
+        ...rate,
+        text: (_d: CategoryValue, index: number, items: CategoryValue[]) => {
+          const start = inverted ? index : index - 1;
+          const from = items[start];
+          const to = items[start + 1];
+          return from && to ? metric(stageTitle, from, to) : '';
+        },
+        position,
+        textAlign: 'left',
+        dx: 26,
+      },
+    ],
+    connector:
+      data.length > 1
+        ? [
+            {
+              ...rate,
+              text: metric(overallTitle, data[0], data[data.length - 1]),
+              position: 'left',
+              textAlign: 'start',
+              dx: 8,
+            },
+          ]
+        : [],
+  };
 }
 
 function getLiquidLabel({ label, percent }: LiquidLabelOptions): LiquidLabel {
   if (label === false) return { contentText: '' };
-  const formatter = resolveLabelFormatter(label);
-  if (formatter) return { contentText: formatter(percent) };
-  return { contentText: `${Number((percent * 100).toFixed(1))}%` };
+  const formatter = resolveLabelFormatter(label) ?? getPercentFormatter({ type: 'liquid' });
+  return { contentText: formatter(percent) };
+}
+
+const ZERO_LABEL_INSET = 24;
+
+function getZeroLabels({ zeroCount, locale }: HistogramLabelOptions) {
+  const prefix = resolveChartLocale(locale) === 'zh-CN' ? '零值：' : 'Zeros: ';
+  return {
+    insetTop: ZERO_LABEL_INSET,
+    labels: [
+      {
+        text: () => prefix + formatCompactNumber(zeroCount, locale),
+        position: 'right',
+        fontWeight: 600,
+        pointerEvents: 'none',
+        transform: [{ type: layoutZeroLabel }],
+      },
+    ],
+  };
+}
+
+function zeroLabelPosition(cap: Box, width: number, height: number, plot: Box, bins: Box[]) {
+  const clearance = 3;
+  const [x, y] = center(cap);
+  const right = { left: cap.right + clearance, top: y - height / 2 };
+  const left = { left: cap.left - clearance - width, top: right.top };
+  const [first, second] = plot.right - x >= x - plot.left ? [right, left] : [left, right];
+  const clampedX = Math.max(
+    plot.left + clearance,
+    Math.min(x - width / 2, plot.right - clearance - width),
+  );
+  const above = { left: clampedX, top: cap.top - clearance - height };
+  const fits = ({ left, top }: { left: number; top: number }) =>
+    left >= plot.left + clearance &&
+    top >= plot.top &&
+    left + width <= plot.right - clearance &&
+    top + height <= plot.bottom - clearance &&
+    bins.every(
+      (bin) =>
+        left + width + clearance <= bin.left ||
+        left >= bin.right + clearance ||
+        top + height + clearance <= bin.top ||
+        top >= bin.bottom + clearance,
+    );
+
+  return (
+    [first, second, above].find(fits) ?? {
+      left: clampedX,
+      top: plot.top - (ZERO_LABEL_INSET + height) / 2,
+    }
+  );
+}
+
+function layoutZeroLabel(): View['labelTransform'] {
+  return (labels, { layout }) => {
+    const {
+      x = 0,
+      y = 0,
+      marginLeft = 0,
+      marginTop = 0,
+      paddingLeft = 0,
+      paddingTop = 0,
+      innerWidth = 0,
+      innerHeight = 0,
+      insetTop = 0,
+    } = layout;
+    const plotLeft = x + marginLeft + paddingLeft;
+    const plotTop = y + marginTop + paddingTop;
+    const plot = {
+      left: plotLeft,
+      top: plotTop + insetTop,
+      right: plotLeft + innerWidth,
+      bottom: plotTop + innerHeight,
+    };
+    for (const label of labels) {
+      const cap = label.attr('dependentElement') as Label | undefined;
+      const view = cap?.parentNode?.parentNode;
+      const text = label.getElementById('text');
+      if (!cap || !view || !text) continue;
+      // Use painted rects so auto bins, explicit edges, and resize share the same layout.
+      const bins = (view.querySelectorAll('.element') as (Label & { markType?: string })[])
+        .filter((element) => element.markType === 'rect')
+        .map((element) => bounds(element.getBounds()));
+      const ink = bounds(text.getBounds());
+      const { left, top } = zeroLabelPosition(
+        bounds(cap.getBounds()),
+        ink.right - ink.left,
+        ink.bottom - ink.top,
+        plot,
+        bins,
+      );
+      label.attr({
+        x: Number(label.style.x) + (left - ink.left),
+        y: Number(label.style.y) + (top - ink.top),
+      });
+    }
+    return labels;
+  };
 }
 
 function formatWaterfallLabel(

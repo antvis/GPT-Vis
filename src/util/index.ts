@@ -1,8 +1,9 @@
 export { getChartAnimation } from './animation';
+export { createChart } from './chart';
 export { getAxis } from './component/axis';
 export { bindCrosshairAxisLabels } from './component/crosshair-axis';
 export { getLabels } from './component/label';
-export { getColorLegend, getContinuousLegend } from './component/legend';
+export { getLegend } from './component/legend';
 export {
   panelAxis,
   panelColor,
@@ -11,19 +12,13 @@ export {
   type PanelContext,
   type PanelScales,
 } from './component/panel';
-export { getGraphTitle } from './component/title';
+export { getCellHighlight, getState } from './component/state';
+export { getChartTitle, getGraphTitle } from './component/title';
 export { getTooltip } from './component/tooltip';
 export { resolveContainer } from './container';
 export { escapeHtml } from './html';
-export {
-  getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
-  getElementHoverScaleInteraction,
-  getLineHighlightState,
-  getPointHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
-} from './interaction';
-export { resolveChartLocale } from './locale';
+export { getInteraction } from './interaction';
+export { getBulletMetricNames, resolveChartLocale } from './locale';
+export { getPercentFormatter } from './number-format';
 export { addSafe, subtractSafe } from './number-precision';
 export { CHART_FONT_FAMILY, CHART_STYLE_DEFAULTS, getChartVisualTokens } from './tokens';
