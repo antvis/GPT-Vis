@@ -562,7 +562,7 @@ const expandTokens = (t: ThemeTokens): ThemeStyle => ({
     itemLabelFontWeight: t.fontWeight,
     itemLabelLineHeight: t.lineHeight,
     titleSpacing: t.spacingSmall,
-    itemSpacing: t.spacingSmall,
+    itemSpacing: t.spacingSmall === undefined ? undefined : [t.spacingSmall, 0, 0],
     rowPadding: t.spacingSmall,
     colPadding: t.spacingMedium,
   },

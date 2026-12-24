@@ -119,11 +119,10 @@ export const Bullet = ({
     const hasMeasureLegend =
       measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
-    const {
-      stroke: targetStroke = ink,
-      size: targetSize = compact ? 6.5 : 11,
-      ...pointStyle
-    } = appearance.mark.point;
+    const { stroke = ink, size, ...pointStyle } = appearance.mark.point;
+    const targetSize = Math.max(compact ? 6.5 : 11, Number.isFinite(size) ? size : 0);
+    // Point outlines often match the background, but here the stroke is the entire tick.
+    const targetStroke = stroke === rendererTheme.view!.viewFill ? ink : stroke;
     const inactive = { animate: false, tooltip: false };
     const fixedSpan = {
       type: 'interval',
@@ -204,10 +203,10 @@ export const Bullet = ({
       },
       legend: getLegend({ visible: legend, type: 'bullet-target', shape }),
       style: {
-        shape,
         ...(compact && { lineCap: 'round' }),
         lineWidth: 2,
         ...pointStyle,
+        shape,
         pointerEvents: 'none',
       },
       zIndex: 1,
