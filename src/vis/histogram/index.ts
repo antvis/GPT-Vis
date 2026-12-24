@@ -144,9 +144,10 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
       animate: false,
       // Unlike interval, rect places both bin edges on a quantitative scale.
       type: continuous ? 'rect' : 'interval',
-      data: intervals ?? binSamples,
+      // G2 matches a tooltip replay by datum fields. Bare numbers all match the first bin.
+      data: intervals ?? binSamples.map((value) => ({ value })),
       encode: {
-        ...(intervals ? { x: 'x', x1: 'x1' } : { x: (d: number) => d }),
+        ...(intervals ? { x: 'x', x1: 'x1' } : { x: (d: { value: number }) => d.value }),
         y: 'count',
         color: () => 'all',
       },
@@ -230,7 +231,7 @@ export const Histogram = (options: VisualizationOptions): HistogramInstance => {
         type: 'histogram',
         locale,
       }),
-      ...(coloring ? { interaction: getInteraction({ type: 'histogram' }) } : {}),
+      interaction: getInteraction({ type: 'histogram' }),
 
       theme: rendererTheme,
     };

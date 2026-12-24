@@ -180,7 +180,7 @@ async function automaticBins(mark: (typeof chartOptions)[number]) {
   const { y, thresholds } = transform[0];
   const binX = stdlib()['transform.binX']({ y, thresholds });
   return binX(
-    data.map((_: number, i: number) => i),
+    data.map((_: unknown, i: number) => i),
     {
       data,
       encode: {
@@ -229,9 +229,9 @@ describe('render - histogram', () => {
     const mark = chartOptions.at(-1);
     expect(mark).toMatchObject({
       type: 'interval',
-      data: [0, 0, 1, 4],
       transform: [{ type: 'binX', y: 'count', thresholds: 2 }],
     });
+    expect(mark.data.map(mark.encode.x)).toEqual([0, 0, 1, 4]);
     expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(4);
   });
 
@@ -283,9 +283,9 @@ describe('render - histogram', () => {
       } = chartOptions.at(-1);
       expect(bins).toMatchObject({
         type: 'rect',
-        data: [-3, -0.1, 0.1, 1, 1, 5],
         scale: { x: { type: 'linear' } },
       });
+      expect(bins.data.map(bins.encode.x)).toEqual([-3, -0.1, 0.1, 1, 1, 5]);
       expect(zeros).toMatchObject({
         type: 'link',
         data: [{ value: 0, count: 3 }],
@@ -367,7 +367,8 @@ describe('render - histogram', () => {
   it('adds no zero marker for valid nonzero samples', async () => {
     Histogram(options).render({ data: [0.01, 1, 3], separateZero: true });
     const mark = chartOptions.at(-1);
-    expect(mark).toMatchObject({ type: 'rect', data: [0.01, 1, 3] });
+    expect(mark.type).toBe('rect');
+    expect(mark.data.map(mark.encode.x)).toEqual([0.01, 1, 3]);
     expect((await binCounts(mark)).reduce((sum, frequency) => sum + frequency, 0)).toBe(3);
   });
 
@@ -571,7 +572,8 @@ describe('render - histogram', () => {
       ],
     });
     const [source, reference, outside, ...invalid] = chartOptions.at(-1).children;
-    expect(source).toMatchObject({ type: 'rect', data: [0, 1, 8, 10] });
+    expect(source.type).toBe('rect');
+    expect(source.data.map(source.encode.x)).toEqual([0, 1, 8, 10]);
     source.children([], { x: linearScale([0, 10]) }, { innerWidth: 200 });
     const coordinate = { map: ([x, y]: number[]) => [x * 200, y * 100] };
     const geometry = (mark: any) => mark.type(mark)([0], {}, {}, coordinate);
@@ -655,7 +657,8 @@ describe('render - histogram', () => {
 
       chart.render({ type: 'histogram', data: [4, 5, 6] });
       expect(destroy).toHaveBeenCalledTimes(1);
-      expect(chartOptions.at(-1)).toMatchObject({ data: [4, 5, 6] });
+      const current = chartOptions.at(-1);
+      expect(current.data.map(current.encode.x)).toEqual([4, 5, 6]);
     } finally {
       chart.destroy();
       destroy.mockRestore();

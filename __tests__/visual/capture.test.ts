@@ -306,7 +306,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
-  it.each(['Column', 'Line'] as const)(
+  it.each(['Column', 'Line', 'Histogram'] as const)(
     'keeps the tapped %s tooltip until dismissal',
     async (type) => {
       const touch = await browser!.newContext({ ...browserOptions, hasTouch: true });
@@ -320,14 +320,20 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         );
         await page.addScriptTag({ path: bundle });
         await page.evaluate((type) => {
-          const { Column, Line } = (window as unknown as { GPTVis: typeof import('../../src') })
-            .GPTVis;
+          const { Column, Line, Histogram } = (
+            window as unknown as { GPTVis: typeof import('../../src') }
+          ).GPTVis;
           if (type === 'Column') {
             Column({ container: 'body > #chart' }).render({
               data: [
                 { category: 'North', value: 15 },
                 { category: 'South', value: 14 },
               ],
+            });
+          } else if (type === 'Histogram') {
+            Histogram({ container: '#chart' }).render({
+              data: [1, 2, 2, 3, 3, 3, 4, 4, 5],
+              binNumber: 4,
             });
           } else {
             Line({ container: 'chart' }).render({
@@ -340,10 +346,17 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         }, type);
         await stableScreenshot(page, errors);
         const tip = page.locator('#chart .g2-tooltip');
-        for (const [x, text] of [
-          [125, 'North'],
-          [215, 'South'],
-        ] as const) {
+        const taps =
+          type === 'Histogram'
+            ? ([
+                [190, '4, 5'],
+                [150, '3, 4'],
+              ] as const)
+            : ([
+                [125, 'North'],
+                [215, 'South'],
+              ] as const);
+        for (const [x, text] of taps) {
           await page.touchscreen.tap(x, 160);
           await tip.filter({ hasText: text }).waitFor({ state: 'visible' });
           await nextPaint(page);
@@ -351,7 +364,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         }
         await page.keyboard.press('Escape');
         await tip.waitFor({ state: 'hidden' });
-        await page.touchscreen.tap(125, 160);
+        await page.touchscreen.tap(taps[0][0], 160);
         await tip.waitFor({ state: 'visible' });
         await page.touchscreen.tap(2, 2);
         await tip.waitFor({ state: 'hidden' });
