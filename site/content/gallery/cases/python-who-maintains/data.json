@@ -1,13 +1,13 @@
 {
-  "fetchedAt": "2026-12-18",
-  "method": "GitHub REST API：/repos/{owner}/{repo} 与 /repos/{owner}/{repo}/contributors?per_page=100&anon=1。贡献数为默认分支上的提交数；贡献者总数由分页 Link 头推算，含未关联 GitHub 账号的匿名邮箱提交者。",
+  "fetchedAt": "2026-12-25",
+  "method": "GitHub REST API：/search/repositories（仓库 Star、许可与归档状态）与 /repos/{owner}/{repo}/contributors?per_page=100&anon=1（贡献者分页）。贡献数为默认分支上的提交数；贡献者总数按 Link 头定位实际末页并读取末页条数计算：(末页 - 1) × 100 + 末页条数，含未关联 GitHub 账号的匿名邮箱提交者。",
   "repos": [
     {
       "repo": "django/django",
-      "stars": 90197,
+      "stars": 90270,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 3600,
+      "totalContributors": 3561,
       "contributors": [
         {
           "login": "timgraham",
@@ -513,10 +513,10 @@
     },
     {
       "repo": "pallets/flask",
-      "stars": 73625,
+      "stars": 73680,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 900,
+      "totalContributors": 864,
       "contributors": [
         {
           "login": "davidism",
@@ -1022,15 +1022,15 @@
     },
     {
       "repo": "fastapi/fastapi",
-      "stars": 105521,
+      "stars": 105638,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 1000,
+      "totalContributors": 907,
       "contributors": [
         {
           "login": "tiangolo",
           "type": "User",
-          "contributions": 2364
+          "contributions": 2375
         },
         {
           "login": "github-actions[bot]",
@@ -1040,7 +1040,7 @@
         {
           "login": "latest-changes[bot]",
           "type": "Bot",
-          "contributions": 269
+          "contributions": 282
         },
         {
           "login": "dependabot[bot]",
@@ -1050,16 +1050,16 @@
         {
           "login": "pr-submit[bot]",
           "type": "Bot",
-          "contributions": 160
-        },
-        {
-          "login": "Nils Lindemann",
-          "type": "Anonymous",
-          "contributions": 131
+          "contributions": 161
         },
         {
           "login": "YuriiMotov",
           "type": "User",
+          "contributions": 132
+        },
+        {
+          "login": "Nils Lindemann",
+          "type": "Anonymous",
           "contributions": 131
         },
         {
@@ -1090,7 +1090,7 @@
         {
           "login": "Kludex",
           "type": "User",
-          "contributions": 25
+          "contributions": 26
         },
         {
           "login": "waynerv",
@@ -1531,10 +1531,10 @@
     },
     {
       "repo": "psf/requests",
-      "stars": 54877,
+      "stars": 54995,
       "archived": false,
       "license": "Apache-2.0",
-      "totalContributors": 800,
+      "totalContributors": 795,
       "contributors": [
         {
           "login": "Kenneth Reitz",
@@ -2040,10 +2040,10 @@
     },
     {
       "repo": "encode/httpx",
-      "stars": 16038,
+      "stars": 16157,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 300,
+      "totalContributors": 248,
       "contributors": [
         {
           "login": "lovelydinosaur",
@@ -2549,10 +2549,10 @@
     },
     {
       "repo": "aio-libs/aiohttp",
-      "stars": 16637,
+      "stars": 16665,
       "archived": false,
       "license": "Apache-2.0",
-      "totalContributors": 900,
+      "totalContributors": 890,
       "contributors": [
         {
           "login": "asvetlov",
@@ -2562,7 +2562,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 2807
+          "contributions": 2831
         },
         {
           "login": "patchback[bot]",
@@ -2577,7 +2577,7 @@
         {
           "login": "Dreamsorcerer",
           "type": "User",
-          "contributions": 847
+          "contributions": 860
         },
         {
           "login": "fafhrd91",
@@ -2665,6 +2665,11 @@
           "contributions": 25
         },
         {
+          "login": "aiolibsbot",
+          "type": "User",
+          "contributions": 23
+        },
+        {
           "login": "rutsky",
           "type": "User",
           "contributions": 22
@@ -2675,17 +2680,12 @@
           "contributions": 22
         },
         {
-          "login": "l1storez",
-          "type": "User",
-          "contributions": 22
-        },
-        {
           "login": "pfreixes",
           "type": "User",
           "contributions": 22
         },
         {
-          "login": "aiolibsbot",
+          "login": "l1storez",
           "type": "User",
           "contributions": 22
         },
@@ -2695,7 +2695,7 @@
           "contributions": 20
         },
         {
-          "login": "greshilov",
+          "login": "cdce8p",
           "type": "User",
           "contributions": 19
         },
@@ -2705,12 +2705,12 @@
           "contributions": 19
         },
         {
-          "login": "cdce8p",
+          "login": "andrewleech",
           "type": "User",
           "contributions": 19
         },
         {
-          "login": "andrewleech",
+          "login": "greshilov",
           "type": "User",
           "contributions": 19
         },
@@ -3058,10 +3058,10 @@
     },
     {
       "repo": "pydantic/pydantic",
-      "stars": 29968,
+      "stars": 30439,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 900,
+      "totalContributors": 853,
       "contributors": [
         {
           "login": "samuelcolvin",
@@ -3071,7 +3071,7 @@
         {
           "login": "Viicos",
           "type": "User",
-          "contributions": 825
+          "contributions": 833
         },
         {
           "login": "dependabot[bot]",
@@ -3567,25 +3567,25 @@
     },
     {
       "repo": "numpy/numpy",
-      "stars": 33691,
+      "stars": 33757,
       "archived": false,
       "license": "NOASSERTION",
-      "totalContributors": 2300,
+      "totalContributors": 2225,
       "contributors": [
         {
           "login": "charris",
           "type": "User",
-          "contributions": 7314
+          "contributions": 7316
         },
         {
           "login": "mattip",
           "type": "User",
-          "contributions": 3040
+          "contributions": 3041
         },
         {
           "login": "seberg",
           "type": "User",
-          "contributions": 2990
+          "contributions": 2991
         },
         {
           "login": "teoliphant",
@@ -3600,7 +3600,7 @@
         {
           "login": "jorenham",
           "type": "User",
-          "contributions": 1479
+          "contributions": 1480
         },
         {
           "login": "rgommers",
@@ -3620,7 +3620,7 @@
         {
           "login": "ngoldbaum",
           "type": "User",
-          "contributions": 921
+          "contributions": 924
         },
         {
           "login": "pv",
@@ -3650,7 +3650,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 512
+          "contributions": 513
         },
         {
           "login": "mhvk",
@@ -3675,7 +3675,7 @@
         {
           "login": "seiko2plus",
           "type": "User",
-          "contributions": 308
+          "contributions": 310
         },
         {
           "login": "WarrenWeckesser",
@@ -3880,7 +3880,7 @@
         {
           "login": "ikrommyd",
           "type": "User",
-          "contributions": 63
+          "contributions": 64
         },
         {
           "login": "prathamhole14",
@@ -4076,15 +4076,15 @@
     },
     {
       "repo": "pandas-dev/pandas",
-      "stars": 50820,
+      "stars": 50923,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 4500,
+      "totalContributors": 4455,
       "contributors": [
         {
           "login": "jbrockmendel",
           "type": "User",
-          "contributions": 6760
+          "contributions": 6772
         },
         {
           "login": "jreback",
@@ -4099,12 +4099,12 @@
         {
           "login": "jorisvandenbossche",
           "type": "User",
-          "contributions": 1707
+          "contributions": 1708
         },
         {
           "login": "mroeschke",
           "type": "User",
-          "contributions": 1569
+          "contributions": 1574
         },
         {
           "login": "phofl",
@@ -4134,7 +4134,7 @@
         {
           "login": "rhshadrach",
           "type": "User",
-          "contributions": 592
+          "contributions": 595
         },
         {
           "login": "tuhinsharma121",
@@ -4244,7 +4244,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 152
+          "contributions": 155
         },
         {
           "login": "mzeitlin11",
@@ -4352,14 +4352,14 @@
           "contributions": 57
         },
         {
-          "login": "qwhelan",
-          "type": "User",
+          "login": "github-actions[bot]",
+          "type": "Bot",
           "contributions": 56
         },
         {
-          "login": "github-actions[bot]",
-          "type": "Bot",
-          "contributions": 55
+          "login": "qwhelan",
+          "type": "User",
+          "contributions": 56
         },
         {
           "login": "takluyver",
@@ -4585,15 +4585,15 @@
     },
     {
       "repo": "scikit-learn/scikit-learn",
-      "stars": 68577,
+      "stars": 68691,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 3700,
+      "totalContributors": 3607,
       "contributors": [
         {
           "login": "ogrisel",
           "type": "User",
-          "contributions": 2589
+          "contributions": 2590
         },
         {
           "login": "amueller",
@@ -4688,7 +4688,7 @@
         {
           "login": "lorentzenchr",
           "type": "User",
-          "contributions": 311
+          "contributions": 323
         },
         {
           "login": "adrinjalali",
@@ -4746,12 +4746,12 @@
           "contributions": 140
         },
         {
-          "login": "ahojnnes",
+          "login": "betatim",
           "type": "User",
-          "contributions": 137
+          "contributions": 138
         },
         {
-          "login": "betatim",
+          "login": "ahojnnes",
           "type": "User",
           "contributions": 137
         },
@@ -4763,7 +4763,7 @@
         {
           "login": "StefanieSenger",
           "type": "User",
-          "contributions": 134
+          "contributions": 135
         },
         {
           "login": "jjerphan",
@@ -5046,12 +5046,7 @@
           "contributions": 36
         },
         {
-          "login": "adam2392",
-          "type": "User",
-          "contributions": 35
-        },
-        {
-          "login": "chyikwei",
+          "login": "yenchenlin",
           "type": "User",
           "contributions": 35
         },
@@ -5061,7 +5056,12 @@
           "contributions": 35
         },
         {
-          "login": "yenchenlin",
+          "login": "chyikwei",
+          "type": "User",
+          "contributions": 35
+        },
+        {
+          "login": "adam2392",
           "type": "User",
           "contributions": 35
         },
@@ -5076,6 +5076,11 @@
           "contributions": 34
         },
         {
+          "login": "virchan",
+          "type": "User",
+          "contributions": 33
+        },
+        {
           "login": "alexis-mignon",
           "type": "User",
           "contributions": 32
@@ -5084,35 +5089,30 @@
           "login": "jorisvandenbossche",
           "type": "User",
           "contributions": 32
-        },
-        {
-          "login": "eickenberg",
-          "type": "User",
-          "contributions": 32
         }
       ]
     },
     {
       "repo": "matplotlib/matplotlib",
-      "stars": 23582,
+      "stars": 23578,
       "archived": false,
       "license": null,
-      "totalContributors": 2000,
+      "totalContributors": 1961,
       "contributors": [
         {
           "login": "tacaswell",
           "type": "User",
-          "contributions": 6991
+          "contributions": 6994
         },
         {
           "login": "QuLogic",
           "type": "User",
-          "contributions": 6050
+          "contributions": 6054
         },
         {
           "login": "timhoffm",
           "type": "User",
-          "contributions": 4756
+          "contributions": 4766
         },
         {
           "login": "anntzer",
@@ -5127,7 +5127,7 @@
         {
           "login": "jklymak",
           "type": "User",
-          "contributions": 2605
+          "contributions": 2607
         },
         {
           "login": "jdh2358",
@@ -5277,7 +5277,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 138
+          "contributions": 139
         },
         {
           "login": "ImportanceOfBeingErnest",
@@ -5292,7 +5292,7 @@
         {
           "login": "iccir",
           "type": "User",
-          "contributions": 120
+          "contributions": 121
         },
         {
           "login": "jankatins",
@@ -5603,15 +5603,15 @@
     },
     {
       "repo": "sympy/sympy",
-      "stars": 15206,
+      "stars": 15230,
       "archived": false,
       "license": "NOASSERTION",
-      "totalContributors": 1700,
+      "totalContributors": 1631,
       "contributors": [
         {
           "login": "smichr",
           "type": "User",
-          "contributions": 7398
+          "contributions": 7401
         },
         {
           "login": "asmeurer",
@@ -5621,12 +5621,12 @@
         {
           "login": "oscarbenjamin",
           "type": "User",
-          "contributions": 4308
+          "contributions": 4315
         },
         {
           "login": "sylee957",
           "type": "User",
-          "contributions": 1767
+          "contributions": 1769
         },
         {
           "login": "certik",
@@ -6112,15 +6112,15 @@
     },
     {
       "repo": "pytorch/pytorch",
-      "stars": 106134,
+      "stars": 106352,
       "archived": false,
       "license": "NOASSERTION",
-      "totalContributors": 7500,
+      "totalContributors": 7491,
       "contributors": [
         {
           "login": "pytorchmergebot",
           "type": "User",
-          "contributions": 5937
+          "contributions": 5943
         },
         {
           "login": "ezyang",
@@ -6130,7 +6130,7 @@
         {
           "login": "malfet",
           "type": "User",
-          "contributions": 3489
+          "contributions": 3494
         },
         {
           "login": "zou3519",
@@ -6140,7 +6140,7 @@
         {
           "login": "cyyever",
           "type": "User",
-          "contributions": 1431
+          "contributions": 1434
         },
         {
           "login": "jerryzh168",
@@ -6155,7 +6155,7 @@
         {
           "login": "jansel",
           "type": "User",
-          "contributions": 1136
+          "contributions": 1137
         },
         {
           "login": "anijain2305",
@@ -6170,7 +6170,7 @@
         {
           "login": "bobrenjc93",
           "type": "User",
-          "contributions": 1012
+          "contributions": 1067
         },
         {
           "login": "peterbell10",
@@ -6190,7 +6190,7 @@
         {
           "login": "janeyx99",
           "type": "User",
-          "contributions": 826
+          "contributions": 828
         },
         {
           "login": "albanD",
@@ -6205,15 +6205,15 @@
         {
           "login": "desertfire",
           "type": "User",
-          "contributions": 789
-        },
-        {
-          "login": "Chillee",
-          "type": "User",
-          "contributions": 750
+          "contributions": 790
         },
         {
           "login": "pytorchupdatebot",
+          "type": "User",
+          "contributions": 756
+        },
+        {
+          "login": "Chillee",
           "type": "User",
           "contributions": 750
         },
@@ -6225,7 +6225,7 @@
         {
           "login": "eellison",
           "type": "User",
-          "contributions": 695
+          "contributions": 696
         },
         {
           "login": "mlazos",
@@ -6235,7 +6235,7 @@
         {
           "login": "drisspg",
           "type": "User",
-          "contributions": 682
+          "contributions": 683
         },
         {
           "login": "rohan-varma",
@@ -6243,19 +6243,19 @@
           "contributions": 679
         },
         {
+          "login": "guilhermeleobas",
+          "type": "User",
+          "contributions": 675
+        },
+        {
           "login": "swolchok",
           "type": "User",
           "contributions": 674
         },
         {
-          "login": "guilhermeleobas",
-          "type": "User",
-          "contributions": 670
-        },
-        {
           "login": "williamwen42",
           "type": "User",
-          "contributions": 665
+          "contributions": 668
         },
         {
           "login": "colesbury",
@@ -6265,7 +6265,7 @@
         {
           "login": "atalman",
           "type": "User",
-          "contributions": 603
+          "contributions": 608
         },
         {
           "login": "angelayi",
@@ -6298,14 +6298,19 @@
           "contributions": 545
         },
         {
+          "login": "aorenste",
+          "type": "User",
+          "contributions": 540
+        },
+        {
           "login": "jeffdaily",
           "type": "User",
-          "contributions": 530
+          "contributions": 531
         },
         {
           "login": "kshitij12345",
           "type": "User",
-          "contributions": 521
+          "contributions": 522
         },
         {
           "login": "bdhirsh",
@@ -6313,17 +6318,12 @@
           "contributions": 520
         },
         {
-          "login": "aorenste",
-          "type": "User",
-          "contributions": 518
-        },
-        {
-          "login": "vkuzo",
+          "login": "Skylion007",
           "type": "User",
           "contributions": 501
         },
         {
-          "login": "Skylion007",
+          "login": "vkuzo",
           "type": "User",
           "contributions": 501
         },
@@ -6343,6 +6343,11 @@
           "contributions": 474
         },
         {
+          "login": "laithsakka",
+          "type": "User",
+          "contributions": 471
+        },
+        {
           "login": "Yangqing",
           "type": "User",
           "contributions": 471
@@ -6353,22 +6358,17 @@
           "contributions": 469
         },
         {
-          "login": "laithsakka",
-          "type": "User",
-          "contributions": 467
-        },
-        {
           "login": "guangyey",
           "type": "User",
-          "contributions": 459
-        },
-        {
-          "login": "ssnl",
-          "type": "User",
-          "contributions": 454
+          "contributions": 465
         },
         {
           "login": "d4l3k",
+          "type": "User",
+          "contributions": 456
+        },
+        {
+          "login": "ssnl",
           "type": "User",
           "contributions": 454
         },
@@ -6410,7 +6410,7 @@
         {
           "login": "Isalia20",
           "type": "User",
-          "contributions": 395
+          "contributions": 396
         },
         {
           "login": "Elias Ellison",
@@ -6540,7 +6540,7 @@
         {
           "login": "kurtamohler",
           "type": "User",
-          "contributions": 299
+          "contributions": 300
         },
         {
           "login": "onnxbot",
@@ -6565,7 +6565,7 @@
         {
           "login": "xuhancn",
           "type": "User",
-          "contributions": 260
+          "contributions": 263
         },
         {
           "login": "bertmaher",
@@ -6621,15 +6621,15 @@
     },
     {
       "repo": "huggingface/transformers",
-      "stars": 169999,
+      "stars": 170270,
       "archived": false,
       "license": "Apache-2.0",
-      "totalContributors": 4400,
+      "totalContributors": 4371,
       "contributors": [
         {
           "login": "ydshieh",
           "type": "User",
-          "contributions": 1693
+          "contributions": 1700
         },
         {
           "login": "thomwolf",
@@ -6659,7 +6659,7 @@
         {
           "login": "zucchini-nlp",
           "type": "User",
-          "contributions": 528
+          "contributions": 530
         },
         {
           "login": "stas00",
@@ -6667,19 +6667,19 @@
           "contributions": 517
         },
         {
-          "login": "ArthurZucker",
-          "type": "User",
-          "contributions": 491
-        },
-        {
           "login": "Rocketknight1",
           "type": "User",
-          "contributions": 491
+          "contributions": 492
         },
         {
           "login": "Cyrilvallez",
           "type": "User",
-          "contributions": 489
+          "contributions": 491
+        },
+        {
+          "login": "ArthurZucker",
+          "type": "User",
+          "contributions": 491
         },
         {
           "login": "julien-c",
@@ -6709,7 +6709,7 @@
         {
           "login": "SunMarc",
           "type": "User",
-          "contributions": 271
+          "contributions": 274
         },
         {
           "login": "asartran",
@@ -6724,7 +6724,7 @@
         {
           "login": "vasqu",
           "type": "User",
-          "contributions": 208
+          "contributions": 209
         },
         {
           "login": "patil-suraj",
@@ -6739,7 +6739,7 @@
         {
           "login": "tarekziade",
           "type": "User",
-          "contributions": 193
+          "contributions": 195
         },
         {
           "login": "cyyever",
@@ -6749,7 +6749,7 @@
         {
           "login": "yonigozlan",
           "type": "User",
-          "contributions": 168
+          "contributions": 169
         },
         {
           "login": "remi-or",
@@ -6799,7 +6799,7 @@
         {
           "login": "qgallouedec",
           "type": "User",
-          "contributions": 129
+          "contributions": 131
         },
         {
           "login": "sywangyi",
@@ -6814,17 +6814,17 @@
         {
           "login": "IlyasMoutawwakil",
           "type": "User",
-          "contributions": 105
+          "contributions": 106
+        },
+        {
+          "login": "eustlb",
+          "type": "User",
+          "contributions": 100
         },
         {
           "login": "aaugustin",
           "type": "User",
           "contributions": 95
-        },
-        {
-          "login": "eustlb",
-          "type": "User",
-          "contributions": 93
         },
         {
           "login": "Sai-Suraj-27",
@@ -6872,13 +6872,13 @@
           "contributions": 73
         },
         {
-          "login": "itazap",
-          "type": "User",
-          "contributions": 62
-        },
-        {
           "login": "sergereview[bot]",
           "type": "Bot",
+          "contributions": 63
+        },
+        {
+          "login": "itazap",
+          "type": "User",
           "contributions": 62
         },
         {
@@ -6899,12 +6899,12 @@
         {
           "login": "albertvillanova",
           "type": "User",
-          "contributions": 55
+          "contributions": 57
         },
         {
           "login": "tomaarsen",
           "type": "User",
-          "contributions": 55
+          "contributions": 57
         },
         {
           "login": "Wauplin",
@@ -6919,7 +6919,7 @@
         {
           "login": "kashif",
           "type": "User",
-          "contributions": 50
+          "contributions": 51
         },
         {
           "login": "lukovnikov",
@@ -6962,12 +6962,12 @@
           "contributions": 43
         },
         {
-          "login": "anton-l",
+          "login": "guarin",
           "type": "User",
-          "contributions": 41
+          "contributions": 42
         },
         {
-          "login": "guarin",
+          "login": "anton-l",
           "type": "User",
           "contributions": 41
         },
@@ -7107,12 +7107,17 @@
           "contributions": 25
         },
         {
+          "login": "n1t0",
+          "type": "User",
+          "contributions": 24
+        },
+        {
           "login": "sbucaille",
           "type": "User",
           "contributions": 24
         },
         {
-          "login": "n1t0",
+          "login": "tengomucho",
           "type": "User",
           "contributions": 24
         },
@@ -7120,20 +7125,15 @@
           "login": "FrancescoSaverioZuppichini",
           "type": "User",
           "contributions": 24
-        },
-        {
-          "login": "rodgzilla",
-          "type": "User",
-          "contributions": 23
         }
       ]
     },
     {
       "repo": "langchain-ai/langchain",
-      "stars": 150938,
+      "stars": 151174,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 3800,
+      "totalContributors": 3758,
       "contributors": [
         {
           "login": "baskaryan",
@@ -7153,7 +7153,7 @@
         {
           "login": "mdrxy",
           "type": "User",
-          "contributions": 1041
+          "contributions": 1052
         },
         {
           "login": "Erick Friis",
@@ -7173,7 +7173,7 @@
         {
           "login": "cbornet",
           "type": "User",
-          "contributions": 433
+          "contributions": 437
         },
         {
           "login": "leo-gan",
@@ -7188,7 +7188,7 @@
         {
           "login": "langchain-oss-model-profiles[bot]",
           "type": "Bot",
-          "contributions": 202
+          "contributions": 208
         },
         {
           "login": "sydney-runkle",
@@ -7286,14 +7286,14 @@
           "contributions": 41
         },
         {
-          "login": "github-actions[bot]",
-          "type": "Bot",
+          "login": "hntrl",
+          "type": "User",
           "contributions": 40
         },
         {
-          "login": "hntrl",
-          "type": "User",
-          "contributions": 39
+          "login": "github-actions[bot]",
+          "type": "Bot",
+          "contributions": 40
         },
         {
           "login": "liugddx",
@@ -7408,7 +7408,7 @@
         {
           "login": "saiannam-dev",
           "type": "User",
-          "contributions": 21
+          "contributions": 22
         },
         {
           "login": "shibuiwilliam",
@@ -7481,6 +7481,11 @@
           "contributions": 14
         },
         {
+          "login": "thushanth-bengre-langchain",
+          "type": "User",
+          "contributions": 14
+        },
+        {
           "login": "billytrend-cohere",
           "type": "User",
           "contributions": 14
@@ -7511,16 +7516,6 @@
           "contributions": 12
         },
         {
-          "login": "B-Step62",
-          "type": "User",
-          "contributions": 12
-        },
-        {
-          "login": "thushanth-bengre-langchain",
-          "type": "User",
-          "contributions": 12
-        },
-        {
           "login": "openvino-dev-samples",
           "type": "User",
           "contributions": 12
@@ -7541,22 +7536,12 @@
           "contributions": 12
         },
         {
-          "login": "zc277584121",
+          "login": "B-Step62",
           "type": "User",
-          "contributions": 11
+          "contributions": 12
         },
         {
-          "login": "xzq-xu",
-          "type": "User",
-          "contributions": 11
-        },
-        {
-          "login": "richardscarrott",
-          "type": "User",
-          "contributions": 11
-        },
-        {
-          "login": "malandis",
+          "login": "jzluo",
           "type": "User",
           "contributions": 11
         },
@@ -7566,7 +7551,12 @@
           "contributions": 11
         },
         {
-          "login": "jzluo",
+          "login": "malandis",
+          "type": "User",
+          "contributions": 11
+        },
+        {
+          "login": "richardscarrott",
           "type": "User",
           "contributions": 11
         },
@@ -7581,37 +7571,22 @@
           "contributions": 11
         },
         {
+          "login": "xzq-xu",
+          "type": "User",
+          "contributions": 11
+        },
+        {
+          "login": "zc277584121",
+          "type": "User",
+          "contributions": 11
+        },
+        {
           "login": "byhow",
           "type": "User",
           "contributions": 11
         },
         {
-          "login": "nithishr",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "MacanPN",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "湛露先生",
-          "type": "Anonymous",
-          "contributions": 10
-        },
-        {
-          "login": "standby24x7",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "kylehh",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "outday29",
+          "login": "Adi8885",
           "type": "User",
           "contributions": 10
         },
@@ -7621,7 +7596,32 @@
           "contributions": 10
         },
         {
-          "login": "Adi8885",
+          "login": "outday29",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "kylehh",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "standby24x7",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "湛露先生",
+          "type": "Anonymous",
+          "contributions": 10
+        },
+        {
+          "login": "MacanPN",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "nithishr",
           "type": "User",
           "contributions": 10
         },
@@ -7639,10 +7639,10 @@
     },
     {
       "repo": "pytest-dev/pytest",
-      "stars": 14910,
+      "stars": 15038,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 1300,
+      "totalContributors": 1243,
       "contributors": [
         {
           "login": "nicoddemus",
@@ -7662,7 +7662,7 @@
         {
           "login": "RonnyPfannschmidt",
           "type": "User",
-          "contributions": 1336
+          "contributions": 1384
         },
         {
           "login": "blueyed",
@@ -7677,7 +7677,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 369
+          "contributions": 370
         },
         {
           "login": "The-Compiler",
@@ -7687,7 +7687,7 @@
         {
           "login": "pre-commit-ci[bot]",
           "type": "Bot",
-          "contributions": 264
+          "contributions": 266
         },
         {
           "login": "benjaminp",
@@ -7695,19 +7695,19 @@
           "contributions": 226
         },
         {
+          "login": "Pierre-Sassoulas",
+          "type": "User",
+          "contributions": 202
+        },
+        {
           "login": "flub",
           "type": "User",
           "contributions": 202
         },
         {
-          "login": "Pierre-Sassoulas",
-          "type": "User",
-          "contributions": 200
-        },
-        {
           "login": "github-actions[bot]",
           "type": "Bot",
-          "contributions": 164
+          "contributions": 165
         },
         {
           "login": "pytestbot",
@@ -7790,6 +7790,11 @@
           "contributions": 41
         },
         {
+          "login": "claude",
+          "type": "User",
+          "contributions": 36
+        },
+        {
           "login": "hugovk",
           "type": "User",
           "contributions": 36
@@ -7810,13 +7815,13 @@
           "contributions": 27
         },
         {
-          "login": "Victor Maryama",
-          "type": "Anonymous",
+          "login": "pfctdayelise",
+          "type": "User",
           "contributions": 26
         },
         {
-          "login": "pfctdayelise",
-          "type": "User",
+          "login": "Victor Maryama",
+          "type": "Anonymous",
           "contributions": 26
         },
         {
@@ -7833,11 +7838,6 @@
           "login": "Tadaboody",
           "type": "User",
           "contributions": 25
-        },
-        {
-          "login": "claude",
-          "type": "User",
-          "contributions": 24
         },
         {
           "login": "MichaelAquilina",
@@ -7865,17 +7865,17 @@
           "contributions": 21
         },
         {
-          "login": "lovetheguitar",
-          "type": "User",
-          "contributions": 19
-        },
-        {
           "login": "wimglenn",
           "type": "User",
           "contributions": 19
         },
         {
-          "login": "timhoffm",
+          "login": "lovetheguitar",
+          "type": "User",
+          "contributions": 19
+        },
+        {
+          "login": "hroncok",
           "type": "User",
           "contributions": 18
         },
@@ -7885,7 +7885,12 @@
           "contributions": 18
         },
         {
-          "login": "hroncok",
+          "login": "timhoffm",
+          "type": "User",
+          "contributions": 18
+        },
+        {
+          "login": "SemTiOne",
           "type": "User",
           "contributions": 18
         },
@@ -7915,12 +7920,12 @@
           "contributions": 16
         },
         {
-          "login": "cacoze",
+          "login": "Carreau",
           "type": "User",
           "contributions": 15
         },
         {
-          "login": "Carreau",
+          "login": "cacoze",
           "type": "User",
           "contributions": 15
         },
@@ -7950,7 +7955,7 @@
           "contributions": 13
         },
         {
-          "login": "alysivji",
+          "login": "steffenschroeder",
           "type": "User",
           "contributions": 13
         },
@@ -7960,9 +7965,14 @@
           "contributions": 13
         },
         {
-          "login": "steffenschroeder",
+          "login": "alysivji",
           "type": "User",
           "contributions": 13
+        },
+        {
+          "login": "hartym",
+          "type": "User",
+          "contributions": 12
         },
         {
           "login": "sallner",
@@ -7985,11 +7995,6 @@
           "contributions": 12
         },
         {
-          "login": "hartym",
-          "type": "User",
-          "contributions": 12
-        },
-        {
           "login": "crazymerlyn",
           "type": "User",
           "contributions": 12
@@ -8005,12 +8010,17 @@
           "contributions": 11
         },
         {
-          "login": "hoefling",
+          "login": "schmir",
           "type": "User",
           "contributions": 10
         },
         {
-          "login": "schmir",
+          "login": "antonblr",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "hoefling",
           "type": "User",
           "contributions": 10
         },
@@ -8020,7 +8030,12 @@
           "contributions": 10
         },
         {
-          "login": "antonblr",
+          "login": "jhunkeler",
+          "type": "User",
+          "contributions": 10
+        },
+        {
+          "login": "Elizaveta239",
           "type": "User",
           "contributions": 10
         },
@@ -8031,16 +8046,6 @@
         },
         {
           "login": "mbyt",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "Elizaveta239",
-          "type": "User",
-          "contributions": 10
-        },
-        {
-          "login": "jhunkeler",
           "type": "User",
           "contributions": 10
         },
@@ -8130,17 +8135,12 @@
           "contributions": 8
         },
         {
-          "login": "pelme",
-          "type": "User",
-          "contributions": 8
-        },
-        {
           "login": "witsch",
           "type": "User",
           "contributions": 8
         },
         {
-          "login": "cmecklenborg",
+          "login": "pelme",
           "type": "User",
           "contributions": 8
         }
@@ -8148,10 +8148,10 @@
     },
     {
       "repo": "python-poetry/poetry",
-      "stars": 34309,
+      "stars": 34375,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 800,
+      "totalContributors": 707,
       "contributors": [
         {
           "login": "sdispater",
@@ -8171,7 +8171,7 @@
         {
           "login": "dimbleby",
           "type": "User",
-          "contributions": 239
+          "contributions": 241
         },
         {
           "login": "finswimmer",
@@ -8657,10 +8657,10 @@
     },
     {
       "repo": "pypa/pip",
-      "stars": 10347,
+      "stars": 10362,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 1000,
+      "totalContributors": 912,
       "contributors": [
         {
           "login": "pradyunsg",
@@ -9166,10 +9166,10 @@
     },
     {
       "repo": "jupyter/notebook",
-      "stars": 13515,
+      "stars": 13511,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 700,
+      "totalContributors": 675,
       "contributors": [
         {
           "login": "minrk",
@@ -9675,20 +9675,20 @@
     },
     {
       "repo": "streamlit/streamlit",
-      "stars": 46820,
+      "stars": 46966,
       "archived": false,
       "license": "Apache-2.0",
-      "totalContributors": 400,
+      "totalContributors": 341,
       "contributors": [
         {
           "login": "lukasmasuch",
           "type": "User",
-          "contributions": 1906
+          "contributions": 1950
         },
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 1487
+          "contributions": 1516
         },
         {
           "login": "tvst",
@@ -9703,7 +9703,7 @@
         {
           "login": "mayagbarnes",
           "type": "User",
-          "contributions": 559
+          "contributions": 571
         },
         {
           "login": "tconkling",
@@ -9713,12 +9713,12 @@
         {
           "login": "sfc-gh-lwilby-1",
           "type": "User",
-          "contributions": 342
+          "contributions": 348
         },
         {
           "login": "sfc-gh-bnisco",
           "type": "User",
-          "contributions": 299
+          "contributions": 310
         },
         {
           "login": "kmcgrady",
@@ -9743,7 +9743,7 @@
         {
           "login": "github-actions[bot]",
           "type": "Bot",
-          "contributions": 203
+          "contributions": 207
         },
         {
           "login": "kantuni",
@@ -9768,7 +9768,7 @@
         {
           "login": "raethlein",
           "type": "User",
-          "contributions": 127
+          "contributions": 128
         },
         {
           "login": "willhuang1997",
@@ -10041,6 +10041,11 @@
           "contributions": 4
         },
         {
+          "login": "streamlit-automation[bot]",
+          "type": "Bot",
+          "contributions": 4
+        },
+        {
           "login": "eric-skydio",
           "type": "User",
           "contributions": 4
@@ -10174,20 +10179,15 @@
           "login": "DueViktor",
           "type": "User",
           "contributions": 2
-        },
-        {
-          "login": "areeh",
-          "type": "User",
-          "contributions": 2
         }
       ]
     },
     {
       "repo": "gradio-app/gradio",
-      "stars": 44336,
+      "stars": 44415,
       "archived": false,
       "license": "Apache-2.0",
-      "totalContributors": 600,
+      "totalContributors": 508,
       "contributors": [
         {
           "login": "abidlabs",
@@ -10693,10 +10693,10 @@
     },
     {
       "repo": "psf/black",
-      "stars": 42322,
+      "stars": 42352,
       "archived": false,
       "license": "MIT",
-      "totalContributors": 700,
+      "totalContributors": 703,
       "contributors": [
         {
           "login": "ambv",
@@ -10711,7 +10711,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 197
+          "contributions": 200
         },
         {
           "login": "ichard26",
@@ -10726,7 +10726,7 @@
         {
           "login": "cobaltt7",
           "type": "User",
-          "contributions": 91
+          "contributions": 93
         },
         {
           "login": "zsol",
@@ -10794,12 +10794,7 @@
           "contributions": 14
         },
         {
-          "login": "jiteshgulati",
-          "type": "User",
-          "contributions": 12
-        },
-        {
-          "login": "msullivan",
+          "login": "vidigoat",
           "type": "User",
           "contributions": 12
         },
@@ -10809,7 +10804,12 @@
           "contributions": 12
         },
         {
-          "login": "vidigoat",
+          "login": "msullivan",
+          "type": "User",
+          "contributions": 12
+        },
+        {
+          "login": "jiteshgulati",
           "type": "User",
           "contributions": 12
         },
@@ -10844,17 +10844,17 @@
           "contributions": 10
         },
         {
-          "login": "rdrll",
-          "type": "User",
-          "contributions": 9
-        },
-        {
           "login": "asottile",
           "type": "User",
           "contributions": 9
         },
         {
-          "login": "nipunn1313",
+          "login": "rdrll",
+          "type": "User",
+          "contributions": 9
+        },
+        {
+          "login": "Jackenmen",
           "type": "User",
           "contributions": 8
         },
@@ -10864,7 +10864,7 @@
           "contributions": 8
         },
         {
-          "login": "Jackenmen",
+          "login": "nipunn1313",
           "type": "User",
           "contributions": 8
         },
@@ -10879,12 +10879,12 @@
           "contributions": 7
         },
         {
-          "login": "Zac-HD",
+          "login": "onerandomusername",
           "type": "User",
           "contributions": 6
         },
         {
-          "login": "onerandomusername",
+          "login": "Zac-HD",
           "type": "User",
           "contributions": 6
         },
@@ -10929,17 +10929,7 @@
           "contributions": 6
         },
         {
-          "login": "autophagy",
-          "type": "User",
-          "contributions": 5
-        },
-        {
-          "login": "ranjodhsingh1729",
-          "type": "User",
-          "contributions": 5
-        },
-        {
-          "login": "PerryLink",
+          "login": "davidszotten",
           "type": "User",
           "contributions": 5
         },
@@ -10949,7 +10939,17 @@
           "contributions": 5
         },
         {
-          "login": "davidszotten",
+          "login": "PerryLink",
+          "type": "User",
+          "contributions": 5
+        },
+        {
+          "login": "ranjodhsingh1729",
+          "type": "User",
+          "contributions": 5
+        },
+        {
+          "login": "autophagy",
           "type": "User",
           "contributions": 5
         },
@@ -10979,6 +10979,26 @@
           "contributions": 4
         },
         {
+          "login": "sgaist",
+          "type": "User",
+          "contributions": 4
+        },
+        {
+          "login": "Mohamedajab",
+          "type": "User",
+          "contributions": 4
+        },
+        {
+          "login": "mr-c",
+          "type": "User",
+          "contributions": 4
+        },
+        {
+          "login": "msuozzo",
+          "type": "User",
+          "contributions": 4
+        },
+        {
           "login": "hadialqattan",
           "type": "User",
           "contributions": 4
@@ -10989,72 +11009,7 @@
           "contributions": 4
         },
         {
-          "login": "msuozzo",
-          "type": "User",
-          "contributions": 4
-        },
-        {
-          "login": "mr-c",
-          "type": "User",
-          "contributions": 4
-        },
-        {
-          "login": "Mohamedajab",
-          "type": "User",
-          "contributions": 4
-        },
-        {
-          "login": "sgaist",
-          "type": "User",
-          "contributions": 4
-        },
-        {
-          "login": "aneeshusa",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "shaoran",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "pszlazak",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "github-actions[bot]",
-          "type": "Bot",
-          "contributions": 3
-        },
-        {
-          "login": "yhoiseth",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "LindseyZ1205",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "csurfer",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "TomFryers",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "hukkin",
-          "type": "User",
-          "contributions": 3
-        },
-        {
-          "login": "SulimanAbdulrazzaq",
+          "login": "ag3ntsc4rn",
           "type": "User",
           "contributions": 3
         },
@@ -11064,7 +11019,67 @@
           "contributions": 3
         },
         {
-          "login": "ag3ntsc4rn",
+          "login": "SulimanAbdulrazzaq",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "hukkin",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "TomFryers",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "csurfer",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "ynaamane",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "LindseyZ1205",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "yhoiseth",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "github-actions[bot]",
+          "type": "Bot",
+          "contributions": 3
+        },
+        {
+          "login": "pszlazak",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "shaoran",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "aneeshusa",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "Andres-devp",
+          "type": "User",
+          "contributions": 3
+        },
+        {
+          "login": "AshayK003",
           "type": "User",
           "contributions": 3
         },
@@ -11124,17 +11139,7 @@
           "contributions": 3
         },
         {
-          "login": "scop",
-          "type": "User",
-          "contributions": 2
-        },
-        {
-          "login": "Timotty",
-          "type": "User",
-          "contributions": 2
-        },
-        {
-          "login": "thejesh23",
+          "login": "gunungpw",
           "type": "User",
           "contributions": 2
         },
@@ -11146,6 +11151,11 @@
         {
           "login": "Stijn de Gooijer",
           "type": "Anonymous",
+          "contributions": 2
+        },
+        {
+          "login": "SpiliosDimakopoulos",
+          "type": "User",
           "contributions": 2
         },
         {
@@ -11187,25 +11197,15 @@
           "login": "ofek",
           "type": "User",
           "contributions": 2
-        },
-        {
-          "login": "MoonsvnLyn",
-          "type": "Anonymous",
-          "contributions": 2
-        },
-        {
-          "login": "meliache",
-          "type": "User",
-          "contributions": 2
         }
       ]
     },
     {
       "repo": "scrapy/scrapy",
-      "stars": 65932,
+      "stars": 66018,
       "archived": false,
       "license": "BSD-3-Clause",
-      "totalContributors": 800,
+      "totalContributors": 769,
       "contributors": [
         {
           "login": "pablohoffman",
@@ -11215,7 +11215,7 @@
         {
           "login": "wRAR",
           "type": "User",
-          "contributions": 1461
+          "contributions": 1462
         },
         {
           "login": "dangra",
@@ -11623,12 +11623,17 @@
           "contributions": 9
         },
         {
+          "login": "lucywang000",
+          "type": "User",
+          "contributions": 9
+        },
+        {
           "login": "Alexander Sibiryakov",
           "type": "Anonymous",
           "contributions": 9
         },
         {
-          "login": "lucywang000",
+          "login": "hygorcluz",
           "type": "User",
           "contributions": 9
         },
@@ -11639,11 +11644,6 @@
         },
         {
           "login": "DamianCanabal",
-          "type": "User",
-          "contributions": 8
-        },
-        {
-          "login": "hygorcluz",
           "type": "User",
           "contributions": 8
         },
@@ -11711,10 +11711,10 @@
     },
     {
       "repo": "celery/celery",
-      "stars": 29382,
+      "stars": 29434,
       "archived": false,
       "license": "NOASSERTION",
-      "totalContributors": 1700,
+      "totalContributors": 1653,
       "contributors": [
         {
           "login": "ask",
@@ -11744,7 +11744,7 @@
         {
           "login": "dependabot[bot]",
           "type": "Bot",
-          "contributions": 193
+          "contributions": 194
         },
         {
           "login": "mher",

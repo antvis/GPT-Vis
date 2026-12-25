@@ -77,7 +77,7 @@ export type RepoStats = {
   name: string;
   category: CategoryKey;
   stars: number;
-  /** GitHub contributors 分页推算的贡献者总数（含匿名邮箱提交者） */
+  /** contributors 分页统计的贡献者总数（含匿名邮箱提交者；末页读取实际条数） */
   contributorCount: number;
   license: string | null;
   archived: boolean;

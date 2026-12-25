@@ -50,12 +50,18 @@ export default function PythonMaintainersDashboard() {
   const [metric, setMetric] = useState<MetricKey>('top10');
   const [selected, setSelected] = useState(DEFAULT_REPO);
 
+  const scope = useMemo(
+    () => repos.filter((repo) => category === 'all' || repo.category === category),
+    [category],
+  );
   const shown = useMemo(
-    () =>
-      repos
-        .filter((repo) => category === 'all' || repo.category === category)
-        .sort((left, right) => shareOf(right, metric) - shareOf(left, metric)),
-    [category, metric],
+    () => [...scope].sort((left, right) => shareOf(right, metric) - shareOf(left, metric)),
+    [scope, metric],
+  );
+  /** 独立按第 1 名占比取最高，不随“排行依据”切换 */
+  const top1Lead = useMemo(
+    () => [...scope].sort((left, right) => right.top1Share - left.top1Share)[0],
+    [scope],
   );
 
   const selectedRepo = repos.find((repo) => repo.slug === selected) ?? repos[0];
@@ -86,7 +92,7 @@ export default function PythonMaintainersDashboard() {
   const scatterChart = {
     type: 'scatter' as const,
     data: scatterData,
-    axisXTitle: '贡献者数（GitHub 账号，分页统计）',
+    axisXTitle: '贡献者数（含匿名提交者，分页统计）',
     axisYTitle: '前 10 名贡献者占比（%）',
     style: { palette: [tierColors.high, tierColors.mid, tierColors.low] },
   };
@@ -104,7 +110,6 @@ export default function PythonMaintainersDashboard() {
 
   const medianTop10 = median(shown.map((repo) => repo.top10Share));
   const highCount = shown.filter((repo) => repo.tier === 'high').length;
-  const lead = shown[0];
 
   const bands = useMemo(() => {
     const band = (min: number, max: number) => {
@@ -238,7 +243,7 @@ export default function PythonMaintainersDashboard() {
             <div>
               <dt>第 1 名占比最高</dt>
               <dd>
-                {lead.name} <small>{pct(lead.top1Share)}</small>
+                {top1Lead.name} <small>{pct(top1Lead.top1Share)}</small>
               </dd>
             </div>
           </dl>
@@ -279,6 +284,7 @@ export default function PythonMaintainersDashboard() {
                 <p>横轴：贡献者数 · 纵轴：前 10 名占比 · 点大小：Star 数</p>
               </div>
               <p className={local.chartNote}>
+                横轴为 contributors 分页统计的贡献者总数，含未关联 GitHub 账号的匿名邮箱提交者；
                 颜色按前 10 名占比分档：高度集中（≥ 85%）、较集中（70–85%）、相对分散（&lt; 70%）。
               </p>
               <LiveChart
@@ -341,7 +347,7 @@ export default function PythonMaintainersDashboard() {
                     <strong>{number(selectedRepo.stars)}</strong> Stars
                   </span>
                   <span className={local.badge}>
-                    贡献者 <strong>{number(selectedRepo.contributorCount)}</strong> 人
+                    贡献者数 <strong>{number(selectedRepo.contributorCount)}</strong>（含匿名）
                   </span>
                   <span className={local.badge}>
                     档位{' '}
@@ -514,8 +520,8 @@ export default function PythonMaintainersDashboard() {
               <li>
                 “贡献数”是 contributors 接口返回的默认分支提交数，每个项目只取前 100
                 名。占比计算时剔除机器人（<code>type=Bot</code> 或登录名以 bot
-                结尾）与匿名邮箱条目； “贡献者数”则由分页 Link
-                头推算，包含匿名提交者，因此与占比分母口径不同。
+                结尾）与匿名邮箱条目； “贡献者数”则由分页 Link 头定位末页并读取末页实际条数，
+                按（末页 − 1）× 100 + 末页条数 计算，包含匿名提交者，因此与占比分母口径不同。
               </li>
               <li>
                 第 1 名 / 前 10 名占比 = 对应账号提交数 ÷ 前 100 名内 GitHub 账号提交数合计；档位：≥
@@ -533,7 +539,7 @@ export default function PythonMaintainersDashboard() {
             <p className={local.methodMeta}>
               {repos.length} 个项目 ·{' '}
               {number(repos.reduce((sum, repo) => sum + repo.contributorCount, 0))}{' '}
-              名贡献者（分页统计） · 前 100 名共{' '}
+              名贡献者（分页统计，含匿名提交者） · 前 100 名共{' '}
               {number(repos.reduce((sum, repo) => sum + repo.accounts.length, 0))} 个可识别 GitHub
               账号
             </p>
