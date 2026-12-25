@@ -24,7 +24,7 @@ GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置�
 - `type` 选择标注。公共 TypeScript 入口为 `Annotation<T>`，`T` 是原始数据行。
 - `data` 描述原始数据目标、位置或表格字段。使用图表原始字段，不传渲染库内部配置。对象选择器按全部给定字段等值匹配；对象数组取并集，重复目标不重复计数。
 - `n`、`threshold`、`range`、`p`、`weight`、`minProminence`、`minDistance` 等算法参数放在 `data` 外层。
-- [`label`](/docs/reference/annotation-options#label) 遵循共用标签规则：省略时使用分析标注默认说明，传完整字符串覆盖，传 `""` 隐藏。
+- [`label`](/docs/reference/annotation-options#label) 省略时使用该标注的默认行为，传完整字符串显示指定文字，传 `""` 隐藏标签。
 - 自动生成的数值可通过 D3 `format` 单独设置，例如 `{ type: 'maxY', format: '.2%' }`。它不改写自定义文字、日期字符串或名次，也不影响其他组件的[数值格式](/zh/docs/charts#number-format)。
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
@@ -245,7 +245,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 [`trendLine`](/zh/examples/annotations/trendLine)（源码预览）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板使用本面板的全部输入行，每行权重相同，不受 `group`、散点大小或图例显隐影响。只传入抽样数据时，拟合线也只代表这批样本。
 
-拟合线只覆盖观测到的 X 范围，不扩大坐标轴。至少需要两个不同的 X 值；Y 恒定时绘制水平线。可用 `label` 添加文字。
+拟合线只覆盖观测到的 X 范围，不扩大坐标轴。至少需要两个不同的 X 值；Y 恒定时绘制水平线。拟合线默认不显示标签。要添加文字，可用 `{ "type": "trendLine", "label": "线性拟合" }`。
 
 绘制拟合线时，散点默认淡化。`style.mark.point` 中显式设置的透明度和散点高亮优先。下例中，总体拟合线向下，两个地区的拟合线都向上：
 

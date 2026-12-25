@@ -24,7 +24,7 @@ The mean uses the chart’s existing `value` mapping. It draws a dashed referenc
 - `type` chooses the annotation. The public TypeScript entry is `Annotation<T>`, where `T` is an original data row.
 - `data` identifies original rows, positions, or table fields. Use chart data fields, not renderer internals. Object selectors match all supplied fields; arrays select their union without duplicate counting.
 - Algorithm options such as `n`, `threshold`, `range`, `p`, `weight`, `minProminence`, and `minDistance` stay outside `data`.
-- [`label`](/docs/reference/annotation-options#label) uses the shared label rules: omit it for the analysis default, pass a complete string to replace the text, or pass `""` to hide it.
+- [`label`](/docs/reference/annotation-options#label): omit it to use the annotation's default behavior, pass a complete string to show that text, or pass `""` to hide the label.
 - Use a D3 `format` for generated numbers, for example `{ type: 'maxY', format: '.2%' }`. It leaves custom text, date strings, ranks and other components' [number formats](/docs/charts#number-format) unchanged.
 - [`style`](/docs/reference/annotation-options#annotation-style) uses `AnnotationStyle<Type>` for the fields supported by that annotation. Defaults follow the chart theme; crossing arrows preserve green/red directional meaning. Do not pass internal `shape` or `halo` to point or highlight.
 - Prefer one primary emphasis such as `topN`, `group`, or `thresholdHighlight` per chart, optionally combined with reference lines or ranges. Style precedence between different emphasis types on the same marks is not a supported contract.
@@ -247,7 +247,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 [`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel uses all its input rows equally, regardless of `group`, point size or legend visibility. A sample yields a sample fit, not a population fit.
 
-The line spans the observed X range without expanding the axes. It requires at least two distinct X values. Constant Y produces a horizontal line. Set `label` to add text.
+The line spans the observed X range without expanding the axes. It requires at least two distinct X values. Constant Y produces a horizontal line. The line has no label by default. To add one, use `{ "type": "trendLine", "label": "Linear fit" }`.
 
 Points dim by default when the line is drawn. Explicit opacity settings in `style.mark.point` and point highlights take precedence. In this example the overall line slopes down while both regional lines slope up:
 

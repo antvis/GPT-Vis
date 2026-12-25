@@ -24,11 +24,13 @@ The options remain flat: `label` contains the text and `style` controls appearan
 
 ## Label
 
-| Value    | Result                                                                                                                 |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Omitted  | Analysis annotations generate their default text. Drawing primitives have no generated label; `text` requires `label`. |
-| A string | Replace the generated text with the complete string.                                                                   |
-| `""`     | Hide the annotation label.                                                                                             |
+| Value    | Result                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Omitted  | Use the annotation's default. For example, `mean` shows a label, while `trendLine` draws only the line. |
+| A string | Show the supplied text instead of any default label.                                                    |
+| `""`     | Hide the annotation label.                                                                              |
+
+Drawing primitives do not generate labels. The `text` primitive requires `label`.
 
 `label` is always a string, not a style object or a template. Placeholders such as `{rank}` and `{value}` are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. `group` uses one shared explanation for a custom label; `contribution` uses one combined explanation. `quadrant.labels` names the four regions separately, while `label: ""` hides all quadrant text.
 

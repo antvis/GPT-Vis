@@ -9,7 +9,7 @@
 - `type` 选择标注能力。
 - `data` 描述作用的数据、位置或字段映射。使用原始字段，不传 G2/G6 内部 ID、坐标映射函数或绘制配置。
 - `n`、`threshold`、`range`、`minProminence`、`minDistance` 等专有参数放外层。
-- `label` 是完整文字；`style` 控制外观。省略分析标注的 label 使用默认说明，显式字符串替换说明，空字符串隐藏说明。本期不支持 `{rank}`、`{value}` 等模板变量。
+- `label` 是完整文字；`style` 控制外观。省略 `label` 时使用该标注的默认行为，显式字符串显示指定文字，空字符串隐藏说明。本期不支持 `{rank}`、`{value}` 等模板变量。
 - 默认视觉跟随主题；只在有明确表达要求时覆盖样式。不要给 point/highlight 添加 shape、halo 等未开放配置。
 - 同一图表推荐只选择一种主分析强调，例如 topN、group 或 thresholdHighlight；可搭配 path、range、point、text 提供参照和说明。本期不保证不同分析强调同时修改同一图形时的样式优先级。
 
@@ -238,6 +238,8 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 ### 散点拟合线
 
 `trendLine`（源码预览）仅支持 `method: "linear"`（默认）。对每个面板的全部输入行做带截距的普通最小二乘拟合，只覆盖观测 X 范围。至少需要两个不同的 X 值，Y 恒定时绘制水平线。`group`、点大小和图例显隐不影响拟合。比较分层和总体时，在 `facet.chart.annotations` 中配置一次，并设置 `includeOverall: true`。
+
+拟合线默认不显示标签。要添加文字，可用 `{ "type": "trendLine", "label": "线性拟合" }`。
 
 绘制拟合线时，散点默认淡化，无需另设透明度。要保留原有点样式，可设 `style.mark.point.opacity: 1`。
 
