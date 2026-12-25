@@ -145,6 +145,21 @@ describe('bullet rendering', () => {
 });
 
 describe('bullet layout', () => {
+  it.each([true, false])('respects explicit category axis styles (compact: %s)', (compact) => {
+    Bullet(options).render({
+      data: config.data,
+      compact,
+      axisXLabel: true,
+      style: { axis: { tick: true, labelSpacing: 0 } },
+    });
+    expect(chartOptions.at(-1).axis.x).toMatchObject({
+      label: true,
+      tick: true,
+      line: false,
+      labelSpacing: 0,
+    });
+  });
+
   it('keeps a signed scale, themed target separators and custom series names in compact rows', () => {
     Bullet({ ...options, width: 302, height: 76, theme: 'dark' }).render({
       data: [{ category: 'A', measures: [-1], targets: [3], total: '-1 kg' }],

@@ -1,5 +1,6 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
+import type { AxisStyleOverrides } from '../../theme/g2';
 import type { AxisLabelConfig, VisualizationOptions } from '../../types';
 import type { CompactMode } from '../compact';
 import { resolveContainer } from '../container';
@@ -7,6 +8,7 @@ import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
 
 type CartesianAxisOptions = AxisLabelConfig & {
+  axisOverrides?: AxisStyleOverrides;
   chart?: AxisChart;
   container?: VisualizationOptions['container'];
   chartWidth?: number;
@@ -128,21 +130,25 @@ function isBulletAxis(options: CompactAxisOptions): options is BulletAxisOptions
 }
 
 function compactAxes(options: CompactAxisOptions, theme: Theme) {
+  const bullet = isBulletAxis(options);
   // G2 measures the positional theme but renders the channel theme. With no outer
   // margin, both passes need the same title spacing and font size.
-  function channel(label = false, title: string | false = false, style?: Theme['axis']) {
+  function channel(key: 'x' | 'y', label = false, title: string | false = false) {
     if (!label && !title) return false as const;
+    const style = key === 'x' ? theme.axisX : theme.axisY;
     return {
       label,
       title,
       line: false,
       tick: false,
+      ...((key === 'x' || bullet || !label) && { grid: false }),
+      ...((key === 'x' || !bullet) && { labelSpacing: bullet ? 10 : 4 }),
+      ...options.axisOverrides,
       ...(title && { titleSpacing: style?.titleSpacing, titleFontSize: style?.titleFontSize }),
     };
   }
-  const x = channel(options.axisXLabel, options.axisXTitle, theme.axisX);
-  const y = channel(options.axisYLabel, options.axisYTitle, theme.axisY);
-  const bullet = isBulletAxis(options);
+  const x = channel('x', options.axisXLabel, options.axisXTitle);
+  const y = channel('y', options.axisYLabel, options.axisYTitle);
   const transposed = bullet && options.chart.transposed;
   const left = transposed ? x : y;
   const bottom = transposed ? y : x;
@@ -172,7 +178,7 @@ function getCompactBulletAxis(options: BulletAxisOptions, theme: Theme) {
   const { x, y, layout } = compactAxes(options, theme);
   return {
     axis: (x || y) && {
-      x: x && { ...axis.x, ...x, grid: false, labelSpacing: 10 },
+      x: x && { ...axis.x, ...x },
       y: y && { ...axis.y, ...y },
     },
     valueScale: { ...valueScale, nice: false },
@@ -188,7 +194,7 @@ function getCompactTimeAxis(options: TimeAxisOptions, theme: Theme) {
   return {
     axis: labels && {
       x: x && { ...labels.x, ...x },
-      y: y && { ...labels.y, ...y, ...(!y.label && { grid: false }) },
+      y: y && { ...labels.y, ...y },
     },
     timeScale: data.every(({ time }) => typeof time === 'number')
       ? { nice: false }
@@ -204,15 +210,13 @@ function getCompactTimeAxis(options: TimeAxisOptions, theme: Theme) {
 function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: TimeAxisOptions) {
   const ticks = extent?.ticks;
   const formatY = getAxisFormatter(axisYFormat, locale);
-  const axis = { labelAutoRotate: false, labelSpacing: 4 };
   const times = [...new Set(data.map((d) => d.time))];
   if (times.every((time): time is number => typeof time === 'number')) times.sort((a, b) => a - b);
   const last = times.length - 1;
   const dates = times.filter((_, i) => i === 0 || i === Math.floor(last / 2) || i === last);
   return {
     x: {
-      ...axis,
-      grid: false,
+      labelAutoRotate: false,
       labelFormatter: resolveNumberFormatter(axisXFormat),
       tickMethod: () => dates,
       labelTextAlign: (_: unknown, i: number) =>
@@ -225,7 +229,7 @@ function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: Ti
               : 'center',
     },
     y: {
-      ...axis,
+      labelAutoRotate: false,
       gridFilter: () => true,
       tickMethod: (min: number, max: number) => ticks ?? [min, max],
       labelFormatter: (value: number, i: number) =>
@@ -339,7 +343,11 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
         ...(formatX && { labelFormatter: formatX }),
       }),
       ...(categoryY ? { grid: theme.axisY?.grid ?? true } : {}),
-      ...(options.chart?.type === 'bullet' ? { tick: false, line: false } : {}),
+      ...(options.chart?.type === 'bullet' && {
+        tick: false,
+        line: false,
+        ...options.axisOverrides,
+      }),
     },
     y: {
       title: axisYTitle || false,
@@ -348,7 +356,7 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
         ? { ...categoryY.labels, grid: false }
         : { ...numericLabels, labelFormatter: formatY }),
       ...(rules.transposed ? horizontalNumericLabels : {}),
-      ...(options.chart?.type === 'bullet' ? { grid: false } : {}),
+      ...(options.chart?.type === 'bullet' && { grid: false, ...options.axisOverrides }),
       ...(value?.zeroLine
         ? {
             gridFilter: (tick: GridTick, index: number, ticks: GridTick[]) =>

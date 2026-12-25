@@ -43,11 +43,14 @@
 
 ## 紧凑模式
 
-以下能力需要支持紧凑趋势图的 SDK，`1.6.1` 尚不支持。`compact` 放在图表顶层，不放进 `style`。集成时由宿主提供容器尺寸，`compact` 不设置宽高。
+以下能力需要支持紧凑布局的 SDK，`1.6.1` 尚不支持。`line`、`area` 和 `bullet` 共用布尔预设 `compact`。先按分析意图选图，再按场景选择布局。容器尺寸由宿主提供。
+
+只生成用户要求改变的项。普通图和紧凑图共用顶层字段，显式值（包括 `false`）只覆盖对应默认值。JSON 和 Syntax 中这些字段与 `compact` 同级，不生成 `compact` 对象、`axisLabels` 或底层轴配置。可见性用布尔值；格式沿用 `axisYFormat`、`tooltip.format`、`label.format` 等已有字段，外观用 `theme` 或 `style`。不要为模仿紧凑效果而手动设置刻度数、边距或删减数据。
 
 - 指标卡：`compact: true`，保留悬浮提示。分组数据可设置 `legend: true` 显示系列图例，面板已有共享图例时不重复显示。
 - 表格静态缩图：再加 `tooltip: false`，同时关闭探针与悬浮标记。
-- 详情图：在 `compact: true` 基础上按需设置 `axisXLabel: true` 显示时间、`axisYLabel: true` 显示数值范围。Syntax 中三个字段各占一行，均不缩进。显式传入的图表标题和轴标题仍会显示。
+- 迷你趋势图只保留时间：`compact: true, axisXLabel: true`，不必再写 `axisYLabel: false`。需要数值范围时再加 `axisYLabel: true`。显式传入的图表标题和轴标题仍会显示。
+- 普通趋势图只隐藏时间刻度文字：`axisXLabel: false`，省略 `compact`。
 
 ```json
 {

@@ -109,6 +109,7 @@ export const Bullet = ({
         chart: { type: 'bullet', transposed, values },
         compact,
         xValues: categories,
+        axisOverrides: appearance.axisOverrides,
         axisXLabel: config.axisXLabel,
         axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,

@@ -55,6 +55,17 @@ describe.each([
     expect(tooltip.items[0](data[0])).toEqual({ name: 1, value: '1,000' });
   });
 
+  it('keeps sparse times and the remaining defaults when the user styles the time axis', () => {
+    const data = [1, 2, 3, 4, 5].map((time) => ({ time, value: time, group: 'A' }));
+    const { view } = render({ data, axisXLabel: true, style: { axis: { line: true } } });
+    expect(view).toMatchObject({
+      axis: { x: { label: true, line: true, tick: false, grid: false }, y: false },
+      legend: false,
+      animate: false,
+    });
+    expect(view.axis.x.tickMethod()).toEqual([1, 3, 5]);
+  });
+
   it('honors explicit titles and independent labels in both layouts', () => {
     const data = [{ time: 'Mon', value: 42 }];
     const config = {

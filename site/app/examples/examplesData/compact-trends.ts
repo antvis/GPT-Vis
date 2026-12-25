@@ -7,21 +7,23 @@ export const compactTrendOptions = [
     property: 'compact',
     type: 'optional',
     valueType: 'boolean',
-    description: 'Use a compact layout. Axis labels and the legend are hidden by default.',
+    description: 'Select compact defaults. Override individual options at the chart level.',
     sdkAvailability,
   },
   {
     property: 'axisXLabel',
     type: 'optional',
     valueType: 'boolean',
-    description: 'Show time labels. Compact charts show the first, middle and last times.',
+    description:
+      'Time labels are on by default. In compact mode, set true to show the first, middle and last times.',
     sdkAvailability,
   },
   {
     property: 'axisYLabel',
     type: 'optional',
     valueType: 'boolean',
-    description: 'Show value axis labels. Compact charts show the range endpoints.',
+    description:
+      'Value axis labels are on by default. In compact mode, set true to show the range endpoints.',
     sdkAvailability,
   },
   {

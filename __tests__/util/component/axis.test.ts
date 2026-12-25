@@ -92,6 +92,20 @@ describe('Cartesian axis label policy', () => {
     },
   );
 
+  it('only overrides the specified appearance fields of visible compact axes', () => {
+    const options = {
+      chart: { type: 'line' },
+      data: [{ time: 'Mon', value: 1 }],
+      compact: getCompact(true),
+      axisOverrides: { line: true, grid: true, labelSpacing: 0 },
+    } as const;
+    expect(getAxis(options).axis).toBe(false);
+    expect(getAxis({ ...options, axisXLabel: true }).axis).toMatchObject({
+      x: { label: true, tick: false, ...options.axisOverrides },
+      y: false,
+    });
+  });
+
   it('keeps axis titles independent of labels and only reserves the visible edges', () => {
     const options = {
       chart: { type: 'line' },

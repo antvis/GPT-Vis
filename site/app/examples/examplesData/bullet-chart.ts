@@ -143,22 +143,23 @@ export const bulletChartData = {
             property: 'compact',
             type: 'optional',
             valueType: 'boolean',
-            description:
-              'Use a compact layout. Axis labels, the legend and bar labels are hidden by default.',
+            description: 'Select compact defaults. Override individual options at the chart level.',
             sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {
             property: 'axisXLabel',
             type: 'optional',
             valueType: 'boolean',
-            description: 'Show category names, regardless of orientation.',
+            description:
+              'Category names in either orientation. On by default, off in compact mode.',
             sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {
             property: 'axisYLabel',
             type: 'optional',
             valueType: 'boolean',
-            description: 'Show value axis labels, regardless of orientation.',
+            description:
+              'Value axis labels in either orientation. On by default, off in compact mode.',
             sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {
@@ -187,7 +188,7 @@ export const bulletChartData = {
             type: 'optional',
             valueType: 'boolean | { format: string }',
             description:
-              'Use false to hide value labels, or set a D3 format for the displayed numbers.',
+              'Values on bars. On by default, off in compact mode. Set true or provide a D3 format to show them.',
           },
           {
             property: 'axisXTitle',

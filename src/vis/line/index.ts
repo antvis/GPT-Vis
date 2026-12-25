@@ -131,6 +131,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
         compact,
         data,
         extent,
+        axisOverrides: appearance.axisOverrides,
         axisXLabel: config.axisXLabel,
         axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,

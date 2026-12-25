@@ -28,18 +28,32 @@ See live label examples for [bar](/examples/bar-chart#visual-examples), [column]
 
 Bar, column, and waterfall charts hide overlapping value labels, giving priority to the minimum and maximum values. This also applies to grouped and stacked bars and columns. Enabling labels does not guarantee that every value fits. Hover over a mark to see its value in the tooltip, or enlarge the chart to let hidden labels reappear.
 
-<h2 id="compact">Compact trends</h2>
+<h2 id="compact">Compact layout and overrides</h2>
 
-Source preview, not available in `1.6.1`. Try the [line](/examples/line-chart#visual-examples) and [area](/examples/area-chart#visual-examples) examples in JSON or Syntax. `compact: true` selects layout defaults. The host still sets the container size.
+Source preview, not available in `1.6.1`. [Line](/examples/line-chart#options), [area](/examples/area-chart#options) and [bullet](/examples/bullet-chart#options) charts share the `compact` boolean. The host still sets the container size.
 
-Line, area and bullet charts accept `axisXLabel` and `axisYLabel` at the top level. Each defaults to `true` in regular layouts and `false` in compact layouts. Set either one independently. Explicit `title`, `subtitle` (with `title`), `axisXTitle` and `axisYTitle` still appear. Axis titles do not turn on tick labels.
+**Specify only what should change.** `compact: true` selects a set of defaults. Both layouts use the same top-level fields. An explicit value, including `false`, overrides only that option. In JSON and Syntax, put these fields alongside `compact`.
+
+Choose one of the three calls: show just the trend, add times 1, 3 and 5, or hide only time labels in a regular chart.
+
+```ts
+const data = [32, 45, 38, 56, 48].map((value, i) => ({ time: i + 1, value }));
+chart.render({ type: 'line', data, compact: true });
+chart.render({ type: 'line', data, compact: true, axisXLabel: true });
+chart.render({ type: 'line', data, axisXLabel: false });
+```
+
+`axisXLabel` and `axisYLabel` control tick labels independently. Both are on by default in regular layouts and off in compact layouts. Showing time labels keeps the sparse ticks, hidden value labels and hidden legend. Explicit `title`, `subtitle` (with `title`), `axisXTitle` and `axisYTitle` still appear. Axis titles do not turn on tick labels.
+
+Use `theme` and `style` for appearance. Adding `style: { axis: { line: true } }` to the second example draws the time axis line without restoring tick marks. Styling alone does not enable a hidden axis.
 
 | Context | Configuration | Result |
 | --- | --- | --- |
 | Metric card | `compact: true` | Hide axis labels and legends by default. Skip entrance animations and keep tooltips, themes and annotations. |
 | Static table cell | `compact: true, tooltip: false` | Also disable the tooltip, crosshair and hover marker. |
 | Grouped trend | `compact: true, legend: true` | Show the series legend unless the panel already provides one. |
-| Detail view | `compact: true, axisXLabel: true, axisYLabel: true` | Show the first, middle and last times and the value range without axis lines or tick marks. |
+| Trend detail | `compact: true, axisXLabel: true, axisYLabel: true` | Show the first, middle and last times and the value range. Axis lines and tick marks are off by default. |
+| Bullet chart | `compact: true, axisXLabel: true, label: true` | Show category names and values on bars without value axis labels. |
 
 ![A high point places the line tooltip at the bottom; a low point places the area tooltip at the top.](/images/compact-trends.png)
 
