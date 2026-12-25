@@ -1,6 +1,6 @@
 import type { Annotation } from '../../../../src';
 import { compactTrendExample, compactTrendOptions } from './compact-trends';
-import { seriesLineTypeOptions } from './line-style';
+import { lineTypePreview, seriesLineTypeOptions } from './line-style';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
   time: index + 1,
@@ -263,8 +263,7 @@ export const lineChartData = {
     {
       title: 'Dashed prior window',
       description: 'Compare daily values and two rolling means on the same dates.',
-      sdkCapabilities: ['lineType'] as const,
-      dsl: undefined,
+      ...lineTypePreview,
       json: {
         type: 'line',
         axisYTitle: 'Active users',
@@ -287,6 +286,27 @@ export const lineChartData = {
         style: {
           series: { 'Prior 7-day mean': { line: { type: 'dashed' } } },
           palette: ['#8898AC', '#225BA7', '#84652F'],
+        },
+      },
+    },
+    {
+      title: 'Solid, dashed and dotted lines',
+      description:
+        'Actuals are solid, forecasts are dashed, and the target inherits the dotted default.',
+      ...lineTypePreview,
+      json: {
+        type: 'line',
+        data: [12, 16, 13, 19, 21, 18, 23].flatMap((value, index) => {
+          const time = `Day ${index + 1}`;
+          return [
+            { time, group: 'Actual', value },
+            { time, group: 'Forecast', value: 9 + index },
+            { time, group: 'Target', value: 26 },
+          ];
+        }),
+        style: {
+          mark: { line: { type: 'dotted' } },
+          series: { Actual: { line: { type: 'solid' } }, Forecast: { line: { type: 'dashed' } } },
         },
       },
     },

@@ -1,5 +1,7 @@
 import { SDK_AVAILABILITY } from '../sdk-availability';
 
+export const lineTypePreview = { sdkCapabilities: ['lineType'], dsl: undefined } as const;
+
 export const lineTypeOption = {
   property: 'style.mark.line.type',
   type: 'optional',
