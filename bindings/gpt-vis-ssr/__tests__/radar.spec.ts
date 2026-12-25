@@ -212,4 +212,19 @@ describe('SSR render', () => {
     expect(vis.toBuffer().length).toBeGreaterThan(0);
     vis.destroy();
   });
+
+  it.each([false, true])('radar with positive and negative values, align=%s', async (align) => {
+    const vis = await render({
+      type: 'radar',
+      align,
+      data: [
+        { name: 'Q1', value: 24 },
+        { name: 'Q2', value: -12 },
+        { name: 'Q3', value: 8 },
+      ],
+    });
+
+    expect(vis.toBuffer().length).toBeGreaterThan(0);
+    vis.destroy();
+  });
 });

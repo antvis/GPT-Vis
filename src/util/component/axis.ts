@@ -77,6 +77,8 @@ type GridTick = { label: string };
 type RadarAxisOptions = {
   positions: number;
   align: boolean;
+  /** Raw [min, max] of each axis, including zero. */
+  extents?: readonly (readonly [number, number])[];
   axisYFormat?: string;
   locale?: string;
 };
@@ -203,20 +205,67 @@ function getMatrixAxis(options: MatrixAxisOptions, theme: Theme) {
   return { axis };
 }
 
-function getRadarAxis({ positions, align, axisYFormat, locale }: RadarAxisOptions, theme: Theme) {
+function getRadarAxis(
+  { positions, align, extents = [], axisYFormat, locale }: RadarAxisOptions,
+  theme: Theme,
+) {
+  // Without negative values, zero is the center of every axis.
+  const signed = extents.some(([min]) => min < 0);
   const axis = Object.fromEntries(
-    Array.from({ length: positions }, (_, index) => [
-      index === 0 ? 'position' : `position${index}`,
-      {
-        label: !align || index === 0,
-        labelFormatter: getAxisFormatter(axisYFormat, locale),
-        tickFilter: (_: string, tick: number) => index === 0 || tick !== 0,
-        grid: index === 0,
-        ...theme.axis,
-      },
-    ]),
+    Array.from({ length: positions }, (_, index) => {
+      const labelFormatter = getAxisFormatter(axisYFormat, locale);
+      const [min, max] = extents[index] ?? [0, 0];
+      const zeroRing = align && index === 1 && min < 0 && max > 0;
+      return [
+        index === 0 ? 'position' : `position${index}`,
+        {
+          label: !align || index === 0,
+          labelFormatter,
+          tickFilter: (_: unknown, tick: number) => index === 0 || tick !== 0,
+          grid: index === 0,
+          ...theme.axis,
+          ...(signed && !align && getSignedRadarLabels(index)),
+          ...(zeroRing && getZeroRing(theme)),
+        },
+      ];
+    }),
   );
   return { axis };
+}
+
+/**
+ * With independent scales the center is another value on each axis, so it gets no label. An axis
+ * with negative values keeps the labels that tell its range: zero, the outer end and, if there is
+ * room for it, the lowest value next to the center.
+ */
+function getSignedRadarLabels(index: number) {
+  const keep = (_: unknown, tick: number, ticks: readonly unknown[]) => {
+    const zero = ticks.findIndex((value) => Number(value) === 0);
+    if (tick === 0) return false;
+    return zero < 1 || tick === zero || tick === ticks.length - 1 || (tick === 1 && zero > 2);
+  };
+  // The first axis also draws the grid, so it keeps its ticks.
+  return index === 0 ? { labelFilter: keep } : { tickFilter: keep };
+}
+
+/**
+ * The zero line of a shared radar scale. G2 styles all rings of one grid alike, so the second axis
+ * draws this ring as its own grid. It is no data mark: it has no legend item and no tooltip.
+ */
+function getZeroRing(theme: Theme) {
+  const { stroke, strokeOpacity, lineWidth, lineDash } = getZeroLine(theme).style;
+  return {
+    // A grid needs two rings. The first tick is the center, where a ring has no size.
+    tickFilter: (value: unknown, tick: number) => tick === 0 || Number(value) === 0,
+    // The radar styles of the G2 theme take precedence over plain axis options.
+    important: {
+      grid: true,
+      gridStroke: stroke,
+      gridStrokeOpacity: strokeOpacity,
+      gridLineWidth: lineWidth,
+      gridLineDash: lineDash,
+    },
+  };
 }
 
 /** GPT-Vis policy only; component handles text truncation and overlap hiding. */
