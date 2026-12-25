@@ -221,7 +221,9 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
       let samples: { x: number; lower: number; upper: number; segment: number }[] = [];
       return context.createMark(annotation, {
         nativeType: band ? 'area' : x && y ? 'range' : x !== undefined ? 'rangeX' : 'rangeY',
-        rangeHighlight: annotation.highlight ? fill : undefined,
+        trackGeometry: annotation.highlight
+          ? context.paint.overlay(['line', 'interval', 'point'], fill)
+          : undefined,
         encode: band ? { y1: () => 0 } : undefined,
         data: band
           ? () => {

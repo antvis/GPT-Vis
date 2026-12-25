@@ -1,7 +1,7 @@
 import type { AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
-import type { G2AnnotationContext, MarkElement } from '../runtime/g2';
+import type { G2AnnotationContext } from '../runtime';
 import { formatNumber, numericRows, selectRows } from '../utils';
 import { highlight } from './highlight';
 import { path } from './path';
@@ -106,68 +106,48 @@ const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context
         throw new Error('Invalid annotation: line thresholds must select complete series.');
     }
   }
-  const original = new Map<MarkElement, { key: string; paint: string }>();
-  const reset = () => {
-    for (const [element, { key, paint }] of original) element.setAttribute(key, paint);
-  };
-  return {
-    update: () => {
-      const elements = context.getSourcePaintChannels();
-      for (const element of original.keys()) if (!elements.has(element)) original.delete(element);
-      reset();
-      const coordinate = context.getCoordinate();
-      const pointAt = (value: number) =>
-        coordinate.map([0.5, context.axisValue('y', value)]) as Point;
-      for (const [element, key] of elements) {
-        const rows = context.getSourceData(element);
-        const active = selections.filter((selection) =>
-          rows.every((row) => selection.rows.includes(row)),
-        );
-        if (!active.length) continue;
-        const first = active[0].annotation;
-        const a = pointAt(first.threshold);
-        const b = pointAt(first.threshold + Math.max(1, Math.abs(first.threshold)) * 1e-6);
-        const horizontal = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
-        const dimension = horizontal ? 0 : 1;
-        const increasing = b[dimension] > a[dimension];
-        // Coordinate direction may reverse after transposition or scale inversion.
-        const regions = active.map(({ annotation, color }) => ({
-          position: pointAt(annotation.threshold)[dimension],
-          inclusive: annotation.inclusive,
-          greater: (annotation.direction ?? 'above') === 'above' ? increasing : !increasing,
-          color,
-        }));
-        if (!original.has(element))
-          original.set(element, { key, paint: element.getAttribute(key) as string });
-        const base = original.get(element)!.paint;
-        const { min, max } = element.getLocalBounds();
-        const center = (min[dimension] + max[dimension]) / 2;
-        let paint = thresholdPaint(
-          element.markType === 'area' ? 'transparent' : base,
-          element.markType === 'point' ? center : min[dimension],
-          element.markType === 'point' ? center : max[dimension],
-          regions,
-          horizontal,
-        );
-        if (element.markType === 'area') {
-          if (paint === 'transparent') continue;
-          const background = base.includes('gradient(')
-            ? base
-            : `linear-gradient(0deg, ${base} 0%, ${base} 100%)`;
-          const region = paint.includes('gradient(')
-            ? paint
-            : `linear-gradient(0deg, ${paint} 0%, ${paint} 100%)`;
-          // Native layered fills retain the theme gradient beneath a transparent region mask.
-          paint = `${background}, ${region}`;
-        }
-        element.setAttribute(key, paint);
-      }
-    },
-    cleanup: () => {
-      reset();
-      original.clear();
-    },
-  };
+  const pointAt = (value: number) =>
+    context.getCoordinate().map([0.5, context.axisValue('y', value)]) as Point;
+  context.paint.transform((element, base) => {
+    const rows = context.getSourceData(element);
+    const active = selections.filter((selection) =>
+      rows.every((row) => selection.rows.includes(row)),
+    );
+    if (!active.length) return;
+    const first = active[0].annotation;
+    const a = pointAt(first.threshold);
+    const b = pointAt(first.threshold + Math.max(1, Math.abs(first.threshold)) * 1e-6);
+    const horizontal = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
+    const dimension = horizontal ? 0 : 1;
+    const increasing = b[dimension] > a[dimension];
+    // Coordinate direction may reverse after transposition or scale inversion.
+    const regions = active.map(({ annotation, color }) => ({
+      position: pointAt(annotation.threshold)[dimension],
+      inclusive: annotation.inclusive,
+      greater: (annotation.direction ?? 'above') === 'above' ? increasing : !increasing,
+      color,
+    }));
+    const { min, max } = element.getLocalBounds();
+    const center = (min[dimension] + max[dimension]) / 2;
+    const paint = thresholdPaint(
+      element.markType === 'area' ? 'transparent' : base,
+      element.markType === 'point' ? center : min[dimension],
+      element.markType === 'point' ? center : max[dimension],
+      regions,
+      horizontal,
+    );
+    if (element.markType !== 'area') return paint;
+    if (paint === 'transparent') return;
+    const background = base.includes('gradient(')
+      ? base
+      : `linear-gradient(0deg, ${base} 0%, ${base} 100%)`;
+    const region = paint.includes('gradient(')
+      ? paint
+      : `linear-gradient(0deg, ${paint} 0%, ${paint} 100%)`;
+    // Native layered fills retain the theme gradient beneath a transparent region mask.
+    return `${background}, ${region}`;
+  });
+  return {};
 };
 
 function getColor<T extends object>(

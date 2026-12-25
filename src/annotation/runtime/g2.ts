@@ -23,7 +23,7 @@ import {
   type Point,
   type Segment,
 } from '../layout';
-import { createRangeHighlight } from '../range-highlight';
+import { createMarkPaint } from '../paint';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
 import { applySourceDomains, extendSourceScales, type AxisExtent, type Domains } from '../scale';
@@ -104,7 +104,7 @@ export interface G2AnnotationContext<T extends object> {
     annotation: MarkAnnotation<T>,
   ): Record<string, unknown> & { wordWrapWidth(): number };
   getScene(): Scene;
-  getSourcePaintChannels(): Map<MarkElement, 'fill' | 'stroke'>;
+  paint: Pick<ReturnType<typeof createMarkPaint>, 'transform' | 'overlay' | 'pointColorAt'>;
   getSourceData(element: MarkElement): T[];
   isVisible(data: AnnotationData<T>): boolean;
   getCoordinate(): View['coordinate'];
@@ -145,7 +145,7 @@ interface G2MarkDefinition {
   labelGap?: number;
   layer?: keyof typeof markLayers;
   point?: PointEffect;
-  rangeHighlight?: string;
+  trackGeometry?: (points: number[][][]) => void;
   clip?: boolean;
   /** Resolve annotation-only data after source scales and geometry are available. */
   data?: (coordinate: View['coordinate']) => object[];
@@ -388,18 +388,12 @@ export function bindAnnotations<T extends object>(
   const layers =
     chartType === 'line' || (chartType === 'area' && binding.mini) ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
-  let rangeEffects: ReturnType<typeof createRangeHighlight> | undefined;
-  const rangeColorAt = (anchor: Point) => rangeEffects?.colorAt(anchor);
+  const paint = createMarkPaint(themeObject.point.colorChannel);
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */
   function createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions {
-    const { nativeType, style, point, rangeHighlight } = definition;
-    const effects = point
-      ? (pointEffects ??= createPointEffects(context, rangeColorAt))
-      : undefined;
-    const trackRange = rangeHighlight
-      ? (rangeEffects ??= createRangeHighlight(context)).register(rangeHighlight)
-      : undefined;
+    const { nativeType, style, point } = definition;
+    const effects = point ? (pointEffects ??= createPointEffects(context)) : undefined;
     const layer =
       definition.layer ?? defaultMarkLayers[annotation.type] ?? (point ? 'point' : 'base');
     const native = library[`mark.${nativeType}`] as MarkComponent;
@@ -419,7 +413,7 @@ export function bindAnnotations<T extends object>(
             value[channel] = data.map(() => values[0] ?? definition.encode?.[channel]);
         }
         const resolved = geometry(index, scale, value, coordinate);
-        trackRange?.(resolved[1][0]);
+        definition.trackGeometry?.(resolved[1]);
         if (point) effects?.trackGeometry(point, resolved[1], coordinate);
         return resolved;
       };
@@ -541,17 +535,7 @@ export function bindAnnotations<T extends object>(
     bandWidth: (axis, value) => scaleFor(axis).getBandWidth?.(value) ?? 0,
     createMark,
     getTextStyle,
-    getSourcePaintChannels() {
-      const channels = new Map<MarkElement, 'fill' | 'stroke'>();
-      for (const element of getScene().querySelectorAll('.element') as MarkElement[]) {
-        if (element.__removed__ || element.getAttribute('annotationKind')) continue;
-        const type = element.markType;
-        if (type === 'point') channels.set(element, themeObject.point.colorChannel);
-        else if (type === 'line') channels.set(element, 'stroke');
-        else if (type === 'area' || type === 'interval') channels.set(element, 'fill');
-      }
-      return channels;
-    },
+    paint,
     getSourceData: (element) =>
       element.__data__.seriesIndex
         ? element.__data__.seriesIndex.map((index) => sourceRows[index])
@@ -642,10 +626,8 @@ export function bindAnnotations<T extends object>(
   const updateAnnotations = (): LabelTransform => (labels, view) => {
     if (disposed) return labels;
     coordinate = view.coordinate;
-    // Undo the previous overlay before threshold paint, then apply ranges on top.
-    rangeEffects?.reset();
     result.update?.();
-    rangeEffects?.update();
+    paint.update(context);
     pointEffects?.update();
     return layoutLabels(labels, view);
   };
@@ -719,7 +701,7 @@ export function bindAnnotations<T extends object>(
     disposed = true;
     chart.off('beforedestroy', cleanup);
     if (layouts.length) chart.off('beforechangesize', resize);
-    rangeEffects?.reset();
+    paint.cleanup();
     result.cleanup?.();
     pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);
@@ -738,10 +720,7 @@ type NativePoint = { anchor: Point; element: MarkElement };
 
 const matchesLinePoint = (a: Point, b: Point) => sameAnchor(a, b, pixelTolerance);
 
-function createPointEffects<T extends object>(
-  context: G2AnnotationContext<T>,
-  rangeColorAt: (anchor: Point) => string | undefined,
-) {
+function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
   const line = context.chartType === 'line';
   const owner = Symbol('point');
   const focused = new Map<PointEffect, { anchors: Point[]; dim: number }>();
@@ -851,14 +830,7 @@ function createPointEffects<T extends object>(
     const series = line ? context.getSeriesGeometry() : [];
     for (const { element, point } of points) {
       const { anchor, size, baseColor: haloColor, pulse: animated, halo } = point;
-      const { fill, stroke } = resolvePointColors(
-        context,
-        element,
-        point,
-        native,
-        series,
-        rangeColorAt(anchor),
-      );
+      const { fill, stroke } = resolvePointColors(context, element, point, native, series);
       element.setAttribute('fill', fill);
       element.setAttribute('stroke', stroke);
       if (!halo) continue;
@@ -895,10 +867,10 @@ function resolvePointColors<T extends object>(
   { anchor, baseColor, fill, outline, colorChannel, reuseNative, inheritStroke }: RenderedPoint,
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
-  rangeColor?: string,
 ) {
   const ink =
-    rangeColor ?? (context.mini && !context.mapping.series ? context.defaults.stroke : undefined);
+    context.paint.pointColorAt(anchor) ??
+    (context.mini && !context.mapping.series ? context.defaults.stroke : undefined);
   if (ink && !reuseNative) {
     if (colorChannel === 'stroke' || fill !== undefined)
       return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };
