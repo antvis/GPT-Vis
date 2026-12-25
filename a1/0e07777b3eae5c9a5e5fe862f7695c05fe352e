@@ -1,0 +1,30 @@
+__tests__/annotation/runtime/g2.test.ts
+  s_52d6632198cb5f::t_74612cc40c7967 177-206
+src/annotation/components/side-columns.ts
+  s_52d6632198cb5f::t_07a2b38c359c63 47-48,51
+__tests__/visual/annotations/side-columns/annotation-side-columns-bar-sample-counts.ts
+  s_52d6632198cb5f::t_74612cc40c7967 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "a10e07777b3eae5c9a5e5fe862f7695c05fe352e",
+  "prompts": {},
+  "sessions": {
+    "s_52d6632198cb5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a101-5787-7823-ac0b-9d3b9787624c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_07a2b38c359c63": 12,
+    "t_523b8231eb38c5": 2,
+    "t_5c6b4a53cffd2f": 2,
+    "t_611d1980b61f56": 12,
+    "t_74612cc40c7967": 12
+  }
+}

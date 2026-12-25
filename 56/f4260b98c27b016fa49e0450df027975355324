@@ -1,0 +1,22 @@
+site/app/examples/examplesData/histogram.ts
+  s_4de510cb5361fb::t_6e06709c238a68 38-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "56f4260b98c27b016fa49e0450df027975355324",
+  "prompts": {},
+  "sessions": {
+    "s_4de510cb5361fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278eb-4a21-71b1-9b0b-473b75744570",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_6e06709c238a68": 32
+  }
+}

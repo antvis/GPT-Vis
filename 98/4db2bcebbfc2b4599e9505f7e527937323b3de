@@ -1,0 +1,22 @@
+.github/release.yaml
+  s_b122d9927283be::t_d9d62d0994b253 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "984db2bcebbfc2b4599e9505f7e527937323b3de",
+  "prompts": {},
+  "sessions": {
+    "s_b122d9927283be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d9a-5fc5-7531-af3c-6f6f2ec4daa0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_d9d62d0994b253": 6
+  }
+}

@@ -1,0 +1,111 @@
+src/vis/scatter/index.ts
+  s_67a60f677161f4::t_76e0b132ee8b0d 13,83,190,196
+src/vis/facet/index.ts
+  s_67a60f677161f4::t_be5e5b321981ed 11-12
+  s_67a60f677161f4::t_529c78f3d755a8 13-14
+src/gpt-vis/panel-config.ts
+  s_67a60f677161f4::t_a6fe210dde9fed 1,4-159
+  s_67a60f677161f4::t_529c78f3d755a8 2-3
+src/util/component/panel.ts
+  s_67a60f677161f4::t_216679a2b48243 1-3,13-36,39-56
+  s_67a60f677161f4::t_529c78f3d755a8 37-38
+  s_67a60f677161f4::t_7c4178eb89eabc 59,61
+  s_67a60f677161f4::t_d042334b76b6ed 57
+src/vis/bar/index.ts
+  s_67a60f677161f4::t_76e0b132ee8b0d 91,231,243
+  s_67a60f677161f4::t_7c4178eb89eabc 211
+  s_67a60f677161f4::t_529c78f3d755a8 19-24
+__tests__/annotation/runtime/g2.test.ts
+  s_67a60f677161f4::t_50a1de11b85b23 6,152-175
+__tests__/visual/charts/facet/chart-facet-shared-dynamic-range.ts
+  s_67a60f677161f4::t_d640314405adb8 1-2
+  s_67a60f677161f4::t_b5224a539ff42a 3-27
+__tests__/visual/charts/concat/chart-concat-shared-vertical-contribution-inset.ts
+  s_67a60f677161f4::t_b5224a539ff42a 3-31
+  s_67a60f677161f4::t_4e7158e9009fb8 1-2
+src/vis/concat/index.ts
+  s_67a60f677161f4::t_be5e5b321981ed 9-10
+src/vis/line/index.ts
+  s_67a60f677161f4::t_529c78f3d755a8 14-19
+  s_67a60f677161f4::t_76e0b132ee8b0d 81,220,227
+__tests__/annotation/scale.test.ts
+  s_67a60f677161f4::t_3c7fb79bf43b52 3-9
+src/annotation/runtime/g2.ts
+  s_67a60f677161f4::t_76e0b132ee8b0d 197-204,212,510-511,586,589,602-603,613-614
+  s_67a60f677161f4::t_506331e6f2ded8 572,575,604-612
+  s_67a60f677161f4::t_529c78f3d755a8 19
+  s_67a60f677161f4::t_b5224a539ff42a 573-574
+__tests__/visual/charts/concat/chart-concat-shared-range-annotation.ts
+  s_67a60f677161f4::t_b5224a539ff42a 3-7,9-24
+  s_67a60f677161f4::t_d640314405adb8 1-2,8
+src/vis/column/index.ts
+  s_67a60f677161f4::t_76e0b132ee8b0d 90,239,252
+  s_67a60f677161f4::t_529c78f3d755a8 19-24
+src/vis/area/index.ts
+  s_67a60f677161f4::t_529c78f3d755a8 16-21
+  s_67a60f677161f4::t_76e0b132ee8b0d 88,285,293
+__tests__/vis/concat.test.ts
+  s_67a60f677161f4::t_d640314405adb8 3,9-12,14-17,117,122,126-136
+  s_67a60f677161f4::t_b5224a539ff42a 118-121,123-125
+  s_67a60f677161f4::t_a54f85b4c0a966 7,13
+  s_67a60f677161f4::t_7c4178eb89eabc 1,8
+  s_67a60f677161f4::t_bf4989eb42e8b2 137-138
+site/content/docs/zh/reference/api.mdx
+  s_67a60f677161f4::t_b9d1825ecaa185 33-38,44-71,81-95
+src/annotation/scale.ts
+  s_67a60f677161f4::t_1e3d19c170ae94 5,11-37,45,63-64,66
+  s_67a60f677161f4::t_529c78f3d755a8 7-10,50-53,56-61
+  s_67a60f677161f4::t_a816b4c5686205 6
+__tests__/util/component/panel.test.ts
+  s_67a60f677161f4::t_7c4178eb89eabc 15,29,31,33-36
+  s_67a60f677161f4::t_3c7fb79bf43b52 1-8,14,16-18,23-28,30,32,37
+  s_67a60f677161f4::t_529c78f3d755a8 9-13,19-22
+__tests__/gpt-vis/panel-grid.test.ts
+  s_67a60f677161f4::t_3c7fb79bf43b52 1-25
+src/gpt-vis/panel-grid.ts
+  s_67a60f677161f4::t_a6fe210dde9fed 3,6-10,12,18,30,32,34,36,38,133,158,227-232,239
+  s_67a60f677161f4::t_529c78f3d755a8 4-5,235
+__tests__/visual/charts/concat/chart-concat-shared-contribution-gutter.ts
+  s_67a60f677161f4::t_d640314405adb8 1-2,7
+  s_67a60f677161f4::t_b5224a539ff42a 3-6,8-25
+__tests__/gpt-vis/panel-config.test.ts
+  s_67a60f677161f4::t_3c7fb79bf43b52 1-4,17-19,23-27
+  s_67a60f677161f4::t_529c78f3d755a8 5-16,20-22
+site/content/docs/reference/api.mdx
+  s_67a60f677161f4::t_b9d1825ecaa185 33-38,44-71,81-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f18f587476903f72ec8c445ff5628b2008c40ecd",
+  "prompts": {},
+  "sessions": {
+    "s_67a60f677161f4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f4c-79bb-7ab0-8cbf-0f9a1e48a3ee",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1e3d19c170ae94": 46,
+    "t_216679a2b48243": 46,
+    "t_3c7fb79bf43b52": 47,
+    "t_4e7158e9009fb8": 44,
+    "t_506331e6f2ded8": 44,
+    "t_50a1de11b85b23": 47,
+    "t_529c78f3d755a8": 47,
+    "t_69bc7b916b9e64": 44,
+    "t_76e0b132ee8b0d": 46,
+    "t_7c4178eb89eabc": 47,
+    "t_a54f85b4c0a966": 44,
+    "t_a6fe210dde9fed": 46,
+    "t_b5224a539ff42a": 44,
+    "t_b9d1825ecaa185": 46,
+    "t_be5e5b321981ed": 46,
+    "t_d640314405adb8": 44,
+    "t_f37aab7de9da50": 44
+  }
+}

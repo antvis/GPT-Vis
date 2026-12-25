@@ -1,0 +1,1088 @@
+__tests__/visual/annotations/group/annotation-bar-group-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/point/annotation-line-point-drop-guides.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+src/annotation/components/range-outside.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 13-14,18,21
+__tests__/visual/charts/scatter/chart-scatter-dumbbell-narrow.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/annotations/mean/annotation-column-mean-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/cases.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-106
+__tests__/visual/charts/network-graph/chart-network-graph-radial.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/group/annotation-column-group-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/mindmap/chart-mindmap-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/bar/chart-bar-grouped-bars.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/side-columns/annotation-bar-side-columns.ts
+  s_11b6e4d7b88e4b::t_aeada17c8a2003 1
+__tests__/visual/charts/mindmap/chart-mindmap-right-to-left.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/syntax/parser.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 14,103,105-107
+__tests__/visual/charts/sankey/chart-sankey-right-aligned.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-local-style-overrides.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/charts/histogram/chart-histogram-bins.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/agent-skill.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 78
+__tests__/visual/annotations/peak/annotation-line-peak-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/sankey/chart-sankey-centered-node-alignment.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/connector/annotation-bar-connector-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/outlier/annotation-scatter-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/point/annotation-network-graph-point-edge.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/annotations/quantile/annotation-column-quantile-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/table/chart-table-theme-custom.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/mean/annotation-line-mean-selected-styled.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+package.json
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 3
+site/scripts/check-examples.mjs
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 30-44,93-103,113,125-126,184-222
+  s_11b6e4d7b88e4b::t_95c17a7891595e 223
+__tests__/visual/charts/radar/chart-radar-profiles.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+__tests__/visual/annotations/highlight/annotation-summary-highlight-multiple.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/charts/network-graph/chart-network-graph-force-layout.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/table/chart-table-mixed-value-table.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/waterfall/chart-waterfall-custom-palette.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/bullet/chart-bullet-dark.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+site/content/gallery/cases/steam-indie-pricing/prepare_data.py
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-260
+__tests__/visual/charts/boxplot/chart-boxplot-compare-distributions.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/pie/chart-pie-labels-hidden.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/releases/1.6.0.json
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-186
+__tests__/visual/annotations/top-n/annotation-bar-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/quantile/annotation-line-quantile-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-theme-paper.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/max-y/annotation-line-max-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-theme-product.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/first/annotation-scatter-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/pie/chart-pie-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-legend-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+cn/block/gpt-vis/heatmap.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-12
+__tests__/visual/annotations/target/annotation-bar-target-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/highlight/annotation-area-highlight-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/quadrant/annotation-scatter-quadrant-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-16
+__tests__/visual/annotations/range-y/annotation-bar-range-y-styled.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/content/gallery/cases/steam-indie-pricing/Report.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-705
+site/content/docs/syntax.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 7,57
+__tests__/visual/charts/sankey/chart-sankey-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/bullet/chart-bullet-narrow.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/annotations/range-inside/annotation-line-range-inside-dynamic-band.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/connector/annotation-scatter-connector-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/funnel/chart-funnel-labels-hidden.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/point/annotation-area-point-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/group/annotation-scatter-group-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-26
+__tests__/visual/charts/liquid/chart-liquid-rectangle-shape.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/mindmap/chart-mindmap-branches.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/event/annotation-line-event-observed-position.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/highlight/annotation-table-highlight-targets.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-16
+__tests__/visual/annotations/median/annotation-line-median-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/bottom-n.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 9-10
+__tests__/visual/annotations/point/annotation-scatter-point-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/contribution/annotation-bar-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/last/annotation-heatmap-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-column-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/pie/chart-pie-donut.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-theme-custom.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/histogram/chart-histogram-bimodal-distribution-with-20-bins.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/examples/examplesData/line-chart.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-16,257-293
+src/annotation/label.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 24-25,379-472
+__tests__/visual/annotations/threshold-x/annotation-scatter-threshold-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/highlight/annotation-pie-highlight-slice.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/contribution/annotation-line-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/highlight/annotation-summary-highlight.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/min-y/annotation-bar-min-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-styled-elements.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/annotations/target/annotation-area-target-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/column/chart-column-compact-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/annotations/range-inside/annotation-bar-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/scatter/chart-scatter-dumbbell.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/annotations/highlight/annotation-heatmap-highlight-selected-cells.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-13
+__tests__/visual/annotations/min-x/annotation-area-min-x-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/first/annotation-line-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-y/annotation-bar-threshold-y-category-span.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/indented-tree/chart-indented-tree-right-to-left.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/examples/PageContent.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 18
+__tests__/visual/annotations/event/annotation-line-event-y-axis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/path/annotation-column-path-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/charts/line/chart-line-theme-candy-pop.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/gallery/cases/steam-indie-pricing/test_prepare_data.py
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-75
+site/content/docs/integrations/shadcn.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 5,46,54,57,101,117
+  s_11b6e4d7b88e4b::t_b6c465022cbeb8 118
+__tests__/visual/annotations/target/annotation-column-target-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/flow-diagram/chart-flow-diagram-branches-and-decisions.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-x/annotation-scatter-range-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-y/annotation-column-range-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/min-y/annotation-column-min-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/gallery/cases/steam-indie-pricing/theme.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-25
+__tests__/visual/annotations/range-inside/annotation-table-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/annotation/components/range.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 82
+__tests__/visual/cases.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 2,6,8-69
+src/annotation/components/index.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 19
+__tests__/visual/charts/treemap/chart-treemap-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/mindmap/chart-mindmap-branches-on-both-sides.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/target/annotation-line-target-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-dagre.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/connector/annotation-line-connector-horizontal-dimension.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/charts/dual-axes/chart-dual-axes-one-column-series-and-two-line-series.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/waterfall/chart-waterfall-multiple-subtotals-and-a-final-total.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/reference/annotation-options.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 57,65
+__tests__/visual/annotations/median/annotation-area-median-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/integrations/ecosystem.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 24
+__tests__/visual/charts/organization-chart/chart-organization-chart-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+site/content/docs/zh/charts.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-3,7-11,13-15,86,120
+  s_11b6e4d7b88e4b::t_0937a5ea9a243b 96
+  s_11b6e4d7b88e4b::t_9a8cc93d28702a 87
+__tests__/visual/annotations/range/annotation-bar-range-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/util/component/label.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 81-88
+site/app/lib/docs.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 37
+__tests__/visual/annotations/range/annotation-column-range-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/bottom-n/annotation-table-bottom-n-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+__tests__/visual/annotations/quadrant/annotation-scatter-quadrant-single-region.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-13
+__tests__/visual/annotations/valley/annotation-line-valley-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/types/theme.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 11
+__tests__/visual/annotations/range-outside/annotation-area-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-theme-bauhaus.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/fixture.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,3-7,9,12,15,18-26,28-31,36-38
+__tests__/visual/annotations/last/annotation-bar-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/bottom-n/annotation-bar-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/funnel/chart-funnel-label-format.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/column/chart-column-stacked.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/syntax.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 9,59
+__tests__/visual/charts/line/chart-line-theme-neon-circuit.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/last/annotation-line-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/first/annotation-bar-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/contribution/annotation-table-contribution-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-14
+__tests__/visual/charts/column/chart-column-grouped.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/examples/annotationIcons.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 52
+__tests__/visual/annotations/path/annotation-line-path.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/annotations/target/annotation-scatter-target-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/components/home/ThemeGallery.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 192,250
+__tests__/visual/annotations/top-n/annotation-table-top-n-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+__tests__/visual/charts/column/chart-column-basic-columns.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+README.zh-CN.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 21,32,376,399,401,411,425-427,438,623,671,676
+__tests__/visual/annotations/min-y/annotation-area-min-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/fixture-data.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-78
+__tests__/visual/annotations/range-outside/annotation-column-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/annotation/components/point.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,38,42,44,67-69,145
+__tests__/visual/annotations/bottom-n/annotation-table-bottom-n-four.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/column/chart-column-automatic-layout-for-long-category-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-y/annotation-scatter-range-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/vis/heatmap/README.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-31
+__tests__/visual/charts/funnel/chart-funnel-localized-conversion-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/table/chart-table-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/highlight/annotation-column-highlight-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/first/annotation-heatmap-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/pareto/annotation-pareto-ranked-returns-cutoff.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+__tests__/visual/charts/indented-tree/chart-indented-tree-indented-hierarchy.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/gpt-vis/index.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 23-24,74,107,189
+site/app/examples/exampleIcons.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 39
+__tests__/visual/annotations/text/annotation-scatter-text-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/text/annotation-line-text-free-coordinate.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/annotations/bottom-n/annotation-bar-bottom-n-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/annotations/min-x/annotation-line-min-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/reference/theme-spec.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 68
+__tests__/visual/annotations/range-outside/annotation-scatter-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/outlier/annotation-area-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/chart-example.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-39
+__tests__/visual/annotations/group/annotation-line-group-multiple.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-40
+__tests__/visual/charts/dual-axes/chart-dual-axes-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-y/annotation-column-threshold-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-y/annotation-line-range-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-theme-midnight.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/bottom-n/annotation-scatter-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/scatter/chart-scatter-focus-on-selected-observations.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/max-x/annotation-column-max-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-x/annotation-area-range-x-wide.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-x/annotation-column-threshold-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/scatter/chart-scatter-bubbles.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/annotations/range-outside/annotation-heatmap-range-outside-between-values.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/contribution/annotation-column-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/median/annotation-scatter-median-x-axis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-x/annotation-bar-range-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-theme-pop.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-x/annotation-bar-threshold-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range/annotation-line-range-y-only.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/annotations/event/annotation-column-event-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/funnel/chart-funnel-stages.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-highlight/annotation-area-threshold-highlight-inclusive.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/index.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 27-28
+__tests__/visual/annotations/point/annotation-line-point-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/venn/chart-venn-intersections.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+skills/chart-visualization/references/distribution-relation.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 60-75
+__tests__/visual/charts/sankey/chart-sankey-left-node-alignment.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/reference/theme-spec.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 68
+__tests__/visual/charts/liquid/chart-liquid-circle.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/util/component/label.ts
+  s_11b6e4d7b88e4b::t_0937a5ea9a243b 26-28
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 113-118
+__tests__/visual/annotations/range-x/annotation-area-range-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range/annotation-area-range-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/path/annotation-scatter-path-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+.github/workflows/deploy.yml
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 12
+__tests__/visual/annotations/crossing/annotation-line-crossing-series.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-26
+__tests__/visual/annotations/range-x/annotation-line-range-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/contribution/annotation-pie-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/max-x/annotation-scatter-max-x-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/threshold-highlight/annotation-heatmap-threshold-highlight-above.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/liquid/chart-liquid-labels-hidden.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/charts/organization-chart/chart-organization-chart-hierarchy.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/point/annotation-line-point-array-and-coordinate.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/annotations/range/annotation-scatter-range-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/examples/examplesData/index.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 9,37,70
+__tests__/visual/annotations/contribution/annotation-heatmap-contribution-selected-row.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/point/annotation-bar-point-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-outside/annotation-table-range-outside-narrow.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/annotation/components/threshold-highlight.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 13-21,24,32,67,73-75
+  s_11b6e4d7b88e4b::t_4c167eca00754d 76
+__tests__/visual/charts/liquid/chart-liquid-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-line-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/theme/g2.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 548-549,651-652
+__tests__/visual/annotations/quadrant/annotation-scatter-quadrant-hidden-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/path/annotation-area-path-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/bottom-n/annotation-pie-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/highlight/annotation-network-graph-highlight-node-and-edge.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/annotations/range-outside/annotation-bar-range-outside-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-12
+__tests__/visual/charts/venn/chart-venn-two-set-intersection.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/path/annotation-line-path-x-reference.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/charts/flow-diagram/chart-flow-diagram-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/side-columns/annotation-column-side-columns.ts
+  s_11b6e4d7b88e4b::t_aeada17c8a2003 1-12
+__tests__/visual/annotations/contribution/annotation-pie-contribution-single.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/centroid/annotation-scatter-centroid-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/quadrant/annotation-scatter-quadrant-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/bar/chart-bar-stacked-bars.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/max-x/annotation-line-max-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/group/annotation-column-group-stacked.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-compare-multiple-series.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/waterfall/chart-waterfall-labels-hidden.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/bar/chart-bar-category-details.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/charts/summary/chart-summary-narrative.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+skills/chart-visualization/SKILL.md
+  s_11b6e4d7b88e4b::t_0937a5ea9a243b 25
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 3,15,30,75,171
+__tests__/visual/annotations/event/annotation-bar-event-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-y/annotation-area-range-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/summary/chart-summary-theme-custom.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/crossing/annotation-line-crossing-selected-static.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-19
+__tests__/visual/annotations/max-x/annotation-bar-max-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+site/content/gallery/cases/steam-indie-pricing/README.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-66
+__tests__/visual/annotations/mean/annotation-scatter-mean-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/crossing/annotation-area-crossing-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-theme-gpt-vis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-area-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/capture.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 207-213,239,251-255,259,270,525,531-543,545-547
+__tests__/visual/annotations/threshold-highlight/annotation-table-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-12
+__tests__/visual/charts/line/chart-line-theme-mono-signal.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/outlier/annotation-heatmap-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/histogram/chart-histogram-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-highlight/annotation-line-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/threshold-x/annotation-scatter-threshold-x-position.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/peak/annotation-area-peak-prominent.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/threshold-y/annotation-line-threshold-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/line/chart-line-shared-tooltip.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+__tests__/visual/annotations/top-n/annotation-table-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/connector/annotation-area-connector-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/min-x/annotation-scatter-min-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-heatmap-range-inside-between-values.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-y/annotation-scatter-range-y-wide.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-wrapper-code.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/contribution.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 13-15,22
+__tests__/visual/annotations/path/annotation-bar-path-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/charts/radar/chart-radar-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/text/annotation-bar-text-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/examples/examplesData/palmer-penguins.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-133
+__tests__/visual/annotations/min-y/annotation-bar-min-y-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/charts/histogram/chart-histogram-finer-resolution-with-15-bins.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/gallery/cases/steam-indie-pricing/.gitignore
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1
+__tests__/visual/annotations/range-outside/annotation-table-range-outside-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+site/content/gallery/cases/steam-indie-pricing/index.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-27
+__tests__/visual/annotations/threshold-y/annotation-scatter-threshold-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/min-y/annotation-scatter-min-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/runtime/g2.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 52,59-60,62-63,79,192,440,469-473,594-595
+  s_11b6e4d7b88e4b::t_b9300647f04469 204
+src/annotation/components/pareto.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-150
+__tests__/visual/charts/word-cloud/chart-word-cloud-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/scripts/check-docs.mjs
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,25-30
+__tests__/visual/annotations/crossing/annotation-line-crossing-up.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/sankey/chart-sankey-justified.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/text/annotation-line-text-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/fishbone-diagram/chart-fishbone-diagram-rough-texture.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/area/chart-area-stacked.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-line-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/text/annotation-column-text-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/valley/annotation-line-valley-prominent.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/organization-chart/chart-organization-chart-single-direct-report.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/last/annotation-scatter-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/flow-diagram/chart-flow-diagram-sequential-process.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/area/chart-area-local-style.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/indented-tree/chart-indented-tree-both-sides.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/line/chart-line-shared-crosshair-and-dense-axes.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/liquid/chart-liquid-pin-shape.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/introduction.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,21
+__tests__/visual/charts/bullet/chart-bullet-vertical.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/charts/scatter/chart-scatter-category-dots.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+src/types/annotation.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 225-230,253-259
+src/annotation/components/top-n.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 9-10
+site/content/docs/themes.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 119-120
+site/app/examples/examplesData/heatmap.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-196
+src/annotation/components/range-inside.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 13-14,18,21
+__tests__/gallery/steam-indie-pricing.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-109
+__tests__/visual/annotations/range-outside/annotation-bar-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/examples/examplesData/scatter-chart.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-2,70-76,716-728
+  s_11b6e4d7b88e4b::t_3a1cf06f902e8d 729
+__tests__/visual/charts/table/chart-table-numeric.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-highlight/annotation-scatter-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/radar/chart-radar-compare-multiple-profiles.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+cn/registry.json
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 10,134-149
+  s_11b6e4d7b88e4b::t_23ffbb46ce4bc1 150-152
+__tests__/visual/annotations/bottom-n/annotation-line-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/PageContent.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 27-28,59,77,178
+src/vis/column/index.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 83,231
+__tests__/visual/annotations/group/annotation-line-group-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/top-n/annotation-pie-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/dual-axes/chart-dual-axes-zero-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/content/gallery/cases/steam-indie-pricing/data.json
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6978
+__tests__/visual/charts/violin/chart-violin-zero-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/text/annotation-network-graph-text-node.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/annotation/components/event.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 25-26,41-46,58,62,68,70-89
+__tests__/visual/annotations/contribution/annotation-table-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/annotations/threshold-highlight/annotation-area-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/event/annotation-column-event-multiple.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/quantile/annotation-scatter-quantile-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/last/annotation-area-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/median/annotation-scatter-median-selected-hidden-label.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/text/annotation-area-text-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-x/annotation-column-range-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/threshold-y/annotation-line-threshold-y-numeric-span.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/indented-tree/chart-indented-tree-hierarchy.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-20
+site/app/gallery/catalog.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 160-161,178
+site/app/examples/examplesData/annotationGuides.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 28-58,154-155,158-159,321-335,502-507,608-609,631-637,646-649,656,675
+__tests__/visual/annotations/path/annotation-network-graph-path-anchors.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/charts/violin/chart-violin-density.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/first.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,7,9-11,13-15,17-20
+__tests__/visual/annotations/first/annotation-line-first-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/last/annotation-column-last-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/charts/pie/chart-pie-part-to-whole-comparison.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/last/annotation-column-last-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/annotations.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,3,7-8,49-51,73,91-121,125-126,128,145,157-186,199-200,209-217,237-238,246,286-288,310
+  s_11b6e4d7b88e4b::t_83ba55c4ecbf8e 311
+__tests__/visual/charts/network-graph/chart-network-graph-circular.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/themes/ThemeStudio.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 617
+__tests__/visual/annotations/threshold-y/annotation-bar-threshold-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/contribution/annotation-area-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/quantile/annotation-line-quantile-lower.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-heatmap-top-n-two.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-20
+__tests__/visual/annotations/range-y/annotation-bar-range-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/indented-tree/chart-indented-tree-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+__tests__/visual/annotations/contribution/annotation-scatter-contribution-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/quantile/annotation-area-quantile-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/summary/chart-summary-metrics-rankings-and-contributions.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/examples/annotations/[annotation]/PageContent.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 31-32,114
+src/annotation/utils.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 40-41,44,47-49,63-66,68,71,143,147
+__tests__/visual/annotations/max-y/annotation-column-max-y-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/charts/flow-diagram/chart-flow-diagram-sequence.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-17
+__tests__/visual/annotations/range/annotation-line-range-dynamic-band.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/median/annotation-bar-median-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-bar-top-n-four.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/charts.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-3,7-11,13-15,86,120
+  s_11b6e4d7b88e4b::t_0937a5ea9a243b 90-97
+  s_11b6e4d7b88e4b::t_08e84e267a1d9a 87
+__tests__/visual/annotations/valley/annotation-area-valley-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/funnel/chart-funnel-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-outside/annotation-line-range-outside-dynamic-band.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/crossing/annotation-line-crossing-down.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/centroid/annotation-scatter-centroid-selected-pulse.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/event/annotation-line-event-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/venn/chart-venn-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/median/annotation-scatter-median-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-highlight/annotation-bar-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/heatmap/chart-heatmap-signed.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-20
+__tests__/visual/charts/waterfall/chart-waterfall-signed-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/integrations/ecosystem.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 24
+__tests__/visual/charts/violin/chart-violin-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/outlier/annotation-table-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/vis/heatmap/index.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-496
+__tests__/visual/annotations/max-y/annotation-column-max-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/themes/examples.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 24,108
+__tests__/visual/annotations/threshold-highlight/annotation-column-threshold-highlight-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/bar/chart-bar-basic-bars.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/examples/[chart]/PageContent.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 67,125-127
+site/content/docs/zh/themes.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 121-122
+__tests__/visual/charts/fishbone-diagram/chart-fishbone-diagram-causes.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/mean/annotation-line-mean-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/first/annotation-area-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/column/chart-column-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/word-cloud/chart-word-cloud-weights.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/max-x/annotation-scatter-max-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/zh/integrations/shadcn.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 5,46,54,57,101,117
+  s_11b6e4d7b88e4b::t_8dd7a557d25a29 118
+__tests__/visual/annotations/target/annotation-column-target-path.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-19
+__tests__/visual/charts/bullet/chart-bullet-multiple-metrics.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+site/app/components/RootDocument.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 15
+__tests__/visual/annotations/connector/annotation-line-connector-dimension.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-12
+src/annotation/components/event.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 9-10,16-17,20-21,24-36,43-56,147,157,160
+site/app/examples/examplesData/funnel-chart.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 79-84,158-170
+  s_11b6e4d7b88e4b::t_9b8c23cbafbafa 78,171
+__tests__/visual/annotations/threshold-highlight/annotation-bar-threshold-highlight-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-13
+__tests__/visual/charts/waterfall/chart-waterfall-intermediate-subtotal.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+skills/chart-visualization/references/theme-creator.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 72-74,88
+  s_11b6e4d7b88e4b::t_2f931ddaa77a25 89
+__tests__/visual/annotations/threshold-highlight/annotation-table-threshold-highlight-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-17
+__tests__/visual/annotations/crossing/annotation-line-crossing-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/threshold-x/annotation-area-threshold-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/highlight/annotation-line-highlight-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/pareto/annotation-pareto-single-category.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/annotations/point/annotation-column-point-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-inside/annotation-table-range-inside-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+__tests__/visual/charts/column/chart-column-narrow.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+__tests__/visual/annotations/connector/annotation-line-connector-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/min-x/annotation-column-min-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/path/annotation-line-path-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/event/annotation-area-event-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/radar/chart-radar-unified-axis-scales.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-column-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/scatter/chart-scatter-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-x/annotation-line-threshold-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-outside/annotation-table-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/connector/annotation-network-graph-connector-curve.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/annotations/mean/annotation-scatter-mean-x-axis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-relationship-network.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/group/annotation-area-group-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/syntax/parser.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 583-602
+__tests__/visual/annotations/quadrant/annotation-scatter-quadrant-bubbles.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-16
+__tests__/visual/annotations/threshold-y/annotation-area-threshold-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-outside/annotation-line-range-outside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/waterfall/chart-waterfall-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/highlight/annotation-bar-highlight-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/highlight/annotation-scatter-highlight-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/max-y/annotation-bar-max-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/outlier.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 7-9,11-12,18,22-23
+__tests__/visual/annotations/connector/annotation-line-connector-vertical-bracket.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-10
+__tests__/visual/charts/scatter/chart-scatter-groups.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/side-columns/annotation-scatter-side-columns.ts
+  s_11b6e4d7b88e4b::t_aeada17c8a2003 1
+__tests__/visual/charts/boxplot/chart-boxplot-zero-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range-x/annotation-line-range-x-styled.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/range/annotation-line-range-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/centroid/annotation-scatter-centroid-weighted.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-18
+__tests__/visual/charts/line/chart-line-theme-terra-print.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/area/chart-area-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-column-range-inside-narrow.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/liquid/chart-liquid-triangle-format.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-9
+__tests__/visual/annotations/outlier/annotation-line-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/max-x/annotation-area-max-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/public/llms.txt
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 11,20,34
+__tests__/visual/annotations/mean/annotation-bar-mean-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/components/home/IntegrationOptions.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 213-214
+site/content/gallery/cases/steam-indie-pricing/report.module.css
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-753
+site/app/themes/PageContent.tsx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 11
+__tests__/visual/annotations/top-n/annotation-area-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/radar/chart-radar-single-series-radar.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/summary/chart-summary-distributions-anomalies-and-associations.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/registry.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 22,95,157,185,203-204,207-215,217-221,228-231
+  s_11b6e4d7b88e4b::t_e389ad1704e046 232
+__tests__/visual/charts/bar/chart-bar-labels-hidden.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/outlier/annotation-table-outlier-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-15
+__tests__/visual/charts/line/chart-line-trend.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-concentric.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/quantile/annotation-scatter-quantile-selected-upper-x.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/bottom-n/annotation-table-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/histogram/chart-histogram-automatic-bins.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/import-meta.d.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-bar-top-n-selected-rows.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-11
+__tests__/visual/annotations/outlier/annotation-scatter-outlier-wider-fence.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-25
+__tests__/visual/category-comparisons.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1,49-50,52,94-96,98,117,128
+site/app/examples/examplesData/liquid-chart.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 38-43,108-119
+  s_11b6e4d7b88e4b::t_baf0998270509d 37
+__tests__/visual/annotations/bottom-n/annotation-column-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/min-x/annotation-bar-min-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/last.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,8,11,13-18,20-22,24-27
+site/messages/zh.json
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 62,71-72,337,369,378,404-449,488,1386,1409,1667,1669,1703-1710,1775-1825
+__tests__/visual/charts/boxplot/chart-boxplot-grouped.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/connector/annotation-column-connector-baseline.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/area/chart-area-single-series-area.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/dumbbell/annotation-scatter-dumbbell.ts
+  s_11b6e4d7b88e4b::t_aeada17c8a2003 1-14
+__tests__/visual/charts/heatmap/chart-heatmap-narrow-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-28
+__tests__/visual/charts/bullet/chart-bullet-benchmarks.ts
+  s_11b6e4d7b88e4b::t_b9300647f04469 1
+__tests__/visual/annotations/bottom-n/annotation-area-bottom-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/annotation/components/pareto.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-178
+__tests__/visual/annotations/range/annotation-line-range.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-8
+__tests__/visual/annotations/min-x/annotation-area-min-x-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/gallery/cases/steam-indie-pricing/analysis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-52
+__tests__/visual/annotations/max-y/annotation-scatter-max-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/network-graph/chart-network-graph-grid.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/first/annotation-column-first-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/app/lib/i18n.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 50
+skills/chart-visualization/references/trend-comparison.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 99-100
+__tests__/visual/annotations/mean/annotation-area-mean-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/word-cloud/chart-word-cloud-custom-font.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/app/examples/examplesData/annotations.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 4,33,116,122,142,148,154,160,166,172,185,188-193,292,317-326,336-344,351-354,381-386,390-395,400,419-433,435-448,464-468,475-479,499-517,558-563,567-578,583-590
+__tests__/visual/charts/summary/chart-summary-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/treemap/chart-treemap-hierarchy.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+site/content/docs/reference/annotation-options.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 57,65
+__tests__/visual/charts/boxplot/chart-boxplot-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/range-inside/annotation-bar-range-inside-selected.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-12
+__tests__/visual/annotations/range-inside/annotation-scatter-range-inside-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/charts/funnel/chart-funnel-inverted-funnel.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+src/annotation/components/highlight.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 4,7,96-103,166,170,174-180,200-204,208-218,226,231
+__tests__/visual/annotations/side-columns/annotation-bullet-side-columns.ts
+  s_11b6e4d7b88e4b::t_aeada17c8a2003 1
+__tests__/visual/annotations/max-y/annotation-area-max-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/threshold-y/annotation-bar-threshold-y-higher.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+src/annotation/merge.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 27
+__tests__/visual/annotations/outlier/annotation-column-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/annotation/runtime/g2.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 102-115,151-193,293-375,2028-2030,2034-2036,2038,2084
+__tests__/visual/annotations/peak/annotation-area-peak-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/vis/heatmap.test.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-654
+skills/chart-visualization/references/annotations.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 3,65-66,80-83,86-100,107,109,132,136,203-204,211-229,253-255,259-260,267-268,279
+site/app/examples/examplesData/column-chart.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 82-87,238-251
+  s_11b6e4d7b88e4b::t_4b8126be196194 81,252
+__tests__/visual/charts/bar/chart-bar-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/target/annotation-scatter-target-x-axis.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+__tests__/visual/annotations/outlier/annotation-bar-outlier-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/top-n/annotation-scatter-top-n-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/fishbone-diagram/chart-fishbone-diagram-theme-dark.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-6
+site/content/docs/zh/annotations.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,3,7-8,49,71,89-119,123-124,126,143,155-184,197-198,207-215,235-236,244,284-286,308
+  s_11b6e4d7b88e4b::t_30ebcbd9c9fffe 309
+README.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 21,32,376,399,401,411,425-427,438,623,671,676
+__tests__/visual/annotations/threshold-highlight/annotation-area-threshold-highlight-below.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-7
+site/content/docs/introduction.mdx
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1,21
+__tests__/visual/charts/area/chart-area-compare-multiple-areas.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/bar/chart-bar-signed-labels.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/column/chart-column-theme-custom.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/quantile/annotation-bar-quantile-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/scatter/chart-scatter-numeric-relationships.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/bottom-n/annotation-heatmap-bottom-n-two.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+CLAUDE.md
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 7,64
+__tests__/visual/annotations/min-y/annotation-line-min-y-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/charts/dual-axes/chart-dual-axes-combo.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+__tests__/visual/annotations/median/annotation-column-median-default.ts
+  s_11b6e4d7b88e4b::t_e8f267919ad1a9 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c5ddf0f8aff04d2f104c0d8719bef598991377e4",
+  "prompts": {},
+  "sessions": {
+    "s_11b6e4d7b88e4b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273d2-7746-7791-ad6c-a5018c5886d9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0937a5ea9a243b": 36,
+    "t_0a98b3568cfbd0": 36,
+    "t_aeada17c8a2003": 36,
+    "t_b9300647f04469": 36,
+    "t_e8f267919ad1a9": 36
+  }
+}

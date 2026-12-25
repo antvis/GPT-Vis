@@ -1,0 +1,60 @@
+src/vis/histogram/index.ts
+  s_4de510cb5361fb::t_cf7dbccc4fa87e 11-14,30
+  s_4de510cb5361fb::t_e4dd00e6b868e5 1-2
+  s_4de510cb5361fb::t_e733ff0d045bc2 252-527
+site/content/docs/annotations.mdx
+  s_4de510cb5361fb::t_f8b28197e27e09 83,288
+  s_4de510cb5361fb::t_5cf47881c8dd84 289
+skills/chart-visualization/references/distribution-relation.md
+  s_4de510cb5361fb::t_f8b28197e27e09 29-32,38
+__tests__/visual/annotations/path/annotation-path-histogram-reference-lines.ts
+  s_4de510cb5361fb::t_cf7dbccc4fa87e 1-15,18-20
+  s_4de510cb5361fb::t_8e120736f7789e 16-17
+skills/chart-visualization/references/annotations.md
+  s_4de510cb5361fb::t_f8b28197e27e09 44,244
+src/annotation/components/path.ts
+  s_4de510cb5361fb::t_cf7dbccc4fa87e 14,39
+src/annotation/registry.ts
+  s_4de510cb5361fb::t_cf7dbccc4fa87e 165
+site/content/docs/zh/annotations.mdx
+  s_4de510cb5361fb::t_f8b28197e27e09 81,286
+  s_4de510cb5361fb::t_c138fc9aec295b 287
+__tests__/vis/histogram.test.ts
+  s_4de510cb5361fb::t_e4dd00e6b868e5 329,697-724,732-735,737,739,745,747,751,753
+  s_4de510cb5361fb::t_1300e44e5fe58d 725-731
+  s_4de510cb5361fb::t_21f7a95548d8dc 591-600,603-607,613,615-616,619,621-622,625,627-628,631-633
+  s_4de510cb5361fb::t_95929f4989fc2d 608-612,614,620,626
+  s_4de510cb5361fb::t_fa477b202d9be5 601-602,617-618,623-624,629-630
+src/annotation/components/threshold-x.ts
+  s_4de510cb5361fb::t_cf7dbccc4fa87e 3,6-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ae871babec4bd59c9a4eaf5e6199ac5a63749503",
+  "prompts": {},
+  "sessions": {
+    "s_4de510cb5361fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278eb-4a21-71b1-9b0b-473b75744570",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_121311eb2e39f8": 70,
+    "t_1300e44e5fe58d": 69,
+    "t_21f7a95548d8dc": 70,
+    "t_3e7f38bab96733": 70,
+    "t_45cb1bf7fe060d": 70,
+    "t_95929f4989fc2d": 70,
+    "t_bbc90590c91cd4": 70,
+    "t_cf7dbccc4fa87e": 70,
+    "t_dc1e3fea8ecb72": 70,
+    "t_e4dd00e6b868e5": 69,
+    "t_e733ff0d045bc2": 67,
+    "t_f8b28197e27e09": 70
+  }
+}

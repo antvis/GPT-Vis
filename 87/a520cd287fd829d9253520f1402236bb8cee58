@@ -1,0 +1,23 @@
+__tests__/util/component/label.test.ts
+  s_2d57d3e9195f68::t_8067e706590d4d 1,81-165
+  s_2d57d3e9195f68::t_740169b704b9fc 166-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "87a520cd287fd829d9253520f1402236bb8cee58",
+  "prompts": {},
+  "sessions": {
+    "s_2d57d3e9195f68": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ed-cce9-7401-a26e-e3293a45c48a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8067e706590d4d": 14
+  }
+}

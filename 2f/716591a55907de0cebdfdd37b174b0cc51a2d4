@@ -1,0 +1,22 @@
+skills/chart-visualization/SKILL.md
+  s_2d57d3e9195f68::t_e13235639240e5 50-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2f716591a55907de0cebdfdd37b174b0cc51a2d4",
+  "prompts": {},
+  "sessions": {
+    "s_2d57d3e9195f68": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ed-cce9-7401-a26e-e3293a45c48a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e13235639240e5": 17
+  }
+}

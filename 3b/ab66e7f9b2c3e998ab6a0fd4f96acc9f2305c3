@@ -1,0 +1,39 @@
+__tests__/visual/cases.test.ts
+  s_ed162ba649ccc1::t_401cbf691d8a76 20-22
+  s_ed162ba649ccc1::t_2a818e3563a3ef 6-7,13-16,18-19,23-24,27-43,47-70,74-80,110-111
+__tests__/visual/chart-example.ts
+  s_ed162ba649ccc1::t_fa3f3a036d6e61 8
+__tests__/visual/cases.ts
+  s_ed162ba649ccc1::t_fa3f3a036d6e61 2,4,6-9,11-12,25,28-29,58,61-62,69-73
+  s_ed162ba649ccc1::t_401cbf691d8a76 13-18,20-24,26-27,30-57,59-60,63-66
+__tests__/visual/capture.test.ts
+  s_ed162ba649ccc1::t_52e8f92d4cca18 225-234,236,238-241
+  s_ed162ba649ccc1::t_91aae50529db78 2-3,13-14,16,19,95,111-112,118,121,159,162,167,171,173,179,187,190
+  s_ed162ba649ccc1::t_8f21eb1842e8e0 224,242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3bab66e7f9b2c3e998ab6a0fd4f96acc9f2305c3",
+  "prompts": {},
+  "sessions": {
+    "s_ed162ba649ccc1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27de0-061a-76d2-a16e-a19841103749",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2a818e3563a3ef": 1,
+    "t_401cbf691d8a76": 1,
+    "t_52e8f92d4cca18": 2,
+    "t_8f21eb1842e8e0": 2,
+    "t_91aae50529db78": 1,
+    "t_b10fbc5310216c": 1,
+    "t_e49764620bd2ec": 2,
+    "t_fa3f3a036d6e61": 1
+  }
+}

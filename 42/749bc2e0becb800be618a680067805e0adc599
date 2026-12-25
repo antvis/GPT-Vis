@@ -1,0 +1,42 @@
+site/content/gallery/InteractiveWorks.tsx
+  s_96fe4a3161e37d::t_6aa139f6641d0c 11
+site/app/gallery/catalog.ts
+  s_96fe4a3161e37d::t_6aa139f6641d0c 20-21,196
+site/content/gallery/cases/python-ai-sdk-pulse/snapshot.mjs
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-69
+site/content/gallery/cases/python-ai-sdk-pulse/dashboard.module.css
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-362
+site/content/gallery/cases/python-ai-sdk-pulse/index.tsx
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-17
+site/content/gallery/cases/python-ai-sdk-pulse/README.md
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-19
+site/content/gallery/cases/python-ai-sdk-pulse/Dashboard.tsx
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-316
+site/content/gallery/cases/jersey-city-bike-peaks/index.tsx
+  s_96fe4a3161e37d::t_6aa139f6641d0c 314-315,319-320
+site/content/gallery/cases/jersey-city-bike-peaks/data.ts
+  s_96fe4a3161e37d::t_6aa139f6641d0c 38-40,43-45,48-50,53-55,58-60,63-65,68-70,73-75,78-80,83-85,88-90,93-95,98-100,103-105,108-110,113-115,118-120,123-125,128-130,133-135,138-140,143-145,148-150,153-156,161-163,166-168,171-173,176-179,184-186,189-191,194-196,199-201,204-206,209-211,214-217,221-231,235-253
+site/content/gallery/cases/python-ai-sdk-pulse/data.ts
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-158
+site/content/gallery/cases/python-ai-sdk-pulse/sample.json
+  s_96fe4a3161e37d::t_6aa139f6641d0c 1-4397
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "42749bc2e0becb800be618a680067805e0adc599",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_6aa139f6641d0c": 3
+  }
+}

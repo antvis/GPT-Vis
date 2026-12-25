@@ -1,0 +1,42 @@
+__tests__/annotation/components/threshold-highlight.test.ts
+  s_219c91b296698b::t_2e913ce1edb31f 64
+src/annotation/merge.ts
+  s_219c91b296698b::t_2e913ce1edb31f 27
+src/annotation/components/threshold-highlight.ts
+  s_219c91b296698b::t_2e913ce1edb31f 199,202-224
+site/content/docs/reference/annotation-options.mdx
+  s_219c91b296698b::t_2e913ce1edb31f 58
+src/types/annotation.ts
+  s_219c91b296698b::t_2e913ce1edb31f 71-76,78-79
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_9bd61eabd33b8c 800
+site/content/docs/charts.mdx
+  s_219c91b296698b::t_9bd61eabd33b8c 13
+site/content/docs/zh/charts.mdx
+  s_219c91b296698b::t_9bd61eabd33b8c 13
+src/annotation/registry.ts
+  s_219c91b296698b::t_2e913ce1edb31f 76-83
+site/content/docs/zh/reference/annotation-options.mdx
+  s_219c91b296698b::t_2e913ce1edb31f 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "bc181a572355354bb588dd124d1763cc4e8b4cf6",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2beba2194fcb71": 29,
+    "t_2e913ce1edb31f": 35,
+    "t_9bd61eabd33b8c": 35
+  }
+}
