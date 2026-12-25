@@ -8,6 +8,8 @@ site/app/examples/examplesData/radar-chart.ts
   s_84c7f652b2a850::t_01170b5b6ac108 25,30
 site/app/examples/sdk-availability.ts
   s_84c7f652b2a850::t_634aa3273fcd13 13
+site/scripts/check-examples.mjs
+  s_84c7f652b2a850::t_5e5c5f6e4ec4a6 247
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -26,7 +28,9 @@ site/app/examples/sdk-availability.ts
   },
   "trace_turns": {
     "t_01170b5b6ac108": 5,
+    "t_5e5c5f6e4ec4a6": 5,
     "t_634aa3273fcd13": 5,
+    "t_d2e0bb9a6ce755": 5,
     "t_fa367ed7ac5f6c": 5
   }
 }
