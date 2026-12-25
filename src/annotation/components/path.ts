@@ -1,4 +1,4 @@
-import type { Annotation } from '../../types/annotation';
+import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
@@ -25,12 +25,12 @@ export type PathRegion = {
   ) => Point[][];
 };
 
-type PathGeometry = PathRegion | 'clipSegment';
+type PathGeometry<T extends object = object> = PathRegion | { segment: () => AnnotationData<T>[] };
 const geometries = new WeakMap<object, PathGeometry>();
 
 function createPath<T extends object>(
   options: Omit<Extract<Annotation<T>, { type: 'path' }>, 'type'>,
-  geometry?: PathGeometry,
+  geometry?: PathGeometry<T>,
 ): Extract<Annotation<T>, { type: 'path' }>[] {
   const annotation = { ...options, type: 'path' as const };
   if (geometry) geometries.set(annotation, geometry);
@@ -42,7 +42,8 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
   return {
     marks: annotations.map((annotation) => {
       const geometry = geometries.get(annotation);
-      const region = geometry === 'clipSegment' ? undefined : geometry;
+      const region = geometry && 'fill' in geometry ? geometry : undefined;
+      const segment = geometry && 'segment' in geometry ? geometry.segment : undefined;
       const connected = Array.isArray(annotation.data);
       const axis = !Array.isArray(annotation.data) && annotation.data[mapping.x] !== undefined;
       const style = getStyle(
@@ -98,12 +99,12 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
             return native([0], scale, { ...value, x: [a], y: [b] }, coordinate);
           }
           const anchors = resolveAnchors(
-            annotation.data,
+            segment ? segment() : annotation.data,
             (datum) => context.position(datum, coordinate),
             anchorCount,
           );
           if (!anchors) return [[], []];
-          const points = geometry === 'clipSegment' ? clipSegment(anchors) : anchors;
+          const points = segment ? clipSegment(anchors) : anchors;
           if (!points) return [[], []];
           return native(
             points.map((_, i) => i),

@@ -289,7 +289,7 @@ interface AnnotationDefinitions<T extends object> {
   };
   trendLine: {
     g2: AnnotationOptions<LineStyle> & {
-      /** Fit Y on X with an intercept across all observations in this scatter panel. */
+      /** Fit Y on X with an intercept across visible observations in this scatter panel. */
       method?: 'linear';
     };
   };

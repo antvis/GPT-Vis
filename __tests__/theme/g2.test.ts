@@ -19,13 +19,28 @@ describe('G2 theme mapping', () => {
     },
   );
 
+  it('restores the original point opacity while the dimming request is inactive', () => {
+    let active = true;
+    const { point } = getThemeObject('scatter');
+    const style = point.dimmedStyle(point.markStyle(), () => active);
+    const opacity = () =>
+      [style.fillOpacity, style.strokeOpacity].map((value) =>
+        typeof value === 'function' ? value() : value,
+      );
+    expect(opacity()).toEqual([0.3, 0.3]);
+    active = false;
+    expect(opacity()).toEqual([0.88, 1]);
+    active = true;
+    expect(opacity()).toEqual([0.3, 0.3]);
+  });
+
   it('preserves explicit point opacity across theme and chart overrides', () => {
     const { point } = getThemeObject(
       'scatter',
       { ...base, style: { mark: { point: { fillOpacity: 0.75 } } } },
       { mark: { point: { strokeOpacity: 0 } } },
     );
-    expect(point.dimmedStyle(point.markStyle())).toMatchObject({
+    expect(point.dimmedStyle(point.markStyle(), () => true)).toMatchObject({
       fillOpacity: 0.75,
       strokeOpacity: 0,
     });

@@ -1543,7 +1543,7 @@
   "Fit one straight line to the numeric observations in each scatter panel.": "根据每个数值散点图面板的观测值拟合一条直线。",
   "Compare the overall trend with the trend in each facet.": "比较总体趋势与各分面的趋势。",
   "The line spans the observed X range. It requires at least two distinct X values.": "拟合线只覆盖观测到的 X 范围，至少需要两个不同的 X 值。",
-  "Point colors do not split the fit. Toggling groups in the legend keeps both axes and the fit fixed.": "散点颜色不决定拟合分组。通过图例切换分组显隐时，坐标轴范围和拟合线保持不变。",
+  "Point colors do not split the fit. Toggling groups in the legend refits the visible points without changing the axes.": "不同颜色的散点合并拟合一条线。通过图例切换分组显隐时，按可见点重新拟合，坐标轴范围保持不变。",
   "Fit Y on X by ordinary least squares with an intercept. Defaults to linear.": "用带截距的普通最小二乘法拟合 Y 与 X 的关系。默认值为 linear。",
   "Find upward and downward threshold crossings, or intersections of two unstacked series.": "计算向上、向下阈值穿越，或两个未堆叠系列的交点。",
   "Maximum X": "X 最大值",

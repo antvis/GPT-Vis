@@ -538,7 +538,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
-  it('keeps the pooled fit and both axes fixed when toggling a scatter legend', async () => {
+  it('refits visible scatter groups while keeping both axes fixed', async () => {
     const page = await context!.newPage();
     try {
       const errors: string[] = [];
@@ -553,35 +553,46 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
           type: 'scatter',
           data: [
             { x: 0, y: 10, group: 'East' },
-            { x: 3, y: 11, group: 'East' },
+            { x: 0, y: 11, group: 'East' },
             { x: 1, y: 0, group: 'South' },
             { x: 2, y: 1, group: 'South' },
           ],
-          annotations: [{ type: 'trendLine', style: { stroke: '#cc1188' } }],
+          style: { palette: ['#006633', '#3366ff'] },
+          annotations: [
+            { type: 'trendLine', label: 'Fit', style: { stroke: '#cc1188', labelFill: '#cc1188' } },
+          ],
         });
       });
       const capture = async () => {
         await stableScreenshot(page, errors);
         return {
-          east: await page.screenshot({ clip: { x: 0, y: 44, width: 480, height: 67 } }),
-          rest: await page.screenshot({ clip: { x: 0, y: 111, width: 480, height: 209 } }),
+          plot: await page.screenshot({ clip: { x: 26, y: 44, width: 454, height: 244 } }),
+          middle: await page.screenshot({ clip: { x: 26, y: 120, width: 454, height: 90 } }),
+          x: await page.screenshot({ clip: { x: 0, y: 288, width: 480, height: 32 } }),
+          y: await page.screenshot({ clip: { x: 0, y: 44, width: 26, height: 244 } }),
         };
       };
-      const toggleEast = async () => {
-        await page.mouse.click(44, 24);
+      const toggle = async (x: number) => {
+        await page.mouse.click(x, 24);
         await page.mouse.move(0, 0);
         return capture();
       };
       const before = await capture();
-      assert.ok((await countColor(page, before.rest, [204, 17, 136])) > 100);
-      const filtered = await toggleEast();
-      assert.ok(!filtered.east.equals(before.east), 'East points should disappear');
+      const fitPixels = (png: Buffer) => countColor(page, png, [204, 17, 136]);
+      assert.ok((await fitPixels(before.middle)) > 50);
+      const south = await toggle(44);
+      assert.ok(south.x.equals(before.x) && south.y.equals(before.y));
+      assert.equal(await fitPixels(south.middle), 0);
+      assert.ok((await fitPixels(south.plot)) > 100);
+      assert.ok((await toggle(44)).plot.equals(before.plot));
+      const east = await toggle(110);
+      assert.ok(east.x.equals(before.x) && east.y.equals(before.y));
+      assert.equal(await fitPixels(east.plot), 0, 'No fit or label for a single distinct X');
       assert.ok(
-        filtered.rest.equals(before.rest),
-        'Fit, remaining points and axes should not move',
+        (await countColor(page, east.plot, [31, 120, 75])) > 10,
+        'East regains its opacity',
       );
-      const restored = await toggleEast();
-      assert.ok(restored.east.equals(before.east) && restored.rest.equals(before.rest));
+      assert.ok((await toggle(110)).plot.equals(before.plot));
     } finally {
       await page.close();
     }

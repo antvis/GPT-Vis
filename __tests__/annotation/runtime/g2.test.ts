@@ -1996,7 +1996,7 @@ describe('G2 native annotation adapter', () => {
     expect(style.strokeOpacity).toBeUndefined();
   });
 
-  it('clips the fit at the plot edge without refitting on legend filtering or resizing', () => {
+  it('refits visible rows, undims points without a fit and clips after resizing', () => {
     const data = [
       { x: 0, y: 0, group: 'A' },
       { x: 5, y: 10, group: 'B' },
@@ -2024,7 +2024,21 @@ describe('G2 native annotation adapter', () => {
         ],
       ],
     ]);
-    expect(draw(data.slice(1))).toEqual(initial);
+    const { style } = (chart.options() as Options).children[0];
+    expect(draw(data.slice(1))).toEqual([
+      [
+        [
+          [50, 0],
+          [100, 0],
+        ],
+      ],
+    ]);
+    expect(style.fillOpacity()).toBe(0.3);
+    expect(draw(data.slice(0, 1))).toEqual([[]]);
+    expect(style.fillOpacity()).toBe(1);
+    expect(draw([])).toEqual([[]]);
+    expect(draw()).toEqual(initial);
+    expect(style.fillOpacity()).toBe(0.3);
     resize();
     expect(draw()).toEqual([
       [

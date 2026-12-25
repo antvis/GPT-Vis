@@ -49,6 +49,16 @@ describe('trendLine', () => {
     expect(fit(data)).toMatchObject([{ data }]);
   });
 
+  it('skips a fit if an extrapolated endpoint overflows', () => {
+    expect(
+      fit([
+        { x: 0, y: 0 },
+        { x: 1, y: Number.MAX_VALUE },
+        { x: 2, y: Number.MAX_VALUE },
+      ]),
+    ).toEqual([]);
+  });
+
   it('rejects unsupported methods in untyped input', () => {
     expect(() => fit([], { type: 'trendLine', method: 'other' as never })).toThrow('linear');
   });
