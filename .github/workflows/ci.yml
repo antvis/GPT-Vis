@@ -93,7 +93,7 @@ jobs:
       - name: Install dependencies
         run: cd bindings/gpt-vis-ssr && npm install
       - name: Test & Build
-        run: cd bindings/gpt-vis-ssr && npm run test && npm run build
+        run: cd bindings/gpt-vis-ssr && npm run check:ssr
       - name: Upload blob report to GitHub Actions Artifacts
         if: always()
         uses: actions/upload-artifact@v4

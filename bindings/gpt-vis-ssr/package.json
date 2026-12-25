@@ -26,6 +26,7 @@
   "scripts": {
     "build": "father build",
     "check-deps": "father doctor",
+    "check:ssr": "npm run build && node --test __tests__/node-entry.cjs && npm test",
     "test": "jest --config ./jest.config.ts"
   },
   "dependencies": {
