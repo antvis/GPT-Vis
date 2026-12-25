@@ -112,23 +112,13 @@ const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context
   };
   return {
     update: () => {
-      const elements = (context.getScene().querySelectorAll('.element') as MarkElement[]).filter(
-        (element) => !element.__removed__ && !element.getAttribute('annotationKind'),
-      );
-      const live = new Set(elements);
-      for (const element of original.keys()) if (!live.has(element)) original.delete(element);
+      const elements = context.getSourcePaintChannels();
+      for (const element of original.keys()) if (!elements.has(element)) original.delete(element);
       reset();
       const coordinate = context.getCoordinate();
       const pointAt = (value: number) =>
         coordinate.map([0.5, context.axisValue('y', value)]) as Point;
-      for (const element of elements) {
-        if (
-          element.markType !== 'area' &&
-          element.markType !== 'line' &&
-          element.markType !== 'interval' &&
-          element.markType !== 'point'
-        )
-          continue;
+      for (const [element, key] of elements) {
         const rows = context.getSourceData(element);
         const active = selections.filter((selection) =>
           rows.every((row) => selection.rows.includes(row)),
@@ -147,7 +137,6 @@ const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context
           greater: (annotation.direction ?? 'above') === 'above' ? increasing : !increasing,
           color,
         }));
-        const key = element.markType === 'line' ? 'stroke' : 'fill';
         if (!original.has(element))
           original.set(element, { key, paint: element.getAttribute(key) as string });
         const base = original.get(element)!.paint;

@@ -1,19 +1,45 @@
-import type { Point } from './layout';
+import { pixelTolerance, pointCenter, type Point } from './layout';
 import type { G2AnnotationContext, MarkElement } from './runtime/g2';
 
-type Bounds = () => [Point, Point] | undefined;
 type Region = { left: number; top: number; right: number; bottom: number; color: string };
 
 /** Work in plot coordinates after scales, stacking, transposition and threshold paint. */
-export function createRangeHighlight<T extends object>(context: G2AnnotationContext<T>) {
-  const ranges: { bounds: Bounds; color: string }[] = [];
+export function createRangeHighlight(
+  context: Pick<
+    G2AnnotationContext<object>,
+    'getCoordinate' | 'getScene' | 'getSourcePaintChannels'
+  >,
+) {
+  const ranges: (Region | undefined)[] = [];
   const cleanup: (() => void)[] = [];
   let regions: Region[] = [];
+
+  // Reserve declaration order once. G2 supplies the background's four plot corners on each layout.
+  function register(color: string) {
+    const index = ranges.push(undefined) - 1;
+    return (corners?: number[][]) => {
+      if (!corners?.length) {
+        ranges[index] = undefined;
+        return;
+      }
+      const [[x, y], , [x1, y1]] = corners;
+      ranges[index] = {
+        left: Math.min(x, x1),
+        top: Math.min(y, y1),
+        right: Math.max(x, x1),
+        bottom: Math.max(y, y1),
+        color,
+      };
+    };
+  }
 
   const colorAt = ([x, y]: Point) =>
     regions.findLast(
       ({ left, top, right, bottom }) =>
-        x >= left - 0.002 && x <= right + 0.002 && y >= top - 0.002 && y <= bottom + 0.002,
+        x >= left - pixelTolerance &&
+        x <= right + pixelTolerance &&
+        y >= top - pixelTolerance &&
+        y <= bottom + pixelTolerance,
     )?.color;
 
   function paint(element: MarkElement, key: 'fill' | 'stroke', color: string) {
@@ -25,43 +51,21 @@ export function createRangeHighlight<T extends object>(context: G2AnnotationCont
   }
 
   function update() {
-    const coordinate = context.getCoordinate();
-    regions = ranges.flatMap(({ bounds, color }) => {
-      const corners = bounds();
-      if (!corners) return [];
-      const [x, y] = coordinate.map(corners[0]);
-      const [x1, y1] = coordinate.map(corners[1]);
-      return [
-        {
-          left: Math.min(x, x1),
-          top: Math.min(y, y1),
-          right: Math.max(x, x1),
-          bottom: Math.max(y, y1),
-          color,
-        },
-      ];
-    });
+    regions = ranges.filter((range): range is Region => range !== undefined);
     if (!regions.length) return;
     const scene = context.getScene();
-    for (const element of scene.querySelectorAll('.element') as MarkElement[]) {
-      if (element.__removed__ || element.getAttribute('annotationKind')) continue;
+    const [width, height] = context.getCoordinate().getSize();
+    for (const [element, key] of context.getSourcePaintChannels()) {
       const type = element.markType;
-      if (type !== 'line' && type !== 'interval' && type !== 'point') continue;
-      const { min, max } = element.getLocalBounds();
       if (type === 'point') {
-        const color = colorAt([(min[0] + max[0]) / 2, (min[1] + max[1]) / 2]);
-        const fill = element.getAttribute('fill');
-        if (color)
-          paint(
-            element,
-            !fill || fill === 'none' || fill === 'transparent' ? 'stroke' : 'fill',
-            color,
-          );
+        const color = colorAt(pointCenter(element.__data__.points));
+        if (color) paint(element, key, color);
         continue;
       }
+      if (type !== 'line' && type !== 'interval') continue;
       // Clip the actual native path, not a sampled polyline. This preserves vertical
       // steps, gaps, gradients and any existing threshold paint outside the region.
-      const key = type === 'line' ? 'stroke' : 'fill';
+      const { min, max } = element.getLocalBounds();
       const hits = regions.filter(
         (r) => r.left <= max[0] && r.right >= min[0] && r.top <= max[1] && r.bottom >= min[1],
       );
@@ -79,7 +83,6 @@ export function createRangeHighlight<T extends object>(context: G2AnnotationCont
       // A detached G clip path lives in canvas space rather than the plot group.
       const parent = element.parentNode as MarkElement;
       const [dx, dy] = parent.getPosition();
-      const [width, height] = coordinate.getSize();
       const bleed = type === 'line' ? Number(element.getAttribute('lineWidth') ?? 1) : 0;
       for (const { left, top, right, bottom, color } of hits) {
         if (right <= left || bottom <= top) continue;
@@ -108,7 +111,7 @@ export function createRangeHighlight<T extends object>(context: G2AnnotationCont
   }
 
   return {
-    add: (bounds: Bounds, color: string) => ranges.push({ bounds, color }),
+    register,
     colorAt,
     update,
     reset() {

@@ -1,5 +1,14 @@
 export type Point = [number, number];
 
+// Native curved paths round screen coordinates to thousandths of a pixel.
+export const pixelTolerance = 0.002;
+
+export function pointCenter(points: number[][]): Point {
+  const first = points[0];
+  const last = points.at(-1)!;
+  return [(first[0] + last[0]) / 2, (first[1] + last[1]) / 2];
+}
+
 export function sameAnchor([x, y]: Point, [px, py]: Point, tolerance = 1e-6) {
   return Math.hypot(px - x, py - y) < tolerance;
 }

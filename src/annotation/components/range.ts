@@ -1,7 +1,6 @@
 import type { Annotation, NumericBounds } from '../../types/annotation';
 import type { ChartType } from '../../types/theme';
 import type { Point } from '../layout';
-import { createRangeHighlight } from '../range-highlight';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { axisPosition, axisRange, formatNumber, selectRows } from '../utils';
@@ -219,15 +218,10 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
         annotation.style?.fill ??
         annotation.style?.stroke ??
         (annotation.highlight ? defaults.highlight.color : defaults.stroke);
-      // The same resolved bounds drive both the native background and its highlight.
-      let region: [Point, Point] | undefined;
-      if (annotation.highlight) {
-        context.rangeHighlight ??= createRangeHighlight(context);
-        context.rangeHighlight.add(() => region, fill);
-      }
       let samples: { x: number; lower: number; upper: number; segment: number }[] = [];
       return context.createMark(annotation, {
         nativeType: band ? 'area' : x && y ? 'range' : x !== undefined ? 'rangeX' : 'rangeY',
+        rangeHighlight: annotation.highlight ? fill : undefined,
         encode: band ? { y1: () => 0 } : undefined,
         data: band
           ? () => {
@@ -293,14 +287,9 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
           };
           const xBounds = bounds(x, 'x');
           const yBounds = bounds(y, 'y');
-          region = undefined;
           if (!xBounds || !yBounds) return [[], []];
           const [x0, x1] = xBounds;
           const [y0, y1] = yBounds;
-          region = [
-            [x0, y0],
-            [x1, y1],
-          ];
           return native([0], scale, { ...value, x: [x0], x1: [x1], y: [y0], y1: [y1] }, coordinate);
         },
       });
