@@ -1,0 +1,188 @@
+__tests__/syntax/parser.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 48-57
+site/app/examples/examplesData/line-style.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-20
+src/syntax/parser.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 84
+src/util/animation.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-2,6,15-16,18,20,31-49
+site/app/examples/examplesData/line-chart.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 2-3,78,128,130,163-164,263-312
+src/util/component/tooltip.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 56-57,76-77,79,86-109,299,314-318,322-325,330-331,346,350,352-355,363-370
+src/util/component/label.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 5,75,104
+src/vis/bullet/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20,25,29,50-51,78,83-84,93-94,96,100,106,133-139,141,143-144,167,176,180,186,191-194,209-210,212-216,218,223-234,260-265,267-274,279,281,289,296,312,386,403,406-407
+site/app/examples/examplesData/dual-axes.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-21,27,115,130-136,138-139
+__tests__/vis/radar.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3,128-154
+__tests__/visual/charts/bullet/chart-bullet-mini-targets.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-14
+__tests__/util/animation.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-59
+bindings/gpt-vis-ssr/src/vis/spreadsheet.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 32-43,49
+src/util/interaction.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 6-7,13,23-24,27,43,61,104-105,127,131-142
+__tests__/visual/charts/area/chart-area-mini-time-labels.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-12
+__tests__/visual/charts/line/chart-line-dashed-wide-strokes.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-13
+__tests__/util/component/tooltip.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3,76,120
+__tests__/visual/charts/bullet/chart-bullet-neon-circuit-targets.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-14
+__tests__/vis/dual-axes.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3-4,140-172
+  s_f82c5d09c2c7be::t_ede7bf1b3ce63c 173
+.github/workflows/ci.yml
+  s_f82c5d09c2c7be::t_05656cbb698e6d 96
+__tests__/visual/charts/dual-axes/chart-dual-axes-dashed-line.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-4
+site/app/examples/components/ExampleScene.tsx
+  s_f82c5d09c2c7be::t_05656cbb698e6d 89,113
+site/app/examples/examplesData/area-chart.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-33,92,148,150,180,184-190,192-193
+__tests__/annotation/runtime/g2.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1180-1181,1190,1200
+src/util/component/title.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3-4
+src/vis/dual-axes/README.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20-34
+skills/chart-visualization/references/distribution-relation.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 139-140
+src/vis/radar/README.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20-37,241-243
+__tests__/vis/line.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3,117,120-121,129-130,135,137-138,153-219
+  s_f82c5d09c2c7be::t_c23004f16616b1 220-221
+__tests__/visual/charts/bullet/chart-bullet-mini-tooltip.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-10
+__tests__/visual/charts/line/chart-line-mixed-stroke-patterns.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-4
+site/scripts/check-examples.mjs
+  s_f82c5d09c2c7be::t_05656cbb698e6d 76-81,89,208-224,234,236,238,247
+site/content/docs/charts.mdx
+  s_f82c5d09c2c7be::t_05656cbb698e6d 31,33,37-38,40-42,47,92
+  s_f82c5d09c2c7be::t_cdf4933e96a7ad 93
+site/scripts/check-i18n.mjs
+  s_f82c5d09c2c7be::t_05656cbb698e6d 64-72
+__tests__/vis/mini.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-157
+src/vis/line/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 6,21,46-47,54,56,119,121,125,142-149,170,174-175,185,199,207-208,210,219,227
+src/util/component/legend.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3,7,28,34
+bindings/gpt-vis-ssr/__tests__/radar.spec.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 215-229
+src/annotation/components/point.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 66,145
+__tests__/theme/g2.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3-4,8-91,137-140
+  s_f82c5d09c2c7be::t_e108a4737ac409 141
+site/app/examples/examplesData/mini-trends.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-86
+src/vis/area/README.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20-39,164-166
+src/types/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1,18-27
+  s_f82c5d09c2c7be::t_dad197e5a69273 28
+src/vis/radar/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 4,41,56-63,65,133-140,160-164,174
+bindings/gpt-vis-ssr/__tests__/node-entry.cjs
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-13
+src/util/mini.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-30
+__tests__/vis/area.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 3,93,99-101,104,107,132,193-224
+  s_f82c5d09c2c7be::t_f865dc6d972488 225
+__tests__/visual/charts/area/chart-area-dashed-stacked-outline.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-4
+__tests__/visual/charts/line/chart-line-compact-tooltip.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 6
+site/app/lib/i18n.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 71-80
+src/vis/line/README.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20-36,40-58,170-172
+src/theme/g2.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 2-9,34-75,575,621,630-632,665
+__tests__/vis/bullet.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 4,34-78,82-84,127-131,149-206,238,243-244,257-281,284,317
+__tests__/visual/capture.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 12,324-325,417,429-472
+  s_f82c5d09c2c7be::t_43870d4dc6462a 594
+  s_f82c5d09c2c7be::t_f7931a25aa4cd6 473
+site/app/examples/examples.css
+  s_f82c5d09c2c7be::t_05656cbb698e6d 766,784
+site/app/examples/examplesData/radar-chart.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-20,118,120,179-185,187-188
+site/messages/zh.json
+  s_f82c5d09c2c7be::t_05656cbb698e6d 662-664,676-677,1773,1775,1777-1794,1806-1807,1826-1827,1840-1841
+site/content/docs/zh/charts.mdx
+  s_f82c5d09c2c7be::t_05656cbb698e6d 31,33,37-38,40-42,47,92
+  s_f82c5d09c2c7be::t_84d3f9fbb2b6c1 93
+src/annotation/runtime/g2.ts
+  s_f82c5d09c2c7be::t_43870d4dc6462a 54,495
+  s_f82c5d09c2c7be::t_05656cbb698e6d 227,384,885
+skills/chart-visualization/references/trend-comparison.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 10-12,25-27,36,38,40,45,47-49,54,81-82,104,126
+  s_f82c5d09c2c7be::t_741a84e7da117f 127
+bindings/gpt-vis-ssr/package.json
+  s_f82c5d09c2c7be::t_05656cbb698e6d 29
+src/util/component/axis.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 5,25-26,30-36,87-88,106-110,116,120-123,128-190,192-195,200,216,229,232,278-283,285-301,306-339
+  s_f82c5d09c2c7be::t_c4acf27f4bca0a 340
+site/app/examples/examplesData/bullet-chart.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 46-71,136-142,147,171,206-225
+__tests__/visual/charts/line/chart-line-dashed-prior-window.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-4
+site/content/docs/styles.mdx
+  s_f82c5d09c2c7be::t_05656cbb698e6d 39-55
+src/util/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 20,22
+src/vis/dual-axes/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 4,44,193,236
+__tests__/util/component/axis.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 6,35-71,102-145
+  s_f82c5d09c2c7be::t_d93a63a88e910f 146
+site/app/examples/sdk-availability.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 7,13
+src/vis/area/index.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 6,21,48-49,56,58,125,129,134,151-158,180,184,187,196,202-203,212,227,235-236,238,247,255
+src/util/tokens.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 8
+__tests__/visual/charts/radar/chart-radar-dashed-comparison.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-4
+__tests__/util/interaction.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 9,17,27,33
+bindings/gpt-vis-ssr/src/vis/radar.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 66-104,121-129,157-161,172-173,190,199
+__tests__/util/mini.test.ts
+  s_f82c5d09c2c7be::t_05656cbb698e6d 1-28
+site/content/docs/zh/styles.mdx
+  s_f82c5d09c2c7be::t_05656cbb698e6d 39-55
+skills/chart-visualization/SKILL.md
+  s_f82c5d09c2c7be::t_05656cbb698e6d 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "72a7ccd347c784ff1d2d42ecc38a7ea1e2e3d765",
+  "prompts": {},
+  "sessions": {
+    "s_f82c5d09c2c7be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab53-2d48-7df3-a617-35d67c33b063",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_05656cbb698e6d": 13,
+    "t_43870d4dc6462a": 13
+  }
+}
