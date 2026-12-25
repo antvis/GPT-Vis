@@ -90,21 +90,21 @@ data
   });
 });
 
-describe('render - compact area', () => {
+describe('render - mini area', () => {
   const data = [
     { time: 1, value: 1000 },
     { time: 2, value: 1001 },
   ];
 
-  it('uses the padded lower bound only while rendering a compact area', () => {
-    const chart = Area({ ...options, width: 120, height: 28 });
-    chart.render({ data, compact: true, tooltip: false });
+  it('uses the padded lower bound only while rendering a mini area', () => {
+    const chart = Area({ ...options, width: 240, height: 96 });
+    chart.render({ data, mini: true });
     const mini = chartOptions.at(-1);
     expect(mini).toMatchObject({
-      interaction: { tooltip: false },
+      interaction: { tooltip: { series: true } },
       children: [
         { type: 'area', animate: false, tooltip: false },
-        { type: 'line', animate: false, tooltip: false },
+        { type: 'line', animate: false, tooltip: { items: expect.any(Array) } },
       ],
     });
     expect(mini.children[0].encode.y1()).toBe(999.9);
@@ -129,7 +129,7 @@ describe('render - compact area', () => {
       { time: 1, group: 'B', value: 80 },
       { time: 2, group: 'A', value: 30 },
     ];
-    chart.render({ compact: true, stack: true, data: series });
+    chart.render({ mini: true, stack: true, data: series });
     const view = chartOptions.at(-1);
     expect(view.transform).toEqual([{ type: 'stackY' }]);
     expect(view.scale.y.domain).toBeUndefined();

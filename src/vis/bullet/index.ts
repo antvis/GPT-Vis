@@ -9,7 +9,6 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  AxisLabelConfig,
   DataLabelConfig,
   ThemeStyle,
   TooltipConfig,
@@ -18,16 +17,16 @@ import type {
   WithFields,
 } from '../../types';
 import {
-  bindCompactTooltip,
+  bindMiniTooltip,
   createChart,
   getAxis,
   getBulletMetricNames,
   getChartTitle,
   getChartVisualTokens,
-  getCompact,
   getInteraction,
   getLabels,
   getLegend,
+  getMini,
   getState,
   getTooltip,
 } from '../../util';
@@ -43,16 +42,13 @@ export type BulletDataItem = {
   ranges?: readonly number[];
 };
 
-export type BulletConfig = AxisLabelConfig & {
+export type BulletConfig = {
   type?: 'bullet';
   data: readonly WithFields<BulletDataItem>[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
-  compact?: boolean;
-  /** Show series keys, hidden by default in compact mode. */
-  legend?: boolean;
-  measureName?: string;
-  targetName?: string;
+  /** Use the built-in miniature chart with simplified axis labels. */
+  mini?: boolean;
   annotations?: RendererAnnotation<BulletDataItem, 'g2', 'bullet'>[];
   label?: DataLabelConfig;
   title?: string;
@@ -60,7 +56,7 @@ export type BulletConfig = AxisLabelConfig & {
   axisXTitle?: string;
   axisYTitle?: string;
   axisYFormat?: string;
-  tooltip?: boolean | TooltipConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
 };
@@ -94,8 +90,8 @@ export const Bullet = ({
     destroy();
     chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
-    const compact = getCompact(config.compact);
-    const thickness = compact.enabled ? 9 : 14;
+    const mini = getMini(config.mini);
+    const thickness = mini.enabled ? 9 : 14;
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
       prepareBulletRows(config, locale);
     const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
@@ -107,11 +103,8 @@ export const Bullet = ({
         chartWidth: width,
         chartHeight: height,
         chart: { type: 'bullet', transposed, values },
-        compact,
+        mini,
         xValues: categories,
-        axisOverrides: appearance.axisOverrides,
-        axisXLabel: config.axisXLabel,
-        axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
         axisYFormat: config.axisYFormat,
@@ -126,7 +119,6 @@ export const Bullet = ({
     const colors = rendererTheme.category10 as string[];
     const hasMeasureLegend =
       measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
-    const legendOptions = { compact, legend: config.legend };
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
     const inactive = { animate: false, tooltip: false };
     const fixedSpan = {
@@ -146,10 +138,10 @@ export const Bullet = ({
         )
         .map(({ category }) => ({ category })),
       style: {
-        fill: compact.enabled ? (actualFill ?? colors[0]) : ink,
+        fill: mini.enabled ? (actualFill ?? colors[0]) : ink,
         fillOpacity: 0.09,
-        maxWidth: compact.enabled ? thickness : 26,
-        radius: compact.enabled ? (intervalStyle.radius ?? thickness / 2) : 1,
+        maxWidth: mini.enabled ? thickness : 26,
+        radius: mini.enabled ? (intervalStyle.radius ?? thickness / 2) : 1,
         stroke: 'none',
         pointerEvents: 'none',
       },
@@ -181,23 +173,23 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: getLegend({ type: 'bullet-measure', visible: hasMeasureLegend, ...legendOptions }),
+      legend: getLegend({ type: 'bullet-measure', visible: hasMeasureLegend, mini }),
       labels: getLabels(rendererTheme, {
         type: 'bullet',
         transposed,
-        compact,
+        mini,
         label: config.label,
         locale,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
-        radius: compact.enabled ? thickness / 2 : 1,
+        radius: mini.enabled ? thickness / 2 : 1,
         ...intervalStyle,
         pointerEvents: 'none',
       },
     };
     // G2 draws ticks with a point mark, but they are not themed as data points.
-    const targetSize = compact.enabled ? 6.5 : 11;
+    const targetSize = mini.enabled ? 6.5 : 11;
     const targetStroke =
       appearance.tokens.colorText ?? getChartVisualTokens(rendererTheme.type).textPrimary;
     const targetColor = (order: number) =>
@@ -218,10 +210,10 @@ export const Bullet = ({
         type: 'bullet-target',
         shape,
         visible: targets.length > 0,
-        ...legendOptions,
+        mini,
       }),
       style: {
-        ...(compact.enabled && { lineCap: 'round' }),
+        ...(mini.enabled && { lineCap: 'round' }),
         lineWidth: 2,
         shape,
         pointerEvents: 'none',
@@ -241,7 +233,6 @@ export const Bullet = ({
       },
     };
 
-    const showTooltip = config.tooltip !== false;
     // Capture one hover band per row without adding synthetic values to the metric scale.
     const hover = {
       key: hoverKey,
@@ -251,19 +242,16 @@ export const Bullet = ({
       zIndex: 2,
       style: { fill: 'transparent', stroke: 'none', pointerEvents: 'all' },
       state: getState({ type: 'bullet', ink }),
-      tooltip:
-        showTooltip &&
-        getTooltip({
-          type: 'bullet',
-          tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
-          locale,
-          rows,
-          measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
-          targetColor,
-          ink,
-        }),
+      tooltip: getTooltip({
+        type: 'bullet',
+        tooltip: config.tooltip,
+        locale,
+        rows,
+        measureColor: (name) => actualFill ?? colors[measureNames.indexOf(name) % colors.length],
+        targetColor,
+        ink,
+      }),
     };
-    const hasLegend = Boolean(ticks.legend || (actuals.legend && actuals.legend.color));
     chart.options({
       type: 'view',
       title: getChartTitle(config.title, config.subtitle),
@@ -272,18 +260,17 @@ export const Bullet = ({
         x: {
           type: 'band',
           domain: categories,
-          ...(compact.enabled && { paddingInner: 0, paddingOuter: 0 }),
+          ...(mini.enabled && { paddingInner: 0, paddingOuter: 0 }),
         },
         y: { type: 'linear', ...axis.valueScale },
       },
       axis: axis.axis,
-      ...(compact.enabled && axis.layout()),
-      ...compact.layout(config.title, hasLegend),
+      ...(mini.enabled && axis.layout()),
+      ...mini.layout(config.title),
       interaction: getInteraction({
         type: 'bullet',
-        compact,
+        mini,
         singleRow: rows.length === 1,
-        tooltip: showTooltip,
       }),
       theme: rendererTheme,
       children: [
@@ -299,14 +286,14 @@ export const Bullet = ({
       renderer: 'g2',
       chartType: 'bullet',
       locale,
-      compact: compact.enabled,
+      mini: mini.enabled,
       tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
-    if (showTooltip && compact.enabled) cleanupInteraction = bindCompactTooltip(chart, 'band');
+    if (mini.enabled) cleanupInteraction = bindMiniTooltip(chart, 'band');
     chart.render();
   };
   return { render: withAnnotationDefaults('bullet', render), destroy };
@@ -322,14 +309,14 @@ type PreparedRow = {
   ranges: Range[];
 };
 
-function prepareBulletRows({ data = [], measureName, targetName }: BulletConfig, locale?: string) {
+function prepareBulletRows({ data = [] }: BulletConfig, locale?: string) {
   const names = getBulletMetricNames(locale);
   const candidates = new Map<string, PreparedRow | undefined>();
   for (const source of data) {
     if (typeof source?.category !== 'string') continue;
     const { category } = source;
-    const measures = metricList(source.measures, measureName ?? names.actual);
-    const targets = metricList(source.targets, targetName ?? names.target);
+    const measures = metricList(source.measures, names.actual);
+    const targets = metricList(source.targets, names.target);
     const ranges = rangeList(source.ranges, names.range);
     if (!measures.length && !targets.length && !ranges.length) continue;
     // A second usable row makes the category ambiguous; later rows cannot resolve it.

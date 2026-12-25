@@ -37,7 +37,7 @@ describe('bullet rendering', () => {
       const chart = Bullet({ ...options, theme: id });
       const data = [{ category: 'A', measures: [5], targets: [8] }];
       for (const orientation of ['horizontal', 'vertical'] as const) {
-        chart.render({ data, orientation, compact: orientation === 'horizontal', legend: true });
+        chart.render({ data, orientation, mini: orientation === 'horizontal' });
         const { children, theme } = chartOptions.at(-1);
         const [separator, target, hover] = children.slice(-3);
         const shape = orientation === 'horizontal' ? 'line' : 'hyphen';
@@ -45,7 +45,8 @@ describe('bullet rendering', () => {
         expect(target.encode.size).toBe(orientation === 'horizontal' ? 6.5 : 11);
         expect(separator.style.shape).toBe(shape);
         expect(separator.encode.size).toBe(target.encode.size);
-        expect(target.legend.color.itemMarker).toBe(shape);
+        if (orientation === 'horizontal') expect(target.legend).toBe(false);
+        else expect(target.legend.color.itemMarker).toBe(shape);
         const color = target.scale.color.range[0];
         expect(color).toBe(tokens?.colorText);
         expect(color).not.toBe(theme.view.viewFill);
@@ -54,10 +55,10 @@ describe('bullet rendering', () => {
     },
   );
 
-  it.each([true, false])('ignores point and label overrides for ticks (compact: %s)', (compact) => {
+  it.each([true, false])('ignores point and label overrides for ticks (mini: %s)', (mini) => {
     Bullet(options).render({
       data: [{ category: 'A', measures: [5], targets: [8] }],
-      compact,
+      mini,
       theme: { id: 'custom', label: 'Custom', tokens: { colorText: '#183452' } },
       style: {
         label: { fill: '#ffffff' },
@@ -69,7 +70,7 @@ describe('bullet rendering', () => {
     const { children, theme } = chartOptions.at(-1);
     const [separator, target] = children.slice(-3);
     expect(target.scale.color.range).toEqual(['#183452']);
-    expect(target.encode.size).toBe(compact ? 6.5 : 11);
+    expect(target.encode.size).toBe(mini ? 6.5 : 11);
     expect(target.style).toMatchObject({ shape: 'line', lineWidth: 2 });
     expect(target.style).not.toHaveProperty('opacity');
     expect(separator.style).toMatchObject({ stroke: theme.view.viewFill, lineWidth: 4 });
@@ -145,79 +146,60 @@ describe('bullet rendering', () => {
 });
 
 describe('bullet layout', () => {
-  it.each([true, false])('respects explicit category axis styles (compact: %s)', (compact) => {
-    Bullet(options).render({
-      data: config.data,
-      compact,
-      axisXLabel: true,
-      style: { axis: { tick: true, labelSpacing: 0 } },
-    });
-    expect(chartOptions.at(-1).axis.x).toMatchObject({
-      label: true,
-      tick: true,
-      line: false,
-      labelSpacing: 0,
-    });
-  });
-
-  it('keeps a signed scale, themed target separators and custom series names in compact rows', () => {
+  it('keeps a signed scale, themed target separators and native series names in mini rows', () => {
     Bullet({ ...options, width: 302, height: 76, theme: 'dark' }).render({
       data: [{ category: 'A', measures: [-1], targets: [3], total: '-1 kg' }],
-      compact: true,
-      axisXLabel: true,
-      measureName: 'Now',
-      targetName: 'Previous',
+      mini: true,
     });
     const spec = chartOptions.at(-1);
     const [track, , , actual, separator, target, hover] = spec.children;
-    expect(spec.axis).toMatchObject({ x: { tick: false, line: false }, y: false });
+    expect(spec.axis).toMatchObject({
+      x: { tick: false, line: false, label: true },
+      y: { label: true },
+    });
     expect(spec.scale.y).toMatchObject({ domainMin: -1, domainMax: 3, nice: false });
     expect(track.style.maxWidth).toBe(9);
     expect(actual.labels).toEqual([]);
     expect(actual.legend.color).toBe(false);
     expect(target.legend).toBe(false);
     expect(separator.style.stroke).toBe(spec.theme.view.viewFill);
-    expect(hover.tooltip.items[0](hover.data[0]).name).toBe('Now');
+    expect(hover.tooltip.items[0](hover.data[0]).name).toBe('Actual');
     expect(hover.tooltip.items).toHaveLength(2);
-    expect(target.scale.color.domain).toEqual(['Previous']);
+    expect(target.scale.color.domain).toEqual(['Target']);
   });
 
-  it('applies compact defaults while allowing explicit legends and labels', () => {
+  it('keeps explicit titles without adding bar labels or legends', () => {
     Bullet(options).render({
       data: config.data,
       title: 'Sales',
-      compact: true,
-      legend: true,
+      mini: true,
       label: true,
     });
     const spec = chartOptions.at(-1);
     expect(spec).toMatchObject({
-      axis: false,
+      axis: { x: { label: true }, y: { label: true } },
       title: { title: 'Sales' },
       margin: 0,
       animate: false,
       paddingTop: 'auto',
     });
     const actual = spec.children.at(-4);
-    expect(actual.labels).toHaveLength(1);
-    expect(actual.legend.color).toMatchObject({ title: false });
-    expect(spec.children.at(-2).legend.color).toMatchObject({ title: false });
+    expect(actual.labels).toEqual([]);
+    expect(actual.legend.color).toBe(false);
+    expect(spec.children.at(-2).legend).toBe(false);
   });
 
   it.each([true, false])(
-    'separates category titles from formatted value labels (compact: %s)',
-    (compact) => {
+    'separates category titles from formatted value labels (mini: %s)',
+    (mini) => {
       Bullet(options).render({
         data: config.data,
-        compact,
+        mini,
         axisXTitle: 'Region',
-        axisXLabel: false,
-        axisYLabel: true,
         axisYFormat: '.0%',
       });
       const { axis } = chartOptions.at(-1);
-      expect(axis.x).toMatchObject({ title: 'Region', label: false });
-      expect(axis.y.label).toBe(true);
+      expect(axis.x).toMatchObject({ title: 'Region' });
       expect(axis.y.labelFormatter(0.8)).toBe('80%');
     },
   );
@@ -253,13 +235,6 @@ describe('bullet layout', () => {
 });
 
 describe('bullet interaction', () => {
-  it.each([true, false])('keeps annotated tooltips disabled (compact: %s)', (compact) => {
-    Bullet(options).render({ ...config, compact, tooltip: false });
-    const { children, interaction } = chartOptions.at(-1);
-    expect(interaction.tooltip).toBe(false);
-    expect(children.find(({ key }: { key: string }) => key === 'bullet-hover').tooltip).toBe(false);
-  });
-
   it('formats measures and targets independently of the axis and labels', () => {
     const bullet = Bullet({ ...options, locale: 'zh-CN' });
     const data = [{ category: '001', measures: [12_345], targets: [15_000], ranges: [20_000] }];
@@ -282,9 +257,9 @@ describe('bullet interaction', () => {
     ).toEqual(['12345.0', '15000.0']);
   });
 
-  it.each([true, false])('only lists ranges for rows without metrics (compact: %s)', (compact) => {
+  it.each([true, false])('only lists ranges for rows without metrics (mini: %s)', (mini) => {
     Bullet(options).render({
-      compact,
+      mini,
       tooltip: { format: '.1f' },
       data: [
         { category: 'A', measures: [0], ranges: [10, 20] },

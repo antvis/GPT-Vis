@@ -4,10 +4,9 @@ export type SdkAvailability = 'unreleased' | `${number}.${number}.${number}`;
 const CONTINUOUS_HISTOGRAM_SDK = '1.6.1';
 
 export const SDK_AVAILABILITY = {
-  compactTrends: 'unreleased',
+  mini: 'unreleased',
   panels: '1.6.1',
   bullet: '1.6.1',
-  compactBullet: 'unreleased',
   dumbbell: '1.6.1',
   sideColumns: '1.6.1',
   lineType: 'unreleased',

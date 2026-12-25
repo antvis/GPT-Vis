@@ -51,7 +51,7 @@ type MeasureLayout = () => { insetTop: number; marginRight?: number };
 type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
-  compact?: boolean;
+  mini?: boolean;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -219,7 +219,7 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
-  compact?: boolean;
+  mini?: boolean;
   /** Composite charts can route annotation details to a dedicated hover mark. */
   tooltipMarkKey?: string;
   chartType: ChartType;
@@ -374,7 +374,7 @@ export function bindAnnotations<T extends object>(
   }
 
   const layers =
-    chartType === 'line' || (chartType === 'area' && binding.compact) ? lineLayers : markLayers;
+    chartType === 'line' || (chartType === 'area' && binding.mini) ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */
@@ -483,7 +483,7 @@ export function bindAnnotations<T extends object>(
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
   const context: G2AnnotationContext<T> = {
-    compact: binding.compact,
+    mini: binding.mini,
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
@@ -552,7 +552,7 @@ export function bindAnnotations<T extends object>(
     const mark = binding.tooltipMarkKey
       ? baseMarks.find(({ key }) => key === binding.tooltipMarkKey)
       : source;
-    if (mark && mark.tooltip !== false)
+    if (mark)
       mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
   }
   if (layout) layout.extents = result.scaleExtents;
@@ -853,7 +853,7 @@ function resolvePointColors<T extends object>(
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
-  const ink = context.compact && !context.mapping.series ? context.defaults.stroke : undefined;
+  const ink = context.mini && !context.mapping.series ? context.defaults.stroke : undefined;
   if (ink && !reuseNative) {
     if (colorChannel === 'stroke' || fill !== undefined)
       return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };

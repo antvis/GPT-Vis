@@ -1,6 +1,6 @@
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
-import { createCompactTooltipPlacement, getTooltip } from '../../../src/util/component/tooltip';
+import { createMiniTooltipPlacement, getTooltip } from '../../../src/util/component/tooltip';
 
 describe('getTooltip', () => {
   it.each([
@@ -73,7 +73,7 @@ it('pins the native tooltip to the opposite plot edge and keeps both axes clear'
       views: [{ layout: { paddingLeft: 40, paddingTop: 4, innerWidth: 200, innerHeight: 80 } }],
     }),
   } as unknown as Chart;
-  const placement = createCompactTooltipPlacement(chart);
+  const placement = createMiniTooltipPlacement(chart);
   placement.position();
   expect(tip.style).toEqual({ top: '60px', left: '40px' });
   center.splice(0, 2, 240, 45);
@@ -117,7 +117,7 @@ it('moves an oversized native tooltip outside a clipped cell and releases it on 
       views: [{ layout: { innerWidth: 220, innerHeight: 46 } }],
     }),
   } as unknown as Chart;
-  const placement = createCompactTooltipPlacement(chart);
+  const placement = createMiniTooltipPlacement(chart);
   placement.position();
   expect(doc.body.appendChild).toHaveBeenCalledWith(tip);
   expect(tip.style).toMatchObject({ position: 'fixed', top: '54px' });

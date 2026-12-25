@@ -1177,8 +1177,8 @@ describe('G2 native annotation adapter', () => {
   });
 
   it.each([false, true])(
-    'raises area points above reference lines only in compact mode (%s)',
-    (compact) => {
+    'raises area points above reference lines only in mini mode (%s)',
+    (mini) => {
       const data = [
         { x: 2, y: 4 },
         { x: 3, y: 5 },
@@ -1187,7 +1187,7 @@ describe('G2 native annotation adapter', () => {
       bindAnnotations({
         renderer: 'g2',
         chartType: 'area',
-        compact,
+        mini,
         chart,
         annotations: [
           { type: 'point', data: data[0], label: '' },
@@ -1197,7 +1197,7 @@ describe('G2 native annotation adapter', () => {
         themeObject: theme,
       });
       const [point, reference] = marks();
-      expect(point.zIndex > reference.zIndex).toBe(compact);
+      expect(point.zIndex > reference.zIndex).toBe(mini);
     },
   );
 

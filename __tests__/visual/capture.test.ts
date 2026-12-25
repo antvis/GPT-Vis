@@ -426,13 +426,13 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 20_000);
 
-  it('keeps compact bullet values visible outside clipped rows and releases the tooltip', async () => {
+  it('keeps mini bullet values visible outside clipped rows and releases the tooltip', async () => {
     const touch = await browser!.newContext({ ...browserOptions, hasTouch: true });
     try {
       const page = await touch.newPage();
       page.setDefaultTimeout(3000);
       await page.setContent(
-        '<div id="chart" style="width:291px;height:36px;overflow:hidden"></div>',
+        '<div id="chart" style="width:291px;height:76px;overflow:hidden"></div>',
       );
       await page.addScriptTag({ path: bundle });
       const chart = await page.evaluateHandle(() => {
@@ -440,7 +440,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
           .GPTVis;
         const chart = Bullet({ container: '#chart' });
         chart.render({
-          compact: true,
+          mini: true,
           data: [
             { category: 'Jan', measures: [820], targets: [740, 900], ranges: [500, 1000] },
             { category: 'Feb', measures: [410], targets: [370] },
@@ -451,17 +451,17 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       });
       await nextPaint(page);
       const tip = page.locator('body > .g2-tooltip');
-      await page.mouse.move(150, 18);
+      await page.mouse.move(150, 22);
       await tip.waitFor({ state: 'visible' });
       assert.equal(
         (await tip.innerText()).replace(/\s+/g, ' '),
         'Jan Actual 820.0 Target 740.0 Target 2 900.0',
       );
       const box = await tip.boundingBox();
-      assert.ok(box && box.y >= 44 && box.y + box.height <= VIEWPORT.height);
+      assert.ok(box && box.y >= 84 && box.y + box.height <= VIEWPORT.height);
       await page.mouse.move(150, 100);
       await tip.waitFor({ state: 'detached' });
-      await page.touchscreen.tap(150, 34);
+      await page.touchscreen.tap(150, 49);
       await nextPaint(page);
       assert.equal((await tip.innerText()).replace(/\s+/g, ' '), 'Feb Actual 410.0 Target 370.0');
       await chart.evaluate((instance) => instance.destroy());

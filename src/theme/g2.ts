@@ -1,4 +1,4 @@
-import type { AxisComponent, Theme } from '@antv/g2';
+import type { Theme } from '@antv/g2';
 import type {
   ChartType,
   LineChartStyle,
@@ -385,20 +385,19 @@ const TITLE_KEYS = [
   'subtitleFontSize',
   'subtitleFontWeight',
 ];
-// Only these appearance fields also have layout-specific defaults in getAxis.
-const AXIS_LAYOUT_KEYS = ['line', 'tick', 'grid', 'labelSpacing'] as const;
-export type AxisStyleOverrides = Partial<Pick<AxisComponent, (typeof AXIS_LAYOUT_KEYS)[number]>>;
 const AXIS_KEYS = [
-  ...AXIS_LAYOUT_KEYS,
+  'line',
   'lineStroke',
   'lineStrokeOpacity',
   'lineLineWidth',
   'lineLineDash',
+  'tick',
   'tickStroke',
   'tickStrokeOpacity',
   'tickOpacity',
   'tickLineWidth',
   'tickLength',
+  'grid',
   'gridStroke',
   'gridStrokeOpacity',
   'gridLineWidth',
@@ -409,6 +408,7 @@ const AXIS_KEYS = [
   'labelFontFamily',
   'labelFontSize',
   'labelFontWeight',
+  'labelSpacing',
   'titleFill',
   'titleFillOpacity',
   'titleOpacity',
@@ -611,7 +611,6 @@ export function getThemeObject(
   localStyle?: SeriesLineStyle,
 ): {
   theme: Theme & { type: 'light' | 'dark' | 'academy' };
-  axisOverrides: AxisStyleOverrides;
   mark: Record<keyof NonNullable<ThemeStyle['mark']>, Record<string, any>>;
   point: ReturnType<typeof getPointStyleRules>;
   hasExplicitLabelFill: boolean;
@@ -718,11 +717,6 @@ export function getThemeObject(
     css['.g2-tooltip-list-item-marker']['box-shadow'] = `0 0 0 2px ${tokens.colorSurface}`;
   return {
     theme: { ...rendererTheme, type: baseTheme },
-    // A named theme supplies defaults. Authored theme and chart styles take precedence.
-    axisOverrides: pickStyle(
-      typeof theme === 'object' ? axisStyle : localStyle?.axis,
-      AXIS_LAYOUT_KEYS,
-    ),
     mark,
     point: getPointStyleRules(type, mark.point, backgroundColor),
     hasExplicitLabelFill: labelStyle.fill !== undefined,

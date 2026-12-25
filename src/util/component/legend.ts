@@ -1,10 +1,10 @@
 import type { Theme } from '@antv/g2';
-import type { CompactMode } from '../compact';
 import { resolveChartLocale } from '../locale';
+import type { MiniMode } from '../mini';
 import { getContinuousLegend } from './legend-continuous';
 
 type ContinuousOptions = { type: 'continuous'; theme: Theme; span: number; locale?: string };
-type ColorLegendOptions = { visible: boolean; compact?: CompactMode; legend?: boolean } & (
+type ColorLegendOptions = { visible: boolean; mini?: MiniMode } & (
   | { type?: 'category' }
   | { type: 'distribution' | 'radar' | 'bullet-measure' }
   | { type: 'bullet-target'; shape: 'line' | 'hyphen' }
@@ -25,8 +25,7 @@ export function getLegend(options: ContinuousOptions | ColorLegendOptions) {
 }
 
 function getColorLegend(options: ColorLegendOptions) {
-  // An explicit opt-in cannot create a series or duplicate a shared panel legend.
-  const visible = options.visible && (options.legend ?? !options.compact?.enabled);
+  const visible = options.visible && !options.mini?.enabled;
   // Composite marks disable only their own color guide, not sibling legends.
   if (options.type === 'distribution')
     return { color: visible ? { position: 'top' } : false } as const;

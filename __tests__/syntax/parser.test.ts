@@ -46,20 +46,11 @@ describe('parse - basic functionality', () => {
   });
 
   it.each(['line', 'area', 'bullet'])(
-    'parses compact and independent axis labels for %s',
+    'parses mini with the existing tooltip format for %s',
     (type) => {
-      expect(parse(`vis ${type}\ncompact true\ntooltip false`)).toEqual({
+      expect(parse(`vis ${type}\nmini true\ntooltip\n  format .2`)).toEqual({
         type,
-        compact: true,
-        tooltip: false,
-      });
-      expect(
-        parse(`vis ${type}\ncompact true\naxisXLabel true\naxisYLabel false\ntooltip\n  format .2`),
-      ).toEqual({
-        type,
-        compact: true,
-        axisXLabel: true,
-        axisYLabel: false,
+        mini: true,
         tooltip: { format: '.2' },
       });
     },

@@ -2,8 +2,8 @@ import type * as Component from '@antv/component';
 import { measureTextWidth } from '@antv/component';
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
-import { getCompact } from '../../../src/util/compact';
 import { getAxis } from '../../../src/util/component/axis';
+import { getMini } from '../../../src/util/mini';
 import { Area } from '../../../src/vis/area';
 import { Column } from '../../../src/vis/column';
 import { Histogram } from '../../../src/vis/histogram';
@@ -63,66 +63,48 @@ describe('Cartesian axis label policy', () => {
   });
 
   it.each([true, false])(
-    'reserves only the compact bullet category edge (transposed: %s)',
+    'keeps both mini bullet labels and a signed scale (transposed: %s)',
     (transposed) => {
       const chart = { type: 'bullet', transposed, values: [-8, 4] } as const;
-      const hidden = getAxis({ chart, compact: getCompact(true) });
-      expect(hidden.axis).toBe(false);
-      expect(hidden.valueScale).toMatchObject({ domainMin: -8, domainMax: 4, nice: false });
-      expect(hidden.referenceMarks).toHaveLength(1);
-      const labeled = getAxis({
-        chart,
-        compact: getCompact(true),
-        axisXLabel: true,
+      const result = getAxis({ chart, mini: getMini(true) });
+      expect(result.valueScale).toMatchObject({
+        domainMin: -8,
+        domainMax: 4,
+        nice: false,
+        tickCount: 3,
       });
-      expect(labeled.axis).toMatchObject({
-        x: { title: false, grid: false, tick: false, line: false },
-        y: false,
-      });
-      expect(labeled.layout()).toMatchObject({
-        paddingLeft: transposed ? 'auto' : 2,
-        paddingBottom: transposed ? 2 : 'auto',
-      });
-      const values = getAxis({ chart, compact: getCompact(true), axisYLabel: true });
-      expect(values.axis).toMatchObject({ x: false, y: { label: true, tick: false, line: false } });
-      expect(values.layout()).toMatchObject({
-        paddingLeft: transposed ? 2 : 'auto',
-        paddingBottom: transposed ? 'auto' : 8,
-      });
+      expect(result.referenceMarks).toHaveLength(1);
+      for (const axis of [result.axis.x, result.axis.y])
+        expect(axis).toMatchObject({
+          label: true,
+          title: false,
+          grid: false,
+          line: false,
+          tick: false,
+        });
+      expect(result.layout()).toMatchObject({ paddingLeft: 'auto', paddingBottom: 'auto' });
     },
   );
 
-  it('only overrides the specified appearance fields of visible compact axes', () => {
+  it('measures mini axis titles and skips labels for empty series', () => {
     const options = {
       chart: { type: 'line' },
       data: [{ time: 'Mon', value: 1 }],
-      compact: getCompact(true),
-      axisOverrides: { line: true, grid: true, labelSpacing: 0 },
+      mini: getMini(true),
+      axisYTitle: 'Sales',
     } as const;
-    expect(getAxis(options).axis).toBe(false);
-    expect(getAxis({ ...options, axisXLabel: true }).axis).toMatchObject({
-      x: { label: true, tick: false, ...options.axisOverrides },
-      y: false,
-    });
-  });
-
-  it('keeps axis titles independent of labels and only reserves the visible edges', () => {
-    const options = {
-      chart: { type: 'line' },
-      data: [{ time: 'Mon', value: 1 }],
-      compact: getCompact(true),
-    } as const;
-    const time = getAxis({ ...options, axisXLabel: true });
-    expect(time.axis).toMatchObject({ x: { label: true }, y: false });
-    expect(time.layout()).toMatchObject({ paddingLeft: 4, paddingBottom: 'auto' });
     const axisY = { titleFontSize: 18, titleSpacing: 10 };
-    const value = getAxis({ ...options, axisYTitle: 'Sales', axisYLabel: false }, { axisY });
-    expect(value.axis).toMatchObject({
-      x: false,
-      y: { title: 'Sales', label: false, grid: false, ...axisY },
+    const result = getAxis(options, { axisY });
+    expect(result.axis).toMatchObject({
+      x: { label: true },
+      y: { title: 'Sales', label: true, ...axisY },
     });
-    expect(value.layout()).toMatchObject({ marginLeft: 6, paddingLeft: 'auto', paddingBottom: 4 });
-    expect(getAxis({ ...options, axisXLabel: true, data: [] }).axis).toBe(false);
+    expect(result.layout()).toMatchObject({
+      marginLeft: 6,
+      paddingLeft: 'auto',
+      paddingBottom: 'auto',
+    });
+    expect(getAxis({ ...options, data: [] }).axis).toBe(false);
   });
 
   it.each([

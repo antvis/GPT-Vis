@@ -12,12 +12,6 @@ export type DataLabelConfig = boolean | { format: string };
 /** D3 number format applied only to numeric tooltip values. */
 export type TooltipConfig = { format: string };
 
-/** Tick labels follow the encoded channels, even on transposed charts. */
-export interface AxisLabelConfig {
-  axisXLabel?: boolean;
-  axisYLabel?: boolean;
-}
-
 /** Allow extra business fields on literals without requiring an index signature on interfaces. */
 export type WithFields<T> = T | (T & Record<string, unknown>);
 

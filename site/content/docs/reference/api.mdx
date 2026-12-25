@@ -26,28 +26,6 @@ Renders a visualization. Accepts either:
 - A string — GPT-Vis markdown-like syntax starting with vis [chart-type] · [Syntax Guide →](/docs/syntax#visualization)
 - A GPTVisConfig object — plain config object with a type field and chart data · [JSON Config →](/docs/syntax#json-config)
 
-<h2 id="trend-tooltip">Trend chart instance methods</h2>
-
-Source preview: `showTooltip(time)` and `hideTooltip()` are methods on instances returned by `Line()` and `Area()`, not on `new GPTVis()`. Pass the original `time` value, including its type. For example, to select a point from an external control:
-
-```ts
-import { Line } from '@antv/gpt-vis';
-
-function mountTrend(container: HTMLElement, button: HTMLButtonElement) {
-  const chart = Line({ container, width: 240, height: 64 });
-  const data = [{ time: 'Mon', value: 42 }, { time: 'Tue', value: 49 }];
-  chart.render({ compact: true, data });
-  const select = () => chart.showTooltip(data[1].time);
-  button.addEventListener('focus', select);
-  button.addEventListener('blur', chart.hideTooltip);
-  return () => {
-    button.removeEventListener('focus', select);
-    button.removeEventListener('blur', chart.hideTooltip);
-    chart.destroy();
-  };
-}
-```
-
 ## Panel charts
 
 Pass one object to `render()`. Both panel types are available from GPT-Vis `1.6.1` and support `title`, `subtitle`, `theme` and `style`. Child themes replace the parent theme; local styles override inherited styles. Panels wrap in order and grow beyond `height` if needed. Neither nesting nor `vis` Syntax is supported.

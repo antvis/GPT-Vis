@@ -3,9 +3,7 @@ import { fixture } from '../../fixture';
 export default fixture(
   {
     type: 'bullet',
-    compact: true,
-    axisXLabel: true,
-    legend: true,
+    mini: true,
     data: [
       { category: 'North', measures: [85], targets: [65] },
       { category: 'South', measures: [48], targets: [72] },

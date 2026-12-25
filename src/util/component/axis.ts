@@ -1,14 +1,12 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
-import type { AxisStyleOverrides } from '../../theme/g2';
-import type { AxisLabelConfig, VisualizationOptions } from '../../types';
-import type { CompactMode } from '../compact';
+import type { VisualizationOptions } from '../../types';
 import { resolveContainer } from '../container';
+import type { MiniMode } from '../mini';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
 
-type CartesianAxisOptions = AxisLabelConfig & {
-  axisOverrides?: AxisStyleOverrides;
+type CartesianAxisOptions = {
   chart?: AxisChart;
   container?: VisualizationOptions['container'];
   chartWidth?: number;
@@ -24,17 +22,17 @@ type CartesianAxisOptions = AxisLabelConfig & {
 
 type TimeAxisOptions = CartesianAxisOptions & {
   chart: { type: 'line' | 'area' };
-  compact: CompactMode;
-  data: readonly { time: string | number; value: number; valueLabel?: string }[];
+  mini: MiniMode;
+  data: readonly { time: string | number; value: number }[];
   extent?: ReturnType<typeof getPaddedExtent>;
 };
 
 type BulletAxisOptions = CartesianAxisOptions & {
   chart: Extract<AxisChart, { type: 'bullet' }>;
-  compact: CompactMode;
+  mini: MiniMode;
 };
 
-type CompactAxisOptions = TimeAxisOptions | BulletAxisOptions;
+type MiniAxisOptions = TimeAxisOptions | BulletAxisOptions;
 
 type IntervalAxisChart = {
   type: 'bar' | 'column' | 'waterfall';
@@ -103,98 +101,95 @@ export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<ty
 export function getAxis(
   options: TimeAxisOptions,
   theme?: Theme,
-): ReturnType<typeof getCompactTimeAxis> | ReturnType<typeof getCartesianAxis>;
+): ReturnType<typeof getMiniTimeAxis> | ReturnType<typeof getCartesianAxis>;
 export function getAxis(
   options: BulletAxisOptions,
   theme?: Theme,
-): ReturnType<typeof getCompactBulletAxis> | ReturnType<typeof getCartesianAxis>;
+): ReturnType<typeof getMiniBulletAxis> | ReturnType<typeof getCartesianAxis>;
 export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | CompactAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | MiniAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
-  if ('compact' in options && options.compact.enabled) {
+  if ('mini' in options && options.mini.enabled) {
     return isBulletAxis(options)
-      ? getCompactBulletAxis(options, theme)
-      : getCompactTimeAxis(options, theme);
+      ? getMiniBulletAxis(options, theme)
+      : getMiniTimeAxis(options, theme);
   }
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
 }
 
-function isBulletAxis(options: CompactAxisOptions): options is BulletAxisOptions {
+function isBulletAxis(options: MiniAxisOptions): options is BulletAxisOptions {
   return options.chart.type === 'bullet';
 }
 
-function compactAxes(options: CompactAxisOptions, theme: Theme) {
+function miniAxes(options: MiniAxisOptions, theme: Theme) {
   const bullet = isBulletAxis(options);
   // G2 measures the positional theme but renders the channel theme. With no outer
   // margin, both passes need the same title spacing and font size.
-  function channel(key: 'x' | 'y', label = false, title: string | false = false) {
-    if (!label && !title) return false as const;
+  function channel(key: 'x' | 'y', title: string | false = false) {
     const style = key === 'x' ? theme.axisX : theme.axisY;
     return {
-      label,
+      label: true,
       title,
       line: false,
       tick: false,
-      ...((key === 'x' || bullet || !label) && { grid: false }),
+      ...((key === 'x' || bullet) && { grid: false }),
       ...((key === 'x' || !bullet) && { labelSpacing: bullet ? 10 : 4 }),
-      ...options.axisOverrides,
       ...(title && { titleSpacing: style?.titleSpacing, titleFontSize: style?.titleFontSize }),
     };
   }
-  const x = channel('x', options.axisXLabel, options.axisXTitle);
-  const y = channel('y', options.axisYLabel, options.axisYTitle);
+  const x = channel('x', options.axisXTitle);
+  const y = channel('y', options.axisYTitle);
   const transposed = bullet && options.chart.transposed;
   const left = transposed ? x : y;
-  const bottom = transposed ? y : x;
   const edge = bullet ? 2 : 4;
   // Vertical value labels straddle the plot endpoints. Time scales with a padded
   // domain already leave room for the extrema inside the plot.
   const endGap =
-    !transposed && y && y.label && (bullet || !options.extent)
+    !transposed && (bullet || !options.extent)
       ? Math.ceil(Number(theme.axisY?.labelFontSize ?? 12) / 2) + 2
       : edge;
   return {
     x,
     y,
     layout: () => ({
-      ...(left && left.title && { marginLeft: 6 }),
-      paddingLeft: left ? 'auto' : edge,
-      paddingRight: !bullet && x ? 6 : edge,
+      ...(left.title && { marginLeft: 6 }),
+      paddingLeft: 'auto',
+      paddingRight: !bullet ? 6 : edge,
       paddingTop: endGap,
-      paddingBottom: bottom ? 'auto' : endGap,
+      paddingBottom: 'auto',
     }),
   };
 }
 
-function getCompactBulletAxis(options: BulletAxisOptions, theme: Theme) {
-  // Preserve the regular bullet domain and zero line even when both axes are hidden.
+function getMiniBulletAxis(options: BulletAxisOptions, theme: Theme) {
+  // Preserve the regular bullet domain and zero line.
   const { axis, valueScale, referenceMarks } = getCartesianAxis(options, theme);
-  const { x, y, layout } = compactAxes(options, theme);
+  const { x, y, layout } = miniAxes(options, theme);
   return {
-    axis: (x || y) && {
-      x: x && { ...axis.x, ...x },
-      y: y && { ...axis.y, ...y },
+    axis: {
+      x: { ...axis.x, ...x },
+      y: { ...axis.y, ...y },
     },
-    valueScale: { ...valueScale, nice: false },
+    valueScale: { ...valueScale, nice: false, tickCount: 3 },
     referenceMarks,
     layout,
   };
 }
 
-function getCompactTimeAxis(options: TimeAxisOptions, theme: Theme) {
+function getMiniTimeAxis(options: TimeAxisOptions, theme: Theme) {
   const { data, extent } = options;
-  const { x, y, layout } = compactAxes(options, theme);
-  const labels = data.length > 0 && (x || y) && sparseTimeLabels(options);
+  const { x, y, layout } = miniAxes(options, theme);
+  const labels = data.length > 0 && sparseTimeLabels(options);
   return {
     axis: labels && {
-      x: x && { ...labels.x, ...x },
-      y: y && { ...labels.y, ...y },
+      x: { ...labels.x, ...x },
+      y: { ...labels.y, ...y },
     },
     timeScale: data.every(({ time }) => typeof time === 'number')
       ? { nice: false }
@@ -232,8 +227,7 @@ function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: Ti
       labelAutoRotate: false,
       gridFilter: () => true,
       tickMethod: (min: number, max: number) => ticks ?? [min, max],
-      labelFormatter: (value: number, i: number) =>
-        (ticks && data.find((d) => d.value === ticks[i])?.valueLabel) ?? formatY(value, i, ticks),
+      labelFormatter: (value: number, i: number) => formatY(value, i, ticks),
     },
   };
 }
@@ -318,10 +312,7 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
             ? 'right'
             : 'center',
   };
-  const category =
-    numericX || options.axisXLabel === false
-      ? undefined
-      : createCategoryAxis({ ...options, ...rules }, theme);
+  const category = numericX ? undefined : createCategoryAxis({ ...options, ...rules }, theme);
   const yCategories = options.chart?.type === 'scatter' && options.chart.categories;
   const categoryY =
     yCategories &&
@@ -336,27 +327,21 @@ function getCartesianAxis(options: CartesianAxisOptions, theme: Theme) {
   const axis: Record<'x' | 'y', AxisComponent> = {
     x: {
       title: axisXTitle || false,
-      ...(options.axisXLabel !== undefined && { label: options.axisXLabel }),
       ...(category?.labels ?? {
         ...numericLabels,
         ...horizontalNumericLabels,
         ...(formatX && { labelFormatter: formatX }),
       }),
       ...(categoryY ? { grid: theme.axisY?.grid ?? true } : {}),
-      ...(options.chart?.type === 'bullet' && {
-        tick: false,
-        line: false,
-        ...options.axisOverrides,
-      }),
+      ...(options.chart?.type === 'bullet' ? { tick: false, line: false } : {}),
     },
     y: {
       title: axisYTitle || false,
-      ...(options.axisYLabel !== undefined && { label: options.axisYLabel }),
       ...(categoryY
         ? { ...categoryY.labels, grid: false }
         : { ...numericLabels, labelFormatter: formatY }),
       ...(rules.transposed ? horizontalNumericLabels : {}),
-      ...(options.chart?.type === 'bullet' && { grid: false, ...options.axisOverrides }),
+      ...(options.chart?.type === 'bullet' ? { grid: false } : {}),
       ...(value?.zeroLine
         ? {
             gridFilter: (tick: GridTick, index: number, ticks: GridTick[]) =>

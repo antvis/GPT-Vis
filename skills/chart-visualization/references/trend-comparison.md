@@ -7,12 +7,9 @@
 ```ts
 {
   type: 'line';
-  data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
-  compact?: boolean;
-  axisXLabel?: boolean;
-  axisYLabel?: boolean;
-  legend?: boolean;
-  tooltip?: boolean | { format: string };
+  data: { time: string | number; value: number; group?: string }[];
+  mini?: boolean;
+  tooltip?: { format: string };
   axisXTitle?: string;
   axisYTitle?: string;
 }
@@ -25,12 +22,9 @@
 ```ts
 {
   type: 'area';
-  data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
-  compact?: boolean;
-  axisXLabel?: boolean;
-  axisYLabel?: boolean;
-  legend?: boolean;
-  tooltip?: boolean | { format: string };
+  data: { time: string | number; value: number; group?: string }[];
+  mini?: boolean;
+  tooltip?: { format: string };
   stack?: boolean;
   axisXTitle?: string;
   axisYTitle?: string;
@@ -41,30 +35,23 @@
 
 折线图和面积图的 `line.type` **尚未随 SDK 发布**。使用已发布 SDK、版本未知或输出 Syntax 时，省略新配置，用颜色区分系列。仅当确认源码构建支持时，才在单图 JSON 中用 `style.mark.line.type` 设默认线型（`solid`、`dashed`、`dotted`），或按 `data[].group` 完整名称覆盖，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。面积图只改变轮廓。不写入 ThemeSpec，不生成 JavaScript 回调。
 
-## 紧凑模式
+## 迷你图
 
-以下能力需要支持紧凑布局的 SDK，`1.6.1` 尚不支持。`line`、`area` 和 `bullet` 共用布尔预设 `compact`。先按分析意图选图，再按场景选择布局。容器尺寸由宿主提供。
-
-只生成用户要求改变的项。普通图和紧凑图共用顶层字段，显式值（包括 `false`）只覆盖对应默认值。JSON 和 Syntax 中这些字段与 `compact` 同级，不生成 `compact` 对象、`axisLabels` 或底层轴配置。可见性用布尔值；格式沿用 `axisYFormat`、`tooltip.format`、`label.format` 等已有字段，外观用 `theme` 或 `style`。不要为模仿紧凑效果而手动设置刻度数、边距或删减数据。
-
-- 指标卡：`compact: true`，保留悬浮提示。分组数据可设置 `legend: true` 显示系列图例，面板已有共享图例时不重复显示。
-- 表格静态缩图：再加 `tooltip: false`，同时关闭探针与悬浮标记。
-- 迷你趋势图只保留时间：`compact: true, axisXLabel: true`，不必再写 `axisYLabel: false`。需要数值范围时再加 `axisYLabel: true`。显式传入的图表标题和轴标题仍会显示。
-- 普通趋势图只隐藏时间刻度文字：`axisXLabel: false`，省略 `compact`。
+`1.6.1` 尚不支持迷你图。使用支持该功能的 SDK 时，先按分析意图选 `line`、`area` 或 `bullet`，再在图表顶层加 `mini: true`。只接受布尔值，普通图省略此项。容器尺寸由宿主决定。
 
 ```json
 {
   "type": "line",
-  "compact": true,
+  "mini": true,
   "data": [
-    { "time": "06/01", "value": 42, "valueLabel": "42%" },
-    { "time": "06/02", "value": 49, "valueLabel": "49%" },
-    { "time": "06/03", "value": 46, "valueLabel": "46%" }
+    { "time": "06/01", "value": 42 },
+    { "time": "06/02", "value": 49 },
+    { "time": "06/03", "value": 46 }
   ]
 }
 ```
 
-`valueLabel` 只控制展示，计算仍使用 `value`。普通紧凑图按本组数据缩放，不要依据不同单元格中曲线的高度比较绝对值。堆叠面积图由堆叠结果确定范围，不能把单项的 `valueLabel` 当作合计。
+迷你图保留精简的坐标轴标签和提示框，不显示图例。不要额外生成组件开关或底层样式。需要百分比时使用小数和已有的 `axisYFormat`、`tooltip.format`。独立的非堆叠趋势图按各自数据缩放，不能通过曲线高度跨单元格比较绝对值。
 
 ## `column` / `bar`
 
@@ -91,7 +78,7 @@
 
 子弹图自 GPT-Vis `1.6.1` 起支持。
 
-以下选项需要支持紧凑子弹图的 SDK，`1.6.1` 尚不支持。指标卡可用 `compact: true`，按需设置 `axisXLabel: true` 显示类目名称、`axisYLabel: true` 显示数值轴标签，横竖方向下含义相同。紧凑模式默认关闭图例和条形上的数值标签，按需设置 `legend: true`、`label: true`。`measureName`、`targetName` 指定默认系列名。
+[迷你子弹图](#迷你图)保留类目名称和精简的数值轴标签，不显示条形上的数值。
 
 严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
 
@@ -114,7 +101,7 @@
 }
 ```
 
-- 首个实绩画在最上层且显示数值；可以用 `label: false` 关闭，或用 `label.format` 设数值格式。
+- 普通图的首个实绩画在最上层且显示数值；可以用 `label: false` 关闭，或用 `label.format` 设数值格式。
 - 业绩、目标和区间边界使用同一数值轴。`ranges` 填严格递增的连续区间边界，首项为正时从零起画；没有业务档位时省略 `ranges`，无效边界不画分段也不补轨道。无效实绩或目标不画且不改变剩余项的主次；同一类目有多条有效记录时不代选。
 - 默认横向，`orientation: 'vertical'` 竖向。整行 Tooltip 显示实绩、目标、区间和附列。普通条柱图不用 `target` 接口模拟子弹图。
 

@@ -1,16 +1,16 @@
 import type { Chart } from '@antv/g2';
-import type { CompactMode } from './compact';
 import {
   bindCrosshairAxisLabels,
   type CrosshairAxisLabelsOptions,
 } from './component/crosshair-axis';
-import { createCompactTooltipPlacement, getCompactTooltipStyle } from './component/tooltip';
+import { createMiniTooltipPlacement, getMiniTooltipStyle } from './component/tooltip';
+import type { MiniMode } from './mini';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
 type SeriesInteraction = {
   type: 'line' | 'area';
   grouped: boolean;
-  compact: CompactMode;
+  mini: MiniMode;
   color: string;
 };
 
@@ -20,13 +20,12 @@ type InteractionOptions =
   | { type: 'radar'; grouped: boolean }
   | { type: 'pie' | 'word-cloud'; theme: string }
   | { type: 'heatmap'; legendFilter: boolean }
-  | { type: 'bullet'; compact?: CompactMode; singleRow?: boolean }
+  | { type: 'bullet'; mini?: MiniMode; singleRow?: boolean }
   | { type: 'violin' | 'histogram' | 'sankey' | 'waterfall' | 'boxplot' | 'treemap' };
 
 /** Configure how G2 responds to input; getTooltip owns the content of each mark. */
-export function getInteraction(options: InteractionOptions & { tooltip?: boolean }) {
+export function getInteraction(options: InteractionOptions) {
   const interaction = interactionDefaults(options);
-  if (options.tooltip === false) return { ...interaction, tooltip: false };
   // G2 throttles pointerenter, pointerdown and programmatic shows together. On
   // touch screens the replay and a second tap must both reach the hit test.
   if (!globalThis.navigator?.maxTouchPoints) return interaction;
@@ -41,7 +40,7 @@ function interactionDefaults(options: InteractionOptions) {
     case 'area':
     case 'dual-axes':
     case 'radar': {
-      if ('compact' in options && options.compact.enabled) {
+      if ('mini' in options && options.mini.enabled) {
         const { grouped, color } = options;
         return {
           tooltip: {
@@ -59,7 +58,7 @@ function interactionDefaults(options: InteractionOptions) {
             ...(!grouped && { markerFill: color }),
             wait: 0,
             enterable: grouped,
-            ...getCompactTooltipStyle(grouped ? 'grouped' : 'single'),
+            ...getMiniTooltipStyle(grouped ? 'grouped' : 'single'),
           },
         };
       }
@@ -102,8 +101,8 @@ function interactionDefaults(options: InteractionOptions) {
           shared: false,
           series: false,
           wait: 0,
-          ...(options.compact?.enabled &&
-            getCompactTooltipStyle(options.singleRow ? 'inline' : 'grouped')),
+          ...(options.mini?.enabled &&
+            getMiniTooltipStyle(options.singleRow ? 'inline' : 'grouped')),
           filter: ({ value }: { value?: unknown }) => value !== '',
         },
         elementHighlight: { background: false },
@@ -125,16 +124,16 @@ function interactionDefaults(options: InteractionOptions) {
 
 export function bindSeriesInteraction(
   chart: Chart,
-  compact: CompactMode,
+  mini: MiniMode,
   theme: string,
   crosshair?: CrosshairAxisLabelsOptions,
 ) {
-  if (!compact.enabled) return bindCrosshairAxisLabels(chart, theme, crosshair);
-  return bindCompactTooltip(chart, 'marker');
+  if (!mini.enabled) return bindCrosshairAxisLabels(chart, theme, crosshair);
+  return bindMiniTooltip(chart, 'marker');
 }
 
-export function bindCompactTooltip(chart: Chart, anchor: 'marker' | 'band') {
-  const placement = createCompactTooltipPlacement(chart);
+export function bindMiniTooltip(chart: Chart, anchor: 'marker' | 'band') {
+  const placement = createMiniTooltipPlacement(chart);
   const onShow = (event: {
     nativeEvent?: boolean;
     target?: Parameters<typeof placement.position>[0];
@@ -148,33 +147,6 @@ export function bindCompactTooltip(chart: Chart, anchor: 'marker' | 'band') {
     placement.restore();
     chart.off('tooltip:show', onShow);
     chart.off('tooltip:hide', placement.hide);
-  };
-}
-
-/** Use G2's series lookup for external controls, including before the first paint. */
-export function seriesTooltipControls(current: () => Chart | null) {
-  let pending: (() => void) | undefined;
-  return {
-    showTooltip(time: string | number) {
-      const chart = current();
-      if (!chart) return;
-      const show = () => chart.emit('tooltip:show', { data: { data: { x: time } } });
-      if (chart.getContext().views?.length) {
-        show();
-        return;
-      }
-      if (pending) chart.off('afterrender', pending);
-      pending = () => {
-        pending = undefined;
-        if (current() === chart) show();
-      };
-      chart.once('afterrender', pending);
-    },
-    hideTooltip() {
-      if (pending) current()?.off('afterrender', pending);
-      pending = undefined;
-      current()?.emit('tooltip:hide', {});
-    },
   };
 }
 

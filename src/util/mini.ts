@@ -1,16 +1,16 @@
-export type CompactMode = ReturnType<typeof getCompact>;
+export type MiniMode = ReturnType<typeof getMini>;
 
 /** Normalize once per render. Component visibility and chart scales are not view defaults. */
-export function getCompact(config?: boolean) {
+export function getMini(config?: boolean) {
   const enabled = config === true;
   return {
     enabled,
-    layout(title?: string, legend?: boolean) {
+    layout(title?: string) {
       if (!enabled) return {};
       return {
         margin: 0,
         animate: false,
-        ...((title || legend) && { paddingTop: 'auto' }),
+        ...(title && { paddingTop: 'auto' }),
       } as const;
     },
   } as const;

@@ -43,13 +43,9 @@ const vertical = {
   ],
 } satisfies BulletConfig;
 
-const compact = {
+const mini = {
   type: 'bullet',
-  compact: true,
-  axisXLabel: true,
-  legend: true,
-  measureName: '2025',
-  targetName: '2024',
+  mini: true,
   data: [
     { category: 'Jan', measures: [820], targets: [740] },
     { category: 'Feb', measures: [760], targets: [810] },
@@ -66,12 +62,10 @@ const compact = {
   ],
 } satisfies BulletConfig;
 
-const january = compact.data[0];
+const january = mini.data[0];
 const metric = {
   type: 'bullet',
-  compact: true,
-  measureName: compact.measureName,
-  targetName: compact.targetName,
+  mini: true,
   data: [january],
 } satisfies BulletConfig;
 
@@ -140,55 +134,17 @@ export const bulletChartData = {
             description: 'Horizontal by default. Vertical places categories along the bottom.',
           },
           {
-            property: 'compact',
+            property: 'mini',
             type: 'optional',
             valueType: 'boolean',
-            description: 'Select compact defaults. Override individual options at the chart level.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
-          },
-          {
-            property: 'axisXLabel',
-            type: 'optional',
-            valueType: 'boolean',
-            description:
-              'Category names in either orientation. On by default, off in compact mode.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
-          },
-          {
-            property: 'axisYLabel',
-            type: 'optional',
-            valueType: 'boolean',
-            description:
-              'Value axis labels in either orientation. On by default, off in compact mode.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
-          },
-          {
-            property: 'legend',
-            type: 'optional',
-            valueType: 'boolean',
-            description: 'Show the series legend. Hidden by default in compact mode.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
-          },
-          {
-            property: 'measureName',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Name for the bars in the legend and tooltip.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
-          },
-          {
-            property: 'targetName',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Name for the target ticks in the legend and tooltip.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+            description: 'Use the built-in mini chart with simplified axis labels.',
+            sdkAvailability: SDK_AVAILABILITY.mini,
           },
           {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
-            description:
-              'Values on bars. On by default, off in compact mode. Set true or provide a D3 format to show them.',
+            description: 'Show or format values on bars. Mini charts omit bar labels.',
           },
           {
             property: 'axisXTitle',
@@ -211,10 +167,8 @@ export const bulletChartData = {
           {
             property: 'tooltip',
             type: 'optional',
-            valueType: 'boolean | { format: string }',
-            description:
-              'Set to false to hide the tooltip or use a D3 number format. Ranges appear only when a row has no measures or targets.',
-            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+            valueType: '{ format: string }',
+            description: 'D3 number format for tooltip values.',
           },
           {
             property: 'title',
@@ -249,25 +203,24 @@ export const bulletChartData = {
     { title: 'Gap to target in percentage points', json: bulletWithGaps },
     { title: 'Orders this month and last month against two targets', json: multiple },
     { title: 'Vertical bullets with percentage labels', json: vertical },
-    { title: 'Compact bullets comparing monthly orders year over year', json: compact },
+    { title: 'Mini bullet chart of monthly orders against targets', json: mini },
     {
       title: 'January orders in a metric card',
       json: metric,
       scene: {
-        id: 'compact-metric',
+        id: 'mini-metric',
         type: 'metric',
         layout: 'inline',
         label: 'Orders',
-        period: `${metric.measureName}-01`,
+        period: '2025-01',
         value: String(january.measures[0]),
         change: (january.measures[0] / january.targets[0] - 1) * 100,
-        comparison: 'vs. last January',
+        comparison: 'vs. target',
       } as const,
     },
   ].map((example) => ({
     ...example,
-    sdkCapabilities:
-      'compact' in example.json ? (['bullet', 'compactBullet'] as const) : (['bullet'] as const),
+    sdkCapabilities: 'mini' in example.json ? (['bullet', 'mini'] as const) : (['bullet'] as const),
     dsl: undefined,
   })),
 };

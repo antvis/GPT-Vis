@@ -54,10 +54,7 @@ function seriesTooltip(options: SeriesOptions, formatValue: FormatValue) {
     items: [
       (row: Record<string, unknown>) => ({
         name: options.grouped ? row.group : options.axisYTitle || row[key],
-        value:
-          key === 'time' && typeof row.valueLabel === 'string'
-            ? row.valueLabel
-            : formatValue(row.value),
+        value: formatValue(row.value),
       }),
     ],
   };
@@ -299,7 +296,7 @@ export function getTooltip<T>(
   return options.title === undefined ? { items } : { title: options.title, items };
 }
 
-export function getCompactTooltipStyle(layout: 'single' | 'grouped' | 'inline') {
+export function getMiniTooltipStyle(layout: 'single' | 'grouped' | 'inline') {
   return {
     position: 'top' as const,
     offset: [0, 6] as [number, number],
@@ -331,7 +328,7 @@ export function getCompactTooltipStyle(layout: 'single' | 'grouped' | 'inline') 
 }
 
 /** Anchor the native tooltip to a hovered band or the active series marker. */
-export function createCompactTooltipPlacement(chart: Chart) {
+export function createMiniTooltipPlacement(chart: Chart) {
   let floating: HTMLElement | undefined;
   const dismiss = (event: Event) => {
     if (event.type === 'scroll' && event.target === floating) return;

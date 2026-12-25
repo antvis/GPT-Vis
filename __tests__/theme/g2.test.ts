@@ -90,22 +90,6 @@ describe('G2 line mark styles', () => {
 });
 
 describe('G2 theme mapping', () => {
-  it('distinguishes authored axis overrides from built-in theme defaults', () => {
-    expect(getThemeObject('line', 'paper').axisOverrides).toEqual({});
-    const theme = {
-      ...base,
-      style: { axis: { tick: true, grid: true, line: true } },
-      charts: { line: { style: { axis: { tick: false } } } },
-    };
-    const local = { axis: { grid: false, labelSpacing: 0, label: true, tickMethod: 'ignored' } };
-    expect(getThemeObject('line', theme, local).axisOverrides).toEqual({
-      line: true,
-      tick: false,
-      grid: false,
-      labelSpacing: 0,
-    });
-  });
-
   it('provides separate marker, value and focus gaps for G2 legend measurement', () => {
     const { theme } = getThemeObject('bullet', 'neon-circuit');
     expect(theme.legendCategory?.itemSpacing).toEqual([6, 0, 0]);
