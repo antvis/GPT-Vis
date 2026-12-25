@@ -5,6 +5,7 @@ export const CHART_STYLE_DEFAULTS = {
   animationDuration: 260,
   interactionDelay: 40,
   lineWidth: 2.5,
+  lineDash: [6, 5],
   areaOpacity: 0.24,
   lineOpacity: 0.92,
   inactiveOpacity: 0.24,

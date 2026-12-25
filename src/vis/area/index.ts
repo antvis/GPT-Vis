@@ -4,7 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
   CompactConfig,
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -59,7 +59,7 @@ export interface AreaConfig {
   legend?: boolean;
   tooltip?: boolean | TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
 }
 
@@ -203,7 +203,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: hasGroupField
           ? lineMark
           : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
-        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        animate: getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark }, compact),
         tooltip,
         state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
       },

@@ -35,6 +35,8 @@
 
 多系列累计趋势设置 `stack: true`。
 
+折线图和面积图的 `line.type` **尚未随 SDK 发布**。使用已发布 SDK、版本未知或输出 Syntax 时，省略新配置，用颜色区分系列。仅当确认源码构建支持时，才在单图 JSON 中用 `style.mark.line.type` 设默认线型（`solid`、`dashed`、`dotted`），或按 `data[].group` 完整名称覆盖，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。面积图只改变轮廓。不写入 ThemeSpec，不生成 JavaScript 回调。
+
 ## 紧凑模式
 
 以下能力需要支持紧凑趋势图的 SDK，`1.6.1` 尚不支持。`compact` 放在图表顶层，不放进 `style`。集成时由宿主提供容器尺寸，`compact` 不设置宽高。
@@ -124,6 +126,8 @@
 ```
 
 每个 `series[].data.length` 必须等于 `categories.length`。适合不同量纲，不用于仅仅颜色不同的同量纲系列。
+
+双轴图的 `style.mark.line.type` **尚未随 SDK 发布**，仅在确认源码构建支持时用于单图 JSON。`solid`、`dashed`、`dotted` 统一设置所有折线，不改变柱子。不要使用 `style.series` 或按轴标题匹配。
 
 `style.startAtZero` 仅用于上述支持它的图表的单图配置，控制数值轴是否从零开始；不属于 ThemeSpec 的视觉样式字段。
 

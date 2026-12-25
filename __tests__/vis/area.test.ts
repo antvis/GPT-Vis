@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Area } from '../../src/vis/area';
 import { chartOptions } from '../helpers/renderers';
 
@@ -187,6 +188,39 @@ describe('render - area theme', () => {
     chart.render({ data: [{ time: '001234', value }], axisXFormat: ',d' });
     expect(chartOptions.at(-1).axis.x.labelFormatter).toBeUndefined();
     expect(chartOptions.at(-1).axis.y.labelFormatter(value)).toBe('711.54亿');
+  });
+
+  it.each([true, false])('dashes only the selected outline with stack=%s', (stack) => {
+    const data = [1, 2].flatMap((time) => [
+      { time, value: time, group: 'Actual' },
+      { time, value: time + 1, group: 'Prior' },
+    ]);
+    Area(options).render({
+      data,
+      stack,
+      style: { series: { Prior: { line: { type: 'dashed' } } } },
+    });
+    const [area, line] = chartOptions.at(-1).children;
+    expect(area.style).not.toHaveProperty('lineDash');
+    expect(area.animate.enter.type).toBe('fadeIn');
+    expect(line.style.lineDash([data[0], data[2]])).toEqual([]);
+    expect(line.style.lineDash([data[1], data[3]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line.animate.enter.type).toBeTypeOf('function');
+  });
+
+  it('dashes a single outline without affecting points or the fill', () => {
+    Area(options).render({
+      data: [
+        { time: 1, value: 2 },
+        { time: 2, value: 3 },
+      ],
+      style: { mark: { line: { type: 'dashed' } } },
+    });
+    const [area, line, point] = chartOptions.at(-1).children;
+    expect(line.style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line.animate.enter.type).toBe('fadeIn');
+    expect(area.style).not.toHaveProperty('lineDash');
+    expect(point.style).not.toHaveProperty('lineDash');
   });
 
   it('maps area styles to its area, line and point children', () => {

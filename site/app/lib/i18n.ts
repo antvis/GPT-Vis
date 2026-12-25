@@ -68,7 +68,16 @@ export function localizeSample<T>(value: T, locale: Locale): T {
   if (Array.isArray(value)) return value.map((item) => localizeSample(item, locale)) as T;
   if (value && typeof value === 'object')
     return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, localizeSample(item, locale)]),
+      Object.entries(value).map(([key, item]) => {
+        // Unlike dual-axes series arrays, style.series uses data labels as keys.
+        if (key === 'series' && item && typeof item === 'object' && !Array.isArray(item)) {
+          return [
+            key,
+            Object.fromEntries(Object.entries(item).map(([name, style]) => [t(name), style])),
+          ];
+        }
+        return [key, localizeSample(item, locale)];
+      }),
     ) as T;
   return value;
 }

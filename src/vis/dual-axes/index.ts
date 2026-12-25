@@ -1,7 +1,7 @@
 import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  ThemeStyle,
+  LineChartStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -41,7 +41,7 @@ export interface DualAxesConfig {
   axisXTitle?: string;
   tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle & {
+  style?: LineChartStyle & {
     startAtZero?: boolean;
   };
 }
@@ -190,6 +190,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     );
 
     // Create children configurations for each series
+    const lineAnimation = getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark });
     const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
       const tooltip = getTooltip({
         type: 'dual-axes',
@@ -232,7 +233,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           axis,
           style: { stroke: color, ...lineMark },
           state: getState({ type: 'line', lineWidth }),
-          animate: getChartAnimation(hasRendered, 'pathIn'),
+          animate: lineAnimation,
         };
       }
     });

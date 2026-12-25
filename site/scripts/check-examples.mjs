@@ -201,6 +201,20 @@ for (const chart of charts) {
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
     const compactTrend = example.json.compact && ['line', 'area'].includes(example.json.type);
     if (compactTrend) assert.equal(availability(example), SDK_AVAILABILITY.compactTrends);
+    const { style } = example.json;
+    if (style?.mark?.line?.type || Object.values(style?.series ?? {}).some((s) => s.line?.type)) {
+      assert.ok(example.sdkCapabilities?.includes('lineType'), example.title);
+      assert.equal(example.dsl, undefined, `Line patterns require JSON: ${example.title}`);
+      for (const locale of ['en', 'zh']) {
+        const localized = localizeSample(example.json, locale);
+        for (const name of Object.keys(localized.style.series ?? {})) {
+          assert.ok(
+            localized.data.some(({ group }) => group === name),
+            `${example.title} (${locale}): no data group for ${name}`,
+          );
+        }
+      }
+    }
     if (example.scene) {
       const { scene, json } = example;
       const table = scene.type === 'table';

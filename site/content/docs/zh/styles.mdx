@@ -36,6 +36,23 @@ chart.render({
 });
 ```
 
+<h2 id="line-patterns">设置线型（源码预览）</h2>
+
+新线型配置仅支持 JSON，尚未随 SDK 发布，暂不支持可视化 Syntax。`style.mark.line.type` 设置折线图和双轴图的数据折线、面积图和雷达图的轮廓线。可选 `solid`（实线）、`dashed`（虚线）、`dotted`（点线），间距由库自动设置。填充、数据点、柱子、网格和标注不受影响。
+
+折线图、面积图和雷达图还可以按 `data[].group` 完整名称覆盖指定系列的线型。其他系列继承本图默认线型或主题：
+
+```json
+{
+  "style": {
+    "mark": { "line": { "type": "solid" } },
+    "series": { "Prior 7-day mean": { "line": { "type": "dashed" } } }
+  }
+}
+```
+
+这些配置仅用于单图，不写入 ThemeSpec。双轴图只能统一设置全部折线，不按轴标题选择系列。单图显式设置的 `style.mark.line.lineDash` 数组或 JavaScript 回调优先于两处线型配置。
+
 <span id="palette" />
 
 <h2 id="category-palettes">分类配色</h2>

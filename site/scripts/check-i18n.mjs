@@ -61,6 +61,15 @@ assert.deepEqual(localizeSample(sample, 'zh'), {
   title: '月度收入',
 });
 assert.equal(JSON.stringify(sample), original, 'Translation must not mutate the shared fixtures');
+const comparison = localizeSample(
+  {
+    data: [{ group: 'Prior 7-day mean' }],
+    style: { series: { 'Prior 7-day mean': { line: { type: 'dashed' } } } },
+  },
+  'zh',
+);
+assert.equal(comparison.data[0].group, '此前 7 日均值');
+assert.equal(comparison.style.series[comparison.data[0].group].line.type, 'dashed');
 assert.equal(
   localizeSample('vis line\ntitle "Monthly revenue"\ndata\n  - time Jan\n    value 18', 'zh'),
   'vis line\ntitle "月度收入"\ndata\n  - time "一月"\n    value 18',

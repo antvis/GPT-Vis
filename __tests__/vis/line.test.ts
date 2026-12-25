@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Line, type LineConfig } from '../../src/vis/line';
 import { chartOptions } from '../helpers/renderers';
 
@@ -146,6 +147,75 @@ describe('render - compact line', () => {
       children: [{ type: 'line' }, { type: 'point' }],
     });
     chart.destroy();
+  });
+});
+
+describe('line dash patterns', () => {
+  beforeEach(() => {
+    chartOptions.length = 0;
+  });
+
+  const data = [1, 2].flatMap((time) => [
+    { time, group: 'Recent', value: time + 4 },
+    { time, group: 'Prior', value: time + 2 },
+    { time, group: 'Prior year', value: time },
+  ]);
+
+  it('matches exact group names in interleaved rows without changing points', () => {
+    Line(options).render({
+      data,
+      style: {
+        series: { Prior: { line: { type: 'dashed' } }, missing: { line: { type: 'dotted' } } },
+      },
+    });
+    const [line, point] = chartOptions.at(-1).children;
+    expect(line.style.lineDash([data[1], data[4]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line.style.lineDash([data[0], data[3]])).toEqual([]);
+    expect(line.style.lineDash([data[2], data[5]])).toEqual([]);
+    expect(line.animate.enter.type).toBeTypeOf('function');
+    expect(point.style).not.toHaveProperty('lineDash');
+  });
+
+  it('preserves named line types when the data order changes', () => {
+    for (const rows of [data, [...data].reverse()]) {
+      Line(options).render({
+        data: rows,
+        style: {
+          series: {
+            'Prior year': { line: { type: 'dotted' } },
+            Recent: { line: { type: 'dashed' } },
+          },
+        },
+      });
+      const { lineDash } = chartOptions.at(-1).children[0].style;
+      expect(data.slice(0, 3).map((row) => lineDash([row]))).toEqual([
+        CHART_STYLE_DEFAULTS.lineDash,
+        [],
+        [1, 5.5],
+      ]);
+    }
+  });
+
+  it('supports ungrouped lines and non-animated rerenders', () => {
+    const rows = [
+      { time: 1, value: 1 },
+      { time: 2, value: 2 },
+    ];
+    const chart = Line(options);
+    chart.render({ data: rows, style: { mark: { line: { type: 'dashed' } } } });
+    expect(chartOptions.at(-1).children[0]).toMatchObject({
+      style: { lineDash: CHART_STYLE_DEFAULTS.lineDash },
+      animate: { enter: { type: 'fadeIn' } },
+    });
+    chart.render({ data: rows, style: { series: { Prior: { line: { type: 'dotted' } } } } });
+    const line = chartOptions.at(-1).children[0];
+    expect(line.style.lineDash(rows)).toEqual([]);
+    expect(line.animate).toBe(false);
+  });
+
+  it('preserves pathIn by default', () => {
+    Line(options).render({ data });
+    expect(chartOptions.at(-1).children[0].animate.enter.type).toBe('pathIn');
   });
 });
 

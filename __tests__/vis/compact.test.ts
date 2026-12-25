@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { createArea } from '../../src/vis/area';
 import { createLine, type LineConfig, type LineDataItem } from '../../src/vis/line';
 import { chartOptions } from '../helpers/renderers';
@@ -18,12 +19,23 @@ describe.each([
     const chart = create(options, panel);
     chart.render({ compact: true, ...config });
     const view = chartOptions.at(-1);
-    const tooltip = view.children.find((mark: { type: string }) => mark.type === 'line').tooltip;
+    const line = view.children.find((mark: { type: string }) => mark.type === 'line');
     const points = view.children.find((mark: { type: string }) => mark.type === 'point')?.style;
     chart.destroy();
-    return { view, tooltip, points };
+    return { view, line, tooltip: line.tooltip, points };
   }
   const compactView = (data: LineDataItem[]) => render({ data });
+
+  it('dashes only the selected series without enabling entrance animation', () => {
+    const data = [1, 2].flatMap((time) => [
+      { time, group: 'Current', value: time + 1 },
+      { time, group: 'Prior', value: time },
+    ]);
+    const { line } = render({ data, style: { series: { Prior: { line: { type: 'dashed' } } } } });
+    expect(line.animate).toBe(false);
+    expect(line.style.lineDash([data[0], data[2]])).toEqual([]);
+    expect(line.style.lineDash([data[1], data[3]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+  });
 
   it('fits the data and uses the native tooltip with formatted values', () => {
     const data = [

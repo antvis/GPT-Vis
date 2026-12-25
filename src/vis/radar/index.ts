@@ -1,7 +1,7 @@
 import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -38,7 +38,7 @@ export interface RadarConfig {
   axisYFormat?: string;
   tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
 }
 
 /**
@@ -53,32 +53,16 @@ export interface RadarInstance {
  * Transform radar data to parallel coordinates format.
  * Groups data by group field and converts to position-based encoding.
  */
-function transformRadarToParallel(data: RadarDataItem[]) {
-  if (!data || data.length === 0) {
-    return [];
+function transformRadarToParallel(
+  data: RadarDataItem[],
+): Record<string, number | string | undefined>[] {
+  // Keep missing groups distinct from an explicitly named empty group.
+  const groups = new Map<string | undefined, Record<string, number>>();
+  for (const { group, name, value } of data) {
+    if (!groups.has(group)) groups.set(group, {});
+    groups.get(group)![name] = value;
   }
-
-  // Group data by group field
-  const groups: { [key: string]: RadarDataItem[] } = {};
-  data.forEach((item) => {
-    const groupKey = item.group || '';
-    if (!groups[groupKey]) {
-      groups[groupKey] = [];
-    }
-    groups[groupKey].push(item);
-  });
-
-  // Transform to parallel format
-  return Object.entries(groups).map(([group, values]) => {
-    const parallelValues: any = {};
-    values.forEach(({ name, value }) => {
-      parallelValues[name] = value;
-    });
-    return {
-      ...parallelValues,
-      group,
-    };
-  });
+  return Array.from(groups, ([group, values]) => ({ ...values, group }));
 }
 
 /**
@@ -168,7 +152,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
           Array.from({ length: position.length }, (_, i) => {
             const values = (
               align ? data.map((d) => d.value) : parallelData.map((row) => row[position[i]])
-            ).filter(Number.isFinite);
+            ).filter((value): value is number => Number.isFinite(value));
             const domainMin = Math.min(0, ...values);
             const domainMax = Math.max(0, ...values);
             return [
