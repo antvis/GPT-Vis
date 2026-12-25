@@ -4,6 +4,76 @@ import { getThemeObject } from '../../src/theme/g2';
 const base = { id: 'test', label: 'Test' } as const;
 
 describe('G2 theme mapping', () => {
+  it.each(['gpt-vis', 'midnight', 'product', 'neon-circuit'] as const)(
+    'uses the final shape and background for default outlines in %s',
+    (theme) => {
+      const { point } = getThemeObject('scatter', theme, { backgroundColor: '#eee' });
+      expect(point.markStyle().stroke).toBe('#eee');
+      const hollow = getThemeObject('scatter', theme, {
+        mark: { point: { shape: 'hollowCircle' } },
+      });
+      expect(hollow.point.markStyle()).not.toHaveProperty('stroke');
+    },
+  );
+
+  it.each([
+    'point',
+    'circle',
+    'diamond',
+    'square',
+    'triangle',
+    'triangleDown',
+    'hexagon',
+    'bowtie',
+  ])('adds a background outline only to filled %s marks and annotations', (shape) => {
+    const { point } = getThemeObject('area', 'paper', { mark: { point: { shape } } });
+    expect(point.markStyle()).toMatchObject({ shape, stroke: '#fcfbf8' });
+    expect(point.markStyle()).not.toHaveProperty('fill');
+    expect(point.getAnnotationPointStyle(shape)).toEqual({
+      colorChannel: 'fill',
+      outline: '#fcfbf8',
+    });
+  });
+
+  it.each([
+    'hollow',
+    'hollowCircle',
+    'hollowSquare',
+    'cross',
+    'plus',
+    'hyphen',
+    'line',
+    'tick',
+    'custom',
+  ])(
+    'leaves %s colors to G2 and does not inject a background outline into annotations',
+    (shape) => {
+      const { point } = getThemeObject('scatter', 'default', { mark: { point: { shape } } });
+      expect(point.markStyle()).not.toHaveProperty('stroke');
+      expect(point.markStyle()).not.toHaveProperty('fill');
+      expect(point.getAnnotationPointStyle(shape)).toEqual({
+        colorChannel: 'stroke',
+        outline: undefined,
+      });
+    },
+  );
+
+  it('inherits design outlines across shape changes unless explicitly overridden', () => {
+    const { point } = getThemeObject('scatter', 'bauhaus', {
+      mark: { point: { shape: 'hollow' } },
+    });
+    expect(point.markStyle()).toMatchObject({ shape: 'hollow', stroke: '#191919' });
+    const local = getThemeObject('scatter', 'bauhaus', {
+      mark: { point: { shape: 'hollow', stroke: '#174372', lineWidth: 0, fillOpacity: 0 } },
+    });
+    expect(local.point.markStyle()).toMatchObject({
+      stroke: '#174372',
+      lineWidth: 0,
+      fillOpacity: 0,
+    });
+    expect(local.point.getAnnotationPointStyle('hollow').outline).toBe('#174372');
+  });
+
   it('maps visual mark fields without exposing data, layout or behavior', () => {
     const { mark } = getThemeObject('scatter', base, {
       mark: {

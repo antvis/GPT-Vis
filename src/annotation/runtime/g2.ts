@@ -859,17 +859,17 @@ function resolvePointColors<T extends object>(
       return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };
     return { fill: ink, stroke: outline ?? context.defaults.pointStroke };
   }
-  if (context.chartType !== 'line') {
-    const covered =
-      (reuseNative || fill === undefined) &&
-      native.some((point) => sameAnchor(point.anchor, anchor));
-    return {
-      fill: covered ? 'transparent' : (fill ?? baseColor),
-      stroke: covered ? 'transparent' : (outline ?? context.defaults.pointStroke),
-    };
-  }
+  const line = context.chartType === 'line';
+  if (
+    !line &&
+    (reuseNative || fill === undefined) &&
+    native.some((point) => sameAnchor(point.anchor, anchor))
+  )
+    return { fill: 'transparent', stroke: 'transparent' };
   const pointColor = () =>
-    matchSourceColor(context, element, anchor, native, series, colorChannel) ?? baseColor;
+    line
+      ? (matchSourceColor(context, element, anchor, native, series, colorChannel) ?? baseColor)
+      : baseColor;
   if (colorChannel === 'stroke')
     return { fill: fill ?? 'transparent', stroke: outline ?? pointColor() };
   return { fill: fill ?? pointColor(), stroke: outline ?? context.defaults.pointStroke };

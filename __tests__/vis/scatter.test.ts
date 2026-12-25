@@ -8,8 +8,8 @@ import { chartOptions, createContainer } from '../helpers/renderers';
 
 vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
 vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
-vi.mock('../../src/annotation', async (original) => ({
-  ...(await original<typeof import('../../src/annotation')>()),
+vi.mock(import('../../src/annotation'), async (original) => ({
+  ...(await original()),
   bindAnnotations: vi.fn(() => vi.fn()),
 }));
 
@@ -459,13 +459,27 @@ describe('render - scatter theme', () => {
     expect(chartOptions.at(-1)?.scale).not.toHaveProperty('size');
   });
 
+  it.each([
+    ['point', '#176c74', '#fff'],
+    ['hollow', 'transparent', '#176c74'],
+    ['plus', 'transparent', '#176c74'],
+  ])('keeps the data color on hover for %s points', (shape, fill, stroke) => {
+    Scatter(options).render({ data: [{ x: 1, y: 2 }], style: { mark: { point: { shape } } } });
+    const { active } = chartOptions.at(-1).state;
+    expect(active.stroke({}, 0, [], { style: { fill, stroke } })).toBe('#176c74');
+  });
+
   it('keeps the fixed size and single color when rows have no size or group', () => {
-    Scatter(options).render({ data: [{ x: 1, y: 2, count: 100 }] });
+    Scatter(options).render({
+      data: [{ x: 1, y: 2, count: 100 }],
+      style: { palette: ['#176c74'] },
+    });
 
     expect(chartOptions.at(-1)?.encode).toEqual({ x: 'x', y: 'y', size: 5 });
     expect(chartOptions.at(-1)?.legend).toBe(false);
     expect(chartOptions.at(-1)?.scale).not.toHaveProperty('size');
-    expect(chartOptions.at(-1)?.style.fill).toBeTruthy();
+    expect(chartOptions.at(-1)?.theme.color).toBe('#176c74');
+    expect(chartOptions.at(-1)?.style).not.toHaveProperty('fill');
   });
 
   it('binds area to size and color to group without changing the rows', () => {

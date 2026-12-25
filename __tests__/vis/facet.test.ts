@@ -33,6 +33,26 @@ describe('facet', () => {
     chartOptions.length = 0;
   });
 
+  it('keeps group colors on hollow points in the overall and individual panels', () => {
+    setup().render({
+      type: 'facet',
+      theme: 'paper',
+      by: 'group',
+      includeOverall: true,
+      chart: { type: 'scatter' },
+      data: [
+        { group: 'Adelie', x: 38, y: 190 },
+        { group: 'Gentoo', x: 49, y: 220 },
+      ],
+    });
+    expect(chartOptions).toHaveLength(3);
+    for (const { encode, style } of chartOptions) {
+      expect(encode.color).toBe('group');
+      expect(style.shape).toBe('hollow');
+      expect(style).not.toHaveProperty('stroke');
+    }
+  });
+
   it('shares categories without synthesizing rows, with stable group colors', () => {
     const { render, container } = setup();
     render({

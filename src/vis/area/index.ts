@@ -176,13 +176,6 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       strokeOpacity: CHART_STYLE_DEFAULTS.lineOpacity,
       ...appearance.mark.line,
     };
-    const pointStyle = {
-      shape: 'point',
-      size: CHART_STYLE_DEFAULTS.pointSize,
-      lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-      stroke: rendererTheme.view!.viewFill as string,
-      ...appearance.mark.point,
-    };
 
     const lineWidth = lineMark.lineWidth;
     const colors = rendererTheme.category10 as string[];
@@ -218,7 +211,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
 
     const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
     if (compact.enabled ? isolated : !hasGroupField && data.length <= 24) {
-      const { size: pointSize, ...pointMark } = pointStyle;
+      const { size: pointSize, ...pointMark } = appearance.point.markStyle();
       children.push({
         type: 'point',
         encode: {
@@ -228,11 +221,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         },
         animate: getChartAnimation(hasRendered, 'fadeIn', compact),
         tooltip: false,
-        style: {
-          ...pointMark,
-          ...(!hasGroupField && { fill: colors[0] }),
-          ...isolated,
-        },
+        style: { ...pointMark, ...isolated },
       });
     }
 

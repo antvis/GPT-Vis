@@ -12,34 +12,54 @@ import {
 
 const TOOLTIP_PADDING = [6, 9] as const;
 
+// Only filled G2 symbols can take a separating outline without replacing their data color.
+const FILLED_POINT_SHAPES = new Set([
+  'point',
+  'circle',
+  'diamond',
+  'square',
+  'triangle',
+  'triangleDown',
+  'hexagon',
+  'bowtie',
+]);
+
 function getPointStyleRules(
   type: ChartType,
-  point: Record<string, unknown>,
-  color: string,
+  point: Record<string, unknown> & { size?: number; stroke?: string },
   background: string,
 ) {
-  const colorChannel = (shape: unknown): 'fill' | 'stroke' =>
-    type === 'line' && typeof shape === 'string' && shape.startsWith('hollow') ? 'stroke' : 'fill';
+  const { stroke, ...overrides } = point;
+  function paint(symbol: unknown) {
+    const filled = typeof symbol === 'string' && FILLED_POINT_SHAPES.has(symbol);
+    return {
+      colorChannel: filled ? 'fill' : 'stroke',
+      outline: stroke ?? (filled ? background : undefined),
+    } as const;
+  }
+
+  // G2's boxplot composite owns the outlier shape and size unless explicitly styled.
+  const defaults =
+    type === 'boxplot'
+      ? undefined
+      : {
+          shape: 'point',
+          lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
+          ...(type === 'scatter'
+            ? { size: CHART_STYLE_DEFAULTS.scatterPointSize, fillOpacity: 0.88 }
+            : { size: CHART_STYLE_DEFAULTS.pointSize }),
+        };
+  const { colorChannel, outline } = paint(point.shape ?? defaults?.shape);
   return {
-    markStyle(hasSeries: boolean) {
-      const channel = colorChannel(point.shape);
+    colorChannel,
+    markStyle() {
       return {
-        shape: 'point',
-        size: CHART_STYLE_DEFAULTS.pointSize,
-        lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-        ...(type === 'line' && channel === 'fill' ? { stroke: background } : {}),
-        ...(type === 'line' && !hasSeries ? { [channel]: color } : {}),
-        ...point,
+        ...defaults,
+        ...(outline !== undefined && { stroke: outline }),
+        ...overrides,
       };
     },
-    getAnnotationPointStyle(shape: string) {
-      const channel = colorChannel(shape);
-      return {
-        colorChannel: channel,
-        outline: (point.stroke ?? (channel === 'fill' ? background : undefined)) as
-          string | undefined,
-      };
-    },
+    getAnnotationPointStyle: paint,
   };
 }
 
@@ -646,7 +666,7 @@ export function getThemeObject(
   return {
     theme: { ...rendererTheme, type: baseTheme },
     mark,
-    point: getPointStyleRules(type, mark.point, colors[0], backgroundColor),
+    point: getPointStyleRules(type, mark.point, backgroundColor),
     hasExplicitLabelFill: labelStyle.fill !== undefined,
     tokens,
     palette: style.palette?.length ? colors : undefined,

@@ -2233,6 +2233,7 @@ describe('G2 native annotation adapter', () => {
 
   it.each([
     { chartType: 'scatter', type: 'point', pulse: false },
+    { chartType: 'scatter', type: 'point', pulse: false, shape: 'hollowCircle' },
     { chartType: 'scatter', type: 'point', pulse: true },
     { chartType: 'scatter', type: 'point', pulse: undefined },
     { chartType: 'line', type: 'event', pulse: undefined, eventData: { x: 4 } },
@@ -2245,7 +2246,7 @@ describe('G2 native annotation adapter', () => {
   ] as const)(
     'updates and cleans native point halos for $chartType $type (case %#)',
     (testCase) => {
-      const { chartType, type, pulse } = testCase;
+      const { chartType, type, pulse, shape = 'circle' } = testCase;
       const data: Row[] = [
         { x: 4, y: 5, group: 'Actual' },
         { x: 8, y: 2 },
@@ -2303,7 +2304,7 @@ describe('G2 native annotation adapter', () => {
         chart,
         annotations: [annotation],
         mapping: { x: 'x', y: 'y', data },
-        themeObject: theme,
+        themeObject: getThemeObject(chartType, 'default', { mark: { point: { shape } } }),
       });
       const markIndex = marks().findIndex((mark) => mark.encode?.size !== undefined);
       const mark = marks()[markIndex];
@@ -2323,7 +2324,7 @@ describe('G2 native annotation adapter', () => {
               [[0, 1], []],
             )
           : draw();
-      mark.type.props.shape.circle(mark.style, { document: scene, coordinate })(
+      mark.type.props.shape[shape](mark.style, { document: scene, coordinate })(
         points[markIndex][0],
         { size: 5 },
       );
@@ -2350,10 +2351,14 @@ describe('G2 native annotation adapter', () => {
       expect(halo.animate).toHaveBeenCalledTimes(pulse === false ? 0 : 1);
       original.__removed__ = true;
       update([], context);
-      expect(active.style).toMatchObject({
-        fill: accent,
-        stroke: type === 'thresholdHighlight' ? accent : theme.theme.view!.viewFill,
-      });
+      expect(active.style).toMatchObject(
+        shape === 'hollowCircle'
+          ? { fill: 'transparent', stroke: accent }
+          : {
+              fill: accent,
+              stroke: type === 'thresholdHighlight' ? accent : theme.theme.view!.viewFill,
+            },
+      );
       expect(halo.destroy).toHaveBeenCalledOnce();
       expect(parent.appendChild).toHaveBeenCalledTimes(2);
       original.__removed__ = false;

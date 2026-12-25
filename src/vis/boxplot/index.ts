@@ -136,11 +136,10 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
 
     const showPoints = !hasGroupField;
     const boxStyle = appearance.mark.box;
-    const resolvedPointStyle = appearance.mark.point;
     const markStyle = showPoints
       ? {
           ...prefixMarkStyle('box', boxStyle),
-          ...prefixMarkStyle('point', resolvedPointStyle),
+          ...prefixMarkStyle('point', appearance.point.markStyle()),
         }
       : { ...boxStyle, point: false };
 

@@ -183,7 +183,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
 
     const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
     if (compact.enabled ? isolated : data.length <= (hasGroupField ? 36 : 24)) {
-      const { size: pointSize, ...pointMark } = appearance.point.markStyle(hasGroupField);
+      const { size: pointSize, ...pointMark } = appearance.point.markStyle();
       children.push({
         type: 'point',
         encode: {
