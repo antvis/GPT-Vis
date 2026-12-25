@@ -1,0 +1,39 @@
+name: SSR CI
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'bindings/gpt-vis-ssr/**'
+      - '.github/workflows/ci-ssr.yml'
+  pull_request:
+    paths:
+      - 'bindings/gpt-vis-ssr/**'
+      - '.github/workflows/ci-ssr.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ssr-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bindings/gpt-vis-ssr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - run: pnpm install
+      - run: pnpm run check:ssr
+      - name: Upload failed snapshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots
+          path: bindings/gpt-vis-ssr/__tests__/snapshot/**/*-actual.png
+          retention-days: 1

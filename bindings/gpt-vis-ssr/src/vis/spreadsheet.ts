@@ -1,4 +1,3 @@
-import { createSpreadsheet } from '@antv/s2-ssr';
 import type { SSRResult } from '../types';
 import { CommonOptions } from './types';
 
@@ -30,11 +29,24 @@ export type SpreadsheetOptions = CommonOptions & {
   theme?: ThemeName;
 };
 
+function loadS2(): typeof import('@antv/s2-ssr') {
+  // S2 imports browser assets at module load. Keep the fallback loaders scoped
+  // to the synchronous require so other renders and host loaders are unaffected.
+  const missing = ['.css', '.less', '.svg'].filter((ext) => !(ext in require.extensions));
+  try {
+    for (const ext of missing) require.extensions[ext] = () => {};
+    return require('@antv/s2-ssr');
+  } finally {
+    for (const ext of missing) delete require.extensions[ext];
+  }
+}
+
 /**
  * 渲染表格
  * 根据 rows/values 是否存在自动判断表格类型
  */
 export async function Spreadsheet(options: SpreadsheetOptions): Promise<SSRResult> {
+  const { createSpreadsheet } = loadS2();
   const {
     width = 600,
     height = 400,
