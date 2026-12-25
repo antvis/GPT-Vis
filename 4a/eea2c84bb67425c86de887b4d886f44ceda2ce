@@ -1,0 +1,81 @@
+src/theme/presets.ts
+  s_821320db25cfee::t_0b8d7ddd022ec2 262
+src/vis/line/index.ts
+  s_821320db25cfee::t_0b8d7ddd022ec2 186
+src/vis/boxplot/index.ts
+  s_821320db25cfee::t_7c1e9431025f8a 142
+src/theme/g2.ts
+  s_821320db25cfee::t_ac009a3f782eb6 29,33-34,37,54,59
+  s_821320db25cfee::t_0b8d7ddd022ec2 15-16,25-26,35-36,38-40,55,58,62,669
+  s_821320db25cfee::t_7c1e9431025f8a 32,41,57
+  s_821320db25cfee::t_050885d5138955 44,52
+  s_821320db25cfee::t_e0943f62c00179 42-43,45-51
+  s_821320db25cfee::t_696910ce4b3e45 17-24
+__tests__/vis/scatter.test.ts
+  s_821320db25cfee::t_696910ce4b3e45 473-476
+  s_821320db25cfee::t_050885d5138955 11-12
+  s_821320db25cfee::t_a8501a9925e9aa 481-482
+  s_821320db25cfee::t_ac009a3f782eb6 462-471
+src/annotation/runtime/g2.ts
+  s_821320db25cfee::t_06227ecc984c95 867-868,870-872
+  s_821320db25cfee::t_ac009a3f782eb6 862-866
+__tests__/vis/bullet.test.ts
+  s_821320db25cfee::t_7c1e9431025f8a 33-35,37-40
+  s_821320db25cfee::t_050885d5138955 36
+__tests__/vis/line.test.ts
+  s_821320db25cfee::t_b90a2fe1cd7125 278-291
+__tests__/annotation/runtime/g2.test.ts
+  s_821320db25cfee::t_7c1e9431025f8a 2249
+  s_821320db25cfee::t_06227ecc984c95 2357-2360
+  s_821320db25cfee::t_ac009a3f782eb6 2236,2307,2327,2354-2356,2361
+__tests__/vis/facet.test.ts
+  s_821320db25cfee::t_2089bd36a7486a 36-55
+src/vis/scatter/index.ts
+  s_821320db25cfee::t_0b8d7ddd022ec2 187
+  s_821320db25cfee::t_ac009a3f782eb6 250
+__tests__/visual/charts/facet/chart-facet-paper-hollow-points.ts
+  s_821320db25cfee::t_2089bd36a7486a 1-4
+src/util/component/state.ts
+  s_821320db25cfee::t_ac009a3f782eb6 9-10,42
+__tests__/vis/boxplot.test.ts
+  s_821320db25cfee::t_7c1e9431025f8a 235-244
+src/vis/area/index.ts
+  s_821320db25cfee::t_0b8d7ddd022ec2 214
+  s_821320db25cfee::t_6e098d4ea33a3a 224
+__tests__/theme/g2.test.ts
+  s_821320db25cfee::t_a8501a9925e9aa 7-8,10-11,15,37,49-53,58-67,74
+  s_821320db25cfee::t_48c39729d9f356 12-14,19-36,38-48,54-57,68-72
+  s_821320db25cfee::t_2089bd36a7486a 9,16-18,73,75-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "4aeea2c84bb67425c86de887b4d886f44ceda2ce",
+  "prompts": {},
+  "sessions": {
+    "s_821320db25cfee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a771-1d90-7852-a9f2-f2ddc3ed1bd9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_050885d5138955": 7,
+    "t_06227ecc984c95": 7,
+    "t_0b8d7ddd022ec2": 7,
+    "t_2089bd36a7486a": 1,
+    "t_48c39729d9f356": 7,
+    "t_4c88479d6af83e": 1,
+    "t_696910ce4b3e45": 7,
+    "t_6e098d4ea33a3a": 1,
+    "t_7c1e9431025f8a": 7,
+    "t_a8501a9925e9aa": 7,
+    "t_ac009a3f782eb6": 7,
+    "t_b90a2fe1cd7125": 7,
+    "t_c0d1edcbd7b91c": 1,
+    "t_e0943f62c00179": 7
+  }
+}

@@ -1,0 +1,69 @@
+src/types/annotation.ts
+  s_219c91b296698b::t_e740014aa389f1 81-82,85
+src/annotation/components/range.ts
+  s_219c91b296698b::t_e2ab2f9309b4be 4,218-220,300-303
+  s_219c91b296698b::t_e740014aa389f1 205,221-227,257,296
+src/annotation/range-highlight.ts
+  s_219c91b296698b::t_9a010b6e1e38d4 79,83
+  s_219c91b296698b::t_5cb2eecff06f24 80,101
+  s_219c91b296698b::t_7c8e7727da1b2c 1-12,18-21,25-28,30-31,43-49,51,53,60-64,68-69,77-78,85,96-100,106-110,112-120
+  s_219c91b296698b::t_e2ab2f9309b4be 13-17,22-24,29,32-42,50,52,54-59,65-67,70-76,81-82,84,86-95,102-105,111
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_e740014aa389f1 17,98,113,616,618,692,824-827
+__tests__/visual/annotations/range/annotation-range-bar-partial-values.ts
+  s_219c91b296698b::t_7c8e7727da1b2c 1-4,9
+  s_219c91b296698b::t_e2ab2f9309b4be 5-8
+__tests__/visual/annotations/range/annotation-range-area-segment-colors.ts
+  s_219c91b296698b::t_7c8e7727da1b2c 1-10
+__tests__/visual/annotations/range/annotation-range-scatter-rectangle.ts
+  s_219c91b296698b::t_e2ab2f9309b4be 6
+  s_219c91b296698b::t_7c8e7727da1b2c 1-5,7
+site/content/docs/reference/annotation-options.mdx
+  s_219c91b296698b::t_2b0c7aad928316 37-40
+__tests__/annotation/types.test.ts
+  s_219c91b296698b::t_e2ab2f9309b4be 365-367,369-377
+  s_219c91b296698b::t_2b0c7aad928316 363-364,368,378-380
+__tests__/visual/annotations/range/annotation-range-column-categories.ts
+  s_219c91b296698b::t_7c8e7727da1b2c 1-4,7
+  s_219c91b296698b::t_e2ab2f9309b4be 5-6
+__tests__/visual/charts/line/chart-line-range-threshold-overlap.ts
+  s_219c91b296698b::t_2b0c7aad928316 1-11
+skills/chart-visualization/references/annotations.md
+  s_219c91b296698b::t_2b0c7aad928316 37-38
+__tests__/annotation/runtime/g2.test.ts
+  s_219c91b296698b::t_e2ab2f9309b4be 154-208,211-222
+  s_219c91b296698b::t_2b0c7aad928316 121,209-210,223-224
+src/annotation/components/point.ts
+  s_219c91b296698b::t_e740014aa389f1 110
+site/content/docs/zh/reference/annotation-options.mdx
+  s_219c91b296698b::t_2b0c7aad928316 37-40
+__tests__/visual/capture.test.ts
+  s_219c91b296698b::t_e2ab2f9309b4be 389-396,398-400
+  s_219c91b296698b::t_5cb2eecff06f24 379-388,397,401-405
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "7018a128d37a9adf471aac52760d7d9db690a78d",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_27ec2e4b1a76c6": 1,
+    "t_2b0c7aad928316": 35,
+    "t_5cb2eecff06f24": 35,
+    "t_7c8e7727da1b2c": 35,
+    "t_98bfc6ea224ad2": 1,
+    "t_9a010b6e1e38d4": 35,
+    "t_e2ab2f9309b4be": 35,
+    "t_e740014aa389f1": 35
+  }
+}

@@ -1,0 +1,64 @@
+__tests__/vis/line.test.ts
+  s_0df6896abce9a1::t_f5d1b78ab61c64 7,170,183,188
+src/theme/g2.ts
+  s_0df6896abce9a1::t_1c7c0414f797f4 21-29,32-45,615
+  s_0df6896abce9a1::t_6c0a7e2a7af115 2-8,30-31
+__tests__/util/animation.test.ts
+  s_0df6896abce9a1::t_87416b6c5754b1 35-58
+  s_0df6896abce9a1::t_8313362440c668 3-5,7,18-31,59
+  s_0df6896abce9a1::t_c1a2859b1f36ec 1-2,6,8-17,32-34
+src/util/index.ts
+  s_0df6896abce9a1::t_1c7c0414f797f4 1
+src/util/animation.ts
+  s_0df6896abce9a1::t_1c7c0414f797f4 5-6,15,20,43,45,48
+  s_0df6896abce9a1::t_6c0a7e2a7af115 39-42
+  s_0df6896abce9a1::t_233f2d643e9463 46-47
+src/vis/dual-axes/index.ts
+  s_0df6896abce9a1::t_ee1dfc12627929 195
+src/vis/radar/index.ts
+  s_0df6896abce9a1::t_ee1dfc12627929 61-67
+__tests__/theme/g2.test.ts
+  s_0df6896abce9a1::t_c2cc5a36e7e47d 3-4,8-42,49-50
+  s_0df6896abce9a1::t_6c0a7e2a7af115 43-48
+  s_0df6896abce9a1::t_55d28adbb1db89 51
+__tests__/vis/radar.test.ts
+  s_0df6896abce9a1::t_7ce5f403cf7d47 142-146,149
+src/vis/area/index.ts
+  s_0df6896abce9a1::t_6237203ad76c72 213
+src/vis/line/index.ts
+  s_0df6896abce9a1::t_6237203ad76c72 180
+__tests__/vis/compact.test.ts
+  s_0df6896abce9a1::t_6237203ad76c72 2,22,25,29-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "8b802d769c5910ff40030d43730600d68811ea61",
+  "prompts": {},
+  "sessions": {
+    "s_0df6896abce9a1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2846d-00d0-7483-a835-9b9546ba5654",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1c7c0414f797f4": 14,
+    "t_233f2d643e9463": 15,
+    "t_3d784ad7a1dccc": 14,
+    "t_49b665fe322397": 15,
+    "t_6237203ad76c72": 15,
+    "t_6c0a7e2a7af115": 14,
+    "t_7ce5f403cf7d47": 14,
+    "t_8313362440c668": 14,
+    "t_87416b6c5754b1": 14,
+    "t_c1a2859b1f36ec": 14,
+    "t_c2cc5a36e7e47d": 14,
+    "t_d2659ce2aa200b": 11,
+    "t_ee1dfc12627929": 14,
+    "t_f5d1b78ab61c64": 14
+  }
+}

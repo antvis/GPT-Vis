@@ -1,0 +1,359 @@
+__tests__/visual/charts/column/chart-column-dense-grouped-labels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-17
+src/types/theme.ts
+  s_219c91b296698b::t_6d780a337afef1 5,7,9
+__tests__/visual/charts/bullet/chart-bullet-benchmarks.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+skills/chart-visualization/references/distribution-relation.md
+  s_219c91b296698b::t_6d780a337afef1 10,13,19-44
+  s_219c91b296698b::t_87d579bc651c13 45
+__tests__/visual/charts/facet/chart-facet-shared-dynamic-range.ts
+  s_219c91b296698b::t_6d780a337afef1 1-27
+src/util/component/axis.ts
+  s_219c91b296698b::t_6d780a337afef1 2,15,23-30,34-36,44-48,90-93,99-100,105,121,131-147,172,196-201,204,236-240,247,256,265,274-277,311-322,327-338
+  s_219c91b296698b::t_d833a54e49a1a8 339
+src/vis/pie/index.ts
+  s_219c91b296698b::t_6d780a337afef1 75-77,149-155,214,216
+site/app/examples/examplesData/anscombe.ts
+  s_219c91b296698b::t_6d780a337afef1 1-46
+src/vis/line/index.ts
+  s_219c91b296698b::t_aeff0cea38310a 13,143,155,176,183
+  s_219c91b296698b::t_9b644bf222c479 102-108
+  s_219c91b296698b::t_6d780a337afef1 75-77,206,208
+src/gpt-vis/panel-grid.ts
+  s_219c91b296698b::t_6d780a337afef1 1-260
+site/app/components/ChartExample.tsx
+  s_219c91b296698b::t_6d780a337afef1 22,26-33,41,53-64,92-96
+site/content/gallery/cases/performance-capacity-shift/data.ts
+  s_219c91b296698b::t_6d780a337afef1 1-14
+skills/chart-visualization/references/panels.md
+  s_219c91b296698b::t_6d780a337afef1 1-58
+__tests__/visual/charts/bullet/chart-bullet-narrow.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/visual/charts/concat/chart-concat-shared-contribution-gutter.ts
+  s_219c91b296698b::t_6d780a337afef1 1-25
+__tests__/annotation/types.test.ts
+  s_219c91b296698b::t_6d780a337afef1 8-9,15,17,529-575
+__tests__/visual/charts/bullet/chart-bullet-vertical.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/helpers/panel-element.ts
+  s_219c91b296698b::t_6d780a337afef1 1-14
+__tests__/visual/charts/scatter/chart-scatter-category-dots.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/visual/charts/facet/chart-facet-rotated-category-labels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-17
+site/public/llms.txt
+  s_219c91b296698b::t_6d780a337afef1 11
+src/vis/scatter/index.ts
+  s_219c91b296698b::t_6d780a337afef1 4,6-12,18,21,26,28,32-33,36-37,39-88,93,95-96,103,110,138-140,149,151,157-158,162-165,172-174,197-199,207-209,212,215,219,223-250,261-272,283,286,288,292,312,314-379,385-387,395-399,406
+__tests__/visual/annotations/side-columns/annotation-side-columns-scatter-ad-spend.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+src/vis/facet/README.md
+  s_219c91b296698b::t_6d780a337afef1 1-17
+README.md
+  s_219c91b296698b::t_6d780a337afef1 213-260
+__tests__/vis/facet.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-157
+src/vis/concat/index.ts
+  s_219c91b296698b::t_6d780a337afef1 1-43
+src/vis/bullet/index.ts
+  s_219c91b296698b::t_6d780a337afef1 1-438
+site/content/gallery/cases/performance-capacity-shift/theme.ts
+  s_219c91b296698b::t_6d780a337afef1 1-30
+site/content/gallery/cases/jersey-city-bike-peaks/prepare_data.py
+  s_219c91b296698b::t_6d780a337afef1 1-318
+site/content/gallery/cases/bfcl-tool-calling-gap/index.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-23
+site/app/examples/exampleIcons.tsx
+  s_219c91b296698b::t_6d780a337afef1 9,36,38
+__tests__/visual/charts/concat/chart-concat-shared-value-alignment.ts
+  s_219c91b296698b::t_6d780a337afef1 1-32
+site/app/examples/[chart]/PageContent.tsx
+  s_219c91b296698b::t_6d780a337afef1 17,112-114,136
+src/vis/area/index.ts
+  s_219c91b296698b::t_9b644bf222c479 107-113
+  s_219c91b296698b::t_6d780a337afef1 80-82,241,243
+  s_219c91b296698b::t_aeff0cea38310a 13,174,187-188,211,218
+__tests__/annotation/runtime/g2.test.ts
+  s_219c91b296698b::t_6d780a337afef1 6,9,153-244
+__tests__/annotation/components/dumbbell.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-51
+site/content/gallery/cases/bfcl-tool-calling-gap/scripts/build_data.py
+  s_219c91b296698b::t_6d780a337afef1 1-181
+__tests__/visual/category-comparisons.ts
+  s_219c91b296698b::t_6d780a337afef1 1-146
+site/content/docs/zh/reference/api.mdx
+  s_219c91b296698b::t_6d780a337afef1 1-2,29-95
+  s_219c91b296698b::t_4a5c69088f2977 96
+skills/chart-visualization/references/trend-comparison.md
+  s_219c91b296698b::t_6d780a337afef1 53-80
+src/annotation/components/dumbbell.ts
+  s_219c91b296698b::t_6d780a337afef1 1-62
+__tests__/visual/annotations/side-columns/annotation-side-columns-bullet-benchmark-gaps.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/visual/composition-data.ts
+  s_219c91b296698b::t_6d780a337afef1 1-50
+__tests__/vis/bullet.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-206
+__tests__/visual/charts/bar/chart-bar-category-details.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/visual/annotations/side-columns/annotation-side-columns-bar-signed-changes.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+__tests__/visual/charts/facet/chart-facet-line-series-colors.ts
+  s_219c91b296698b::t_6d780a337afef1 1-21
+site/content/gallery/cases/performance-capacity-shift/PerformanceCapacityShift.module.css
+  s_219c91b296698b::t_6d780a337afef1 1-430
+site/app/themes/examples.ts
+  s_219c91b296698b::t_6d780a337afef1 2,42
+site/content/gallery/cases/python-ai-sdk-pulse/index.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-17
+__tests__/visual/charts/concat/chart-concat-recursive-drilldown.ts
+  s_219c91b296698b::t_6d780a337afef1 1-4
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_6d780a337afef1 19,50-52,55-58,223-224,231-238,246,316-317,481-482,485-488,552-561,622-625,636,639-650,652-659,671-683,689
+src/index.ts
+  s_219c91b296698b::t_6d780a337afef1 12-13,16,19
+src/vis/facet/index.ts
+  s_219c91b296698b::t_6d780a337afef1 1-104
+__tests__/visual/charts/scatter/chart-scatter-dumbbell-narrow.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+site/content/gallery/cases/performance-capacity-shift/PerformanceCapacityShift.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-233
+src/annotation/components/index.ts
+  s_219c91b296698b::t_6d780a337afef1 6,30
+src/util/component/panel.ts
+  s_219c91b296698b::t_6d780a337afef1 1-96
+__tests__/visual/charts/concat/chart-concat-narrow-donut-labels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-29
+__tests__/visual/charts/facet/chart-facet-shared-axes-dark.ts
+  s_219c91b296698b::t_6d780a337afef1 1-4
+site/content/docs/integrations/ecosystem.mdx
+  s_219c91b296698b::t_6d780a337afef1 24
+site/content/gallery/cases/bfcl-tool-calling-gap/data.ts
+  s_219c91b296698b::t_6d780a337afef1 1-32
+__tests__/vis/compact.test.ts
+  s_219c91b296698b::t_aeff0cea38310a 65-68,70-77,79,82-84
+  s_219c91b296698b::t_3a209a4d30f420 174,198,218,220-221,223-224
+  s_219c91b296698b::t_9b644bf222c479 69,78,80-81,175-197,199-217,219,222
+__tests__/visual/charts/facet/chart-facet-balanced-four-panels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-4
+__tests__/visual/charts/facet/chart-facet-stratified-association.ts
+  s_219c91b296698b::t_6d780a337afef1 1-4
+site/app/examples/components/ExamplesHero.tsx
+  s_219c91b296698b::t_6d780a337afef1 9,14,36-41
+__tests__/visual/annotations/side-columns/annotation-side-columns-column-sample-counts.ts
+  s_219c91b296698b::t_6d780a337afef1 1-12
+site/app/examples/sdk-availability.ts
+  s_219c91b296698b::t_6d780a337afef1 7
+site/app/examples/examplesData/concat.ts
+  s_219c91b296698b::t_6d780a337afef1 1-108
+site/content/gallery/cases/jersey-city-bike-peaks/report.module.css
+  s_219c91b296698b::t_6d780a337afef1 1-261
+__tests__/visual/charts/bar/chart-bar-dense-stacked-labels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-19
+site/content/gallery/cases/jersey-city-bike-peaks/theme.ts
+  s_219c91b296698b::t_6d780a337afef1 1-21
+src/vis-wrapper/styles.ts
+  s_219c91b296698b::t_6d780a337afef1 153-156
+site/scripts/check-examples.mjs
+  s_219c91b296698b::t_6d780a337afef1 23-25,38,70-76,155-158
+skills/chart-visualization/SKILL.md
+  s_219c91b296698b::t_6d780a337afef1 15,23,25,29,34,82-83,176
+site/app/examples/components/LibraryNavigation.tsx
+  s_219c91b296698b::t_6d780a337afef1 4,19
+src/util/component/trend.ts
+  s_219c91b296698b::t_aeff0cea38310a 12,20,36,42,55,57,68,82-84,97-102,104-106
+  s_219c91b296698b::t_3b2013e108b1a6 24,77,103
+  s_219c91b296698b::t_8282474d84395b 107-109
+__tests__/gpt-vis/panel-config.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-27
+site/messages/zh.json
+  s_219c91b296698b::t_6d780a337afef1 2-43,78
+site/app/examples/PageContent.tsx
+  s_219c91b296698b::t_6d780a337afef1 11,26,35-40
+src/vis/concat/README.md
+  s_219c91b296698b::t_6d780a337afef1 1-16
+skills/chart-visualization/references/annotations.md
+  s_219c91b296698b::t_6d780a337afef1 3,18-19,71,86-87,239-241,243,344
+src/annotation/scale.ts
+  s_219c91b296698b::t_6d780a337afef1 5-37,45,50-53,56-61,63-64,66
+__tests__/util/component/panel.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-63
+site/app/examples/examplesData/weather.ts
+  s_219c91b296698b::t_6d780a337afef1 1-45
+__tests__/annotation/components/side-columns.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-99
+site/app/examples/examplesData/facet.ts
+  s_219c91b296698b::t_6d780a337afef1 1-117
+src/syntax/parser.ts
+  s_219c91b296698b::t_6d780a337afef1 130
+src/types/index.ts
+  s_219c91b296698b::t_6d780a337afef1 15-16
+  s_219c91b296698b::t_95f1bdf308a444 17
+__tests__/visual/charts/waterfall/chart-waterfall-dense-signed-labels.ts
+  s_219c91b296698b::t_6d780a337afef1 1-17
+__tests__/visual/charts/concat/chart-concat-shared-range-annotation.ts
+  s_219c91b296698b::t_6d780a337afef1 1-24
+site/content/gallery/cases/performance-capacity-shift/index.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-17
+site/app/examples/examplesData/iowa-electricity.ts
+  s_219c91b296698b::t_6d780a337afef1 1-53
+site/content/gallery/cases/python-ai-sdk-pulse/data.ts
+  s_219c91b296698b::t_6d780a337afef1 1-158
+__tests__/util/component/axis.test.ts
+  s_219c91b296698b::t_6d780a337afef1 23-37
+site/content/gallery/cases/python-ai-sdk-pulse/sample.json
+  s_219c91b296698b::t_6d780a337afef1 1-4397
+site/content/docs/zh/integrations/ecosystem.mdx
+  s_219c91b296698b::t_6d780a337afef1 24
+site/content/docs/reference/api.mdx
+  s_219c91b296698b::t_6d780a337afef1 1-2,29-95
+  s_219c91b296698b::t_16a8cf3b447d6c 96
+__tests__/annotation/scale.test.ts
+  s_219c91b296698b::t_6d780a337afef1 3-9
+site/app/gallery/catalog.ts
+  s_219c91b296698b::t_6d780a337afef1 2-3,10-11,16-17,20-21,196-197,205,284
+site/content/docs/annotations.mdx
+  s_219c91b296698b::t_6d780a337afef1 1,31-33,70-71,87,108-109,213-215,217
+site/content/gallery/cases/bfcl-tool-calling-gap/Dashboard.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-653
+site/content/gallery/cases/jersey-city-bike-peaks/index.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-327
+src/vis/column/index.ts
+  s_219c91b296698b::t_6d780a337afef1 10,20-26,42,90-93,123,176-182,188-190,226,229,241,254,272,274
+__tests__/visual/charts/bullet/chart-bullet-multiple-metrics.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+site/content/gallery/cases/python-ai-sdk-pulse/snapshot.mjs
+  s_219c91b296698b::t_6d780a337afef1 1-69
+site/content/gallery/InteractiveWorks.tsx
+  s_219c91b296698b::t_6d780a337afef1 11
+__tests__/visual/charts/concat/chart-concat-shared-vertical-contribution-inset.ts
+  s_219c91b296698b::t_6d780a337afef1 1-31
+__tests__/visual/capture.test.ts
+  s_219c91b296698b::t_6d780a337afef1 12,95-119,136-139,199-207,261-546
+  s_219c91b296698b::t_3742411c013102 547
+__tests__/gpt-vis/panel-grid.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-25
+__tests__/helpers/renderers.ts
+  s_219c91b296698b::t_6d780a337afef1 1-2,47-65
+  s_219c91b296698b::t_c99b617f03e942 66-67
+__tests__/visual/charts/facet/chart-facet-column-missing-categories.ts
+  s_219c91b296698b::t_6d780a337afef1 1-18
+__tests__/visual/charts/concat/chart-concat-shared-axis-on-narrow-screen.ts
+  s_219c91b296698b::t_6d780a337afef1 1-4
+src/vis/bar/index.ts
+  s_219c91b296698b::t_6d780a337afef1 10,20-25,41,89-93,168-169,212,215-217,220,232,244,262,264
+src/util/component/label.ts
+  s_219c91b296698b::t_6d780a337afef1 26-28,122-127,318,324,328-330,335-340,359-367
+site/content/gallery/cases/bfcl-tool-calling-gap/data/bfcl_overall.csv
+  s_219c91b296698b::t_6d780a337afef1 1-110
+src/util/component/trend-tooltip.ts
+  s_219c91b296698b::t_9b644bf222c479 114,124-125
+  s_219c91b296698b::t_3b2013e108b1a6 46,54,72-73,76-81,83-85,90,103-113,115-117,126-129,155
+  s_219c91b296698b::t_3a209a4d30f420 74-75,82,118-123,149-152,157
+site/content/gallery/cases/python-ai-sdk-pulse/Dashboard.tsx
+  s_219c91b296698b::t_6d780a337afef1 1-316
+__tests__/visual/charts/concat/chart-concat-column-drilldown.ts
+  s_219c91b296698b::t_6d780a337afef1 1-32
+src/vis-wrapper/index.ts
+  s_219c91b296698b::t_6d780a337afef1 51,75-77,224-227,266-269
+__tests__/visual/charts/concat/chart-concat-mixed-sales-overview.ts
+  s_219c91b296698b::t_6d780a337afef1 1-50
+__tests__/visual/charts/scatter/chart-scatter-dumbbell.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+src/gpt-vis/index.ts
+  s_219c91b296698b::t_6d780a337afef1 4,6,8,10-12,14-15,17-18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,71,73,75,90,100-103,161,163,165,225-227,232-235,240,242-247,249,251-260,266
+site/app/examples/components/Sidebar.tsx
+  s_219c91b296698b::t_6d780a337afef1 12,78-80
+__tests__/visual/fixture.ts
+  s_219c91b296698b::t_6d780a337afef1 14,28
+__tests__/gpt-vis/process-config.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-62
+site/content/gallery/cases/python-ai-sdk-pulse/dashboard.module.css
+  s_219c91b296698b::t_6d780a337afef1 1-362
+src/annotation/registry.ts
+  s_219c91b296698b::t_6d780a337afef1 9,33,159-160,176-177
+src/annotation/merge.ts
+  s_219c91b296698b::t_6d780a337afef1 27
+__tests__/visual/charts/facet/chart-facet-bar-wrapped-headings.ts
+  s_219c91b296698b::t_6d780a337afef1 1-19
+site/content/gallery/cases/jersey-city-bike-peaks/README.md
+  s_219c91b296698b::t_6d780a337afef1 1-65
+site/content/docs/zh/annotations.mdx
+  s_219c91b296698b::t_6d780a337afef1 1,31-33,68-69,85,106-107,211-213,215
+site/content/gallery/cases/bfcl-tool-calling-gap/Dashboard.module.css
+  s_219c91b296698b::t_6d780a337afef1 1-158
+site/content/gallery/cases/bfcl-tool-calling-gap/data/bfcl_records.json
+  s_219c91b296698b::t_6d780a337afef1 1-2073
+src/gpt-vis/process-config.ts
+  s_219c91b296698b::t_6d780a337afef1 1-47
+__tests__/annotation/components/pareto.test.ts
+  s_219c91b296698b::t_6d780a337afef1 6-7,159-174
+  s_219c91b296698b::t_868df60d56b065 175-176
+src/vis/scatter/README.md
+  s_219c91b296698b::t_6d780a337afef1 25,28,38
+  s_219c91b296698b::t_dfd6384a8dbf38 39
+site/app/examples/examples.css
+  s_219c91b296698b::t_6d780a337afef1 477-480,693,706-716,721-732
+__tests__/util/component/label.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1,7-15,90-175
+  s_219c91b296698b::t_7ea46547c2934f 176
+src/types/annotation.ts
+  s_219c91b296698b::t_6d780a337afef1 159,187-190
+__tests__/visual/charts/concat/chart-concat-rotated-labels-with-contribution.ts
+  s_219c91b296698b::t_6d780a337afef1 1-32
+site/content/gallery/cases/bfcl-tool-calling-gap/theme.ts
+  s_219c91b296698b::t_6d780a337afef1 1-22
+src/annotation/components/side-columns.ts
+  s_219c91b296698b::t_6d780a337afef1 1-184
+src/gpt-vis/panel-config.ts
+  s_219c91b296698b::t_6d780a337afef1 1-160
+site/content/gallery/cases/python-ai-sdk-pulse/README.md
+  s_219c91b296698b::t_6d780a337afef1 1-19
+__tests__/visual/annotations/dumbbell/annotation-dumbbell-scatter-pairs-with-ties.ts
+  s_219c91b296698b::t_6d780a337afef1 1-14
+site/app/examples/examplesData/index.tsx
+  s_219c91b296698b::t_6d780a337afef1 5,7,43-44,62,106-116
+__tests__/visual/charts/bullet/chart-bullet-dark.ts
+  s_219c91b296698b::t_6d780a337afef1 1
+site/content/docs/charts.mdx
+  s_219c91b296698b::t_6d780a337afef1 39-99
+  s_219c91b296698b::t_9a8317b7fc4810 9-10
+  s_219c91b296698b::t_e33ecd5091d3ce 100
+site/content/gallery/cases/jersey-city-bike-peaks/data.ts
+  s_219c91b296698b::t_6d780a337afef1 1-254
+__tests__/vis/concat.test.ts
+  s_219c91b296698b::t_6d780a337afef1 1-248
+site/content/docs/zh/charts.mdx
+  s_219c91b296698b::t_9a8317b7fc4810 9-10
+  s_219c91b296698b::t_6d780a337afef1 39-99
+  s_219c91b296698b::t_dce62e20cc4529 100
+__tests__/visual/charts/facet/chart-facet-area-stacked-totals.ts
+  s_219c91b296698b::t_6d780a337afef1 1-16
+__tests__/vis/scatter.test.ts
+  s_219c91b296698b::t_6d780a337afef1 4,7,10,15-19,21-97,212-242,244-363
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "6745927117bcfee8719fc4730c21080969b409f3",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3a209a4d30f420": 35,
+    "t_3b2013e108b1a6": 35,
+    "t_6d780a337afef1": 35,
+    "t_9a8317b7fc4810": 35,
+    "t_9b644bf222c479": 35,
+    "t_aeff0cea38310a": 35
+  }
+}

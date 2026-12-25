@@ -1,0 +1,27 @@
+src/util/component/axis.ts
+  s_b1b0d0aeafc149::t_c3595f7bf67880 27,355-367
+  s_b1b0d0aeafc149::t_e96b64a4b1a6fd 368-369
+src/util/index.ts
+  s_b1b0d0aeafc149::t_c3595f7bf67880 3-4
+src/util/compact.ts
+  s_b1b0d0aeafc149::t_c3595f7bf67880 14-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b9a50b166f171680a6de73efb76b5c9b2a2623c1",
+  "prompts": {},
+  "sessions": {
+    "s_b1b0d0aeafc149": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6af-ab67-79c1-a1da-b43f060b814a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_c3595f7bf67880": 16
+  }
+}

@@ -1,0 +1,181 @@
+__tests__/visual/charts/concat/chart-concat-mixed-sales-overview.ts
+  s_67a60f677161f4::t_6b39f8ea772846 1-2
+  s_67a60f677161f4::t_c3ff555a82a3e3 3-50
+__tests__/visual/charts/facet/chart-facet-area-stacked-totals.ts
+  s_67a60f677161f4::t_6b39f8ea772846 1-2
+  s_67a60f677161f4::t_c3ff555a82a3e3 3-16
+src/util/component/axis.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 26-27
+  s_7f4bc0334a7bc4::t_dcbac17a8b70d0 22-25,28-29,140,164-169,172
+__tests__/visual/charts/concat/chart-concat-column-drilldown.ts
+  s_67a60f677161f4::t_5509cad75bbe58 1-5,7-32
+  s_67a60f677161f4::t_7824d82bdd5445 6
+src/vis/column/index.ts
+  s_67a60f677161f4::t_9a6a94e5ca41e0 19,219,222
+  s_67a60f677161f4::t_2545fa0a8cdf29 169-175
+  s_67a60f677161f4::t_09b1e0e79f3396 85-86,116,181-183
+  s_67a60f677161f4::t_be684ee8c57cbf 83-84,264,266
+src/vis-wrapper/index.ts
+  s_67a60f677161f4::t_c3ff555a82a3e3 224-226,268
+  s_67a60f677161f4::t_92eeec963581d6 51,75-77,227,266-267,269
+src/vis/scatter/index.ts
+  s_67a60f677161f4::t_9a6a94e5ca41e0 147,157
+  s_67a60f677161f4::t_09b1e0e79f3396 13,83,144
+  s_67a60f677161f4::t_2545fa0a8cdf29 132-134
+  s_7f4bc0334a7bc4::t_dcbac17a8b70d0 81-82,142-143,215,217
+  s_7f4bc0334a7bc4::t_3fc0ccf9d07c5a 223-225,233-237
+__tests__/visual/fixture.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 14,28
+src/vis-wrapper/styles.ts
+  s_67a60f677161f4::t_750428dd98b9ee 153-156
+__tests__/visual/charts/concat/chart-concat-shared-value-alignment.ts
+  s_67a60f677161f4::t_beaac6f9eb98c2 1-32
+__tests__/visual/charts/facet/chart-facet-shared-axes-dark.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 1-4
+__tests__/visual/charts/facet/chart-facet-bar-wrapped-headings.ts
+  s_67a60f677161f4::t_6b39f8ea772846 1-2
+  s_67a60f677161f4::t_c3ff555a82a3e3 3-19
+site/content/docs/reference/api.mdx
+  s_67a60f677161f4::t_a576f0e6c4c26d 1-2,29-47,50-56
+  s_67a60f677161f4::t_2a9d15b17e829a 48-49
+  s_67a60f677161f4::t_55ecd5e498f283 57
+src/vis/composition/index.ts
+  s_67a60f677161f4::t_92eeec963581d6 1-10,12-15,17-32,45-47,55-75,120-136,153-166,172,177-178,186-200,207-209,215-222,224,229-237,245
+  s_67a60f677161f4::t_750428dd98b9ee 44
+  s_67a60f677161f4::t_97cb06160ac1d6 76-87,91-104,108-119,139,152,223
+  s_67a60f677161f4::t_0fe32f5983837d 88-90,105-107,140-151,168-171,182-183,227
+  s_67a60f677161f4::t_c3ff555a82a3e3 16,33-43,48-54,167,173-176,179-181,184-185,201-206,210-214,225-226,228,238-244
+  s_67a60f677161f4::t_7824d82bdd5445 11
+  s_67a60f677161f4::t_beaac6f9eb98c2 137-138
+src/vis/line/index.ts
+  s_67a60f677161f4::t_09b1e0e79f3396 74-76,109,151,155,243,245
+  s_67a60f677161f4::t_9a6a94e5ca41e0 14,201-202
+src/vis/area/index.ts
+  s_67a60f677161f4::t_9a6a94e5ca41e0 16,266-267
+  s_67a60f677161f4::t_09b1e0e79f3396 81-83,117,172,179,190,309,311
+skills/chart-visualization/references/panels.md
+  s_67a60f677161f4::t_c3ff555a82a3e3 13-28
+  s_67a60f677161f4::t_a576f0e6c4c26d 1-12,29-49
+src/index.ts
+  s_7f4bc0334a7bc4::t_cca18e68ff816f 14
+__tests__/visual/charts/facet/chart-facet-stratified-association.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 1-4
+README.md
+  s_67a60f677161f4::t_c3ff555a82a3e3 225-240,244-246
+  s_67a60f677161f4::t_a576f0e6c4c26d 215-216,218-224,241-243,247-259
+  s_67a60f677161f4::t_abc10fc2825fdf 213-214,217,260
+src/vis/bar/index.ts
+  s_67a60f677161f4::t_9a6a94e5ca41e0 19,206,214
+  s_67a60f677161f4::t_09b1e0e79f3396 86-87,163,209-211
+  s_7f4bc0334a7bc4::t_dcbac17a8b70d0 83-85,162,255,257
+__tests__/visual/charts/concat/chart-concat-narrow-donut-labels.ts
+  s_67a60f677161f4::t_750428dd98b9ee 1-29
+src/vis/pie/index.ts
+  s_67a60f677161f4::t_750428dd98b9ee 77,149-155
+  s_67a60f677161f4::t_09b1e0e79f3396 75-76,214,216
+__tests__/vis/composition.test.ts
+  s_67a60f677161f4::t_beaac6f9eb98c2 140-142,146-147,150,163-164,173
+  s_67a60f677161f4::t_2545fa0a8cdf29 31-34,214,216
+  s_67a60f677161f4::t_0fe32f5983837d 162,165-172
+  s_67a60f677161f4::t_5509cad75bbe58 1,8-10,15-30,38-42,44-60,62-92,94,96,99,109,174-175,211-213,217-225,227,229-235,237-238,240,264-265
+  s_67a60f677161f4::t_6b39f8ea772846 11-14
+  s_67a60f677161f4::t_7824d82bdd5445 37,43,61,93,95,97-98,107-108,110-111,117-121,138-139,143-145,157,159-161,176,191-194,209-210,215,226,228,236,239,241-244,257,259-263
+  s_67a60f677161f4::t_c3ff555a82a3e3 2-7,35-36,100-106,112-116,122-137,148-149,151-156,158,177-190,195-208,245-256,258
+src/util/component/panel.ts
+  s_67a60f677161f4::t_9a6a94e5ca41e0 10-17
+  s_67a60f677161f4::t_09b1e0e79f3396 1-8
+  s_67a60f677161f4::t_748b1e4d9a8e6a 9,18-20,23
+  s_67a60f677161f4::t_c3ff555a82a3e3 21-22
+__tests__/visual/charts/concat/chart-concat-recursive-drilldown.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 1-4
+__tests__/visual/composition-data.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 1-4,6-22,24,26-33,35-50
+  s_67a60f677161f4::t_7824d82bdd5445 5,34
+  s_67a60f677161f4::t_5509cad75bbe58 23,25
+__tests__/visual/charts/facet/chart-facet-column-missing-categories.ts
+  s_67a60f677161f4::t_6b39f8ea772846 1-2
+  s_67a60f677161f4::t_c3ff555a82a3e3 3-18
+src/gpt-vis/index.ts
+  s_7f4bc0334a7bc4::t_3fc0ccf9d07c5a 252
+  s_67a60f677161f4::t_92eeec963581d6 272,275,295
+  s_67a60f677161f4::t_c3ff555a82a3e3 13-18,273-274
+  s_7f4bc0334a7bc4::t_cca18e68ff816f 74,76,108,190,192
+src/vis/composition/types.ts
+  s_67a60f677161f4::t_748b1e4d9a8e6a 1-21,24-25,33-40
+  s_67a60f677161f4::t_c3ff555a82a3e3 22-23,26-32
+src/vis/composition/scales.ts
+  s_67a60f677161f4::t_c3ff555a82a3e3 47-56,63-66,74-75,79-85
+  s_67a60f677161f4::t_748b1e4d9a8e6a 1,3-46,57-62,67-73,76-78,86-87
+  s_67a60f677161f4::t_09b1e0e79f3396 2
+__tests__/visual/capture.test.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 111-114
+  s_67a60f677161f4::t_5509cad75bbe58 174-182
+src/vis/composition/prepare.ts
+  s_67a60f677161f4::t_35aefb023c9fd5 1-4,7-17,23-30,33-35,41-43,46-50,56-57,60,63-69,75-76,83-89,94-96,103-105,112-116,120,127-137,142,145-146
+  s_67a60f677161f4::t_c3ff555a82a3e3 18-22,31-32,36-40,44-45,51-55,58-59,61-62,70-74,77-82,90-93,97-102,106-111,118-119,121-126,138-141,143-144
+  s_67a60f677161f4::t_7824d82bdd5445 5-6,117
+__tests__/visual/charts/facet/chart-facet-line-series-colors.ts
+  s_67a60f677161f4::t_c3ff555a82a3e3 3-21
+  s_67a60f677161f4::t_6b39f8ea772846 1-2
+skills/chart-visualization/SKILL.md
+  s_67a60f677161f4::t_f56d11242bee5d 29
+__tests__/visual/charts/concat/chart-concat-shared-axis-on-narrow-screen.ts
+  s_7f4bc0334a7bc4::t_9385123cf00d1c 1-4
+src/types/theme.ts
+  s_7f4bc0334a7bc4::t_cca18e68ff816f 6,8
+site/content/docs/zh/reference/api.mdx
+  s_67a60f677161f4::t_a576f0e6c4c26d 1-2,29-47,50-56
+  s_67a60f677161f4::t_2a9d15b17e829a 48-49
+  s_67a60f677161f4::t_57e8b5c2c19ac9 57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "892f53c665733f6d1225923a47bef441a3c5dc53",
+  "prompts": {},
+  "sessions": {
+    "s_67a60f677161f4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f4c-79bb-7ab0-8cbf-0f9a1e48a3ee",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    },
+    "s_7f4bc0334a7bc4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27e17-11be-7b01-8247-9f4342acf7ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09b1e0e79f3396": 15,
+    "t_0fe32f5983837d": 18,
+    "t_2545fa0a8cdf29": 5,
+    "t_2a9d15b17e829a": 18,
+    "t_35aefb023c9fd5": 15,
+    "t_3fc0ccf9d07c5a": 4,
+    "t_5509cad75bbe58": 5,
+    "t_5a8a58f8783ed3": 4,
+    "t_6b39f8ea772846": 15,
+    "t_748b1e4d9a8e6a": 15,
+    "t_750428dd98b9ee": 15,
+    "t_7824d82bdd5445": 15,
+    "t_92eeec963581d6": 15,
+    "t_9385123cf00d1c": 4,
+    "t_97cb06160ac1d6": 18,
+    "t_9a6a94e5ca41e0": 18,
+    "t_a4c19c84ecaf16": 15,
+    "t_a576f0e6c4c26d": 15,
+    "t_abc10fc2825fdf": 5,
+    "t_be684ee8c57cbf": 5,
+    "t_beaac6f9eb98c2": 18,
+    "t_c3ff555a82a3e3": 15,
+    "t_cca18e68ff816f": 4,
+    "t_dcbac17a8b70d0": 4,
+    "t_f56d11242bee5d": 15
+  }
+}

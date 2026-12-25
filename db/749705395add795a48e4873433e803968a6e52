@@ -1,0 +1,46 @@
+src/vis/line/README.md
+  s_84c7f652b2a850::t_12736fce4e194e 20-34
+  s_84c7f652b2a850::t_835a48d2bb8388 55
+site/app/examples/examplesData/line-style.ts
+  s_84c7f652b2a850::t_12736fce4e194e 9-10
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 5-6
+site/app/examples/examplesData/radar-chart.ts
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 1,118
+site/app/examples/examplesData/line-chart.ts
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 2,128
+site/app/examples/examplesData/area-chart.ts
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 1,148
+src/vis/area/README.md
+  s_84c7f652b2a850::t_12736fce4e194e 20-35
+  s_84c7f652b2a850::t_835a48d2bb8388 37
+  s_84c7f652b2a850::t_0d553af161e64b 36
+src/vis/dual-axes/README.md
+  s_84c7f652b2a850::t_12736fce4e194e 20-33
+src/vis/radar/README.md
+  s_84c7f652b2a850::t_835a48d2bb8388 35
+site/messages/zh.json
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 1783
+site/app/examples/examplesData/dual-axes.ts
+  s_84c7f652b2a850::t_563b5cf6b1a2a7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "db749705395add795a48e4873433e803968a6e52",
+  "prompts": {},
+  "sessions": {
+    "s_84c7f652b2a850": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac1e-9893-7260-ba10-8c252e52a6c3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_12736fce4e194e": 9,
+    "t_563b5cf6b1a2a7": 9,
+    "t_835a48d2bb8388": 9
+  }
+}

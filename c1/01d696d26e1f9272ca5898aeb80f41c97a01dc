@@ -1,0 +1,30 @@
+site/app/examples/examplesData/bullet-chart.ts
+  s_4df0b5a8e1c645::t_afe0065142cb01 46-67,132-160,225-231
+site/scripts/check-examples.mjs
+  s_4df0b5a8e1c645::t_afe0065142cb01 76
+  s_4df0b5a8e1c645::t_d77aa1e997bd73 84-87
+site/app/examples/sdk-availability.ts
+  s_4df0b5a8e1c645::t_afe0065142cb01 9
+site/messages/zh.json
+  s_4df0b5a8e1c645::t_afe0065142cb01 662,674-677
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c101d696d26e1f9272ca5898aeb80f41c97a01dc",
+  "prompts": {},
+  "sessions": {
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_afe0065142cb01": 3,
+    "t_d77aa1e997bd73": 3
+  }
+}

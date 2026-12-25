@@ -1,0 +1,56 @@
+site/app/examples/examplesData/line-style.ts
+  s_0df6896abce9a1::t_78281c3a240e87 3-4
+site/app/examples/examplesData/dual-axes.ts
+  s_0df6896abce9a1::t_9c437baec1208e 3-4,6-20,27,130
+  s_0df6896abce9a1::t_0a25e3b8625ee5 5
+  s_0df6896abce9a1::t_78281c3a240e87 1,132-136,138-139
+  s_0df6896abce9a1::t_1961da3e862502 2,131
+site/app/examples/examplesData/area-chart.ts
+  s_0df6896abce9a1::t_9c437baec1208e 4-33,184
+  s_0df6896abce9a1::t_78281c3a240e87 2,186-190,192-193
+  s_0df6896abce9a1::t_ffac56867a4283 3,185
+__tests__/visual/charts/dual-axes/chart-dual-axes-dashed-line.ts
+  s_0df6896abce9a1::t_78281c3a240e87 4
+site/app/examples/examplesData/line-chart.ts
+  s_0df6896abce9a1::t_0a25e3b8625ee5 294-295
+  s_0df6896abce9a1::t_78281c3a240e87 3,266,292-293,296-309
+  s_0df6896abce9a1::t_725bdc3e151e1a 310-312
+site/app/examples/examplesData/radar-chart.ts
+  s_0df6896abce9a1::t_78281c3a240e87 1,181-185,187-188
+  s_0df6896abce9a1::t_9c437baec1208e 3-19,179
+  s_0df6896abce9a1::t_b3cb900d5c361e 2,180
+__tests__/visual/charts/line/chart-line-mixed-stroke-patterns.ts
+  s_0df6896abce9a1::t_78281c3a240e87 1,4
+__tests__/visual/charts/area/chart-area-dashed-stacked-outline.ts
+  s_0df6896abce9a1::t_78281c3a240e87 4
+__tests__/visual/charts/radar/chart-radar-dashed-comparison.ts
+  s_0df6896abce9a1::t_78281c3a240e87 4
+site/messages/zh.json
+  s_0df6896abce9a1::t_78281c3a240e87 1772-1781,1800-1801,1820-1821,1834-1835
+site/scripts/check-examples.mjs
+  s_0df6896abce9a1::t_d478623aeef132 204-217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "97165b27975f9af80b295782a915bba454ad91cf",
+  "prompts": {},
+  "sessions": {
+    "s_0df6896abce9a1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2846d-00d0-7483-a835-9b9546ba5654",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a25e3b8625ee5": 32,
+    "t_322fdac2bbf9a2": 30,
+    "t_78281c3a240e87": 32,
+    "t_8d72ecef9e8498": 30,
+    "t_9c437baec1208e": 32,
+    "t_d478623aeef132": 32
+  }
+}

@@ -1,0 +1,95 @@
+__tests__/syntax/parser.test.ts
+  s_7f390d92d84a96::t_78dc7ac4bb1a3f 48-66
+src/util/component/title.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 3-4
+src/util/component/tooltip.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 56
+src/vis/line/index.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 6,47,50,134-135,211,220
+site/app/examples/examplesData/compact-trends.ts
+  s_7f390d92d84a96::t_5d94f0c0d3d17f 9-24,68-69,73
+skills/chart-visualization/references/trend-comparison.md
+  s_7f390d92d84a96::t_5d94f0c0d3d17f 11-13,29-31,50,91
+site/content/docs/zh/charts.mdx
+  s_7f390d92d84a96::t_2aaee86473b616 33-35,39,42,51-53,107
+__tests__/visual/charts/bullet/chart-bullet-neon-circuit-targets.ts
+  s_7f390d92d84a96::t_f05ec71f6519d4 6-7
+src/util/component/axis.ts
+  s_7f390d92d84a96::t_260892dcd976ba 121,130-133,135,140-144,156,159,163,165-166,172,180,184,186,197
+  s_7f390d92d84a96::t_eb33e06191f1e0 136-139,152-155,157-158,317-320
+  s_7f390d92d84a96::t_50615d0d160b5f 134,145-151,160-162,164
+  s_7f390d92d84a96::t_06a772b49498c1 3,9,167-168,174-176,185,187,189-192,207,335,346
+__tests__/vis/compact.test.ts
+  s_7f390d92d84a96::t_78dc7ac4bb1a3f 60-67,76-77
+  s_7f390d92d84a96::t_f05ec71f6519d4 45,58-59,68-75,78-80,116-117,141
+__tests__/visual/charts/bullet/chart-bullet-compact-targets.ts
+  s_7f390d92d84a96::t_f05ec71f6519d4 6-7
+src/types/index.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 15-19
+site/app/examples/examplesData/bullet-chart.ts
+  s_7f390d92d84a96::t_5d94f0c0d3d17f 48-49,145,147-161
+__tests__/vis/bullet.test.ts
+  s_7f390d92d84a96::t_78dc7ac4bb1a3f 192-208
+  s_7f390d92d84a96::t_f05ec71f6519d4 151-152,173,181
+  s_7f390d92d84a96::t_1a77131018f73b 209
+src/util/component/legend.ts
+  s_7f390d92d84a96::t_33d2e572d52cf4 35
+__tests__/util/compact.test.ts
+  s_7f390d92d84a96::t_f05ec71f6519d4 9,12,14-16,21
+src/syntax/parser.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 84
+__tests__/visual/charts/area/chart-area-compact-time-labels.ts
+  s_7f390d92d84a96::t_f05ec71f6519d4 1-7,9-13
+  s_7f390d92d84a96::t_50615d0d160b5f 8
+src/vis/bullet/index.ts
+  s_7f390d92d84a96::t_33d2e572d52cf4 265,280
+  s_7f390d92d84a96::t_fb79f28ac0744b 12,46,51,112-113,268
+site/messages/zh.json
+  s_7f390d92d84a96::t_5d94f0c0d3d17f 676-678,1774-1776
+site/scripts/check-examples.mjs
+  s_7f390d92d84a96::t_5d94f0c0d3d17f 76,212
+src/util/compact.ts
+  s_7f390d92d84a96::t_eb33e06191f1e0 10-14
+  s_7f390d92d84a96::t_fb79f28ac0744b 4-5,7-9,15
+src/vis/area/index.ts
+  s_7f390d92d84a96::t_fb79f28ac0744b 6,48,52,143-144,239,248
+__tests__/util/component/axis.test.ts
+  s_7f390d92d84a96::t_78dc7ac4bb1a3f 106-109
+  s_7f390d92d84a96::t_f05ec71f6519d4 75-76,86-89,91,95-103,111-112
+  s_7f390d92d84a96::t_50615d0d160b5f 104-105,110
+  s_7f390d92d84a96::t_260892dcd976ba 90
+  s_7f390d92d84a96::t_f763d02df11a89 113
+site/content/docs/charts.mdx
+  s_7f390d92d84a96::t_2aaee86473b616 33-35,39,42,51-53,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "29bf15da03040103ff3677988f98cd09a6e6d00b",
+  "prompts": {},
+  "sessions": {
+    "s_7f390d92d84a96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7e2-92b6-7870-82d5-0370a8312987",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_05560832adb9a3": 15,
+    "t_06a772b49498c1": 2,
+    "t_260892dcd976ba": 2,
+    "t_2aaee86473b616": 2,
+    "t_33d2e572d52cf4": 2,
+    "t_41591e52d69cc6": 15,
+    "t_50615d0d160b5f": 2,
+    "t_5d94f0c0d3d17f": 2,
+    "t_78dc7ac4bb1a3f": 2,
+    "t_cbe1f68cf516bf": 2,
+    "t_eb33e06191f1e0": 2,
+    "t_f05ec71f6519d4": 2,
+    "t_fb79f28ac0744b": 2
+  }
+}

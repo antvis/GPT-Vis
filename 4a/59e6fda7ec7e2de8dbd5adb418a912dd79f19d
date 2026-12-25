@@ -1,0 +1,26 @@
+site/content/gallery/cases/library-usage/index.tsx
+  s_467ae575087e2b::t_56f02eb4d2b57e 13-14,19-20
+site/content/gallery/cases/library-usage/Dashboard.tsx
+  s_467ae575087e2b::t_56f02eb4d2b57e 78-81,224-230,237-248
+site/content/gallery/cases/library-usage/data.ts
+  s_467ae575087e2b::t_56f02eb4d2b57e 31-35,42-58,61-77,80-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "4a59e6fda7ec7e2de8dbd5adb418a912dd79f19d",
+  "prompts": {},
+  "sessions": {
+    "s_467ae575087e2b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287d9-f05f-7a03-bc5d-40e3e89fcff1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_56f02eb4d2b57e": 11
+  }
+}

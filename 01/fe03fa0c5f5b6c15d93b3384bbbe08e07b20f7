@@ -1,0 +1,48 @@
+site/content/gallery/cases/steam-indie-pricing/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/content/gallery/cases/demo-retail-dashboard/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/content/gallery/cases/campus-job-skill-demand/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/app/gallery/gallery.module.css
+  s_e7db501c91f6b6::t_be7795e07047e9 662-673
+  s_e7db501c91f6b6::t_6609c1d3c94e7b 676
+site/content/gallery/cases/library-usage/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/app/gallery/ExhibitionWall.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 26
+site/content/gallery/cases/pr-review-clock/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/app/gallery/WorkGrid.tsx
+  s_e7db501c91f6b6::t_6609c1d3c94e7b 43-44
+  s_e7db501c91f6b6::t_be7795e07047e9 109,120-122
+site/app/gallery/GalleryChrome.tsx
+  s_e7db501c91f6b6::t_3219ccf573179e 17-21,46-50
+site/content/gallery/InteractiveWorks.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 1-12
+site/content/gallery/cases/llm-serving-engines-pulse/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 3
+site/content/gallery/cases/winter-daylight/index.tsx
+  s_e7db501c91f6b6::t_be7795e07047e9 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "01fe03fa0c5f5b6c15d93b3384bbbe08e07b20f7",
+  "prompts": {},
+  "sessions": {
+    "s_e7db501c91f6b6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287d1-8399-7ae0-895a-0306219b2ff2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3219ccf573179e": 4,
+    "t_6609c1d3c94e7b": 6,
+    "t_be7795e07047e9": 4
+  }
+}

@@ -1,0 +1,51 @@
+__tests__/util/component/interval-label.test.ts
+  s_2d57d3e9195f68::t_b6d3baa39c1da5 22,34,36,39,75,85-87
+  s_2d57d3e9195f68::t_fdb1cb408820b8 25-33
+  s_2d57d3e9195f68::t_0c68a3ad7727ae 1-21,23-24,35,37-38,40-74,76-84,88-90
+__tests__/visual/charts/column/chart-column-dense-grouped-labels.ts
+  s_2d57d3e9195f68::t_4f622d904e4044 1-17
+site/content/docs/charts.mdx
+  s_2d57d3e9195f68::t_c1196edceaf541 9-10
+src/util/component/label.ts
+  s_2d57d3e9195f68::t_f5a435c74d8654 310,316,320-322,327-332,351-359
+__tests__/visual/charts/waterfall/chart-waterfall-dense-signed-labels.ts
+  s_2d57d3e9195f68::t_4f622d904e4044 1-17
+skills/chart-visualization/SKILL.md
+  s_2d57d3e9195f68::t_c1196edceaf541 80-81
+site/content/docs/zh/charts.mdx
+  s_2d57d3e9195f68::t_c1196edceaf541 9-10
+__tests__/visual/charts/bar/chart-bar-dense-stacked-labels.ts
+  s_2d57d3e9195f68::t_4f622d904e4044 1-6,12-13,16-19
+  s_2d57d3e9195f68::t_58d8b176bbf44d 7-11,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "dc17adb20287c9a96d2e451da8f137db3dad2a24",
+  "prompts": {},
+  "sessions": {
+    "s_2d57d3e9195f68": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ed-cce9-7401-a26e-e3293a45c48a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c68a3ad7727ae": 1,
+    "t_200cb312da9cd8": 1,
+    "t_2d7a4f50ef4ebe": 1,
+    "t_357f2a29992684": 1,
+    "t_48343470169ca2": 1,
+    "t_4f622d904e4044": 1,
+    "t_58d8b176bbf44d": 1,
+    "t_b6d3baa39c1da5": 1,
+    "t_c1196edceaf541": 1,
+    "t_f5a435c74d8654": 1,
+    "t_f8194fdf4c4ebe": 1,
+    "t_fbda0c6c674ba7": 1,
+    "t_fdb1cb408820b8": 1
+  }
+}

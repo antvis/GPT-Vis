@@ -1,0 +1,77 @@
+src/util/component/crosshair-axis.ts
+  s_96fe4a3161e37d::t_5a45570c5a0401 3,86,104-106
+src/annotation/components/median.ts
+  s_96fe4a3161e37d::t_00a831c4c0cdd2 27-28
+__tests__/visual/charts/funnel/chart-funnel-localized-conversion-labels.ts
+  s_96fe4a3161e37d::t_b8d709af3eeb1d 4
+src/annotation/components/event.ts
+  s_96fe4a3161e37d::t_da7e6ce4abbfbb 102
+__tests__/vis/waterfall.test.ts
+  s_96fe4a3161e37d::t_b8d709af3eeb1d 104-119
+__tests__/annotation/components/mean.test.ts
+  s_96fe4a3161e37d::t_00ef031af59080 21-30
+__tests__/annotation/components/quantile.test.ts
+  s_96fe4a3161e37d::t_00ef031af59080 8-18
+__tests__/util/number-precision.test.ts
+  s_96fe4a3161e37d::t_3c3105a3544706 1-27
+src/util/number-precision.ts
+  s_96fe4a3161e37d::t_5a45570c5a0401 1-22
+src/annotation/components/mean.ts
+  s_96fe4a3161e37d::t_00a831c4c0cdd2 16-18
+__tests__/annotation/runtime/g2.test.ts
+  s_96fe4a3161e37d::t_1efe457f34354d 601-611
+  s_96fe4a3161e37d::t_00ef031af59080 590-600,612-615
+  s_96fe4a3161e37d::t_e258a8018fdd07 589
+__tests__/annotation/components/median.test.ts
+  s_96fe4a3161e37d::t_00ef031af59080 8-18
+__tests__/vis/funnel.test.ts
+  s_96fe4a3161e37d::t_1efe457f34354d 86-89
+  s_96fe4a3161e37d::t_b8d709af3eeb1d 85,90-95
+__tests__/util/number-format.test.ts
+  s_96fe4a3161e37d::t_3c3105a3544706 4,42-53,68
+src/util/number-format.ts
+  s_96fe4a3161e37d::t_5a45570c5a0401 4,31-36
+  s_96fe4a3161e37d::t_0cb1592100b61a 37-38
+src/vis/waterfall/index.ts
+  s_96fe4a3161e37d::t_5efdcae15acd09 12,71,78
+  s_96fe4a3161e37d::t_b92446978bea78 86-90
+src/vis/funnel/index.ts
+  s_96fe4a3161e37d::t_5efdcae15acd09 18,168
+src/annotation/utils.ts
+  s_96fe4a3161e37d::t_e6d7d5092b6b87 4-8
+  s_96fe4a3161e37d::t_da7e6ce4abbfbb 282-288,293-294
+src/annotation/components/quantile.ts
+  s_96fe4a3161e37d::t_da7e6ce4abbfbb 34
+__tests__/annotation/components/event.test.ts
+  s_96fe4a3161e37d::t_d75f03748a46c2 24-27
+  s_96fe4a3161e37d::t_00ef031af59080 23,28-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "400580140eab83b3cf0df32bf9f3b835a68fa509",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_00a831c4c0cdd2": 13,
+    "t_00ef031af59080": 13,
+    "t_1efe457f34354d": 13,
+    "t_3c3105a3544706": 13,
+    "t_5a45570c5a0401": 13,
+    "t_5efdcae15acd09": 13,
+    "t_b8d709af3eeb1d": 13,
+    "t_b92446978bea78": 13,
+    "t_d75f03748a46c2": 13,
+    "t_da7e6ce4abbfbb": 13,
+    "t_e6d7d5092b6b87": 13
+  }
+}

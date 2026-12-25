@@ -1,0 +1,73 @@
+src/vis/bullet/index.ts
+  s_467ae575087e2b::t_76148a0e0549d0 279,284-286,312-313,316-323,342-346,350,372
+  s_467ae575087e2b::t_89c2f05ad281b8 16,23-24,36,196,214,256
+  s_467ae575087e2b::t_84a2254f42bf22 76-77,170-171,177-183
+__tests__/vis/bullet.test.ts
+  s_467ae575087e2b::t_f229c6f426118c 33,41-42,44-46,57,160
+  s_467ae575087e2b::t_7f771d8e9b9843 80-107,142-144,147-151,154-159
+  s_467ae575087e2b::t_83e491c4a269ac 1,7-10,32,58,77-79,108,110,137-141,145-146,152-153
+  s_467ae575087e2b::t_84a2254f42bf22 34-40,43,47-56
+src/vis/scatter/index.ts
+  s_467ae575087e2b::t_d8be3f3c8335c1 314-318
+  s_467ae575087e2b::t_84a2254f42bf22 40-75,78
+  s_467ae575087e2b::t_bc587f4223ca13 11,38-39,76-77,79,81-82,87,326,328-329,331,360-363
+__tests__/annotation/runtime/g2.test.ts
+  s_467ae575087e2b::t_226a6dcf96a439 180,183,186,189,191-219
+  s_467ae575087e2b::t_84a2254f42bf22 153-156,158-168,170-174,176-177
+  s_467ae575087e2b::t_d8be3f3c8335c1 8,152,157,169,175,178-179,181-182,184-185,187-188,190
+src/annotation/components/side-columns.ts
+  s_467ae575087e2b::t_6958ff0710348b 30,33,73,96,99-100,104,116,123-124,126-127,183
+  s_467ae575087e2b::t_84a2254f42bf22 11-29,109-114,117-119
+src/annotation/components/pareto.ts
+  s_467ae575087e2b::t_6958ff0710348b 63
+src/types/index.ts
+  s_467ae575087e2b::t_bc587f4223ca13 12-14
+__tests__/util/component/axis.test.ts
+  s_467ae575087e2b::t_84a2254f42bf22 27,31-34
+  s_467ae575087e2b::t_d8be3f3c8335c1 23-26,28-30,35-37
+__tests__/vis/scatter.test.ts
+  s_467ae575087e2b::t_d8be3f3c8335c1 21-33
+  s_467ae575087e2b::t_84a2254f42bf22 34-43
+src/vis/column/index.ts
+  s_467ae575087e2b::t_bc587f4223ca13 10,35
+src/annotation/runtime/g2.ts
+  s_467ae575087e2b::t_6958ff0710348b 50-52,54-55,220-221,470-471,473-474,540-544,547,628-630,632-634,638-646,670
+  s_467ae575087e2b::t_84a2254f42bf22 545-546
+  s_467ae575087e2b::t_d8be3f3c8335c1 631,635-636
+  s_467ae575087e2b::t_a5aff10ee1a2cc 637
+src/vis/bar/index.ts
+  s_467ae575087e2b::t_bc587f4223ca13 10,35
+__tests__/util/component/label.test.ts
+  s_467ae575087e2b::t_84a2254f42bf22 12-14
+  s_467ae575087e2b::t_d8be3f3c8335c1 7-11,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "1f50846d1ecfe2bb9cfc479e29d58116c1f791d8",
+  "prompts": {},
+  "sessions": {
+    "s_467ae575087e2b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287d9-f05f-7a03-bc5d-40e3e89fcff1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_196741c3ff5981": 3,
+    "t_226a6dcf96a439": 3,
+    "t_6958ff0710348b": 3,
+    "t_76148a0e0549d0": 6,
+    "t_7f771d8e9b9843": 6,
+    "t_83e491c4a269ac": 6,
+    "t_84a2254f42bf22": 3,
+    "t_89c2f05ad281b8": 3,
+    "t_bc587f4223ca13": 3,
+    "t_d8be3f3c8335c1": 3,
+    "t_f229c6f426118c": 3,
+    "t_fdceaecfa794a1": 3
+  }
+}

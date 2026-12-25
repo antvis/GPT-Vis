@@ -1,0 +1,43 @@
+site/content/docs/charts.mdx
+  s_2d57d3e9195f68::t_88b25347f9c1e0 5-6
+site/app/components/StreamingRender/index.tsx
+  s_2d57d3e9195f68::t_24e2473eb8b3de 3-4,24,29,67-78,99,102
+site/scripts/check-i18n.mjs
+  s_2d57d3e9195f68::t_24e2473eb8b3de 21,36-37
+site/app/components/ChartExample.tsx
+  s_2d57d3e9195f68::t_24e2473eb8b3de 35
+site/app/components/ChartPreview.tsx
+  s_2d57d3e9195f68::t_24e2473eb8b3de 8,63
+site/app/lib/i18n.ts
+  s_2d57d3e9195f68::t_24e2473eb8b3de 11-14
+site/content/docs/zh/charts.mdx
+  s_2d57d3e9195f68::t_88b25347f9c1e0 5-6,15
+site/scripts/check-examples.mjs
+  s_2d57d3e9195f68::t_24e2473eb8b3de 110-111,135-139,191
+site/app/examples/example-code.ts
+  s_2d57d3e9195f68::t_24e2473eb8b3de 2,10-14,25-26
+skills/chart-visualization/SKILL.md
+  s_2d57d3e9195f68::t_24e2473eb8b3de 56
+site/app/components/LiveChart.tsx
+  s_2d57d3e9195f68::t_24e2473eb8b3de 9,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9b1133e86e01aed2544a89e5926ab3e66215b28b",
+  "prompts": {},
+  "sessions": {
+    "s_2d57d3e9195f68": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282ed-cce9-7401-a26e-e3293a45c48a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_24e2473eb8b3de": 12,
+    "t_88b25347f9c1e0": 12
+  }
+}

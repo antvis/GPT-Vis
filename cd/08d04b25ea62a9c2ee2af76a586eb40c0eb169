@@ -1,0 +1,36 @@
+site/content/docs/zh/annotations.mdx
+  s_f82c5d09c2c7be::t_4985de70b681b8 27,248
+site/content/docs/annotations.mdx
+  s_f82c5d09c2c7be::t_4985de70b681b8 27,250
+site/content/docs/reference/annotation-options.mdx
+  s_f82c5d09c2c7be::t_4985de70b681b8 32-33
+  s_f82c5d09c2c7be::t_5e349c8cc1eeb9 27-31
+src/types/annotation.ts
+  s_f82c5d09c2c7be::t_4985de70b681b8 40
+skills/chart-visualization/references/annotations.md
+  s_f82c5d09c2c7be::t_4985de70b681b8 12,242
+  s_f82c5d09c2c7be::t_a1d554f031f12f 243
+site/content/docs/zh/reference/annotation-options.mdx
+  s_f82c5d09c2c7be::t_4985de70b681b8 32-33
+  s_f82c5d09c2c7be::t_5e349c8cc1eeb9 27-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "cd08d04b25ea62a9c2ee2af76a586eb40c0eb169",
+  "prompts": {},
+  "sessions": {
+    "s_f82c5d09c2c7be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab53-2d48-7df3-a617-35d67c33b063",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4985de70b681b8": 5,
+    "t_5e349c8cc1eeb9": 5
+  }
+}

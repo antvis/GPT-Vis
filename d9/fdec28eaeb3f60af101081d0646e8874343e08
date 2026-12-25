@@ -1,0 +1,35 @@
+skills/chart-visualization/references/annotations.md
+  s_219c91b296698b::t_752ce175a9b5d3 73-87,345
+__tests__/annotation/components/side-columns.test.ts
+  s_219c91b296698b::t_752ce175a9b5d3 3,22-53
+  s_219c91b296698b::t_ce19798a02a8fd 54
+__tests__/visual/annotations/side-columns/annotation-side-columns-bullet-compact-values.ts
+  s_219c91b296698b::t_0adf68afbe5e65 1-23
+site/content/docs/annotations.mdx
+  s_219c91b296698b::t_14072a2068cea6 35-36
+site/content/docs/zh/annotations.mdx
+  s_219c91b296698b::t_ee6eeb199d617b 35-36
+src/annotation/components/side-columns.ts
+  s_219c91b296698b::t_aba0458f9dbe43 18,34,69,71,75,78-82,85,103-104,107-109,113-118,123,125,130,132,154-158,162-164,184
+src/types/annotation.ts
+  s_219c91b296698b::t_944e3e89c8b8b0 189-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "d9fdec28eaeb3f60af101081d0646e8874343e08",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_752ce175a9b5d3": 35
+  }
+}

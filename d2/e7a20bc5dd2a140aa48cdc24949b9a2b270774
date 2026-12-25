@@ -1,0 +1,161 @@
+__tests__/visual/charts/histogram/chart-histogram-bimodal-distribution-with-20-bins.ts
+  s_4de510cb5361fb::t_9dff527b6cc4dc 4
+site/app/components/ChartExample.tsx
+  s_4de510cb5361fb::t_95c893b6e06d17 7,38,70-72
+site/app/examples/examplesData/scatter-chart.ts
+  s_4de510cb5361fb::t_f05d49cadb96aa 74
+src/vis/histogram/README.md
+  s_4de510cb5361fb::t_17dc766d0530fc 24,34,75-83,103-110,131-139,159-166,188-196
+  s_4de510cb5361fb::t_f05d49cadb96aa 33
+site/content/docs/zh/integrations/shadcn.mdx
+  s_4de510cb5361fb::t_f05d49cadb96aa 57
+skills/chart-visualization/SKILL.md
+  s_4de510cb5361fb::t_c2b5c882daecea 76
+site/app/lib/i18n.ts
+  s_4de510cb5361fb::t_c2b5c882daecea 50
+site/messages/zh.json
+  s_4de510cb5361fb::t_9dff527b6cc4dc 825,1701-1703
+  s_4de510cb5361fb::t_a29d1032859eee 1783-1784
+skills/chart-visualization/references/histogram-bin.schema.json
+  s_4de510cb5361fb::t_a73cae32bb7518 9
+  s_4de510cb5361fb::t_17dc766d0530fc 1-8,10-24
+__tests__/visual/charts/histogram/chart-histogram-finer-resolution-with-15-bins.ts
+  s_4de510cb5361fb::t_9dff527b6cc4dc 4
+__tests__/visual/charts/histogram/chart-histogram-zero-marker-narrow.ts
+  s_4de510cb5361fb::t_f441fced4ab450 4-7
+site/content/docs/syntax.mdx
+  s_4de510cb5361fb::t_c2b5c882daecea 110-121
+site/app/examples/components/ExampleGuide.tsx
+  s_4de510cb5361fb::t_a29d1032859eee 5,83,162-169
+site/app/examples/examplesData/heatmap.ts
+  s_4de510cb5361fb::t_f05d49cadb96aa 147
+__tests__/visual/charts/histogram/chart-histogram-automatic-bins.ts
+  s_4de510cb5361fb::t_126733245a6ce6 6
+site/content/docs/charts.mdx
+  s_4de510cb5361fb::t_52c6fbd0fdbdf5 54-55
+  s_4de510cb5361fb::t_f05d49cadb96aa 11-12
+  s_4de510cb5361fb::t_17dc766d0530fc 41-43,45-47,64
+  s_4de510cb5361fb::t_a73cae32bb7518 48
+  s_4de510cb5361fb::t_4a73722a632d51 30-37,44,59-61
+__tests__/visual/charts/histogram/chart-histogram-threshold-colors-with-target-count.ts
+  s_4de510cb5361fb::t_f441fced4ab450 8
+src/vis/histogram/index.ts
+  s_4de510cb5361fb::t_86399ae817ad36 3,123-124,230
+  s_4de510cb5361fb::t_4089ca83fb5617 8,22,24-25,62,96,98-99,115-121,145
+  s_4de510cb5361fb::t_447dfe51278467 122
+site/app/components/StreamingRender/chartData.ts
+  s_4de510cb5361fb::t_dca92c657dfe78 45
+site/app/examples/examplesData/annotationGuides.ts
+  s_4de510cb5361fb::t_a29d1032859eee 506,636
+site/content/docs/annotations.mdx
+  s_4de510cb5361fb::t_39d69f08ab850b 119-120,124,139,141,145,157-158,209,237,281,290
+src/syntax/parser.ts
+  s_4de510cb5361fb::t_c2b5c882daecea 81
+  s_4de510cb5361fb::t_4089ca83fb5617 44-46
+site/app/examples/examplesData/histogram.ts
+  s_4de510cb5361fb::t_126733245a6ce6 47,76,204,232,262
+  s_4de510cb5361fb::t_8cd26d759e3048 60,209,237,267
+  s_4de510cb5361fb::t_a29d1032859eee 1-2,111,119,127,134
+  s_4de510cb5361fb::t_c2b5c882daecea 53
+  s_4de510cb5361fb::t_9dff527b6cc4dc 113,187-188,212-213,240-241
+__tests__/vis/histogram.test.ts
+  s_4de510cb5361fb::t_30ea4fede38343 444
+  s_4de510cb5361fb::t_5c9d69384addc3 119,127-142,157,162-175,239-252,275,277-281,321,357,419,437-443,450,462,491,512-517,530-542,545-549,555,558-560
+  s_4de510cb5361fb::t_c2b5c882daecea 102
+  s_4de510cb5361fb::t_99c8c4fb9ea29b 4,8,592-598,600-602,609-620
+  s_4de510cb5361fb::t_7ad708fcc37302 1,12,390-392
+  s_4de510cb5361fb::t_9aafdfe8a2aeeb 10,599,603-608
+  s_4de510cb5361fb::t_a73cae32bb7518 253,255-260,262-272,445,543-544,621
+  s_4de510cb5361fb::t_ff2e57573dc6d1 254,261,446,622
+site/content/docs/zh/agent-skill.mdx
+  s_4de510cb5361fb::t_72ddc6703b0b63 78
+skills/chart-visualization/references/distribution-relation.md
+  s_4de510cb5361fb::t_f05d49cadb96aa 16,35-36,64
+  s_4de510cb5361fb::t_17dc766d0530fc 24-26,37,40,52
+  s_4de510cb5361fb::t_a73cae32bb7518 39
+  s_4de510cb5361fb::t_f21098e5464dbb 38,65
+site/app/examples/examples.css
+  s_4de510cb5361fb::t_a29d1032859eee 1356-1368
+site/content/docs/zh/annotations.mdx
+  s_4de510cb5361fb::t_39d69f08ab850b 117-118,122,137,139,143,155-156,207,235,279,288
+site/content/docs/integrations/shadcn.mdx
+  s_4de510cb5361fb::t_f05d49cadb96aa 57
+site/scripts/check-examples.mjs
+  s_4de510cb5361fb::t_16dba6116be6eb 58-61,63-66
+  s_4de510cb5361fb::t_52c6fbd0fdbdf5 47,57,62,67-78
+  s_4de510cb5361fb::t_c2b5c882daecea 117-118,120
+  s_4de510cb5361fb::t_1375ba468eaf20 79
+__tests__/visual/charts/histogram/chart-histogram-zero-marker-with-negative-bins.ts
+  s_4de510cb5361fb::t_f441fced4ab450 7
+src/vis/histogram/bins.ts
+  s_4de510cb5361fb::t_126733245a6ce6 59-63
+  s_4de510cb5361fb::t_a73cae32bb7518 31-33,50-51,53
+  s_4de510cb5361fb::t_4089ca83fb5617 4-8,10-15,17-19,22,24-27,34-37,39-49,54-58,64-68,93-94,96,129
+  s_4de510cb5361fb::t_72ddc6703b0b63 150,152-154
+  s_4de510cb5361fb::t_19b893cf83aa26 9,16,23,38,52
+site/content/docs/zh/charts.mdx
+  s_4de510cb5361fb::t_f05d49cadb96aa 11-12
+  s_4de510cb5361fb::t_52c6fbd0fdbdf5 54-55
+  s_4de510cb5361fb::t_17dc766d0530fc 41-43,45-47,64
+  s_4de510cb5361fb::t_a73cae32bb7518 48
+  s_4de510cb5361fb::t_62d043e4ec8e3d 36,44,59-61
+site/app/examples/annotations/[annotation]/PageContent.tsx
+  s_4de510cb5361fb::t_a29d1032859eee 145
+skills/chart-visualization/references/annotations.md
+  s_4de510cb5361fb::t_72ddc6703b0b63 48-49,67,90,121,196-197,240,242,244,254
+  s_4de510cb5361fb::t_c2b5c882daecea 7
+site/content/docs/agent-skill.mdx
+  s_4de510cb5361fb::t_72ddc6703b0b63 78
+site/content/docs/zh/syntax.mdx
+  s_4de510cb5361fb::t_c2b5c882daecea 112-123
+src/annotation/registry.ts
+  s_4de510cb5361fb::t_86399ae817ad36 268-283,286,292-295,303-310
+  s_4de510cb5361fb::t_453a3462154d13 284-285,287-291
+site/app/examples/sdk-availability.ts
+  s_4de510cb5361fb::t_95c893b6e06d17 1-3,5-10,14-28,32-47,56-63,68-71
+  s_4de510cb5361fb::t_16dba6116be6eb 11-13,29-31,50-54,64-67
+  s_4de510cb5361fb::t_f05d49cadb96aa 4
+  s_4de510cb5361fb::t_52c6fbd0fdbdf5 48-49,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d2e7a20bc5dd2a140aa48cdc24949b9a2b270774",
+  "prompts": {},
+  "sessions": {
+    "s_4de510cb5361fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278eb-4a21-71b1-9b0b-473b75744570",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_126733245a6ce6": 37,
+    "t_16dba6116be6eb": 42,
+    "t_17dc766d0530fc": 37,
+    "t_30ea4fede38343": 37,
+    "t_39d69f08ab850b": 42,
+    "t_4089ca83fb5617": 37,
+    "t_453a3462154d13": 53,
+    "t_52c6fbd0fdbdf5": 42,
+    "t_5c9d69384addc3": 37,
+    "t_72ddc6703b0b63": 42,
+    "t_7ad708fcc37302": 55,
+    "t_86399ae817ad36": 53,
+    "t_8cd26d759e3048": 37,
+    "t_95c893b6e06d17": 42,
+    "t_99c8c4fb9ea29b": 53,
+    "t_9aafdfe8a2aeeb": 53,
+    "t_9dff527b6cc4dc": 39,
+    "t_a29d1032859eee": 42,
+    "t_a73cae32bb7518": 39,
+    "t_c2b5c882daecea": 52,
+    "t_dca92c657dfe78": 37,
+    "t_f05d49cadb96aa": 42,
+    "t_f441fced4ab450": 55,
+    "t_ff2bbcae0c1580": 38
+  }
+}

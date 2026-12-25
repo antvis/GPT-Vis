@@ -1,0 +1,81 @@
+src/vis/area/index.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 5-6,26,94,97-98,131-132,140,149,164
+src/util/component/trend-tooltip.ts
+  s_219c91b296698b::t_0644889ebb3bf7 3,33,71-72,77,79,81
+  s_b1b0d0aeafc149::t_358d3248376d11 73-74
+src/util/component/trend.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 4,8,16,18-19,25,28,38-39,42,51,57,70,83,87
+  s_219c91b296698b::t_592c66541c6489 14,48
+  s_219c91b296698b::t_a54cc3ba7702e1 52
+  s_219c91b296698b::t_83af2a5764b29d 45,85
+  s_b1b0d0aeafc149::t_6d26922e133e98 6,96-97,102,126,136,152
+  s_b1b0d0aeafc149::t_b52ad3ad262299 30,32,36,53-55,120-125
+__tests__/util/component/trend.test.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 8-13,15-37,64-75,77-95,97-104,106-107
+  s_b1b0d0aeafc149::t_b52ad3ad262299 41-56
+  s_b1b0d0aeafc149::t_6d26922e133e98 40,57-63
+src/util/component/compact.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 1-4,6,11
+  s_219c91b296698b::t_83af2a5764b29d 5,7-10
+__tests__/annotation/runtime/g2.test.ts
+  s_219c91b296698b::t_592c66541c6489 1173
+  s_219c91b296698b::t_a54cc3ba7702e1 1149-1172
+src/util/component/compact-tooltip.ts
+  s_219c91b296698b::t_0644889ebb3bf7 1-74
+__tests__/util/component/compact-tooltip.test.ts
+  s_219c91b296698b::t_d3e9bbed154fd0 1-67
+__tests__/util/component/compact.test.ts
+  s_219c91b296698b::t_592c66541c6489 1-20
+src/vis/line/index.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 5-6,25,90-91,105,121,135
+__tests__/util/component/trend-tooltip.test.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 35
+  s_219c91b296698b::t_d3e9bbed154fd0 4,31,37,39-40,47
+  s_b1b0d0aeafc149::t_6d26922e133e98 29,32,36,41-45
+src/types/trend.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 2,11-15,18-21,24-26
+  s_219c91b296698b::t_56ca2c4c7f57b8 27
+  s_b1b0d0aeafc149::t_358d3248376d11 1,16-17,22-23
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 376-377
+src/annotation/prepare.ts
+  s_b1b0d0aeafc149::t_33641d0072cd23 10,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "02bdaae0587a64895c0fd1c0835df8dc8e11d81f",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    },
+    "s_b1b0d0aeafc149": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6af-ab67-79c1-a1da-b43f060b814a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0644889ebb3bf7": 42,
+    "t_33641d0072cd23": 1,
+    "t_33f193da6af7c4": 1,
+    "t_358d3248376d11": 1,
+    "t_3e76bd5ee87cc6": 42,
+    "t_592c66541c6489": 42,
+    "t_6d26922e133e98": 1,
+    "t_83af2a5764b29d": 42,
+    "t_a54cc3ba7702e1": 42,
+    "t_a78b467c5c4a8b": 1,
+    "t_b52ad3ad262299": 1,
+    "t_d3e9bbed154fd0": 42
+  }
+}

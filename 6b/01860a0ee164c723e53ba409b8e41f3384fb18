@@ -1,0 +1,128 @@
+src/util/component/legend.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 15-16
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 1,3,5-7,18-27,29,31,34
+src/vis/column/index.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,113-115,232,271
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 20
+src/vis/funnel/index.ts
+  s_653cd8f5c1fddf::t_20e72a2d80971e 136-137,139-140
+  s_653cd8f5c1fddf::t_2fd924ae3c7551 130
+src/vis/treemap/index.ts
+  s_653cd8f5c1fddf::t_b1d6015c398e9d 132
+src/vis/violin/index.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 224
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 15,151,154-155
+src/util/component/legend-continuous.ts
+  s_653cd8f5c1fddf::t_0036af169dacc2 104,143-145,148,150-151,156
+  s_653cd8f5c1fddf::t_2ba15637a3ce09 13-14
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 1-12,15-103,105-142,146-147,149,152-155,157-250
+src/util/index.ts
+  s_653cd8f5c1fddf::t_26506f7aa04268 21
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 6
+src/util/component/label.ts
+  s_653cd8f5c1fddf::t_26506f7aa04268 36,40,43,102-119,124-129
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 41-42,74-78,82-83
+  s_653cd8f5c1fddf::t_0036af169dacc2 79-80
+  s_653cd8f5c1fddf::t_8fc9110c14d6aa 81,120-123
+src/annotation/index.ts
+  s_653cd8f5c1fddf::t_cc71b175eabc3c 1
+__tests__/util/component/tooltip.test.ts
+  s_653cd8f5c1fddf::t_78affe32dc33cf 5-20
+src/vis/bullet/index.ts
+  s_653cd8f5c1fddf::t_2fd924ae3c7551 270,275-277
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 8,167,195,256
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 22,26,214-215,218-221
+  s_653cd8f5c1fddf::t_26506f7aa04268 169-170
+src/vis/line/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 19
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,214,253
+src/vis/waterfall/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 249
+src/vis/pie/index.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,142,186
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 19,150
+src/vis/word-cloud/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 9,211
+src/vis/scatter/index.ts
+  s_653cd8f5c1fddf::t_b1d6015c398e9d 22,225-226,260-261,264-266
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,302
+src/annotation/prepare.ts
+  s_653cd8f5c1fddf::t_cc71b175eabc3c 1-21,31-32
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 22-30
+src/vis/histogram/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 19,142,194,228-232
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 3,262
+src/vis/area/index.ts
+  s_653cd8f5c1fddf::t_38ab822c70c952 19
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,275,314
+src/util/component/tooltip.ts
+  s_653cd8f5c1fddf::t_2ba15637a3ce09 13-14,237-240,266-267,270-271,275-278
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 18-21,36-38,40-47,88-102,109-113,118,124-128,144,148-156,161,163,167-170,173-174,176,178-181,188-194,199,202-209,211-218,221-228,255,257
+  s_653cd8f5c1fddf::t_0036af169dacc2 39,107,135-142,162,175,195-198,234,242,247,256,265,268-269,272-274,279
+  s_653cd8f5c1fddf::t_3d26994fcd1155 2-3,22-35,73-87,103-106,108,114-117,119-123,129-134,143,145-147,157-160,164-166,171-172,177,182-187,200-201,210,219-220,229-233,235-236,241,248
+  s_653cd8f5c1fddf::t_a61e92b9c34933 243
+src/vis/bar/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 20
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,221,259
+src/annotation/registry.ts
+  s_653cd8f5c1fddf::t_cc71b175eabc3c 244,246,248,250
+src/vis/dual-axes/index.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 258
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 17,195,198-199
+__tests__/util/component/legend.test.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 2,5-6
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 10-15
+src/vis/heatmap/index.ts
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 3,196
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 20,139-144,179
+  s_653cd8f5c1fddf::t_0036af169dacc2 59,192
+src/vis/boxplot/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 14
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 184
+src/vis/radar/index.ts
+  s_653cd8f5c1fddf::t_7de5bb1630f3c7 15,192,195
+  s_653cd8f5c1fddf::t_52a3fcb0014b52 198
+__tests__/vis/heatmap.test.ts
+  s_653cd8f5c1fddf::t_0036af169dacc2 497
+__tests__/util/component/label.test.ts
+  s_653cd8f5c1fddf::t_78affe32dc33cf 7-9,11-19
+  s_653cd8f5c1fddf::t_26506f7aa04268 193
+  s_653cd8f5c1fddf::t_8fc9110c14d6aa 10,21
+__tests__/vis/scatter.test.ts
+  s_653cd8f5c1fddf::t_0036af169dacc2 11-14
+src/util/locale.ts
+  s_653cd8f5c1fddf::t_26506f7aa04268 5-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6b01860a0ee164c723e53ba409b8e41f3384fb18",
+  "prompts": {},
+  "sessions": {
+    "s_653cd8f5c1fddf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0ef-9ad2-7920-95a6-65b91cf34954",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0036af169dacc2": 7,
+    "t_20e72a2d80971e": 7,
+    "t_26506f7aa04268": 7,
+    "t_2ba15637a3ce09": 7,
+    "t_2fd924ae3c7551": 7,
+    "t_38ab822c70c952": 7,
+    "t_3d26994fcd1155": 7,
+    "t_4c0b7c249542d1": 7,
+    "t_52a3fcb0014b52": 7,
+    "t_78affe32dc33cf": 7,
+    "t_7de5bb1630f3c7": 7,
+    "t_8fc9110c14d6aa": 7,
+    "t_b1d6015c398e9d": 7,
+    "t_cc71b175eabc3c": 7,
+    "t_da9a6b20f11e8e": 7
+  }
+}

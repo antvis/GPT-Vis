@@ -1,0 +1,274 @@
+__tests__/visual/charts/waterfall/chart-waterfall-dense-signed-labels.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-17
+site/app/gallery/WorkGrid.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 4,18,28-57,99-105,107-132
+src/annotation/components/dumbbell.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-62
+__tests__/visual/charts/bullet/chart-bullet-dark.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/campus-job-skill-demand/data.json
+  s_96fe4a3161e37d::t_887abd88355a95 1-5523
+src/annotation/merge.ts
+  s_96fe4a3161e37d::t_887abd88355a95 27
+site/app/gallery/gallery.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 657-658,662-665,669-679,1002,1155
+site/content/gallery/cases/pr-review-clock/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-16
+site/content/gallery/cases/performance-capacity-shift/PerformanceCapacityShift.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-430
+__tests__/visual/charts/bullet/chart-bullet-vertical.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/pr-review-clock/report.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-179
+__tests__/helpers/renderers.ts
+  s_96fe4a3161e37d::t_887abd88355a95 45-65
+site/content/gallery/cases/library-usage/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-21
+__tests__/visual/category-comparisons.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-146
+__tests__/visual/annotations/side-columns/annotation-side-columns-column-sample-counts.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-12
+site/content/gallery/cases/performance-capacity-shift/data.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-14
+__tests__/vis/bullet.test.ts
+  s_96fe4a3161e37d::t_fb525a6aa1ee2d 125-129
+  s_96fe4a3161e37d::t_887abd88355a95 1-110,132-148,150-227
+  s_96fe4a3161e37d::t_29102e3bedd5c6 111-124,130-131,149
+site/content/docs/charts.mdx
+  s_96fe4a3161e37d::t_a2cf778ebea258 9,25
+  s_96fe4a3161e37d::t_887abd88355a95 29-30,39-99
+  s_96fe4a3161e37d::t_74326916526f88 100
+__tests__/util/component/axis.test.ts
+  s_96fe4a3161e37d::t_29102e3bedd5c6 51
+  s_96fe4a3161e37d::t_887abd88355a95 36-50
+skills/chart-visualization/references/annotations.md
+  s_96fe4a3161e37d::t_887abd88355a95 3,18-19,71,86-87,239-241,243,344
+src/annotation/components/side-columns.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-184
+site/content/gallery/cases/winter-daylight/Daybook.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-196
+skills/chart-visualization/references/trend-comparison.md
+  s_96fe4a3161e37d::t_887abd88355a95 51-78
+site/content/gallery/cases/bfcl-tool-calling-gap/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-23
+site/content/gallery/cases/winter-daylight/winter.json
+  s_96fe4a3161e37d::t_887abd88355a95 1-339
+src/annotation/components/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 6,30
+site/app/gallery/ExhibitionWall.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 26
+src/vis/scatter/README.md
+  s_96fe4a3161e37d::t_887abd88355a95 25,28,38
+  s_96fe4a3161e37d::t_52b868a00269e5 39
+__tests__/visual/charts/bullet/chart-bullet-narrow.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/winter-daylight/Almanac.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-443
+src/types/annotation.ts
+  s_96fe4a3161e37d::t_887abd88355a95 194-197
+  s_96fe4a3161e37d::t_8f45b1ed3a6bab 166
+site/content/gallery/cases/pr-review-clock/data.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-65
+__tests__/visual/charts/column/chart-column-dense-grouped-labels.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-17
+__tests__/visual/annotations/side-columns/annotation-side-columns-scatter-ad-spend.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+__tests__/visual/charts/bar/chart-bar-dense-stacked-labels.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-19
+__tests__/visual/charts/bar/chart-bar-category-details.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/campus-job-skill-demand/Dashboard.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-567
+site/content/gallery/cases/steam-indie-pricing/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 3
+site/content/gallery/cases/winter-daylight/calendar.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-135
+src/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 12-13
+site/content/gallery/cases/bfcl-tool-calling-gap/data/bfcl_records.json
+  s_96fe4a3161e37d::t_887abd88355a95 1-2073
+__tests__/visual/charts/scatter/chart-scatter-dumbbell-narrow.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+__tests__/visual/annotations/dumbbell/annotation-dumbbell-scatter-pairs-with-ties.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-14
+site/public/llms.txt
+  s_96fe4a3161e37d::t_887abd88355a95 11
+__tests__/visual/charts/scatter/chart-scatter-dumbbell.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/jersey-city-bike-peaks/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-328
+site/content/gallery/cases/campus-job-skill-demand/prepare_data.py
+  s_96fe4a3161e37d::t_887abd88355a95 1-140
+src/syntax/parser.ts
+  s_96fe4a3161e37d::t_887abd88355a95 133
+site/content/gallery/cases/campus-job-skill-demand/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-25
+__tests__/annotation/components/side-columns.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-99
+site/content/gallery/cases/bfcl-tool-calling-gap/data.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-32
+site/content/docs/annotations.mdx
+  s_96fe4a3161e37d::t_887abd88355a95 1,32-34,71-72,88,109-110,214-216,218
+site/content/gallery/cases/jersey-city-bike-peaks/README.md
+  s_96fe4a3161e37d::t_887abd88355a95 1-65
+site/content/gallery/cases/jersey-city-bike-peaks/report.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-261
+src/gpt-vis/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 11-12,45,69,86,103,185,248-250,281,297-298
+__tests__/visual/capture.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 12,95-119,251-536
+  s_96fe4a3161e37d::t_60f195dd26a7d7 537
+site/content/gallery/cases/jersey-city-bike-peaks/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-21
+skills/chart-visualization/SKILL.md
+  s_96fe4a3161e37d::t_887abd88355a95 15,23,25,33,83-84,177
+  s_96fe4a3161e37d::t_a2cf778ebea258 77
+src/util/component/axis.ts
+  s_96fe4a3161e37d::t_887abd88355a95 2,28-30,38-41,102-103,135-150,230-234,241,250,305-315
+  s_96fe4a3161e37d::t_8f45b1ed3a6bab 83-86,111
+  s_96fe4a3161e37d::t_fb525a6aa1ee2d 107-109
+  s_96fe4a3161e37d::t_78ca840355d03e 316-317
+site/content/gallery/cases/pr-review-clock/sample.json
+  s_96fe4a3161e37d::t_887abd88355a95 1-205
+site/content/gallery/cases/library-usage/data.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-121
+__tests__/annotation/components/dumbbell.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-51
+site/content/gallery/cases/bfcl-tool-calling-gap/data/bfcl_overall.csv
+  s_96fe4a3161e37d::t_887abd88355a95 1-110
+site/content/gallery/cases/bfcl-tool-calling-gap/scripts/build_data.py
+  s_96fe4a3161e37d::t_887abd88355a95 1-181
+site/content/gallery/cases/winter-daylight/generate.mjs
+  s_96fe4a3161e37d::t_887abd88355a95 1-102
+site/content/gallery/cases/bfcl-tool-calling-gap/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-22
+site/content/gallery/cases/performance-capacity-shift/PerformanceCapacityShift.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-233
+site/content/docs/zh/annotations.mdx
+  s_96fe4a3161e37d::t_887abd88355a95 1,32-34,69-70,86,107-108,212-214,216
+site/content/gallery/cases/campus-job-skill-demand/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-24
+src/vis/bar/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 11,37
+__tests__/util/component/label.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1,7-15,90-175
+  s_96fe4a3161e37d::t_53f61f3133fb2a 176
+__tests__/visual/annotations/side-columns/annotation-side-columns-bar-signed-changes.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+src/vis/scatter/index.ts
+  s_96fe4a3161e37d::t_8f45b1ed3a6bab 243,271,275-276
+  s_96fe4a3161e37d::t_887abd88355a95 4,7,12,19,27,29,33-34,37-38,40-89,94,96-97,107,114,151,153,159-160,164-167,174-176,208,217,226-228,234-237,241-242,244-255,266-270,272-274,277,288,293,320-384,389,403
+site/content/gallery/cases/jersey-city-bike-peaks/prepare_data.py
+  s_96fe4a3161e37d::t_887abd88355a95 1-318
+site/content/gallery/cases/performance-capacity-shift/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-30
+site/content/gallery/InteractiveWorks.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-12
+__tests__/annotation/components/pareto.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 6-7,202-217
+  s_96fe4a3161e37d::t_ae75570e7c4938 218-219
+site/content/gallery/cases/campus-job-skill-demand/README.md
+  s_96fe4a3161e37d::t_887abd88355a95 1-48
+site/content/gallery/cases/llm-serving-engines-pulse/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 3
+__tests__/annotation/runtime/g2.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 8,152-219
+__tests__/visual/charts/bullet/chart-bullet-multiple-metrics.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+src/annotation/runtime/g2.ts
+  s_96fe4a3161e37d::t_887abd88355a95 50-52,54-57,220-221,306-307,471-472,474-477,537-544,625-643,667
+site/content/gallery/cases/campus-job-skill-demand/test_prepare_data.py
+  s_96fe4a3161e37d::t_887abd88355a95 1-48
+site/content/gallery/cases/library-usage/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-24
+site/content/gallery/cases/pr-review-clock/Report.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-159
+src/types/theme.ts
+  s_96fe4a3161e37d::t_887abd88355a95 5
+__tests__/annotation/types.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 8-9,15,17,529-575
+site/content/gallery/cases/winter-daylight/README.md
+  s_96fe4a3161e37d::t_887abd88355a95 1-27
+site/app/gallery/catalog.ts
+  s_96fe4a3161e37d::t_887abd88355a95 2-5,10-13,16-19,176-177,194-197,202,280-281
+src/util/component/label.ts
+  s_96fe4a3161e37d::t_887abd88355a95 24-26,125-130,314,320,324-326,331-336,355-363
+site/content/gallery/cases/bfcl-tool-calling-gap/Dashboard.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-158
+site/content/gallery/cases/pr-review-clock/snapshot.mjs
+  s_96fe4a3161e37d::t_887abd88355a95 1-36
+src/types/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 15-16
+  s_96fe4a3161e37d::t_2f09cfe1691be8 17
+site/content/gallery/cases/winter-daylight/almanac.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-979
+site/content/gallery/cases/campus-job-skill-demand/Dashboard.module.css
+  s_96fe4a3161e37d::t_887abd88355a95 1-71
+__tests__/vis/scatter.test.ts
+  s_96fe4a3161e37d::t_887abd88355a95 4,7,10,15-19,21-97,212-243,275-393
+  s_96fe4a3161e37d::t_29102e3bedd5c6 245-258
+  s_96fe4a3161e37d::t_dfdcb3bc560191 244
+site/content/gallery/cases/pr-review-clock/README.md
+  s_96fe4a3161e37d::t_887abd88355a95 1-21
+site/content/gallery/cases/performance-capacity-shift/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-17
+site/app/gallery/GalleryChrome.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 17-21,46-50
+__tests__/visual/charts/scatter/chart-scatter-category-dots.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/library-usage/Dashboard.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-260
+src/annotation/registry.ts
+  s_96fe4a3161e37d::t_887abd88355a95 9,33,159-160,176-177
+site/content/gallery/cases/demo-retail-dashboard/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 3
+site/content/gallery/cases/winter-daylight/horizon.svg
+  s_96fe4a3161e37d::t_887abd88355a95 1-68
+src/vis/column/index.ts
+  s_96fe4a3161e37d::t_887abd88355a95 11,37
+skills/chart-visualization/references/distribution-relation.md
+  s_96fe4a3161e37d::t_887abd88355a95 10,13,19-44
+  s_96fe4a3161e37d::t_209b5157b46a96 45
+site/content/docs/zh/charts.mdx
+  s_96fe4a3161e37d::t_887abd88355a95 29-30,39-99
+  s_96fe4a3161e37d::t_a2cf778ebea258 9,25
+  s_96fe4a3161e37d::t_a3eeb84fbb0039 100
+site/content/gallery/cases/jersey-city-bike-peaks/data.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1-254
+__tests__/visual/annotations/side-columns/annotation-side-columns-bullet-benchmark-gaps.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/winter-daylight/solar.mjs
+  s_96fe4a3161e37d::t_887abd88355a95 1-44
+__tests__/visual/charts/bullet/chart-bullet-benchmarks.ts
+  s_96fe4a3161e37d::t_887abd88355a95 1
+site/content/gallery/cases/winter-daylight/index.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-27
+src/vis/bullet/index.ts
+  s_96fe4a3161e37d::t_29102e3bedd5c6 14,22,46-47,93-94,165,200,215,220,225,263
+  s_96fe4a3161e37d::t_887abd88355a95 1-13,15-21,23-45,48-92,95-164,166-199,201-214,216-219,221-224,226-262,264-446
+site/content/gallery/cases/bfcl-tool-calling-gap/Dashboard.tsx
+  s_96fe4a3161e37d::t_887abd88355a95 1-653
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "44df41e4f9fb6f17700de5be89c4a713164371d6",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_29102e3bedd5c6": 2,
+    "t_887abd88355a95": 2,
+    "t_8f45b1ed3a6bab": 2,
+    "t_a2cf778ebea258": 2,
+    "t_fb525a6aa1ee2d": 2
+  }
+}

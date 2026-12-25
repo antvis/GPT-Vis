@@ -1,0 +1,115 @@
+src/annotation/components/threshold-highlight.ts
+  s_219c91b296698b::t_65a67d9f0edf3e 149
+  s_219c91b296698b::t_da76501349b3bb 5,148,150-151,204,207-213
+__tests__/annotation/components/threshold-highlight.test.ts
+  s_219c91b296698b::t_ed56aacb8bce7a 136-142
+  s_219c91b296698b::t_557e7c478cd81a 49,59,66,130-135,143-152
+src/annotation/registry.ts
+  s_219c91b296698b::t_da76501349b3bb 89-90,96
+  s_219c91b296698b::t_c120d593b994b1 76-86,91-95
+  s_219c91b296698b::t_6bdc42fc8aa126 97
+site/content/docs/reference/annotation-options.mdx
+  s_219c91b296698b::t_52f4706f27bde9 37-38,60-61
+src/annotation/segmented-paint.ts
+  s_219c91b296698b::t_65a67d9f0edf3e 84-86,103-104,135
+  s_219c91b296698b::t_0c5e6e07fe6785 1-3,10-21,23-24,31-32,36-39,41-46,75-76,87,91,107-109,127,129
+  s_219c91b296698b::t_1022ecb7644bdc 47-72,77-83,88-90,92-102,105-106,130-134,136-139
+  s_219c91b296698b::t_c120d593b994b1 4-9,22,25-30,33-35,40,74,110-126,128
+  s_219c91b296698b::t_b3925d71f25652 73
+src/annotation/components/range.ts
+  s_219c91b296698b::t_ba4448ad307d23 6,199-212,218-219,221
+src/types/annotation.ts
+  s_219c91b296698b::t_da76501349b3bb 71,74-75
+  s_219c91b296698b::t_c120d593b994b1 72-73,77-83
+src/vis/line/index.ts
+  s_219c91b296698b::t_a1c5ed15ad736f 5-14,19,27-30,43,78,85,106-108
+  s_219c91b296698b::t_632dc56d0ad08a 91,185
+  s_219c91b296698b::t_76d5860ab60874 86
+  s_219c91b296698b::t_cd4c7e29ea9cb2 92
+  s_219c91b296698b::t_35fc30008dd059 109
+  s_219c91b296698b::t_1ff3ec35c2f471 186
+src/types/trend.ts
+  s_219c91b296698b::t_a1c5ed15ad736f 1-13
+src/util/component/trend-tooltip.ts
+  s_219c91b296698b::t_4427b6f0d89e9f 4-113
+  s_219c91b296698b::t_41c22c5712cf33 1-3
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_0c5e6e07fe6785 20,53
+  s_219c91b296698b::t_da76501349b3bb 52,106,217,360,467,587,799,803-810
+site/content/docs/zh/charts.mdx
+  s_219c91b296698b::t_0edf8c54a7e545 9-31
+__tests__/vis/compact.test.ts
+  s_219c91b296698b::t_38857d520d5ca2 1-4,7-162
+  s_219c91b296698b::t_a1c5ed15ad736f 5-6
+src/util/component/trend.ts
+  s_219c91b296698b::t_65a67d9f0edf3e 6,26,92,123
+  s_219c91b296698b::t_38857d520d5ca2 1-3,5,7-11,13-25,27-91,93-122,124-135
+  s_219c91b296698b::t_41c22c5712cf33 4,12
+skills/chart-visualization/references/trend-comparison.md
+  s_219c91b296698b::t_0edf8c54a7e545 5-6
+skills/chart-visualization/references/annotations.md
+  s_219c91b296698b::t_0edf8c54a7e545 35-36
+site/content/docs/zh/reference/annotation-options.mdx
+  s_219c91b296698b::t_52f4706f27bde9 37-38,60-61
+src/vis/area/index.ts
+  s_219c91b296698b::t_a1c5ed15ad736f 5-14,19,27-30,44,84,90,136-147,152-163,174
+  s_219c91b296698b::t_632dc56d0ad08a 96,218
+  s_219c91b296698b::t_86b9b0eb8a1c1a 91
+  s_219c91b296698b::t_54bbbaa7c5f920 97
+  s_219c91b296698b::t_649828d9eff1c3 219
+src/annotation/merge.ts
+  s_219c91b296698b::t_da76501349b3bb 27
+__tests__/annotation/types.test.ts
+  s_219c91b296698b::t_c120d593b994b1 360-364,366-381
+  s_219c91b296698b::t_557e7c478cd81a 359,365,382-384
+site/content/docs/charts.mdx
+  s_219c91b296698b::t_0edf8c54a7e545 9-31
+__tests__/visual/charts/line/chart-line-range-threshold-overlap.ts
+  s_219c91b296698b::t_52f4706f27bde9 1-10
+__tests__/annotation/runtime/g2.test.ts
+  s_219c91b296698b::t_84ec16797c843d 119,152-200
+__tests__/visual/annotations/range/annotation-range-area-segment-colors.ts
+  s_219c91b296698b::t_0558d1155d17a8 1-11
+__tests__/visual/charts/line/chart-line-compact-tooltip.ts
+  s_219c91b296698b::t_137a4a70c589fb 1-10
+src/annotation/components/point.ts
+  s_219c91b296698b::t_62ed0808561b45 66-67,110,121,145
+src/syntax/parser.ts
+  s_219c91b296698b::t_0e69e5742dfefe 84
+src/types/index.ts
+  s_219c91b296698b::t_f743db03b8c5ed 12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a200567d61de91ce95be99d7d3802dd2b0536368",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c5e6e07fe6785": 29,
+    "t_0edf8c54a7e545": 29,
+    "t_1022ecb7644bdc": 29,
+    "t_38857d520d5ca2": 29,
+    "t_41c22c5712cf33": 29,
+    "t_4427b6f0d89e9f": 29,
+    "t_52f4706f27bde9": 29,
+    "t_557e7c478cd81a": 29,
+    "t_632dc56d0ad08a": 29,
+    "t_65a67d9f0edf3e": 29,
+    "t_a1c5ed15ad736f": 29,
+    "t_b3925d71f25652": 29,
+    "t_ba4448ad307d23": 29,
+    "t_c120d593b994b1": 29,
+    "t_da76501349b3bb": 29,
+    "t_ed56aacb8bce7a": 29
+  }
+}

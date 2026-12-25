@@ -1,0 +1,208 @@
+skills/chart-visualization/references/annotations.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 7,44,48-49,67,91,122,197-198,218-231,241-243,245,255
+site/app/examples/examplesData/scatter-chart.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1,75,720
+__tests__/visual/charts/histogram/chart-histogram-zero-marker-narrow.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-7
+site/content/gallery/cases/winter-daylight/almanac.module.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-979
+__tests__/visual/charts/histogram/chart-histogram-automatic-bins.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 6
+site/app/gallery/gallery.module.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 657-661,665-669,993,1146
+site/content/gallery/cases/llm-serving-engines-pulse/Dashboard.module.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-72
+site/content/gallery/cases/winter-daylight/solar.mjs
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-44
+site/app/examples/examplesData/heatmap.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-2,24,150
+site/content/gallery/cases/winter-daylight/calendar.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-135
+site/content/gallery/cases/campus-job-skill-demand/data.json
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-5523
+src/annotation/registry.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 165,187,267-294,302-309
+site/app/examples/examplesData/annotationGuides.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 2,507,637
+site/app/examples/annotations/[annotation]/PageContent.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 21,29,123-127,152-154,219
+site/app/examples/sdk-availability.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-6,8-46
+  s_f7f5f7c1935031::t_8599752349e5ca 7
+site/app/examples/examplesData/facet.ts
+  s_f7f5f7c1935031::t_8599752349e5ca 157,171,185
+site/content/gallery/cases/pr-review-clock/snapshot.mjs
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-36
+site/content/gallery/cases/winter-daylight/Daybook.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-196
+__tests__/visual/annotations/path/annotation-path-histogram-reference-lines.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-20
+site/content/gallery/cases/campus-job-skill-demand/Dashboard.module.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-71
+site/content/gallery/cases/winter-daylight/winter.json
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-339
+__tests__/visual/annotations/threshold-x/annotation-threshold-x-histogram-constant-data.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-11
+site/content/gallery/cases/library-usage/data.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-117
+  s_219c91b296698b::t_0dcd88b308d1a3 118-121
+site/content/gallery/cases/llm-serving-engines-pulse/index.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-33
+site/content/gallery/cases/llm-serving-engines-pulse/theme.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-21
+site/content/gallery/cases/pr-review-clock/report.module.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-179
+site/app/examples/components/ExampleGuide.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 5,83,162-169
+site/content/docs/agent-skill.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 78
+site/content/gallery/cases/campus-job-skill-demand/test_prepare_data.py
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-48
+site/content/gallery/cases/library-usage/Dashboard.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-242
+  s_219c91b296698b::t_dae6e196a48b8c 243-260
+site/content/gallery/cases/winter-daylight/index.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-27
+site/content/gallery/cases/winter-daylight/README.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-27
+__tests__/visual/charts/histogram/chart-histogram-threshold-colors-with-target-count.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-12
+src/annotation/components/threshold-x.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 6-8,10-12
+src/syntax/parser.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 44-46,84
+site/content/docs/zh/agent-skill.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 78
+site/content/docs/zh/annotations.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 81,119-120,124,139-141,145,157-158,209,237,281,288-289,292
+__tests__/vis/histogram.test.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-2,4,6-7,9-22,100-174,177-204,226-754
+site/content/gallery/cases/pr-review-clock/sample.json
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-205
+site/content/gallery/cases/campus-job-skill-demand/theme.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-25
+site/content/gallery/cases/winter-daylight/horizon.svg
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-68
+src/vis/histogram/index.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-4,7-14,22,24-31,62,71-74,89-92,96-99,103,111-121,123-126,134,136-138,140,144-148,150,154-156,161-220,226-233,252-527
+src/vis/histogram/README.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 24,33-34,75-83,103-110,131-139,159-166,188-196
+site/app/gallery/WorkGrid.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 4,18,28-56,98-104,106-128
+site/messages/zh.json
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 866-874,1744-1746,1826-1827
+site/content/gallery/cases/winter-daylight/generate.mjs
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-102
+skills/chart-visualization/references/histogram-bin.schema.json
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-24
+site/content/gallery/cases/llm-serving-engines-pulse/Dashboard.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-496
+site/app/examples/[chart]/PageContent.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 19,137-141
+site/content/docs/annotations.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 83,121-122,126,141-143,147,159-160,211,239,283,290-291,294
+site/content/docs/syntax.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 110-121
+site/app/examples/examplesData/annotations.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 2,12-14,125,195,238,340,361-366,398,408,440,447,484,511-524
+  s_f7f5f7c1935031::t_fc0a650afedc2b 525-526
+site/app/examples/examplesData/line-chart.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 257-277
+site/content/gallery/cases/library-usage/theme.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-21
+__tests__/visual/annotations/threshold-x/annotation-threshold-x-histogram-latency-references.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-4
+site/content/gallery/cases/pr-review-clock/README.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-21
+__tests__/visual/charts/histogram/chart-histogram-finer-resolution-with-15-bins.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 4
+__tests__/visual/charts/histogram/chart-histogram-zero-marker-with-negative-bins.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-11
+site/content/gallery/cases/campus-job-skill-demand/prepare_data.py
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-140
+site/app/examples/examplesData/histogram.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-61,66,82,114-122,124-142,192,194-196,212,217,220-222,241,246,249-251,272,277
+site/scripts/check-i18n.mjs
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 10-22,95,98
+__tests__/visual/charts/histogram/chart-histogram-zero-marker-all-zero.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-6
+site/app/components/StreamingRender/chartData.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 45
+skills/chart-visualization/references/distribution-relation.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 16,24-32,38-63,67
+  s_f7f5f7c1935031::t_f01519395f429a 68
+site/app/examples/examples.css
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1383-1395
+site/content/docs/zh/charts.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 11-12,36,39-75
+  s_f7f5f7c1935031::t_033ce10cff8350 76
+site/app/gallery/catalog.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 2-3,8-13,170-171,188-191,272
+src/annotation/components/path.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 90-93
+src/annotation/runtime/g2.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 74-79,133-138,144-155,488-489
+site/content/docs/integrations/shadcn.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 57
+site/app/examples/examplesData/concat.ts
+  s_f7f5f7c1935031::t_8599752349e5ca 81,92
+site/content/gallery/cases/library-usage/index.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-22
+  s_219c91b296698b::t_7889149dd993e6 23-24
+site/app/components/ChartExample.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 7,23
+  s_f7f5f7c1935031::t_8599752349e5ca 26-33,89-91
+site/content/gallery/cases/llm-serving-engines-pulse/data.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-382
+site/content/gallery/cases/campus-job-skill-demand/Dashboard.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-567
+__tests__/visual/charts/histogram/chart-histogram-bimodal-distribution-with-20-bins.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 4
+site/scripts/check-examples.mjs
+  s_f7f5f7c1935031::t_8599752349e5ca 23,70-76
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 26-32,53-55,65-69,77-118,150,160-166,168,173
+site/content/gallery/cases/campus-job-skill-demand/README.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-48
+site/content/docs/charts.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 11-12,30-75
+site/content/docs/zh/integrations/shadcn.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 57
+site/content/docs/zh/syntax.mdx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 112-123
+site/content/gallery/cases/pr-review-clock/data.ts
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-65
+site/content/gallery/cases/winter-daylight/Almanac.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-443
+site/content/gallery/cases/campus-job-skill-demand/index.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-24
+site/content/gallery/cases/pr-review-clock/Report.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-159
+skills/chart-visualization/SKILL.md
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 77
+site/content/gallery/cases/pr-review-clock/index.tsx
+  s_f7f5f7c1935031::t_f3bfd4690f4fd7 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8cd8376888e3eaff3fbe66fab725a3c943b2bb9e",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    },
+    "s_f7f5f7c1935031": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28814-29bb-7e71-b46e-2d3ba26b655a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  }
+}
