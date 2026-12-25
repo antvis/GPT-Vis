@@ -101,7 +101,7 @@ series
 
 <h2 id="text-summaries">文字摘要</h2>
 
-Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `render()`，在构造函数主题中配置外观。参见[摘要示例](/zh/examples/summary)。
+将 T8 文本直接传给 `render()`，不加 `vis` 前缀。需要为单次摘要指定主题或样式时，可传入 `{ type: 'summary', text, theme, style }`，其中 `text` 仍是 T8 文本。参见[摘要示例](/zh/examples/summary)。
 
 <h2 id="themes-and-local-styles">主题与局部样式</h2>
 

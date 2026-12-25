@@ -1,4 +1,5 @@
-import { lineTypeOption, lineTypePreview } from './line-style';
+import { appearanceOptions, axisYFormat, titleOptions, tooltipOption } from './chart-options';
+import { lineTypePreview } from './line-style';
 
 const monthlySales = {
   type: 'dual-axes',
@@ -51,12 +52,7 @@ export const dualAxesData = {
             valueType: 'string[]',
             description: 'X-axis categories.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
+          ...titleOptions,
           {
             property: 'axisXTitle',
             type: 'optional',
@@ -88,18 +84,13 @@ export const dualAxesData = {
             description: 'Y-axis title for this series.',
           },
           {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            ...axisYFormat,
+            property: 'series.axisYFormat',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'D3 format for this series only. Set it on each series, not at the chart level.',
           },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          { ...tooltipOption, description: 'One D3 format for tooltip values across all series.' },
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -112,7 +103,6 @@ export const dualAxesData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          lineTypeOption,
           {
             property: 'style.startAtZero',
             type: 'optional',

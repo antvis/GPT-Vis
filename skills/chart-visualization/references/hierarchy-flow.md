@@ -11,7 +11,7 @@ type TreemapNode = {
   children?: TreemapNode[];
 };
 
-{ type: 'treemap'; data: TreemapNode[] }
+{ type: 'treemap'; data: TreemapNode[]; tooltip?: TooltipConfig }
 ```
 
 父节点和叶节点均可提供 `value`；同一层级的值应使用一致单位。

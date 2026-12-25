@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const fishboneDiagramData = {
   id: 'fishbone-diagram',
   name: 'Fishbone diagram',
@@ -71,19 +72,8 @@ export const fishboneDiagramData = {
             valueType: 'string',
             description: 'Specific cause name.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.palette',
             type: 'optional',

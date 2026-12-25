@@ -114,7 +114,7 @@ const theme: ThemeSpec = {
 
 **内置默认值 → tokens → 公共 style → 图表专属 style → 单次渲染 style**。
 
-嵌套对象会合并，数组会整体替换。渲染配置中的 `theme` 优先于构造函数中的主题，便于单张图表使用不同外观。Summary 使用构造函数主题渲染 T8 文本，没有单次渲染的 style 对象。
+嵌套对象会合并，数组会整体替换。渲染配置中的 `theme` 优先于构造函数中的主题。直接传入 T8 字符串时，摘要沿用构造函数主题；使用 `{ type: 'summary', text }` 对象时，还可传入 `theme` 和 `style`。
 
 关系图中，固定的 `style.node.fill` 或 `charts['network-graph'].style.node.fill` 会覆盖分类颜色。需要沿用调色板时，不要设置固定的节点填充色。
 

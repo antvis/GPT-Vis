@@ -99,7 +99,7 @@ Use the [chart reference](/docs/charts) to find a complete example for your data
 
 ## Text summaries
 
-Summary uses T8 text syntax, rather than ordinary chart JSON. Pass the text to `render()` and use the constructor’s theme configuration for its appearance. See [Summary examples](/examples/summary).
+Pass T8 text directly to `render()` without a `vis` prefix. To specify a theme or style for one summary, use `{ type: 'summary', text, theme, style }` with the same T8 text. See [Summary examples](/examples/summary).
 
 ## Themes and local styles
 

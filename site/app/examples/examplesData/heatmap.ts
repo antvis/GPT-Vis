@@ -1,4 +1,11 @@
 import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 
 type Cell = { row: string; column: string; value: number; label?: string };
 type Options = { axisXTitle: string; axisYTitle: string; label?: false };
@@ -186,12 +193,11 @@ export const heatmapData = {
             valueType: 'boolean | { format: string }',
             description: 'Set to false to hide cell labels, or use the shared label options.',
           },
-          ...['axisXTitle', 'axisYTitle'].map((property) => ({
-            property,
-            type: 'optional',
-            valueType: 'string',
-            description: property === 'axisXTitle' ? 'X-axis title.' : 'Y-axis title.',
-          })),
+          ...titleOptions,
+          ...axisTitles,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
         ],
       },
     ],

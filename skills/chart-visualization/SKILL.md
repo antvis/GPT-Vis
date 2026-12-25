@@ -62,6 +62,8 @@ chart.destroy();
 
 ```ts
 type VisualizationTheme = BuiltinThemeName | ThemeSpec;
+type TooltipConfig = { format: string };
+type DataLabelConfig = boolean | { format: string };
 
 type CommonConfig = {
   type: ChartType;
@@ -74,9 +76,9 @@ type CommonConfig = {
 
 `ChartType` 是上表的类型集合。`ThemeStyle` 提供 `backgroundColor`、`palette`、`title`、`axis`、`legend`、`label`、`mark`、`node`、`edge`、`table`、`summary`、`texture` 等命名空间，各图表只消费支持的字段。需要精确样式字段时查看 [Theme Creator 的配置表](references/theme-creator.md#style-namespaces-style-and-chartstypestyle)。
 
-传原始数值，不提前除以万或亿。默认紧凑单位由构造函数的 `locale` 决定（省略或 `en-US` 为 K/M/B/T，`zh-CN` 为万/亿/万亿），Tooltip 默认保留完整数值。用户明确指定时，按组件单独设置 D3 字符串：数值轴 `axisXFormat` / `axisYFormat`（条形图的数值仍是 Y，双轴图用 `series[n].axisYFormat`）、数据标签 `label.format`、提示框 `tooltip.format`、自动标注数值 `annotations[n].format`。不用全局 `numberFormat`，不生成 `axis.y.format`。`.1%` 会将 `0.125` 显示为 `12.5%`，不要用于已经乘以 100 的数据。`.4~s` 明确要求 SI 单位，十亿用 G，不是 B。
+传原始数值，不提前除以万或亿。默认紧凑单位由构造函数的 `locale` 决定（省略或 `en-US` 为 K/M/B/T，`zh-CN` 为万/亿/万亿），Tooltip 默认保留完整数值。只为图表参考中支持的组件设置 D3 格式：数值轴 `axisXFormat` / `axisYFormat`、数据标签 `label.format`、提示框 `tooltip.format`、自动标注数值 `annotations[n].format`。`tooltip` 不是布尔开关。不用全局 `numberFormat`，不生成 `axis.y.format`。`.1%` 会将 `0.125` 显示为 `12.5%`，不要用于已经乘以 100 的数据。`.4~s` 明确要求 SI 单位，十亿用 G，不是 B。
 
-数值数据标签共用 `label?: DataLabelConfig`，适用于 `bar`、`column`、`bullet`、`scatter`、`waterfall`、`funnel`、`pie`、`liquid` 和 `heatmap`。`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 或 `tooltip` 块，下一行缩进写 `format ",.2f"`；轴格式直接写 `axisYFormat ".0%"`。饼图和水波图标签格式化的是比例。外观仍用 `style.label`（水波图中心文字外观用 `style.mark.liquid`）。
+`label: false` 隐藏数据标签，`label: true` 以默认格式启用，`label: { format: ',.2f' }` 启用并应用 D3 数值格式。Syntax 写成顶层 `label` 或 `tooltip` 块，下一行缩进写 `format ",.2f"`；轴格式直接写 `axisYFormat ".0%"`。饼图和水波图标签格式化的是比例。
 
 需要标注时生成 JSON 配置的 `annotations` 数组，不要生成标注 Syntax。公共类型入口为 `Annotation<T>`。`data` 选择原始数据或位置，`n`、`threshold`、`range`、`p` 等算法参数放外层；统计图复用已有映射，表格计算通过 `data.field` 指定字段。默认说明可用完整 `label` 覆盖，`label: ""` 隐藏，不使用模板变量。并非所有图表都已接入标注，生成前读取标注参考。
 
@@ -127,7 +129,9 @@ ThemeSpec 必需字段只有 `id`、`label`；可选 `description`、`baseTheme`
 
 主题只控制外观，不改变数据、编码、布局、交互或 Mark 显隐。精确颜色使用实际 CSS 颜色值，不能把 `"colorText"` 等 Token 名当成颜色引用；未知样式字段会被忽略。单图的布局选项不能放进 ThemeSpec。
 
-Summary 通过构造函数接收主题，正文保持 T8 文本，可用 `text` 与 `annotations` 对象包装；没有单次渲染的 `style` 对象入口。
+统一的 Mark 外观在 ThemeSpec 中配置，默认不在单图里覆盖 `style.mark`。需要区分特定系列时，按对应图表参考使用 `style.series`。
+
+Summary 的 T8 字符串沿用构造函数主题。对象形式 `{ type: 'summary', text }` 还可传 `theme`、`style` 和 `annotations`，标题写在 T8 正文中。
 
 **兼容说明：ThemeSpec 需要 GPT-Vis `1.3.0` 及以上版本。**
 

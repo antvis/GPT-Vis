@@ -1,4 +1,5 @@
-import { lineTypePreview, seriesLineTypeOptions } from './line-style';
+import { appearanceOptions, axisYFormat, titleOptions, tooltipOption } from './chart-options';
+import { lineTypePreview, seriesLineTypeOption } from './line-style';
 
 const lifestyleComparison = {
   type: 'radar',
@@ -102,31 +103,16 @@ export const radarChartData = {
             description: 'Group name.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
             property: 'align',
             type: 'optional',
             valueType: 'boolean',
             description:
               'Set to true to compare values across axes on a shared scale. A solid ring marks zero when the data includes both positive and negative values. By default (false), each axis has its own scale, so the zero positions can differ.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          axisYFormat,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -139,13 +125,7 @@ export const radarChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          ...seriesLineTypeOptions,
-          {
-            property: 'style.mark.line.lineWidth',
-            type: 'optional',
-            valueType: 'number',
-            description: 'Must be a value greater than 0.',
-          },
+          seriesLineTypeOption,
         ],
       },
     ],

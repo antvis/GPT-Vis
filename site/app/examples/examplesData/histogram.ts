@@ -1,4 +1,12 @@
 import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  appearanceOptions,
+  axisTitles,
+  axisXFormat,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 
 const latencyBinWidth = 20;
 // Bin counts read from AVA's distribution-pattern example, not the original request log.
@@ -141,37 +149,12 @@ export const histogramData = {
             description:
               'Use thresholdX for numeric references, or path for value and count coordinates.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...axisTitles,
+          axisXFormat,
+          axisYFormat,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

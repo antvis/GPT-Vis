@@ -9,9 +9,11 @@
   type: 'line';
   data: { time: string | number; value: number; group?: string }[];
   mini?: boolean;
-  tooltip?: { format: string };
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
 }
 ```
 
@@ -24,16 +26,18 @@
   type: 'area';
   data: { time: string | number; value: number; group?: string }[];
   mini?: boolean;
-  tooltip?: { format: string };
   stack?: boolean;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
 }
 ```
 
-多系列累计趋势设置 `stack: true`。
+多系列累计趋势设置 `stack: true`。折线图和面积图的 `axisXFormat` 仅用于数值型 `time`，不用于日期字符串。
 
-折线图和面积图的 `line.type` **尚未随 SDK 发布**。使用已发布 SDK、版本未知或输出 Syntax 时，省略新配置，用颜色区分系列。仅当确认源码构建支持时，才在单图 JSON 中用 `style.mark.line.type` 设默认线型（`solid`、`dashed`、`dotted`），或按 `data[].group` 完整名称覆盖，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。面积图只改变轮廓。不写入 ThemeSpec，不生成 JavaScript 回调。
+折线图和面积图的 `style.series[name].line.type` **尚未随 SDK 发布**。使用已发布 SDK、版本未知或输出 Syntax 时，用颜色区分系列。仅在确认源码构建支持时，在单图 JSON 中按 `data[].group` 完整名称指定 `solid`、`dashed` 或 `dotted`，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。面积图只改变轮廓。`style.series` 不写入 ThemeSpec。
 
 ## 迷你图
 
@@ -64,9 +68,12 @@
   label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
 }
 ```
 
+- `bar` 横向显示时，类目仍为 X，数值仍用 `axisYFormat`。
 - 多系列并排比较：每条数据包含 `group`，并设置 `group: true`。
 - 多系列累计构成：每条数据包含 `group`，并设置 `stack: true`。
 - 不要同时设置 `group: true` 和 `stack: true`。
@@ -80,7 +87,7 @@
 
 [迷你子弹图](#迷你图)保留类目名称和精简的数值轴标签，不显示条形上的数值。
 
-严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
+严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。无论方向，`axisXTitle` 对应类目，`axisYTitle` 和 `axisYFormat` 对应数值轴；`tooltip.format` 单独设置提示框数值格式。
 
 ```json
 {
@@ -115,15 +122,17 @@
     type: 'line' | 'column';
     data: number[];
     axisYTitle?: string;
+    axisYFormat?: string;
   }[];
   axisXTitle?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & { startAtZero?: boolean };
 }
 ```
 
 每个 `series[].data.length` 必须等于 `categories.length`。适合不同量纲，不用于仅仅颜色不同的同量纲系列。
 
-双轴图的 `style.mark.line.type` **尚未随 SDK 发布**，仅在确认源码构建支持时用于单图 JSON。`solid`、`dashed`、`dotted` 统一设置所有折线，不改变柱子。不要使用 `style.series` 或按轴标题匹配。
+各系列分别设置 `series[n].axisYFormat`，不要写在顶层。顶层 `tooltip.format` 对所有系列生效，量纲不同时避免统一设为百分比。双轴图不支持 `style.series`。
 
 `style.startAtZero` 仅用于上述支持它的图表的单图配置，控制数值轴是否从零开始；不属于 ThemeSpec 的视觉样式字段。
 

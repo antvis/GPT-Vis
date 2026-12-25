@@ -1,3 +1,10 @@
+import {
+  appearanceOptions,
+  axisTitles,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const waterfallChartData = {
   id: 'waterfall-chart',
   name: 'Waterfall Chart',
@@ -67,43 +74,17 @@ export const waterfallChartData = {
             description: 'Whether this is a total bar, default is false.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
             description:
               'By default, increases show + and decreases show −. The starting value and totals do not get a leading +. Use false to hide labels or set a D3 number format.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...axisTitles,
+          axisYFormat,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

@@ -1,3 +1,11 @@
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisYFormat,
+  categoryValueTitles,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const barChartData = {
   id: 'bar-chart',
   name: 'Bar Chart',
@@ -75,43 +83,18 @@ export const barChartData = {
             description: 'Whether to enable stacking.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
             description:
               'Value labels are on by default. Use false to hide them or a D3 format such as +.2f to show signed values with two decimal places.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...categoryValueTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

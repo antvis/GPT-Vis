@@ -81,23 +81,6 @@ export default function ChartDocContent({
   );
   const hasAnnotations =
     supportedAnnotations.length > 0 || chart === 'network-graph' || chart === 'summary';
-  const configGroups = chartData.knowledge.config.map((group, index) => ({
-    ...group,
-    config: [
-      ...group.config,
-      ...(hasAnnotations && index === 0
-        ? [
-            {
-              property: 'annotations',
-              type: 'optional',
-              valueType: 'Annotation[]',
-              description:
-                'Annotation configurations; see the annotation support matrix and examples.',
-            },
-          ]
-        : []),
-    ],
-  }));
 
   return (
     <main className="examples-main example-detail" id="examples-content">
@@ -227,7 +210,7 @@ export default function ChartDocContent({
           title={t('Make it yours.')}
           description={t('The properties available for this chart.')}
         />
-        <ExampleOptions groups={configGroups} locale={locale} />
+        <ExampleOptions groups={chartData.knowledge.config} locale={locale} />
       </section>
       <ExamplePagination
         locale={locale}

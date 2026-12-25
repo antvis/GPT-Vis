@@ -17,21 +17,20 @@
 
 ## 配置
 
-| 属性                  | 类型                   | 是否必填 | 默认值      | 说明                                                                                        |
-| --------------------- | ---------------------- | -------- | ----------- | ------------------------------------------------------------------------------------------- |
-| type                  | string                 | 选填     | -           | 图表类型，值为 "dual-axes"                                                                  |
-| categories            | string[]               | 必填     | -           | X 轴类目数据                                                                                |
-| series                | DualAxesSeriesItem[]   | 必填     | -           | 系列数据，每项定义一个数据系列                                                              |
-| series[n].type        | `"line"` \| `"column"` | 必填     | -           | 系列类型                                                                                    |
-| series[n].data        | number[]               | 必填     | -           | 系列数值数组                                                                                |
-| series[n].axisYTitle  | string                 | 选填     | -           | Y 轴标题，同时作为图例名称                                                                  |
-| title                 | string                 | 选填     | -           | 图表标题                                                                                    |
-| axisXTitle            | string                 | 选填     | -           | X 轴标题                                                                                    |
-| theme                 | string \| ThemeSpec    | 选填     | `"default"` | 内置主题名称或自定义主题对象                                                                |
-| style.backgroundColor | string                 | 选填     | -           | 背景颜色，合法颜色值                                                                        |
-| style.palette         | string[]               | 选填     | -           | 颜色映射，合法颜色值数组                                                                    |
-| style.startAtZero     | boolean                | 选填     | `false`     | Y 轴是否从零开始                                                                            |
-| style.mark.line.type  | string                 | 选填     | -           | 全部折线使用 `solid`、`dashed` 或 `dotted`，不影响柱子，不按轴标题匹配（仅 JSON，源码预览） |
+| 属性                  | 类型                   | 是否必填 | 默认值      | 说明                           |
+| --------------------- | ---------------------- | -------- | ----------- | ------------------------------ |
+| type                  | string                 | 选填     | -           | 图表类型，值为 "dual-axes"     |
+| categories            | string[]               | 必填     | -           | X 轴类目数据                   |
+| series                | DualAxesSeriesItem[]   | 必填     | -           | 系列数据，每项定义一个数据系列 |
+| series[n].type        | `"line"` \| `"column"` | 必填     | -           | 系列类型                       |
+| series[n].data        | number[]               | 必填     | -           | 系列数值数组                   |
+| series[n].axisYTitle  | string                 | 选填     | -           | Y 轴标题，同时作为图例名称     |
+| title                 | string                 | 选填     | -           | 图表标题                       |
+| axisXTitle            | string                 | 选填     | -           | X 轴标题                       |
+| theme                 | string \| ThemeSpec    | 选填     | `"default"` | 内置主题名称或自定义主题对象   |
+| style.backgroundColor | string                 | 选填     | -           | 背景颜色，合法颜色值           |
+| style.palette         | string[]               | 选填     | -           | 颜色映射，合法颜色值数组       |
+| style.startAtZero     | boolean                | 选填     | `false`     | Y 轴是否从零开始               |
 
 ## 示例
 

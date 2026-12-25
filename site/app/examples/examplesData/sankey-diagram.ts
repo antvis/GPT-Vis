@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const sankeyDiagramData = {
   id: 'sankey-diagram',
   name: 'Sankey Diagram',
@@ -62,25 +63,8 @@ export const sankeyDiagramData = {
             valueType: "'left' | 'center' | 'right' | 'justify'",
             description: 'Node alignment, default is "center".',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.palette',
             type: 'optional',

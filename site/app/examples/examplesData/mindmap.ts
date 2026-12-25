@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const mindmapData = {
   id: 'mindmap',
   name: 'Mind Map',
@@ -72,25 +73,8 @@ export const mindmapData = {
             description:
               'Layout direction. "H" root centered (default), "LR" root on left, "RL" root on right.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const liquidChartData = {
   id: 'liquid-chart',
   name: 'Liquid Chart',
@@ -41,25 +42,8 @@ export const liquidChartData = {
             description:
               'Use false to hide the center label, or a D3 percentage format such as .2% to show two decimal places.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

@@ -7,20 +7,23 @@
 ```ts
 {
   type: 'scatter';
-  data: { x: number; y: number; group?: string; size?: number; label?: string | number | null }[];
+  data: { x: number; y: number | string; group?: string; size?: number; label?: string | number | null }[];
   axisXTitle?: string;
   axisYTitle?: string;
-  label?: boolean | { format: string };
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
+  label?: DataLabelConfig;
 }
 ```
 
-`group` 用于区分点的类别系列。`data[].size` 自 GPT-Vis `1.6.0` 起支持，可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小；`style.mark.point.size` 仍是点的像素样式，不是数据量。
+`group` 用于区分点的类别系列。`data[].size` 自 GPT-Vis `1.6.0` 起支持，可填人数等有限正观测量，点面积按原值成比例，不要先转成半径。缺失、无效或所有有效值相等时使用普通散点大小。
 
 ### 类目散点和哑铃图
 
 类目散点、点标签、`dumbbell` 和 `sideColumns` 自 GPT-Vis `1.6.1` 起支持。
 
-类目散点也使用 `{ x, y, group?, size? }`。`x` 始终是有限数字，类目固定写入 `y` 并逐行排列。`y` 使用字符串时不转换数字字符串，也不能与数字混用；全是数字时仍为普通数值散点。`axisXTitle` 和 `axisYTitle` 分别对应实际横轴与纵轴。
+类目散点也使用 `{ x, y, group?, size? }`。`x` 始终是有限数字，类目固定写入 `y` 并逐行排列。`y` 使用字符串时不转换数字字符串，也不能与数字混用；全是数字时仍为普通数值散点。`axisXTitle` 和 `axisYTitle` 分别对应实际横轴与纵轴。类目散点只用 `axisXFormat` 格式化数值轴，省略 `axisYFormat`。
 
 ```json
 {
@@ -62,6 +65,9 @@
   )[];
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
 }
 ```
 
@@ -101,6 +107,7 @@
   type: 'heatmap';
   data: { row: string; column: string; value: number | null; label?: string }[];
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   axisXTitle?: string;
   axisYTitle?: string;
 }
@@ -118,6 +125,8 @@
   data: { category: string; value: number; group?: string }[];
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & { startAtZero?: boolean };
 }
 ```
@@ -131,12 +140,14 @@
   type: 'radar';
   data: { name: string; value: number; group?: string }[];
   align?: boolean;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
 }
 ```
 
-同一 `group` 表示一个对比对象。`align: true` 让各维度共享同一最大值，适合比较绝对量级。
+同一 `group` 表示一个对比对象。默认各维度独立定标；同单位的指标需要比较绝对量级时用 `align: true` 共享刻度。独立定标时各轴零点可能不同，不要把同一圈解读为共同零点。
 
-雷达图的 `line.type` **尚未随 SDK 发布**。仅在确认源码构建支持时用于单图 JSON，不写入 ThemeSpec。用 `style.mark.line.type` 设置默认轮廓线型（`solid`、`dashed`、`dotted`），或按 `data[].group` 完整名称覆盖，例如 `"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }`，不要传入维度名称。
+雷达图的 `style.series[name].line.type` **尚未随 SDK 发布**。仅在确认源码构建支持时用于单图 JSON，不写入 ThemeSpec。按 `data[].group` 完整名称指定轮廓线型（`solid`、`dashed`、`dotted`），例如 `"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }`，不要传入维度名称。
 
 ## `venn`
 

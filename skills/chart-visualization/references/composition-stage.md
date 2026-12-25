@@ -10,10 +10,11 @@
   data: { category: string; value: number }[];
   innerRadius?: number;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
 }
 ```
 
-`value` 使用数值权重，不使用带 `%` 的字符串。设置 `innerRadius` 可生成环图，例如 `0.6`。
+`value` 使用数值权重，不使用带 `%` 的字符串。`label.format` 格式化占比，`tooltip.format` 格式化原始权重。设置 `innerRadius` 可生成环图，例如 `0.6`。
 
 ## `funnel`
 
@@ -23,10 +24,11 @@
   data: { category: string; value: number }[];
   conversionRateLabel?: string;
   label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
 }
 ```
 
-数据顺序就是流程顺序，通常应从上一步到下一步排列。`label` 只控制各阶段的主标签，不影响转化率标注。
+数据顺序就是流程顺序，通常应从上一步到下一步排列。`label` 只控制各阶段的主标签。`tooltip.format` 格式化阶段值和流失量，不改变转化率。语言用构造参数 `locale` 设置。
 
 ## `waterfall`
 
@@ -41,6 +43,8 @@
   }[];
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   label?: DataLabelConfig;
 }
 ```

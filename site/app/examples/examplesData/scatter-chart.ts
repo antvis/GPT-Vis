@@ -1,4 +1,13 @@
 import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisXFormat,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 import { palmerPenguins } from './palmer-penguins';
 
 export const scatterChartData = {
@@ -59,8 +68,9 @@ export const scatterChartData = {
           {
             property: 'data.y',
             type: 'required',
-            valueType: 'number',
-            description: 'Numeric variable on the Y-axis.',
+            valueType: 'number | string',
+            description:
+              'Use numbers for a numeric Y-axis or strings for categories. Do not mix the two.',
           },
           {
             property: 'data.group',
@@ -77,36 +87,31 @@ export const scatterChartData = {
               'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
           },
           {
-            property: 'title',
+            property: 'data.label',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'string | number | null',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Point label. An empty string hides it. By default, use Y for numeric points and X for categories.',
+            sdkAvailability: SDK_AVAILABILITY.scatterLabels,
           },
           {
-            property: 'style',
+            property: 'label',
             type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Point labels are hidden by default. Use true to show them or a D3 format for numeric labels.',
+            sdkAvailability: SDK_AVAILABILITY.scatterLabels,
           },
+          ...titleOptions,
+          ...axisTitles,
+          axisXFormat,
+          {
+            ...axisYFormat,
+            description: 'D3 format for numeric Y-axis ticks. Does not affect category labels.',
+          },
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
