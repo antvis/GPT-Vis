@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-500d06d95c80c3b0.js"
+8:"static/chunks/2243-26a75c59c8357d73.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -17,7 +17,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 1a:"MetadataBoundary"
 1b:I[90484,[],"$1a"]
 1d:I[27123,[],"default",1]
-:HL["/_next/static/css/fdb35ca93ee59ce7.css","style"]
+:HL["/_next/static/css/dc084415bc7c234b.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/31740e316c8e43ab.css","style"]
@@ -25,8 +25,8 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 12:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L13",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bb878ce11e45ccf6.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/31740e316c8e43ab.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":false,"v":null}}]]
 11:[["children",{"s":{"n":"slug","t":"c","k":"agent-skill","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q12"}]]
 f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
-5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fdb35ca93ee59ce7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"1LFO0GVcttC-JhnzUO9gS"}
+5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/dc084415bc7c234b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","docs","agent-skill"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"ozxRyXVcctxq0O-ehVJzq"}
 4:C
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1e:I[86869,[],"IconMark"]
@@ -39,9 +39,9 @@ f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$",
 23:"static/chunks/3765-e25005370d1cf020.js"
 24:"static/chunks/7821-da971dd4acf58153.js"
 25:"static/chunks/1639-59542fd7d7631455.js"
-26:"static/chunks/6128-dc337acf85483120.js"
-27:"static/chunks/2625-02f66053944e3592.js"
-28:"static/chunks/9681-3183755bb3de001f.js"
+26:"static/chunks/6128-59c15b1171c50f7d.js"
+27:"static/chunks/2625-22ad5a091aa9e221.js"
+28:"static/chunks/9681-0be610bbf91fbd76.js"
 29:"static/chunks/8946-878ffcfcef8e6a1a.js"
 2a:"static/chunks/app/(en)/docs/%5B...slug%5D/page-654195580f04e221.js"
 2b:I[90209,["9185","$1f","1600","$20","6228","$21","2348","$6","8409","$22","3765","$23","7821","$24","2243","$8","1639","$25","6128","$26","2625","$27","9681","$28","8946","$29","3259","$2a"],"default"]
@@ -369,7 +369,7 @@ Use a JSON configuration to add an `annotations` array to a supported chart. Cha
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-33:T437c,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+33:T4174,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 <h2 id="number-format">Number formats</h2>
 
@@ -399,34 +399,23 @@ See live label examples for [bar](/examples/bar-chart#visual-examples), [column]
 
 Bar, column, and waterfall charts hide overlapping value labels, giving priority to the minimum and maximum values. This also applies to grouped and stacked bars and columns. Enabling labels does not guarantee that every value fits. Hover over a mark to see its value in the tooltip, or enlarge the chart to let hidden labels reappear.
 
-<h2 id="compact">Compact trends</h2>
+<h2 id="mini">Mini charts</h2>
 
-Source preview, not available in `1.6.1`. Try the [line](/examples/line-chart#visual-examples) and [area](/examples/area-chart#visual-examples) examples in JSON or Syntax. `compact` is a top-level layout option, not a new chart type. The host still sets the container size.
-
-| Context | Configuration | Result |
-| --- | --- | --- |
-| Metric card | `compact: true` | Hide titles, axes, legends and entrance animations. Keep tooltips, themes and annotations. |
-| Static table cell | `compact: true, tooltip: false` | Also disable the tooltip, crosshair and hover marker. |
-| Grouped trend | `compact: true, legend: true` | Show the series legend unless the panel already provides one. |
-| Detail view | `compact: { axisLabels: true }` | Show the first, middle and last times and the value range without axis lines or tick marks. |
-
-![A high point places the line tooltip at the bottom; a low point places the area tooltip at the top.](/images/compact-trends.png)
-
-The tooltip sits at the bottom for points in the upper half of the plot and at the top for points in the lower half. Charts scale independently by default, so do not compare absolute values by height across cells.
+Source preview, not available in `1.6.1`. For a metric card or table cell, add `mini: true` to a [line](/examples/line-chart#mini-metric), [area](/examples/area-chart#mini-detail), or [bullet chart](/examples/bullet-chart#mini-metric). Omit it or set it to `false` for the regular chart. The host sets the container size.
 
 ```json
 {
-  "type": "area",
-  "compact": { "axisLabels": true },
+  "type": "line",
+  "mini": true,
   "data": [
-    { "time": "06/01", "value": 42, "valueLabel": "42%" },
-    { "time": "06/02", "value": 49, "valueLabel": "49%" },
-    { "time": "06/03", "value": 46, "valueLabel": "46%" }
+    { "time": "06/01", "value": 42 },
+    { "time": "06/02", "value": 49 },
+    { "time": "06/03", "value": 46 }
   ]
 }
 ```
 
-`valueLabel` supplies tooltip text without changing calculations. Compact trends use the corresponding `valueLabel` for extrema when provided. Stacked areas keep their baseline and format ticks from the stacked range. For external selection, see [trend chart instance methods](/docs/reference/api#trend-tooltip).
+`mini` accepts only a boolean. The built-in style keeps axis labels and tooltips but omits axis lines, tick marks, legends, and entrance animations. Line and area charts label the first, middle, and last times and the value range. Overlapping labels are hidden when space is limited. Standalone unstacked trends scale to their own data, so compare values across cells, not line heights. Use `axisYFormat` and `tooltip.format` for percentages and other number formats.
 
 <h2 id="bubble-scatter">Bubble scatter plots</h2>
 
@@ -470,6 +459,8 @@ Axis-specific annotations refer to the same `x` and `y`. With categories on `y`,
 ## Bullet charts
 
 Available from GPT-Vis `1.6.1`. Try the [live bullet chart examples](/examples/bullet-chart#visual-examples) or see the [configuration options](/examples/bullet-chart#options).
+
+[Mini bullet charts](/examples/bullet-chart#mini-metric) keep the zero baseline, category names, and simplified value axis labels. Both orientations omit values on bars. The primary target tick uses the theme text color with a separator in the chart background color.
 
 Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
 
@@ -1702,7 +1693,7 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
 Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
-3e:T155c,import { ChartPreview } from '@/app/components/ChartPreview';
+3e:T11cc,import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## Constructor
 
@@ -1729,28 +1720,6 @@ Renders a visualization. Accepts either:
 
 - A string — GPT-Vis markdown-like syntax starting with vis [chart-type] · [Syntax Guide →](/docs/syntax#visualization)
 - A GPTVisConfig object — plain config object with a type field and chart data · [JSON Config →](/docs/syntax#json-config)
-
-<h2 id="trend-tooltip">Trend chart instance methods</h2>
-
-Source preview: `showTooltip(time)` and `hideTooltip()` are methods on instances returned by `Line()` and `Area()`, not on `new GPTVis()`. Pass the original `time` value, including its type. For example, to select a point from an external control:
-
-```ts
-import { Line } from '@antv/gpt-vis';
-
-function mountTrend(container: HTMLElement, button: HTMLButtonElement) {
-  const chart = Line({ container, width: 240, height: 64 });
-  const data = [{ time: 'Mon', value: 42 }, { time: 'Tue', value: 49 }];
-  chart.render({ compact: true, data });
-  const select = () => chart.showTooltip(data[1].time);
-  button.addEventListener('focus', select);
-  button.addEventListener('blur', chart.hideTooltip);
-  return () => {
-    button.removeEventListener('focus', select);
-    button.removeEventListener('blur', chart.hideTooltip);
-    chart.destroy();
-  };
-}
-```
 
 ## Panel charts
 
