@@ -1938,7 +1938,7 @@ describe('G2 native annotation adapter', () => {
     expect(draw()).toEqual([[], [], [], [], [], [], [[[20, 80]]]]);
   });
 
-  it('only dims points when a fit is drawn and restores their style on cleanup', () => {
+  it('only dims points and preserves domains for a valid fit in the current render', () => {
     const data = [
       { x: 1, y: 3 },
       { x: 2, y: 5 },
@@ -1956,12 +1956,20 @@ describe('G2 native annotation adapter', () => {
         themeObject: theme,
       });
     const cleanup = bind();
-    expect((chart.options() as Options).children[0].style.fillOpacity).toBe(0.3);
+    const source = () => (chart.options() as Options).children[0];
+    expect(source().style.fillOpacity).toBe(0.3);
+    expect(source().scale).toMatchObject({ x: { domain: [1, 2] }, y: { domain: [3, 5] } });
     cleanup();
     expect((chart.options() as Options).style).toEqual({ fillOpacity: 0.88 });
+    expect((chart.options() as Options).scale).toEqual({ y: { nice: true } });
+    data[1] = { x: 4, y: -7 };
+    const reset = bind();
+    expect(source().scale).toMatchObject({ x: { domain: [1, 4] }, y: { domain: [-7, 3] } });
+    reset();
     data[1].x = 1;
     bind();
-    expect((chart.options() as Options).children[0].style).toEqual({ fillOpacity: 0.88 });
+    expect(source().style).toEqual({ fillOpacity: 0.88 });
+    expect(source().scale).toEqual({ y: { nice: true } });
   });
 
   it.each([true, false])('respects source highlights regardless of fit order (%s)', (first) => {

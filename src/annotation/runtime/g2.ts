@@ -53,6 +53,8 @@ type TooltipItem<T> = (row: T) => { name: string; value: string };
 export interface G2AnnotationContext<T extends object> {
   compact?: boolean;
   requestPointDimming(): void;
+  /** Keep directly encoded numeric axes stable when the legend filters source rows. */
+  preserveScaleDomain(axes: readonly AxisExtent['axis'][]): void;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -483,12 +485,14 @@ export function bindAnnotations<T extends object>(
   const getScene = () => chart.getContext().canvas!.document;
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
+  const preservedAxes = new Set<AxisExtent['axis']>();
   let dimPoints = false;
   const context: G2AnnotationContext<T> = {
     compact: binding.compact,
     requestPointDimming: () => {
       dimPoints = true;
     },
+    preserveScaleDomain: (axes) => axes.forEach((axis) => preservedAxes.add(axis)),
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
@@ -566,7 +570,7 @@ export function bindAnnotations<T extends object>(
       mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
   }
   if (layout) layout.extents = result.scaleExtents;
-  else extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
+  else extendSourceScales(baseMarks, mapping, result.scaleExtents ?? [], preservedAxes);
   const marks = result.marks ?? [];
   pointEffects?.bindSourcePoints();
 

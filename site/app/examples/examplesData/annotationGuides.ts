@@ -467,7 +467,7 @@ export const annotationGuides = {
     useCases: ['Compare the overall trend with the trend in each facet.'],
     notes: [
       'The line spans the observed X range. It requires at least two distinct X values.',
-      'Point colors and legend visibility do not change the fit.',
+      'Point colors do not split the fit. Toggling groups in the legend keeps both axes and the fit fixed.',
     ],
     options: [
       {

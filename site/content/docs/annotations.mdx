@@ -247,7 +247,9 @@ Explicit points take precedence over automatic intersections when both forms app
 
 [`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel uses all its input rows equally, regardless of `group`, point size or legend visibility. A sample yields a sample fit, not a population fit.
 
-The line spans the observed X range without expanding the axes. It requires at least two distinct X values. Constant Y produces a horizontal line. The line has no label by default. To add one, use `{ "type": "trendLine", "label": "Linear fit" }`.
+The line spans the observed X range without expanding the axes. It requires at least two distinct X values. Constant Y produces a horizontal line. In a standalone scatter plot with a fitted line, toggling groups in the legend keeps both axis domains and the overall fit fixed. Rendering new data recalculates both.
+
+The line has no label by default. To add one, use `{ "type": "trendLine", "label": "Linear fit" }`.
 
 Points dim by default when the line is drawn. Explicit opacity settings in `style.mark.point` and point highlights take precedence. In this example the overall line slopes down while both regional lines slope up:
 

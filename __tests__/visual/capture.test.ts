@@ -9,6 +9,7 @@ import {
   type Page,
 } from 'playwright';
 import { afterAll, beforeAll, describe, it } from 'vitest';
+import type * as SDK from '../../src';
 import type { Bullet as BulletFactory, GPTVis as GPTVisConstructor } from '../../src';
 import { visualCases } from './cases';
 import type { VisualFixture } from './fixture';
@@ -320,9 +321,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         );
         await page.addScriptTag({ path: bundle });
         await page.evaluate((type) => {
-          const { Column, Line, Histogram } = (
-            window as unknown as { GPTVis: typeof import('../../src') }
-          ).GPTVis;
+          const { Column, Line, Histogram } = (window as unknown as { GPTVis: typeof SDK }).GPTVis;
           if (type === 'Column') {
             Column({ container: 'body > #chart' }).render({
               data: [
@@ -534,6 +533,55 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       assert.ok((await countColor(page, plot, [0, 102, 51])) > 1_000);
       // The edges of the wider back measure are antialiased against both the band and the front measure.
       assert.ok((await countColor(page, plot, [255, 0, 0], 65)) > 1_000);
+    } finally {
+      await page.close();
+    }
+  }, 15_000);
+
+  it('keeps the pooled fit and both axes fixed when toggling a scatter legend', async () => {
+    const page = await context!.newPage();
+    try {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setContent(
+        '<style>body{margin:0}#chart{width:480px;height:320px}</style><div id="chart"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const { GPTVis } = (window as unknown as { GPTVis: typeof SDK }).GPTVis;
+        new GPTVis({ container: '#chart' }).render({
+          type: 'scatter',
+          data: [
+            { x: 0, y: 10, group: 'East' },
+            { x: 3, y: 11, group: 'East' },
+            { x: 1, y: 0, group: 'South' },
+            { x: 2, y: 1, group: 'South' },
+          ],
+          annotations: [{ type: 'trendLine', style: { stroke: '#cc1188' } }],
+        });
+      });
+      const capture = async () => {
+        await stableScreenshot(page, errors);
+        return {
+          east: await page.screenshot({ clip: { x: 0, y: 44, width: 480, height: 67 } }),
+          rest: await page.screenshot({ clip: { x: 0, y: 111, width: 480, height: 209 } }),
+        };
+      };
+      const toggleEast = async () => {
+        await page.mouse.click(44, 24);
+        await page.mouse.move(0, 0);
+        return capture();
+      };
+      const before = await capture();
+      assert.ok((await countColor(page, before.rest, [204, 17, 136])) > 100);
+      const filtered = await toggleEast();
+      assert.ok(!filtered.east.equals(before.east), 'East points should disappear');
+      assert.ok(
+        filtered.rest.equals(before.rest),
+        'Fit, remaining points and axes should not move',
+      );
+      const restored = await toggleEast();
+      assert.ok(restored.east.equals(before.east) && restored.rest.equals(before.rest));
     } finally {
       await page.close();
     }
