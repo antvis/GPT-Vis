@@ -360,6 +360,24 @@ it('derives chart capabilities from registration while preserving renderer-speci
   void [linePeak, areaValley, rankedPie, rankedTable, tableMappingOnPie];
 });
 
+it('reuses range styles across charts and limits highlighting to fixed ranges', () => {
+  const style: AnnotationStyle<'range'> = { fill: '#222' };
+  const range = { type: 'range', data: { value: [1, 2] }, style } satisfies NonNullable<
+    BarConfig['annotations']
+  >[number];
+  const bar: BarConfig = { data: [], annotations: [range] };
+  const line: LineConfig = {
+    data: [],
+    annotations: [
+      range,
+      { ...range, highlight: true },
+      // @ts-expect-error Dynamic bands classify observations separately.
+      { type: 'range', range: [[1, 2, 3]], highlight: true },
+    ],
+  };
+  void [bar, line];
+});
+
 it('exposes all three dynamic range annotations only to line charts', () => {
   type DynamicRange<C extends { annotations?: unknown[] }> = Extract<
     NonNullable<C['annotations']>[number],

@@ -166,7 +166,11 @@ Priority: single-chart config > custom ThemeSpec > built-in theme. Styles merge 
 
 ### Annotation Module Boundaries
 
-`src/annotation/components/index.ts` exports annotation objects (`path`, `point`, `range`, `connector`, `text`, `highlight`). Keep component helpers private unless another file in the same directory needs them. Cross-directory consumers must use the index and access capabilities through annotation objects, such as `point.createPulse`. Each host implementation returns its marks and optional `update`/`cleanup` hooks; the registry aggregates these hooks and the runtime invokes them. Effects and resources belong to the returned instance, including when the same annotation type occurs in separate batches.
+Keep `src/annotation/components/` a flat catalog: one kebab-case file per registered annotation type, re-exported by `index.ts`. Components own validation, defaults, selection and the combination of drawing capabilities that defines an effect. Keep private algorithms local; do not add helper-only files to the catalog.
+
+Organize shared operations by capability (`label`, `layout`, `scale`, `paint`), not by the annotation that first needed them. Share rules and resource management without forcing distinct algorithms into one. A binding owns its effects and the runtime schedules their updates and cleanup; do not add per-annotation lifecycle branches to a renderer.
+
+Cross-directory consumers must use `src/annotation/components/index.ts` and access annotation-specific capabilities through annotation objects. Each host implementation returns its marks and optional `update`/`cleanup` hooks; the registry aggregates these hooks and the runtime invokes them. Component effects and resources belong to the returned instance, including when the same annotation type occurs in separate batches.
 
 `src/annotation/runtime/index.ts` exports one binding function, `bindAnnotations`, and the context types needed by components and the registry. All renderer bindings accept the same `AnnotationBindingOptions` signature, a union discriminated by the required `renderer` field (`g2`, `g6`, `table`, or `summary`). Each renderer file checks this field rather than inferring its renderer from other parameter names; the index only delegates and returns the selected cleanup function. Use named imports rather than namespace imports. Cross-directory consumers must use this index; files within each directory may import their own implementation files directly. Apply these boundaries to tests as well.
 

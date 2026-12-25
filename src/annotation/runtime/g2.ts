@@ -13,7 +13,17 @@ import type { ChartType, TooltipConfig } from '../../types';
 import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
 import { drawLabelColors } from '../label';
-import { placeLabel, routeLeader, sameAnchor, type Box, type Point, type Segment } from '../layout';
+import {
+  pixelTolerance,
+  placeLabel,
+  pointCenter,
+  routeLeader,
+  sameAnchor,
+  type Box,
+  type Point,
+  type Segment,
+} from '../layout';
+import { createMarkPaint } from '../paint';
 import type { RendererAnnotation } from '../registry';
 import { renderAnnotations } from '../registry';
 import { applySourceDomains, extendSourceScales, type AxisExtent, type Domains } from '../scale';
@@ -94,6 +104,7 @@ export interface G2AnnotationContext<T extends object> {
     annotation: MarkAnnotation<T>,
   ): Record<string, unknown> & { wordWrapWidth(): number };
   getScene(): Scene;
+  paint: Pick<ReturnType<typeof createMarkPaint>, 'transform' | 'overlay' | 'pointColorAt'>;
   getSourceData(element: MarkElement): T[];
   isVisible(data: AnnotationData<T>): boolean;
   getCoordinate(): View['coordinate'];
@@ -134,6 +145,7 @@ interface G2MarkDefinition {
   labelGap?: number;
   layer?: keyof typeof markLayers;
   point?: PointEffect;
+  trackGeometry?: (points: number[][][]) => void;
   clip?: boolean;
   /** Resolve annotation-only data after source scales and geometry are available. */
   data?: (coordinate: View['coordinate']) => object[];
@@ -376,6 +388,7 @@ export function bindAnnotations<T extends object>(
   const layers =
     chartType === 'line' || (chartType === 'area' && binding.mini) ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
+  const paint = createMarkPaint(themeObject.point.colorChannel);
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */
   function createMark(annotation: MarkAnnotation<T>, definition: G2MarkDefinition): MarkOptions {
@@ -400,6 +413,7 @@ export function bindAnnotations<T extends object>(
             value[channel] = data.map(() => values[0] ?? definition.encode?.[channel]);
         }
         const resolved = geometry(index, scale, value, coordinate);
+        definition.trackGeometry?.(resolved[1]);
         if (point) effects?.trackGeometry(point, resolved[1], coordinate);
         return resolved;
       };
@@ -521,6 +535,7 @@ export function bindAnnotations<T extends object>(
     bandWidth: (axis, value) => scaleFor(axis).getBandWidth?.(value) ?? 0,
     createMark,
     getTextStyle,
+    paint,
     getSourceData: (element) =>
       element.__data__.seriesIndex
         ? element.__data__.seriesIndex.map((index) => sourceRows[index])
@@ -612,6 +627,7 @@ export function bindAnnotations<T extends object>(
     if (disposed) return labels;
     coordinate = view.coordinate;
     result.update?.();
+    paint.update(context);
     pointEffects?.update();
     return layoutLabels(labels, view);
   };
@@ -685,6 +701,7 @@ export function bindAnnotations<T extends object>(
     disposed = true;
     chart.off('beforedestroy', cleanup);
     if (layouts.length) chart.off('beforechangesize', resize);
+    paint.cleanup();
     result.cleanup?.();
     pointEffects?.destroy();
     replaceOptions(chart, options as G2Spec);
@@ -701,9 +718,7 @@ type RenderedPoint = Omit<PointEffect, 'sourceColor' | 'fallbackColor' | 'native
 };
 type NativePoint = { anchor: Point; element: MarkElement };
 
-// Native curved paths round screen coordinates to thousandths of a pixel.
-const lineMatchTolerance = 0.002;
-const matchesLinePoint = (a: Point, b: Point) => sameAnchor(a, b, lineMatchTolerance);
+const matchesLinePoint = (a: Point, b: Point) => sameAnchor(a, b, pixelTolerance);
 
 function createPointEffects<T extends object>(context: G2AnnotationContext<T>) {
   const line = context.chartType === 'line';
@@ -853,7 +868,9 @@ function resolvePointColors<T extends object>(
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
-  const ink = context.mini && !context.mapping.series ? context.defaults.stroke : undefined;
+  const ink =
+    context.paint.pointColorAt(anchor) ??
+    (context.mini && !context.mapping.series ? context.defaults.stroke : undefined);
   if (ink && !reuseNative) {
     if (colorChannel === 'stroke' || fill !== undefined)
       return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };
@@ -903,12 +920,6 @@ function matchSourceColor<T extends object>(
   if (scoped) return context.color(selector);
   return series.findLast(({ points }) => points.some((point) => matchesLinePoint(point, anchor)))
     ?.color;
-}
-
-function pointCenter(points: number[][]): Point {
-  const first = points[0];
-  const last = points.at(-1)!;
-  return [(first[0] + last[0]) / 2, (first[1] + last[1]) / 2];
 }
 
 function solidColor(paint: unknown) {

@@ -201,6 +201,7 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
   const { mapping, defaults } = context;
   const annotations = input.flatMap((annotation) => {
     if (!hasBand(annotation)) return [annotation];
+    if (annotation.highlight) throw new Error('Invalid annotation: highlight needs a fixed range.');
     const rows = selectRows(mapping.data, annotation.data);
     return createBandReference(context, rows, annotation).reference;
   });
@@ -213,9 +214,16 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
       const band = bands.get(annotation);
       const x = annotation.data[mapping.x];
       const y = annotation.data[mapping.y];
+      const fill =
+        annotation.style?.fill ??
+        annotation.style?.stroke ??
+        (annotation.highlight ? defaults.highlight.color : defaults.stroke);
       let samples: { x: number; lower: number; upper: number; segment: number }[] = [];
       return context.createMark(annotation, {
         nativeType: band ? 'area' : x && y ? 'range' : x !== undefined ? 'rangeX' : 'rangeY',
+        trackGeometry: annotation.highlight
+          ? context.paint.overlay(['line', 'interval', 'point'], fill)
+          : undefined,
         encode: band ? { y1: () => 0 } : undefined,
         data: band
           ? () => {
@@ -242,7 +250,7 @@ const drawG2: AnnotationDraw<'range', 'g2'> = (input, context) => {
           stroke: annotation.style?.stroke ?? 'none',
           lineWidth: annotation.style?.lineWidth ?? defaults.lineWidth.range,
           lineDash: annotation.style?.lineDash,
-          fill: annotation.style?.fill ?? annotation.style?.stroke ?? defaults.stroke,
+          fill,
           fillOpacity: annotation.style?.fillOpacity ?? defaults.fillOpacity,
         },
         geometry: (native) => (index, scale, value, coordinate) => {

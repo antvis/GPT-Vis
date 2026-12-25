@@ -1,6 +1,11 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { mergeAnnotations } from '../../src/annotation/merge';
-import { prepareAnnotations, type RendererAnnotation } from '../../src/annotation/registry';
+import {
+  getAnnotationSupport,
+  prepareAnnotations,
+  type RendererAnnotation,
+} from '../../src/annotation/registry';
 import { getAnnotationStyle } from '../../src/theme/annotation';
 import { getThemeObject } from '../../src/theme/g2';
 
@@ -15,6 +20,23 @@ const source = {
   mapping: { x: 'time' as const, y: 'value' as const, data: rows },
   defaults: getAnnotationStyle(getThemeObject('line')),
 };
+
+it('keeps one component file and one export per registered annotation', async () => {
+  const components = await import('../../src/annotation/components');
+  const types = getAnnotationSupport()
+    .map(({ type }) => type)
+    .sort();
+  const files = readdirSync(new URL('../../src/annotation/components/', import.meta.url), {
+    encoding: 'utf8',
+    recursive: true,
+  })
+    .filter((file) => file.endsWith('.ts') && file !== 'index.ts')
+    .sort();
+  expect(Object.keys(components).sort()).toEqual(types);
+  expect(files).toEqual(
+    types.map((type) => `${type.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}.ts`).sort(),
+  );
+});
 
 describe('annotation preparation', () => {
   it('formats generated measures without changing source values or user-authored labels', () => {
