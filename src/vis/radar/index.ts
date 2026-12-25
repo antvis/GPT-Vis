@@ -166,12 +166,16 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       scale: {
         ...Object.fromEntries(
           Array.from({ length: position.length }, (_, i) => {
-            const scaleConfig: any = { domainMin: 0, nice: true };
-            if (align) {
-              const allValues = data.map((d) => d.value).filter((v) => v != null);
-              scaleConfig.domainMax = Math.max(...allValues);
-            }
-            return [`position${i === 0 ? '' : i}`, scaleConfig];
+            const values = (
+              align ? data.map((d) => d.value) : parallelData.map((row) => row[position[i]])
+            ).filter(Number.isFinite);
+            const domainMin = Math.min(0, ...values);
+            const domainMax = Math.max(0, ...values);
+            return [
+              `position${i === 0 ? '' : i}`,
+              // G2 cannot draw an axis with the empty domain [0, 0].
+              { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
+            ];
           }),
         ),
         color: {

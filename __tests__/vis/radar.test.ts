@@ -153,6 +153,30 @@ describe('render - radar theme', () => {
   });
 });
 
+describe('render - radar scales', () => {
+  it.each([
+    ['a zero dimension', [0, 60], false, [0, 1], [0, 60]],
+    ['only zeros', [0, 0], false, [0, 1], [0, 1]],
+    ['only zeros, aligned', [0, 0], true, [0, 1], [0, 1]],
+    ['an invalid value', [NaN, 60], false, [0, 1], [0, 60]],
+    ['a negative dimension', [-20, 60], false, [-20, 0], [0, 60]],
+    ['a negative dimension, aligned', [-20, 60], true, [-20, 60], [-20, 60]],
+  ])('covers zero and the values with %s', (_, [speed, power], align, first, second) => {
+    chartOptions.length = 0;
+    Radar(options).render({
+      data: [
+        { name: 'Speed', value: speed },
+        { name: 'Power', value: power },
+      ],
+      align,
+    });
+
+    const { position, position1 } = chartOptions.at(-1).scale;
+    expect([position.domainMin, position.domainMax]).toEqual(first);
+    expect([position1.domainMin, position1.domainMax]).toEqual(second);
+  });
+});
+
 describe('render - radar tooltip', () => {
   it.each([false, true])('uses polygon hit testing and raw dimensions with align=%s', (align) => {
     chartOptions.length = 0;

@@ -79,11 +79,6 @@ export async function Radar(options: RadarOptions) {
   const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
   const { backgroundColor, palette, texture = 'default', lineWidth = 2 } = style;
 
-  const allValues = align
-    ? (data || []).map((d: any) => d.value).filter((v: any) => v != null && !isNaN(v))
-    : [];
-  const domainMax = align && allValues.length > 0 ? Math.max(...allValues) : undefined;
-
   return await createChart({
     devicePixelRatio: 3,
     title: getTitle(title, texture),
@@ -111,14 +106,18 @@ export async function Radar(options: RadarOptions) {
     },
     scale: {
       ...Object.fromEntries(
-        Array.from({ length: position.length }, (_, i) => [
-          `position${i === 0 ? '' : i}`,
-          {
-            domainMin: 0,
-            nice: true,
-            ...(domainMax !== undefined ? { domainMax } : {}),
-          },
-        ]),
+        Array.from({ length: position.length }, (_, i) => {
+          const values = (
+            align ? data.map((d: any) => d.value) : parallelData.map((row) => row[position[i]])
+          ).filter((v: any) => v != null && !isNaN(v));
+          const domainMin = Math.min(0, ...values);
+          const domainMax = Math.max(0, ...values);
+          return [
+            `position${i === 0 ? '' : i}`,
+            // G2 cannot draw an axis with the empty domain [0, 0].
+            { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
+          ];
+        }),
       ),
       ...(palette?.[0]
         ? {
