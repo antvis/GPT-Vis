@@ -50,9 +50,10 @@ const GAUGE_MARKS = [
 type ChartKind = 'trend' | 'change' | 'ratio' | 'index';
 
 /**
- * GPT-Vis 的 Canvas 由 G2 渲染且不暴露点击事件，这里用图表实测几何换算：
- * 折线图按点位置取最近年份，柱状图按类目带中心取年份。边距随画布宽度线性变化，
- * 系数由桌面（1068px）、平板（625px）、移动端（286px）三档实测标定。
+ * 图内点击优先读取 G2 当前悬停 / 轻触时显示的 tooltip 年份：它就是 G2 对当前指针命中的
+ * 数据点，与用户看到的提示同源，不受容器宽度、字体或浏览器边距差异影响。
+ * 仅当 tooltip DOM 不可用时，才按实测几何回退：折线图按点位置取最近年份，
+ * 柱状图按类目带中心取年份。
  */
 const CHART_PLOTS: Record<
   ChartKind,
@@ -89,10 +90,30 @@ const CHART_PLOTS: Record<
     scale: 'point',
     startYear: 2015,
     count: 11,
-    left: (width) => 69.5 + 0.0192 * width,
+    left: () => 70,
     right: (width) => width - 16,
   },
 };
+
+/**
+ * 读取当前图表内可见的 G2 tooltip 年份（与悬停提示同一份 DOM 文本）。
+ * 同一容器里可能残留隐藏的旧 tooltip，因此只接受真正可见且在图表年份范围内的那一个。
+ */
+function visibleTooltipYear(root: HTMLElement, minYear: number, maxYear: number) {
+  for (const tooltip of root.querySelectorAll<HTMLElement>('.g2-tooltip')) {
+    const style = window.getComputedStyle(tooltip);
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) {
+      continue;
+    }
+    const rect = tooltip.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    const match = (tooltip.textContent ?? '').match(/20\d{2}/);
+    if (!match) continue;
+    const year = Number(match[0]);
+    if (year >= minYear && year <= maxYear) return year;
+  }
+  return null;
+}
 
 const signed = (value: number) => {
   const abs = Math.abs(value);
@@ -324,9 +345,17 @@ export default function KaoyanLedger() {
   const admFactor = (1 + admGrowth / 100).toFixed(2);
 
   const handleChartClick = (kind: ChartKind, event: ReactMouseEvent<HTMLDivElement>) => {
+    const plot = CHART_PLOTS[kind];
+    const lastYear = plot.startYear + plot.count - 1;
+    // 1) 优先读 hover / tap 时 G2 自己选中的数据点年份，保证「提示哪年、点下去就是哪年」
+    const hoveredYear = visibleTooltipYear(event.currentTarget, plot.startYear, lastYear);
+    if (hoveredYear !== null) {
+      setSelectedYear(hoveredYear);
+      return;
+    }
+    // 2) 没有 tooltip 时（例如程序化点击）才按实测几何回退
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left;
-    const plot = CHART_PLOTS[kind];
     const left = plot.left(rect.width);
     const right = plot.right(rect.width);
     if (x < left || x > right) return;
@@ -373,7 +402,7 @@ export default function KaoyanLedger() {
         </div>
         <div className={s.hero}>
           <div>
-            <p className={s.tag}>数据作品 · 考研报名十一年</p>
+            <p className={s.tag}>数据作品 · 考研报名十三年</p>
             <h2 className={s.heroTitle}>
               474 万之后，
               <br />
@@ -551,8 +580,8 @@ export default function KaoyanLedger() {
             </h3>
             <p className={s.chapterLead}>
               把每年和上一年的报名人数相减，拐点前后的节奏完全不同：2016—2023 年连续八年净增，其中
-              2022 年一年增加 80 万，是十一年里最大的年度增量；2024—2026 年连续三年净减，2025 年减少
-              50 万最多；2027 年转为 +4 万。
+              2022 年一年增加 80 万，是 2016—2027 年最大的年度增量；2024—2026 年连续三年净减，2025
+              年减少 50 万最多；2027 年转为 +4 万。
             </p>
 
             <figure className={s.chartCard}>
@@ -1003,7 +1032,7 @@ export default function KaoyanLedger() {
           </details>
 
           <footer className={s.footer}>
-            <span>自习室手账 · 考研报名十一年</span>
+            <span>自习室手账 · 考研报名十三年</span>
             <span>数据：教育部公开统计 · 整理于 2026 年 12 月 · QingShuqs</span>
           </footer>
         </section>
