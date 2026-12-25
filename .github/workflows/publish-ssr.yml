@@ -15,10 +15,12 @@ on:
 concurrency: publish-gpt-vis-ssr
 permissions:
   contents: read
+env:
+  DIST_TAG: ${{ inputs.tag || 'latest' }}
 
 jobs:
   verify:
-    if: github.event.deleted != true
+    if: github.event.deleted != true && (github.event_name == 'push' || github.ref == 'refs/heads/ai')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,28 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate SSR release ref and version
-        env:
-          DIST_TAG: ${{ inputs.tag || 'latest' }}
+      - name: Validate SSR release
         run: |
           git merge-base --is-ancestor HEAD origin/ai
-          node <<'NODE'
-          const assert = require('node:assert/strict');
-          const { name, version } = require('./package.json');
-          const { GITHUB_EVENT_NAME, GITHUB_REF, DIST_TAG } = process.env;
-          assert.equal(name, '@antv/gpt-vis-ssr');
-          if (DIST_TAG === 'latest') assert.match(version, /^\d+\.\d+\.\d+$/);
-          if (GITHUB_EVENT_NAME === 'push') {
-            assert.equal(GITHUB_REF, `refs/tags/ssr-${version}`);
-          } else {
-            assert.equal(GITHUB_REF, 'refs/heads/ai');
-          }
-          NODE
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-      - run: pnpm install
-      - run: pnpm run check:ssr
+          [[ $(node -p "require('./package.json').name") == '@antv/gpt-vis-ssr' ]]
+          version=$(node -p "require('./package.json').version")
+          [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF_NAME" == "ssr-$version" ]]
+          [[ "$DIST_TAG" != latest || "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - run: npm install
+      - run: npm run check:ssr
       - run: npm pack --ignore-scripts
       - uses: actions/upload-artifact@v4
         with:
@@ -76,6 +65,4 @@ jobs:
         with:
           name: ssr-package
       - name: Publish to npm
-        env:
-          DIST_TAG: ${{ inputs.tag || 'latest' }}
         run: npm publish ./antv-gpt-vis-ssr-*.tgz --ignore-scripts --access public --tag "$DIST_TAG"
