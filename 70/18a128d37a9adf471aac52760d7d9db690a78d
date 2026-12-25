@@ -57,9 +57,11 @@ __tests__/visual/capture.test.ts
     }
   },
   "trace_turns": {
+    "t_27ec2e4b1a76c6": 1,
     "t_2b0c7aad928316": 35,
     "t_5cb2eecff06f24": 35,
     "t_7c8e7727da1b2c": 35,
+    "t_98bfc6ea224ad2": 1,
     "t_9a010b6e1e38d4": 35,
     "t_e2ab2f9309b4be": 35,
     "t_e740014aa389f1": 35
