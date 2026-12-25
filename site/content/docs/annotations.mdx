@@ -1,4 +1,4 @@
-GPT-Vis provides **31 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
+GPT-Vis provides **32 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
 [Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -81,6 +81,7 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 | `rangeY`             | Shade a logical Y interval.                                           | `{"type":"rangeY","range":[20,60]}`            |
 | `quadrant`           | Draw four named decision regions and two dividers.                    | `{"type":"quadrant","data":{"x":3,"y":40}}`    |
 | `centroid`           | Compute a scatter center, optionally using weights.                   | `{"type":"centroid"}`                          |
+| `trendLine`          | Fit a straight line to a numeric scatter plot.                        | `{"type":"trendLine"}`                         |
 | `crossing`           | Find upward/downward threshold crossings or two-series intersections. | `{"type":"crossing","threshold":40}`           |
 
 ## Chart support
@@ -119,6 +120,7 @@ A checkmark includes conditional support. On scatter charts, `dumbbell` and `sid
 | `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
 | `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `trendLine`          |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
 | `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
 
 ## Selection, ranking, and peaks
@@ -239,6 +241,29 @@ Explicit points take precedence over automatic intersections when both forms app
   },
   { "type": "event", "data": [{ "time": 2 }, { "time": 4 }], "label": "Campaign" }
 ]
+```
+
+## Scatter trend lines
+
+[`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel uses all its input rows equally, regardless of `group`, point size or legend visibility. A sample yields a sample fit, not a population fit.
+
+The line spans the observed X range without expanding the axes. It requires at least two distinct X values. Constant Y produces a horizontal line. Set `label` to add text.
+
+Points dim by default when the line is drawn. Explicit opacity settings in `style.mark.point` and point highlights take precedence. In this example the overall line slopes down while both regional lines slope up:
+
+```json
+{
+  "type": "facet",
+  "by": "group",
+  "includeOverall": true,
+  "chart": { "type": "scatter", "annotations": [{ "type": "trendLine", "method": "linear" }] },
+  "data": [
+    { "group": "East", "x": 1, "y": 8 },
+    { "group": "East", "x": 2, "y": 9 },
+    { "group": "South", "x": 4, "y": 2 },
+    { "group": "South", "x": 5, "y": 3 }
+  ]
+}
 ```
 
 ## Scatter regions and centers

@@ -287,6 +287,12 @@ interface AnnotationDefinitions<T extends object> {
       pulse?: boolean;
     };
   };
+  trendLine: {
+    g2: AnnotationOptions<LineStyle> & {
+      /** Fit Y on X with an intercept across all observations in this scatter panel. */
+      method?: 'linear';
+    };
+  };
   crossing: { g2: CrossingOptions<T> };
 }
 

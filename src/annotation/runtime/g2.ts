@@ -52,6 +52,7 @@ type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
   compact?: boolean;
+  requestPointDimming(): void;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -482,8 +483,12 @@ export function bindAnnotations<T extends object>(
   const getScene = () => chart.getContext().canvas!.document;
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
+  let dimPoints = false;
   const context: G2AnnotationContext<T> = {
     compact: binding.compact,
+    requestPointDimming: () => {
+      dimPoints = true;
+    },
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
@@ -547,6 +552,11 @@ export function bindAnnotations<T extends object>(
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
+  if (dimPoints) {
+    for (const mark of baseMarks) {
+      if (mark.type === 'point') mark.style = themeObject.point.dimmedStyle(mark.style);
+    }
+  }
   // Apply extensions after annotations such as Pareto have formatted the base series.
   if (tooltipItems.length) {
     const mark = binding.tooltipMarkKey

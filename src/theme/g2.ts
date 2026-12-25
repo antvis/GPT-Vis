@@ -59,6 +59,15 @@ function getPointStyleRules(
         ...overrides,
       };
     },
+    dimmedStyle(style: Record<string, unknown> = {}) {
+      // Explicit opacity and selection-driven opacity already control the whole symbol.
+      if (style.opacity !== undefined) return style;
+      return {
+        ...style,
+        ...(overrides.fillOpacity === undefined && { fillOpacity: 0.3 }),
+        ...(overrides.strokeOpacity === undefined && { strokeOpacity: 0.3 }),
+      };
+    },
     getAnnotationPointStyle: paint,
   };
 }

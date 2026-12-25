@@ -3,7 +3,10 @@ import { GPTVis, type FacetConfig } from '../../src';
 import { PanelElement } from '../helpers/panel-element';
 import { chartOptions } from '../helpers/renderers';
 
-vi.mock('@antv/g2', async () => ({ Chart: (await import('../helpers/renderers')).MockChart }));
+vi.mock('@antv/g2', async (importOriginal) => {
+  const { mockAnnotationRenderer } = await import('../helpers/renderers');
+  return mockAnnotationRenderer(await importOriginal());
+});
 vi.mock('@antv/t8', async () => ({ Text: (await import('../helpers/renderers')).MockText }));
 vi.mock('@antv/component', async (original) => ({
   ...(await original<Record<string, unknown>>()),
@@ -139,6 +142,45 @@ describe('facet', () => {
     expect(container.children[0].children[0].children).toHaveLength(2);
     destroy();
     expect(container.children).toHaveLength(0);
+  });
+
+  it('fits each panel independently while keeping a single pooled fit and shared axes', () => {
+    const { render } = setup();
+    const data = [
+      { group: 'East', x: 1, y: 8 },
+      { group: 'East', x: 2, y: 9 },
+      { group: 'South', x: 4, y: 2 },
+      { group: 'South', x: 5, y: 3 },
+    ];
+    render({
+      type: 'facet',
+      by: 'group',
+      includeOverall: true,
+      data,
+      chart: { type: 'scatter', annotations: [{ type: 'trendLine' }] },
+    });
+    const views = chartOptions.filter(({ type }) => type === 'view');
+    expect(views).toHaveLength(3);
+    for (const { children } of views) {
+      expect(children).toHaveLength(2);
+      expect(children[0].style).toMatchObject({ fillOpacity: 0.3, strokeOpacity: 0.3 });
+      expect(children[1].style).not.toHaveProperty('strokeOpacity');
+      expect(children[0].scale).toMatchObject({ x: { domain: [1, 5] }, y: { domain: [2, 9] } });
+    }
+    expect(views.map(({ children }) => children[1].data)).toEqual([
+      [
+        { x: 1, y: expect.closeTo(8.9) },
+        { x: 5, y: expect.closeTo(2.1) },
+      ],
+      [
+        { x: 1, y: 8 },
+        { x: 2, y: 9 },
+      ],
+      [
+        { x: 4, y: 2 },
+        { x: 5, y: 3 },
+      ],
+    ]);
   });
 
   it('rejects incomplete pairs and missing stratum labels', () => {

@@ -34,4 +34,5 @@ export { thresholdHighlight } from './threshold-highlight';
 export { thresholdX } from './threshold-x';
 export { thresholdY } from './threshold-y';
 export { topN } from './top-n';
+export { trendLine } from './trend-line';
 export { valley } from './valley';

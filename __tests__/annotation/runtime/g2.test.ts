@@ -1938,6 +1938,96 @@ describe('G2 native annotation adapter', () => {
     expect(draw()).toEqual([[], [], [], [], [], [], [[[20, 80]]]]);
   });
 
+  it('only dims points when a fit is drawn and restores their style on cleanup', () => {
+    const data = [
+      { x: 1, y: 3 },
+      { x: 2, y: 5 },
+    ];
+    const { chart } = setup(data);
+    const initial = chart.options() as Options;
+    initial.style = { fillOpacity: 0.88 };
+    const bind = () =>
+      bindAnnotations({
+        renderer: 'g2',
+        chartType: 'scatter',
+        chart,
+        annotations: [{ type: 'trendLine' }],
+        mapping: { x: 'x', y: 'y', data },
+        themeObject: theme,
+      });
+    const cleanup = bind();
+    expect((chart.options() as Options).children[0].style.fillOpacity).toBe(0.3);
+    cleanup();
+    expect((chart.options() as Options).style).toEqual({ fillOpacity: 0.88 });
+    data[1].x = 1;
+    bind();
+    expect((chart.options() as Options).children[0].style).toEqual({ fillOpacity: 0.88 });
+  });
+
+  it.each([true, false])('respects source highlights regardless of fit order (%s)', (first) => {
+    const data = [
+      { x: 1, y: 3 },
+      { x: 2, y: 5 },
+    ];
+    const { chart } = setup(data);
+    const annotations: RendererAnnotation<Row, 'g2'>[] = [
+      { type: 'trendLine' },
+      { type: 'highlight', data: { x: 2 }, style: { dimOpacity: 0.4 } },
+    ];
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      annotations: first ? annotations : annotations.reverse(),
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    const { style } = (chart.options() as Options).children[0];
+    expect(data.map((row) => style.opacity(row))).toEqual([0.4, 1]);
+    expect(style.fillOpacity).toBeUndefined();
+    expect(style.strokeOpacity).toBeUndefined();
+  });
+
+  it('clips the fit at the plot edge without refitting on legend filtering or resizing', () => {
+    const data = [
+      { x: 0, y: 0, group: 'A' },
+      { x: 5, y: 10, group: 'B' },
+      { x: 10, y: 10, group: 'B' },
+    ];
+    const { chart, draw, marks, resize } = setup(data);
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      annotations: [{ type: 'trendLine', label: 'Fit', style: { stroke: '#175390' } }],
+      mapping: { x: 'x', y: 'y', series: 'group', data },
+      themeObject: theme,
+    });
+    const [line] = marks();
+    expect(line.style.stroke).toBe('#175390');
+    expect(line.labels[0].text()).toBe('Fit');
+    // y = x + 5/3 intersects y = 10 at x = 25/3, not at the last observation.
+    const initial = draw();
+    expect(initial).toEqual([
+      [
+        [
+          [0, 83.33333333],
+          [83.33333333, 0],
+        ],
+      ],
+    ]);
+    expect(draw(data.slice(1))).toEqual(initial);
+    resize();
+    expect(draw()).toEqual([
+      [
+        [
+          [0, 83.33333333],
+          [166.66666667, 0],
+        ],
+      ],
+    ]);
+  });
+
   it('skips nonfinite coordinates and incomplete paths without drawing default anchors', () => {
     const data = [{ x: 2, y: 4 }];
     const { chart, draw } = setup(data);

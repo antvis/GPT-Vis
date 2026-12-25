@@ -4,6 +4,35 @@ import { getThemeObject } from '../../src/theme/g2';
 const base = { id: 'test', label: 'Test' } as const;
 
 describe('G2 theme mapping', () => {
+  it.each(['default', 'paper'] as const)(
+    'dims source points without changing %s defaults',
+    (theme) => {
+      const { point } = getThemeObject('scatter', theme);
+      const normal = point.markStyle();
+      expect(point.dimmedStyle(normal)).toEqual({
+        ...normal,
+        fillOpacity: 0.3,
+        strokeOpacity: 0.3,
+      });
+      expect(normal).toHaveProperty('fillOpacity', 0.88);
+      expect(normal).not.toHaveProperty('strokeOpacity');
+    },
+  );
+
+  it('preserves explicit point opacity across theme and chart overrides', () => {
+    const { point } = getThemeObject(
+      'scatter',
+      { ...base, style: { mark: { point: { fillOpacity: 0.75 } } } },
+      { mark: { point: { strokeOpacity: 0 } } },
+    );
+    expect(point.dimmedStyle(point.markStyle())).toMatchObject({
+      fillOpacity: 0.75,
+      strokeOpacity: 0,
+    });
+    const full = getThemeObject('scatter', 'default', { mark: { point: { opacity: 1 } } }).point;
+    expect(full.dimmedStyle(full.markStyle())).toEqual(full.markStyle());
+  });
+
   it.each(['gpt-vis', 'midnight', 'product', 'neon-circuit'] as const)(
     'uses the final shape and background for default outlines in %s',
     (theme) => {
