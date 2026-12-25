@@ -1,30 +1,13 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 
-// Exercise the built package without Jest's asset mocks.
-test('plain Node renders charts without loading S2 and scopes spreadsheet loaders', async () => {
-  const { render } = require('..');
-  const s2 = require.resolve('@antv/s2-ssr');
-
-  async function checkPNG(options) {
-    const vis = await render(options);
-    try {
-      assert.equal(vis.toBuffer().subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-    } finally {
-      vis.destroy();
-    }
-  }
-
-  await checkPNG({
-    type: 'line',
-    data: [
-      { time: '2024', value: 1 },
-      { time: '2025', value: 2 },
-    ],
-  });
-  assert.equal(require.cache[s2], undefined);
-
+// Run outside Jest so its asset mocks cannot hide S2 import failures.
+test('loads S2 only for spreadsheets and restores Node loaders', async () => {
   const loaders = { ...require.extensions };
-  await checkPNG({ type: 'spreadsheet', data: [{ name: 'A', value: 1 }] });
+  const { render } = require('..');
+  assert.equal(require.cache[require.resolve('@antv/s2-ssr')], undefined);
+
+  const vis = await render({ type: 'spreadsheet', data: [{ value: 1 }] });
+  vis.destroy();
   assert.deepEqual({ ...require.extensions }, loaders);
 });

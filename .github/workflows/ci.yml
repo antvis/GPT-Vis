@@ -81,3 +81,24 @@ jobs:
         with:
           token: ${{ secrets.VISUALCI_TOKEN }}
           upload: test-results/visualci --platform chromium-linux --threshold 0.1
+
+  ssr-test:
+    runs-on: ubuntu-latest
+    if: github.base_ref != 'ai'
+    strategy:
+      matrix:
+        node-version: [20.x]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: cd bindings/gpt-vis-ssr && npm install
+      - name: Test & Build
+        run: cd bindings/gpt-vis-ssr && npm run check:ssr
+      - name: Upload blob report to GitHub Actions Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots
+          path: |
+            bindings/gpt-vis-ssr/__tests__/snapshot/**/*-actual.png
+          retention-days: 1

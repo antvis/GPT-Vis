@@ -30,14 +30,14 @@ export type SpreadsheetOptions = CommonOptions & {
 };
 
 function loadS2(): typeof import('@antv/s2-ssr') {
-  // S2 imports browser assets at module load. Keep the fallback loaders scoped
-  // to the synchronous require so other renders and host loaders are unaffected.
-  const missing = ['.css', '.less', '.svg'].filter((ext) => !(ext in require.extensions));
+  // S2 加载时会引入静态资源，仅在同步加载期间补齐缺失的处理器。
+  const { extensions } = require;
+  const missing = ['.css', '.less', '.svg'].filter((ext) => !(ext in extensions));
   try {
-    for (const ext of missing) require.extensions[ext] = () => {};
+    for (const ext of missing) extensions[ext] = () => {};
     return require('@antv/s2-ssr');
   } finally {
-    for (const ext of missing) delete require.extensions[ext];
+    for (const ext of missing) delete extensions[ext];
   }
 }
 
