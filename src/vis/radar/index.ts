@@ -130,6 +130,14 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
 
+    // Each axis covers zero and its own values, or all values when they are aligned.
+    const extents = position.map((name): [number, number] => {
+      const values = (
+        align ? data.map((d) => d.value) : parallelData.map((row) => row[name])
+      ).filter((value): value is number => Number.isFinite(value));
+      return [Math.min(0, ...values), Math.max(0, ...values)];
+    });
+
     // Create chart
     chart = createChart({ container, width, height });
 
@@ -149,18 +157,11 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       },
       scale: {
         ...Object.fromEntries(
-          Array.from({ length: position.length }, (_, i) => {
-            const values = (
-              align ? data.map((d) => d.value) : parallelData.map((row) => row[position[i]])
-            ).filter((value): value is number => Number.isFinite(value));
-            const domainMin = Math.min(0, ...values);
-            const domainMax = Math.max(0, ...values);
-            return [
-              `position${i === 0 ? '' : i}`,
-              // G2 cannot draw an axis with the empty domain [0, 0].
-              { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
-            ];
-          }),
+          extents.map(([domainMin, domainMax], i) => [
+            `position${i === 0 ? '' : i}`,
+            // G2 cannot draw an axis with the empty domain [0, 0].
+            { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
+          ]),
         ),
         color: {
           range: colors,
@@ -170,6 +171,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
         {
           positions: position.length,
           align,
+          extents,
           axisYFormat: config.axisYFormat,
           locale: options.locale,
         },
