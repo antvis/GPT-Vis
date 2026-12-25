@@ -244,7 +244,7 @@ for (const chart of charts) {
     }
     if (
       example.dsl &&
-      (miniTrend || example.json.type === 'heatmap' || example.json.type === 'histogram')
+      (miniTrend || ['heatmap', 'histogram', 'radar'].includes(example.json.type))
     ) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
