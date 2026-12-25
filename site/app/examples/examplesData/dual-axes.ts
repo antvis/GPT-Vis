@@ -1,4 +1,4 @@
-import { lineTypeOption, lineTypePreview } from './line-style';
+import { lineTypePreview } from './line-style';
 
 const monthlySales = {
   type: 'dual-axes',
@@ -112,7 +112,6 @@ export const dualAxesData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          lineTypeOption,
           {
             property: 'style.startAtZero',
             type: 'optional',

@@ -17,26 +17,24 @@
 
 ## 配置
 
-| 属性                         | 类型                | 是否必填 | 默认值    | 说明                                                  |
-| ---------------------------- | ------------------- | -------- | --------- | ----------------------------------------------------- |
-| type                         | string              | 必填     | -         | 图表类型，值为 "area"                                 |
-| data                         | AreaDataItem[]      | 必填     | -         | 面积图数据                                            |
-| data[n].time                 | string \| number    | 必填     | -         | 时间或类别值                                          |
-| data[n].value                | number              | 必填     | -         | 数据数值                                              |
-| data[n].group                | string              | 选填     | -         | 分组名称，用于多面积或堆叠面积图                      |
-| stack                        | boolean             | 选填     | false     | 是否开启堆叠模式，需同时提供 group 字段               |
-| title                        | string              | 选填     | -         | 图表标题                                              |
-| axisXTitle                   | string              | 选填     | -         | X 轴标题                                              |
-| axisYTitle                   | string              | 选填     | -         | Y 轴标题                                              |
-| theme                        | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象                          |
-| style                        | object              | 选填     | -         | 图表样式                                              |
-| style.backgroundColor        | string              | 选填     | -         | 背景颜色，合法颜色值                                  |
-| style.palette                | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                              |
-| style.mark.line.type         | string              | 选填     | -         | 默认轮廓线型：`solid`、`dashed`、`dotted`（源码预览） |
-| style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖轮廓线型（源码预览）           |
-| style.mark.line.lineWidth    | number              | 选填     | 2.5       | 面积轮廓线宽（像素），可由主题覆盖                    |
+| 属性                         | 类型                | 是否必填 | 默认值    | 说明                                        |
+| ---------------------------- | ------------------- | -------- | --------- | ------------------------------------------- |
+| type                         | string              | 必填     | -         | 图表类型，值为 "area"                       |
+| data                         | AreaDataItem[]      | 必填     | -         | 面积图数据                                  |
+| data[n].time                 | string \| number    | 必填     | -         | 时间或类别值                                |
+| data[n].value                | number              | 必填     | -         | 数据数值                                    |
+| data[n].group                | string              | 选填     | -         | 分组名称，用于多面积或堆叠面积图            |
+| stack                        | boolean             | 选填     | false     | 是否开启堆叠模式，需同时提供 group 字段     |
+| title                        | string              | 选填     | -         | 图表标题                                    |
+| axisXTitle                   | string              | 选填     | -         | X 轴标题                                    |
+| axisYTitle                   | string              | 选填     | -         | Y 轴标题                                    |
+| theme                        | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象                |
+| style                        | object              | 选填     | -         | 图表样式                                    |
+| style.backgroundColor        | string              | 选填     | -         | 背景颜色，合法颜色值                        |
+| style.palette                | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                    |
+| style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖轮廓线型（源码预览） |
 
-新线型配置仅用于单图 JSON，尚未随 SDK 发布。`"style": { "series": { "对照组": { "line": { "type": "dotted" } } } }` 仅将「对照组」的轮廓画成点线，不改变填充，堆叠时同样适用。
+按系列设置线型仅支持 JSON，尚未随 SDK 发布。可选 `solid`（实线）、`dashed`（虚线）和 `dotted`（点线）。`"style": { "series": { "对照组": { "line": { "type": "dotted" } } } }` 仅将「对照组」的轮廓画成点线，不改变填充，堆叠时同样适用。
 
 ## 示例
 

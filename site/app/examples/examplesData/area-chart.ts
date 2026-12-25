@@ -1,4 +1,4 @@
-import { lineTypePreview, seriesLineTypeOptions } from './line-style';
+import { lineTypePreview, seriesLineTypeOption } from './line-style';
 import { miniTrendExample, miniTrendOptions } from './mini-trends';
 
 const stackedPower = {
@@ -145,13 +145,7 @@ export const areaChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          ...seriesLineTypeOptions,
-          {
-            property: 'style.mark.line.lineWidth',
-            type: 'optional',
-            valueType: 'number',
-            description: 'Stroke width, value must be greater than or equal to 0.',
-          },
+          seriesLineTypeOption,
         ],
       },
     ],

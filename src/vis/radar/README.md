@@ -30,11 +30,9 @@
 | style                        | object              | 选填     | -         | 图表样式                                                                                                                                            |
 | style.backgroundColor        | string              | 选填     | -         | 背景颜色，合法颜色值                                                                                                                                |
 | style.palette                | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                                                                                                                            |
-| style.mark.line.type         | string              | 选填     | -         | 默认轮廓线型：`solid`、`dashed`、`dotted`（源码预览）                                                                                               |
 | style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖轮廓线型（源码预览）                                                                                                         |
-| style.mark.line.lineWidth    | number              | 选填     | 2.5       | 雷达轮廓线宽（像素），可由主题覆盖                                                                                                                  |
 
-新线型配置仅用于单图 JSON，尚未随 SDK 发布。`"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }` 仅改变「对照组」的轮廓，不按维度名匹配，也不改变网格。
+按系列设置线型仅支持 JSON，尚未随 SDK 发布。可选 `solid`（实线）、`dashed`（虚线）和 `dotted`（点线）。`"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }` 仅改变「对照组」的轮廓，不按维度名匹配，也不改变网格。
 
 ## 示例
 

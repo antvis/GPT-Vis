@@ -1,5 +1,5 @@
 import type { Annotation } from '../../../../src';
-import { lineTypePreview, seriesLineTypeOptions } from './line-style';
+import { lineTypePreview, seriesLineTypeOption } from './line-style';
 import { miniTrendExample, miniTrendOptions } from './mini-trends';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
@@ -125,13 +125,7 @@ export const lineChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          ...seriesLineTypeOptions,
-          {
-            property: 'style.mark.line.lineWidth',
-            type: 'optional',
-            valueType: 'number',
-            description: 'Value must be greater than 0.',
-          },
+          seriesLineTypeOption,
         ],
       },
     ],
