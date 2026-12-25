@@ -7,7 +7,7 @@ export default fixture(
       { time: `Q${index + 1}`, group: 'Actual', value },
       { time: `Q${index + 1}`, group: 'Baseline', value: 4 },
     ]),
-    style: { dashed: ['Baseline'] },
+    style: { series: { Baseline: { line: { type: 'dashed' } } } },
   },
   { theme: 'pop' },
 );

@@ -1,9 +1,18 @@
 import { SDK_AVAILABILITY } from '../sdk-availability';
 
-export const dashedOption = {
-  property: 'style.dashed',
+export const lineTypeOption = {
+  property: 'style.mark.line.type',
   type: 'optional',
-  valueType: 'boolean | string[]',
-  description: 'Use true for all lines, false for none, or list exact group names to dash.',
-  sdkAvailability: SDK_AVAILABILITY.lineDashed,
+  valueType: 'solid | dashed | dotted',
+  description: 'Set the default pattern for data lines or outlines. JSON only.',
+  sdkAvailability: SDK_AVAILABILITY.lineType,
 };
+
+export const seriesLineTypeOptions = [
+  lineTypeOption,
+  {
+    ...lineTypeOption,
+    property: 'style.series[name].line.type',
+    description: 'Override the line pattern by exact group name. Other series inherit the default.',
+  },
+];

@@ -131,11 +131,14 @@ describe('render - radar theme', () => {
       { name: 'Quality', value: 12, group },
       { name: 'Cost', value: 8, group },
     ]);
-    Radar(options).render({ data, style: { dashed: ['Plan', 'Cost'] } });
+    Radar(options).render({
+      data,
+      style: { series: { Plan: { line: { type: 'dashed' } }, Cost: { line: { type: 'dotted' } } } },
+    });
     const chart = chartOptions.at(-1);
     expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
     expect(chart.animate).toBe(false);
-    Radar(options).render({ data, style: { dashed: true } });
+    Radar(options).render({ data, style: { mark: { line: { type: 'dashed' } } } });
     expect(chartOptions.at(-1).style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
   });
 
@@ -144,7 +147,7 @@ describe('render - radar theme', () => {
       { name, value: 3 },
       { name, value: 5, group: '' },
     ]);
-    Radar(options).render({ data, style: { dashed: [''] } });
+    Radar(options).render({ data, style: { series: { '': { line: { type: 'dashed' } } } } });
     const chart = chartOptions.at(-1);
     expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
   });

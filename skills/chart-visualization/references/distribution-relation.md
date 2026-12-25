@@ -136,7 +136,7 @@
 
 同一 `group` 表示一个对比对象。`align: true` 让各维度共享同一最大值，适合比较绝对量级。
 
-雷达图的 `style.dashed` **尚未随 SDK 发布**。仅在确认源码构建支持时用于单图，不写入 ThemeSpec。`true` 和 `false` 控制所有轮廓线；按 `data[].group` 完整名称指定虚线时使用 `"style": { "dashed": ["对照组"] }`，不要传入维度名称。
+雷达图的 `line.type` **尚未随 SDK 发布**。仅在确认源码构建支持时用于单图 JSON，不写入 ThemeSpec。用 `style.mark.line.type` 设置默认轮廓线型（`solid`、`dashed`、`dotted`），或按 `data[].group` 完整名称覆盖，例如 `"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }`，不要传入维度名称。
 
 ## `venn`
 

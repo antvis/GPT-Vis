@@ -1,4 +1,4 @@
-import { dashedOption } from './line-style';
+import { seriesLineTypeOptions } from './line-style';
 
 export const radarChartData = {
   id: 'radar-chart',
@@ -97,7 +97,7 @@ export const radarChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          dashedOption,
+          ...seriesLineTypeOptions,
           {
             property: 'style.mark.line.lineWidth',
             type: 'optional',

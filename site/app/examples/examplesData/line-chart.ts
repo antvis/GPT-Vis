@@ -1,6 +1,6 @@
 import type { Annotation } from '../../../../src';
 import { compactTrendExample, compactTrendOptions } from './compact-trends';
-import { dashedOption } from './line-style';
+import { seriesLineTypeOptions } from './line-style';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
   time: index + 1,
@@ -125,7 +125,7 @@ export const lineChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          dashedOption,
+          ...seriesLineTypeOptions,
           {
             property: 'style.mark.line.lineWidth',
             type: 'optional',
@@ -263,7 +263,7 @@ export const lineChartData = {
     {
       title: 'Dashed prior window',
       description: 'Compare daily values and two rolling means on the same dates.',
-      sdkCapabilities: ['lineDashed'] as const,
+      sdkCapabilities: ['lineType'] as const,
       dsl: undefined,
       json: {
         type: 'line',
@@ -284,7 +284,10 @@ export const lineChartData = {
             { time, group: 'Prior 7-day mean', value: prior },
           ];
         }),
-        style: { dashed: ['Prior 7-day mean'], palette: ['#8898AC', '#225BA7', '#84652F'] },
+        style: {
+          series: { 'Prior 7-day mean': { line: { type: 'dashed' } } },
+          palette: ['#8898AC', '#225BA7', '#84652F'],
+        },
       },
     },
     {

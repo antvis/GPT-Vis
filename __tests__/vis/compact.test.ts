@@ -31,7 +31,7 @@ describe.each([
       { time, group: 'Current', value: time + 1 },
       { time, group: 'Prior', value: time },
     ]);
-    const { line } = render({ data, style: { dashed: ['Prior'] } });
+    const { line } = render({ data, style: { series: { Prior: { line: { type: 'dashed' } } } } });
     expect(line.animate).toBe(false);
     expect(line.style.lineDash([data[0], data[2]])).toEqual([]);
     expect(line.style.lineDash([data[1], data[3]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);

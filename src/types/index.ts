@@ -18,10 +18,15 @@ export type CompactConfig = boolean | { axisLabels?: boolean };
 /** Allow extra business fields on literals without requiring an index signature on interfaces. */
 export type WithFields<T> = T | (T & Record<string, unknown>);
 
-/** Local styles for charts with lines identified by data[].group. */
-export type SeriesLineStyle = ThemeStyle & {
-  /** Dash all lines, or only series whose group exactly matches a listed name. */
-  dashed?: boolean | string[];
+type LineType = 'solid' | 'dashed' | 'dotted';
+
+export type LineChartStyle = ThemeStyle & {
+  mark?: { line?: { type?: LineType } };
+};
+
+export type SeriesLineStyle = LineChartStyle & {
+  /** Local line overrides keyed by the exact data[].group value. */
+  series?: Record<string, { line: { type: LineType } }>;
 };
 
 /** Common construction options shared by every visualization. */

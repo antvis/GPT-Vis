@@ -1,5 +1,5 @@
 import { compactTrendExample, compactTrendOptions } from './compact-trends';
-import { dashedOption } from './line-style';
+import { seriesLineTypeOptions } from './line-style';
 
 export const areaChartData = {
   id: 'area-chart',
@@ -114,7 +114,7 @@ export const areaChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          dashedOption,
+          ...seriesLineTypeOptions,
           {
             property: 'style.mark.line.lineWidth',
             type: 'optional',

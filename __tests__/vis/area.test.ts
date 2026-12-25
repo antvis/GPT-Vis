@@ -195,7 +195,11 @@ describe('render - area theme', () => {
       { time, value: time, group: 'Actual' },
       { time, value: time + 1, group: 'Prior' },
     ]);
-    Area(options).render({ data, stack, style: { dashed: ['Prior'] } });
+    Area(options).render({
+      data,
+      stack,
+      style: { series: { Prior: { line: { type: 'dashed' } } } },
+    });
     const [area, line] = chartOptions.at(-1).children;
     expect(area.style).not.toHaveProperty('lineDash');
     expect(area.animate.enter.type).toBe('fadeIn');
@@ -210,7 +214,7 @@ describe('render - area theme', () => {
         { time: 1, value: 2 },
         { time: 2, value: 3 },
       ],
-      style: { dashed: true },
+      style: { mark: { line: { type: 'dashed' } } },
     });
     const [area, line, point] = chartOptions.at(-1).children;
     expect(line.style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);

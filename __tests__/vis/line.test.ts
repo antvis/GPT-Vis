@@ -162,7 +162,12 @@ describe('line dash patterns', () => {
   ]);
 
   it('matches exact group names in interleaved rows without changing points', () => {
-    Line(options).render({ data, style: { dashed: ['Prior', 'missing'] } });
+    Line(options).render({
+      data,
+      style: {
+        series: { Prior: { line: { type: 'dashed' } }, missing: { line: { type: 'dotted' } } },
+      },
+    });
     const [line, point] = chartOptions.at(-1).children;
     expect(line.style.lineDash([data[1], data[4]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
     expect(line.style.lineDash([data[0], data[3]])).toEqual([]);
@@ -171,13 +176,24 @@ describe('line dash patterns', () => {
     expect(point.style).not.toHaveProperty('lineDash');
   });
 
-  it('parses quoted group names and applies a list without reordering it by palette', () => {
-    const config = parse('vis line\nstyle\n  dashed\n    - "Prior year"\n    - Recent');
-    expect(config.style).toEqual({ dashed: ['Prior year', 'Recent'] });
-    Line(options).render({ data, style: config.style as LineConfig['style'] });
-    const { lineDash } = chartOptions.at(-1).children[0].style;
-    const pattern = CHART_STYLE_DEFAULTS.lineDash;
-    expect(data.slice(0, 3).map((row) => lineDash([row]))).toEqual([pattern, [], pattern]);
+  it('preserves named line types when the data order changes', () => {
+    for (const rows of [data, [...data].reverse()]) {
+      Line(options).render({
+        data: rows,
+        style: {
+          series: {
+            'Prior year': { line: { type: 'dotted' } },
+            Recent: { line: { type: 'dashed' } },
+          },
+        },
+      });
+      const { lineDash } = chartOptions.at(-1).children[0].style;
+      expect(data.slice(0, 3).map((row) => lineDash([row]))).toEqual([
+        CHART_STYLE_DEFAULTS.lineDash,
+        [],
+        [1, 5.5],
+      ]);
+    }
   });
 
   it('supports ungrouped lines and non-animated rerenders', () => {
@@ -186,12 +202,12 @@ describe('line dash patterns', () => {
       { time: 2, value: 2 },
     ];
     const chart = Line(options);
-    chart.render({ data: rows, style: { dashed: true } });
+    chart.render({ data: rows, style: { mark: { line: { type: 'dashed' } } } });
     expect(chartOptions.at(-1).children[0]).toMatchObject({
       style: { lineDash: CHART_STYLE_DEFAULTS.lineDash },
       animate: { enter: { type: 'fadeIn' } },
     });
-    chart.render({ data: rows, style: { dashed: ['Prior'] } });
+    chart.render({ data: rows, style: { series: { Prior: { line: { type: 'dotted' } } } } });
     const line = chartOptions.at(-1).children[0];
     expect(line.style.lineDash(rows)).toEqual([]);
     expect(line.animate).toBe(false);

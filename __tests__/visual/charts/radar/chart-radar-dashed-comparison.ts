@@ -3,5 +3,5 @@ import { fixture } from '../../fixture';
 
 export default fixture({
   ...chartExample('radar', 'Unified axis scales'),
-  style: { dashed: ['B'] },
+  style: { series: { B: { line: { type: 'dashed' } } } },
 });

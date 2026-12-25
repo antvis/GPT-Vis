@@ -17,23 +17,24 @@
 
 ## 配置
 
-| 属性                      | 类型                | 是否必填 | 默认值    | 说明                                                                                                                                                |
-| ------------------------- | ------------------- | -------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type                      | string              | 必填     | -         | 图表类型，值为 "radar"                                                                                                                              |
-| data                      | RadarDataItem[]     | 必填     | -         | 雷达图数据                                                                                                                                          |
-| data[n].name              | string              | 必填     | -         | 维度名称                                                                                                                                            |
-| data[n].value             | number              | 必填     | -         | 维度数值                                                                                                                                            |
-| data[n].group             | string              | 选填     | -         | 分组名称，用于多系列对比                                                                                                                            |
-| title                     | string              | 选填     | -         | 图表标题                                                                                                                                            |
-| align                     | boolean             | 选填     | false     | 是否对齐各维度比例尺。true 时所有维度共享同一比例尺（最大值对齐），便于直观比较绝对数值大小；false 时每个维度独立缩放，适合突出各维度内部的相对差异 |
-| theme                     | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象                                                                                                                        |
-| style                     | object              | 选填     | -         | 图表样式                                                                                                                                            |
-| style.backgroundColor     | string              | 选填     | -         | 背景颜色，合法颜色值                                                                                                                                |
-| style.palette             | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                                                                                                                            |
-| style.dashed              | boolean \| string[] | 选填     | -         | 全部或指定系列的轮廓使用虚线（尚未随 SDK 发布）                                                                                                     |
-| style.mark.line.lineWidth | number              | 选填     | 2.5       | 雷达轮廓线宽（像素），可由主题覆盖                                                                                                                  |
+| 属性                         | 类型                | 是否必填 | 默认值    | 说明                                                                                                                                                |
+| ---------------------------- | ------------------- | -------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type                         | string              | 必填     | -         | 图表类型，值为 "radar"                                                                                                                              |
+| data                         | RadarDataItem[]     | 必填     | -         | 雷达图数据                                                                                                                                          |
+| data[n].name                 | string              | 必填     | -         | 维度名称                                                                                                                                            |
+| data[n].value                | number              | 必填     | -         | 维度数值                                                                                                                                            |
+| data[n].group                | string              | 选填     | -         | 分组名称，用于多系列对比                                                                                                                            |
+| title                        | string              | 选填     | -         | 图表标题                                                                                                                                            |
+| align                        | boolean             | 选填     | false     | 是否对齐各维度比例尺。true 时所有维度共享同一比例尺（最大值对齐），便于直观比较绝对数值大小；false 时每个维度独立缩放，适合突出各维度内部的相对差异 |
+| theme                        | string \| ThemeSpec | 选填     | "default" | 内置主题名称或自定义主题对象                                                                                                                        |
+| style                        | object              | 选填     | -         | 图表样式                                                                                                                                            |
+| style.backgroundColor        | string              | 选填     | -         | 背景颜色，合法颜色值                                                                                                                                |
+| style.palette                | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                                                                                                                            |
+| style.mark.line.type         | string              | 选填     | -         | 默认轮廓线型：`solid`、`dashed`、`dotted`（源码预览）                                                                                               |
+| style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖轮廓线型（源码预览）                                                                                                         |
+| style.mark.line.lineWidth    | number              | 选填     | 2.5       | 雷达轮廓线宽（像素），可由主题覆盖                                                                                                                  |
 
-单图配置 `style.dashed`（尚未随 SDK 发布）只改变雷达轮廓，不改变网格。`true` 表示全部虚线，`false` 表示全部实线。`"style": { "dashed": ["对照组"] }` 按 `group` 完整名称选择轮廓，不按维度名称选择。
+新线型配置仅用于单图 JSON，尚未随 SDK 发布。`"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }` 仅改变「对照组」的轮廓，不按维度名匹配，也不改变网格。
 
 ## 示例
 

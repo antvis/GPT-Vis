@@ -3,5 +3,5 @@ import { fixture } from '../../fixture';
 
 export default fixture({
   ...chartExample('area', 'Stacked areas'),
-  style: { dashed: ['Hydro'] },
+  style: { series: { Hydro: { line: { type: 'dashed' } } } },
 });

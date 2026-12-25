@@ -53,11 +53,9 @@ export interface RadarInstance {
  * Transform radar data to parallel coordinates format.
  * Groups data by group field and converts to position-based encoding.
  */
-function transformRadarToParallel(data: RadarDataItem[]) {
-  if (!data || data.length === 0) {
-    return [];
-  }
-
+function transformRadarToParallel(
+  data: RadarDataItem[],
+): Record<string, number | string | undefined>[] {
   // Keep missing groups distinct from an explicitly named empty group.
   const groups = new Map<string | undefined, Record<string, number>>();
   for (const { group, name, value } of data) {
@@ -154,7 +152,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
           Array.from({ length: position.length }, (_, i) => {
             const values = (
               align ? data.map((d) => d.value) : parallelData.map((row) => row[position[i]])
-            ).filter(Number.isFinite);
+            ).filter((value): value is number => Number.isFinite(value));
             const domainMin = Math.min(0, ...values);
             const domainMax = Math.max(0, ...values);
             return [

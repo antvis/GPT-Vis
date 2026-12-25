@@ -1,4 +1,4 @@
-import { dashedOption } from './line-style';
+import { lineTypeOption } from './line-style';
 
 export const dualAxesData = {
   id: 'dual-axes',
@@ -123,12 +123,7 @@ export const dualAxesData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
-          {
-            ...dashedOption,
-            valueType: 'boolean',
-            description:
-              'Use true to dash all lines or false for solid lines. Columns are unchanged.',
-          },
+          lineTypeOption,
           {
             property: 'style.startAtZero',
             type: 'optional',

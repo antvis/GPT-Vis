@@ -145,22 +145,27 @@ describe('render - dual-axes theme', () => {
       { type: 'line', data: [3, 4], axisYTitle: 'Target' },
     ],
   };
-  it.each([true, false])('applies dashed=%s only to lines', (dashed) => {
-    DualAxes(options).render({ ...config, style: { startAtZero: true, dashed } });
+  it.each(['solid', 'dashed', 'dotted'] as const)('applies %s only to lines', (type) => {
+    DualAxes(options).render({ ...config, style: { startAtZero: true, mark: { line: { type } } } });
     const [column, ...lines] = chartOptions.at(-1).children;
     expect(column.style).not.toHaveProperty('lineDash');
     expect(column.animate.enter.type).toBe('growInY');
     expect(column.scale.y.zero).toBe(true);
     expect(lines).toHaveLength(2);
     for (const line of lines) {
-      expect(line.style.lineDash).toEqual(dashed ? CHART_STYLE_DEFAULTS.lineDash : []);
-      expect(line.animate.enter.type).toBe(dashed ? 'fadeIn' : 'pathIn');
+      expect(line.style.lineDash).toEqual(
+        { solid: [], dashed: CHART_STYLE_DEFAULTS.lineDash, dotted: [1, 5.5] }[type],
+      );
+      expect(line.animate.enter.type).toBe(type === 'solid' ? 'pathIn' : 'fadeIn');
     }
   });
 
   it('does not interpret axis titles as group names in JSON', () => {
-    // @ts-expect-error Dual axes only accept boolean dashes.
-    DualAxes(options).render({ ...config, style: { dashed: ['Rate'] } });
+    DualAxes(options).render({
+      ...config,
+      // @ts-expect-error Dual axes do not expose named line overrides.
+      style: { series: { Rate: { line: { type: 'dashed' } } } },
+    });
     const [, line] = chartOptions.at(-1).children;
     expect(line.style).not.toHaveProperty('lineDash');
     expect(line.animate.enter.type).toBe('pathIn');

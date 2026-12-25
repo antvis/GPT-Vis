@@ -1,7 +1,7 @@
 import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  ThemeStyle,
+  LineChartStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -41,10 +41,8 @@ export interface DualAxesConfig {
   axisXTitle?: string;
   tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle & {
+  style?: LineChartStyle & {
     startAtZero?: boolean;
-    /** Apply to all line series, never columns. */
-    dashed?: boolean;
   };
 }
 

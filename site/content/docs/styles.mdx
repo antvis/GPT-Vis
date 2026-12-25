@@ -36,17 +36,22 @@ chart.render({
 });
 ```
 
-## Dashed lines
+## Line patterns
 
-`style.dashed` is a source preview, not yet available in the released SDK. It affects data lines in line and dual-axes charts and the outlines in area and radar charts. Use `true` for all dashed lines or `false` for all solid lines. Fills, columns, grids, and annotations stay unchanged.
+Source preview for JSON configurations, not yet available in the released SDK or visualization Syntax. Set `style.mark.line.type` to `solid`, `dashed`, or `dotted` for data lines in line and dual-axes charts or outlines in area and radar charts. The renderer chooses the spacing. Fills, points, columns, grids, and annotations stay unchanged.
 
-Line, area, and radar charts also accept a list of exact `data[].group` names. For example, dash only the prior mean and keep all other series solid:
+Line, area, and radar charts can override the pattern by exact `data[].group` name. Other series inherit the chart default or theme:
 
 ```json
-{ "style": { "dashed": ["Prior 7-day mean"] } }
+{
+  "style": {
+    "mark": { "line": { "type": "solid" } },
+    "series": { "Prior 7-day mean": { "line": { "type": "dashed" } } }
+  }
+}
 ```
 
-Dual-axes charts accept only a boolean, not a list of axis titles. Set `style.dashed` on an individual chart, not in ThemeSpec. Omit it to inherit the theme. An explicit `style.mark.line.lineDash` array or JavaScript callback on the chart takes precedence over `style.dashed`.
+Use these settings on an individual chart, not in ThemeSpec. Dual-axes charts support only the chart default, not overrides by axis title. An explicit `style.mark.line.lineDash` array or JavaScript callback on the chart takes precedence over both presets.
 
 ## Category palettes <a id="palette" />
 
