@@ -98,11 +98,7 @@ interface AnnotationSources<T extends object> {
     Partial<
       Pick<
         G2AnnotationContext<T>,
-        | 'sourceMarks'
-        | 'isVisible'
-        | 'deriveVisibleData'
-        | 'requestPointDimming'
-        | 'preserveScaleDomain'
+        'sourceMarks' | 'isVisible' | 'deriveVisibleData' | 'requestPointDimming'
       >
     >;
   g6: Pick<G6AnnotationContext<T>, 'chartType' | 'data'>;

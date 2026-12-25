@@ -581,7 +581,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
-  it('refits visible scatter groups while keeping both axes fixed', async () => {
+  it('rescales both scatter axes and refits the visible groups after legend filtering', async () => {
     const page = await context!.newPage();
     try {
       const errors: string[] = [];
@@ -610,7 +610,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         await stableScreenshot(page, errors);
         return {
           plot: await page.screenshot({ clip: { x: 26, y: 44, width: 454, height: 244 } }),
-          middle: await page.screenshot({ clip: { x: 26, y: 120, width: 454, height: 90 } }),
+          upperRight: await page.screenshot({ clip: { x: 315, y: 65, width: 110, height: 90 } }),
           x: await page.screenshot({ clip: { x: 0, y: 288, width: 480, height: 32 } }),
           y: await page.screenshot({ clip: { x: 0, y: 44, width: 26, height: 244 } }),
         };
@@ -622,20 +622,21 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       };
       const before = await capture();
       const fitPixels = (png: Buffer) => countColor(page, png, [204, 17, 136]);
-      assert.ok((await fitPixels(before.middle)) > 50);
+      assert.ok((await fitPixels(before.plot)) > 100);
+      assert.equal(await fitPixels(before.upperRight), 0);
       const south = await toggle(44);
-      assert.ok(south.x.equals(before.x) && south.y.equals(before.y));
-      assert.equal(await fitPixels(south.middle), 0);
-      assert.ok((await fitPixels(south.plot)) > 100);
-      assert.ok((await toggle(44)).plot.equals(before.plot));
+      assert.ok(!south.x.equals(before.x), 'X should rescale to South');
+      assert.ok(!south.y.equals(before.y), 'Y should rescale to South');
+      // The descending pooled fit becomes an ascending line across the rescaled plot.
+      assert.ok((await fitPixels(south.upperRight)) > 50);
+      assert.deepEqual(await toggle(44), before);
       const east = await toggle(110);
-      assert.ok(east.x.equals(before.x) && east.y.equals(before.y));
       assert.equal(await fitPixels(east.plot), 0, 'No fit or label for a single distinct X');
       assert.ok(
         (await countColor(page, east.plot, [31, 120, 75])) > 10,
         'East regains its opacity',
       );
-      assert.ok((await toggle(110)).plot.equals(before.plot));
+      assert.deepEqual(await toggle(110), before);
     } finally {
       await page.close();
     }

@@ -1938,7 +1938,7 @@ describe('G2 native annotation adapter', () => {
     expect(draw()).toEqual([[], [], [], [], [], [], [[[20, 80]]]]);
   });
 
-  it('only dims points and preserves domains for a valid fit in the current render', () => {
+  it('dims points only for a valid fit without overriding the source scales', () => {
     const data = [
       { x: 1, y: 3 },
       { x: 2, y: 5 },
@@ -1958,14 +1958,10 @@ describe('G2 native annotation adapter', () => {
     const cleanup = bind();
     const source = () => (chart.options() as Options).children[0];
     expect(source().style.fillOpacity).toBe(0.3);
-    expect(source().scale).toMatchObject({ x: { domain: [1, 2] }, y: { domain: [3, 5] } });
+    expect(source().scale).toEqual({ y: { nice: true } });
     cleanup();
     expect((chart.options() as Options).style).toEqual({ fillOpacity: 0.88 });
     expect((chart.options() as Options).scale).toEqual({ y: { nice: true } });
-    data[1] = { x: 4, y: -7 };
-    const reset = bind();
-    expect(source().scale).toMatchObject({ x: { domain: [1, 4] }, y: { domain: [-7, 3] } });
-    reset();
     data[1].x = 1;
     bind();
     expect(source().style).toEqual({ fillOpacity: 0.88 });

@@ -247,7 +247,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 [`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
 
-In a standalone scatter plot, toggling groups in the legend refits the line to the visible rows without changing either axis domain. The shared legend in a facet shows colors but does not filter rows.
+In a standalone scatter plot, toggling groups in the legend automatically rescales the axes and refits the line to the visible rows. Facets share axis domains. Their shared legend shows colors but does not filter rows.
 
 The line spans the visible X range without expanding the axes. With fewer than two distinct visible X values, the line and its label disappear and points regain their original opacity. Constant Y produces a horizontal line.
 

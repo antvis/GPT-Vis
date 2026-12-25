@@ -8,37 +8,6 @@ it('merges finite bounds without mutating the original domain', () => {
   expect(initial).toEqual([0, 10]);
 });
 
-it('preserves only requested numeric axes without replacing explicit domains', () => {
-  const mark: MarkOptions = {
-    encode: { x: 'time', y: 'value' },
-    scale: { x: { nice: true }, y: { domain: [0, 5] } },
-  };
-  const mapping = {
-    x: 'time' as const,
-    y: 'value' as const,
-    data: [
-      { time: 3, value: 9 },
-      { time: 1, value: 1 },
-    ],
-  };
-  extendSourceScales([mark], mapping, [], new Set(['y']));
-  expect(mark.scale).toEqual({ x: { nice: true }, y: { domain: [0, 5] } });
-  extendSourceScales([mark], mapping, [], new Set(['x']));
-  expect(mark.scale?.x).toMatchObject({ nice: true, domain: [1, 3] });
-});
-
-it('combines a preserved source domain with explicit annotation extents', () => {
-  const mark: MarkOptions = { encode: { x: 'time', y: 'value' } };
-  extendSourceScales(
-    [mark],
-    { x: 'time', y: 'value', data: [{ time: 1, value: 25 }] },
-    [{ axis: 'y', bounds: [10, 20] }],
-    new Set(['y']),
-  );
-  expect(mark.scale?.y.domain).toEqual([10, 25]);
-  expect(mark.scale?.x).toBeUndefined();
-});
-
 it('combines source values, existing domain constraints and annotation extents on the shared axis', () => {
   const marks: MarkOptions[] = [
     { encode: { x: 'time', y: 'value' }, scale: { y: { nice: true, domain: [3, 90] } } },

@@ -3,10 +3,7 @@ import { axisPosition, finiteValue } from '../utils';
 import { path } from './path';
 
 export const trendLine: AnnotationComponent<'trendLine'> = {
-  g2: (
-    annotations,
-    { mapping: { x, y, data }, deriveVisibleData, requestPointDimming, preserveScaleDomain },
-  ) => {
+  g2: (annotations, { mapping: { x, y, data }, deriveVisibleData, requestPointDimming }) => {
     for (const { method = 'linear' } of annotations) {
       if (method !== 'linear')
         throw new Error('Invalid annotation: trendLine method must be linear.');
@@ -16,7 +13,6 @@ export const trendLine: AnnotationComponent<'trendLine'> = {
     const endpoints = segment();
     if (!endpoints.length) return [];
     requestPointDimming?.(() => segment().length > 0);
-    preserveScaleDomain?.(['x', 'y']);
     return annotations.flatMap(({ label, style }) =>
       path.create({ data: endpoints, label, style }, { segment }),
     );

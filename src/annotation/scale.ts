@@ -41,15 +41,11 @@ export function extendSourceScales<T extends object>(
   marks: MarkOptions[],
   mapping: G2AnnotationContext<T>['mapping'],
   extents: AxisExtent[],
-  preserved?: ReadonlySet<AxisExtent['axis']>,
 ) {
   const domains: Domains = {};
   for (const axis of ['x', 'y'] as const) {
     const additions = extents.filter((extent) => extent.axis === axis);
-    if (!additions.length) {
-      // An explicit domain is already stable across legend filters.
-      if (!preserved?.has(axis) || marks.some((mark) => mark.scale?.[axis]?.domain)) continue;
-    }
+    if (!additions.length) continue;
 
     let bounds = mergeBounds(
       [Infinity, -Infinity],
