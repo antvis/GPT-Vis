@@ -1,43 +1,35 @@
 name: Publish to npm (SSR)
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 'npm publish tag (e.g. beta, next, latest)'
-        required: false
-        default: ''
+  push:
+    tags:
+      - 'ssr-[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
-  release-ssr:
+  release:
+    if: github.event.deleted != true
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bindings/gpt-vis-ssr
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Install dependencies
-        working-directory: bindings/gpt-vis-ssr
-        run: pnpm install
-
-      - name: Build
-        working-directory: bindings/gpt-vis-ssr
-        run: pnpm build
-
-      - name: Publish to npm
-        working-directory: bindings/gpt-vis-ssr
+      - name: Validate SSR version
         run: |
-          if [ -n "${{ inputs.tag }}" ]; then
-            pnpm publish --no-git-checks --access public --tag ${{ inputs.tag }}
-          else
-            pnpm publish --no-git-checks --access public
-          fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          version=$(node -p "require('./package.json').version")
+          [[ "$GITHUB_REF_NAME" == "ssr-$version" ]]
+
+      - run: npm install
+      - run: npm run check:ssr
+      - name: Publish to npm
+        run: npm publish --access public
