@@ -9,6 +9,7 @@ import {
   type Page,
 } from 'playwright';
 import { afterAll, beforeAll, describe, it } from 'vitest';
+import type * as GPTVisModule from '../../src';
 import type { Bullet as BulletFactory, GPTVis as GPTVisConstructor } from '../../src';
 import { visualCases } from './cases';
 import type { VisualFixture } from './fixture';
@@ -320,9 +321,8 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
         );
         await page.addScriptTag({ path: bundle });
         await page.evaluate((type) => {
-          const { Column, Line, Histogram } = (
-            window as unknown as { GPTVis: typeof import('../../src') }
-          ).GPTVis;
+          const { Column, Line, Histogram } = (window as unknown as { GPTVis: typeof GPTVisModule })
+            .GPTVis;
           if (type === 'Column') {
             Column({ container: 'body > #chart' }).render({
               data: [
@@ -414,10 +414,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       await page.mouse.move(track.x, track.y);
       await tip.waitFor({ state: 'visible' });
       const text = (await tip.innerText()).replace(/\s+/g, ' ');
-      assert.match(
-        text,
-        /North Actual 15 Target 68 Range 1 0 - 25 Range 2 25 - 80 Range 3 80 - 100 Gain 112 users/,
-      );
+      assert.equal(text, 'North Actual 15 Target 68 Gain 112 users');
       await page.getByRole('button', { name: 'Outside' }).hover();
       await tip.waitFor({ state: 'hidden' });
       await page.touchscreen.tap(track.x, track.y);
@@ -428,6 +425,51 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       await touch.close();
     }
   }, 20_000);
+
+  it('keeps mini bullet values visible outside clipped rows and releases the tooltip', async () => {
+    const touch = await browser!.newContext({ ...browserOptions, hasTouch: true });
+    try {
+      const page = await touch.newPage();
+      page.setDefaultTimeout(3000);
+      await page.setContent(
+        '<div id="chart" style="width:291px;height:76px;overflow:hidden"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      const chart = await page.evaluateHandle(() => {
+        const { Bullet } = (window as unknown as { GPTVis: { Bullet: typeof BulletFactory } })
+          .GPTVis;
+        const chart = Bullet({ container: '#chart' });
+        chart.render({
+          mini: true,
+          data: [
+            { category: 'Jan', measures: [820], targets: [740, 900], ranges: [500, 1000] },
+            { category: 'Feb', measures: [410], targets: [370] },
+          ],
+          tooltip: { format: '.1f' },
+        });
+        return chart;
+      });
+      await nextPaint(page);
+      const tip = page.locator('body > .g2-tooltip');
+      await page.mouse.move(150, 22);
+      await tip.waitFor({ state: 'visible' });
+      assert.equal(
+        (await tip.innerText()).replace(/\s+/g, ' '),
+        'Jan Actual 820.0 Target 740.0 Target 2 900.0',
+      );
+      const box = await tip.boundingBox();
+      assert.ok(box && box.y >= 84 && box.y + box.height <= VIEWPORT.height);
+      await page.mouse.move(150, 100);
+      await tip.waitFor({ state: 'detached' });
+      await page.touchscreen.tap(150, 49);
+      await nextPaint(page);
+      assert.equal((await tip.innerText()).replace(/\s+/g, ' '), 'Feb Actual 410.0 Target 370.0');
+      await chart.evaluate((instance) => instance.destroy());
+      assert.equal(await page.locator('.g2-tooltip').count(), 0);
+    } finally {
+      await touch.close();
+    }
+  }, 15_000);
 
   it('aligns category details after sorting, filtering, and auto-fit', async () => {
     const page = await context!.newPage();

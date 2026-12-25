@@ -1,8 +1,7 @@
 import type { PluginOptions } from '@antv/g6';
-import type { CompactMode } from '../compact';
 
-export function getChartTitle(title?: string, subtitle?: string, compact?: CompactMode) {
-  return title && !compact?.enabled ? { title, subtitle } : '';
+export function getChartTitle(title?: string, subtitle?: string) {
+  return title ? { title, subtitle } : '';
 }
 
 /** Keep the title plugin's canvas and graph padding in step with its typography. */

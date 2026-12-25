@@ -114,11 +114,11 @@ style
   });
 });
 
-describe('render - compact line', () => {
+describe('render - mini line', () => {
   it('shows a lone point without duplicating its tooltip', () => {
     const chart = Line(options);
-    const item = { time: 1, value: 1000, valueLabel: '1,000' };
-    chart.render({ data: [item], compact: true });
+    const item = { time: 1, value: 1000 };
+    chart.render({ data: [item], mini: true });
     const [line, point] = chartOptions.at(-1).children;
     expect(line.tooltip.items[0](item)).toEqual({ name: 1, value: '1,000' });
     expect(point).toMatchObject({ type: 'point', tooltip: false });
@@ -126,16 +126,16 @@ describe('render - compact line', () => {
     chart.destroy();
   });
 
-  it('restores the regular line and its points after a static thumbnail', () => {
-    const chart = Line({ ...options, width: 120, height: 28 });
+  it('restores the regular line and its points after a mini chart', () => {
+    const chart = Line({ ...options, width: 240, height: 96 });
     const data = [
       { time: 1, value: 1000 },
       { time: 2, value: 1001 },
     ];
-    chart.render({ data, compact: true, tooltip: false });
+    chart.render({ data, mini: true });
     expect(chartOptions.at(-1)).toMatchObject({
-      interaction: { tooltip: false },
-      children: [{ type: 'line', animate: false, tooltip: false }],
+      interaction: { tooltip: { series: true } },
+      children: [{ type: 'line', animate: false, tooltip: { items: expect.any(Array) } }],
     });
 
     chart.render({ data, title: 'Visible' });

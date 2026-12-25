@@ -1,5 +1,5 @@
-import { compactTrendExample, compactTrendOptions } from './compact-trends';
 import { lineTypePreview, seriesLineTypeOptions } from './line-style';
+import { miniTrendExample, miniTrendOptions } from './mini-trends';
 
 const stackedPower = {
   type: 'area',
@@ -89,7 +89,7 @@ export const areaChartData = {
             valueType: 'number',
             description: 'Data value.',
           },
-          ...compactTrendOptions,
+          ...miniTrendOptions,
           {
             property: 'data.group',
             type: 'optional',
@@ -177,7 +177,7 @@ export const areaChartData = {
       },
       dsl: 'vis area\ndata\n  - time 2018\n    value 201\n  - time 2019\n    value 221\n  - time 2020\n    value 307\n  - time 2021\n    value 460\n  - time 2022\n    value 620\n  - time 2023\n    value 830\n  - time 2024\n    value 1080\ntitle "EV Sales Trend"\naxisXTitle Year\naxisYTitle "Sales (10K)"',
     },
-    compactTrendExample('Conversion rate with time and range labels', 'area', 'detail'),
+    miniTrendExample('Conversion rate with time and range labels', 'area', 'detail'),
     {
       title: 'Stacked areas',
       description: 'Stacked areas',

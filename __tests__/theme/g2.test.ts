@@ -90,6 +90,11 @@ describe('G2 line mark styles', () => {
 });
 
 describe('G2 theme mapping', () => {
+  it('provides separate marker, value and focus gaps for G2 legend measurement', () => {
+    const { theme } = getThemeObject('bullet', 'neon-circuit');
+    expect(theme.legendCategory?.itemSpacing).toEqual([6, 0, 0]);
+  });
+
   it.each(['gpt-vis', 'midnight', 'product', 'neon-circuit'] as const)(
     'uses the final shape and background for default outlines in %s',
     (theme) => {

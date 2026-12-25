@@ -3,6 +3,7 @@ import { measureTextWidth } from '@antv/component';
 import type { Chart } from '@antv/g2';
 import { describe, expect, it, vi } from 'vitest';
 import { getAxis } from '../../../src/util/component/axis';
+import { getMini } from '../../../src/util/mini';
 import { Area } from '../../../src/vis/area';
 import { Column } from '../../../src/vis/column';
 import { Histogram } from '../../../src/vis/histogram';
@@ -96,6 +97,51 @@ describe('Cartesian axis label policy', () => {
     expect(options([-8]).valueScale).toMatchObject({ domainMin: -8, domainMax: 0 });
     expect(options([8]).referenceMarks).toHaveLength(0);
     expect(options([-8, 4]).referenceMarks).toHaveLength(1);
+  });
+
+  it.each([true, false])(
+    'keeps both mini bullet labels and a signed scale (transposed: %s)',
+    (transposed) => {
+      const chart = { type: 'bullet', transposed, values: [-8, 4] } as const;
+      const result = getAxis({ chart, mini: getMini(true) });
+      expect(result.valueScale).toMatchObject({
+        domainMin: -8,
+        domainMax: 4,
+        nice: false,
+        tickCount: 3,
+      });
+      expect(result.referenceMarks).toHaveLength(1);
+      for (const axis of [result.axis.x, result.axis.y])
+        expect(axis).toMatchObject({
+          label: true,
+          title: false,
+          grid: false,
+          line: false,
+          tick: false,
+        });
+      expect(result.layout()).toMatchObject({ paddingLeft: 'auto', paddingBottom: 'auto' });
+    },
+  );
+
+  it('measures mini axis titles and skips labels for empty series', () => {
+    const options = {
+      chart: { type: 'line' },
+      data: [{ time: 'Mon', value: 1 }],
+      mini: getMini(true),
+      axisYTitle: 'Sales',
+    } as const;
+    const axisY = { titleFontSize: 18, titleSpacing: 10 };
+    const result = getAxis(options, { axisY });
+    expect(result.axis).toMatchObject({
+      x: { label: true },
+      y: { title: 'Sales', label: true, ...axisY },
+    });
+    expect(result.layout()).toMatchObject({
+      marginLeft: 6,
+      paddingLeft: 'auto',
+      paddingBottom: 'auto',
+    });
+    expect(getAxis({ ...options, data: [] }).axis).toBe(false);
   });
 
   it.each([

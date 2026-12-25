@@ -45,18 +45,16 @@ describe('parse - basic functionality', () => {
     ]);
   });
 
-  it.each(['line', 'area'])('parses compact shorthand and axis labels for %s', (type) => {
-    expect(parse(`vis ${type}\ncompact true\ntooltip false`)).toEqual({
-      type,
-      compact: true,
-      tooltip: false,
-    });
-    expect(parse(`vis ${type}\ncompact\n  axisLabels true\ntooltip\n  format .2`)).toEqual({
-      type,
-      compact: { axisLabels: true },
-      tooltip: { format: '.2' },
-    });
-  });
+  it.each(['line', 'area', 'bullet'])(
+    'parses mini with the existing tooltip format for %s',
+    (type) => {
+      expect(parse(`vis ${type}\nmini true\ntooltip\n  format .2`)).toEqual({
+        type,
+        mini: true,
+        tooltip: { format: '.2' },
+      });
+    },
+  );
 
   it('parses a top-level label format block without changing the boolean shorthand', () => {
     expect(parse('vis bar\nlabel\n  format "+.2f"\ntitle Growth')).toEqual({

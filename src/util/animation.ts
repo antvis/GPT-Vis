@@ -1,5 +1,5 @@
 import type { Chart, stdlib } from '@antv/g2';
-import type { CompactMode } from './compact';
+import type { MiniMode } from './mini';
 import { CHART_STYLE_DEFAULTS } from './tokens';
 
 export type ChartEnterAnimation = 'fadeIn' | 'pathIn' | 'growInX' | 'growInY' | 'waveIn';
@@ -13,9 +13,9 @@ const prefersReducedMotion = (): boolean =>
 export const getChartAnimation = (
   hasRendered: boolean,
   enter?: ChartEnterAnimation | LineAnimation,
-  compact?: CompactMode,
+  mini?: MiniMode,
 ): false | Record<string, unknown> => {
-  if (compact?.enabled || hasRendered || prefersReducedMotion()) return false;
+  if (mini?.enabled || hasRendered || prefersReducedMotion()) return false;
 
   const enterType = typeof enter === 'object' ? resolveLineEnter(enter) : enter;
   return {
