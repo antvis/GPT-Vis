@@ -10,6 +10,7 @@ export const SDK_AVAILABILITY = {
   dumbbell: '1.6.1',
   sideColumns: '1.6.1',
   lineType: 'unreleased',
+  radarZero: 'unreleased',
   histogramBin: CONTINUOUS_HISTOGRAM_SDK,
   histogramBinColor: CONTINUOUS_HISTOGRAM_SDK,
   histogramSeparateZero: CONTINUOUS_HISTOGRAM_SDK,

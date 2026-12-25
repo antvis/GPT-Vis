@@ -18,6 +18,30 @@ const lifestyleComparison = {
   title: 'Healthy Lifestyle Assessment (Unified Scale)',
 };
 
+function regionalChange(align: boolean) {
+  const title = 'Year-over-year change by region (%)';
+  const data = [
+    { name: 'Average order value', value: -8, group: 'East China' },
+    { name: 'Sales', value: 24, group: 'East China' },
+    { name: 'Orders', value: 8, group: 'East China' },
+    { name: 'New buyers', value: 30, group: 'East China' },
+    { name: 'Profit', value: -12, group: 'East China' },
+    { name: 'Average order value', value: 12, group: 'South China' },
+    { name: 'Sales', value: -6, group: 'South China' },
+    { name: 'Orders', value: 20, group: 'South China' },
+    { name: 'New buyers', value: 10, group: 'South China' },
+    { name: 'Profit', value: 15, group: 'South China' },
+  ];
+  const rows = data
+    .map(({ name, value, group }) => `  - name "${name}"\n    value ${value}\n    group "${group}"`)
+    .join('\n');
+  return {
+    sdkCapabilities: ['radarZero'] as const,
+    json: { type: 'radar', align, data, title },
+    dsl: `vis radar\nalign ${align}\ndata\n${rows}\ntitle "${title}"`,
+  };
+}
+
 export const radarChartData = {
   id: 'radar-chart',
   name: 'Radar Chart',
@@ -88,7 +112,7 @@ export const radarChartData = {
             type: 'optional',
             valueType: 'boolean',
             description:
-              'When true, all dimensions share the same scale for direct absolute value comparison; when false, each dimension scales independently. Default is false.',
+              'Set to true to compare values across axes on a shared scale. A solid ring marks zero when the data includes both positive and negative values. By default (false), each axis has its own scale, so the zero positions can differ.',
           },
           {
             property: 'theme',
@@ -187,6 +211,16 @@ export const radarChartData = {
         ...lifestyleComparison,
         style: { series: { B: { line: { type: 'dashed' } } } },
       },
+    },
+    {
+      title: 'Gains and declines on a shared scale',
+      description: 'Values inside the zero ring fell year over year. Values outside it rose.',
+      ...regionalChange(true),
+    },
+    {
+      title: 'Gains and declines on independent scales',
+      description: 'Compare the two regions on each axis using its own zero label.',
+      ...regionalChange(false),
     },
   ],
 };
