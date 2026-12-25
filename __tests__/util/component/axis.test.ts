@@ -42,13 +42,13 @@ describe('radar axes with negative values', () => {
     ['everywhere', Array(3).fill([0, 0]), false],
   ])('marks a shared zero %s', (_, extents, marked) => {
     const { axis } = getAxis({ positions: 3, align: true, extents });
-    const rings = ['−20', '−10', '0', '10', '20', '30'].map((label) => ({ label }));
 
     expect(axis.position.important).toBeUndefined();
     expect(axis.position2.important).toBeUndefined();
     expect(axis.position1.important?.grid ?? false).toBe(marked);
     if (marked) {
-      expect(rings.filter(axis.position1.important.gridFilter)).toEqual([rings[0], rings[2]]);
+      // Only the exact zero counts, also when a format rounds its neighbors to zero.
+      expect([-0.4, -0.2, 0, 0.2, 0.4].filter(axis.position1.tickFilter)).toEqual([-0.4, 0]);
     }
   });
 

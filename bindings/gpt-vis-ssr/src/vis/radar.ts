@@ -89,13 +89,16 @@ function getSignedLabels(index: number) {
  */
 function getZeroRing(stroke: string) {
   return {
-    grid: true,
     // A grid needs two rings. The first tick is the center, where a ring has no size.
-    gridFilter: ({ label }: { label: string }, index: number) => index === 0 || Number(label) === 0,
-    gridStroke: stroke,
-    gridStrokeOpacity: 0.7,
-    gridLineWidth: 1,
-    gridLineDash: [0, 0],
+    tickFilter: (value: unknown, tick: number) => tick === 0 || Number(value) === 0,
+    // The radar styles of the G2 theme take precedence over plain axis options.
+    important: {
+      grid: true,
+      gridStroke: stroke,
+      gridStrokeOpacity: 0.7,
+      gridLineWidth: 1,
+      gridLineDash: [0, 0],
+    },
   };
 }
 
@@ -182,7 +185,7 @@ export async function Radar(options: RadarOptions) {
             lineFill: '#000',
             lineStrokeOpacity: 0.25,
             tickFilter: (_: string, idx: number) => {
-              return !(i !== 0 && idx === 0) || zeroRing;
+              return !(i !== 0 && idx === 0);
             },
             ...(signed && !align ? getSignedLabels(i) : {}),
             tickCount: 4,
@@ -193,8 +196,7 @@ export async function Radar(options: RadarOptions) {
             ...(texture === 'rough'
               ? { titleFontFamily: FontFamily.ROUGH, labelFontFamily: FontFamily.ROUGH }
               : {}),
-            // The radar styles of the G2 theme take precedence over plain axis options.
-            ...(zeroRing ? { important: getZeroRing(theme === 'dark' ? '#fff' : '#000') } : {}),
+            ...(zeroRing ? getZeroRing(theme === 'dark' ? '#fff' : '#000') : {}),
           },
         ];
       }),

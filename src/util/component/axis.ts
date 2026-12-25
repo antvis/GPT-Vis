@@ -221,12 +221,11 @@ function getRadarAxis(
         {
           label: !align || index === 0,
           labelFormatter,
-          tickFilter: (_: string, tick: number) => index === 0 || zeroRing || tick !== 0,
+          tickFilter: (_: unknown, tick: number) => index === 0 || tick !== 0,
           grid: index === 0,
           ...theme.axis,
           ...(signed && !align && getSignedRadarLabels(index)),
-          // The radar styles of the G2 theme take precedence over plain axis options.
-          ...(zeroRing && { important: getZeroRing(theme, labelFormatter) }),
+          ...(zeroRing && getZeroRing(theme)),
         },
       ];
     }),
@@ -253,16 +252,19 @@ function getSignedRadarLabels(index: number) {
  * The zero line of a shared radar scale. G2 styles all rings of one grid alike, so the second axis
  * draws this ring as its own grid. It is no data mark: it has no legend item and no tooltip.
  */
-function getZeroRing(theme: Theme, formatter: (value: number) => string) {
+function getZeroRing(theme: Theme) {
   const { stroke, strokeOpacity, lineWidth, lineDash } = getZeroLine(theme).style;
   return {
-    grid: true,
     // A grid needs two rings. The first tick is the center, where a ring has no size.
-    gridFilter: ({ label }: GridTick, index: number) => index === 0 || label === formatter(0),
-    gridStroke: stroke,
-    gridStrokeOpacity: strokeOpacity,
-    gridLineWidth: lineWidth,
-    gridLineDash: lineDash,
+    tickFilter: (value: unknown, tick: number) => tick === 0 || Number(value) === 0,
+    // The radar styles of the G2 theme take precedence over plain axis options.
+    important: {
+      grid: true,
+      gridStroke: stroke,
+      gridStrokeOpacity: strokeOpacity,
+      gridLineWidth: lineWidth,
+      gridLineDash: lineDash,
+    },
   };
 }
 
