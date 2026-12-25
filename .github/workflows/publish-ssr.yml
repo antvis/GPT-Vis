@@ -1,43 +1,81 @@
 name: Publish to npm (SSR)
 
 on:
+  push:
+    tags:
+      - 'ssr-[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'npm publish tag (e.g. beta, next, latest)'
-        required: false
-        default: ''
+        description: 'npm dist-tag (run from ai)'
+        type: choice
+        options: [latest, beta, next]
+        default: latest
+
+concurrency: publish-gpt-vis-ssr
+permissions:
+  contents: read
 
 jobs:
-  release-ssr:
+  verify:
+    if: github.event.deleted != true
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bindings/gpt-vis-ssr
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
+      - name: Validate SSR release ref and version
+        env:
+          DIST_TAG: ${{ inputs.tag || 'latest' }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/ai
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { name, version } = require('./package.json');
+          const { GITHUB_EVENT_NAME, GITHUB_REF, DIST_TAG } = process.env;
+          assert.equal(name, '@antv/gpt-vis-ssr');
+          if (DIST_TAG === 'latest') assert.match(version, /^\d+\.\d+\.\d+$/);
+          if (GITHUB_EVENT_NAME === 'push') {
+            assert.equal(GITHUB_REF, `refs/tags/ssr-${version}`);
+          } else {
+            assert.equal(GITHUB_REF, 'refs/heads/ai');
+          }
+          NODE
+      - uses: pnpm/action-setup@v4
         with:
           version: 9
+      - run: pnpm install
+      - run: pnpm run check:ssr
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ssr-package
+          path: bindings/gpt-vis-ssr/antv-gpt-vis-ssr-*.tgz
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Install dependencies
-        working-directory: bindings/gpt-vis-ssr
-        run: pnpm install
-
-      - name: Build
-        working-directory: bindings/gpt-vis-ssr
-        run: pnpm build
-
+  release-ssr:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ssr-package
       - name: Publish to npm
-        working-directory: bindings/gpt-vis-ssr
-        run: |
-          if [ -n "${{ inputs.tag }}" ]; then
-            pnpm publish --no-git-checks --access public --tag ${{ inputs.tag }}
-          else
-            pnpm publish --no-git-checks --access public
-          fi
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DIST_TAG: ${{ inputs.tag || 'latest' }}
+        run: npm publish ./antv-gpt-vis-ssr-*.tgz --ignore-scripts --access public --tag "$DIST_TAG"
