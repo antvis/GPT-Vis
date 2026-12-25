@@ -184,15 +184,7 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       : data[0]?.group !== undefined;
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const { size: pointSize = CHART_STYLE_DEFAULTS.scatterPointSize, ...pointOverrides } =
-      appearance.mark.point;
-    const pointMark = {
-      shape: 'point',
-      lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-      fillOpacity: 0.88,
-      stroke: rendererTheme.view!.viewFill as string,
-      ...pointOverrides,
-    };
+    const { size: pointSize, ...pointMark } = appearance.point.markStyle();
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
@@ -252,11 +244,10 @@ export function createScatter(options: VisualizationOptions, panel?: PanelContex
       }),
       style: {
         ...pointMark,
-        ...(!hasGroupField ? { fill: colors[0] } : {}),
         // G2 falls back to its default radius when the encoded radius is zero.
         ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
-      state: getState({ type: 'scatter' }),
+      state: getState({ type: 'scatter', colorChannel: appearance.point.colorChannel }),
       tooltip: getTooltip({
         type: 'scatter',
         tooltip: config.tooltip,

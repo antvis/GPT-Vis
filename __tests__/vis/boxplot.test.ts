@@ -232,6 +232,16 @@ describe('render - boxplot theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('separates filled outliers from the background without masking hollow outliers', () => {
+    const data = [{ category: 'A', value: 10 }];
+    Boxplot(options).render({ data, theme: 'gpt-vis', style: { backgroundColor: '#eee' } });
+    expect(chartOptions.at(-1).style).toMatchObject({ pointShape: 'point', pointStroke: '#eee' });
+    Boxplot(options).render({ data, theme: 'paper' });
+    expect(chartOptions.at(-1).style.pointShape).toBe('hollow');
+    expect(chartOptions.at(-1).style).not.toHaveProperty('pointStroke');
+  });
+
   it('maps boxplot component and composite mark styles', () => {
     Boxplot(options).render({
       data: [{ category: 'A', value: 10 }],

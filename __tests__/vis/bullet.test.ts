@@ -30,6 +30,14 @@ beforeEach(() => {
 });
 
 describe('bullet rendering', () => {
+  it('keeps the first target in the theme ink color without a data point outline', () => {
+    Bullet(options).render({ ...config, theme: 'midnight' });
+    const { children, theme } = chartOptions.at(-1);
+    const ticks = children.find(({ type }: { type: string }) => type === 'point');
+    expect(ticks.scale.color.range[0]).toBe(theme.label.fill);
+    expect(ticks.style).not.toHaveProperty('stroke');
+  });
+
   it('clears the title on rerender even when a subtitle remains', () => {
     const chart = Bullet(options);
     const data = [{ category: 'West', measures: [30] }];

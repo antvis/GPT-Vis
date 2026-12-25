@@ -6,7 +6,8 @@ type StateOptions =
   | { type: 'line'; lineWidth: number }
   | { type: 'bullet'; ink: string }
   | { type: 'sankey'; style: { nodeFillOpacity?: number; linkFillOpacity?: number } }
-  | { type: 'scatter' | 'pie' | 'word-cloud' };
+  | { type: 'scatter'; colorChannel: 'fill' | 'stroke' }
+  | { type: 'pie' | 'word-cloud' };
 
 /** State belongs to a mark, even when the interaction is configured on its parent view. */
 export function getState(options: StateOptions) {
@@ -38,7 +39,7 @@ export function getState(options: StateOptions) {
         active: {
           lineWidth: CHART_STYLE_DEFAULTS.pointActiveLineWidth,
           stroke: (_datum: unknown, _index: number, _data: unknown[], element: any) =>
-            element?.style?.fill || element?.style?.stroke,
+            element?.style?.[options.colorChannel],
           fillOpacity: 1,
           zIndex: 10,
         },
