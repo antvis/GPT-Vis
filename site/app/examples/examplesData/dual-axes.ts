@@ -1,39 +1,30 @@
+import { lineTypeOption, lineTypePreview } from './line-style';
+
+const monthlySales = {
+  type: 'dual-axes',
+  categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  series: [
+    {
+      type: 'column',
+      axisYTitle: 'Sales (10K)',
+      data: [820, 650, 780, 860, 920, 1350, 890, 850, 960, 1100, 2180, 1250],
+    },
+    {
+      type: 'line',
+      axisYTitle: 'Profit (%)',
+      data: [12, 10, 13, 14, 15, 18, 14, 13, 15, 16, 22, 17],
+    },
+  ],
+  title: 'Monthly Sales & Profit Rate',
+  axisXTitle: 'Month',
+};
+
 export const dualAxesData = {
   id: 'dual-axes',
   name: 'Dual Axes Chart',
   galleryDsl:
     'vis dual-axes\ncategories\n  - Jan\n  - Feb\n  - Mar\n  - Apr\n  - May\n  - Jun\n  - Jul\n  - Aug\n  - Sep\n  - Oct\n  - Nov\n  - Dec\nseries\n  - type column\n    axisYTitle "Sales (10K)"\n    data\n      - 820\n      - 650\n      - 780\n      - 860\n      - 920\n      - 1350\n      - 890\n      - 850\n      - 960\n      - 1100\n      - 2180\n      - 1250\n  - type line\n    axisYTitle "Profit (%)"\n    data\n      - 12\n      - 10\n      - 13\n      - 14\n      - 15\n      - 18\n      - 14\n      - 13\n      - 15\n      - 16\n      - 22\n      - 17\ntitle "Monthly Sales & Profit Rate"\naxisXTitle Month',
-  galleryJson: {
-    type: 'dual-axes',
-    categories: [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ],
-    series: [
-      {
-        type: 'column',
-        axisYTitle: 'Sales (10K)',
-        data: [820, 650, 780, 860, 920, 1350, 890, 850, 960, 1100, 2180, 1250],
-      },
-      {
-        type: 'line',
-        axisYTitle: 'Profit (%)',
-        data: [12, 10, 13, 14, 15, 18, 14, 13, 15, 16, 22, 17],
-      },
-    ],
-    title: 'Monthly Sales & Profit Rate',
-    axisXTitle: 'Month',
-  },
+  galleryJson: monthlySales,
   description:
     'A dual-axes chart is a combination chart that combines two different chart types, typically displaying a column chart and a line chart together. By using two vertical Y-axes (left and right) in one chart, it corresponds to different numerical dimensions. The column chart shows the magnitude or quantity of one set of data, while the line chart shows the trend of another set of data. Dual-axes charts are ideal for simultaneously displaying trends of different types of data.',
   knowledge: {
@@ -121,6 +112,7 @@ export const dualAxesData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
+          lineTypeOption,
           {
             property: 'style.startAtZero',
             type: 'optional',
@@ -135,38 +127,17 @@ export const dualAxesData = {
     {
       title: 'Column and line on separate axes',
       description: 'Column and line on separate axes',
-      json: {
-        type: 'dual-axes',
-        categories: [
-          'Jan',
-          'Feb',
-          'Mar',
-          'Apr',
-          'May',
-          'Jun',
-          'Jul',
-          'Aug',
-          'Sep',
-          'Oct',
-          'Nov',
-          'Dec',
-        ],
-        series: [
-          {
-            type: 'column',
-            axisYTitle: 'Sales (10K)',
-            data: [820, 650, 780, 860, 920, 1350, 890, 850, 960, 1100, 2180, 1250],
-          },
-          {
-            type: 'line',
-            axisYTitle: 'Profit (%)',
-            data: [12, 10, 13, 14, 15, 18, 14, 13, 15, 16, 22, 17],
-          },
-        ],
-        title: 'Monthly Sales & Profit Rate',
-        axisXTitle: 'Month',
-      },
+      json: monthlySales,
       dsl: 'vis dual-axes\ncategories\n  - Jan\n  - Feb\n  - Mar\n  - Apr\n  - May\n  - Jun\n  - Jul\n  - Aug\n  - Sep\n  - Oct\n  - Nov\n  - Dec\nseries\n  - type column\n    axisYTitle "Sales (10K)"\n    data\n      - 820\n      - 650\n      - 780\n      - 860\n      - 920\n      - 1350\n      - 890\n      - 850\n      - 960\n      - 1100\n      - 2180\n      - 1250\n  - type line\n    axisYTitle "Profit (%)"\n    data\n      - 12\n      - 10\n      - 13\n      - 14\n      - 15\n      - 18\n      - 14\n      - 13\n      - 15\n      - 16\n      - 22\n      - 17\ntitle "Monthly Sales & Profit Rate"\naxisXTitle Month',
+    },
+    {
+      title: 'Sales columns with a dashed profit rate',
+      description: 'The default line pattern applies to the profit rate, not the sales columns.',
+      ...lineTypePreview,
+      json: {
+        ...monthlySales,
+        style: { mark: { line: { type: 'dashed' } } },
+      },
     },
     {
       title: 'One column series and two line series',

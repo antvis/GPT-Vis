@@ -1,8 +1,8 @@
 import { measureTextWidth } from '@antv/component';
 import type { AxisComponent, Chart, LinearScale, Theme } from '@antv/g2';
 import type { VisualizationOptions } from '../../types';
-import type { CompactMode } from '../compact';
 import { resolveContainer } from '../container';
+import type { MiniMode } from '../mini';
 import { getAxisFormatter, resolveNumberFormatter } from '../number-format';
 import { CHART_FONT_FAMILY } from '../tokens';
 
@@ -22,10 +22,17 @@ type CartesianAxisOptions = {
 
 type TimeAxisOptions = CartesianAxisOptions & {
   chart: { type: 'line' | 'area' };
-  compact: CompactMode;
-  data: readonly { time: string | number; value: number; valueLabel?: string }[];
+  mini: MiniMode;
+  data: readonly { time: string | number; value: number }[];
   extent?: ReturnType<typeof getPaddedExtent>;
 };
+
+type BulletAxisOptions = CartesianAxisOptions & {
+  chart: Extract<AxisChart, { type: 'bullet' }>;
+  mini: MiniMode;
+};
+
+type MiniAxisOptions = TimeAxisOptions | BulletAxisOptions;
 
 type IntervalAxisChart = {
   type: 'bar' | 'column' | 'waterfall';
@@ -77,6 +84,8 @@ type GridTick = { label: string };
 type RadarAxisOptions = {
   positions: number;
   align: boolean;
+  /** Raw [min, max] of each axis, including zero. */
+  extents?: readonly (readonly [number, number])[];
   axisYFormat?: string;
   locale?: string;
 };
@@ -94,35 +103,101 @@ export function getAxis(options: RadarAxisOptions, theme?: Theme): ReturnType<ty
 export function getAxis(
   options: TimeAxisOptions,
   theme?: Theme,
-): ReturnType<typeof getCompactTimeAxis> | ReturnType<typeof getCartesianAxis>;
+): ReturnType<typeof getMiniTimeAxis> | ReturnType<typeof getCartesianAxis>;
+export function getAxis(
+  options: BulletAxisOptions,
+  theme?: Theme,
+): ReturnType<typeof getMiniBulletAxis> | ReturnType<typeof getCartesianAxis>;
 export function getAxis(
   options: CartesianAxisOptions,
   theme?: Theme,
 ): ReturnType<typeof getCartesianAxis>;
 export function getAxis(
-  options: CartesianAxisOptions | TimeAxisOptions | RadarAxisOptions | MatrixAxisOptions,
+  options: CartesianAxisOptions | MiniAxisOptions | RadarAxisOptions | MatrixAxisOptions,
   theme: Theme = {},
 ) {
   if ('rows' in options) return getMatrixAxis(options, theme);
-  if ('compact' in options && options.compact.enabled) {
-    switch (options.chart.type) {
-      case 'line':
-      case 'area':
-        return getCompactTimeAxis(options);
-    }
+  if ('mini' in options && options.mini.enabled) {
+    return isBulletAxis(options)
+      ? getMiniBulletAxis(options, theme)
+      : getMiniTimeAxis(options, theme);
   }
   return 'positions' in options ? getRadarAxis(options, theme) : getCartesianAxis(options, theme);
 }
 
-function getCompactTimeAxis(options: TimeAxisOptions) {
-  const { compact, data, extent } = options;
+function isBulletAxis(options: MiniAxisOptions): options is BulletAxisOptions {
+  return options.chart.type === 'bullet';
+}
+
+function miniAxes(options: MiniAxisOptions, theme: Theme) {
+  const bullet = isBulletAxis(options);
+  // G2 measures the positional theme but renders the channel theme. With no outer
+  // margin, both passes need the same title spacing and font size.
+  function channel(key: 'x' | 'y', title: string | false = false) {
+    const style = key === 'x' ? theme.axisX : theme.axisY;
+    return {
+      label: true,
+      title,
+      line: false,
+      tick: false,
+      ...((key === 'x' || bullet) && { grid: false }),
+      ...((key === 'x' || !bullet) && { labelSpacing: bullet ? 10 : 4 }),
+      ...(title && { titleSpacing: style?.titleSpacing, titleFontSize: style?.titleFontSize }),
+    };
+  }
+  const x = channel('x', options.axisXTitle);
+  const y = channel('y', options.axisYTitle);
+  const transposed = bullet && options.chart.transposed;
+  const left = transposed ? x : y;
+  const edge = bullet ? 2 : 4;
+  // Vertical value labels straddle the plot endpoints. Time scales with a padded
+  // domain already leave room for the extrema inside the plot.
+  const endGap =
+    !transposed && (bullet || !options.extent)
+      ? Math.ceil(Number(theme.axisY?.labelFontSize ?? 12) / 2) + 2
+      : edge;
   return {
-    axis: compact.axisLabels && data.length > 0 && sparseTimeLabels(options),
+    x,
+    y,
+    layout: () => ({
+      ...(left.title && { marginLeft: 6 }),
+      paddingLeft: 'auto',
+      paddingRight: !bullet ? 6 : edge,
+      paddingTop: endGap,
+      paddingBottom: 'auto',
+    }),
+  };
+}
+
+function getMiniBulletAxis(options: BulletAxisOptions, theme: Theme) {
+  // Preserve the regular bullet domain and zero line.
+  const { axis, valueScale, referenceMarks } = getCartesianAxis(options, theme);
+  const { x, y, layout } = miniAxes(options, theme);
+  return {
+    axis: {
+      x: { ...axis.x, ...x },
+      y: { ...axis.y, ...y },
+    },
+    valueScale: { ...valueScale, nice: false, tickCount: 3 },
+    referenceMarks,
+    layout,
+  };
+}
+
+function getMiniTimeAxis(options: TimeAxisOptions, theme: Theme) {
+  const { data, extent } = options;
+  const { x, y, layout } = miniAxes(options, theme);
+  const labels = data.length > 0 && sparseTimeLabels(options);
+  return {
+    axis: labels && {
+      x: { ...labels.x, ...x },
+      y: { ...labels.y, ...y },
+    },
     timeScale: data.every(({ time }) => typeof time === 'number')
       ? { nice: false }
       : { type: 'point', padding: 0 },
     valueScale: { nice: false, zero: !extent, domain: extent?.domain },
-    layout: () => (compact.axisLabels ? { paddingTop: 4, paddingRight: 6 } : { padding: 4 }),
+    layout: labels ? layout : () => ({ padding: 4 }),
     bind: undefined,
     crosshair: undefined,
     measureBottom: undefined,
@@ -132,15 +207,13 @@ function getCompactTimeAxis(options: TimeAxisOptions) {
 function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: TimeAxisOptions) {
   const ticks = extent?.ticks;
   const formatY = getAxisFormatter(axisYFormat, locale);
-  const axis = { title: false, line: false, tick: false, labelAutoRotate: false, labelSpacing: 4 };
   const times = [...new Set(data.map((d) => d.time))];
   if (times.every((time): time is number => typeof time === 'number')) times.sort((a, b) => a - b);
   const last = times.length - 1;
   const dates = times.filter((_, i) => i === 0 || i === Math.floor(last / 2) || i === last);
   return {
     x: {
-      ...axis,
-      grid: false,
+      labelAutoRotate: false,
       labelFormatter: resolveNumberFormatter(axisXFormat),
       tickMethod: () => dates,
       labelTextAlign: (_: unknown, i: number) =>
@@ -153,11 +226,10 @@ function sparseTimeLabels({ data, axisXFormat, axisYFormat, locale, extent }: Ti
               : 'center',
     },
     y: {
-      ...axis,
+      labelAutoRotate: false,
       gridFilter: () => true,
       tickMethod: (min: number, max: number) => ticks ?? [min, max],
-      labelFormatter: (value: number, i: number) =>
-        (ticks && data.find((d) => d.value === ticks[i])?.valueLabel) ?? formatY(value, i, ticks),
+      labelFormatter: (value: number, i: number) => formatY(value, i, ticks),
     },
   };
 }
@@ -203,20 +275,67 @@ function getMatrixAxis(options: MatrixAxisOptions, theme: Theme) {
   return { axis };
 }
 
-function getRadarAxis({ positions, align, axisYFormat, locale }: RadarAxisOptions, theme: Theme) {
+function getRadarAxis(
+  { positions, align, extents = [], axisYFormat, locale }: RadarAxisOptions,
+  theme: Theme,
+) {
+  // Without negative values, zero is the center of every axis.
+  const signed = extents.some(([min]) => min < 0);
   const axis = Object.fromEntries(
-    Array.from({ length: positions }, (_, index) => [
-      index === 0 ? 'position' : `position${index}`,
-      {
-        label: !align || index === 0,
-        labelFormatter: getAxisFormatter(axisYFormat, locale),
-        tickFilter: (_: string, tick: number) => index === 0 || tick !== 0,
-        grid: index === 0,
-        ...theme.axis,
-      },
-    ]),
+    Array.from({ length: positions }, (_, index) => {
+      const labelFormatter = getAxisFormatter(axisYFormat, locale);
+      const [min, max] = extents[index] ?? [0, 0];
+      const zeroRing = align && index === 1 && min < 0 && max > 0;
+      return [
+        index === 0 ? 'position' : `position${index}`,
+        {
+          label: !align || index === 0,
+          labelFormatter,
+          tickFilter: (_: unknown, tick: number) => index === 0 || tick !== 0,
+          grid: index === 0,
+          ...theme.axis,
+          ...(signed && !align && getSignedRadarLabels(index)),
+          ...(zeroRing && getZeroRing(theme)),
+        },
+      ];
+    }),
   );
   return { axis };
+}
+
+/**
+ * With independent scales the center is another value on each axis, so it gets no label. An axis
+ * with negative values keeps the labels that tell its range: zero, the outer end and, if there is
+ * room for it, the lowest value next to the center.
+ */
+function getSignedRadarLabels(index: number) {
+  const keep = (_: unknown, tick: number, ticks: readonly unknown[]) => {
+    const zero = ticks.findIndex((value) => Number(value) === 0);
+    if (tick === 0) return false;
+    return zero < 1 || tick === zero || tick === ticks.length - 1 || (tick === 1 && zero > 2);
+  };
+  // The first axis also draws the grid, so it keeps its ticks.
+  return index === 0 ? { labelFilter: keep } : { tickFilter: keep };
+}
+
+/**
+ * The zero line of a shared radar scale. G2 styles all rings of one grid alike, so the second axis
+ * draws this ring as its own grid. It is no data mark: it has no legend item and no tooltip.
+ */
+function getZeroRing(theme: Theme) {
+  const { stroke, strokeOpacity, lineWidth, lineDash } = getZeroLine(theme).style;
+  return {
+    // A grid needs two rings. The first tick is the center, where a ring has no size.
+    tickFilter: (value: unknown, tick: number) => tick === 0 || Number(value) === 0,
+    // The radar styles of the G2 theme take precedence over plain axis options.
+    important: {
+      grid: true,
+      gridStroke: stroke,
+      gridStrokeOpacity: strokeOpacity,
+      gridLineWidth: lineWidth,
+      gridLineDash: lineDash,
+    },
+  };
 }
 
 /** GPT-Vis policy only; component handles text truncation and overlap hiding. */

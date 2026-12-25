@@ -3,8 +3,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  CompactConfig,
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -16,10 +15,10 @@ import {
   getAxis,
   getChartAnimation,
   getChartTitle,
-  getCompact,
   getInteraction,
   getIsolatedPoints,
   getLegend,
+  getMini,
   getPaddedExtent,
   getState,
   getTooltip,
@@ -27,7 +26,6 @@ import {
   panelColor,
   panelPadding,
   renderChart,
-  seriesTooltipControls,
   type PanelContext,
 } from '../../util';
 
@@ -37,8 +35,6 @@ import {
 export type AreaDataItem = {
   time: string | number;
   value: number;
-  /** Preformatted value for tooltips and compact axis extrema. */
-  valueLabel?: string;
   group?: string;
 };
 
@@ -49,17 +45,17 @@ export interface AreaConfig {
   type?: 'area';
   data: AreaDataItem[];
   stack?: boolean;
-  compact?: CompactConfig;
+  /** Use the built-in miniature chart with simplified axis labels. */
+  mini?: boolean;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
   axisXFormat?: string;
   axisYFormat?: string;
-  legend?: boolean;
-  tooltip?: boolean | TooltipConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
   annotations?: RendererAnnotation<AreaDataItem, 'g2', 'area'>[];
 }
 
@@ -69,8 +65,6 @@ export interface AreaConfig {
 export interface AreaInstance {
   render: (config: AreaConfig) => void;
   destroy: () => void;
-  showTooltip(time: string | number): void;
-  hideTooltip(): void;
 }
 
 const getLinearGradientColor = (color: string, backgroundColor = 'white') =>
@@ -128,16 +122,16 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
 
     const appearance = getThemeObject('area', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const compact = getCompact(config.compact);
+    const mini = getMini(config.mini);
     const hasGroupField = data[0]?.group !== undefined;
     const stacked = stack && hasGroupField;
     // Stacks derive the range after stackY. A shared panel owns its own domain.
-    const extent = compact.enabled && !stacked && !panel ? getPaddedExtent(data) : undefined;
+    const extent = mini.enabled && !stacked && !panel ? getPaddedExtent(data) : undefined;
     const baseline = extent?.domain[0];
     const axis = getAxis(
       {
         chart: { type: 'area' },
-        compact,
+        mini,
         data,
         extent,
         axisXTitle: config.axisXTitle,
@@ -154,19 +148,15 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     );
     const legend = getLegend({
       visible: hasGroupField && !panel?.groups,
-      legend: config.legend,
-      compact,
+      mini,
     });
-    const series = { type: 'area', grouped: hasGroupField, compact } as const;
-    const showTooltip = config.tooltip !== false;
-    const tooltip =
-      showTooltip &&
-      getTooltip({
-        ...series,
-        locale,
-        axisYTitle: config.axisYTitle,
-        tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
-      });
+    const series = { type: 'area', grouped: hasGroupField, mini } as const;
+    const tooltip = getTooltip({
+      ...series,
+      locale,
+      axisYTitle: config.axisYTitle,
+      tooltip: config.tooltip,
+    });
     const areaMark = {
       fillOpacity: CHART_STYLE_DEFAULTS.areaOpacity,
       ...appearance.mark.area,
@@ -187,14 +177,14 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
     chart = createChart({ container, width, height });
 
     const transform = stacked ? [{ type: 'stackY' }] : [];
-    const highlight = hasGroupField && !compact.enabled;
+    const highlight = hasGroupField && !mini.enabled;
     const children: any[] = [
       {
         type: 'area',
-        // Zero can be far outside a compact chart's visible domain.
+        // Zero can be far outside a mini chart's visible domain.
         ...(baseline !== undefined ? { encode: { y1: () => baseline } } : {}),
         style: hasGroupField ? areaMark : { ...areaMark, fill: fillColor },
-        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
+        animate: getChartAnimation(hasRendered, 'fadeIn', mini),
         tooltip: false,
         state: highlight ? getState({ type: 'area', opacity: areaOpacity }) : undefined,
       },
@@ -203,14 +193,14 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         style: hasGroupField
           ? lineMark
           : { lineCap: 'round', lineJoin: 'round', ...lineMark, stroke: colors[0] },
-        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        animate: getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark }, mini),
         tooltip,
         state: highlight ? getState({ type: 'line', lineWidth }) : undefined,
       },
     ];
 
-    const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
-    if (compact.enabled ? isolated : !hasGroupField && data.length <= 24) {
+    const isolated = mini.enabled ? getIsolatedPoints(data) : undefined;
+    if (mini.enabled ? isolated : !hasGroupField && data.length <= 24) {
       const { size: pointSize, ...pointMark } = appearance.point.markStyle();
       children.push({
         type: 'point',
@@ -219,7 +209,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
           y: 'value',
           size: pointSize,
         },
-        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
+        animate: getChartAnimation(hasRendered, 'fadeIn', mini),
         tooltip: false,
         style: { ...pointMark, ...isolated },
       });
@@ -234,8 +224,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       transform,
       children,
-      ...compact.layout,
-      title: getChartTitle(config.title, config.subtitle, compact),
+      title: getChartTitle(config.title, config.subtitle),
       scale: {
         ...(hasGroupField && { color: panelColor(data, colors, panel) }),
         y: panel?.y ?? axis.valueScale ?? { nice: true },
@@ -243,10 +232,10 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       },
       axis: axis.axis,
       ...axis.layout(),
-      ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
-      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      ...(!mini.enabled && panelPadding(panel, axis.measureBottom)),
+      ...mini.layout(config.title),
       legend,
-      interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
+      interaction: getInteraction({ ...series, color: colors[0] }),
       theme: rendererTheme,
     };
 
@@ -255,7 +244,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       renderer: 'g2',
       chartType: 'area',
       locale,
-      compact: compact.enabled,
+      mini: mini.enabled,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
@@ -263,13 +252,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       themeObject: appearance,
     });
     axis.bind?.(chart);
-    if (showTooltip)
-      cleanupInteraction = bindSeriesInteraction(
-        chart,
-        compact,
-        rendererTheme.type,
-        axis.crosshair,
-      );
+    cleanupInteraction = bindSeriesInteraction(chart, mini, rendererTheme.type, axis.crosshair);
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -290,7 +273,6 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    ...seriesTooltipControls(() => chart),
     render: withAnnotationDefaults('area', render),
     destroy,
     fit: () => chart?.forceFit(),

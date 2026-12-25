@@ -3,8 +3,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  CompactConfig,
-  ThemeStyle,
+  SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
   VisualizationTheme,
@@ -16,17 +15,16 @@ import {
   getAxis,
   getChartAnimation,
   getChartTitle,
-  getCompact,
   getInteraction,
   getIsolatedPoints,
   getLegend,
+  getMini,
   getPaddedExtent,
   getTooltip,
   panelAxis,
   panelColor,
   panelPadding,
   renderChart,
-  seriesTooltipControls,
   type PanelContext,
 } from '../../util';
 
@@ -36,8 +34,6 @@ import {
 export type LineDataItem = {
   time: string | number;
   value: number;
-  /** Preformatted value for tooltips and compact axis extrema. */
-  valueLabel?: string;
   group?: string;
 };
 
@@ -47,17 +43,17 @@ export type LineDataItem = {
 export interface LineConfig {
   type?: 'line';
   data: LineDataItem[];
-  compact?: CompactConfig;
+  /** Use the built-in miniature chart with simplified axis labels. */
+  mini?: boolean;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
   axisXFormat?: string;
   axisYFormat?: string;
-  legend?: boolean;
-  tooltip?: boolean | TooltipConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
   annotations?: RendererAnnotation<LineDataItem, 'g2', 'line'>[];
 }
 
@@ -67,8 +63,6 @@ export interface LineConfig {
 export interface LineInstance {
   render: (config: LineConfig) => void;
   destroy: () => void;
-  showTooltip(time: string | number): void;
-  hideTooltip(): void;
 }
 
 /**
@@ -122,13 +116,13 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
 
     const appearance = getThemeObject('line', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const compact = getCompact(config.compact);
+    const mini = getMini(config.mini);
     const hasGroupField = data[0]?.group !== undefined;
-    const extent = compact.enabled && !panel ? getPaddedExtent(data) : undefined;
+    const extent = mini.enabled && !panel ? getPaddedExtent(data) : undefined;
     const axis = getAxis(
       {
         chart: { type: 'line' },
-        compact,
+        mini,
         data,
         extent,
         axisXTitle: config.axisXTitle,
@@ -145,19 +139,15 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
     );
     const legend = getLegend({
       visible: hasGroupField && !panel?.groups,
-      legend: config.legend,
-      compact,
+      mini,
     });
-    const series = { type: 'line', grouped: hasGroupField, compact } as const;
-    const showTooltip = config.tooltip !== false;
-    const tooltip =
-      showTooltip &&
-      getTooltip({
-        ...series,
-        locale,
-        axisYTitle: config.axisYTitle,
-        tooltip: typeof config.tooltip === 'object' ? config.tooltip : undefined,
-      });
+    const series = { type: 'line', grouped: hasGroupField, mini } as const;
+    const tooltip = getTooltip({
+      ...series,
+      locale,
+      axisYTitle: config.axisYTitle,
+      tooltip: config.tooltip,
+    });
     const lineMark = {
       lineWidth: CHART_STYLE_DEFAULTS.lineWidth,
       lineCap: 'round',
@@ -177,12 +167,12 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           ...lineMark,
           ...(!hasGroupField ? { stroke: colors[0] } : {}),
         },
-        animate: getChartAnimation(hasRendered, 'pathIn', compact),
+        animate: getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark }, mini),
       },
     ];
 
-    const isolated = compact.enabled ? getIsolatedPoints(data) : undefined;
-    if (compact.enabled ? isolated : data.length <= (hasGroupField ? 36 : 24)) {
+    const isolated = mini.enabled ? getIsolatedPoints(data) : undefined;
+    if (mini.enabled ? isolated : data.length <= (hasGroupField ? 36 : 24)) {
       const { size: pointSize, ...pointMark } = appearance.point.markStyle();
       children.push({
         type: 'point',
@@ -192,7 +182,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
           size: pointSize,
           ...(hasGroupField ? { color: 'group' } : {}),
         },
-        animate: getChartAnimation(hasRendered, 'fadeIn', compact),
+        animate: getChartAnimation(hasRendered, 'fadeIn', mini),
         tooltip: false,
         style: { ...pointMark, ...isolated },
       });
@@ -206,8 +196,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       data,
       encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       children,
-      ...compact.layout,
-      title: getChartTitle(config.title, config.subtitle, compact),
+      title: getChartTitle(config.title, config.subtitle),
       scale: {
         ...(hasGroupField && { color: panelColor(data, colors, panel) }),
         y: panel?.y ?? axis.valueScale ?? { nice: true },
@@ -215,10 +204,10 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       },
       axis: axis.axis,
       ...axis.layout(),
-      ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
-      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      ...(!mini.enabled && panelPadding(panel, axis.measureBottom)),
+      ...mini.layout(config.title),
       legend,
-      interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
+      interaction: getInteraction({ ...series, color: colors[0] }),
       theme: rendererTheme,
     };
 
@@ -227,7 +216,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       renderer: 'g2',
       chartType: 'line',
       locale,
-      compact: compact.enabled,
+      mini: mini.enabled,
       layout: panel?.layout,
       chart,
       annotations: config.annotations,
@@ -235,13 +224,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       themeObject: appearance,
     });
     axis.bind?.(chart);
-    if (showTooltip)
-      cleanupInteraction = bindSeriesInteraction(
-        chart,
-        compact,
-        rendererTheme.type,
-        axis.crosshair,
-      );
+    cleanupInteraction = bindSeriesInteraction(chart, mini, rendererTheme.type, axis.crosshair);
     renderChart(chart, panel);
     hasRendered = true;
   };
@@ -262,7 +245,6 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
   };
 
   return {
-    ...seriesTooltipControls(() => chart),
     render: withAnnotationDefaults('line', render),
     destroy,
     fit: () => chart?.forceFit(),

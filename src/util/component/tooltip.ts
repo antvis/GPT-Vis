@@ -1,6 +1,5 @@
 import type { Chart } from '@antv/g2';
 import type { TooltipConfig } from '../../types';
-import type { CompactMode } from '../compact';
 import { resolveChartLocale } from '../locale';
 import { getPercentFormatter, getTooltipFormatter } from '../number-format';
 
@@ -9,7 +8,6 @@ type BaseOptions = { tooltip?: TooltipConfig; locale?: string };
 type SeriesOptions = BaseOptions & {
   type: 'line' | 'area' | 'bar' | 'column';
   grouped: boolean;
-  compact?: CompactMode;
   axisYTitle?: string;
 };
 type BoxplotOptions = BaseOptions & { type: 'boxplot' };
@@ -52,15 +50,11 @@ type ChartOptions = BaseOptions &
 
 function seriesTooltip(options: SeriesOptions, formatValue: FormatValue) {
   const key = options.type === 'line' || options.type === 'area' ? 'time' : 'category';
-  const title = options.compact?.enabled ? undefined : options.axisYTitle;
   return {
     items: [
       (row: Record<string, unknown>) => ({
-        name: options.grouped ? row.group : title || row[key],
-        value:
-          key === 'time' && typeof row.valueLabel === 'string'
-            ? row.valueLabel
-            : formatValue(row.value),
+        name: options.grouped ? row.group : options.axisYTitle || row[key],
+        value: formatValue(row.value),
       }),
     ],
   };
@@ -79,34 +73,40 @@ function boxplotTooltip(valueFormatter: FormatValue) {
 
 function bulletTooltip(options: BulletOptions, format: FormatValue) {
   // G2 expects the same number of callbacks for every row, including sparse rows.
-  function slots<K extends 'measures' | 'targets' | 'ranges'>(
-    key: K,
-    itemOf: RowItem<BulletRow[K][number], string>,
-  ) {
-    const count = options.rows.reduce((max, row) => Math.max(max, row[key].length), 0);
+  function slots<T>(itemsOf: (row: BulletRow) => T[], itemOf: RowItem<T, string>) {
+    const count = options.rows.reduce((max, row) => Math.max(max, itemsOf(row).length), 0);
     return Array.from({ length: count }, (_, i) => (row: BulletRow) => {
-      const item = row[key][i];
+      const item = itemsOf(row)[i];
       return item ? itemOf(item) : { name: '', value: '' };
     });
   }
   return {
     title: (row: BulletRow) => row.category,
     items: [
-      ...slots('measures', ({ name, value }) => ({
-        name,
-        value: format(value),
-        color: options.measureColor(name),
-      })),
-      ...slots('targets', ({ name, value, order }) => ({
-        name,
-        value: format(value),
-        color: options.targetColor(order),
-      })),
-      ...slots('ranges', ({ name, from, to }) => ({
-        name,
-        value: `${format(from)} - ${format(to)}`,
-        color: options.ink,
-      })),
+      ...slots(
+        (row) => row.measures,
+        ({ name, value }) => ({
+          name,
+          value: format(value),
+          color: options.measureColor(name),
+        }),
+      ),
+      ...slots(
+        (row) => row.targets,
+        ({ name, value, order }) => ({
+          name,
+          value: format(value),
+          color: options.targetColor(order),
+        }),
+      ),
+      ...slots(
+        (row) => (row.measures.length || row.targets.length ? [] : row.ranges),
+        ({ name, from, to }) => ({
+          name,
+          value: `${format(from)} - ${format(to)}`,
+          color: options.ink,
+        }),
+      ),
     ],
   };
 }
@@ -296,7 +296,7 @@ export function getTooltip<T>(
   return options.title === undefined ? { items } : { title: options.title, items };
 }
 
-export function getCompactTooltipStyle(grouped: boolean) {
+export function getMiniTooltipStyle(layout: 'single' | 'grouped' | 'inline') {
   return {
     position: 'top' as const,
     offset: [0, 6] as [number, number],
@@ -311,17 +311,24 @@ export function getCompactTooltipStyle(grouped: boolean) {
         'font-size': '12px',
         transition: 'none',
       },
-      '.g2-tooltip-list-item-value': { 'white-space': 'nowrap', 'font-weight': '500' },
-      ...(!grouped && {
+      '.g2-tooltip-list-item-value': {
+        'white-space': layout === 'inline' ? 'normal' : 'nowrap',
+        'font-weight': '500',
+      },
+      ...(layout !== 'grouped' && {
         '.g2-tooltip-title': { display: 'none' },
         '.g2-tooltip-list-item-marker': { display: 'none' },
+      }),
+      ...(layout === 'inline' && {
+        '.g2-tooltip-list': { display: 'flex', 'flex-wrap': 'wrap', gap: '2px 12px' },
+        '.g2-tooltip-list-item': { 'column-gap': '4px', 'max-width': '100%' },
       }),
     },
   };
 }
 
-/** Position G2's native marker tooltip without assuming a data field or a series type. */
-export function createCompactTooltipPlacement(chart: Chart) {
+/** Anchor the native tooltip to a hovered band or the active series marker. */
+export function createMiniTooltipPlacement(chart: Chart) {
   let floating: HTMLElement | undefined;
   const dismiss = (event: Event) => {
     if (event.type === 'scroll' && event.target === floating) return;
@@ -336,14 +343,16 @@ export function createCompactTooltipPlacement(chart: Chart) {
     chart.getContainer().appendChild(floating);
     floating = undefined;
   };
-  const position = () => {
+  const position = (band?: { getBounds(): { center: ArrayLike<number> } }) => {
     const container = chart.getContainer();
     const tip = floating ?? container.querySelector<HTMLElement>('.g2-tooltip');
     const { canvas, views } = chart.getContext();
-    const marker = canvas?.getRoot().querySelector('.g2-tooltip-marker');
+    const anchor = band ?? canvas?.getRoot().querySelector('.g2-tooltip-marker');
     const layout = views?.[0]?.layout;
-    if (!tip || !marker || !layout?.innerWidth || !layout.innerHeight) return;
-    const [x, y] = marker.getBounds().center;
+    if (!tip || !anchor || !layout?.innerWidth || !layout.innerHeight) return;
+    const { center } = anchor.getBounds();
+    const x = center[0];
+    const y = center[1];
     const {
       paddingLeft: left = 0,
       paddingTop: top = 0,
@@ -351,8 +360,14 @@ export function createCompactTooltipPlacement(chart: Chart) {
       innerHeight: height,
     } = layout;
     const { offsetWidth: w, offsetHeight: h } = tip;
-    // Reuse G2's cached node outside clipped table cells only while it cannot fit.
-    if (h > container.clientHeight) {
+    const preferBottom = y < top + height / 2;
+    const tipY = Math.max(
+      0,
+      Math.min(preferBottom ? top + height - h : top, container.clientHeight - h),
+    );
+    const overlaps = y + 5 > tipY && y - 5 < tipY + h;
+    // A full-width band, unlike a point, cannot be cleared by shifting horizontally.
+    if (h > container.clientHeight || (band && overlaps)) {
       const doc = container.ownerDocument;
       const viewport = doc.documentElement;
       const rect = container.getBoundingClientRect();
@@ -367,7 +382,6 @@ export function createCompactTooltipPlacement(chart: Chart) {
       tip.style.pointerEvents = scrollable ? 'auto' : 'none';
       if (scrollable) tip.addEventListener('pointerleave', dismiss);
       const below = viewport.clientHeight - rect.bottom;
-      const preferBottom = y < top + height / 2;
       const fitsBelow = below >= h + 4;
       const fitsAbove = rect.top >= h + 4;
       const bottom = fitsBelow === fitsAbove ? preferBottom : fitsBelow;
@@ -378,10 +392,7 @@ export function createCompactTooltipPlacement(chart: Chart) {
     }
     restore();
     if (tip.style.pointerEvents === 'auto') tip.style.pointerEvents = 'none';
-    const edge = y < top + height / 2 ? top + height - h : top;
-    const tipY = Math.max(0, Math.min(edge, container.clientHeight - h));
     // In short cells, try to clear the marker horizontally instead.
-    const overlaps = y + 5 > tipY && y - 5 < tipY + h;
     const preferredX = overlaps ? (x < left + width / 2 ? x + 6 : x - w - 6) : x - w / 2;
     const right = Math.min(container.clientWidth, left + width);
     tip.style.top = `${tipY}px`;

@@ -1,3 +1,23 @@
+import { lineTypePreview, seriesLineTypeOptions } from './line-style';
+
+const lifestyleComparison = {
+  type: 'radar',
+  align: true,
+  data: [
+    { name: 'Sleep Quality', value: 80, group: 'A' },
+    { name: 'Exercise Frequency', value: 30, group: 'A' },
+    { name: 'Balanced Diet', value: 70, group: 'A' },
+    { name: 'Stress Management', value: 50, group: 'A' },
+    { name: 'Social Activity', value: 60, group: 'A' },
+    { name: 'Sleep Quality', value: 60, group: 'B' },
+    { name: 'Exercise Frequency', value: 90, group: 'B' },
+    { name: 'Balanced Diet', value: 40, group: 'B' },
+    { name: 'Stress Management', value: 75, group: 'B' },
+    { name: 'Social Activity', value: 85, group: 'B' },
+  ],
+  title: 'Healthy Lifestyle Assessment (Unified Scale)',
+};
+
 export const radarChartData = {
   id: 'radar-chart',
   name: 'Radar Chart',
@@ -95,8 +115,9 @@ export const radarChartData = {
             valueType: 'string[]',
             description: 'Must be an array of valid color values.',
           },
+          ...seriesLineTypeOptions,
           {
-            property: 'style.lineWidth',
+            property: 'style.mark.line.lineWidth',
             type: 'optional',
             valueType: 'number',
             description: 'Must be a value greater than 0.',
@@ -155,24 +176,17 @@ export const radarChartData = {
     {
       title: 'Unified axis scales',
       description: 'Unified axis scales',
-      json: {
-        type: 'radar',
-        align: true,
-        data: [
-          { name: 'Sleep Quality', value: 80, group: 'A' },
-          { name: 'Exercise Frequency', value: 30, group: 'A' },
-          { name: 'Balanced Diet', value: 70, group: 'A' },
-          { name: 'Stress Management', value: 50, group: 'A' },
-          { name: 'Social Activity', value: 60, group: 'A' },
-          { name: 'Sleep Quality', value: 60, group: 'B' },
-          { name: 'Exercise Frequency', value: 90, group: 'B' },
-          { name: 'Balanced Diet', value: 40, group: 'B' },
-          { name: 'Stress Management', value: 75, group: 'B' },
-          { name: 'Social Activity', value: 85, group: 'B' },
-        ],
-        title: 'Healthy Lifestyle Assessment (Unified Scale)',
-      },
+      json: lifestyleComparison,
       dsl: 'vis radar\nalign true\ndata\n  - name "Sleep Quality"\n    value 80\n    group A\n  - name "Exercise Frequency"\n    value 30\n    group A\n  - name "Balanced Diet"\n    value 70\n    group A\n  - name "Stress Management"\n    value 50\n    group A\n  - name "Social Activity"\n    value 60\n    group A\n  - name "Sleep Quality"\n    value 60\n    group B\n  - name "Exercise Frequency"\n    value 90\n    group B\n  - name "Balanced Diet"\n    value 40\n    group B\n  - name "Stress Management"\n    value 75\n    group B\n  - name "Social Activity"\n    value 85\n    group B\ntitle "Healthy Lifestyle Assessment (Unified Scale)"',
+    },
+    {
+      title: 'Dashed radar comparison',
+      description: 'Profile A uses a solid outline and profile B uses a dashed outline.',
+      ...lineTypePreview,
+      json: {
+        ...lifestyleComparison,
+        style: { series: { B: { line: { type: 'dashed' } } } },
+      },
     },
   ],
 };

@@ -1,5 +1,12 @@
 import type { Theme } from '@antv/g2';
-import type { ChartType, ThemeStyle, ThemeTokens, VisualizationTheme } from '../types';
+import type {
+  ChartType,
+  LineChartStyle,
+  SeriesLineStyle,
+  ThemeStyle,
+  ThemeTokens,
+  VisualizationTheme,
+} from '../types';
 import { CHART_FONT_FAMILY, CHART_STYLE_DEFAULTS, getChartVisualTokens } from '../util';
 import { mergeTheme } from './merge';
 import { resolveTheme } from './resolve';
@@ -23,6 +30,48 @@ const FILLED_POINT_SHAPES = new Set([
   'hexagon',
   'bowtie',
 ]);
+
+type GroupRow = { group?: string };
+
+function applyLineType(
+  type: ChartType,
+  line: Record<string, unknown>,
+  local: LineChartStyle,
+  series?: SeriesLineStyle['series'],
+) {
+  const preset = local.mark?.line?.type;
+  if ((!preset && !series) || local.mark?.line?.lineDash !== undefined) return;
+  if (!['line', 'area', 'radar', 'dual-axes'].includes(type)) return;
+
+  const [length, gap] = CHART_STYLE_DEFAULTS.lineDash;
+  // Round and square caps extend into the gap by half a stroke on each side.
+  const width =
+    typeof line.lineWidth === 'number' ? line.lineWidth : CHART_STYLE_DEFAULTS.lineWidth;
+  const butt = line.lineCap === 'butt';
+  const extra = butt ? 0 : Math.max(0, width - CHART_STYLE_DEFAULTS.lineWidth);
+  const patterns = new Map([
+    ['solid', []],
+    ['dashed', [length, gap + extra]],
+    ['dotted', [butt ? width : 1, width + 3]],
+  ]);
+  const pattern = preset && patterns.get(preset);
+  if (pattern) line.lineDash = pattern;
+  if (!series || type === 'dual-axes') return;
+
+  const overrides = new Map<string, number[]>();
+  for (const [name, style] of Object.entries(series)) {
+    const pattern = patterns.get(style?.line?.type);
+    if (pattern) overrides.set(name, pattern);
+  }
+  if (!overrides.size) return;
+  const fallback = line.lineDash ?? [];
+  line.lineDash = (data: GroupRow | GroupRow[], ...args: unknown[]) => {
+    // G2 passes a series for cartesian lines and one polygon record for radar.
+    const group = (Array.isArray(data) ? data[0] : data)?.group;
+    const pattern = group === undefined ? undefined : overrides.get(group);
+    return pattern ?? (typeof fallback === 'function' ? fallback(data, ...args) : fallback);
+  };
+}
 
 function getPointStyleRules(
   type: ChartType,
@@ -523,7 +572,7 @@ const expandTokens = (t: ThemeTokens): ThemeStyle => ({
     itemLabelFontWeight: t.fontWeight,
     itemLabelLineHeight: t.lineHeight,
     titleSpacing: t.spacingSmall,
-    itemSpacing: t.spacingSmall,
+    itemSpacing: t.spacingSmall === undefined ? undefined : [t.spacingSmall, 0, 0],
     rowPadding: t.spacingSmall,
     colPadding: t.spacingMedium,
   },
@@ -569,7 +618,7 @@ const expandTokens = (t: ThemeTokens): ThemeStyle => ({
 export function getThemeObject(
   type: ChartType,
   theme?: VisualizationTheme,
-  localStyle?: ThemeStyle,
+  localStyle?: SeriesLineStyle,
 ): {
   theme: Theme & { type: 'light' | 'dark' | 'academy' };
   mark: Record<keyof NonNullable<ThemeStyle['mark']>, Record<string, any>>;
@@ -578,7 +627,9 @@ export function getThemeObject(
   tokens: ThemeTokens;
   palette?: readonly string[];
 } {
-  const { baseTheme, tokens, styles } = resolveTheme(type, theme, localStyle);
+  // Series names are data keys, not theme fields subject to mergeTheme filtering.
+  const { series, ...local } = localStyle ?? {};
+  const { baseTheme, tokens, styles } = resolveTheme(type, theme, local);
   // Existing Line/Area/Radar shorthand is normalized before higher-priority styles merge.
   const layers = styles.map((layer) =>
     ['line', 'area', 'radar'].includes(type) && layer?.lineWidth !== undefined
@@ -611,6 +662,7 @@ export function getThemeObject(
     const kind = name as keyof typeof MARK_KEYS | keyof typeof COMPOSITE_KEYS;
     mark[kind] = pickStyle(style.mark?.[kind], keys);
   }
+  applyLineType(type, mark.line, local, series);
   const axisStyle = pickStyle(style.axis, AXIS_KEYS);
   const titleStyle = pickStyle(style.title, TITLE_KEYS);
   const legendStyle = pickStyle(style.legend, LEGEND_KEYS);

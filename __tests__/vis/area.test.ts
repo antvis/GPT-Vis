@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Area } from '../../src/vis/area';
 import { chartOptions } from '../helpers/renderers';
 
@@ -89,21 +90,21 @@ data
   });
 });
 
-describe('render - compact area', () => {
+describe('render - mini area', () => {
   const data = [
     { time: 1, value: 1000 },
     { time: 2, value: 1001 },
   ];
 
-  it('uses the padded lower bound only while rendering a compact area', () => {
-    const chart = Area({ ...options, width: 120, height: 28 });
-    chart.render({ data, compact: true, tooltip: false });
+  it('uses the padded lower bound only while rendering a mini area', () => {
+    const chart = Area({ ...options, width: 240, height: 96 });
+    chart.render({ data, mini: true });
     const mini = chartOptions.at(-1);
     expect(mini).toMatchObject({
-      interaction: { tooltip: false },
+      interaction: { tooltip: { series: true } },
       children: [
         { type: 'area', animate: false, tooltip: false },
-        { type: 'line', animate: false, tooltip: false },
+        { type: 'line', animate: false, tooltip: { items: expect.any(Array) } },
       ],
     });
     expect(mini.children[0].encode.y1()).toBe(999.9);
@@ -128,7 +129,7 @@ describe('render - compact area', () => {
       { time: 1, group: 'B', value: 80 },
       { time: 2, group: 'A', value: 30 },
     ];
-    chart.render({ compact: true, stack: true, data: series });
+    chart.render({ mini: true, stack: true, data: series });
     const view = chartOptions.at(-1);
     expect(view.transform).toEqual([{ type: 'stackY' }]);
     expect(view.scale.y.domain).toBeUndefined();
@@ -187,6 +188,39 @@ describe('render - area theme', () => {
     chart.render({ data: [{ time: '001234', value }], axisXFormat: ',d' });
     expect(chartOptions.at(-1).axis.x.labelFormatter).toBeUndefined();
     expect(chartOptions.at(-1).axis.y.labelFormatter(value)).toBe('711.54亿');
+  });
+
+  it.each([true, false])('dashes only the selected outline with stack=%s', (stack) => {
+    const data = [1, 2].flatMap((time) => [
+      { time, value: time, group: 'Actual' },
+      { time, value: time + 1, group: 'Prior' },
+    ]);
+    Area(options).render({
+      data,
+      stack,
+      style: { series: { Prior: { line: { type: 'dashed' } } } },
+    });
+    const [area, line] = chartOptions.at(-1).children;
+    expect(area.style).not.toHaveProperty('lineDash');
+    expect(area.animate.enter.type).toBe('fadeIn');
+    expect(line.style.lineDash([data[0], data[2]])).toEqual([]);
+    expect(line.style.lineDash([data[1], data[3]])).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line.animate.enter.type).toBeTypeOf('function');
+  });
+
+  it('dashes a single outline without affecting points or the fill', () => {
+    Area(options).render({
+      data: [
+        { time: 1, value: 2 },
+        { time: 2, value: 3 },
+      ],
+      style: { mark: { line: { type: 'dashed' } } },
+    });
+    const [area, line, point] = chartOptions.at(-1).children;
+    expect(line.style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+    expect(line.animate.enter.type).toBe('fadeIn');
+    expect(area.style).not.toHaveProperty('lineDash');
+    expect(point.style).not.toHaveProperty('lineDash');
   });
 
   it('maps area styles to its area, line and point children', () => {

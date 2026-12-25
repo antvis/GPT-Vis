@@ -36,6 +36,23 @@ chart.render({
 });
 ```
 
+## Line patterns
+
+Source preview for JSON configurations, not yet available in the released SDK or visualization Syntax. Set `style.mark.line.type` to `solid`, `dashed`, or `dotted` for data lines in line and dual-axes charts or outlines in area and radar charts. The renderer chooses the spacing. Fills, points, columns, grids, and annotations stay unchanged.
+
+Line, area, and radar charts can override the pattern by exact `data[].group` name. Other series inherit the chart default or theme:
+
+```json
+{
+  "style": {
+    "mark": { "line": { "type": "solid" } },
+    "series": { "Prior 7-day mean": { "line": { "type": "dashed" } } }
+  }
+}
+```
+
+Use these settings on an individual chart, not in ThemeSpec. Dual-axes charts support only the chart default, not overrides by axis title. An explicit `style.mark.line.lineDash` array or JavaScript callback on the chart takes precedence over both presets.
+
 ## Category palettes <a id="palette" />
 
 `style.palette` assigns colors to categories or series. A reusable theme can set the same palette through `tokens.category10` or `tokens.category20`.

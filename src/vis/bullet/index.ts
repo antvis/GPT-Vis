@@ -17,13 +17,16 @@ import type {
   WithFields,
 } from '../../types';
 import {
+  bindMiniTooltip,
   createChart,
   getAxis,
   getBulletMetricNames,
   getChartTitle,
+  getChartVisualTokens,
   getInteraction,
   getLabels,
   getLegend,
+  getMini,
   getState,
   getTooltip,
 } from '../../util';
@@ -44,6 +47,8 @@ export type BulletConfig = {
   data: readonly WithFields<BulletDataItem>[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
+  /** Use the built-in miniature chart with simplified axis labels. */
+  mini?: boolean;
   annotations?: RendererAnnotation<BulletDataItem, 'g2', 'bullet'>[];
   label?: DataLabelConfig;
   title?: string;
@@ -70,10 +75,13 @@ export const Bullet = ({
 }: VisualizationOptions): BulletInstance => {
   let chart: Chart | undefined;
   let cleanupAnnotations: (() => void) | undefined;
+  let cleanupInteraction: (() => void) | undefined;
 
   const destroy = () => {
     cleanupAnnotations?.();
     cleanupAnnotations = undefined;
+    cleanupInteraction?.();
+    cleanupInteraction = undefined;
     chart?.destroy();
     chart = undefined;
   };
@@ -82,17 +90,20 @@ export const Bullet = ({
     destroy();
     chart = createChart({ container, width, height });
     const transposed = config.orientation !== 'vertical';
+    const mini = getMini(config.mini);
+    const thickness = mini.enabled ? 9 : 14;
     const { rows, measures, targets, ranges, values, measureNames, targetSeries } =
-      prepareBulletRows(config.data ?? [], locale);
+      prepareBulletRows(config, locale);
     const appearance = getThemeObject('bullet', config.theme ?? theme, config.style);
     const { theme: rendererTheme } = appearance;
     const categories = rows.map(({ category }) => category);
-    const cartesian = getAxis(
+    const axis = getAxis(
       {
         container,
         chartWidth: width,
         chartHeight: height,
         chart: { type: 'bullet', transposed, values },
+        mini,
         xValues: categories,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
@@ -109,11 +120,6 @@ export const Bullet = ({
     const hasMeasureLegend =
       measures.some(({ order }) => order > 0) || (measures.length > 0 && targets.length > 0);
     const { fill: actualFill, ...intervalStyle } = appearance.mark.interval;
-    const {
-      stroke: targetStroke = ink,
-      size: targetSize = 11,
-      ...pointStyle
-    } = appearance.mark.point;
     const inactive = { animate: false, tooltip: false };
     const fixedSpan = {
       type: 'interval',
@@ -124,15 +130,18 @@ export const Bullet = ({
     const track = {
       ...fixedSpan,
       ...inactive,
-      data: rows.filter(
-        ({ source }) =>
-          source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
-      ),
+      // G2 replays taps by datum. Only the hover band should match the full row.
+      data: rows
+        .filter(
+          ({ source }) =>
+            source.ranges === undefined || (Array.isArray(source.ranges) && !source.ranges.length),
+        )
+        .map(({ category }) => ({ category })),
       style: {
-        fill: ink,
+        fill: mini.enabled ? (actualFill ?? colors[0]) : ink,
         fillOpacity: 0.09,
-        maxWidth: 26,
-        radius: 1,
+        maxWidth: mini.enabled ? thickness : 26,
+        radius: mini.enabled ? (intervalStyle.radius ?? thickness / 2) : 1,
         stroke: 'none',
         pointerEvents: 'none',
       },
@@ -155,7 +164,7 @@ export const Bullet = ({
     };
     const actuals = {
       ...inactive,
-      type: measureInterval(chart, measures, rendererTheme),
+      type: measureInterval(chart, measures, rendererTheme, thickness),
       data: measures,
       encode: { x: 'category', y: 'value', color: 'name' },
       scale: {
@@ -164,20 +173,25 @@ export const Bullet = ({
           range: actualFill ? measureNames.map(() => actualFill) : colors,
         },
       },
-      legend: getLegend({ visible: hasMeasureLegend, type: 'bullet-measure' }),
+      legend: getLegend({ type: 'bullet-measure', visible: hasMeasureLegend, mini }),
       labels: getLabels(rendererTheme, {
         type: 'bullet',
         transposed,
+        mini,
         label: config.label,
         locale,
         hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
       style: {
-        radius: 1,
+        radius: mini.enabled ? thickness / 2 : 1,
         ...intervalStyle,
         pointerEvents: 'none',
       },
     };
+    // G2 draws ticks with a point mark, but they are not themed as data points.
+    const targetSize = mini.enabled ? 6.5 : 11;
+    const targetStroke =
+      appearance.tokens.colorText ?? getChartVisualTokens(rendererTheme.type).textPrimary;
     const targetColor = (order: number) =>
       order === 0 ? targetStroke : colors[(measureNames.length + order - 1) % colors.length];
     const ticks = {
@@ -192,14 +206,31 @@ export const Bullet = ({
           range: targetSeries.map(([order]) => targetColor(order)),
         },
       },
-      legend: getLegend({ visible: true, type: 'bullet-target', shape }),
-      style: {
+      legend: getLegend({
+        type: 'bullet-target',
         shape,
+        visible: targets.length > 0,
+        mini,
+      }),
+      style: {
+        ...(mini.enabled && { lineCap: 'round' }),
         lineWidth: 2,
-        ...pointStyle,
+        shape,
         pointerEvents: 'none',
       },
       zIndex: 1,
+    };
+    // Keep the separator independent of the target color scale and legend.
+    const separator = {
+      ...ticks,
+      encode: { x: 'category', y: 'value', size: targetSize },
+      scale: {},
+      legend: false,
+      style: {
+        ...ticks.style,
+        stroke: rendererTheme.view!.viewFill,
+        lineWidth: ticks.style.lineWidth + 2,
+      },
     };
 
     // Capture one hover band per row without adding synthetic values to the metric scale.
@@ -226,18 +257,28 @@ export const Bullet = ({
       title: getChartTitle(config.title, config.subtitle),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
-        x: { type: 'band', domain: categories },
-        y: { type: 'linear', ...cartesian.valueScale },
+        x: {
+          type: 'band',
+          domain: categories,
+          ...(mini.enabled && { paddingInner: 0, paddingOuter: 0 }),
+        },
+        y: { type: 'linear', ...axis.valueScale },
       },
-      axis: cartesian.axis,
-      interaction: getInteraction({ type: 'bullet' }),
+      axis: axis.axis,
+      ...(mini.enabled && axis.layout()),
+      ...mini.layout(config.title),
+      interaction: getInteraction({
+        type: 'bullet',
+        mini,
+        singleRow: rows.length === 1,
+      }),
       theme: rendererTheme,
       children: [
         track,
         bands,
-        ...cartesian.referenceMarks,
+        ...axis.referenceMarks,
         actuals,
-        ...(targets.length ? [ticks] : []),
+        ...(targets.length ? [separator, ticks] : []),
         hover,
       ],
     } as Parameters<Chart['options']>[0]);
@@ -245,12 +286,14 @@ export const Bullet = ({
       renderer: 'g2',
       chartType: 'bullet',
       locale,
+      mini: mini.enabled,
       tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },
       themeObject: appearance,
     });
+    if (mini.enabled) cleanupInteraction = bindMiniTooltip(chart, 'band');
     chart.render();
   };
   return { render: withAnnotationDefaults('bullet', render), destroy };
@@ -266,7 +309,7 @@ type PreparedRow = {
   ranges: Range[];
 };
 
-function prepareBulletRows(data: readonly BulletDataItem[], locale?: string) {
+function prepareBulletRows({ data = [] }: BulletConfig, locale?: string) {
   const names = getBulletMetricNames(locale);
   const candidates = new Map<string, PreparedRow | undefined>();
   for (const source of data) {
@@ -340,6 +383,7 @@ function measureInterval(
   chart: Chart,
   measures: readonly { order: number; count: number }[],
   theme: Theme,
+  baseWidth: number,
 ) {
   const interval = chart.getContext().library!['mark.interval'] as MarkComponent;
   const mark: MarkComponent = (options) => {
@@ -356,10 +400,11 @@ function measureInterval(
       const size = value.x.map((x, i) => {
         const available = band.getBandWidth(band.invert(Number(x))) * span;
         const { order, count } = measures[i];
-        const maxWidth = Math.min(23, 14 + 5 * (count - 1));
+        const maxWidth = Math.min(23, baseWidth + 5 * (count - 1));
         const fraction = count > 1 ? order / (count - 1) : 0;
         const thickness =
-          (14 + (maxWidth - 14) * fraction) * Math.min(1, (0.88 * available) / maxWidth);
+          (baseWidth + (maxWidth - baseWidth) * fraction) *
+          Math.min(1, (0.88 * available) / maxWidth);
         // G2 normalizes size by canvas width, even after transpose.
         return (thickness * nativeWidth) / span;
       });

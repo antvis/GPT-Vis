@@ -51,7 +51,7 @@ type MeasureLayout = () => { insetTop: number; marginRight?: number };
 type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
-  compact?: boolean;
+  mini?: boolean;
   /** Share one derived value across geometry and styling for each source snapshot. */
   deriveVisibleData<R>(compute: (rows: readonly T[]) => R): () => R;
   requestPointDimming(active: () => boolean): void;
@@ -224,7 +224,7 @@ function splitSourceOptions(options: MarkOptions): {
 
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
-  compact?: boolean;
+  mini?: boolean;
   /** Composite charts can route annotation details to a dedicated hover mark. */
   tooltipMarkKey?: string;
   chartType: ChartType;
@@ -381,7 +381,7 @@ export function bindAnnotations<T extends object>(
   }
 
   const layers =
-    chartType === 'line' || (chartType === 'area' && binding.compact) ? lineLayers : markLayers;
+    chartType === 'line' || (chartType === 'area' && binding.mini) ? lineLayers : markLayers;
   let pointEffects: ReturnType<typeof createPointEffects> | undefined;
 
   /** Components describe each mark; the runtime binds native geometry and display layers. */
@@ -492,7 +492,7 @@ export function bindAnnotations<T extends object>(
   const preservedAxes = new Set<AxisExtent['axis']>();
   const dimPoints: (() => boolean)[] = [];
   const context: G2AnnotationContext<T> = {
-    compact: binding.compact,
+    mini: binding.mini,
     deriveVisibleData: (compute) => {
       const initial = compute(mapping.data);
       let value = initial;
@@ -882,7 +882,7 @@ function resolvePointColors<T extends object>(
   native: NativePoint[],
   series: ReturnType<G2AnnotationContext<T>['getSeriesGeometry']>,
 ) {
-  const ink = context.compact && !context.mapping.series ? context.defaults.stroke : undefined;
+  const ink = context.mini && !context.mapping.series ? context.defaults.stroke : undefined;
   if (ink && !reuseNative) {
     if (colorChannel === 'stroke' || fill !== undefined)
       return { fill: fill ?? 'transparent', stroke: inheritStroke ? ink : (outline ?? ink) };

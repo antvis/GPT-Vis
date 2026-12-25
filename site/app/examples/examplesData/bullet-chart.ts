@@ -43,6 +43,32 @@ const vertical = {
   ],
 } satisfies BulletConfig;
 
+const mini = {
+  type: 'bullet',
+  mini: true,
+  data: [
+    { category: 'Jan', measures: [820], targets: [740] },
+    { category: 'Feb', measures: [760], targets: [810] },
+    { category: 'Mar', measures: [940], targets: [880] },
+    { category: 'Apr', measures: [890], targets: [920] },
+    { category: 'May', measures: [1050], targets: [910] },
+    { category: 'Jun', measures: [1120], targets: [980] },
+    { category: 'Jul', measures: [930], targets: [1020] },
+    { category: 'Aug', measures: [980], targets: [940] },
+    { category: 'Sep', measures: [1160], targets: [1050] },
+    { category: 'Oct', measures: [1240], targets: [1090] },
+    { category: 'Nov', measures: [1510], targets: [1280] },
+    { category: 'Dec', measures: [1430], targets: [1460] },
+  ],
+} satisfies BulletConfig;
+
+const january = mini.data[0];
+const metric = {
+  type: 'bullet',
+  mini: true,
+  data: [january],
+} satisfies BulletConfig;
+
 const description =
   'A bullet chart compares actual values with targets and performance bands for each category.';
 
@@ -108,11 +134,17 @@ export const bulletChartData = {
             description: 'Horizontal by default. Vertical places categories along the bottom.',
           },
           {
+            property: 'mini',
+            type: 'optional',
+            valueType: 'boolean',
+            description: 'Use the built-in mini chart with simplified axis labels.',
+            sdkAvailability: SDK_AVAILABILITY.mini,
+          },
+          {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
-            description:
-              'Use false to hide value labels, or set a D3 format for the displayed numbers.',
+            description: 'Show or format values on bars. Mini charts omit bar labels.',
           },
           {
             property: 'axisXTitle',
@@ -136,7 +168,7 @@ export const bulletChartData = {
             property: 'tooltip',
             type: 'optional',
             valueType: '{ format: string }',
-            description: 'D3 format for measures, targets, and range boundaries in the tooltip.',
+            description: 'D3 number format for tooltip values.',
           },
           {
             property: 'title',
@@ -171,5 +203,24 @@ export const bulletChartData = {
     { title: 'Gap to target in percentage points', json: bulletWithGaps },
     { title: 'Orders this month and last month against two targets', json: multiple },
     { title: 'Vertical bullets with percentage labels', json: vertical },
-  ].map((example) => ({ ...example, sdkCapabilities: ['bullet'] as const, dsl: undefined })),
+    { title: 'Mini bullet chart of monthly orders against targets', json: mini },
+    {
+      title: 'January orders in a metric card',
+      json: metric,
+      scene: {
+        id: 'mini-metric',
+        type: 'metric',
+        layout: 'inline',
+        label: 'Orders',
+        period: '2025-01',
+        value: String(january.measures[0]),
+        change: (january.measures[0] / january.targets[0] - 1) * 100,
+        comparison: 'vs. target',
+      } as const,
+    },
+  ].map((example) => ({
+    ...example,
+    sdkCapabilities: 'mini' in example.json ? (['bullet', 'mini'] as const) : (['bullet'] as const),
+    dsl: undefined,
+  })),
 };

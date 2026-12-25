@@ -763,7 +763,7 @@
   font-size: 12px;
 }
 .example-scene-table th:last-child {
-  width: 34%;
+  width: 40%;
   text-align: center;
 }
 .example-scene-table tbody tr {
@@ -781,7 +781,7 @@
     overflow-wrap: anywhere;
   }
   .example-scene-table th:last-child {
-    width: 29%;
+    width: 44%;
   }
 }
 .example-live-preview.example-live-panels,

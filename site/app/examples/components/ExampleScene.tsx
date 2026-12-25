@@ -86,7 +86,7 @@ export function ExampleScene({
                 <Change change={change} />
               </td>
               <td>
-                <div className="h-9">{chart}</div>
+                <div className="h-20">{chart}</div>
               </td>
             </tr>
           ))}
@@ -110,7 +110,7 @@ export function ExampleScene({
             {t(scene.comparison)}
           </div>
         </div>
-        <div className={inline ? 'h-16 min-w-0 flex-1' : 'h-32'}>{children}</div>
+        <div className={inline ? 'h-24 min-w-0 flex-1' : 'h-32'}>{children}</div>
       </div>
     </div>
   );

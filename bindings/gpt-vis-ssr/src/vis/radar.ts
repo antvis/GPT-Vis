@@ -63,6 +63,45 @@ function transformRadartoParallel(data: any[]) {
   });
 }
 
+/**
+ * With independent scales the center is another value on each axis, so it gets no label. An axis
+ * with negative values keeps the labels that tell its range: zero, the outer end and, if there is
+ * room for it, the lowest value next to the center.
+ */
+function getSignedLabels(index: number) {
+  const keep = (_: unknown, tick: number, ticks: unknown[]) => {
+    const zero = ticks.findIndex((value) => Number(value) === 0);
+    if (tick === 0) return false;
+    return zero < 1 || tick === zero || tick === ticks.length - 1 || (tick === 1 && zero > 2);
+  };
+  if (index > 0) return { tickFilter: keep };
+  // The first axis also draws the grid, so it keeps its ticks. G2 ignores tickCount for the ticks
+  // it passes to labelFilter, but not for those of labelFormatter.
+  return {
+    labelFormatter: (value: number, tick: number, ticks: unknown[]) =>
+      keep(value, tick, ticks) ? String(value) : '',
+  };
+}
+
+/**
+ * The zero line of a shared scale. G2 styles all rings of one grid alike, so the second axis draws
+ * this ring as its own grid.
+ */
+function getZeroRing(stroke: string) {
+  return {
+    // A grid needs two rings. The first tick is the center, where a ring has no size.
+    tickFilter: (value: unknown, tick: number) => tick === 0 || Number(value) === 0,
+    // The radar styles of the G2 theme take precedence over plain axis options.
+    important: {
+      grid: true,
+      gridStroke: stroke,
+      gridStrokeOpacity: 0.7,
+      gridLineWidth: 1,
+      gridLineDash: [0, 0],
+    },
+  };
+}
+
 export async function Radar(options: RadarOptions) {
   const {
     data,
@@ -78,6 +117,15 @@ export async function Radar(options: RadarOptions) {
   const parallelData = transformRadartoParallel(data);
   const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
   const { backgroundColor, palette, texture = 'default', lineWidth = 2 } = style;
+
+  // Each axis covers zero and its own values, or all values when they are aligned.
+  const extents = position.map((name): [number, number] => {
+    const values = (
+      align ? data.map((d: any) => d.value) : parallelData.map((row) => row[name])
+    ).filter((v: any) => v != null && !isNaN(v));
+    return [Math.min(0, ...values), Math.max(0, ...values)];
+  });
+  const signed = extents.some(([min]) => min < 0);
 
   return await createChart({
     devicePixelRatio: 3,
@@ -106,18 +154,11 @@ export async function Radar(options: RadarOptions) {
     },
     scale: {
       ...Object.fromEntries(
-        Array.from({ length: position.length }, (_, i) => {
-          const values = (
-            align ? data.map((d: any) => d.value) : parallelData.map((row) => row[position[i]])
-          ).filter((v: any) => v != null && !isNaN(v));
-          const domainMin = Math.min(0, ...values);
-          const domainMax = Math.max(0, ...values);
-          return [
-            `position${i === 0 ? '' : i}`,
-            // G2 cannot draw an axis with the empty domain [0, 0].
-            { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
-          ];
-        }),
+        extents.map(([domainMin, domainMax], i) => [
+          `position${i === 0 ? '' : i}`,
+          // G2 cannot draw an axis with the empty domain [0, 0].
+          { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
+        ]),
       ),
       ...(palette?.[0]
         ? {
@@ -128,7 +169,8 @@ export async function Radar(options: RadarOptions) {
         : {}),
     },
     axis: Object.fromEntries(
-      Array.from({ length: position.length }, (_, i) => {
+      extents.map(([min, max], i) => {
+        const zeroRing = align && i === 1 && min < 0 && max > 0;
         return [
           `position${i === 0 ? '' : i}`,
           {
@@ -145,6 +187,7 @@ export async function Radar(options: RadarOptions) {
             tickFilter: (_: string, idx: number) => {
               return !(i !== 0 && idx === 0);
             },
+            ...(signed && !align ? getSignedLabels(i) : {}),
             tickCount: 4,
             gridStrokeOpacity: 0.45,
             gridStroke: theme === 'dark' ? '#fff' : '#000',
@@ -153,6 +196,7 @@ export async function Radar(options: RadarOptions) {
             ...(texture === 'rough'
               ? { titleFontFamily: FontFamily.ROUGH, labelFontFamily: FontFamily.ROUGH }
               : {}),
+            ...(zeroRing ? getZeroRing(theme === 'dark' ? '#fff' : '#000') : {}),
           },
         ];
       }),

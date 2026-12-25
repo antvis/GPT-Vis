@@ -73,6 +73,12 @@ assert.equal(bullet.galleryJson.type, 'bullet');
 assert.equal(bullet.galleryJson.orientation, undefined, 'Show the default horizontal layout');
 assert.deepEqual(bullet.examples[0].json, bullet.galleryJson);
 assert.ok(bullet.examples.some(({ json }) => json.orientation === 'vertical'));
+assert.ok(bullet.examples.some(({ json }) => json.mini === true && json.data.length > 1));
+const bulletMetric = bullet.examples.find(({ scene }) => scene?.type === 'metric');
+assert.equal(bulletMetric.json.mini, true);
+const [{ measures, targets }] = bulletMetric.json.data;
+assert.equal(bulletMetric.scene.value, String(measures[0]));
+assert.equal(bulletMetric.scene.change, (measures[0] / targets[0] - 1) * 100);
 assert.equal(
   bullet.knowledge.config
     .flatMap(({ config }) => config)
@@ -80,7 +86,7 @@ assert.equal(
   '1.6.1',
 );
 for (const example of bullet.examples) {
-  assert.equal(availability(example), '1.6.1');
+  assert.equal(availability(example), example.json.mini ? SDK_AVAILABILITY.mini : '1.6.1');
   assert.equal(example.dsl, undefined, `Bullet examples must use JSON: ${example.title}`);
 }
 const sideColumns = annotationsData.examples.find(({ type }) => type === 'sideColumns');
@@ -199,8 +205,23 @@ for (const chart of charts) {
     if (example.json.annotations?.length)
       assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
-    const compactTrend = example.json.compact && ['line', 'area'].includes(example.json.type);
-    if (compactTrend) assert.equal(availability(example), SDK_AVAILABILITY.compactTrends);
+    const miniTrend = example.json.mini && ['line', 'area'].includes(example.json.type);
+    if (example.json.mini !== undefined) assert.equal(typeof example.json.mini, 'boolean');
+    if (miniTrend) assert.equal(availability(example), SDK_AVAILABILITY.mini);
+    const { style } = example.json;
+    if (style?.mark?.line?.type || Object.values(style?.series ?? {}).some((s) => s.line?.type)) {
+      assert.ok(example.sdkCapabilities?.includes('lineType'), example.title);
+      assert.equal(example.dsl, undefined, `Line patterns require JSON: ${example.title}`);
+      for (const locale of ['en', 'zh']) {
+        const localized = localizeSample(example.json, locale);
+        for (const name of Object.keys(localized.style.series ?? {})) {
+          assert.ok(
+            localized.data.some(({ group }) => group === name),
+            `${example.title} (${locale}): no data group for ${name}`,
+          );
+        }
+      }
+    }
     if (example.scene) {
       const { scene, json } = example;
       const table = scene.type === 'table';
@@ -210,11 +231,11 @@ for (const chart of charts) {
       for (const row of rows) {
         assert.ok(messages[row.label], row.label);
         if (row.dsl) assert.deepEqual(parse(row.dsl), row.json);
-        if (!compactTrend) continue;
+        if (!miniTrend) continue;
         const { data } = row.json;
-        assert.equal(row.value, data.at(-1).valueLabel);
+        assert.equal(row.value, `${Math.round(data.at(-1).value * 100)}%`);
         assert.equal(row.change, (data.at(-1).value / data.at(-2).value - 1) * 100);
-        if (table) assert.equal(row.json.tooltip, false);
+        assert.equal(row.json.tooltip.format, '.0%');
         assert.deepEqual(
           data.map((d) => d.time),
           json.data.map((d) => d.time),
@@ -223,7 +244,7 @@ for (const chart of charts) {
     }
     if (
       example.dsl &&
-      (compactTrend || example.json.type === 'heatmap' || example.json.type === 'histogram')
+      (miniTrend || example.json.type === 'heatmap' || example.json.type === 'histogram')
     ) {
       for (const locale of ['en', 'zh']) {
         assert.deepEqual(
