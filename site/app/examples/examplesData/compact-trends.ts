@@ -6,9 +6,22 @@ export const compactTrendOptions = [
   {
     property: 'compact',
     type: 'optional',
-    valueType: 'boolean | { axisLabels?: boolean }',
-    description:
-      'Hide titles, axes and legends. Set axisLabels to show sparse time and value labels.',
+    valueType: 'boolean',
+    description: 'Use a compact layout. Axis labels and the legend are hidden by default.',
+    sdkAvailability,
+  },
+  {
+    property: 'axisXLabel',
+    type: 'optional',
+    valueType: 'boolean',
+    description: 'Show time labels. Compact charts show the first, middle and last times.',
+    sdkAvailability,
+  },
+  {
+    property: 'axisYLabel',
+    type: 'optional',
+    valueType: 'boolean',
+    description: 'Show value axis labels. Compact charts show the range endpoints.',
     sdkAvailability,
   },
   {
@@ -52,11 +65,12 @@ function trendSample(type: 'line' | 'area', mode: TrendMode, values: number[]) {
   return {
     json: {
       type,
-      compact: detail ? { axisLabels: true } : true,
+      compact: true,
+      ...(detail && { axisXLabel: true, axisYLabel: true }),
       ...(mode === 'static' && { tooltip: false }),
       data,
     },
-    dsl: `vis ${type}\n${detail ? 'compact\n  axisLabels true' : 'compact true'}${mode === 'static' ? '\ntooltip false' : ''}\ndata\n${rows}`,
+    dsl: `vis ${type}\ncompact true${detail ? '\naxisXLabel true\naxisYLabel true' : ''}${mode === 'static' ? '\ntooltip false' : ''}\ndata\n${rows}`,
   };
 }
 

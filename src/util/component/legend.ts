@@ -32,7 +32,7 @@ function getColorLegend(options: ColorLegendOptions) {
     return { color: visible ? { position: 'top' } : false } as const;
   if (options.type === 'bullet-measure')
     return { color: visible ? { title: false, itemMarker: 'square' } : false } as const;
-  if (!visible) return false;
+  if (!visible) return false as const;
   switch (options.type) {
     case 'bullet-target':
       return {

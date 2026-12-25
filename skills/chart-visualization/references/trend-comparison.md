@@ -8,7 +8,9 @@
 {
   type: 'line';
   data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
-  compact?: boolean | { axisLabels?: boolean };
+  compact?: boolean;
+  axisXLabel?: boolean;
+  axisYLabel?: boolean;
   legend?: boolean;
   tooltip?: boolean | { format: string };
   axisXTitle?: string;
@@ -24,7 +26,9 @@
 {
   type: 'area';
   data: { time: string | number; value: number; valueLabel?: string; group?: string }[];
-  compact?: boolean | { axisLabels?: boolean };
+  compact?: boolean;
+  axisXLabel?: boolean;
+  axisYLabel?: boolean;
   legend?: boolean;
   tooltip?: boolean | { format: string };
   stack?: boolean;
@@ -43,7 +47,7 @@
 
 - 指标卡：`compact: true`，保留悬浮提示。分组数据可设置 `legend: true` 显示系列图例，面板已有共享图例时不重复显示。
 - 表格静态缩图：再加 `tooltip: false`，同时关闭探针与悬浮标记。
-- 详情图：`compact: { axisLabels: true }` 显示少量时间和数值刻度，不显示轴线。Syntax 写顶层 `compact`，下一行缩进写 `axisLabels true`。
+- 详情图：在 `compact: true` 基础上按需设置 `axisXLabel: true` 显示时间、`axisYLabel: true` 显示数值范围。Syntax 中三个字段各占一行，均不缩进。显式传入的图表标题和轴标题仍会显示。
 
 ```json
 {
@@ -84,7 +88,7 @@
 
 子弹图自 GPT-Vis `1.6.1` 起支持。
 
-以下选项需要支持紧凑子弹图的 SDK，`1.6.1` 尚不支持。指标卡可用 `compact: true` 隐藏坐标轴，或用 `compact: { axisLabels: true }` 保留类目文字。紧凑模式默认关闭图例和数值标签，按需设置 `legend: true`、`label: true`。`measureName`、`targetName` 指定默认系列名。
+以下选项需要支持紧凑子弹图的 SDK，`1.6.1` 尚不支持。指标卡可用 `compact: true`，按需设置 `axisXLabel: true` 显示类目名称、`axisYLabel: true` 显示数值轴标签，横竖方向下含义相同。紧凑模式默认关闭图例和条形上的数值标签，按需设置 `legend: true`、`label: true`。`measureName`、`targetName` 指定默认系列名。
 
 严格 JSON，每类一行。`measures`、`targets` 和 `ranges` 都使用数字数组，即使只有一个值。
 

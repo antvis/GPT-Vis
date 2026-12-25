@@ -9,7 +9,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  CompactConfig,
+  AxisLabelConfig,
   DataLabelConfig,
   ThemeStyle,
   TooltipConfig,
@@ -43,12 +43,12 @@ export type BulletDataItem = {
   ranges?: readonly number[];
 };
 
-export type BulletConfig = {
+export type BulletConfig = AxisLabelConfig & {
   type?: 'bullet';
   data: readonly WithFields<BulletDataItem>[];
   /** Categories read down the page by default. */
   orientation?: 'horizontal' | 'vertical';
-  compact?: CompactConfig;
+  compact?: boolean;
   /** Show series keys, hidden by default in compact mode. */
   legend?: boolean;
   measureName?: string;
@@ -109,6 +109,8 @@ export const Bullet = ({
         chart: { type: 'bullet', transposed, values },
         compact,
         xValues: categories,
+        axisXLabel: config.axisXLabel,
+        axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
         axisYFormat: config.axisYFormat,
@@ -260,10 +262,10 @@ export const Bullet = ({
           ink,
         }),
     };
+    const hasLegend = Boolean(ticks.legend || (actuals.legend && actuals.legend.color));
     chart.options({
       type: 'view',
-      ...compact.layout,
-      title: getChartTitle(config.title, config.subtitle, compact),
+      title: getChartTitle(config.title, config.subtitle),
       ...(transposed ? { coordinate: { transform: [{ type: 'transpose' }] } } : {}),
       scale: {
         x: {
@@ -275,7 +277,7 @@ export const Bullet = ({
       },
       axis: axis.axis,
       ...(compact.enabled && axis.layout()),
-      ...(compact.enabled && config.legend && { paddingTop: 'auto' }),
+      ...compact.layout(config.title, hasLegend),
       interaction: getInteraction({
         type: 'bullet',
         compact,

@@ -148,7 +148,8 @@ describe('bullet layout', () => {
   it('keeps a signed scale, themed target separators and custom series names in compact rows', () => {
     Bullet({ ...options, width: 302, height: 76, theme: 'dark' }).render({
       data: [{ category: 'A', measures: [-1], targets: [3], total: '-1 kg' }],
-      compact: { axisLabels: true },
+      compact: true,
+      axisXLabel: true,
       measureName: 'Now',
       targetName: 'Previous',
     });
@@ -169,7 +170,7 @@ describe('bullet layout', () => {
   it('applies compact defaults while allowing explicit legends and labels', () => {
     Bullet(options).render({
       data: config.data,
-      title: 'Hidden',
+      title: 'Sales',
       compact: true,
       legend: true,
       label: true,
@@ -177,7 +178,7 @@ describe('bullet layout', () => {
     const spec = chartOptions.at(-1);
     expect(spec).toMatchObject({
       axis: false,
-      title: '',
+      title: { title: 'Sales' },
       margin: 0,
       animate: false,
       paddingTop: 'auto',
@@ -187,6 +188,24 @@ describe('bullet layout', () => {
     expect(actual.legend.color).toMatchObject({ title: false });
     expect(spec.children.at(-2).legend.color).toMatchObject({ title: false });
   });
+
+  it.each([true, false])(
+    'separates category titles from formatted value labels (compact: %s)',
+    (compact) => {
+      Bullet(options).render({
+        data: config.data,
+        compact,
+        axisXTitle: 'Region',
+        axisXLabel: false,
+        axisYLabel: true,
+        axisYFormat: '.0%',
+      });
+      const { axis } = chartOptions.at(-1);
+      expect(axis.x).toMatchObject({ title: 'Region', label: false });
+      expect(axis.y.label).toBe(true);
+      expect(axis.y.labelFormatter(0.8)).toBe('80%');
+    },
+  );
 
   it.each(['horizontal', 'vertical'] as const)(
     'fits nested measures to the %s layout',

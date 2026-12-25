@@ -73,7 +73,7 @@ assert.equal(bullet.galleryJson.type, 'bullet');
 assert.equal(bullet.galleryJson.orientation, undefined, 'Show the default horizontal layout');
 assert.deepEqual(bullet.examples[0].json, bullet.galleryJson);
 assert.ok(bullet.examples.some(({ json }) => json.orientation === 'vertical'));
-assert.ok(bullet.examples.some(({ json }) => json.compact?.axisLabels));
+assert.ok(bullet.examples.some(({ json }) => json.compact === true && json.axisXLabel === true));
 const bulletMetric = bullet.examples.find(({ scene }) => scene?.type === 'metric');
 assert.equal(bulletMetric.json.compact, true);
 const [{ measures, targets }] = bulletMetric.json.data;
@@ -209,6 +209,7 @@ for (const chart of charts) {
       assert.equal(example.dsl, undefined, `Annotated examples must use JSON: ${example.title}`);
     if (example.dsl) assert.doesNotMatch(example.dsl, /^theme\s/m);
     const compactTrend = example.json.compact && ['line', 'area'].includes(example.json.type);
+    if (example.json.compact !== undefined) assert.equal(typeof example.json.compact, 'boolean');
     if (compactTrend) assert.equal(availability(example), SDK_AVAILABILITY.compactTrends);
     const { style } = example.json;
     if (style?.mark?.line?.type || Object.values(style?.series ?? {}).some((s) => s.line?.type)) {

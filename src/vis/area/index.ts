@@ -3,7 +3,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  CompactConfig,
+  AxisLabelConfig,
   SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
@@ -45,11 +45,11 @@ export type AreaDataItem = {
 /**
  * AreaConfig defines the configuration for rendering the area chart.
  */
-export interface AreaConfig {
+export interface AreaConfig extends AxisLabelConfig {
   type?: 'area';
   data: AreaDataItem[];
   stack?: boolean;
-  compact?: CompactConfig;
+  compact?: boolean;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
@@ -140,6 +140,8 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
         compact,
         data,
         extent,
+        axisXLabel: config.axisXLabel,
+        axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
         axisXFormat: config.axisXFormat,
@@ -234,8 +236,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       transform,
       children,
-      ...compact.layout,
-      title: getChartTitle(config.title, config.subtitle, compact),
+      title: getChartTitle(config.title, config.subtitle),
       scale: {
         ...(hasGroupField && { color: panelColor(data, colors, panel) }),
         y: panel?.y ?? axis.valueScale ?? { nice: true },
@@ -244,7 +245,7 @@ export function createArea(options: VisualizationOptions, panel?: PanelContext) 
       axis: axis.axis,
       ...axis.layout(),
       ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
-      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      ...compact.layout(config.title, Boolean(legend)),
       legend,
       interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
       theme: rendererTheme,

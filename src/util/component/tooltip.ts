@@ -1,6 +1,5 @@
 import type { Chart } from '@antv/g2';
 import type { TooltipConfig } from '../../types';
-import type { CompactMode } from '../compact';
 import { resolveChartLocale } from '../locale';
 import { getPercentFormatter, getTooltipFormatter } from '../number-format';
 
@@ -9,7 +8,6 @@ type BaseOptions = { tooltip?: TooltipConfig; locale?: string };
 type SeriesOptions = BaseOptions & {
   type: 'line' | 'area' | 'bar' | 'column';
   grouped: boolean;
-  compact?: CompactMode;
   axisYTitle?: string;
 };
 type BoxplotOptions = BaseOptions & { type: 'boxplot' };
@@ -52,11 +50,10 @@ type ChartOptions = BaseOptions &
 
 function seriesTooltip(options: SeriesOptions, formatValue: FormatValue) {
   const key = options.type === 'line' || options.type === 'area' ? 'time' : 'category';
-  const title = options.compact?.enabled ? undefined : options.axisYTitle;
   return {
     items: [
       (row: Record<string, unknown>) => ({
-        name: options.grouped ? row.group : title || row[key],
+        name: options.grouped ? row.group : options.axisYTitle || row[key],
         value:
           key === 'time' && typeof row.valueLabel === 'string'
             ? row.valueLabel

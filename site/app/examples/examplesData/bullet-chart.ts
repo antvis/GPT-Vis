@@ -45,7 +45,8 @@ const vertical = {
 
 const compact = {
   type: 'bullet',
-  compact: { axisLabels: true },
+  compact: true,
+  axisXLabel: true,
   legend: true,
   measureName: '2025',
   targetName: '2024',
@@ -141,9 +142,23 @@ export const bulletChartData = {
           {
             property: 'compact',
             type: 'optional',
-            valueType: 'boolean | { axisLabels?: boolean }',
+            valueType: 'boolean',
             description:
-              'Hide the title, axes, legend and value labels. Set axisLabels to true to keep category names.',
+              'Use a compact layout. Axis labels, the legend and bar labels are hidden by default.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
+            property: 'axisXLabel',
+            type: 'optional',
+            valueType: 'boolean',
+            description: 'Show category names, regardless of orientation.',
+            sdkAvailability: SDK_AVAILABILITY.compactBullet,
+          },
+          {
+            property: 'axisYLabel',
+            type: 'optional',
+            valueType: 'boolean',
+            description: 'Show value axis labels, regardless of orientation.',
             sdkAvailability: SDK_AVAILABILITY.compactBullet,
           },
           {

@@ -72,8 +72,8 @@ describe('Cartesian axis label policy', () => {
       expect(hidden.referenceMarks).toHaveLength(1);
       const labeled = getAxis({
         chart,
-        compact: getCompact({ axisLabels: true }),
-        axisXTitle: 'Hidden',
+        compact: getCompact(true),
+        axisXLabel: true,
       });
       expect(labeled.axis).toMatchObject({
         x: { title: false, grid: false, tick: false, line: false },
@@ -83,8 +83,33 @@ describe('Cartesian axis label policy', () => {
         paddingLeft: transposed ? 'auto' : 2,
         paddingBottom: transposed ? 2 : 'auto',
       });
+      const values = getAxis({ chart, compact: getCompact(true), axisYLabel: true });
+      expect(values.axis).toMatchObject({ x: false, y: { label: true, tick: false, line: false } });
+      expect(values.layout()).toMatchObject({
+        paddingLeft: transposed ? 2 : 'auto',
+        paddingBottom: transposed ? 'auto' : 8,
+      });
     },
   );
+
+  it('keeps axis titles independent of labels and only reserves the visible edges', () => {
+    const options = {
+      chart: { type: 'line' },
+      data: [{ time: 'Mon', value: 1 }],
+      compact: getCompact(true),
+    } as const;
+    const time = getAxis({ ...options, axisXLabel: true });
+    expect(time.axis).toMatchObject({ x: { label: true }, y: false });
+    expect(time.layout()).toMatchObject({ paddingLeft: 4, paddingBottom: 'auto' });
+    const axisY = { titleFontSize: 18, titleSpacing: 10 };
+    const value = getAxis({ ...options, axisYTitle: 'Sales', axisYLabel: false }, { axisY });
+    expect(value.axis).toMatchObject({
+      x: false,
+      y: { title: 'Sales', label: false, grid: false, ...axisY },
+    });
+    expect(value.layout()).toMatchObject({ marginLeft: 6, paddingLeft: 'auto', paddingBottom: 4 });
+    expect(getAxis({ ...options, axisXLabel: true, data: [] }).axis).toBe(false);
+  });
 
   it.each([
     [0, 15],

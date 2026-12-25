@@ -3,7 +3,7 @@ import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
 import type {
-  CompactConfig,
+  AxisLabelConfig,
   SeriesLineStyle,
   TooltipConfig,
   VisualizationOptions,
@@ -44,10 +44,10 @@ export type LineDataItem = {
 /**
  * LineConfig defines the configuration for rendering the line chart.
  */
-export interface LineConfig {
+export interface LineConfig extends AxisLabelConfig {
   type?: 'line';
   data: LineDataItem[];
-  compact?: CompactConfig;
+  compact?: boolean;
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
@@ -131,6 +131,8 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
         compact,
         data,
         extent,
+        axisXLabel: config.axisXLabel,
+        axisYLabel: config.axisYLabel,
         axisXTitle: config.axisXTitle,
         axisYTitle: config.axisYTitle,
         axisXFormat: config.axisXFormat,
@@ -206,8 +208,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       data,
       encode: { x: 'time', y: 'value', ...(hasGroupField && { color: 'group' }) },
       children,
-      ...compact.layout,
-      title: getChartTitle(config.title, config.subtitle, compact),
+      title: getChartTitle(config.title, config.subtitle),
       scale: {
         ...(hasGroupField && { color: panelColor(data, colors, panel) }),
         y: panel?.y ?? axis.valueScale ?? { nice: true },
@@ -216,7 +217,7 @@ export function createLine(options: VisualizationOptions, panel?: PanelContext) 
       axis: axis.axis,
       ...axis.layout(),
       ...(!compact.enabled && panelPadding(panel, axis.measureBottom)),
-      ...(compact.enabled && legend && { paddingTop: 'auto' }),
+      ...compact.layout(config.title, Boolean(legend)),
       legend,
       interaction: getInteraction({ ...series, color: colors[0], tooltip: showTooltip }),
       theme: rendererTheme,

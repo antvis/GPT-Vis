@@ -42,7 +42,7 @@ describe.each([
       { time: 1, value: 1000, valueLabel: '1,000' },
       { time: 2, value: 1001 },
     ];
-    const { view, tooltip, points } = render({ data, title: 'Hidden', axisYTitle: 'Hidden' });
+    const { view, tooltip, points } = render({ data });
     expect(view).toMatchObject({
       axis: false,
       legend: false,
@@ -53,6 +53,29 @@ describe.each([
     });
     expect(points).toBeUndefined();
     expect(tooltip.items[0](data[0])).toEqual({ name: 1, value: '1,000' });
+  });
+
+  it('honors explicit titles and independent labels in both layouts', () => {
+    const data = [{ time: 'Mon', value: 42 }];
+    const config = {
+      data,
+      title: 'Sales',
+      subtitle: 'Daily',
+      axisYTitle: 'Orders',
+      axisXLabel: false,
+      axisYLabel: true,
+    };
+    const { view, tooltip } = render(config);
+    expect(view).toMatchObject({
+      title: { title: 'Sales', subtitle: 'Daily' },
+      paddingTop: 'auto',
+      axis: { x: false, y: { title: 'Orders', label: true } },
+    });
+    expect(tooltip.items[0](data[0]).name).toBe('Orders');
+    expect(render({ ...config, compact: false }).view.axis).toMatchObject({
+      x: { label: false },
+      y: { title: 'Orders', label: true },
+    });
   });
 
   it('allows a local series legend but keeps a shared panel scale and legend', () => {
@@ -90,7 +113,8 @@ describe.each([
     ];
     const { view, tooltip } = render({
       data,
-      compact: { axisLabels: true },
+      axisXLabel: true,
+      axisYLabel: true,
       axisXFormat: '02d',
       axisYFormat: '.0%',
       tooltip: { format: '.1%' },
@@ -114,7 +138,7 @@ describe.each([
 
   it('labels sparse dates and actual extremes without drawing axes or tick marks', () => {
     const axes = (data: LineDataItem[]) =>
-      render({ compact: { axisLabels: true }, data }).view.axis;
+      render({ axisXLabel: true, axisYLabel: true, data }).view.axis;
     const series = Array.from({ length: 14 }, (_, i) => ({
       time: `Day ${i + 1}`,
       value: 100 - i,

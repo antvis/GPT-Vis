@@ -30,14 +30,16 @@ chart.render({
 
 <h2 id="compact">紧凑趋势图</h2>
 
-以下为源码预览，`1.6.1` 尚不支持。在[折线图](/zh/examples/line-chart#visual-examples)和[面积图](/zh/examples/area-chart#visual-examples)示例中可切换 JSON 和 Syntax。`compact` 是顶层布局选项，不改变容器尺寸，也不需要新的图表类型。
+以下为源码预览，`1.6.1` 尚不支持。在[折线图](/zh/examples/line-chart#visual-examples)和[面积图](/zh/examples/area-chart#visual-examples)示例中可切换 JSON 和 Syntax。`compact: true` 启用紧凑布局的默认配置，容器尺寸仍由宿主决定。
+
+折线图、面积图和子弹图都可在顶层用 `axisXLabel` 和 `axisYLabel` 分别控制两轴的刻度文字。普通模式默认显示，紧凑模式默认隐藏。显式设置的 `title`、`subtitle`（随主标题显示）、`axisXTitle` 和 `axisYTitle` 仍会显示，设置轴标题不会自动开启刻度文字。
 
 | 场景 | 配置 | 效果 |
 | --- | --- | --- |
-| 指标卡 | `compact: true` | 隐藏标题、坐标轴、图例和入场动画，保留提示框、主题与标注 |
+| 指标卡 | `compact: true` | 默认隐藏坐标轴标签和图例，关闭入场动画，保留提示框、主题与标注 |
 | 静态表格缩图 | `compact: true, tooltip: false` | 同时关闭提示框、探针和悬浮标记 |
 | 分组趋势图 | `compact: true, legend: true` | 显示系列图例，面板已有共享图例时不重复显示 |
-| 详情图 | `compact: { axisLabels: true }` | 保留首、中、末时间和数值范围，不画轴线和刻度短线 |
+| 详情图 | `compact: true, axisXLabel: true, axisYLabel: true` | 保留首、中、末时间和数值范围，不画轴线和刻度短线 |
 
 ![紧凑折线图高点的提示框贴底，面积图低点的提示框贴顶](/images/compact-trends.png)
 
@@ -46,7 +48,9 @@ chart.render({
 ```json
 {
   "type": "area",
-  "compact": { "axisLabels": true },
+  "compact": true,
+  "axisXLabel": true,
+  "axisYLabel": true,
   "data": [
     { "time": "06/01", "value": 42, "valueLabel": "42%" },
     { "time": "06/02", "value": 49, "valueLabel": "49%" },
@@ -100,7 +104,7 @@ chart.render({
 
 子弹图自 GPT-Vis `1.6.1` 起支持。查看[子弹图交互示例](/zh/examples/bullet-chart#visual-examples)和[配置项](/zh/examples/bullet-chart#options)。
 
-以下为源码预览，`1.6.1` 尚不支持。在[指标卡](/zh/examples/bullet-chart#compact-metric)中设 `compact: true` 隐藏标题、坐标轴、图例和数值标签，保留零基线。`compact: { axisLabels: true }` 可保留类目名称。用 `legend: true` 和 `label: true` 分别开启图例和数值标签。`measureName`、`targetName` 设置图例和提示中的默认系列名。主目标刻度使用主题文字色，衬边跟随图表背景色。
+以下为源码预览，`1.6.1` 尚不支持。在[指标卡](/zh/examples/bullet-chart#compact-metric)中设 `compact: true` 可保留零基线，默认隐藏坐标轴标签、图例和条形上的数值标签。无论横向还是纵向，`axisXLabel: true` 显示类目名称，`axisYLabel: true` 显示数值轴标签。用 `legend: true` 和 `label: true` 分别开启图例和条形上的数值标签。`measureName`、`targetName` 设置图例和提示中的默认系列名。主目标刻度使用主题文字色，衬边跟随图表背景色。
 
 用 `type: 'bullet'` 对照实际值、逐类目标和绩效区间。每个类目一行；只有一个实际值和目标时，也用同一套数组配置：
 

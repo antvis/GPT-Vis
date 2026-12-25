@@ -3,7 +3,8 @@ import { fixture } from '../../fixture';
 export default fixture(
   {
     type: 'bullet',
-    compact: { axisLabels: true },
+    compact: true,
+    axisXLabel: true,
     legend: true,
     measureName: 'Current',
     targetName: 'Previous',

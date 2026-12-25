@@ -30,14 +30,16 @@ Bar, column, and waterfall charts hide overlapping value labels, giving priority
 
 <h2 id="compact">Compact trends</h2>
 
-Source preview, not available in `1.6.1`. Try the [line](/examples/line-chart#visual-examples) and [area](/examples/area-chart#visual-examples) examples in JSON or Syntax. `compact` is a top-level layout option, not a new chart type. The host still sets the container size.
+Source preview, not available in `1.6.1`. Try the [line](/examples/line-chart#visual-examples) and [area](/examples/area-chart#visual-examples) examples in JSON or Syntax. `compact: true` selects layout defaults. The host still sets the container size.
+
+Line, area and bullet charts accept `axisXLabel` and `axisYLabel` at the top level. Each defaults to `true` in regular layouts and `false` in compact layouts. Set either one independently. Explicit `title`, `subtitle` (with `title`), `axisXTitle` and `axisYTitle` still appear. Axis titles do not turn on tick labels.
 
 | Context | Configuration | Result |
 | --- | --- | --- |
-| Metric card | `compact: true` | Hide titles, axes, legends and entrance animations. Keep tooltips, themes and annotations. |
+| Metric card | `compact: true` | Hide axis labels and legends by default. Skip entrance animations and keep tooltips, themes and annotations. |
 | Static table cell | `compact: true, tooltip: false` | Also disable the tooltip, crosshair and hover marker. |
 | Grouped trend | `compact: true, legend: true` | Show the series legend unless the panel already provides one. |
-| Detail view | `compact: { axisLabels: true }` | Show the first, middle and last times and the value range without axis lines or tick marks. |
+| Detail view | `compact: true, axisXLabel: true, axisYLabel: true` | Show the first, middle and last times and the value range without axis lines or tick marks. |
 
 ![A high point places the line tooltip at the bottom; a low point places the area tooltip at the top.](/images/compact-trends.png)
 
@@ -46,7 +48,9 @@ The tooltip sits at the bottom for points in the upper half of the plot and at t
 ```json
 {
   "type": "area",
-  "compact": { "axisLabels": true },
+  "compact": true,
+  "axisXLabel": true,
+  "axisYLabel": true,
   "data": [
     { "time": "06/01", "value": 42, "valueLabel": "42%" },
     { "time": "06/02", "value": 49, "valueLabel": "49%" },
@@ -100,7 +104,7 @@ Axis-specific annotations refer to the same `x` and `y`. With categories on `y`,
 
 Available from GPT-Vis `1.6.1`. Try the [live bullet chart examples](/examples/bullet-chart#visual-examples) or see the [configuration options](/examples/bullet-chart#options).
 
-Source preview, not available in `1.6.1`: use `compact: true` in a [metric card](/examples/bullet-chart#compact-metric) to hide the title, axes, legend and value labels while keeping the zero baseline. Use `compact: { axisLabels: true }` for category names, `legend: true` for the legend and `label: true` for values. `measureName` and `targetName` set the default series names in legends and tooltips. The primary target tick uses the theme text color with a separator in the chart background color.
+Source preview, not available in `1.6.1`: use `compact: true` in a [metric card](/examples/bullet-chart#compact-metric) to keep the zero baseline and hide axis labels, the legend and bar labels by default. In either orientation, use `axisXLabel: true` for category names and `axisYLabel: true` for value axis labels. Use `legend: true` for the legend and `label: true` for values on bars. `measureName` and `targetName` set the default series names in legends and tooltips. The primary target tick uses the theme text color with a separator in the chart background color.
 
 Use `type: 'bullet'` for comparisons against category-specific targets or qualitative ranges. Give each category one row. Even a single measurement and target use the same arrays:
 
