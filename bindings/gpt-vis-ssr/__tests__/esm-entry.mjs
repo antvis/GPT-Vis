@@ -2,17 +2,20 @@ import { build } from 'esbuild';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 
 test('renders a spreadsheet from the bundled ESM entry with application loaders', async (t) => {
   const require = createRequire(import.meta.url);
-  const dir = await mkdtemp('./.esm-test-');
-  const outfile = `${dir}/entry.mjs`;
+  const root = dirname(require.resolve('../package.json'));
+  const dir = await mkdtemp(join(root, '.esm-test-'));
+  const outfile = join(dir, 'entry.mjs');
   t.after(() => rm(dir, { recursive: true, force: true }));
 
   // A direct Node import would exercise the CommonJS entry instead of module.
   await build({
+    absWorkingDir: root,
     entryPoints: [require('../package.json').module],
     bundle: true,
     platform: 'node',
