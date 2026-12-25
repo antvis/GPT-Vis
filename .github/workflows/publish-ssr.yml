@@ -4,23 +4,13 @@ on:
   push:
     tags:
       - 'ssr-[0-9]+.[0-9]+.[0-9]+'
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 'npm dist-tag (run from ai)'
-        type: choice
-        options: [latest, beta, next]
-        default: latest
-
-concurrency: publish-gpt-vis-ssr
-permissions:
-  contents: read
-env:
-  DIST_TAG: ${{ inputs.tag || 'latest' }}
 
 jobs:
-  verify:
-    if: github.event.deleted != true && (github.event_name == 'push' || github.ref == 'refs/heads/ai')
+  release:
+    if: github.event.deleted != true
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,41 +18,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Validate SSR release
-        run: |
-          git merge-base --is-ancestor HEAD origin/ai
-          [[ $(node -p "require('./package.json').name") == '@antv/gpt-vis-ssr' ]]
-          version=$(node -p "require('./package.json').version")
-          [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF_NAME" == "ssr-$version" ]]
-          [[ "$DIST_TAG" != latest || "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-      - run: npm install
-      - run: npm run check:ssr
-      - run: npm pack --ignore-scripts
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ssr-package
-          path: bindings/gpt-vis-ssr/antv-gpt-vis-ssr-*.tgz
-          if-no-files-found: error
-          retention-days: 1
-
-  release-ssr:
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
-      - uses: actions/download-artifact@v4
-        with:
-          name: ssr-package
+
+      - name: Validate SSR version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$GITHUB_REF_NAME" == "ssr-$version" ]]
+
+      - run: npm install
+      - run: npm run check:ssr
       - name: Publish to npm
-        run: npm publish ./antv-gpt-vis-ssr-*.tgz --ignore-scripts --access public --tag "$DIST_TAG"
+        run: npm publish --access public
