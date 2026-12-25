@@ -26,7 +26,7 @@
   "scripts": {
     "build": "father build",
     "check-deps": "father doctor",
-    "check:ssr": "pnpm build && pnpm run test:smoke && pnpm test --runInBand",
+    "check:ssr": "pnpm build && pnpm run test:smoke && pnpm run test --maxWorkers=2",
     "test": "jest --config ./jest.config.ts",
     "test:smoke": "node --test __tests__/node-entry.cjs"
   },
