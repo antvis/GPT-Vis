@@ -581,6 +581,67 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
+  it('rescales both scatter axes and refits the visible groups after legend filtering', async () => {
+    const page = await context!.newPage();
+    try {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.setContent(
+        '<style>body{margin:0}#chart{width:480px;height:320px}</style><div id="chart"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const { GPTVis } = (window as unknown as { GPTVis: typeof GPTVisModule }).GPTVis;
+        new GPTVis({ container: '#chart' }).render({
+          type: 'scatter',
+          data: [
+            { x: 0, y: 10, group: 'East' },
+            { x: 0, y: 11, group: 'East' },
+            { x: 1, y: 0, group: 'South' },
+            { x: 2, y: 1, group: 'South' },
+          ],
+          style: { palette: ['#006633', '#3366ff'] },
+          annotations: [
+            { type: 'trendLine', label: 'Fit', style: { stroke: '#cc1188', labelFill: '#cc1188' } },
+          ],
+        });
+      });
+      const capture = async () => {
+        await stableScreenshot(page, errors);
+        return {
+          plot: await page.screenshot({ clip: { x: 26, y: 44, width: 454, height: 244 } }),
+          upperRight: await page.screenshot({ clip: { x: 315, y: 65, width: 110, height: 90 } }),
+          x: await page.screenshot({ clip: { x: 0, y: 288, width: 480, height: 32 } }),
+          y: await page.screenshot({ clip: { x: 0, y: 44, width: 26, height: 244 } }),
+        };
+      };
+      const toggle = async (x: number) => {
+        await page.mouse.click(x, 24);
+        await page.mouse.move(0, 0);
+        return capture();
+      };
+      const before = await capture();
+      const fitPixels = (png: Buffer) => countColor(page, png, [204, 17, 136]);
+      assert.ok((await fitPixels(before.plot)) > 100);
+      assert.equal(await fitPixels(before.upperRight), 0);
+      const south = await toggle(44);
+      assert.ok(!south.x.equals(before.x), 'X should rescale to South');
+      assert.ok(!south.y.equals(before.y), 'Y should rescale to South');
+      // The descending pooled fit becomes an ascending line across the rescaled plot.
+      assert.ok((await fitPixels(south.upperRight)) > 50);
+      assert.deepEqual(await toggle(44), before);
+      const east = await toggle(110);
+      assert.equal(await fitPixels(east.plot), 0, 'No fit or label for a single distinct X');
+      assert.ok(
+        (await countColor(page, east.plot, [31, 120, 75])) > 10,
+        'East regains its opacity',
+      );
+      assert.deepEqual(await toggle(110), before);
+    } finally {
+      await page.close();
+    }
+  }, 15_000);
+
   it.each(['scatter', 'bar', 'column'])(
     'keeps visible %s side columns aligned after legend filtering',
     async (type) => {

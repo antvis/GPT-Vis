@@ -3,7 +3,7 @@ import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
 import { axisPosition, finiteValue, formatNumber, selectRows } from '../utils';
-import { path } from './path';
+import { path, type PathRegion } from './path';
 import { point } from './point';
 
 /** Resolve native curve crossings, then reuse paths and directional point presets. */
@@ -136,7 +136,7 @@ export const crossing: AnnotationComponent<'crossing'> = {
             });
       const createBand = (
         band: ReturnType<typeof relationshipBands>[number],
-        positions?: NonNullable<Parameters<typeof path.create>[1]>['positions'],
+        positions?: PathRegion['positions'],
       ) =>
         path.create(
           {

@@ -24,11 +24,13 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 <h2 id="label">标签 label</h2>
 
-| 取值   | 效果                                                                             |
-| ------ | -------------------------------------------------------------------------------- |
-| 省略   | 分析标注自动生成默认文字。基础标注不生成默认标签，其中 `text` 必须提供 `label`。 |
-| 字符串 | 用完整字符串替换自动生成的文字。                                                 |
-| `""`   | 隐藏标注标签。                                                                   |
+| 取值   | 效果                                                                      |
+| ------ | ------------------------------------------------------------------------- |
+| 省略   | 使用该标注的默认行为。例如，`mean` 默认显示标签，`trendLine` 默认只画线。 |
+| 字符串 | 显示指定文字，覆盖已有的默认标签。                                        |
+| `""`   | 隐藏标注标签。                                                            |
+
+基础标注不自动生成标签，其中 `text` 必须提供 `label`。
 
 `label` 始终是字符串，不接受样式对象或模板。`{rank}`、`{value}` 等占位符不会展开。标注为每项生成标签时，自定义字符串会把各项标签替换为相同文字。`group` 自定义标签显示为一条共用说明，`contribution` 显示一条合计说明。`quadrant.labels` 单独命名四个区域，`label: ""` 则隐藏全部象限文字。
 
@@ -53,7 +55,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 | 标注类型                                                                                                                                                             | 附加样式字段                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `text`                                                                                                                                                               | 无                                                         |
-| `path`、`connector`、`mean`、`median`、`quantile`、`thresholdX`、`thresholdY`、`target`、`event`                                                                     | `stroke`、`lineWidth`、`lineDash`                          |
+| `path`、`connector`、`mean`、`median`、`quantile`、`trendLine`、`thresholdX`、`thresholdY`、`target`、`event`                                                        | `stroke`、`lineWidth`、`lineDash`                          |
 | `pareto`                                                                                                                                                          | `stroke`、`lineWidth`                                     |
 | `range`、`rangeX`、`rangeY`、`quadrant`                                                                                                                              | `fill`、`fillOpacity`、`stroke`、`lineWidth`、`lineDash`   |
 | `point`、`centroid`、`crossing`                                                                                                                                      | `fill`、`stroke`、`lineWidth`、`size`                      |

@@ -52,6 +52,9 @@ type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
   mini?: boolean;
+  /** Share one derived value across geometry and styling for each source snapshot. */
+  deriveVisibleData<R>(compute: (rows: readonly T[]) => R): () => R;
+  requestPointDimming(active: () => boolean): void;
   reserveLayout(measure: MeasureLayout): void;
   appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
@@ -255,6 +258,7 @@ export function bindAnnotations<T extends object>(
 
   // G2 supplies the filtered rows and geometry before resolving annotation marks.
   let visibleData: T[] = [];
+  const updateDerived: ((rows: readonly T[]) => void)[] = [];
   let sourceGeometry: {
     data: T;
     points: Point[];
@@ -280,6 +284,7 @@ export function bindAnnotations<T extends object>(
     if (disposed) return [index, mark];
     sourceRows = mark.data;
     visibleData = index.map((i) => mark.data[i]);
+    for (const update of updateDerived) update(visibleData);
     return [index, mark];
   };
 
@@ -482,8 +487,20 @@ export function bindAnnotations<T extends object>(
   const getScene = () => chart.getContext().canvas!.document;
   const layouts: MeasureLayout[] = [];
   const tooltipItems: TooltipItem<T>[] = [];
+  const dimPoints: (() => boolean)[] = [];
   const context: G2AnnotationContext<T> = {
     mini: binding.mini,
+    deriveVisibleData: (compute) => {
+      const initial = compute(mapping.data);
+      let value = initial;
+      updateDerived.push((rows) => {
+        const unfiltered =
+          rows.length === mapping.data.length && rows.every((row, i) => row === mapping.data[i]);
+        value = unfiltered ? initial : compute(rows);
+      });
+      return () => value;
+    },
+    requestPointDimming: (active) => dimPoints.push(active),
     reserveLayout: (measure) => layouts.push(measure),
     appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
@@ -547,6 +564,14 @@ export function bindAnnotations<T extends object>(
       sampleLine(points, coordinate, style, library, getScene),
   };
   const result = renderAnnotations<T, 'g2'>('g2', annotations, context);
+  if (dimPoints.length) {
+    const active = () => dimPoints.some((check) => check());
+    const dynamic = mapping.series && viewOptions.legend !== false;
+    for (const mark of baseMarks) {
+      if (mark.type === 'point' && (dynamic || active()))
+        mark.style = themeObject.point.dimmedStyle(mark.style, dynamic ? active : undefined);
+    }
+  }
   // Apply extensions after annotations such as Pareto have formatted the base series.
   if (tooltipItems.length) {
     const mark = binding.tooltipMarkKey

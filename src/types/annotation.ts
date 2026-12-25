@@ -37,7 +37,7 @@ interface HighlightStyle extends StrokeStyle {
 
 /** Shared label and style options; each annotation supplies its supported style subset. */
 export interface AnnotationOptions<TStyle extends LabelStyle = LabelStyle> {
-  /** Analysis components supply defaults; a string replaces the text, and '' hides it. */
+  /** Omit for the annotation's default (no label for trendLine), set text, or use '' to hide it. */
   label?: string;
   style?: TStyle;
 }
@@ -285,6 +285,12 @@ interface AnnotationDefinitions<T extends object> {
       weight?: keyof T & string;
       /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
       pulse?: boolean;
+    };
+  };
+  trendLine: {
+    g2: AnnotationOptions<LineStyle> & {
+      /** Fit Y on X with an intercept across visible observations in this scatter panel. */
+      method?: 'linear';
     };
   };
   crossing: { g2: CrossingOptions<T> };
