@@ -8,7 +8,7 @@ f:"static/chunks/2348-468f976bd1205b6e.js"
 10:"static/chunks/8409-dd6fe13bd71068cc.js"
 11:"static/chunks/3765-e25005370d1cf020.js"
 12:"static/chunks/7821-da971dd4acf58153.js"
-13:"static/chunks/2243-5ed576cd110e5c2b.js"
+13:"static/chunks/2243-9a6c7a346fdffb72.js"
 14:"static/chunks/1639-59542fd7d7631455.js"
 15:"static/chunks/6128-59c15b1171c50f7d.js"
 16:"static/chunks/2625-22ad5a091aa9e221.js"
@@ -27,7 +27,7 @@ f:"static/chunks/2348-468f976bd1205b6e.js"
 9:X
 9:C
 a:X
-1d:T15eb,# 主题与样式
+1d:T15fe,# 主题与样式
 
 为统计图、关系图、表格和摘要应用统一主题。
 
@@ -141,7 +141,7 @@ const theme: ThemeSpec = {
 
 **内置默认值 → tokens → 公共 style → 图表专属 style → 单次渲染 style**。
 
-嵌套对象会合并，数组会整体替换。渲染配置中的 `theme` 优先于构造函数中的主题，便于单张图表使用不同外观。Summary 使用构造函数主题渲染 T8 文本，没有单次渲染的 style 对象。
+嵌套对象会合并，数组会整体替换。渲染配置中的 `theme` 优先于构造函数中的主题。直接传入 T8 字符串时，摘要沿用构造函数主题；使用 `{ type: 'summary', text }` 对象时，还可传入 `theme` 和 `style`。
 
 关系图中，固定的 `style.node.fill` 或 `charts['network-graph'].style.node.fill` 会覆盖分类颜色。需要沿用调色板时，不要设置固定的节点填充色。
 
@@ -173,7 +173,7 @@ b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$5","c",{"children":[[["$"
 3:[["children",{"s":"docs","h":262176,"c":"$Q4"}]]
 2:[["children",{"s":"zh","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(zh)","h":262256,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L2a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"主题与样式 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/themes"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/themes"}],["$","meta","8",{"property":"og:title","content":"主题与样式 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"主题与样式 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2e","23",{}]]}]}],null]}],null]}],"p":"$@2f","v":null,"s":"$a"}},"u":"$@30","b":"zKWJLLAyj1PGIGwEXHK9M"}
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$5","h",{"children":[null,["$","$L2a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"主题与样式 | GPT-Vis 文档"}],["$","meta","1",{"name":"description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/docs/themes"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/docs/themes"}],["$","meta","8",{"property":"og:title","content":"主题与样式 | GPT-Vis 文档"}],["$","meta","9",{"property":"og:description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/docs/themes"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"主题与样式 | GPT-Vis 文档"}],["$","meta","20",{"name":"twitter:description","content":"为统计图、关系图、表格和摘要应用统一主题。"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2e","23",{}]]}]}],null]}],null]}],"p":"$@2f","v":null,"s":"$a"}},"u":"$@30","b":"g5LzzUOsaoWKScP_o01f3"}
 31:I[22243,["9185","$c","1600","$d","6228","$e","2348","$f","8409","$10","3765","$11","7821","$12","2243","$13","1639","$14","6128","$15","2625","$16","9681","$17","8946","$18","1508","$19","6337","$1a"],"default"]
 32:"ThemeExamplesPreview"
 33:I[38759,["9185","$c","1600","$d","6228","$e","2348","$f","8409","$10","3765","$11","7821","$12","2243","$13","1639","$14","6128","$15","2625","$16","9681","$17","8946","$18","1508","$19","6337","$1a"],"$32"]
@@ -206,7 +206,7 @@ a:300
 3e:["$","h2",null,{"id":"how-overrides-work","children":"覆盖规则"}]
 3f:["$","p",null,{"children":"外观按以下顺序解析，后面的值优先："}]
 40:["$","p",null,{"children":[["$","strong",null,{"children":"内置默认值 → tokens → 公共 style → 图表专属 style → 单次渲染 style"}],"。"]}]
-41:["$","p",null,{"children":["嵌套对象会合并，数组会整体替换。渲染配置中的 ",["$","code",null,{"children":"theme"}]," 优先于构造函数中的主题，便于单张图表使用不同外观。Summary 使用构造函数主题渲染 T8 文本，没有单次渲染的 style 对象。"]}]
+41:["$","p",null,{"children":["嵌套对象会合并，数组会整体替换。渲染配置中的 ",["$","code",null,{"children":"theme"}]," 优先于构造函数中的主题。直接传入 T8 字符串时，摘要沿用构造函数主题；使用 ",["$","code",null,{"children":"{ type: 'summary', text }"}]," 对象时，还可传入 ",["$","code",null,{"children":"theme"}]," 和 ",["$","code",null,{"children":"style"}],"。"]}]
 42:["$","p",null,{"children":["关系图中，固定的 ",["$","code",null,{"children":"style.node.fill"}]," 或 ",["$","code",null,{"children":"charts['network-graph'].style.node.fill"}]," 会覆盖分类颜色。需要沿用调色板时，不要设置固定的节点填充色。"]}]
 43:["$","p",null,{"children":["非负热力图使用解析后的调色板首色作为高值端。正负热力图优先使用 ",["$","code",null,{"children":"colorNegative"}]," 和 ",["$","code",null,{"children":"colorPositive"}],"。零值用 ",["$","code",null,{"children":"colorNeutral"}]," 和图表背景混合后的浅色表示，缺失格仍然留空。"]}]
 44:["$","span",null,{"id":"themes"}]
