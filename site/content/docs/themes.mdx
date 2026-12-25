@@ -112,7 +112,7 @@ Appearance is resolved in this order, with later values taking priority:
 
 **Built-in defaults → tokens → shared style → chart-specific style → per-render style**.
 
-Nested objects merge; arrays replace. A `theme` in the render configuration takes priority over the constructor theme. This lets an individual chart choose a different appearance. Summary uses its constructor theme with T8 text and has no per-render style object.
+Nested objects merge; arrays replace. A `theme` in the render configuration takes priority over the constructor theme. A T8 string uses the constructor theme. The Summary object form `{ type: 'summary', text }` also accepts `theme` and `style`.
 
 For relationship graphs, a fixed `style.node.fill` or `charts['network-graph'].style.node.fill` overrides category colors. Leave fixed node fills out when nodes should use the shared palette.
 

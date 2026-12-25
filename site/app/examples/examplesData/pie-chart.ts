@@ -1,3 +1,4 @@
+import { annotationsOption, appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const pieChartData = {
   id: 'pie-chart',
   name: 'Pie Chart',
@@ -62,25 +63,13 @@ export const pieChartData = {
             description:
               'Share labels are on by default. Use false to hide them or a D3 format such as .2% to show percentages with two decimal places.',
           },
+          ...titleOptions,
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
+            ...tooltipOption,
+            description: 'D3 format for the original slice value, not its share.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

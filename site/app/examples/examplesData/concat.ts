@@ -1,4 +1,5 @@
 import type { ConcatConfig } from '../../../../src';
+import { appearanceOptions, titleOptions } from './chart-options';
 import { newYorkRain, seattleRain, seattleTemperature } from './weather';
 
 const weatherSource = {
@@ -64,6 +65,12 @@ export const concatData = {
         name: 'Configuration Options',
         config: [
           {
+            property: 'type',
+            type: 'required',
+            valueType: 'string',
+            description: 'Value must be "concat".',
+          },
+          {
             property: 'charts',
             type: 'required',
             valueType: 'Chart[]',
@@ -77,6 +84,8 @@ export const concatData = {
             description:
               'Share the value scale across bar, column, line, or area panels. Omit for independent scales.',
           },
+          ...titleOptions,
+          ...appearanceOptions,
         ],
       },
     ],

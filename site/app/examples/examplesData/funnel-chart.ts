@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const funnelChartData = {
   id: 'funnel-chart',
   name: 'Funnel Chart',
@@ -50,26 +51,6 @@ export const funnelChartData = {
             description: 'Stage value.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'locale',
-            type: 'optional',
-            valueType: "'en-US' | 'zh-CN'",
-            description:
-              'Locale for values and built-in metric labels. Defaults to the visualization locale.',
-          },
-          {
             property: 'conversionRateLabel',
             type: 'optional',
             valueType: 'string',
@@ -82,12 +63,12 @@ export const funnelChartData = {
             description:
               'Show, hide, or format the stage values. This does not change conversion-rate annotations.',
           },
+          ...titleOptions,
           {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
+            ...tooltipOption,
+            description: 'D3 format for stage values and drop-offs, not conversion rates.',
           },
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -134,10 +115,9 @@ export const funnelChartData = {
           { category: '付费签约', value: 3480 },
         ],
         title: '企业服务销售转化漏斗',
-        locale: 'zh-CN',
         conversionRateLabel: '转化效率',
       },
-      dsl: 'vis funnel\ndata\n  - category "访问落地页"\n    value 128000\n  - category "提交线索"\n    value 43600\n  - category "完成演示"\n    value 18200\n  - category "进入试用"\n    value 9700\n  - category "付费签约"\n    value 3480\ntitle "企业服务销售转化漏斗"\nlocale zh-CN\nconversionRateLabel "转化效率"',
+      dsl: 'vis funnel\ndata\n  - category "访问落地页"\n    value 128000\n  - category "提交线索"\n    value 43600\n  - category "完成演示"\n    value 18200\n  - category "进入试用"\n    value 9700\n  - category "付费签约"\n    value 3480\ntitle "企业服务销售转化漏斗"\nconversionRateLabel "转化效率"',
     },
     {
       title: 'Inverted funnel',

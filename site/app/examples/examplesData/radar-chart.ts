@@ -1,3 +1,4 @@
+import { appearanceOptions, axisYFormat, titleOptions, tooltipOption } from './chart-options';
 import { lineTypePreview, seriesLineTypeOption } from './line-style';
 
 const lifestyleComparison = {
@@ -78,31 +79,16 @@ export const radarChartData = {
             description: 'Group name.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
             property: 'align',
             type: 'optional',
             valueType: 'boolean',
             description:
               'When true, all dimensions share the same scale for direct absolute value comparison; when false, each dimension scales independently. Default is false.',
           },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          axisYFormat,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

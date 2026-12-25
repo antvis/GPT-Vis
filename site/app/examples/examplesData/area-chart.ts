@@ -1,5 +1,15 @@
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisXFormat,
+  axisYFormat,
+  miniOption,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 import { lineTypePreview, seriesLineTypeOption } from './line-style';
-import { miniTrendExample, miniTrendOptions } from './mini-trends';
+import { miniTrendExample } from './mini-trends';
 
 const stackedPower = {
   type: 'area',
@@ -89,7 +99,6 @@ export const areaChartData = {
             valueType: 'number',
             description: 'Data value.',
           },
-          ...miniTrendOptions,
           {
             property: 'data.group',
             type: 'optional',
@@ -102,37 +111,14 @@ export const areaChartData = {
             valueType: 'boolean',
             description: 'Whether to enable stacking.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          miniOption,
+          ...titleOptions,
+          ...axisTitles,
+          axisXFormat,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

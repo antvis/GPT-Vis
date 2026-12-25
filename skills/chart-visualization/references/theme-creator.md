@@ -39,7 +39,7 @@ Priority, highest first: **single-chart configuration > custom ThemeSpec > GPT-V
 
 Use a built-in preset by passing its name, e.g. `theme: 'pop'`. For a custom or modified theme, pass the complete ThemeSpec object, not its `id`; custom IDs do not register names.
 
-A chart-level `theme` replaces the constructor's theme selection rather than merging a second theme into it. Summary receives T8 text and its theme at construction; it has no per-render `{ style }` configuration.
+A chart-level `theme` replaces the constructor's theme selection rather than merging a second theme into it. A T8 string uses the constructor theme. The Summary object form `{ type: 'summary', text }` also accepts `theme` and `style`.
 
 A theme controls appearance. It must not include chart data, encodings, aggregation, sorting, title/subtitle **content**, axis titles, layout algorithms, interaction behaviors, or renderer plugins. There is no `extends`, `variants`, `ink`, or arbitrary G2/G6 configuration block. Unknown style fields are discarded, so do not invent them.
 
@@ -136,7 +136,7 @@ A shared theme may contain multiple namespaces. Each chart consumes its supporte
 | `radar`              | `title`, `axis`, `legend`          | `line`                  | —                                                                   |
 | `sankey`             | `title`                            | `sankey`                | Labels are styled inside `mark.sankey`.                             |
 | `scatter`            | `title`, `axis`, `legend`          | `point`                 | —                                                                   |
-| `summary`            | `summary`                          | —                       | Construction-time theme; no title or palette style block.           |
+| `summary`            | `summary`                          | —                       | No title or palette style block.                                    |
 | `table`              | `title`, `table`                   | —                       | `table.header`, `table.cell`, `table.border`                        |
 | `treemap`            | `title`                            | `treemap`               | Internal labels have fixed sizing; no `label` block.                |
 | `venn`               | `title`, `label`                   | `path`                  | —                                                                   |

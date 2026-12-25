@@ -1,6 +1,16 @@
 import type { Annotation } from '../../../../src';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisXFormat,
+  axisYFormat,
+  miniOption,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 import { lineTypePreview, seriesLineTypeOption } from './line-style';
-import { miniTrendExample, miniTrendOptions } from './mini-trends';
+import { miniTrendExample } from './mini-trends';
 
 const dailyRequests = [40, 62, 53, 79, 65, 71].map((value, index) => ({
   time: index + 1,
@@ -75,44 +85,20 @@ export const lineChartData = {
             valueType: 'number',
             description: 'Data value.',
           },
-          ...miniTrendOptions,
           {
             property: 'data.group',
             type: 'optional',
             valueType: 'string',
             description: 'Group name.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          miniOption,
+          ...titleOptions,
+          ...axisTitles,
+          axisXFormat,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

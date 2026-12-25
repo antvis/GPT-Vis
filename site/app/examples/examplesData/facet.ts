@@ -1,5 +1,6 @@
 import type { FacetConfig } from '../../../../src';
 import { anscombeQuartet } from './anscombe';
+import { appearanceOptions, titleOptions } from './chart-options';
 import { iowaElectricity } from './iowa-electricity';
 import { palmerPenguins } from './palmer-penguins';
 
@@ -45,6 +46,12 @@ export const facetData = {
         name: 'Configuration Options',
         config: [
           {
+            property: 'type',
+            type: 'required',
+            valueType: 'string',
+            description: 'Value must be "facet".',
+          },
+          {
             property: 'by',
             type: 'required',
             valueType: 'string',
@@ -69,6 +76,8 @@ export const facetData = {
             description:
               'When chart.type is scatter, show the unaggregated full sample in the first panel.',
           },
+          ...titleOptions,
+          ...appearanceOptions,
         ],
       },
     ],

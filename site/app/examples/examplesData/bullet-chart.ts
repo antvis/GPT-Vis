@@ -1,5 +1,14 @@
 import type { BulletConfig } from '../../../../src';
 import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisYFormat,
+  categoryValueTitles,
+  miniOption,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 
 const resolution = {
   type: 'bullet',
@@ -134,66 +143,18 @@ export const bulletChartData = {
             description: 'Horizontal by default. Vertical places categories along the bottom.',
           },
           {
-            property: 'mini',
-            type: 'optional',
-            valueType: 'boolean',
-            description: 'Use the built-in mini chart with simplified axis labels.',
-            sdkAvailability: SDK_AVAILABILITY.mini,
-          },
-          {
             property: 'label',
             type: 'optional',
             valueType: 'boolean | { format: string }',
             description: 'Show or format values on bars. Mini charts omit bar labels.',
           },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Category axis title, regardless of orientation.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Value axis title, regardless of orientation.',
-          },
-          {
-            property: 'axisYFormat',
-            type: 'optional',
-            valueType: 'string',
-            description: 'D3 format for value axis ticks.',
-          },
-          {
-            property: 'tooltip',
-            type: 'optional',
-            valueType: '{ format: string }',
-            description: 'D3 number format for tooltip values.',
-          },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'subtitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Subtitle shown with the chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description: 'Built-in theme name or custom theme object.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'ThemeStyle',
-            description: 'Chart style.',
-          },
+          miniOption,
+          ...titleOptions,
+          ...categoryValueTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
         ],
       },
     ],

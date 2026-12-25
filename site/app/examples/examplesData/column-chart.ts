@@ -1,3 +1,11 @@
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const columnChartData = {
   id: 'column-chart',
   name: 'Column Chart',
@@ -85,37 +93,12 @@ export const columnChartData = {
             description:
               'Use false to hide value labels, or set a D3 format for the displayed numbers.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...axisTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

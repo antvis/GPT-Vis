@@ -16,6 +16,7 @@ export const SDK_AVAILABILITY = {
   histogramAnnotations: CONTINUOUS_HISTOGRAM_SDK,
   heatmap: '1.6.0',
   scatterSize: '1.6.0',
+  scatterLabels: '1.6.1',
   pareto: '1.6.0',
   lastObservation: '1.6.0',
   bandRanges: '1.6.0',

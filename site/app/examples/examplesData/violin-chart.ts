@@ -1,3 +1,10 @@
+import {
+  appearanceOptions,
+  axisTitles,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const violinChartData = {
   id: 'violin-chart',
   name: 'Violin Chart',
@@ -96,37 +103,11 @@ export const violinChartData = {
             valueType: 'string',
             description: 'Group name, used for multi-group data comparison.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...axisTitles,
+          axisYFormat,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.palette',
             type: 'optional',
@@ -144,18 +125,6 @@ export const violinChartData = {
             type: 'optional',
             valueType: 'boolean',
             description: 'Whether the Y-axis starts from zero, default is false.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
           },
         ],
       },

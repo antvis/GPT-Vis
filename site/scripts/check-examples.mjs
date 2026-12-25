@@ -66,6 +66,50 @@ assert.equal(requiredSdkAvailability(), undefined);
 assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), '1.6.1');
 assert.equal(requiredSdkAvailability('panels'), '1.6.1');
 const charts = groupedExamplesData.flatMap((group) => group.charts);
+checkChartOptions(charts);
+
+function checkChartOptions(charts) {
+  // Read the SDK source, not a potentially stale installed declaration bundle.
+  const entry = join(site, '../src/gpt-vis/index.ts');
+  const program = ts.createProgram([entry], {
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    types: [],
+  });
+  const checker = program.getTypeChecker();
+  const declaration = program
+    .getSourceFile(entry)
+    .statements.find(
+      (node) => ts.isTypeAliasDeclaration(node) && node.name.text === 'GPTVisConfig',
+    );
+  const fields = new Map();
+  for (const config of checker.getTypeAtLocation(declaration).types) {
+    const type = config.getProperty('type');
+    if (!type) continue; // Summary also accepts a bare T8 string.
+    const name = checker.getTypeOfSymbol(type).value;
+    const keys = fields.get(name) ?? new Set();
+    for (const field of config.getProperties()) {
+      if (!field.getJsDocTags().some((tag) => tag.name === 'deprecated')) keys.add(field.name);
+    }
+    fields.set(name, keys);
+  }
+  for (const { galleryJson, knowledge } of charts) {
+    const { type } = galleryJson;
+    const options = knowledge.config.flatMap(({ config }) => config);
+    const properties = options.map(({ property }) => property);
+    assert.equal(new Set(properties).size, properties.length, `Duplicate option: ${type}`);
+    assert.deepEqual(
+      new Set(properties.filter((key) => !key.includes('.'))),
+      fields.get(type),
+      `Top-level options differ from GPTVisConfig: ${type}`,
+    );
+    assert.equal(properties.includes('series.axisYFormat'), type === 'dual-axes');
+    assert.ok(!properties.some((key) => key.startsWith('style.mark.')), `Mark override: ${type}`);
+    for (const row of options) {
+      assert.ok(messages[row.description], `Missing Chinese option: ${type}.${row.property}`);
+    }
+  }
+}
+
 const histogram = charts.find(({ id }) => id === 'histogram');
 const availability = (example) => requiredSdkAvailability(...(example.sdkCapabilities ?? []));
 const bullet = charts.find(({ id }) => id === 'bullet-chart');

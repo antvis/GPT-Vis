@@ -1,27 +1,3 @@
-import { SDK_AVAILABILITY } from '../sdk-availability';
-
-export const miniTrendOptions = [
-  {
-    property: 'mini',
-    type: 'optional',
-    valueType: 'boolean',
-    description: 'Use the built-in mini chart with simplified axis labels.',
-    sdkAvailability: SDK_AVAILABILITY.mini,
-  },
-  {
-    property: 'axisYFormat',
-    type: 'optional',
-    valueType: 'string',
-    description: 'D3 format for value axis ticks.',
-  },
-  {
-    property: 'tooltip',
-    type: 'optional',
-    valueType: '{ format: string }',
-    description: 'D3 number format for tooltip values.',
-  },
-];
-
 type TrendMode = 'metric' | 'table' | 'detail';
 
 function trendSample(type: 'line' | 'area', values: number[]) {
