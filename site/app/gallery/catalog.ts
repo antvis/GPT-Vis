@@ -13,6 +13,8 @@ import * as chinaCrudeOilDashboard from '../../content/gallery/cases/china-crude
 import chinaCrudeOilDashboardPreview from '../../content/gallery/cases/china-crude-oil-dashboard/preview.webp';
 import * as coffeeGrowthContribution from '../../content/gallery/cases/coffee-growth-contribution';
 import coffeeGrowthContributionPreview from '../../content/gallery/cases/coffee-growth-contribution/preview.webp';
+import * as cveKevExploitationGap from '../../content/gallery/cases/cve-kev-exploitation-gap';
+import cveKevExploitationGapPreview from '../../content/gallery/cases/cve-kev-exploitation-gap/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
@@ -211,6 +213,7 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'cve-kev-exploitation-gap': [cveKevExploitationGap, cveKevExploitationGapPreview],
   'china-crude-oil-dashboard': [chinaCrudeOilDashboard, chinaCrudeOilDashboardPreview],
   'inside-codex': [insideCodex, insideCodexPreview],
   'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
