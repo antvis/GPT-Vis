@@ -33,7 +33,9 @@ Logical X/Y refer to data mappings before transposition: line/area use `time/val
 
 Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/examples/annotations/sideColumns) works on categorical scatter, bullet, bar, and column charts. The [bullet chart example](/examples/annotations/sideColumns#chart-example-bullet) displays the gap to target supplied in each row.
 
-For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right', tooltip: false }] }`. Side columns accept `left` (default), `center`, or `right`. Empty titles reserve no header row when all titles are empty. Disable a column's tooltip only for duplicate values: narrow layouts may hide the column.
+For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right', tooltip: false }] }`. Side columns accept `left` (default), `center`, or `right`. When all titles are empty, the chart reserves no header row.
+
+Mini bullet charts check the space left after axes, titles, and side columns. If the plot is too narrow or the rows are too short, the columns and headers collapse together. They return when space allows. Values remain available in the tooltip, so use `tooltip: false` only for duplicate values.
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';

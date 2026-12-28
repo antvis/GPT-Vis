@@ -57,7 +57,9 @@ export type LabelElement = Shape & {
   __data__: { dependentElement?: MarkElement };
 };
 
-type MeasureLayout = () => { insetTop: number; marginRight?: number };
+type PlotSize = { width: number; height: number };
+type LayoutSpace = { insetTop: number; marginRight?: number };
+type MeasureLayout = (plot?: PlotSize) => LayoutSpace;
 type TooltipItem<T> = (row: T) => { name: string; value: string };
 
 export interface G2AnnotationContext<T extends object> {
@@ -680,22 +682,39 @@ export function bindAnnotations<T extends object>(
   }
   // Always start from the static reservations, not the previous viewport's measurements.
   const { insetTop = 0, marginRight = 0 } = viewOptions;
-  const measureView = () => {
-    const space: ReturnType<MeasureLayout> = { insetTop: Number(insetTop) };
+  const measureView = (plot?: PlotSize) => {
+    const space: LayoutSpace = { insetTop: Number(insetTop) };
     for (const measure of layouts) {
-      const request = measure();
+      const request = measure(plot);
       space.insetTop = Math.max(space.insetTop, request.insetTop);
       if (request.marginRight !== undefined)
         space.marginRight = Math.max(space.marginRight ?? Number(marginRight), request.marginRight);
     }
     return space;
   };
+  // G2 resolves auto padding for axes and titles after the initial reservations.
+  // Check the remaining plot only once per size so a released gutter stays released.
+  let reservation: LayoutSpace | undefined;
+  let correction: LayoutSpace | undefined;
+  const setSpace = (space: LayoutSpace) => {
+    for (const [key, value] of Object.entries(space)) chart.attr(key, value);
+  };
   const resize = () => {
-    for (const [key, value] of Object.entries(measureView())) chart.attr(key, value);
+    correction = undefined;
+    reservation = measureView();
+    setSpace(reservation);
+  };
+  const reclaimSpace = () => {
+    if (!correction) return;
+    setSpace(correction);
+    correction = undefined;
+    chart.render();
   };
   if (layouts.length) {
-    Object.assign(viewOptions, measureView());
+    reservation = measureView();
+    Object.assign(viewOptions, reservation);
     chart.on('beforechangesize', resize);
+    chart.on('afterrender', reclaimSpace);
   }
   // G2's legend filter expects named transforms, so store chart-local state in its options.
   library['transform.annotationSource'] = annotationSource;
@@ -705,6 +724,15 @@ export function bindAnnotations<T extends object>(
     sourceScale = scale;
     plotWidth = layout.innerWidth!;
     plotHeight = layout.innerHeight ?? 0;
+    if (reservation && !disposed) {
+      const next = measureView({
+        width: plotWidth - (layout.insetLeft ?? 0) - (layout.insetRight ?? 0),
+        height: plotHeight - (layout.insetTop ?? 0) - (layout.insetBottom ?? 0),
+      });
+      if (next.insetTop !== reservation.insetTop || next.marginRight !== reservation.marginRight)
+        correction = next;
+      reservation = undefined;
+    }
     return [];
   };
   const apply = (domains: Domains) => {
@@ -725,7 +753,10 @@ export function bindAnnotations<T extends object>(
     if (disposed) return;
     disposed = true;
     chart.off('beforedestroy', cleanup);
-    if (layouts.length) chart.off('beforechangesize', resize);
+    if (layouts.length) {
+      chart.off('beforechangesize', resize);
+      chart.off('afterrender', reclaimSpace);
+    }
     paint.cleanup();
     result.cleanup?.();
     pointEffects?.destroy();

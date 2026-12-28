@@ -10,6 +10,7 @@ export const sideColumns: AnnotationComponent<'sideColumns'> = {
 
 const side = {
   minWidth: 380,
+  minPlotWidth: 64,
   minCell: 48,
   minRow: 15,
   heightReserve: 100,
@@ -68,7 +69,6 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     rows.set(category, cells);
   }
   const titles = columns.map(({ field, title }) => title ?? field);
-  const header = titles.some(Boolean) ? side.header : 0;
   const tooltipItems = titles.map((name, i) => (row: Row) => ({
     name: name || columns[i].field,
     value: rows.get(categoryOf(row))?.[i] ?? '-',
@@ -82,6 +82,8 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     fontSize: mini ? Number(theme.label?.fontSize ?? 12) : 11,
     ...(mini && { fontWeight: theme.label?.fontWeight }),
   };
+  const rowHeight = Math.max(side.minRow, Math.ceil(font.fontSize * 1.25));
+  const header = titles.some(Boolean) ? Math.max(side.header, rowHeight + 4) : 0;
   const style = {
     ...font,
     fill: (mini ? undefined : theme.axis?.labelFill) ?? theme.label?.fill ?? '#4B5563',
@@ -104,6 +106,8 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
   const { lineHeight } = above;
   const gap = mini ? 10 : side.gap;
   const margin = mini ? gap - side.cellPadding + 2 : side.margin;
+  const fitsPlot = (width: number, height: number) =>
+    width >= side.minPlotWidth && height >= rows.size * rowHeight;
   const measureLayout = () => {
     const { width, height } = getCartesianSize({ container: chart.getContainer() });
     const columnWidth = Math.floor(
@@ -124,22 +128,30 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     const visible = horizontal
       ? (mini || width >= side.minWidth) &&
         columnWidth >= side.minCell &&
-        (height - (mini ? header : side.heightReserve)) / rows.size >= side.minRow
+        (mini
+          ? fitsPlot(width - margin - totalWidth, height - header)
+          : height - side.heightReserve >= rows.size * side.minRow)
       : width >= above.minWidth &&
         slotWidth >= above.minSlot &&
         lineHeight * columns.length < height * above.heightShare;
-    const view = {
-      insetTop: visible ? (horizontal ? header : columns.length * lineHeight + 4) : 0,
-      ...(horizontal
-        ? { marginRight: visible ? margin + totalWidth : mini ? 0 : side.collapsedMargin }
-        : {}),
-    };
-    return { visible, widths, offsets, slotWidth, view };
+    return { visible, widths, offsets, slotWidth, totalWidth };
   };
   let layout: ReturnType<typeof measureLayout>;
-  context.reserveLayout(() => {
-    layout = measureLayout();
-    return layout.view;
+  context.reserveLayout((plot) => {
+    if (!plot) layout = measureLayout();
+    else if (mini && horizontal && !fitsPlot(plot.width, plot.height)) layout.visible = false;
+    return {
+      insetTop: layout.visible ? (horizontal ? header : columns.length * lineHeight + 4) : 0,
+      ...(horizontal
+        ? {
+            marginRight: layout.visible
+              ? margin + layout.totalWidth
+              : mini
+                ? 0
+                : side.collapsedMargin,
+          }
+        : {}),
+    };
   });
 
   // Text uses the same band center as the primary marks but a constant (unscaled) value position.
@@ -195,7 +207,7 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
         style: {
           ...cellStyle,
           fontWeight: 'bold',
-          labelTransform: () => `translate(${layout.offsets[index]}px, -12px)`,
+          labelTransform: () => `translate(${layout.offsets[index]}px, ${-header / 2 - 1}px)`,
         },
       },
     ];

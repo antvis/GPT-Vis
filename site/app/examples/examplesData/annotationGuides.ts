@@ -81,7 +81,23 @@ export const annotationGuides = {
         property: 'columns',
         valueType: '{ field: string; title?: string }[]',
         type: 'required',
-        description: 'Choose the source field and an optional heading for each column.',
+        description:
+          'Choose a field for each column. Set title to an empty string to hide its heading.',
+      },
+      {
+        property: 'columns[].align',
+        valueType: "'left' | 'center' | 'right'",
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.sideColumnOptions,
+        description: 'Align text in columns to the right of the plot. Defaults to left.',
+      },
+      {
+        property: 'columns[].tooltip',
+        valueType: 'boolean',
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.sideColumnOptions,
+        description:
+          'Values stay in the tooltip when columns collapse. Set to false to omit duplicate values.',
       },
     ],
   },

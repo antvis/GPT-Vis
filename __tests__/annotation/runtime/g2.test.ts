@@ -369,6 +369,65 @@ describe('G2 native annotation adapter', () => {
     expect(children[2].data).toEqual([{ text: 'Sample' }]);
   });
 
+  it('reclaims a mini gutter once per size and cancels pending layout work on cleanup', () => {
+    const data = [{ x: 'A', y: 3, total: '3 kg', gap: '+1 kg' }];
+    const chart = Object.assign(new MockChart(), {
+      getContainer: () => ({ clientWidth: 320, clientHeight: 128 }),
+      getContext: () => ({ library: stdlib() }),
+    });
+    const render = vi.spyOn(chart, 'render');
+    chart.options({
+      type: 'interval',
+      data,
+      theme: theme.theme,
+      coordinate: { transform: [{ type: 'transpose' }] },
+      tooltip: { items: [] },
+    });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bullet',
+      mini: true,
+      chart: chart as unknown as Chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [
+        {
+          type: 'sideColumns',
+          columns: [
+            { field: 'total', title: '', tooltip: false },
+            { field: 'gap', title: 'Gap' },
+          ],
+        },
+      ],
+    });
+    const view = chart.options() as Options;
+    const [source, total, gap, header] = view.children;
+    const layout = (innerWidth: number) =>
+      source.children([], {}, { innerWidth, innerHeight: 80, insetTop: view.insetTop });
+    layout(63);
+    for (const mark of [total, gap, header]) expect(mark.style.visibility()).toBe('hidden');
+    expect(source.tooltip.items.map((get: (row: object) => unknown) => get(data[0]))).toEqual([
+      { name: 'Gap', value: '+1 kg' },
+    ]);
+    chart.emit('afterrender');
+    expect(chart.options()).toMatchObject({ insetTop: 0, marginRight: 0 });
+    layout(140);
+    chart.emit('afterrender');
+    expect(total.style.visibility()).toBe('hidden');
+    expect(render).toHaveBeenCalledTimes(1);
+
+    chart.emit('beforechangesize');
+    layout(64);
+    chart.emit('afterrender');
+    expect(header.style.visibility()).toBe('visible');
+    expect(view.marginRight).toBeGreaterThan(0);
+    chart.emit('beforechangesize');
+    layout(30);
+    cleanup();
+    chart.emit('afterrender');
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
   it('preserves contribution space while side columns collapse and expand', () => {
     const data = [
       { x: 'A', y: 3 },

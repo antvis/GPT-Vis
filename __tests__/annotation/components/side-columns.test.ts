@@ -39,6 +39,21 @@ it('keeps headerless values aligned in mini bullets without duplicating tooltip 
   expect(details.data[0].text).toBe('-1 kg');
 });
 
+it('fits mini rows to the label font after subtracting the measured header', () => {
+  const chart = Bullet({ ...options, width: 320, height: 150 });
+  const data = ['A', 'B', 'C'].map((category) => ({ category, measures: [1], context: '1 kg' }));
+  for (const [fontSize, visibility] of [
+    [12, 'visible'],
+    [24, 'hidden'],
+  ] as const) {
+    chart.render({ data, mini: true, style: { label: { fontSize } }, annotations: [sideColumns] });
+    const { children, insetTop } = chartOptions.at(-1);
+    children[0].children([], {}, { innerWidth: 180, innerHeight: 100, insetTop });
+    expect(children.at(-2).style.visibility()).toBe(visibility);
+    expect(children.at(-1).style.visibility()).toBe(visibility);
+  }
+});
+
 it('uses the field as tooltip fallback for a headerless column', () => {
   const data = [{ y: 'A', x: 5, value: '5%' }];
   Scatter(options).render({

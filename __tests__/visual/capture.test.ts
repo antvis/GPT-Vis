@@ -498,6 +498,50 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
     }
   }, 15_000);
 
+  it('releases mini bullet side columns when axes leave too little plot space', async () => {
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    try {
+      await page.setViewportSize({ width: 160, height: 300 });
+      await page.setContent(
+        '<style>body{margin:0}div.chart{width:100vw;height:50vh}</style><div class="chart" id="annotated"></div><div class="chart" id="control"></div>',
+      );
+      await page.addScriptTag({ path: bundle });
+      await page.evaluate(() => {
+        const { Bullet } = (window as unknown as { GPTVis: typeof GPTVisModule }).GPTVis;
+        const data = [
+          { category: 'Premium visits', measures: [83000], targets: [72000], gap: '+11K' },
+          { category: 'All visits', measures: [90000], targets: [87000], gap: '+3K' },
+        ];
+        const config = { mini: true, data, axisXTitle: 'Category', axisYTitle: 'Amount' };
+        Bullet({ container: '#control' }).render(config);
+        Bullet({ container: '#annotated' }).render({
+          ...config,
+          annotations: [
+            { type: 'sideColumns', columns: [{ field: 'gap', title: 'Gap', align: 'right' }] },
+          ],
+        });
+      });
+      const matchesControl = async (width: number, height: number) => {
+        await page.setViewportSize({ width, height: height * 2 });
+        await page.waitForFunction(
+          ([w, h]) => document.querySelectorAll(`canvas[width="${w}"][height="${h}"]`).length === 2,
+          [width, height],
+        );
+        await stableScreenshot(page, errors);
+        const annotated = await page.locator('#annotated').screenshot();
+        return annotated.equals(await page.locator('#control').screenshot());
+      };
+      assert.equal(await matchesControl(160, 150), true);
+      assert.equal(await matchesControl(320, 150), false);
+      assert.equal(await matchesControl(320, 90), true);
+      assert.equal(await matchesControl(320, 150), false);
+    } finally {
+      await page.close();
+    }
+  }, 15_000);
+
   it('aligns category details after sorting, filtering, and auto-fit', async () => {
     const page = await context!.newPage();
     try {
