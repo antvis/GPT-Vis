@@ -37,6 +37,8 @@ import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
 import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
 import * as pythonAiSdkPulse from '../../content/gallery/cases/python-ai-sdk-pulse';
 import pythonAiSdkPulsePreview from '../../content/gallery/cases/python-ai-sdk-pulse/preview.webp';
+import * as pythonWhoMaintains from '../../content/gallery/cases/python-who-maintains';
+import pythonWhoMaintainsPreview from '../../content/gallery/cases/python-who-maintains/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -312,6 +314,7 @@ const cases = {
     kaoyanRegistrationTurningPoint,
     kaoyanRegistrationTurningPointPreview,
   ],
+  'python-who-maintains': [pythonWhoMaintains, pythonWhoMaintainsPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);

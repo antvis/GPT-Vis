@@ -16,3 +16,4 @@ export const PythonAiSdkPulse = dynamic(() => import('./cases/python-ai-sdk-puls
 export const SteamPricing = dynamic(() => import('./cases/steam-indie-pricing/Report'));
 export const WinterDaylight = dynamic(() => import('./cases/winter-daylight/Almanac'));
 export const CoffeeGrowth = dynamic(() => import('./cases/coffee-growth-contribution/Dashboard'));
+export const PythonMaintainers = dynamic(() => import('./cases/python-who-maintains/Dashboard'));
