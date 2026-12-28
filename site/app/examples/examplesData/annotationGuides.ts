@@ -75,13 +75,22 @@ export const annotationGuides = {
     ],
     notes: [
       'Supply the field values in the data. For example, calculate each gap before rendering.',
+      'Side columns do not add tooltip entries, even when space is too limited to show them.',
     ],
     options: [
       {
         property: 'columns',
-        valueType: '{ field: string; title?: string }[]',
+        valueType: "{ field: string; title?: string; align?: 'left' | 'center' | 'right' }[]",
         type: 'required',
-        description: 'Choose the source field and an optional heading for each column.',
+        description:
+          'Choose a field for each column. Set title to an empty string to hide its heading.',
+      },
+      {
+        property: 'columns[].align',
+        valueType: "'left' | 'center' | 'right'",
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.sideColumnAlign,
+        description: 'Align text in columns to the right of the plot. Defaults to left.',
       },
     ],
   },

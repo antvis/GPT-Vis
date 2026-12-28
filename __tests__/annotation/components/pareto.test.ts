@@ -214,7 +214,7 @@ describe('column Pareto annotation', () => {
     expect(children[4].labels[0].text()).toBe('80% threshold');
   });
 
-  it.each([true, false])('keeps the detail tooltip with Pareto (details first: %s)', (first) => {
+  it.each([true, false])('keeps the Pareto tooltip unchanged (details first: %s)', (first) => {
     const pareto = { type: 'pareto', threshold: 0.8 } as const;
     const sideColumns = {
       type: 'sideColumns',
@@ -228,7 +228,6 @@ describe('column Pareto annotation', () => {
     });
     expect(column.tooltip.items.map((item: (row: object) => unknown) => item(data[0]))).toEqual([
       { name: 'Individual share', value: '100%' },
-      { name: 'Context', value: '120 orders' },
     ]);
   });
 

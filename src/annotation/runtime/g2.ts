@@ -57,8 +57,10 @@ export type LabelElement = Shape & {
   __data__: { dependentElement?: MarkElement };
 };
 
-type MeasureLayout = () => { insetTop: number; marginRight?: number };
-type TooltipItem<T> = (row: T) => { name: string; value: string };
+type PlotSize = { width: number; height: number };
+type LayoutSpace = { insetTop: number; marginRight?: number };
+type LayoutRequest = LayoutSpace & { fit?: (plot: PlotSize) => LayoutSpace | undefined };
+type MeasureLayout = () => LayoutRequest;
 
 export interface G2AnnotationContext<T extends object> {
   mini?: boolean;
@@ -66,7 +68,6 @@ export interface G2AnnotationContext<T extends object> {
   deriveVisibleData<R>(compute: (rows: readonly T[]) => R): () => R;
   requestPointDimming(active: () => boolean): void;
   reserveLayout(measure: MeasureLayout): void;
-  appendTooltipItems(items: TooltipItem<T>[]): void;
   chart: Chart;
   viewOptions: MarkOptions;
   chartType: ChartType;
@@ -235,8 +236,6 @@ function splitSourceOptions(options: MarkOptions): {
 export interface G2AnnotationOptions<T extends object> {
   renderer: 'g2';
   mini?: boolean;
-  /** Composite charts can route annotation details to a dedicated hover mark. */
-  tooltipMarkKey?: string;
   chartType: ChartType;
   chart: Chart;
   locale?: string;
@@ -500,7 +499,6 @@ export function bindAnnotations<T extends object>(
 
   const getScene = () => chart.getContext().canvas!.document;
   const layouts: MeasureLayout[] = [];
-  const tooltipItems: TooltipItem<T>[] = [];
   const dimPoints: (() => boolean)[] = [];
   const context: G2AnnotationContext<T> = {
     mini: binding.mini,
@@ -516,7 +514,6 @@ export function bindAnnotations<T extends object>(
     },
     requestPointDimming: (active) => dimPoints.push(active),
     reserveLayout: (measure) => layouts.push(measure),
-    appendTooltipItems: (items) => tooltipItems.push(...items),
     chart,
     viewOptions,
     chartType,
@@ -586,14 +583,6 @@ export function bindAnnotations<T extends object>(
       if (mark.type === 'point' && (dynamic || active()))
         mark.style = themeObject.point.dimmedStyle(mark.style, dynamic ? active : undefined);
     }
-  }
-  // Apply extensions after annotations such as Pareto have formatted the base series.
-  if (tooltipItems.length) {
-    const mark = binding.tooltipMarkKey
-      ? baseMarks.find(({ key }) => key === binding.tooltipMarkKey)
-      : source;
-    if (mark)
-      mark.tooltip = { ...mark.tooltip, items: [...(mark.tooltip?.items ?? []), ...tooltipItems] };
   }
   if (layout) layout.extents = result.scaleExtents;
   else extendSourceScales(baseMarks, mapping, result.scaleExtents ?? []);
@@ -680,18 +669,39 @@ export function bindAnnotations<T extends object>(
   }
   // Always start from the static reservations, not the previous viewport's measurements.
   const { insetTop = 0, marginRight = 0 } = viewOptions;
-  const measureView = () => {
-    const space: ReturnType<MeasureLayout> = { insetTop: Number(insetTop) };
-    for (const measure of layouts) {
-      const request = measure();
+  const mergeSpace = (requests: LayoutSpace[]) => {
+    const space: LayoutSpace = { insetTop: Number(insetTop) };
+    for (const request of requests) {
       space.insetTop = Math.max(space.insetTop, request.insetTop);
       if (request.marginRight !== undefined)
         space.marginRight = Math.max(space.marginRight ?? Number(marginRight), request.marginRight);
     }
     return space;
   };
+  // G2 resolves auto padding for axes and titles after the initial reservations.
+  // Check the remaining plot only once per size so a released gutter stays released.
+  let pending: { requests: LayoutRequest[]; space: LayoutSpace } | undefined;
+  let correction: LayoutSpace | undefined;
+  const measureView = () => {
+    const requests = layouts.map((measure) => measure());
+    const space = mergeSpace(requests);
+    pending = requests.some(({ fit }) => fit) ? { requests, space } : undefined;
+    return space;
+  };
+  const setSpace = (space: LayoutSpace) => {
+    for (const [key, value] of Object.entries(space)) chart.attr(key, value);
+  };
+  const reclaimSpace = () => {
+    if (!correction) return;
+    chart.off('afterrender', reclaimSpace);
+    setSpace(correction);
+    correction = undefined;
+    chart.render();
+  };
   const resize = () => {
-    for (const [key, value] of Object.entries(measureView())) chart.attr(key, value);
+    if (correction) chart.off('afterrender', reclaimSpace);
+    correction = undefined;
+    setSpace(measureView());
   };
   if (layouts.length) {
     Object.assign(viewOptions, measureView());
@@ -705,6 +715,19 @@ export function bindAnnotations<T extends object>(
     sourceScale = scale;
     plotWidth = layout.innerWidth!;
     plotHeight = layout.innerHeight ?? 0;
+    if (pending && !disposed) {
+      const { requests, space } = pending;
+      pending = undefined;
+      const plot = {
+        width: plotWidth - (layout.insetLeft ?? 0) - (layout.insetRight ?? 0),
+        height: plotHeight - (layout.insetTop ?? 0) - (layout.insetBottom ?? 0),
+      };
+      const next = mergeSpace(requests.map((request) => request.fit?.(plot) ?? request));
+      if (next.insetTop !== space.insetTop || next.marginRight !== space.marginRight) {
+        correction = next;
+        chart.on('afterrender', reclaimSpace);
+      }
+    }
     return [];
   };
   const apply = (domains: Domains) => {
@@ -726,6 +749,7 @@ export function bindAnnotations<T extends object>(
     disposed = true;
     chart.off('beforedestroy', cleanup);
     if (layouts.length) chart.off('beforechangesize', resize);
+    if (correction) chart.off('afterrender', reclaimSpace);
     paint.cleanup();
     result.cleanup?.();
     pointEffects?.destroy();

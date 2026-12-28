@@ -369,10 +369,73 @@ describe('G2 native annotation adapter', () => {
     expect(children[2].data).toEqual([{ text: 'Sample' }]);
   });
 
+  it('reclaims a mini gutter once per size and cancels pending layout work on cleanup', () => {
+    const data = [{ x: 'A', y: 3, total: '3 kg', gap: '+1 kg' }];
+    const chart = Object.assign(new MockChart(), {
+      getContainer: () => ({ clientWidth: 320, clientHeight: 128 }),
+      getContext: () => ({ library: stdlib() }),
+    });
+    const render = vi.spyOn(chart, 'render');
+    const listen = vi.spyOn(chart, 'on');
+    chart.options({
+      type: 'interval',
+      data,
+      theme: theme.theme,
+      coordinate: { transform: [{ type: 'transpose' }] },
+      tooltip: { items: [] },
+    });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'bullet',
+      mini: true,
+      chart: chart as unknown as Chart,
+      themeObject: theme,
+      mapping: { x: 'x', y: 'y', data },
+      annotations: [
+        {
+          type: 'sideColumns',
+          columns: [
+            { field: 'total', title: '' },
+            { field: 'gap', title: 'Gap' },
+          ],
+        },
+      ],
+    });
+    const view = chart.options() as Options;
+    const [source, total, gap, header] = view.children;
+    const layout = (innerWidth: number) =>
+      source.children([], {}, { innerWidth, innerHeight: 80, insetTop: view.insetTop });
+    expect(listen).not.toHaveBeenCalledWith('afterrender', expect.any(Function));
+    layout(63);
+    expect(listen).toHaveBeenCalledWith('afterrender', expect.any(Function));
+    for (const mark of [total, gap, header]) expect(mark.style.visibility()).toBe('hidden');
+    expect(source.tooltip.items).toEqual([]);
+    chart.emit('afterrender');
+    expect(chart.options()).toMatchObject({ insetTop: 0, marginRight: 0 });
+    layout(140);
+    chart.emit('afterrender');
+    expect(total.style.visibility()).toBe('hidden');
+    expect(render).toHaveBeenCalledTimes(1);
+
+    chart.emit('beforechangesize');
+    layout(30);
+    chart.emit('beforechangesize');
+    layout(64);
+    chart.emit('afterrender');
+    expect(render).toHaveBeenCalledTimes(1);
+    expect(header.style.visibility()).toBe('visible');
+    expect(view.marginRight).toBeGreaterThan(0);
+    chart.emit('beforechangesize');
+    layout(30);
+    cleanup();
+    chart.emit('afterrender');
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
   it('preserves contribution space while side columns collapse and expand', () => {
     const data = [
-      { x: 'A', y: 3 },
-      { x: 'B', y: 5 },
+      { x: 'A', y: 3, a: 1, b: 2 },
+      { x: 'B', y: 5, a: 2, b: 3 },
     ];
     const container = { clientWidth: 640, clientHeight: 400 };
     const chart = Object.assign(new MockChart(), {
@@ -409,7 +472,7 @@ describe('G2 native annotation adapter', () => {
     expect(chart.options()).not.toHaveProperty('insetTop');
   });
 
-  it('appends details only to the requested hover layer and preserves all base items', () => {
+  it('leaves the tooltip of each source mark unchanged with side columns', () => {
     const data = [{ x: 'A', y: 2 }];
     const { chart } = setup(data);
     chart.getContainer = () => ({ clientWidth: 640, clientHeight: 400 }) as HTMLElement;
@@ -426,15 +489,13 @@ describe('G2 native annotation adapter', () => {
       renderer: 'g2',
       chartType: 'bullet',
       chart,
-      tooltipMarkKey: 'hover',
       themeObject: theme,
       mapping: { x: 'x', y: 'y', data },
       annotations: [{ type: 'sideColumns', columns: [{ field: 'y' }] }],
     });
     const [actual, hover] = (chart.options() as Options).children;
     expect(actual.tooltip.items).toEqual(['y']);
-    expect(hover.tooltip.items).toEqual(['x', 'y', expect.any(Function)]);
-    expect(hover.tooltip.items[2](data[0])).toEqual({ name: 'y', value: '2' });
+    expect(hover.tooltip.items).toEqual(['x', 'y']);
   });
 
   it('clears only the Pareto marker and its guide when its native line is filtered', () => {
