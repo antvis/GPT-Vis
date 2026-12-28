@@ -34,6 +34,10 @@ The options remain flat: `label` contains the text and `style` controls appearan
 
 ## Annotation style
 
+For fixed `range` annotations use `highlight: true` to recolor the curve and points on line and area charts (not area fills), the intersecting portions of bars and columns, or scatter points whose centers fall inside the bounds. By default only the background is drawn. For example, `{ type: 'range', data: { time: [2, 7] }, highlight: true, style: { fill: '#00835d', fillOpacity: 0 } }` colors the curve without a background.
+
+The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` affects only the background. Bounds are inclusive. Later highlights take precedence over earlier ones and over `thresholdHighlight`. Dynamic bands do not support this option; use `rangeInside` or `rangeOutside` to classify observations.
+
 `AnnotationStyle<Type>` derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting `Type` produces the union of the style contracts.
 
 | Field           | Type       | Meaning                                                                  |

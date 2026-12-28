@@ -34,6 +34,10 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 <h2 id="annotation-style">标注样式 AnnotationStyle</h2>
 
+固定 `range` 默认只绘制背景。设 `highlight: true` 可同时为区间内的折线和点、柱条相交部分或中心落入区间的散点着色。面积图只改变轮廓线和点，不改变面积填充。例：`{ type: 'range', data: { time: [2, 7] }, highlight: true, style: { fill: '#00835d', fillOpacity: 0 } }` 只为曲线和点着色。
+
+高亮颜色依次取 `fill`、`stroke`、主题强调色，`fillOpacity` 仅作用于背景。包含区间两端，重叠时后声明的高亮优先于之前的高亮和 `thresholdHighlight`。动态区间带不支持此选项；按观测值筛选请用 `rangeInside` 或 `rangeOutside`。
+
 `AnnotationStyle<Type>` 从指定标注类型派生其支持的字段。下表统一定义字段含义，后面的支持表列出各类型可用的附加字段。省略 `Type` 时，类型为各样式定义的联合。
 
 | 字段            | 类型       | 含义                                                   |

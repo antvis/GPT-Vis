@@ -118,6 +118,7 @@ function setup(
   };
   return {
     chart,
+    scene,
     draw,
     marks,
     library,
@@ -150,6 +151,170 @@ function layoutLabel(attributes: Record<string, unknown>) {
 }
 
 describe('G2 native annotation adapter', () => {
+  it.each([
+    ['line', 'circle', 'fill'],
+    ['area', 'hollowCircle', 'stroke'],
+    ['scatter', 'cross', 'stroke'],
+  ] as const)(
+    'recolors the data channel of %s %s points in fixed regions, including endpoints',
+    (chartType, shape, channel) => {
+      const data = [{ x: 2, y: 4 }];
+      const { chart, scene, coordinate, draw, resize } = setup(data);
+      const original = { fill: 'white', stroke: 'black', [channel]: 'blue' };
+      const attrs: Record<string, string> = { ...original };
+      const point = {
+        markType: 'point',
+        __data__: { points: [[20, 60]] },
+        getAttribute: (k: string) => attrs[k],
+        setAttribute: (k: string, v: string) => {
+          attrs[k] = v;
+        },
+      };
+      Object.assign(scene, { querySelectorAll: () => [point] });
+      const cleanup = bindAnnotations({
+        renderer: 'g2',
+        chart,
+        chartType,
+        themeObject: getThemeObject(chartType, 'default', { mark: { point: { shape } } }),
+        mapping: { data, x: 'x', y: 'y' },
+        annotations: [
+          {
+            type: 'range',
+            data: { x: [2, 7] },
+            highlight: true,
+            style: { fill: 'red', fillOpacity: 0 },
+          },
+          { type: 'path', data: { y: 5 } },
+          {
+            type: 'range',
+            data: { x: [3, 2], y: [3, 4] },
+            highlight: true,
+            style: { stroke: 'green' },
+          },
+          { type: 'range', data: { x: [0, 10] }, style: { fill: 'yellow' } },
+        ],
+      });
+      const update = (chart.options() as Options).labelTransform[0].type();
+      for (const [width, position, color] of [
+        [100, 20, 'green'],
+        [100, 40, 'red'],
+        [200, 10, 'blue'],
+        [200, 40, 'green'],
+      ] as const) {
+        point.__data__.points = [[position, 60]];
+        resize(width);
+        draw();
+        update([], { coordinate, canvas: { document: scene } });
+        expect(attrs).toEqual({ ...original, [channel]: color });
+      }
+      cleanup();
+      expect(attrs).toEqual(original);
+    },
+  );
+
+  it('applies range color before mini defaults without replacing explicit point strokes', () => {
+    const { chart, scene, coordinate, draw, marks } = setup();
+    const elements: Record<string, unknown>[] = [];
+    Object.assign(scene, {
+      querySelectorAll: () => elements,
+      createElement: () => {
+        const style: Record<string, unknown> = {};
+        const element = {
+          setAttribute: (name: string, value: unknown) => {
+            style[name] = value;
+          },
+          getAttribute: (name: string) => style[name],
+          style,
+        };
+        elements.push(element);
+        return element;
+      },
+    });
+    const themeObject = getThemeObject('line', 'paper');
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      mini: true,
+      themeObject,
+      mapping: { data: [] as Row[], x: 'x', y: 'y' },
+      annotations: [
+        { type: 'point', data: { x: 2, y: 5 }, pulse: false },
+        { type: 'point', data: { x: 3, y: 5 }, pulse: false, style: { stroke: 'green' } },
+        { type: 'point', data: { x: 8, y: 5 }, pulse: false },
+        { type: 'range', data: { x: [1, 4] }, highlight: true, style: { fill: 'red' } },
+      ],
+    });
+    const geometry = draw();
+    marks()
+      .slice(0, 3)
+      .forEach((mark, i) => {
+        mark.type.props.shape[mark.style.shape](mark.style, { document: scene, coordinate })(
+          geometry[i][0],
+          { size: mark.encode.size },
+        );
+      });
+    const update = (chart.options() as Options).labelTransform[0].type();
+    update([], { coordinate, canvas: { document: scene } });
+    expect(elements.map(({ style }) => style)).toMatchObject([
+      { fill: 'transparent', stroke: 'red' },
+      { fill: 'transparent', stroke: 'green' },
+      { fill: 'transparent', stroke: themeObject.theme.category10![0] },
+    ]);
+    cleanup();
+  });
+
+  it('rejects highlighting dynamic bands from untyped input', () => {
+    const data = [{ x: 2, y: 4 }];
+    const { chart } = setup(data);
+    expect(() =>
+      bindAnnotations({
+        renderer: 'g2',
+        chart,
+        chartType: 'line',
+        themeObject: theme,
+        mapping: { data, x: 'x', y: 'y' },
+        annotations: [{ type: 'range', range: [[2, 1, 5]], highlight: true } as never],
+      }),
+    ).toThrow('highlight needs a fixed range');
+  });
+
+  it('restores threshold paint when a hollow point leaves a range and its source color on cleanup', () => {
+    const data = [{ x: 2, y: 4 }];
+    const { chart, scene, coordinate, draw } = setup(data);
+    const attrs: Record<string, string> = { fill: 'white', stroke: 'blue' };
+    const point = {
+      markType: 'point',
+      __data__: { data: data[0], points: [[20, 60]] },
+      getAttribute: (key: string) => attrs[key],
+      setAttribute: (key: string, value: string) => {
+        attrs[key] = value;
+      },
+      getLocalBounds: () => ({ min: [19, 59], max: [21, 61] }),
+    };
+    Object.assign(scene, { querySelectorAll: () => [point] });
+    const cleanup = bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      themeObject: getThemeObject('line', 'paper'),
+      mapping: { data, x: 'x', y: 'y' },
+      annotations: [
+        { type: 'range', data: { x: [2, 7] }, highlight: true, style: { fill: 'red' } },
+        { type: 'thresholdHighlight', threshold: 3, style: { stroke: 'green' } },
+      ],
+    });
+    const update = (chart.options() as Options).labelTransform[0].type();
+    draw();
+    update([], { coordinate, canvas: { document: scene } });
+    expect(attrs).toEqual({ fill: 'white', stroke: 'red' });
+    point.__data__.points = [[80, 60]];
+    update([], { coordinate, canvas: { document: scene } });
+    expect(attrs).toEqual({ fill: 'white', stroke: 'green' });
+    cleanup();
+    expect(attrs).toEqual({ fill: 'white', stroke: 'blue' });
+  });
+
   it('reports range bounds before applying the shared domain to source marks', () => {
     const data = [
       { x: 1, y: 20 },

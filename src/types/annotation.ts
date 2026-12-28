@@ -78,9 +78,11 @@ type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
     | {
         /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
         data: { [K in keyof T]?: [T[K], T[K]] };
+        /** Recolor the marks inside a fixed region without changing area fills. */
+        highlight?: boolean;
         range?: never;
       }
-    | (BandOptions & { data?: Selection<T> })
+    | (BandOptions & { data?: Selection<T>; highlight?: never })
   );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
