@@ -1,0 +1,60 @@
+1:"$Sreact.fragment"
+2:I[57121,[],""]
+3:I[74581,[],""]
+8:"static/chunks/2348-468f976bd1205b6e.js"
+9:"static/chunks/8437-a99bc353990c8d42.js"
+a:"static/chunks/2243-9a6c7a346fdffb72.js"
+b:"static/chunks/4856-6415dd7c99cebaf2.js"
+c:"static/chunks/app/(zh)/layout-97970553d2847466.js"
+d:I[64790,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"I18nProvider"]
+e:"ScrollbarManager"
+f:I[93638,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"$e"]
+10:I[30359,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"TopBar"]
+19:"static/chunks/8409-dd6fe13bd71068cc.js"
+1a:"static/chunks/1639-59542fd7d7631455.js"
+1b:"static/chunks/4022-c22b13d3c02368b1.js"
+1c:"static/chunks/1505-d584041d62c4290b.js"
+1d:"static/chunks/app/(zh)/zh/gallery/%5Bslug%5D/page-a32a860dea3bb4c9.js"
+1e:I[22243,["2348","$8","8409","$19","2243","$a","1639","$1a","4022","$1b","1505","$1c","3300","$1d"],"default"]
+28:"ViewportBoundary"
+29:I[90484,[],"$28"]
+2a:"MetadataBoundary"
+2b:I[90484,[],"$2a"]
+2c:"$Sreact.suspense"
+2d:I[86869,[],"IconMark"]
+:HL["/_next/static/css/dc084415bc7c234b.css","style"]
+5:X
+5:C
+6:X
+18:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"gallery_main__m57qt","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"CreativeWork\",\"name\":\"热门 Python 库，是几个人在扛？\",\"headline\":\"热门 Python 库，是几个人在扛？\",\"description\":\"用 GitHub 公开 API 的 24 个常见 Python 库贡献者快照，看默认分支提交量有多集中在前 1 名与前 10 名贡献者手里，以及社区规模与集中度的关系。贡献数为默认分支提交数，占比剔除机器人与匿名邮箱条目；贡献者数为分页统计、含匿名提交者。数据为 2026-12-25 单日快照。\",\"url\":\"https://gpt-vis.antv.vision/zh/gallery/python-who-maintains\",\"inLanguage\":\"zh-CN\",\"creator\":{\"@type\":\"Person\",\"name\":\"iheiyei\",\"url\":\"https://github.com/iheiyei\"}}"}}],["$","nav",null,{"className":"gallery_breadcrumb__P3pr2","aria-label":"面包屑导航","children":[["$","$L1e",null,{"href":"/gallery","children":"社区作品"}],["$","span",null,{"aria-hidden":"true","children":"/"}],"$undefined",["$","span",null,{"aria-current":"page","lang":"zh","children":"热门 Python 库，是几个人在扛？"}]]}],["$","header",null,{"className":"gallery_detailHeader__WSLsj site-paper-heading","children":[["$","h1",null,{"className":"site-page-title","lang":"zh","children":"热门 Python 库，是几个人在扛？"}],["$","p",null,{"className":"gallery_detailDescription___dGAj","lang":"zh","children":"用 GitHub 公开 API 的 24 个常见 Python 库贡献者快照，看默认分支提交量有多集中在前 1 名与前 10 名贡献者手里，以及社区规模与集中度的关系。贡献数为默认分支提交数，占比剔除机器人与匿名邮箱条目；贡献者数为分页统计、含匿名提交者。数据为 2026-12-25 单日快照。"}],"$L1f"]}],"$L20","$L21","$L22"]}],["$L23","$L24","$L25"],"$L26"]}],"p":"$@27","v":null,"s":"$6"}}]]
+16:[["children",{"s":{"n":"slug","t":"d","k":"python-who-maintains","s":["collections","contribute"]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@17","v":"$5","s":"$6"},"c":"$Q18"}]]
+14:[["children",{"s":"gallery","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@15","v":"$5","s":"$6"},"c":"$Q16"}]]
+12:[["children",{"s":"zh","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@13","v":"$5","s":"$6"},"c":"$Q14"}]]
+7:[["children",{"s":"(zh)","h":262256,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/dc084415bc7c234b.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"zh","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L29",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"热门 Python 库，是几个人在扛？ · iheiyei | GPT-Vis"}],["$","meta","1",{"name":"description","content":"用 GitHub 公开 API 的 24 个常见 Python 库贡献者快照，看默认分支提交量有多集中在前 1 名与前 10 名贡献者手里，以及社区规模与集中度的关系。贡献数为默认分支提交数，占比剔除机器人与匿名邮箱条目；贡献者数为分页统计、含匿名提交者。数据为 2026-12-25 单日快照。"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/gallery/python-who-maintains"}],["$","meta","5",{"property":"og:title","content":"热门 Python 库，是几个人在扛？ · iheiyei | GPT-Vis"}],["$","meta","6",{"property":"og:description","content":"用 GitHub 公开 API 的 24 个常见 Python 库贡献者快照，看默认分支提交量有多集中在前 1 名与前 10 名贡献者手里，以及社区规模与集中度的关系。贡献数为默认分支提交数，占比剔除机器人与匿名邮箱条目；贡献者数为分页统计、含匿名提交者。数据为 2026-12-25 单日快照。"}],["$","meta","7",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/gallery/python-who-maintains"}],["$","meta","8",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","9",{"property":"og:locale","content":"zh_CN"}],["$","meta","10",{"property":"og:image","content":"https://gpt-vis.antv.vision/_next/static/media/preview.0f40aab0.webp"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"1640"}],["$","meta","13",{"property":"og:image:alt","content":"热门 Python 库，是几个人在扛？"}],["$","meta","14",{"property":"og:type","content":"article"}],["$","meta","15",{"name":"twitter:card","content":"summary"}],["$","meta","16",{"name":"twitter:title","content":"热门 Python 库，是几个人在扛？ · iheiyei | GPT-Vis"}],["$","meta","17",{"name":"twitter:description","content":"用 GitHub 公开 API 的 24 个常见 Python 库贡献者快照，看默认分支提交量有多集中在前 1 名与前 10 名贡献者手里，以及社区规模与集中度的关系。贡献数为默认分支提交数，占比剔除机器人与匿名邮箱条目；贡献者数为分页统计、含匿名提交者。数据为 2026-12-25 单日快照。"}],["$","meta","18",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/_next/static/media/preview.0f40aab0.webp"}],["$","link","19",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L2d","20",{}]]}]}],null]}],null]}],"p":"$@2e","v":null,"s":"$6"}},"u":"$@2f","b":"hfBw-44kNiY2dRe6sS6Ib"}
+30:I[90209,["2348","$8","8409","$19","2243","$a","1639","$1a","4022","$1b","1505","$1c","3300","$1d"],"default"]
+31:"PythonMaintainers"
+32:I[70279,["2348","$8","8409","$19","2243","$a","1639","$1a","4022","$1b","1505","$1c","3300","$1d"],"$31"]
+33:I[90484,[],"OutletBoundary"]
+:HL["/_next/static/css/31740e316c8e43ab.css","style"]
+:HL["/_next/static/css/77d1138794dbc2c0.css","style"]
+:HL["/_next/static/css/3e829040fbf9c3a7.css","style"]
+1f:["$","div",null,{"className":"gallery_detailByline__skBDs","children":[["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/tree/ai/site/content/gallery/cases/python-who-maintains","className":"site-button site-button-secondary","children":[["$","$L30",null,{"icon":{"name":"code-xml","size":24,"node":[["path",{"d":"m18 16 4-4-4-4","key":"1inbqp"}],["path",{"d":"m6 8-4 4 4 4","key":"15zrgr"}],["path",{"d":"m14.5 4-5 16","key":"e7oirm"}]],"aliases":["code-2"]},"size":14,"aria-hidden":"true"}],"查看源码"]}],["$","span",null,{"className":"gallery_detailCreator__QgGTU","children":["$","a",null,{"href":"https://github.com/iheiyei","children":"创作者：iheiyei"}]}]]}]
+20:["$","div",null,{"className":"gallery_workContent__ukFVj","data-gallery-work":"python-who-maintains","children":["$","$L32",null,{"locale":"zh"}]}]
+21:["$","section",null,{"className":"gallery_workSources__a2U4a","aria-labelledby":"work-sources-heading","children":[["$","h2",null,{"id":"work-sources-heading","children":"来源与署名"}],["$","ul",null,{"children":[["$","li","0",{"children":[["$","a",null,{"href":"https://docs.github.com/en/rest/repos/repos#list-repository-contributors","children":"GitHub REST API · Contributors 分页接口（含匿名提交者）与仓库元信息，24 个 Python 项目，2026-12-25 快照"}],["$","span",null,{"children":[" · ","GitHub API 公开数据，按 GitHub 服务条款使用；本作品仅做聚合统计展示"]}]]}],["$","li","1",{"children":[["$","a",null,{"href":"https://github.com/antvis/GPT-Vis/blob/ai/site/content/gallery/cases/python-who-maintains/scripts/fetch_data.mjs","children":"快照抓取脚本 scripts/fetch_data.mjs 与原始数据 data.json（同目录）"}],"$undefined"]}]]}]]}]
+22:["$","nav",null,{"className":"gallery_workNavigation__XO94y","aria-label":"作品导航","children":[["$","$L1e",null,{"href":"/gallery/kaoyan-registration-turning-point","children":[["$","$L30",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"size":16,"aria-hidden":"true"}],"上一件作品"]}],["$","$L1e",null,{"href":"/gallery#artworks-heading","children":"全部作品"}],["$","span",null,{}]]}]
+23:["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/31740e316c8e43ab.css","precedence":"next"}]
+24:["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/77d1138794dbc2c0.css","precedence":"next"}]
+25:["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/3e829040fbf9c3a7.css","precedence":"next"}]
+26:["$","$L33",null,{"children":["$","$2c",null,{"name":"Next.MetadataOutlet","children":"$@34"}]}]
+6:300
+34:null
+2f:true
+6:C
+17:"$undefined"
+15:"$undefined"
+13:"$undefined"
+11:"$undefined"
+4:"$undefined"
+2e:"$undefined"
+27:"$undefined"

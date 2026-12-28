@@ -1666,4 +1666,9 @@
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
 </url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/python-who-maintains</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
 </urlset>
