@@ -281,7 +281,7 @@ describe('bullet interaction', () => {
     ]);
   });
 
-  it('projects vertical ticks and keeps side column details alongside metrics', () => {
+  it('projects vertical ticks and keeps only chart metrics in the tooltip', () => {
     Bullet({ ...options, width: 320 }).render({ ...config, orientation: 'vertical' });
     const spec = chartOptions.at(-1);
     const hover = spec.children.find(({ tooltip }: { tooltip: unknown }) => tooltip);
@@ -298,12 +298,8 @@ describe('bullet interaction', () => {
       { name: 'Actual', value: '27' },
       { name: 'Actual 2', value: '19' },
       { name: 'Target', value: '55' },
-      { name: 'Sample', value: '1,200' },
     ]);
-    expect(renderItems(1)).toMatchObject([
-      { name: 'Actual', value: '30' },
-      { name: 'Sample', value: '-' },
-    ]);
+    expect(renderItems(1)).toMatchObject([{ name: 'Actual', value: '30' }]);
   });
 });
 

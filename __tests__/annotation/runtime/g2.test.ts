@@ -394,7 +394,7 @@ describe('G2 native annotation adapter', () => {
         {
           type: 'sideColumns',
           columns: [
-            { field: 'total', title: '', tooltip: false },
+            { field: 'total', title: '' },
             { field: 'gap', title: 'Gap' },
           ],
         },
@@ -406,9 +406,7 @@ describe('G2 native annotation adapter', () => {
       source.children([], {}, { innerWidth, innerHeight: 80, insetTop: view.insetTop });
     layout(63);
     for (const mark of [total, gap, header]) expect(mark.style.visibility()).toBe('hidden');
-    expect(source.tooltip.items.map((get: (row: object) => unknown) => get(data[0]))).toEqual([
-      { name: 'Gap', value: '+1 kg' },
-    ]);
+    expect(source.tooltip.items).toEqual([]);
     chart.emit('afterrender');
     expect(chart.options()).toMatchObject({ insetTop: 0, marginRight: 0 });
     layout(140);
@@ -468,7 +466,7 @@ describe('G2 native annotation adapter', () => {
     expect(chart.options()).not.toHaveProperty('insetTop');
   });
 
-  it('appends details only to the requested hover layer and preserves all base items', () => {
+  it('leaves the tooltip of each source mark unchanged with side columns', () => {
     const data = [{ x: 'A', y: 2 }];
     const { chart } = setup(data);
     chart.getContainer = () => ({ clientWidth: 640, clientHeight: 400 }) as HTMLElement;
@@ -485,15 +483,13 @@ describe('G2 native annotation adapter', () => {
       renderer: 'g2',
       chartType: 'bullet',
       chart,
-      tooltipMarkKey: 'hover',
       themeObject: theme,
       mapping: { x: 'x', y: 'y', data },
       annotations: [{ type: 'sideColumns', columns: [{ field: 'y' }] }],
     });
     const [actual, hover] = (chart.options() as Options).children;
     expect(actual.tooltip.items).toEqual(['y']);
-    expect(hover.tooltip.items).toEqual(['x', 'y', expect.any(Function)]);
-    expect(hover.tooltip.items[2](data[0])).toEqual({ name: 'y', value: '2' });
+    expect(hover.tooltip.items).toEqual(['x', 'y']);
   });
 
   it('clears only the Pareto marker and its guide when its native line is filtered', () => {

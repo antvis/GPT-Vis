@@ -26,7 +26,7 @@ it('keeps headerless values aligned in mini bullets without duplicating tooltip 
     annotations: [
       {
         type: 'sideColumns',
-        columns: [{ field: 'total', title: '', align: 'right', tooltip: false }],
+        columns: [{ field: 'total', title: '', align: 'right' }],
       },
     ],
   });
@@ -54,7 +54,7 @@ it('fits mini rows to the label font after subtracting the measured header', () 
   }
 });
 
-it('uses the field as tooltip fallback for a headerless column', () => {
+it('centers a headerless column without adding a tooltip item', () => {
   const data = [{ y: 'A', x: 5, value: '5%' }];
   Scatter(options).render({
     data,
@@ -64,7 +64,7 @@ it('uses the field as tooltip fallback for a headerless column', () => {
   });
   const [point, detail] = chartOptions.at(-1).children;
   expect(detail.style.textAlign).toBe('center');
-  expect(point.tooltip.items.at(-1)(data[0])).toEqual({ name: 'value', value: '5%' });
+  expect(point.tooltip.items).toHaveLength(1);
 });
 
 describe('scatter side columns', () => {
@@ -104,14 +104,14 @@ describe('scatter side columns', () => {
     });
   });
 
-  it('keeps narrow category details in the tooltip without reserving plot space', () => {
+  it('collapses narrow category details without changing the tooltip or labels', () => {
     const data = [{ y: 'A', x: 12, context: '1,000' }];
     Scatter({ ...options, width: 320 }).render({ data, annotations: [sideColumns], label: true });
     const spec = chartOptions.at(-1);
     const [point, text] = spec.children;
     expect(spec.insetTop).toBe(0);
     expect(text.style.visibility()).toBe('hidden');
-    expect(point.tooltip.items[1](data[0])).toEqual({ name: 'Context', value: '1,000' });
+    expect(point.tooltip.items).toHaveLength(1);
     expect(point.labels[0].text(data[0])).toBe('12');
   });
 
@@ -128,21 +128,18 @@ describe('scatter side columns', () => {
       { category: 'A', text: 'shared' },
       { category: 'B', text: '' },
     ]);
-    expect(points.tooltip.items[1](data[2])).toEqual({ name: 'Context', value: '-' });
+    expect(points.tooltip.items).toHaveLength(1);
   });
 });
 
 describe.each([Bar, Column])('category details on intervals', (chart) => {
-  it('preserves details in tooltips without taking plot space at narrow widths', () => {
+  it('collapses details without adding tooltip items at narrow widths', () => {
     const data = [{ category: 'A', value: 11, context: '1,320 active users' }];
     chart({ ...options, width: 300 }).render({ data, annotations: [sideColumns] });
     const spec = chartOptions.at(-1);
     expect(spec.insetTop).toBe(0);
     expect(spec.interaction.legendFilter).toBeUndefined();
     expect(spec.children[1].style.visibility()).toBe('hidden');
-    expect(spec.children[0].tooltip.items[1](data[0])).toEqual({
-      name: 'Context',
-      value: '1,320 active users',
-    });
+    expect(spec.children[0].tooltip.items).toHaveLength(1);
   });
 });

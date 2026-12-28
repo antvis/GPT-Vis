@@ -548,6 +548,8 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
 
 it('shares category comparisons between standalone and unified charts', () => {
   type BulletInput = Parameters<ReturnType<typeof Bullet>['render']>[0];
+  type SideColumns = Extract<Annotation<ScatterDataItem<string>>, { type: 'sideColumns' }>;
+  expectTypeOf<SideColumns['columns'][number]>().not.toHaveProperty('tooltip');
   expectTypeOf<BulletInput>().toEqualTypeOf<BulletConfig>();
   expectTypeOf<BulletConfig>().toMatchTypeOf<GPTVisConfig>();
   function forward<T extends ScatterDataItem>(

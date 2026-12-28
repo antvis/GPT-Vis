@@ -8,7 +8,7 @@
   "Supply the field values in the data. For example, calculate each gap before rendering.": "附列直接读取数据中的字段值。例如，目标差距需要在渲染前算好。",
   "Choose a field for each column. Set title to an empty string to hide its heading.": "为每个附列指定数据字段。将 title 设为空字符串可隐藏该列标题。",
   "Align text in columns to the right of the plot. Defaults to left.": "设置绘图区右侧附列的文字对齐方式，默认左对齐。",
-  "Values stay in the tooltip when columns collapse. Set to false to omit duplicate values.": "附列收起后，提示框仍会显示该列的值。若数值重复，可设为 false。",
+  "Side columns do not add tooltip entries, even when space is too limited to show them.": "附列只在图上显示，空间不足时会收起，不会向提示框追加内容。",
   "Multi-panel layouts": "多图布局",
   "{charts} basic visualizations · {layouts} multi-panel layouts": "{charts} 种基础可视化 · {layouts} 种多图布局",
   "Arrange independent charts together or repeat one chart across groups.": "组合多张独立图表，或按数据分组复用同一图表。",

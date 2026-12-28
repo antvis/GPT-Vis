@@ -200,8 +200,6 @@ interface AnnotationDefinitions<T extends object> {
         field: string;
         title?: string;
         align?: 'left' | 'center' | 'right';
-        /** Disable for a formatted copy of a value already present in the tooltip. */
-        tooltip?: boolean;
       }[];
       label?: never;
       style?: never;

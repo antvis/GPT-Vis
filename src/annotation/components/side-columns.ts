@@ -30,7 +30,7 @@ const above = {
   heightShare: 0.25,
 };
 
-/** One aligned detail cell per category; tooltip values are never truncated. */
+/** One aligned detail cell per category, independent of the chart tooltip. */
 const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
   const { chart, chartType, mapping, defaults, viewOptions, isVisible, mini } = context;
   const { data } = mapping;
@@ -69,12 +69,6 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     rows.set(category, cells);
   }
   const titles = columns.map(({ field, title }) => title ?? field);
-  const tooltipItems = titles.map((name, i) => (row: Row) => ({
-    name: name || columns[i].field,
-    value: rows.get(categoryOf(row))?.[i] ?? '-',
-  }));
-
-  context.appendTooltipItems(tooltipItems.filter((_, i) => columns[i].tooltip !== false));
 
   const theme = viewOptions.theme as Theme;
   const font = {

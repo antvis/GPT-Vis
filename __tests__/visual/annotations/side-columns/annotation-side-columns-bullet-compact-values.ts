@@ -12,7 +12,7 @@ export default fixture(
     annotations: [
       {
         type: 'sideColumns',
-        columns: [{ field: 'total', title: '', align: 'right', tooltip: false }],
+        columns: [{ field: 'total', title: '', align: 'right' }],
       },
     ],
   },

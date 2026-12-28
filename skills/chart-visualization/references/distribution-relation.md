@@ -44,7 +44,7 @@
 
 - `dumbbell` 对同类目恰好两个不同 `group` 的观测连线；缺失或配对不明确时只画点。相等的端点沿类目方向错开，不连线，数值不变。
 - 顶层 `label` 默认关闭，用 `true` 或 `{ "format": ".0%" }` 开启。各点可用 `data[].label` 提供文本或有限数值，省略、传 `null` 或值无效时类目散点取 `x`，数值散点取 `y`；空字符串隐藏该点标签。`format` 只格式化数值。
-- `sideColumns.columns` 用于样本量、投入、收入等类目级信息。每列写 `{ "field": "sample", "title": "样本数" }`；每个类目、字段只显示唯一的有效值，冲突时留空。附列在右侧按行对齐，空间不足时只在 Tooltip 中显示。排序或过滤应先更新 `data`。
+- `sideColumns.columns` 用于样本量、投入、收入等类目级信息。每列写 `{ "field": "sample", "title": "样本数" }`；每个类目、字段只显示唯一的有效值，冲突时留空。附列在右侧按行对齐，空间不足时收起，不向提示框追加内容。排序或过滤应先更新 `data`。
 - 类目散点的 `mean`、`median`、`quantile` 和固定 `target` 省略 `axis` 时使用唯一的数值轴 `x`；明确指定类目轴 `y` 时不画标注。
 - 使用严格 JSON。比较实际值与目标刻线时改用 [`bullet`](trend-comparison.md#bullet)。
 

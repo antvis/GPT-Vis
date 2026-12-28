@@ -31,8 +31,6 @@ import {
   getTooltip,
 } from '../../util';
 
-const hoverKey = 'bullet-hover';
-
 export type BulletDataItem = {
   category: string;
   /** Drawn from zero. The first measure is emphasized and labeled. */
@@ -235,7 +233,6 @@ export const Bullet = ({
 
     // Capture one hover band per row without adding synthetic values to the metric scale.
     const hover = {
-      key: hoverKey,
       ...fixedSpan,
       data: rows,
       animate: false,
@@ -287,7 +284,6 @@ export const Bullet = ({
       chartType: 'bullet',
       locale,
       mini: mini.enabled,
-      tooltipMarkKey: hoverKey,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'measures', data: rows.map(({ source }) => source) },

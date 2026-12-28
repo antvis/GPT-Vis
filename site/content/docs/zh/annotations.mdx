@@ -33,9 +33,9 @@ GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置�
 
 类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。[`sideColumns` 标注](/zh/examples/annotations/sideColumns)可用于类目散点、子弹图和条／柱图。[子弹图示例](/zh/examples/annotations/sideColumns#chart-example-bullet)在附列中显示每行数据里已算好的目标差距。
 
-无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right', tooltip: false }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。
+无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。
 
-迷你子弹图会在坐标轴、标题和附列占位后检查绘图区。宽度不足或行高不够时，附列和表头会一起收起，空间足够时自动恢复。收起后仍可在提示框中查看附列的值，只有在提示框已显示相同数值时才建议设置 `tooltip: false`。
+迷你子弹图会在坐标轴、标题和附列占位后检查绘图区。宽度不足或行高不够时，附列和表头会一起收起，空间足够时自动恢复。无论附列是否可见，都不会向原图的提示框追加内容。
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';

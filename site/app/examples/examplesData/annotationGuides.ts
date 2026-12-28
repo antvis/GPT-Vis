@@ -75,6 +75,7 @@ export const annotationGuides = {
     ],
     notes: [
       'Supply the field values in the data. For example, calculate each gap before rendering.',
+      'Side columns do not add tooltip entries, even when space is too limited to show them.',
     ],
     options: [
       {
@@ -88,16 +89,8 @@ export const annotationGuides = {
         property: 'columns[].align',
         valueType: "'left' | 'center' | 'right'",
         type: 'optional',
-        sdkAvailability: SDK_AVAILABILITY.sideColumnOptions,
+        sdkAvailability: SDK_AVAILABILITY.sideColumnAlign,
         description: 'Align text in columns to the right of the plot. Defaults to left.',
-      },
-      {
-        property: 'columns[].tooltip',
-        valueType: 'boolean',
-        type: 'optional',
-        sdkAvailability: SDK_AVAILABILITY.sideColumnOptions,
-        description:
-          'Values stay in the tooltip when columns collapse. Set to false to omit duplicate values.',
       },
     ],
   },

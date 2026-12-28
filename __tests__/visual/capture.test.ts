@@ -441,7 +441,7 @@ describe.skipIf(process.env.CAPTURE_VISUAL !== 'true')('Chromium screenshots', (
       await page.mouse.move(track.x, track.y);
       await tip.waitFor({ state: 'visible' });
       const text = (await tip.innerText()).replace(/\s+/g, ' ');
-      assert.equal(text, 'North Actual 15 Target 68 Gain 112 users');
+      assert.equal(text, 'North Actual 15 Target 68');
       await page.getByRole('button', { name: 'Outside' }).hover();
       await tip.waitFor({ state: 'hidden' });
       await page.touchscreen.tap(track.x, track.y);
