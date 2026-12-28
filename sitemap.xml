@@ -1212,6 +1212,11 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/zh/gallery/detection-threshold-audit</loc>
+<changefreq>yearly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/zh/gallery/library-usage</loc>
 <changefreq>yearly</changefreq>
 <priority>0.6</priority>
