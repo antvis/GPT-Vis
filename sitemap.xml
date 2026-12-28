@@ -743,6 +743,20 @@
 <priority>0.6</priority>
 </url>
 <url>
+<loc>https://gpt-vis.antv.vision/examples/annotations/trendLine</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/annotations/trendLine" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/annotations/trendLine" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://gpt-vis.antv.vision/zh/examples/annotations/trendLine</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/annotations/trendLine" />
+<xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/annotations/trendLine" />
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://gpt-vis.antv.vision/examples/annotations/crossing</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://gpt-vis.antv.vision/examples/annotations/crossing" />
 <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gpt-vis.antv.vision/zh/examples/annotations/crossing" />

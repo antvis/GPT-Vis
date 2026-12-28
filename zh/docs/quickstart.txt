@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-9a6c7a346fdffb72.js"
+8:"static/chunks/2243-b0c2fd1adfe61797.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -27,7 +27,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/dc084415bc7c234b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","quickstart"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"BwNXmuqtB2djr-HZbkF3m"}
+0:{"P":null,"c":["","zh","docs","quickstart"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"X5dWaYDCaHUg5VcDobyNp"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -40,9 +40,9 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 24:"static/chunks/3765-e25005370d1cf020.js"
 25:"static/chunks/7821-59c53bc8a4b39893.js"
 26:"static/chunks/1639-59542fd7d7631455.js"
-27:"static/chunks/6128-59c15b1171c50f7d.js"
+27:"static/chunks/6128-716a1809a5e6c1c7.js"
 28:"static/chunks/2625-22ad5a091aa9e221.js"
-29:"static/chunks/9681-69cb558148cca381.js"
+29:"static/chunks/9681-7029d150da282386.js"
 2a:"static/chunks/8946-878ffcfcef8e6a1a.js"
 2b:"static/chunks/1508-79dec695f94b3ff4.js"
 2c:"static/chunks/app/(zh)/zh/docs/page-b60934d23cdff2f0.js"
@@ -580,7 +580,7 @@ chart.render({
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T779c,GPT-Vis 提供 **31 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+36:T7e3d,GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -606,7 +606,7 @@ chart.render({
 - `type` 选择标注。公共 TypeScript 入口为 `Annotation<T>`，`T` 是原始数据行。
 - `data` 描述原始数据目标、位置或表格字段。使用图表原始字段，不传渲染库内部配置。对象选择器按全部给定字段等值匹配；对象数组取并集，重复目标不重复计数。
 - `n`、`threshold`、`range`、`p`、`weight`、`minProminence`、`minDistance` 等算法参数放在 `data` 外层。
-- [`label`](/docs/reference/annotation-options#label) 遵循共用标签规则：省略时使用分析标注默认说明，传完整字符串覆盖，传 `""` 隐藏。
+- [`label`](/docs/reference/annotation-options#label) 省略时使用该标注的默认行为，传完整字符串显示指定文字，传 `""` 隐藏标签。
 - 自动生成的数值可通过 D3 `format` 单独设置，例如 `{ type: 'maxY', format: '.2%' }`。它不改写自定义文字、日期字符串或名次，也不影响其他组件的[数值格式](/zh/docs/charts#number-format)。
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
 - 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
@@ -661,6 +661,7 @@ const annotations: Annotation<Row>[] = [
 | `rangeY`             | 绘制逻辑 Y 轴区间。                            | `{"type":"rangeY","range":[20,60]}`            |
 | `quadrant`           | 绘制四个命名判定区域和两条分界线。             | `{"type":"quadrant","data":{"x":3,"y":40}}`    |
 | `centroid`           | 自动计算散点中心，可使用权重。                 | `{"type":"centroid"}`                          |
+| `trendLine`          | 为数值散点图拟合一条直线。                     | `{"type":"trendLine"}`                         |
 | `crossing`           | 自动计算向上／向下阈值穿越或两个系列的交点。   | `{"type":"crossing","threshold":40}`           |
 
 <h2 id="chart-support">图表支持矩阵</h2>
@@ -699,6 +700,7 @@ const annotations: Annotation<Row>[] = [
 | `rangeY`             |  ✓   |  ✓   |   ✓    |  ✓  |    ✓    |  —  |   —   |    —    |
 | `quadrant`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
 | `centroid`           |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
+| `trendLine`          |  —   |  —   |   —    |  —  |    ✓    |  —  |   —   |    —    |
 | `crossing`           |  ✓   |  ✓   |   —    |  —  |    —    |  —  |   —   |    —    |
 
 <h2 id="selection-ranking-and-peaks">极值、排名与峰谷</h2>
@@ -819,6 +821,33 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
   },
   { "type": "event", "data": [{ "time": 2 }, { "time": 4 }], "label": "Campaign" }
 ]
+```
+
+<h2 id="scatter-trend-lines">散点拟合线</h2>
+
+[`trendLine`](/zh/examples/annotations/trendLine)（源码预览）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板对当前可见的行等权拟合一条线。`group` 只区分颜色，点大小不影响权重。只传入抽样数据时，拟合线也只代表这批样本。
+
+在单图中，通过图例隐藏或恢复分组时，散点图按可见数据自动调整坐标轴范围，并重新拟合直线。分面之间共享坐标轴范围，图例只展示颜色，不过滤数据。
+
+拟合线只覆盖可见点的 X 范围，不扩大坐标轴。如果可见点中没有两个不同的 X 值，线和标签会隐藏，散点恢复原有透明度。Y 恒定时绘制水平线。
+
+拟合线默认不显示标签。要添加文字，可用 `{ "type": "trendLine", "label": "线性拟合" }`。
+
+绘制拟合线时，散点默认淡化。`style.mark.point` 中显式设置的透明度和散点高亮优先。下例中，总体拟合线向下，两个地区的拟合线都向上：
+
+```json
+{
+  "type": "facet",
+  "by": "group",
+  "includeOverall": true,
+  "chart": { "type": "scatter", "annotations": [{ "type": "trendLine", "method": "linear" }] },
+  "data": [
+    { "group": "East", "x": 1, "y": 8 },
+    { "group": "East", "x": 2, "y": 9 },
+    { "group": "South", "x": 4, "y": 2 },
+    { "group": "South", "x": 5, "y": 3 }
+  ]
+}
 ```
 
 <h2 id="scatter-regions-and-centers">散点判定区域与中心</h2>
@@ -1638,7 +1667,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-3f:T1a90,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+3f:T1ab5,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1664,11 +1693,13 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 <h2 id="label">标签 label</h2>
 
-| 取值   | 效果                                                                             |
-| ------ | -------------------------------------------------------------------------------- |
-| 省略   | 分析标注自动生成默认文字。基础标注不生成默认标签，其中 `text` 必须提供 `label`。 |
-| 字符串 | 用完整字符串替换自动生成的文字。                                                 |
-| `""`   | 隐藏标注标签。                                                                   |
+| 取值   | 效果                                                                      |
+| ------ | ------------------------------------------------------------------------- |
+| 省略   | 使用该标注的默认行为。例如，`mean` 默认显示标签，`trendLine` 默认只画线。 |
+| 字符串 | 显示指定文字，覆盖已有的默认标签。                                        |
+| `""`   | 隐藏标注标签。                                                            |
+
+基础标注不自动生成标签，其中 `text` 必须提供 `label`。
 
 `label` 始终是字符串，不接受样式对象或模板。`{rank}`、`{value}` 等占位符不会展开。标注为每项生成标签时，自定义字符串会把各项标签替换为相同文字。`group` 自定义标签显示为一条共用说明，`contribution` 显示一条合计说明。`quadrant.labels` 单独命名四个区域，`label: ""` 则隐藏全部象限文字。
 
@@ -1697,7 +1728,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 | 标注类型                                                                                                                                                             | 附加样式字段                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `text`                                                                                                                                                               | 无                                                         |
-| `path`、`connector`、`mean`、`median`、`quantile`、`thresholdX`、`thresholdY`、`target`、`event`                                                                     | `stroke`、`lineWidth`、`lineDash`                          |
+| `path`、`connector`、`mean`、`median`、`quantile`、`trendLine`、`thresholdX`、`thresholdY`、`target`、`event`                                                        | `stroke`、`lineWidth`、`lineDash`                          |
 | `pareto`                                                                                                                                                          | `stroke`、`lineWidth`                                     |
 | `range`、`rangeX`、`rangeY`、`quadrant`                                                                                                                              | `fill`、`fillOpacity`、`stroke`、`lineWidth`、`lineDash`   |
 | `point`、`centroid`、`crossing`                                                                                                                                      | `fill`、`stroke`、`lineWidth`、`size`                      |
