@@ -17,6 +17,8 @@ import * as demoCommunityReport from '../../content/gallery/cases/demo-community
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as detectionThresholdAudit from '../../content/gallery/cases/detection-threshold-audit';
+import detectionThresholdAuditPreview from '../../content/gallery/cases/detection-threshold-audit/preview.webp';
 import * as energyTransitionPaths from '../../content/gallery/cases/energy-transition-paths';
 import energyTransitionPathsPreview from '../../content/gallery/cases/energy-transition-paths/preview.webp';
 import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
@@ -220,6 +222,7 @@ const cases = {
   'pr-review-clock': [reviewClock, reviewClockPreview],
   'winter-daylight': [winterDaylight, winterDaylightPreview],
   'fcm-lighting-segmentation': [fcmLighting, fcmLightingPreview],
+  'detection-threshold-audit': [detectionThresholdAudit, detectionThresholdAuditPreview],
   'library-usage': [libraryUsage, libraryUsagePreview],
   'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
   'agent-retry-cost': [agentRetryCost, agentRetryCostPreview],
