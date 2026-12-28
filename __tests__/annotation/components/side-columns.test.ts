@@ -54,6 +54,70 @@ it('fits mini rows to the label font after subtracting the measured header', () 
   }
 });
 
+it('budgets only populated columns and preserves zero and the surviving alignment', () => {
+  Bullet({ ...options, width: 220, height: 128 }).render({
+    mini: true,
+    data: [{ category: 'A', measures: [1], gap: 0, extra: '' }],
+    annotations: [
+      {
+        type: 'sideColumns',
+        columns: [
+          { field: 'missing', title: '' },
+          { field: 'gap', title: '', align: 'right' },
+          { field: 'extra', title: 'Extra' },
+        ],
+      },
+    ],
+  });
+  const { children, insetTop } = chartOptions.at(-1);
+  const details = children.filter(({ type }: { type: string }) => type === 'text');
+  expect(insetTop).toBe(0);
+  expect(details).toHaveLength(1);
+  expect(details[0].data).toEqual([{ category: 'A', text: '0' }]);
+  expect(details[0].style.textAlign).toBe('right');
+  expect(details[0].style.visibility()).toBe('visible');
+});
+
+it('omits an entirely conflicting column and its header', () => {
+  Scatter(options).render({
+    data: [
+      { x: 1, y: 'A', context: 'first' },
+      { x: 2, y: 'A', context: 'other' },
+    ],
+    annotations: [sideColumns],
+  });
+  const { children, insetTop } = chartOptions.at(-1);
+  expect(children).toHaveLength(1);
+  expect(insetTop ?? 0).toBe(0);
+});
+
+it('spaces stacked details by font size and collapses them when too short', () => {
+  const config = {
+    mini: true,
+    orientation: 'vertical' as const,
+    data: [{ category: 'A', measures: [1], gap: '8888', cost: '7777' }],
+    style: { label: { fontSize: 28 } },
+    annotations: [
+      {
+        type: 'sideColumns' as const,
+        columns: [
+          { field: 'gap', title: '' },
+          { field: 'cost', title: '' },
+        ],
+      },
+    ],
+  };
+  Bullet(options).render(config);
+  const { children, insetTop } = chartOptions.at(-1);
+  expect(insetTop).toBe(74);
+  expect(children.at(-2).style.labelTransform()).toBe('translate(0px, -19px)');
+  expect(children.at(-1).style.labelTransform()).toBe('translate(0px, -54px)');
+  Bullet({ ...options, height: 230 }).render(config);
+  const short = chartOptions.at(-1);
+  expect(short.insetTop).toBe(0);
+  expect(short.children.at(-1).style.visibility()).toBe('hidden');
+});
+
 it('centers a headerless column without adding a tooltip item', () => {
   const data = [{ y: 'A', x: 5, value: '5%' }];
   Scatter(options).render({

@@ -376,6 +376,7 @@ describe('G2 native annotation adapter', () => {
       getContext: () => ({ library: stdlib() }),
     });
     const render = vi.spyOn(chart, 'render');
+    const listen = vi.spyOn(chart, 'on');
     chart.options({
       type: 'interval',
       data,
@@ -404,7 +405,9 @@ describe('G2 native annotation adapter', () => {
     const [source, total, gap, header] = view.children;
     const layout = (innerWidth: number) =>
       source.children([], {}, { innerWidth, innerHeight: 80, insetTop: view.insetTop });
+    expect(listen).not.toHaveBeenCalledWith('afterrender', expect.any(Function));
     layout(63);
+    expect(listen).toHaveBeenCalledWith('afterrender', expect.any(Function));
     for (const mark of [total, gap, header]) expect(mark.style.visibility()).toBe('hidden');
     expect(source.tooltip.items).toEqual([]);
     chart.emit('afterrender');
@@ -415,8 +418,11 @@ describe('G2 native annotation adapter', () => {
     expect(render).toHaveBeenCalledTimes(1);
 
     chart.emit('beforechangesize');
+    layout(30);
+    chart.emit('beforechangesize');
     layout(64);
     chart.emit('afterrender');
+    expect(render).toHaveBeenCalledTimes(1);
     expect(header.style.visibility()).toBe('visible');
     expect(view.marginRight).toBeGreaterThan(0);
     chart.emit('beforechangesize');
@@ -428,8 +434,8 @@ describe('G2 native annotation adapter', () => {
 
   it('preserves contribution space while side columns collapse and expand', () => {
     const data = [
-      { x: 'A', y: 3 },
-      { x: 'B', y: 5 },
+      { x: 'A', y: 3, a: 1, b: 2 },
+      { x: 'B', y: 5, a: 2, b: 3 },
     ];
     const container = { clientWidth: 640, clientHeight: 400 };
     const chart = Object.assign(new MockChart(), {

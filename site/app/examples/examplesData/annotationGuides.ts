@@ -80,7 +80,7 @@ export const annotationGuides = {
     options: [
       {
         property: 'columns',
-        valueType: '{ field: string; title?: string }[]',
+        valueType: "{ field: string; title?: string; align?: 'left' | 'center' | 'right' }[]",
         type: 'required',
         description:
           'Choose a field for each column. Set title to an empty string to hide its heading.',

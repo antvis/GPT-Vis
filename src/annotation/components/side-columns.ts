@@ -10,7 +10,6 @@ export const sideColumns: AnnotationComponent<'sideColumns'> = {
 
 const side = {
   minWidth: 380,
-  minPlotWidth: 64,
   minCell: 48,
   minRow: 15,
   heightReserve: 100,
@@ -20,13 +19,14 @@ const side = {
   header: 22,
   margin: 18,
   collapsedMargin: 16,
+  mini: { minPlotWidth: 64, widthShare: 0.45, gap: 10, edge: 2 },
 };
 const above = {
   minWidth: 360,
   minSlot: 80,
   axisReserve: 84,
   gap: 8,
-  lineHeight: 17,
+  minLineHeight: 17,
   heightShare: 0.25,
 };
 
@@ -35,7 +35,7 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
   const { chart, chartType, mapping, defaults, viewOptions, isVisible, mini } = context;
   const { data } = mapping;
   type Row = (typeof data)[number];
-  const columns = annotations.flatMap(({ columns }) => {
+  const fields = annotations.flatMap(({ columns }) => {
     if (
       !Array.isArray(columns) ||
       columns.some((column) => !column?.field || typeof column.field !== 'string')
@@ -43,7 +43,7 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
       throw new Error('Invalid annotation: sideColumns needs columns with a field name.');
     return columns;
   });
-  if (!columns.length || !data.length) return {};
+  if (!fields.length || !data.length) return {};
 
   const categoryOnY = chartType === 'scatter';
   // G2 keeps the coordinate on the interval when it wraps a single mark in a view.
@@ -52,12 +52,11 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     categoryOnY ||
     coordinate?.transform?.some(({ type }: { type: string }) => type === 'transpose');
   const categoryField = categoryOnY ? mapping.y : mapping.x;
-  const categoryOf = (row: Row) => String(row[categoryField]);
   const rows = new Map<string, (string | null | undefined)[]>();
   for (const row of data) {
-    const category = categoryOf(row);
-    const cells = rows.get(category) ?? new Array<string | null | undefined>(columns.length);
-    columns.forEach(({ field }, index) => {
+    const category = String(row[categoryField]);
+    const cells = rows.get(category) ?? new Array<string | null | undefined>(fields.length);
+    fields.forEach(({ field }, index) => {
       if (!Object.hasOwn(row, field)) return;
       const value = row[field as keyof Row];
       const valid = typeof value === 'string' ? value !== '' : Number.isFinite(value);
@@ -68,7 +67,15 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     });
     rows.set(category, cells);
   }
-  const titles = columns.map(({ field, title }) => title ?? field);
+  // Resolve conflicts before budgeting space so empty columns cannot crowd out useful ones.
+  const columns = fields.flatMap(({ field, title = field, align = 'left' }, index) => {
+    const cells = Array.from(rows, ([category, values]) => {
+      const value = values[index] ?? '';
+      return { category, text: value && !horizontal && title ? `${title}: ${value}` : value };
+    });
+    return cells.some(({ text }) => text) ? [{ title, align, cells }] : [];
+  });
+  if (!columns.length) return {};
 
   const theme = viewOptions.theme as Theme;
   const font = {
@@ -77,7 +84,8 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     ...(mini && { fontWeight: theme.label?.fontWeight }),
   };
   const rowHeight = Math.max(side.minRow, Math.ceil(font.fontSize * 1.25));
-  const header = titles.some(Boolean) ? Math.max(side.header, rowHeight + 4) : 0;
+  const lineHeight = Math.max(above.minLineHeight, rowHeight);
+  const header = columns.some(({ title }) => title) ? Math.max(side.header, rowHeight + 4) : 0;
   const style = {
     ...font,
     fill: (mini ? undefined : theme.axis?.labelFill) ?? theme.label?.fill ?? '#4B5563',
@@ -88,25 +96,21 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     maxLines: 1,
     textOverflow: 'ellipsis',
   };
-  const naturalWidths = titles.map((title, index) => {
+  const measure = (text: string) =>
+    typeof document === 'undefined' ? text.length * 7 : measureTextWidth(text, font);
+  const naturalWidths = columns.map(({ title, cells }) => {
     if (!horizontal) return 0;
-    const measure = (text: string) =>
-      typeof document === 'undefined' ? text.length * 7 : measureTextWidth(text, font);
     let width = measure(title) + 5;
-    for (const values of rows.values()) width = Math.max(width, measure(values[index] ?? ''));
+    for (const { text } of cells) width = Math.max(width, measure(text));
     return Math.min(120, Math.max(34, Math.ceil(width) + 10));
   });
 
-  const { lineHeight } = above;
-  const gap = mini ? 10 : side.gap;
-  const margin = mini ? gap - side.cellPadding + 2 : side.margin;
-  const fitsPlot = (width: number, height: number) =>
-    width >= side.minPlotWidth && height >= rows.size * rowHeight;
+  const { gap, widthShare } = mini ? side.mini : side;
+  const margin = mini ? gap - side.cellPadding + side.mini.edge : side.margin;
+  const rowsHeight = rows.size * rowHeight;
   const measureLayout = () => {
     const { width, height } = getCartesianSize({ container: chart.getContainer() });
-    const columnWidth = Math.floor(
-      (width * (mini ? 0.45 : side.widthShare) - gap) / columns.length,
-    );
+    const columnWidth = Math.floor((width * widthShare - gap) / columns.length);
     const slotWidth = Math.floor((width - above.axisReserve) / rows.size) - above.gap;
     const widths = naturalWidths.map((value) => Math.min(value, columnWidth));
     let totalWidth = 0;
@@ -122,29 +126,27 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
     const visible = horizontal
       ? (mini || width >= side.minWidth) &&
         columnWidth >= side.minCell &&
-        (mini
-          ? fitsPlot(width - margin - totalWidth, height - header)
-          : height - side.heightReserve >= rows.size * side.minRow)
+        height - (mini ? header : side.heightReserve) >= rowsHeight
       : width >= above.minWidth &&
         slotWidth >= above.minSlot &&
         lineHeight * columns.length < height * above.heightShare;
     return { visible, widths, offsets, slotWidth, totalWidth };
   };
   let layout: ReturnType<typeof measureLayout>;
-  context.reserveLayout((plot) => {
-    if (!plot) layout = measureLayout();
-    else if (mini && horizontal && !fitsPlot(plot.width, plot.height)) layout.visible = false;
+  context.reserveLayout(() => {
+    layout = measureLayout();
+    if (!horizontal) return { insetTop: layout.visible ? columns.length * lineHeight + 4 : 0 };
+    const collapsed = { insetTop: 0, marginRight: mini ? 0 : side.collapsedMargin };
+    if (!layout.visible) return collapsed;
     return {
-      insetTop: layout.visible ? (horizontal ? header : columns.length * lineHeight + 4) : 0,
-      ...(horizontal
-        ? {
-            marginRight: layout.visible
-              ? margin + layout.totalWidth
-              : mini
-                ? 0
-                : side.collapsedMargin,
+      insetTop: header,
+      marginRight: margin + layout.totalWidth,
+      fit: mini
+        ? ({ width, height }) => {
+            layout.visible = width >= side.mini.minPlotWidth && height >= rowsHeight;
+            return layout.visible ? undefined : collapsed;
           }
-        : {}),
+        : undefined,
     };
   });
 
@@ -156,18 +158,10 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
   const categoryChannel = categoryOnY ? 'y' : 'x';
   const valueChannel = categoryOnY ? 'x' : 'y';
   const edge = categoryOnY ? 1 : 0;
-  const marks = titles.flatMap((title, index) => {
-    const cells = [...rows].map(([category, fields]) => ({
-      category,
-      text: !fields[index]
-        ? ''
-        : horizontal || !title
-          ? fields[index]
-          : `${title}: ${fields[index]}`,
-    }));
+  const marks = columns.flatMap(({ title, align, cells }, index) => {
     const cellStyle = {
       ...style,
-      textAlign: horizontal ? (columns[index].align ?? 'left') : 'center',
+      textAlign: horizontal ? align : 'center',
       wordWrapWidth: () =>
         horizontal ? layout.widths[index] - side.cellPadding : layout.slotWidth,
       visibility: (cell: { category?: string }) => {
@@ -179,7 +173,7 @@ const drawG2: AnnotationDraw<'sideColumns', 'g2'> = (annotations, context) => {
       labelTransform: () =>
         horizontal
           ? `translate(${layout.offsets[index]}px, 0px)`
-          : `translate(0px, ${-10 - index * lineHeight}px)`,
+          : `translate(0px, ${-Math.ceil(lineHeight / 2) - 1 - index * lineHeight}px)`,
     };
     const cellMark = {
       ...baseMark,

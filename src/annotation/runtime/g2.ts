@@ -59,7 +59,8 @@ export type LabelElement = Shape & {
 
 type PlotSize = { width: number; height: number };
 type LayoutSpace = { insetTop: number; marginRight?: number };
-type MeasureLayout = (plot?: PlotSize) => LayoutSpace;
+type LayoutRequest = LayoutSpace & { fit?: (plot: PlotSize) => LayoutSpace | undefined };
+type MeasureLayout = () => LayoutRequest;
 
 export interface G2AnnotationContext<T extends object> {
   mini?: boolean;
@@ -668,10 +669,9 @@ export function bindAnnotations<T extends object>(
   }
   // Always start from the static reservations, not the previous viewport's measurements.
   const { insetTop = 0, marginRight = 0 } = viewOptions;
-  const measureView = (plot?: PlotSize) => {
+  const mergeSpace = (requests: LayoutSpace[]) => {
     const space: LayoutSpace = { insetTop: Number(insetTop) };
-    for (const measure of layouts) {
-      const request = measure(plot);
+    for (const request of requests) {
       space.insetTop = Math.max(space.insetTop, request.insetTop);
       if (request.marginRight !== undefined)
         space.marginRight = Math.max(space.marginRight ?? Number(marginRight), request.marginRight);
@@ -680,27 +680,32 @@ export function bindAnnotations<T extends object>(
   };
   // G2 resolves auto padding for axes and titles after the initial reservations.
   // Check the remaining plot only once per size so a released gutter stays released.
-  let reservation: LayoutSpace | undefined;
+  let pending: { requests: LayoutRequest[]; space: LayoutSpace } | undefined;
   let correction: LayoutSpace | undefined;
+  const measureView = () => {
+    const requests = layouts.map((measure) => measure());
+    const space = mergeSpace(requests);
+    pending = requests.some(({ fit }) => fit) ? { requests, space } : undefined;
+    return space;
+  };
   const setSpace = (space: LayoutSpace) => {
     for (const [key, value] of Object.entries(space)) chart.attr(key, value);
   };
-  const resize = () => {
-    correction = undefined;
-    reservation = measureView();
-    setSpace(reservation);
-  };
   const reclaimSpace = () => {
     if (!correction) return;
+    chart.off('afterrender', reclaimSpace);
     setSpace(correction);
     correction = undefined;
     chart.render();
   };
+  const resize = () => {
+    if (correction) chart.off('afterrender', reclaimSpace);
+    correction = undefined;
+    setSpace(measureView());
+  };
   if (layouts.length) {
-    reservation = measureView();
-    Object.assign(viewOptions, reservation);
+    Object.assign(viewOptions, measureView());
     chart.on('beforechangesize', resize);
-    chart.on('afterrender', reclaimSpace);
   }
   // G2's legend filter expects named transforms, so store chart-local state in its options.
   library['transform.annotationSource'] = annotationSource;
@@ -710,14 +715,18 @@ export function bindAnnotations<T extends object>(
     sourceScale = scale;
     plotWidth = layout.innerWidth!;
     plotHeight = layout.innerHeight ?? 0;
-    if (reservation && !disposed) {
-      const next = measureView({
+    if (pending && !disposed) {
+      const { requests, space } = pending;
+      pending = undefined;
+      const plot = {
         width: plotWidth - (layout.insetLeft ?? 0) - (layout.insetRight ?? 0),
         height: plotHeight - (layout.insetTop ?? 0) - (layout.insetBottom ?? 0),
-      });
-      if (next.insetTop !== reservation.insetTop || next.marginRight !== reservation.marginRight)
+      };
+      const next = mergeSpace(requests.map((request) => request.fit?.(plot) ?? request));
+      if (next.insetTop !== space.insetTop || next.marginRight !== space.marginRight) {
         correction = next;
-      reservation = undefined;
+        chart.on('afterrender', reclaimSpace);
+      }
     }
     return [];
   };
@@ -739,10 +748,8 @@ export function bindAnnotations<T extends object>(
     if (disposed) return;
     disposed = true;
     chart.off('beforedestroy', cleanup);
-    if (layouts.length) {
-      chart.off('beforechangesize', resize);
-      chart.off('afterrender', reclaimSpace);
-    }
+    if (layouts.length) chart.off('beforechangesize', resize);
+    if (correction) chart.off('afterrender', reclaimSpace);
     paint.cleanup();
     result.cleanup?.();
     pointEffects?.destroy();
