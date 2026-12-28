@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 6:"static/chunks/2348-468f976bd1205b6e.js"
 7:"static/chunks/8437-a99bc353990c8d42.js"
-8:"static/chunks/2243-b0c2fd1adfe61797.js"
+8:"static/chunks/2243-2748e6b1dd9df8b0.js"
 9:"static/chunks/4856-6415dd7c99cebaf2.js"
 a:"static/chunks/app/(zh)/layout-97970553d2847466.js"
 b:I[64790,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"I18nProvider"]
@@ -17,7 +17,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 1b:"MetadataBoundary"
 1c:I[90484,[],"$1b"]
 1e:I[27123,[],"default",1]
-:HL["/_next/static/css/dc084415bc7c234b.css","style"]
+:HL["/_next/static/css/2544b6851237ed9a.css","style"]
 :HL["/_next/static/css/cabfc3fcfb8b9ddb.css","style"]
 :HL["/_next/static/css/bb878ce11e45ccf6.css","style"]
 :HL["/_next/static/css/31740e316c8e43ab.css","style"]
@@ -26,8 +26,8 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 12:[["children",{"s":{"n":"slug","t":"c","k":"syntax","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q13"}]]
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
-5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/dc084415bc7c234b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","syntax"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"X5dWaYDCaHUg5VcDobyNp"}
+5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2544b6851237ed9a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","zh","docs","syntax"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"pMYE-NUKQPJsIWIj6nKoJ"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -42,7 +42,7 @@ f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$
 26:"static/chunks/1639-59542fd7d7631455.js"
 27:"static/chunks/6128-716a1809a5e6c1c7.js"
 28:"static/chunks/2625-22ad5a091aa9e221.js"
-29:"static/chunks/9681-7029d150da282386.js"
+29:"static/chunks/9681-23629a43d25f0bac.js"
 2a:"static/chunks/8946-878ffcfcef8e6a1a.js"
 2b:"static/chunks/1508-79dec695f94b3ff4.js"
 2c:"static/chunks/app/(zh)/zh/docs/page-b60934d23cdff2f0.js"
@@ -374,7 +374,7 @@ series
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T3eef,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+35:T3f07,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 <h2 id="number-format">数值格式</h2>
 
@@ -457,7 +457,7 @@ chart.render({
 }
 ```
 
-只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或有限数值。省略、传 `null` 或值无效时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时只在提示中显示。
+只有恰好两个观测、且 `group` 不同的类目才会连线。缺少端点或配对不明确时只画散点。同值端点只沿类目方向错开，不改变数值，也不画连线。散点默认不显示标签，用 `label: true` 或 `label: { format: '.0%' }` 开启。各点可通过 `data[].label` 提供文本或有限数值。省略、传 `null` 或值无效时，类目散点显示 `x`，数值散点显示 `y`。空字符串可隐藏单个点的标签。`format` 只格式化数值标签，重叠时可能隐藏部分标签。`sideColumns` 直接显示 `change` 等已提供的值，不自行计算；附列在右侧按行对齐，空间不足时收起。
 
 标注里的 `x`、`y` 同样指实际横纵轴。类目在 `y` 时，`{ "type": "mean" }` 会使用唯一数值轴 `x`；固定 `target`、`median` 和 `quantile` 同理。若明确指定 `axis: 'y'`，则跳过该标注。双数值散点仍默认使用 `y`。在 TypeScript 中，不传类型参数的 `ScatterDataItem` 和 `ScatterConfig` 仍表示数值散点；上例可用 `ScatterConfig<ScatterDataItem<string> & { sample?: string; change?: string }>` 标注类型。
 
@@ -490,9 +490,9 @@ chart.render({
 
 `measures`、`targets`、`ranges` 都是数字数组。实绩从零起画，可叠放多条；首项是主实绩，画在上层且默认显示数值，可用 `label: false` 关闭。目标画成独立刻线。无效实绩或目标不画，其余项的顺序和主次不变。`ranges` 填严格递增的连续区间边界，不是每段长度；例如 `[25, 36, 50]` 从零开始，`[-10, 0, 36]` 从 `-10` 开始。没有业务档位时省略 `ranges`，使用中性轨道；边界无效时既不画分段，也不补画中性轨道。只有目标或区间时可省略 `measures`。实际绘制的值共用数值轴并参与定标。同一类目有多条可绘制的记录时，跳过该类目。
 
-类目默认纵向排列，`orientation: 'vertical'` 将类目放在底部。悬停或轻点绘图区的一行，可以一起查阅实绩、目标、区间和附列。轻点图外或按 Escape 可关闭提示。图例只识别系列，不隐藏数据。
+类目默认纵向排列，`orientation: 'vertical'` 将类目放在底部。悬停或轻点绘图区的一行，可查看实绩和目标。若该行没有实绩和目标，提示框显示区间。轻点图外或按 Escape 可关闭提示。图例只识别系列，不隐藏数据。
 
-`sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，图例筛选后仍与有可见数据的类目对齐；窄屏时可在 Tooltip 查阅。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
+`sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，也不向提示框追加内容。图例筛选后，附列仍与有可见数据的类目对齐。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
 
 单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
 
@@ -579,7 +579,7 @@ chart.render({
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T7e3d,GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+36:T803c,GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -613,6 +613,10 @@ chart.render({
 逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点无论是否有类目轴都用 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
 
 类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。[`sideColumns` 标注](/zh/examples/annotations/sideColumns)可用于类目散点、子弹图和条／柱图。[子弹图示例](/zh/examples/annotations/sideColumns#chart-example-bullet)在附列中显示每行数据里已算好的目标差距。
+
+无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。
+
+迷你子弹图会在坐标轴、标题和附列占位后检查绘图区。宽度不足或行高不够时，附列和表头会一起收起，空间足够时自动恢复。无论附列是否可见，都不会向原图的提示框追加内容。
 
 ```typescript
 import type { Annotation } from '@antv/gpt-vis';
