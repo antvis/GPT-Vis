@@ -522,6 +522,7 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
     annotations: [
       { type: 'highlight', data: { name: 'City' } },
       { type: 'centroid', weight: 'population' },
+      { type: 'trendLine', method: 'linear', style: { stroke: '#176b68' } },
     ],
   };
   const missingCoordinate: ScatterConfig = {
@@ -569,6 +570,20 @@ it('shares category comparisons between standalone and unified charts', () => {
     annotations: [{ type: 'sideColumns', fields: [{ field: 'change' }] }],
   };
   void [forward, category, invalid];
+});
+
+it('limits scatter fits to linear regression on numeric axes', () => {
+  const numeric: ScatterConfig = {
+    data: [],
+    // @ts-expect-error Only linear regression is supported.
+    annotations: [{ type: 'trendLine', method: 'quadratic' }],
+  };
+  const categorical: ScatterConfig<ScatterDataItem<string>> = {
+    data: [{ x: 1, y: 'A' }],
+    // @ts-expect-error Fits require two numeric coordinates.
+    annotations: [{ type: 'trendLine' }],
+  };
+  void [numeric, categorical];
 });
 
 it('allows numeric annotations to infer X on categorical scatter', () => {

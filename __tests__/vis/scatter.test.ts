@@ -339,6 +339,7 @@ describe('render - scatter coordinates and labels', () => {
         { type: 'median', axis: 'x' },
         { type: 'mean', axis: 'y' },
         { type: 'centroid' },
+        { type: 'trendLine' },
         {
           type: 'target',
           data: [

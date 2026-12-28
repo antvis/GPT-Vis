@@ -37,6 +37,7 @@ import {
   thresholdX,
   thresholdY,
   topN,
+  trendLine,
   valley,
 } from './components';
 import { mergeAnnotations, mergeResults, type AnnotationGroup } from './merge';
@@ -94,7 +95,12 @@ type SupportedAnnotationType<C extends ChartType> = {
 /** Expansion reads source data and defaults; only deferred drawing can change a scene. */
 interface AnnotationSources<T extends object> {
   g2: Pick<G2AnnotationContext<T>, 'mapping' | 'defaults' | 'chartType' | 'locale'> &
-    Partial<Pick<G2AnnotationContext<T>, 'sourceMarks' | 'isVisible'>>;
+    Partial<
+      Pick<
+        G2AnnotationContext<T>,
+        'sourceMarks' | 'isVisible' | 'deriveVisibleData' | 'requestPointDimming'
+      >
+    >;
   g6: Pick<G6AnnotationContext<T>, 'chartType' | 'data'>;
   table: Pick<TableContext<T>, 'chartType' | 'data' | 'defaults' | 'locale'>;
   summary: SummaryContext;
@@ -198,6 +204,7 @@ const components = {
   rangeY: { component: rangeY, charts: cartesianCharts },
   quadrant: { component: quadrant, charts: ['scatter'] },
   centroid: { component: centroid, charts: ['scatter'] },
+  trendLine: { component: trendLine, charts: ['scatter'] },
   crossing: { component: crossing, charts: ['line', 'area'] },
   maxX: { component: maxX, charts: cartesianCharts },
   minX: { component: minX, charts: cartesianCharts },

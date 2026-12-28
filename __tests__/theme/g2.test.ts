@@ -90,6 +90,50 @@ describe('G2 line mark styles', () => {
 });
 
 describe('G2 theme mapping', () => {
+  it.each(['default', 'paper'] as const)(
+    'dims source points without changing %s defaults',
+    (theme) => {
+      const { point } = getThemeObject('scatter', theme);
+      const normal = point.markStyle();
+      expect(point.dimmedStyle(normal)).toEqual({
+        ...normal,
+        fillOpacity: 0.3,
+        strokeOpacity: 0.3,
+      });
+      expect(normal).toHaveProperty('fillOpacity', 0.88);
+      expect(normal).not.toHaveProperty('strokeOpacity');
+    },
+  );
+
+  it('restores the original point opacity while the dimming request is inactive', () => {
+    let active = true;
+    const { point } = getThemeObject('scatter');
+    const style = point.dimmedStyle(point.markStyle(), () => active);
+    const opacity = () =>
+      [style.fillOpacity, style.strokeOpacity].map((value) =>
+        typeof value === 'function' ? value() : value,
+      );
+    expect(opacity()).toEqual([0.3, 0.3]);
+    active = false;
+    expect(opacity()).toEqual([0.88, 1]);
+    active = true;
+    expect(opacity()).toEqual([0.3, 0.3]);
+  });
+
+  it('preserves explicit point opacity across theme and chart overrides', () => {
+    const { point } = getThemeObject(
+      'scatter',
+      { ...base, style: { mark: { point: { fillOpacity: 0.75 } } } },
+      { mark: { point: { strokeOpacity: 0 } } },
+    );
+    expect(point.dimmedStyle(point.markStyle(), () => true)).toMatchObject({
+      fillOpacity: 0.75,
+      strokeOpacity: 0,
+    });
+    const full = getThemeObject('scatter', 'default', { mark: { point: { opacity: 1 } } }).point;
+    expect(full.dimmedStyle(full.markStyle())).toEqual(full.markStyle());
+  });
+
   it('provides separate marker, value and focus gaps for G2 legend measurement', () => {
     const { theme } = getThemeObject('bullet', 'neon-circuit');
     expect(theme.legendCategory?.itemSpacing).toEqual([6, 0, 0]);

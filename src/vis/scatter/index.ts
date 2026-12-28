@@ -48,6 +48,7 @@ const axisPolicy = {
   sideColumns: 'category',
   dumbbell: 'category',
   centroid: 'numeric',
+  trendLine: 'numeric',
   quadrant: 'numeric',
   minY: 'numeric',
   maxY: 'numeric',

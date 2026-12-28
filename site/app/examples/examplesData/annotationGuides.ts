@@ -463,6 +463,21 @@ export const annotationGuides = {
       },
     ],
   },
+  trendLine: {
+    useCases: ['Compare the overall trend with the trend in each facet.'],
+    notes: [
+      'The line spans the observed X range. It requires at least two distinct X values.',
+      'Point colors do not split the fit. Toggling groups in the legend rescales the axes and refits the line to the visible points.',
+    ],
+    options: [
+      {
+        property: 'method',
+        valueType: "'linear'",
+        type: 'optional',
+        description: 'Fit Y on X by ordinary least squares with an intercept. Defaults to linear.',
+      },
+    ],
+  },
   centroid: {
     useCases: [
       'Show the calculated center of a scatter distribution.',

@@ -45,7 +45,7 @@ export const annotationGroups = [
     headline: ['Beyond a number.', 'A frame of reference.'],
     preview: 'mean',
     chart: 'line',
-    types: ['mean', 'median', 'quantile', 'outlier', 'centroid'],
+    types: ['mean', 'median', 'quantile', 'outlier', 'centroid', 'trendLine'],
   },
   {
     id: 'thresholds',
@@ -281,6 +281,13 @@ export const annotationsData = {
       options: {},
     },
     {
+      type: 'trendLine',
+      sdkCapability: 'trendLine',
+      description: 'Fit one straight line to the numeric observations in each scatter panel.',
+      charts: ['scatter'],
+      options: { method: 'linear' },
+    },
+    {
       type: 'crossing',
       description:
         'Find upward and downward threshold crossings, or intersections of two unstacked series.',
@@ -319,6 +326,7 @@ const previewCharts = {
   quantile: 'line',
   outlier: 'scatter',
   centroid: 'scatter',
+  trendLine: 'scatter',
   thresholdX: 'scatter',
   thresholdY: 'bar',
   target: 'column',
@@ -505,6 +513,7 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
     },
   ],
   centroid: [{ variant: 'weighted', title: 'Weighted center' }],
+  trendLine: [],
   crossing: [
     { variant: 'series', title: 'Two-series intersections' },
     { variant: 'up', title: 'Upward crossings only', options: { direction: 'up' } },
