@@ -30,6 +30,9 @@ const {
   annotationExampleSdkAvailability,
   annotationPreviewChart,
 } = require(join(site, 'app/examples/examplesData/annotations.ts'));
+const { annotationGuides, getAnnotationOptions } = require(
+  join(site, 'app/examples/examplesData/annotationGuides.ts'),
+);
 const { BASE_THEMES, DEFAULT_THEME, THEME_PRESETS, themeSwatch, themeDisplayName } = require(
   join(site, 'app/themes/presets.ts'),
 );
@@ -76,6 +79,7 @@ function checkChartOptions(charts) {
     types: [],
   });
   const checker = program.getTypeChecker();
+  checkAnnotationOptions(program, checker);
   const declaration = program
     .getSourceFile(entry)
     .statements.find(
@@ -107,6 +111,33 @@ function checkChartOptions(charts) {
     for (const row of options) {
       assert.ok(messages[row.description], `Missing Chinese option: ${type}.${row.property}`);
     }
+  }
+}
+
+function checkAnnotationOptions(program, checker) {
+  const declaration = program
+    .getSourceFile(join(site, '../src/types/annotation.ts'))
+    .statements.find((node) => ts.isTypeAliasDeclaration(node) && node.name.text === 'Annotation');
+  // A guide covers all renderer and parameter variants, excluding forbidden fields (?: never).
+  const fields = new Map();
+  for (const config of checker.getTypeAtLocation(declaration).types) {
+    const name = checker.getTypeOfSymbol(config.getProperty('type')).value;
+    const keys = fields.get(name) ?? new Set();
+    for (const field of config.getProperties()) {
+      const { flags } = checker.getTypeOfSymbol(field);
+      if (!(flags & (ts.TypeFlags.Never | ts.TypeFlags.Undefined))) keys.add(field.name);
+    }
+    fields.set(name, keys);
+  }
+  for (const { type } of annotationsData.examples) {
+    const options = [...annotationGuides[type].options, ...getAnnotationOptions(type)];
+    const keys = ['type', ...options.map(({ property }) => property)];
+    assert.equal(keys.length, new Set(keys).size, `Duplicate annotation option: ${type}`);
+    assert.deepEqual(
+      new Set(keys.filter((key) => !key.includes('.'))),
+      fields.get(type),
+      `Top-level options differ from Annotation: ${type}`,
+    );
   }
 }
 
@@ -179,6 +210,8 @@ for (const [type, chart, variant, expected] of [
   ['sideColumns', 'bullet', 'default', '1.6.1'],
   ['thresholdY', 'line', 'default', undefined],
   ['thresholdY', 'line', 'numeric-span', SDK_AVAILABILITY.thresholdYSpan],
+  ['rangeX', 'area', 'default', undefined],
+  ['rangeY', 'scatter', 'default', undefined],
   ['rangeInside', 'line', 'default', undefined],
   ['rangeInside', 'line', 'dynamic', SDK_AVAILABILITY.bandRanges],
   ['last', 'line', 'selected', undefined],
@@ -369,7 +402,16 @@ for (const example of annotationsData.examples) {
     assert.ok(messages[variant.title], `Missing Chinese variant: ${variant.title}`);
     const chart = variant.chart ?? annotationPreviewChart(example);
     assert.ok(example.charts.includes(chart), `Unsupported parameter preview: ${example.type}`);
-    checkCode(localizeSample(annotationExample(example, chart, variant.variant), 'zh'), custom);
+    const input = annotationExample(example, chart, variant.variant);
+    if (['rangeX', 'rangeY'].includes(example.type)) {
+      const [annotation] = input.annotations;
+      const availability = annotationExampleSdkAvailability(example, chart, variant.variant);
+      assert.equal(
+        availability,
+        annotation.highlight ? SDK_AVAILABILITY.rangeHighlight : undefined,
+      );
+    }
+    checkCode(localizeSample(input, 'zh'), custom);
     annotationCases++;
   }
   for (const chart of example.charts) {
@@ -383,6 +425,12 @@ function variantConfig(type, id) {
   const variant = annotationVariants(example).find((variant) => variant.variant === id);
   assert.ok(variant, `Missing ${type}/${id} example`);
   return annotationExample(example, variant.chart ?? annotationPreviewChart(example), id);
+}
+
+for (const type of ['rangeX', 'rangeY']) {
+  const { annotations } = variantConfig(type, 'highlight');
+  assert.equal(annotations[0].type, type);
+  assert.equal(annotations[0].highlight, true);
 }
 
 for (const type of ['rangeInside', 'rangeOutside']) {

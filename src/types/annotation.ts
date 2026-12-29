@@ -73,15 +73,18 @@ type BandOptions = {
   range: [x: string | number, ...NumericBounds][];
 };
 
+type RangeHighlightOptions = {
+  /** Recolor marks inside the fixed bounds without changing area fills. Defaults to false. */
+  highlight?: boolean;
+};
+
 type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
   (
-    | {
+    | (RangeHighlightOptions & {
         /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
         data: { [K in keyof T]?: [T[K], T[K]] };
-        /** Recolor the marks inside a fixed region without changing area fills. */
-        highlight?: boolean;
         range?: never;
-      }
+      })
     | (BandOptions & { data?: Selection<T>; highlight?: never })
   );
 
@@ -133,10 +136,11 @@ type ThresholdOptions = NumericAnnotationOptions<
   inclusive?: boolean;
 };
 
-type AxisRangeOptions = NumericAnnotationOptions<RangeStyle> & {
-  /** Numeric bounds are ordered; strings identify time or category boundaries. */
-  range: [number, number] | [string, string];
-};
+type AxisRangeOptions = NumericAnnotationOptions<RangeStyle> &
+  RangeHighlightOptions & {
+    /** Numeric bounds are ordered; strings identify time or category boundaries. */
+    range: [number, number] | [string, string];
+  };
 
 type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */

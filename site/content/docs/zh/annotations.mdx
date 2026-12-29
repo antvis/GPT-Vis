@@ -27,7 +27,7 @@ GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置�
 - [`label`](/docs/reference/annotation-options#label) 省略时使用该标注的默认行为，传完整字符串显示指定文字，传 `""` 隐藏标签。
 - 自动生成的数值可通过 D3 `format` 单独设置，例如 `{ type: 'maxY', format: '.2%' }`。它不改写自定义文字、日期字符串或名次，也不影响其他组件的[数值格式](/zh/docs/charts#number-format)。
 - [`style`](/docs/reference/annotation-options#annotation-style) 通过 `AnnotationStyle<Type>` 限定该标注支持的字段。默认跟随图表主题；交叉箭头保留绿色／红色的方向语义。不向 point 或 highlight 传入内部的 `shape`、`halo`。
-- 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`，可搭配参考线或区间。不同强调类型同时修改同一图形时，样式优先级不属于受支持的约定。
+- 同一图表推荐只使用一种主强调，如 `topN`、`group` 或 `thresholdHighlight`。除[固定区间高亮](#fixed-range-highlighting)明确说明的情况外，不要依赖不同强调方式的覆盖顺序。
 
 逻辑 X/Y 指转置前的数据映射：折线／面积为 `time/value`，柱／条为 `category/value`，散点无论是否有类目轴都用 `x/y`。条形图的逻辑 Y 是屏幕上的水平数值轴。饼图使用 `category/value`。
 
@@ -79,8 +79,8 @@ const annotations: Annotation<Row>[] = [
 | `thresholdY`         | 在逻辑 Y 轴指定值绘制贯穿参考线。              | `{"type":"thresholdY","threshold":40}`         |
 | `target`             | 绘制固定目标线或有序的变化基准路径。           | `{"type":"target","target":60}`                |
 | `event`              | 在一个或多个事件位置绘制轴向线。               | `{"type":"event","data":{"time":3}}`           |
-| `rangeX`             | 绘制逻辑 X 轴区间。                            | `{"type":"rangeX","range":[2,4]}`              |
-| `rangeY`             | 绘制逻辑 Y 轴区间。                            | `{"type":"rangeY","range":[20,60]}`            |
+| `rangeX`             | 绘制逻辑 X 轴区间，可高亮区间内的图形。        | `{"type":"rangeX","range":[2,4]}`              |
+| `rangeY`             | 绘制逻辑 Y 轴区间，可高亮区间内的图形。        | `{"type":"rangeY","range":[20,60]}`            |
 | `quadrant`           | 绘制四个命名判定区域和两条分界线。             | `{"type":"quadrant","data":{"x":3,"y":40}}`    |
 | `centroid`           | 自动计算散点中心，可使用权重。                 | `{"type":"centroid"}`                          |
 | `trendLine`          | 为数值散点图拟合一条直线。                     | `{"type":"trendLine"}`                         |
@@ -153,7 +153,9 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 `thresholdX/thresholdY` 只绘制阈值参考线。`thresholdY.span`（自 GPT-Vis `1.6.0` 起支持）用 `[from, to]` 限定 X 轴起止位置，省略时贯穿绘图区。`thresholdHighlight` 还修改原图形：折线越界线段变色；面积、柱、条只改变超出部分的填充；散点和表格选择符合条件的观测。`direction` 默认 `"above"`，可设 `"below"`；`inclusive` 默认 false。折线／面积的 `data` 必须选择完整系列。阈值须为有限数值。
 
-`rangeX/rangeY` 只绘制区间，另一轴覆盖绘图区。边界须同类型；数值须有限且有序，字符串须对应分类或时间位置。`rangeInside/rangeOutside` 按数值选择观测：区间内包含端点，区间外严格排除端点。热力图和表格只强调对应行或单元格，不绘制参考区间。
+`rangeX` 和 `rangeY` 沿另一轴覆盖整个绘图区。两个边界须同类型：数值须有限且有序，字符串须对应分类或时间位置。要让区间内的图形变色，参见[固定区间高亮](#fixed-range-highlighting)。
+
+`rangeInside` 和 `rangeOutside` 按数值选择观测：区间内包含端点，区间外严格排除端点。热力图和表格只强调对应行或单元格，不绘制参考区间。
 
 在折线图中，`rangeInside` 和 `rangeOutside` 的 `range` 可以是固定的 `[下界, 上界]`。动态区间 `[[横轴值, 下界, 上界], ...]` 自 GPT-Vis `1.6.0` 起支持。固定区间绘制两条边界参考线；动态区间在缺失或无效的上下界处断开，只有可绘制的区间段参与 Y 轴定标。孤立的观测只要有有效上下界，仍可判定区间内外。标记选中的观测时，`style.dimOpacity` 只控制未选中的普通点，不改变源折线。其他图表及表格仍使用固定 `range`。
 
@@ -164,6 +166,23 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
   { "type": "rangeX", "range": [2, 4] }
 ]
 ```
+
+<h2 id="fixed-range-highlighting">固定区间高亮</h2>
+
+[`rangeX`](/zh/examples/annotations/rangeX#example-highlight) 和 [`rangeY`](/zh/examples/annotations/rangeY#example-highlight) 默认只绘制区间底色。设置 `highlight: true`（源码预览）后，区间内的图形也会变色，包含两个端点。
+
+```json
+{ "type": "rangeX", "range": [2, 5], "highlight": true }
+```
+
+- **时间或分类区间**：用 `rangeX` 高亮一段时间内的[折线和点](/zh/examples/annotations/rangeX#example-line)，或一组分类对应的[整根柱子](/zh/examples/annotations/rangeX#example-categories)。面积图只改变轮廓线和点的颜色，面积填充保持不变。
+- **数值区间**：`rangeY` 只给[条形与区间相交的部分](/zh/examples/annotations/rangeY#example-bars)着色。例如，数值为 76 的条形在 `[30, 60]` 之间变色。若改用 `rangeInside`，因为 76 不在区间内，整条都不会被选中。散点则按中心位置判断是否落在区间内。
+
+```json
+{ "type": "rangeY", "range": [30, 60], "highlight": true, "style": { "fill": "#d93451" } }
+```
+
+将 `style.fillOpacity` 设为 `0` 可隐藏底色，保留高亮。区间重叠时，后声明的高亮区间优先于之前的高亮区间和 `thresholdHighlight`。要根据逐点变化的边界筛选观测值，请用 `rangeInside` 或 `rangeOutside`。
 
 <h2 id="pareto">帕累托</h2>
 
@@ -331,7 +350,13 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
-固定 `range` 的 `data` 同时指定两个轴字段时绘制矩形。折线动态区间带自 GPT-Vis `1.6.0` 起支持；把边界留在标注里，不改图表的数据行：
+单轴区间用 [`rangeX` 或 `rangeY`](#fixed-range-highlighting)。要高亮矩形区域，在基础标注 `range` 的 `data` 中同时指定两个轴字段。下例高亮中心落在矩形内或边界上的散点（源码预览）：
+
+```json
+{ "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }
+```
+
+折线图的动态区间带自 GPT-Vis `1.6.0` 起支持，不接受 `highlight`。用标注的 `range` 逐点指定边界，不改图表的数据行：
 
 ```json
 {

@@ -18,16 +18,55 @@ export const commonAnnotationOptions = [
     description:
       'Reuse the shared style definition with the fields supported by this annotation type.',
   },
+  {
+    property: 'format',
+    valueType: 'string',
+    typeHref: '/docs/reference/annotation-options#format',
+    type: 'optional',
+    description: 'D3 format for numbers in generated labels. Custom text stays unchanged.',
+  },
 ] satisfies readonly ExampleOption[];
 
 export function getAnnotationOptions(type: AnalysisType): readonly ExampleOption[] {
   if (type === 'sideColumns') return [];
   if (type === 'dumbbell')
     return [{ ...commonAnnotationOptions[1], valueType: "AnnotationStyle<'dumbbell'>" }];
-  return commonAnnotationOptions.map((option) =>
-    option.property === 'style' ? { ...option, valueType: `AnnotationStyle<'${type}'>` } : option,
-  );
+  const numeric = !['topN', 'bottomN', 'group', 'centroid', 'trendLine'].includes(type);
+  return commonAnnotationOptions
+    .filter((option) => option.property !== 'format' || numeric)
+    .map((option) =>
+      option.property === 'style' ? { ...option, valueType: `AnnotationStyle<'${type}'>` } : option,
+    );
 }
+
+const axisRangeGuide = {
+  useCases: [
+    'Show a meaningful interval along an axis.',
+    'Highlight the part of a line or bar inside the interval.',
+  ],
+  notes: [
+    'The unselected axis spans the plot. Numeric bounds must be finite and ordered.',
+    'Both endpoints are included. On bar charts, X selects categories and Y selects values.',
+    'Use style.fill to set the highlight color and style.fillOpacity: 0 to hide the background.',
+  ],
+  options: [
+    {
+      property: 'range',
+      valueType: '[number, number] | [string, string]',
+      type: 'required',
+      description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
+    },
+    {
+      property: 'highlight',
+      valueType: 'boolean',
+      type: 'optional',
+      defaultValue: 'false',
+      sdkAvailability: SDK_AVAILABILITY.rangeHighlight,
+      description:
+        'Recolor line segments, points and parts of bars inside the bounds. Area fills stay unchanged.',
+    },
+  ],
+} as const;
 
 const intervalGuide = {
   useCases: [
@@ -628,36 +667,8 @@ export const annotationGuides = {
       },
     ],
   },
-  rangeX: {
-    useCases: [
-      'Show a meaningful interval along an axis.',
-      'Keep a reference region behind the observations.',
-    ],
-    notes: ['The unselected axis spans the plot. Numeric bounds must be finite and ordered.'],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number] | [string, string]',
-        type: 'required',
-        description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
-      },
-    ],
-  },
-  rangeY: {
-    useCases: [
-      'Show a meaningful interval along an axis.',
-      'Keep a reference region behind the observations.',
-    ],
-    notes: ['The unselected axis spans the plot. Numeric bounds must be finite and ordered.'],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number] | [string, string]',
-        type: 'required',
-        description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
-      },
-    ],
-  },
+  rangeX: axisRangeGuide,
+  rangeY: axisRangeGuide,
   rangeInside: intervalGuide,
   rangeOutside: intervalGuide,
   quadrant: {
