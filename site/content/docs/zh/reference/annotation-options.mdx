@@ -34,11 +34,17 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 `label` 始终是字符串，不接受样式对象或模板。`{rank}`、`{value}` 等占位符不会展开。标注为每项生成标签时，自定义字符串会把各项标签替换为相同文字。`group` 自定义标签显示为一条共用说明，`contribution` 显示一条合计说明。`quadrant.labels` 单独命名四个区域，`label: ""` 则隐藏全部象限文字。
 
-<h2 id="annotation-style">标注样式 AnnotationStyle</h2>
+<h2 id="format">数值格式 format</h2>
 
-固定 `range` 默认只绘制背景。设 `highlight: true` 可同时为区间内的折线和点、柱条相交部分或中心落入区间的散点着色。面积图只改变轮廓线和点，不改变面积填充。例：`{ type: 'range', data: { time: [2, 7] }, highlight: true, style: { fill: '#00835d', fillOpacity: 0 } }` 只为曲线和点着色。
+用 D3 `format` 字符串设置自动生成的数值格式。例如 `{ type: 'rangeY', range: [0.1, 0.25], format: '.0%' }` 将边界显示为 `10%` 和 `25%`。格式化不改变实际边界、自定义文字、日期字符串或名次。`target` 仅在指定固定目标时支持 `format`，`crossing` 仅在指定固定阈值时支持。
+
+<h2 id="range-highlighting">区间高亮</h2>
+
+`rangeX`、`rangeY` 和固定 `range` 的 `highlight`（源码预览）为布尔值，默认 `false`。它与 `style` 同级，不写在 `style` 里。示例见[固定区间高亮](/zh/docs/annotations#fixed-range-highlighting)。
 
 高亮颜色依次取 `fill`、`stroke`、主题强调色，`fillOpacity` 仅作用于背景。包含区间两端，重叠时后声明的高亮优先于之前的高亮和 `thresholdHighlight`。动态区间带不支持此选项；按观测值筛选请用 `rangeInside` 或 `rangeOutside`。
+
+<h2 id="annotation-style">标注样式 AnnotationStyle</h2>
 
 `AnnotationStyle<Type>` 从指定标注类型派生其支持的字段。下表统一定义字段含义，后面的支持表列出各类型可用的附加字段。省略 `Type` 时，类型为各样式定义的联合。
 
@@ -54,7 +60,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 | `dimOpacity`    | `number`   | 未选中统计图图形的透明度系数，默认为 0.16。            |
 | `size`          | `number`   | 标记尺寸，单位为像素：圆形为半径，其他形状按比例缩放。 |
 
-颜色字段接受 CSS 颜色字符串。所有类型均支持 `labelFill` 和 `labelFontSize`，其他字段按标注类型区分：
+颜色字段接受 CSS 颜色字符串。下表中的标注支持 `labelFill` 和 `labelFontSize`。另有两种标注不接受 `label`：`dumbbell` 的 `style` 仅支持 `stroke`、`lineWidth`、`lineDash`，`sideColumns` 不接受 `style`。
 
 | 标注类型                                                                                                                                                             | 附加样式字段                                               |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |

@@ -23,6 +23,7 @@ export const SDK_AVAILABILITY = {
   pareto: '1.6.0',
   lastObservation: '1.6.0',
   bandRanges: '1.6.0',
+  rangeHighlight: 'unreleased',
   thresholdYSpan: '1.6.0',
   quadrantHighlight: '1.6.0',
   eventAnchors: '1.6.0',

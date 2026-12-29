@@ -113,10 +113,31 @@ export function createMarkPaint(pointChannel: Channel) {
     ) {
       return last.color;
     }
+    // A clone made during pathIn keeps the initial invisible dash pattern forever.
+    const animations = type === 'line' ? element.getAnimations() : [];
+    const draw = () => drawOverlays(scene, element, key, hits, width, height);
+    if (!animations.length) return draw();
+    let active = true;
+    undo.push(() => {
+      active = false;
+    });
+    void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (active && !element.__removed__) draw();
+    });
+  }
+
+  function drawOverlays(
+    scene: Scene,
+    element: MarkElement,
+    key: Channel,
+    hits: Region[],
+    width: number,
+    height: number,
+  ) {
     // A detached G clip path lives in canvas space rather than the plot group.
     const parent = element.parentNode as MarkElement;
     const [dx, dy] = parent.getPosition();
-    const bleed = type === 'line' ? Number(element.getAttribute('lineWidth') ?? 1) : 0;
+    const bleed = key === 'stroke' ? Number(element.getAttribute('lineWidth') ?? 1) : 0;
     for (const { left, top, right, bottom, color } of hits) {
       if (right <= left || bottom <= top) continue;
       const x = left <= 0 ? left - bleed : left;

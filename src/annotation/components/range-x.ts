@@ -7,6 +7,7 @@ export const rangeX: AnnotationComponent<'rangeX'> = {
     annotations.flatMap((annotation) =>
       range.create({
         data: axisRange(mapping.x, annotation.range),
+        highlight: annotation.highlight,
         label:
           annotation.label ??
           `X range: ${annotation.range.map((value) => formatNumber(value, annotation.format, locale, mapping.x)).join('–')}`,

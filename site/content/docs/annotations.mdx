@@ -27,7 +27,7 @@ The mean uses the chart’s existing `value` mapping. It draws a dashed referenc
 - [`label`](/docs/reference/annotation-options#label): omit it to use the annotation's default behavior, pass a complete string to show that text, or pass `""` to hide the label.
 - Use a D3 `format` for generated numbers, for example `{ type: 'maxY', format: '.2%' }`. It leaves custom text, date strings, ranks and other components' [number formats](/docs/charts#number-format) unchanged.
 - [`style`](/docs/reference/annotation-options#annotation-style) uses `AnnotationStyle<Type>` for the fields supported by that annotation. Defaults follow the chart theme; crossing arrows preserve green/red directional meaning. Do not pass internal `shape` or `halo` to point or highlight.
-- Prefer one primary emphasis such as `topN`, `group`, or `thresholdHighlight` per chart, optionally combined with reference lines or ranges. Style precedence between different emphasis types on the same marks is not a supported contract.
+- Prefer one primary emphasis such as `topN`, `group`, or `thresholdHighlight` per chart. Avoid relying on the order of overlapping highlights except for the [fixed range rules](#fixed-range-highlighting).
 
 Logical X/Y refer to data mappings before transposition: line/area use `time/value`, column/bar use `category/value`, and scatter uses `x/y` even when one axis contains categories. On a horizontal bar chart, logical Y is the horizontal numeric axis. Pie uses `category/value`.
 
@@ -81,8 +81,8 @@ Each configuration below is one item in `annotations`, rather than a full chart.
 | `thresholdY`         | Draw a reference at a logical Y value.                                | `{"type":"thresholdY","threshold":40}`         |
 | `target`             | Draw a fixed target or an ordered baseline path.                      | `{"type":"target","target":60}`                |
 | `event`              | Mark one or more event positions with axis lines.                     | `{"type":"event","data":{"time":3}}`           |
-| `rangeX`             | Shade a logical X interval.                                           | `{"type":"rangeX","range":[2,4]}`              |
-| `rangeY`             | Shade a logical Y interval.                                           | `{"type":"rangeY","range":[20,60]}`            |
+| `rangeX`             | Shade an X interval and optionally highlight marks within it.         | `{"type":"rangeX","range":[2,4]}`              |
+| `rangeY`             | Shade a Y interval and optionally highlight marks within it.         | `{"type":"rangeY","range":[20,60]}`            |
 | `quadrant`           | Draw four named decision regions and two dividers.                    | `{"type":"quadrant","data":{"x":3,"y":40}}`    |
 | `centroid`           | Compute a scatter center, optionally using weights.                   | `{"type":"centroid"}`                          |
 | `trendLine`          | Fit a straight line to a numeric scatter plot.                        | `{"type":"trendLine"}`                         |
@@ -155,7 +155,9 @@ To customize Top N, pass a complete `label` string, or hide all rank labels with
 
 `thresholdX/thresholdY` draw reference lines only. `thresholdY.span` (since GPT-Vis `1.6.0`) limits the line to `[from, to]` on the X axis; omit it to span the plot. `thresholdHighlight` also changes the original geometry: line segments change color across the threshold; area, column, and bar fill changes only for the exceeding portion; scatter and table select matching observations. `direction` is `"above"` by default or `"below"`; `inclusive` defaults to false. Line/area `data` must select complete series. Thresholds are finite numbers.
 
-`rangeX/rangeY` only draw intervals, with the other axis spanning the plot. Boundaries must share a type; numeric bounds must be finite and ordered, and strings must identify axis categories or time positions. `rangeInside/rangeOutside` select observations by their numeric values: inside includes endpoints and outside is strict. Heatmaps and tables emphasize the selected cells or rows without a reference band.
+`rangeX` and `rangeY` span the plot along the other axis. Both bounds must have the same type: ordered finite numbers or strings that identify categories or time positions. See [fixed range highlighting](#fixed-range-highlighting) to color the marks inside the interval.
+
+`rangeInside` and `rangeOutside` select observations by their numeric values: inside includes endpoints and outside is strict. Heatmaps and tables emphasize the selected cells or rows without a reference band.
 
 On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of `[lower, upper]` or, since GPT-Vis `1.6.0`, a dynamic `range` of `[[x, lower, upper], ...]`. Fixed bounds draw two reference lines. Dynamic bounds draw a band that breaks at missing or invalid pairs. Only drawable band segments contribute bounds to the Y-axis domain. A row with valid bounds can still be selected even if it has no adjacent row to form a band. Selected observations are marked, and `style.dimOpacity` controls the dimming of unselected points, not the source lines. Other charts and tables use fixed `range` bounds.
 
@@ -166,6 +168,23 @@ On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of 
   { "type": "rangeX", "range": [2, 4] }
 ]
 ```
+
+## Fixed range highlighting
+
+[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Set `highlight: true` (source preview) to also color marks inside the interval, including both endpoints.
+
+```json
+{ "type": "rangeX", "range": [2, 5], "highlight": true }
+```
+
+- **Time or categories:** `rangeX` colors the [line and points](/examples/annotations/rangeX#example-line) or [whole columns](/examples/annotations/rangeX#example-categories) in the interval. On area charts it colors the outline and points, not the area fill.
+- **Values:** `rangeY` colors only the [parts of bars](/examples/annotations/rangeY#example-bars) between the bounds. For a bar ending at 76, `[30, 60]` colors the segment from 30 to 60. `rangeInside` would skip the bar because 76 is outside the interval. On a scatter plot the point center determines whether it is highlighted.
+
+```json
+{ "type": "rangeY", "range": [30, 60], "highlight": true, "style": { "fill": "#d93451" } }
+```
+
+Set `style.fillOpacity: 0` to hide the background without losing the highlight. Where fixed ranges overlap, the last highlighted range wins over earlier ranges and `thresholdHighlight`. For changing bounds, use `rangeInside` or `rangeOutside` to select observations.
 
 ## Pareto
 
@@ -333,7 +352,13 @@ All six support line, area, column, bar, and scatter. Network graph supports pat
 
 The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
-With fixed bounds, `range` draws a rectangle when `data` specifies both mapped axes. Dynamic line bands are supported since GPT-Vis `1.6.0`. Keep the bounds on the annotation, not in the chart's data rows:
+For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (source preview):
+
+```json
+{ "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }
+```
+
+Dynamic line bands (since GPT-Vis `1.6.0`) do not support `highlight`. Supply the samples on the annotation, not in the chart's data rows:
 
 ```json
 {

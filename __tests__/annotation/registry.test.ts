@@ -39,6 +39,26 @@ it('keeps one component file and one export per registered annotation', async ()
 });
 
 describe('annotation preparation', () => {
+  it('passes fixed axis highlights to range without changing the default background', () => {
+    const prepared = prepareAnnotations<Row, 'g2'>(
+      'g2',
+      [
+        { type: 'rangeX', range: [1, 2], highlight: true, label: '' },
+        { type: 'rangeY', range: [10, 20], highlight: true, style: { fillOpacity: 0 } },
+        { type: 'rangeX', range: [2, 3] },
+        { type: 'rangeY', range: [20, 30], highlight: false },
+      ],
+      source,
+    );
+    expect(prepared.map(({ annotation }) => annotation)).toMatchObject([
+      { type: 'range', data: { time: [1, 2] }, highlight: true, label: '' },
+      { type: 'range', data: { value: [10, 20] }, highlight: true, style: { fillOpacity: 0 } },
+      { type: 'range', data: { time: [2, 3] } },
+      { type: 'range', data: { value: [20, 30] }, highlight: false },
+    ]);
+    expect(prepared[2].annotation).not.toHaveProperty('highlight', true);
+  });
+
   it('formats generated measures without changing source values or user-authored labels', () => {
     const data = [{ time: 1, value: 71154055238 }];
     const prepared = prepareAnnotations<Row, 'g2'>(

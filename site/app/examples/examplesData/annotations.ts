@@ -257,13 +257,13 @@ export const annotationsData = {
     },
     {
       type: 'rangeX',
-      description: 'Shade a logical X interval; the other axis spans the plot.',
+      description: 'Shade an X interval and optionally highlight the marks within it.',
       charts: cartesian,
       options: { range: [2, 5] },
     },
     {
       type: 'rangeY',
-      description: 'Shade a logical Y interval; the other axis spans the plot.',
+      description: 'Shade a Y interval and optionally highlight the marks within it.',
       charts: cartesian,
       options: { range: [30, 60] },
     },
@@ -490,8 +490,45 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
       chart: 'line',
     },
   ],
-  rangeX: [{ variant: 'wide', title: 'Wider X interval' }],
-  rangeY: [{ variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } }],
+  rangeX: [
+    {
+      variant: 'highlight',
+      title: 'Highlight the outline without changing the area fill',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'line',
+      title: 'Highlight the line and points without a background',
+      chart: 'line',
+      options: { highlight: true, style: { fill: '#00835d', fillOpacity: 0 } },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'categories',
+      title: 'Highlight whole columns from B through E',
+      chart: 'column',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    { variant: 'wide', title: 'Wider X interval' },
+  ],
+  rangeY: [
+    {
+      variant: 'highlight',
+      title: 'Highlight points in the value range',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'bars',
+      title: 'Highlight only the part of each bar between 30 and 60',
+      chart: 'bar',
+      options: { highlight: true, style: { fill: '#d93451' } },
+      sdkCapability: 'rangeHighlight',
+    },
+    { variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } },
+  ],
   quadrant: [
     {
       variant: 'labels',

@@ -34,11 +34,17 @@ Drawing primitives do not generate labels. The `text` primitive requires `label`
 
 `label` is always a string, not a style object or a template. Placeholders such as `{rank}` and `{value}` are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. `group` uses one shared explanation for a custom label; `contribution` uses one combined explanation. `quadrant.labels` names the four regions separately, while `label: ""` hides all quadrant text.
 
-## Annotation style
+## Format
 
-For fixed `range` annotations use `highlight: true` to recolor the curve and points on line and area charts (not area fills), the intersecting portions of bars and columns, or scatter points whose centers fall inside the bounds. By default only the background is drawn. For example, `{ type: 'range', data: { time: [2, 7] }, highlight: true, style: { fill: '#00835d', fillOpacity: 0 } }` colors the curve without a background.
+Use a D3 `format` string for generated numbers, for example `{ type: 'rangeY', range: [0.1, 0.25], format: '.0%' }` displays `10%` and `25%`. Formatting does not change the bounds, custom text, date strings or ranks. For `target` it applies only to a fixed target; for `crossing`, only to a fixed threshold.
+
+## Range highlighting
+
+For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (source preview) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
 
 The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` affects only the background. Bounds are inclusive. Later highlights take precedence over earlier ones and over `thresholdHighlight`. Dynamic bands do not support this option; use `rangeInside` or `rangeOutside` to classify observations.
+
+## Annotation style
 
 `AnnotationStyle<Type>` derives the supported fields from the named annotation. The fields below are defined once; the support table specifies which additional fields each type accepts. Omitting `Type` produces the union of the style contracts.
 
@@ -54,7 +60,7 @@ The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` a
 | `dimOpacity`    | `number`   | Opacity multiplier for unselected chart geometry; defaults to 0.16.      |
 | `size`          | `number`   | Marker size in pixels: circle radius; other shapes scale proportionally. |
 
-Color fields accept CSS color strings. Every type accepts `labelFill` and `labelFontSize`. Additional fields depend on the annotation:
+Color fields accept CSS color strings. Annotations in the table support `labelFill` and `labelFontSize`. Two annotations have no `label`: `dumbbell` only accepts `stroke`, `lineWidth` and `lineDash` in `style`, and `sideColumns` does not accept `style`.
 
 | Annotation types                                                                                                                                                     | Additional style fields                                    |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |

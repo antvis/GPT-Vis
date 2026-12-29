@@ -371,6 +371,10 @@ it('reuses range styles across charts and limits highlighting to fixed ranges', 
     annotations: [
       range,
       { ...range, highlight: true },
+      { type: 'rangeX', range: ['Mon', 'Wed'], highlight: true, style },
+      { type: 'rangeY', range: [10, 20], highlight: false, format: '.1f' },
+      // @ts-expect-error Observation selection does not recolor partial paths.
+      { type: 'rangeInside', range: [1, 2], highlight: true },
       // @ts-expect-error Dynamic bands classify observations separately.
       { type: 'range', range: [[1, 2, 3]], highlight: true },
     ],

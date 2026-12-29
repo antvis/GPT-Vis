@@ -115,7 +115,11 @@ export default async function Content({ params, locale }: Props & { locale: Loca
         />
         <div className="example-live-list">
           {variants.map(({ variant, title, chart: variantChart }) => (
-            <div key={variant} id={variant === 'default' ? `chart-example-${chart}` : undefined}>
+            <div
+              key={variant}
+              id={variant === 'default' ? `chart-example-${chart}` : `example-${variant}`}
+              className="scroll-mt-24"
+            >
               <ChartExample
                 title={`${t(title)} · ${chartName(variantChart ?? chart)}`}
                 json={annotationExample(example, variantChart ?? chart, variant)}
