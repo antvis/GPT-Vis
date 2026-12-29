@@ -1,4 +1,4 @@
-:HL["/_next/static/css/2544b6851237ed9a.css","style"]
+:HL["/_next/static/css/442b4ab0779fad69.css","style"]
 :HL["/_next/static/css/31740e316c8e43ab.css","style"]
 :HL["/_next/static/css/44b0b063654daf21.css","style"]
 :HL["/_next/static/css/3e829040fbf9c3a7.css","style"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"demo-retail-dashboard","s":["collections","contribute"]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"gallery","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"b":"uvnmyM6HwQZQgBAIOLL6G","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"2gKwUIYqelqci39VC4LpZ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

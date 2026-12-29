@@ -1,0 +1,78 @@
+1:"$Sreact.fragment"
+2:I[57121,[],""]
+3:I[74581,[],""]
+8:"static/chunks/2348-468f976bd1205b6e.js"
+9:"static/chunks/8437-a99bc353990c8d42.js"
+a:"static/chunks/2243-2d821cfd8efccd25.js"
+b:"static/chunks/4856-6415dd7c99cebaf2.js"
+c:"static/chunks/app/(zh)/layout-97970553d2847466.js"
+d:I[64790,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"I18nProvider"]
+e:"ScrollbarManager"
+f:I[93638,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"$e"]
+10:I[30359,["2348","$8","8437","$9","2243","$a","4856","$b","1717","$c"],"TopBar"]
+15:"static/chunks/8409-dd6fe13bd71068cc.js"
+16:"static/chunks/9837-dcb12989bed5df5f.js"
+17:"static/chunks/2159-e59a50dfaf051604.js"
+18:"static/chunks/867-58219b01c31db22e.js"
+19:"static/chunks/1639-59542fd7d7631455.js"
+1a:"static/chunks/6128-716a1809a5e6c1c7.js"
+1b:"static/chunks/7823-1ad5a175a4724257.js"
+1c:"static/chunks/543-72acda40d11a4a94.js"
+1d:"static/chunks/app/(zh)/zh/examples/layout-74cc59961dd825c7.js"
+1e:I[32127,["2348","$8","8409","$15","9837","$16","2159","$17","867","$18","2243","$a","1639","$19","6128","$1a","7823","$1b","543","$1c","4610","$1d"],"default"]
+25:"static/chunks/2e647965-6739eae3b572a4ac.js"
+26:"static/chunks/b3ad760f-5fafb13196d1a785.js"
+27:"static/chunks/3765-e25005370d1cf020.js"
+28:"static/chunks/3307-49344de5afd0389c.js"
+29:"static/chunks/1722-85cad931fdcb27a9.js"
+2a:"static/chunks/4161-eb549ea927279cc5.js"
+2b:"static/chunks/2625-22ad5a091aa9e221.js"
+2c:"static/chunks/9681-1c0ad34f64e699e8.js"
+2d:"static/chunks/4213-56f4737e5f93cf48.js"
+2e:"static/chunks/app/(zh)/zh/examples/methods/%5Bmethod%5D/page-752f0aa1c7dd4532.js"
+2f:I[77337,["9185","$25","1600","$26","2348","$8","8409","$15","3765","$27","3307","$28","1722","$29","4161","$2a","2243","$a","1639","$19","6128","$1a","2625","$2b","9681","$2c","4213","$2d","166","$2e"],"Breadcrumb"]
+30:I[90209,["9185","$25","1600","$26","2348","$8","8409","$15","3765","$27","3307","$28","1722","$29","4161","$2a","2243","$a","1639","$19","6128","$1a","2625","$2b","9681","$2c","4213","$2d","166","$2e"],"default"]
+3d:"ViewportBoundary"
+3e:I[90484,[],"$3d"]
+3f:"MetadataBoundary"
+40:I[90484,[],"$3f"]
+41:"$Sreact.suspense"
+42:I[86869,[],"IconMark"]
+:HL["/_next/static/css/442b4ab0779fad69.css","style"]
+:HL["/_next/static/css/bf123dd060acdac2.css","style"]
+5:X
+5:C
+6:X
+24:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"examples-main example-detail","id":"examples-content","children":[["$","$L2f",null,{"items":[{"label":"示例","href":"/examples"},{"label":"分析方法","href":"/examples/methods"},{"label":"特殊子群体发现"}]}],["$","header",null,{"className":"example-detail-heading site-paper-heading","children":[["$","div",null,{"children":[["$","p",null,{"className":"site-eyebrow","children":"M23 · 群体分析"}],["$","h1",null,{"className":"site-page-title","children":"特殊子群体发现"}],["$","p",null,{"className":"text-pretty","children":"哪些子群体的转化率差异在独立样本中仍然成立？"}]]}],["$","span",null,{"className":"example-detail-icon","aria-hidden":"true","children":["$","$L30",null,{"icon":{"name":"chart-scatter","size":24,"node":[["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor","key":"kqv944"}],["circle",{"cx":"18.5","cy":"5.5","r":".5","fill":"currentColor","key":"lysivs"}],["circle",{"cx":"11.5","cy":"11.5","r":".5","fill":"currentColor","key":"byv1b8"}],["circle",{"cx":"7.5","cy":"16.5","r":".5","fill":"currentColor","key":"nkw3mc"}],["circle",{"cx":"17.5","cy":"14.5","r":".5","fill":"currentColor","key":"1gjh6j"}],["path",{"d":"M3 3v16a2 2 0 0 0 2 2h16","key":"c24i48"}]],"aliases":["scatter-chart"]}}]}]]}],["$","nav",null,{"className":"example-section-links","aria-label":"相关图表与标注","children":[["$L31","$L32"],["$L33","$L34","$L35"],"$L36"]}],"$L37","$L38","$L39","$L3a"]}],null,"$L3b"]}],"p":"$@3c","v":null,"s":"$6"}}]]
+22:[["children",{"s":{"n":"method","t":"d","k":"subgroup-discovery","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@23","v":"$5","s":"$6"},"c":"$Q24"}]]
+20:[["children",{"s":"methods","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@21","v":"$5","s":"$6"},"c":"$Q22"}]]
+14:[["children",{"s":"examples","h":262240,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/bf123dd060acdac2.css","precedence":"next"}]],["$","$L1e",null,{"locale":"zh","children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]]}],"p":"$@1f","v":null,"s":"$6"},"c":"$Q20"}]]
+12:[["children",{"s":"zh","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@13","v":"$5","s":"$6"},"c":"$Q14"}]]
+7:[["children",{"s":"(zh)","h":262256,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/442b4ab0779fad69.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Ld",null,{"locale":"zh","children":[["$","$Lf",null,{}],["$","$L10",null,{"releaseVersion":"1.6.2"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}]]}],"p":"$@11","v":null,"s":"$6"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L3e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L40",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$41",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"特殊子群体发现 | GPT-Vis"}],["$","meta","1",{"name":"description","content":"哪些子群体的转化率差异在独立样本中仍然成立？"}],["$","meta","2",{"name":"author","content":"AntV Team"}],["$","meta","3",{"name":"keywords","content":"GPT-Vis,AI visualization,LLM,charts,data visualization,AI-native"}],["$","link","4",{"rel":"canonical","href":"https://gpt-vis.antv.vision/zh/examples/methods/subgroup-discovery"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://gpt-vis.antv.vision/examples/methods/subgroup-discovery"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-CN","href":"https://gpt-vis.antv.vision/zh/examples/methods/subgroup-discovery"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://gpt-vis.antv.vision/examples/methods/subgroup-discovery"}],["$","meta","8",{"property":"og:title","content":"特殊子群体发现 | GPT-Vis"}],["$","meta","9",{"property":"og:description","content":"哪些子群体的转化率差异在独立样本中仍然成立？"}],["$","meta","10",{"property":"og:url","content":"https://gpt-vis.antv.vision/zh/examples/methods/subgroup-discovery"}],["$","meta","11",{"property":"og:site_name","content":"GPT-Vis"}],["$","meta","12",{"property":"og:locale","content":"zh_CN"}],["$","meta","13",{"property":"og:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","meta","14",{"property":"og:image:width","content":"512"}],["$","meta","15",{"property":"og:image:height","content":"512"}],["$","meta","16",{"property":"og:image:alt","content":"GPT-Vis"}],["$","meta","17",{"property":"og:type","content":"article"}],["$","meta","18",{"name":"twitter:card","content":"summary"}],["$","meta","19",{"name":"twitter:title","content":"特殊子群体发现 | GPT-Vis"}],["$","meta","20",{"name":"twitter:description","content":"哪些子群体的转化率差异在独立样本中仍然成立？"}],["$","meta","21",{"name":"twitter:image","content":"https://gpt-vis.antv.vision/gpt-vis-logo.png"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?94a6f161b17ead57","type":"image/x-icon","sizes":"16x16"}],["$","$L42","23",{}]]}]}],null]}],null]}],"p":"$@43","v":null,"s":"$6"}},"u":"$@44","b":"2gKwUIYqelqci39VC4LpZ"}
+45:I[22243,["9185","$25","1600","$26","2348","$8","8409","$15","3765","$27","3307","$28","1722","$29","4161","$2a","2243","$a","1639","$19","6128","$1a","2625","$2b","9681","$2c","4213","$2d","166","$2e"],"default"]
+46:I[72587,["9185","$25","1600","$26","2348","$8","8409","$15","3765","$27","3307","$28","1722","$29","4161","$2a","2243","$a","1639","$19","6128","$1a","2625","$2b","9681","$2c","4213","$2d","166","$2e"],"ChartExample"]
+47:I[90484,[],"OutletBoundary"]
+31:["$","$L45","scatter-chart",{"href":"/examples/scatter-chart","children":"散点图"}]
+32:["$","$L45","table",{"href":"/examples/table","children":"表格"}]
+33:["$","$L45","dumbbell",{"href":"/examples/annotations/dumbbell","children":["$","code",null,{"children":"dumbbell"}]}]
+34:["$","$L45","sideColumns",{"href":"/examples/annotations/sideColumns","children":["$","code",null,{"children":"sideColumns"}]}]
+35:["$","$L45","thresholdX",{"href":"/examples/annotations/thresholdX","children":["$","code",null,{"children":"thresholdX"}]}]
+36:["$","a",null,{"href":"https://github.com/antvis/AVA/blob/6bdaf65b5b74621ab9c13d635fae53370486654f/skills/ava/references/analysis/methods/segment/subgroup-discovery.md","children":["在 AVA 查看方法说明",["$","$L30",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"size-3.5","aria-hidden":"true"}]]}]
+37:["$","$L46",null,{"chartId":"subgroup-discovery","title":"特殊子群体发现","json":{"type":"scatter","axisXTitle":"相对其余用户的转化率差（百分点）","label":true,"data":[{"group":"发现","y":"华东 × App","x":19.4,"sample":"390 / 290","label":""},{"group":"验证","y":"华东 × App","x":24.3,"sample":"390 / 290","label":"+24.3 pp"},{"group":"发现","y":"华北 × 网页","x":-16.1,"sample":"338 / 252","label":""},{"group":"验证","y":"华北 × 网页","x":-19.3,"sample":"338 / 252","label":"-19.3 pp"},{"group":"发现","y":"App","x":8.7,"sample":"910 / 725","label":""},{"group":"验证","y":"App","x":11.6,"sample":"910 / 725","label":"+11.6 pp"},{"group":"发现","y":"沉默用户","x":-17.3,"sample":"300 / 213","label":""},{"group":"验证","y":"沉默用户","x":-17.3,"sample":"300 / 213","label":"-17.3 pp"}],"annotations":[{"type":"dumbbell"},{"type":"sideColumns","columns":[{"field":"sample","title":"n: 发现 / 验证"}]},{"type":"thresholdX","threshold":0,"label":""}]}}]
+38:["$","div",null,{"className":"mt-6","children":["$","$L46",null,{"chartId":"subgroup-discovery-evidence","title":"对照数据","json":{"type":"table","title":"百分点差 / 样本数（门槛 ≥ 120 人）","data":[{"子群体":"华东 × App","发现样本":"19.4 / 390","独立验证":"24.3 / 290"},{"子群体":"华北 × 网页","发现样本":"-16.1 / 338","独立验证":"-19.3 / 252"},{"子群体":"App","发现样本":"8.7 / 910","独立验证":"11.6 / 725"},{"子群体":"沉默用户","发现样本":"-17.3 / 300","独立验证":"-17.3 / 213"}]}}]}]
+39:["$","section",null,{"className":"example-use-cases mt-6","children":[["$","div",null,{"className":"example-use-cases-label","children":[["$","$L30",null,{"icon":{"name":"lightbulb","size":24,"node":[["path",{"d":"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5","key":"1gvzjb"}],["path",{"d":"M9 18h6","key":"x1upvd"}],["path",{"d":"M10 22h4","key":"ceow96"}]]},"className":"size-4","aria-hidden":"true"}],["$","h2",null,{"children":"读图结论"}]]}],["$","div",null,{"className":"text-sm leading-7","children":[["$","p",null,{"children":"华东 App 用户在发现样本中领先其余用户 19.4 个百分点，在验证样本中领先 24.3 个百分点。华北网页用户两次都落后。"}],["$","p",null,{"className":"mt-2 text-xs text-muted-foreground","children":"分析方法来自 AVA，GPT-Vis 负责呈现分析结果。"}]]}]]}]
+3a:["$","nav",null,{"className":"example-pagination","aria-label":"更多分析方法","children":[["$","$L45",null,{"href":"/examples/methods/funnel-bottleneck","children":[["$","span",null,{"children":[["$","$L30",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"size-3.5","aria-hidden":"true"}],"上一个方法"]}],["$","strong",null,{"children":"漏斗瓶颈分析"}]]}],["$","$L45",null,{"href":"/examples/methods/segment-lift","children":[["$","span",null,{"children":["下一个方法",["$","$L30",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"className":"size-3.5","aria-hidden":"true"}]]}],["$","strong",null,{"children":"群体 Lift 分析"}]]}]]}]
+3b:["$","$L47",null,{"children":["$","$41",null,{"name":"Next.MetadataOutlet","children":"$@48"}]}]
+6:300
+48:null
+44:true
+6:C
+23:"$undefined"
+21:"$undefined"
+1f:"$undefined"
+13:"$undefined"
+11:"$undefined"
+4:"$undefined"
+43:"$undefined"
+3c:"$undefined"
