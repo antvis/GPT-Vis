@@ -12,6 +12,7 @@ import { Reveal } from './components/home/Reveal';
 import { ThemeGallery } from './components/home/ThemeGallery';
 import Link from './components/LocaleLink';
 import { annotationsData } from './examples/examplesData/annotations';
+import { methods } from './examples/methods/catalog';
 import styles from './home.module.css';
 import { getTranslator, type Locale } from './lib/i18n';
 import { pageMetadata } from './lib/page-metadata';
@@ -151,6 +152,13 @@ export default function Home({ locale }: { locale: Locale }) {
           </p>
         </Reveal>
         <AnalysisShowcase />
+        <div className={styles.analysisFooter}>
+          <span>{t('Explore trends, anomalies and the drivers of change.')}</span>
+          <Link href="/examples/methods" className={styles.secondaryButton}>
+            {t('See all {count} analysis methods', { count: methods.length })}
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
       <section className={styles.upcoming} id="analysis" aria-labelledby="analysis-heading">
         <div className={styles.section}>

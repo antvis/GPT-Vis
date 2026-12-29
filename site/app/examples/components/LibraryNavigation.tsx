@@ -1,14 +1,15 @@
-import { ArrowUpRight, ChartNoAxesCombined, ScanLine } from 'lucide-react';
+import { ArrowUpRight, ChartNoAxesCombined, ChartSpline, ScanLine } from 'lucide-react';
 import Link from '../../components/LocaleLink';
 import { getTranslator, type Locale } from '../../lib/i18n';
 import { basicExampleCount, panelExampleGroup } from '../examplesData';
 import { annotationsData } from '../examplesData/annotations';
+import { methods } from '../methods/catalog';
 
 export function LibraryNavigation({
   active,
   locale,
 }: {
-  active: 'charts' | 'analysis';
+  active: 'charts' | 'analysis' | 'methods';
   locale: Locale;
 }) {
   const t = getTranslator(locale);
@@ -25,9 +26,17 @@ export function LibraryNavigation({
       id: 'analysis',
       href: '/examples/annotations',
       count: annotationsData.examples.length,
-      name: 'Analysis capabilities',
+      name: 'Analysis annotations',
       description: 'Bring the findings into focus.',
       Icon: ScanLine,
+    },
+    {
+      id: 'methods',
+      href: '/examples/methods',
+      count: methods.length,
+      name: 'Analysis methods',
+      description: 'Explore analysis scenarios.',
+      Icon: ChartSpline,
     },
   ];
   return (

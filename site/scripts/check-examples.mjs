@@ -74,6 +74,119 @@ for (const feature of ['mini', 'trendLine', 'sideColumnAlign', 'lineType', 'rada
 const charts = groupedExamplesData.flatMap((group) => group.charts);
 checkChartOptions(charts);
 
+const { methods, methodGroups } = require(join(site, 'app/examples/methods/catalog.ts'));
+const { scenarios } = require(join(site, 'app/examples/methods/scenarios.ts'));
+const ids = methods.map(({ id }) => id);
+assert.equal(methods.length, 30);
+assert.equal(
+  new Set([...ids, ...methodGroups.map(({ id }) => id)]).size,
+  methods.length + methodGroups.length,
+);
+const en = scenarios('en');
+const zh = scenarios('zh');
+function numbers(value) {
+  if (value && typeof value === 'object') return Object.values(value).flatMap(numbers);
+  return typeof value === 'number' ? [value] : [];
+}
+for (const cases of [en, zh]) assert.deepEqual(Object.keys(cases).sort(), [...ids].sort());
+for (const { id, href, name } of methods) {
+  assert.equal(href, `/examples/methods/${id}`);
+  assert.notEqual(name.en, name.zh);
+  assert.notEqual(en[id].question, zh[id].question);
+  assert.notEqual(en[id].finding, zh[id].finding);
+  const { json } = en[id];
+  assert.ok(
+    charts.some((chart) => chart.galleryJson.type === json.type),
+    id,
+  );
+  assert.equal(json.type, zh[id].json.type);
+  assert.deepEqual(numbers(json), numbers(zh[id].json), `${id}: translation changed the data`);
+  assert.deepEqual(
+    numbers(en[id].evidence),
+    numbers(zh[id].evidence),
+    `${id}: supporting data differs`,
+  );
+}
+const shares = en.pareto.json.data.map((d) => d.value);
+assert.equal(shares.length, 24);
+assert.ok(Math.abs(shares.reduce((sum, share) => sum + share, 0) - 1) < 1e-10);
+assert.equal(
+  shares
+    .slice(0, 11)
+    .reduce((sum, v) => sum + v, 0)
+    .toFixed(4),
+  '0.8203',
+);
+assert.equal(Object.values(en).filter((s) => s.evidence).length, 5);
+const latency = en['distribution-pattern'].json;
+for (const id of [
+  'distribution-pattern',
+  'pareto',
+  'change-contribution',
+  'multidimensional-anomaly',
+  'nonlinear-association',
+]) {
+  assert.equal(en[id].json.style?.palette, undefined, `${id} should follow the selected theme`);
+}
+assert.equal(latency.type, 'histogram');
+assert.equal(latency.data.length, 800);
+assert.equal(latency.data.filter((value) => value === 0).length, 96);
+assert.equal(latency.separateZero, true);
+assert.deepEqual(latency.bin, { mode: 'fixedWidth', width: 20 });
+assert.deepEqual(latency.binColor.thresholds, [100, 300]);
+assert.deepEqual(
+  latency.annotations.filter((a) => a.type === 'thresholdX').map((a) => a.label.split(' ')[0]),
+  ['P50', 'Mean', 'P90', 'P99'],
+);
+const monday = en['dynamic-baseline'].json;
+const band = monday.annotations.find((a) => a.type === 'rangeOutside');
+assert.deepEqual(band.range, [876, 1068]);
+assert.deepEqual(
+  monday.data.filter((row) => row.group === band.data.group),
+  [{ time: '09/28', value: 811, group: 'Target Monday' }],
+);
+assert.equal(monday.data.filter((row) => row.group !== band.data.group).length, 8);
+assert.deepEqual(
+  monday.annotations.filter((a) => a.type === 'thresholdY').map((a) => a.threshold),
+  [1068, 972, 876],
+);
+assert.equal(monday.annotations.find((a) => a.type === 'thresholdX').threshold, '09/28');
+const daily = en['persistent-anomaly'].json;
+const limits = daily.annotations.find((a) => a.type === 'rangeOutside');
+const actual = daily.data.filter((row) => row.group === limits.data.group);
+assert.equal(actual.length, 20);
+assert.deepEqual(
+  limits.range.map(([time]) => time),
+  actual.map((row) => row.time),
+);
+assert.deepEqual(
+  actual.filter((row, i) => row.value < limits.range[i][1]).map((row) => row.time),
+  ['11/09', '11/16', '11/17', '11/18', '11/19', '11/20'],
+);
+assert.equal(en['sustained-trend'].json.data.length, 90);
+assert.equal(new Set(en['change-point'].json.data.map((d) => d.time)).size, 43);
+for (const id of [
+  'significant-change',
+  'benchmark-gap',
+  'input-output-efficiency',
+  'subgroup-discovery',
+  'segment-lift',
+  'simpsons-paradox',
+]) {
+  const { data, annotations } = en[id].json;
+  const columns = annotations.find((a) => a.type === 'sideColumns').columns;
+  for (const { field } of columns)
+    assert.ok(
+      data.every((row) => row[field] != null),
+      `${id}: missing ${field}`,
+    );
+}
+const stratified = en['stratified-association'].json;
+assert.ok(stratified.includeOverall);
+assert.equal(stratified.data.length, 48);
+assert.equal(new Set(stratified.data.map((d) => d.region)).size, 3);
+console.log(`Checked ${methods.length} bilingual analysis methods.`);
+
 function checkChartOptions(charts) {
   // Read the SDK source, not a potentially stale installed declaration bundle.
   const entry = join(site, '../src/gpt-vis/index.ts');

@@ -502,6 +502,23 @@
   color: var(--primary);
   font-size: 11px;
 }
+.method-gallery .example-card-caption p {
+  display: block;
+  font-size: 13px;
+  color: var(--site-ink);
+}
+.method-gallery .example-card-preview {
+  background: white;
+  border: 0;
+  margin: 0 6px;
+  padding: 0;
+}
+.method-gallery .example-card[data-category='multi-panel'] {
+  grid-column: 1 / -1;
+}
+.method-gallery .example-card[data-category='multi-panel'] .example-card-preview {
+  margin: 0 16px;
+}
 .examples-next {
   display: flex;
   align-items: center;
@@ -1115,10 +1132,10 @@
   }
 }
 
-/* The two libraries share the same level of navigation. */
+/* All example libraries share the same level of navigation. */
 .examples-library-nav {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 22px 0 28px;
 }
@@ -1265,7 +1282,7 @@
     gap: 10px;
   }
 }
-@media (max-width: 580px) {
+@media (max-width: 980px) {
   .examples-library-nav {
     gap: 8px;
     margin-top: 20px;
@@ -1280,6 +1297,7 @@
   }
   .examples-library-nav strong {
     font-size: 12px;
+    overflow-wrap: anywhere;
   }
   .examples-library-nav strong b {
     display: block;
@@ -1290,6 +1308,22 @@
     font-size: 10px;
     line-height: 1.6;
   }
+}
+@media (max-width: 480px) {
+  .examples-library-nav > a {
+    padding: 10px 6px;
+    min-height: 0;
+    text-align: center;
+  }
+  .examples-library-nav strong b {
+    font-size: 18px;
+    margin-right: 0;
+  }
+  .examples-library-nav small {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
   .chart-analysis-groups {
     grid-template-columns: 1fr;
   }
@@ -1545,10 +1579,47 @@
 .examples-site {
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
-@media (max-width: 640px) {
+@media (min-width: 761px) {
+  .examples-site[data-library='methods'] {
+    --theme-dock: calc(80px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
+  }
+  .examples-site[data-library='methods'] .examples-sidebar {
+    height: calc(100dvh - var(--site-header-height) - var(--theme-dock));
+  }
+  .examples-site[data-library='methods'] .example-theme-trigger {
+    left: calc(max(0px, (100% - var(--examples-width)) / 2) + 16px);
+    right: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    width: calc(var(--examples-sidebar-width) - 32px);
+    justify-content: space-between;
+    border-radius: 8px;
+  }
+  .examples-site[data-library='methods'] .example-theme-panel {
+    margin: auto auto var(--theme-dock) calc(max(0px, (100% - var(--examples-width)) / 2) + 16px);
+  }
+}
+@media (max-width: 760px) {
+  .examples-site {
+    position: relative;
+    padding-bottom: 0;
+  }
+  .examples-mobile-menu > summary {
+    padding-right: 74px;
+  }
   .example-theme-trigger {
+    position: absolute;
+    top: 2px;
     right: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    bottom: auto;
+    min-height: 44px;
+    padding: 6px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .example-theme-trigger > :not(:first-child) {
+    display: none;
   }
   .example-theme-panel {
     margin: auto max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto;
