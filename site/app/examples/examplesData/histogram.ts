@@ -41,7 +41,22 @@ const latencyReferences = [
   },
   { label: 'P90', value: latencyPercentile(0.9) },
   { label: 'P99', value: latencyPercentile(0.99) },
-].map(({ label, value }) => ({ type: 'thresholdX', threshold: Number(value.toFixed(2)), label }));
+].map(({ label, value }) => ({
+  type: 'thresholdX' as const,
+  threshold: Number(value.toFixed(2)),
+  label,
+}));
+
+export const latencyHistogram = {
+  type: 'histogram' as const,
+  data: latencySamples,
+  axisXTitle: 'Latency (ms)',
+  axisYTitle: 'Requests',
+  bin: { mode: 'fixedWidth' as const, width: latencyBinWidth },
+  binColor: { thresholds: latencyThresholds },
+  separateZero: true,
+  annotations: latencyReferences,
+};
 
 const latencyExample = {
   title: 'Request latency distribution',
@@ -54,15 +69,8 @@ const latencyExample = {
   description:
     '800 sample requests with 96 zero values and a bimodal distribution with a long tail.',
   json: {
-    type: 'histogram',
-    data: latencySamples,
-    axisXTitle: 'Latency (ms)',
-    axisYTitle: 'Requests',
-    bin: { mode: 'fixedWidth', width: latencyBinWidth },
-    binColor: { thresholds: latencyThresholds },
+    ...latencyHistogram,
     style: { palette: latencyPalette },
-    separateZero: true,
-    annotations: latencyReferences,
   },
   dsl: undefined,
 };

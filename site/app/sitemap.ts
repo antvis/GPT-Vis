@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { groupedExamplesData } from './examples/examplesData';
 import { annotationHref, annotationsData } from './examples/examplesData/annotations';
+import { methods } from './examples/methods/catalog';
 import { collectionHref, galleryCollections, galleryEntries, workLocale } from './gallery/catalog';
 import { docHref, docs } from './lib/docs';
 import { localeHref } from './lib/i18n';
@@ -45,6 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...docs.slice(1).map((doc) => ({
       url: `${baseUrl}${docHref(doc.slug)}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...['/examples/methods', ...methods.map(({ href }) => href)].map((path) => ({
+      url: `${baseUrl}${path}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

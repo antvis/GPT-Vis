@@ -22,21 +22,21 @@ export default function ExamplesLayout({
   const router = useRouter();
   const theme = useActiveTheme();
 
-  const isAnalysis =
-    pathname === '/examples/annotations' || pathname.startsWith('/examples/annotations/');
-  const base = isAnalysis ? '/examples/annotations' : '/examples';
+  const segment = pathname.split('/')[2];
+  const library = segment === 'annotations' || segment === 'methods' ? segment : 'charts';
+  const base = library === 'charts' ? '/examples' : `/examples/${library}`;
   const isDetail = pathname !== base;
   const activeId = isDetail ? pathname.split('/').pop() : undefined;
 
   return (
     <ExampleThemeContext.Provider value={theme}>
-      <div className="examples-site">
+      <div className="examples-site" data-library={library}>
         <a href="#examples-content" className="examples-skip">
           {t('Skip to examples')}{' '}
         </a>
         <div className="examples-layout">
           <Sidebar
-            library={isAnalysis ? 'annotations' : 'charts'}
+            library={library}
             {...(isDetail
               ? {
                   activeId,

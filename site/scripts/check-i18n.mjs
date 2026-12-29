@@ -256,7 +256,21 @@ if (process.argv.includes('--export')) {
     checked++;
   }
   const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const { methods } = require('../app/examples/methods/catalog.ts');
   for (const locale of ['en', 'zh']) {
+    const path = localeHref('/examples/methods', locale);
+    const list = readFileSync(join(out, `${path}.html`), 'utf8').match(
+      /<main[^>]*>([\s\S]*?)<\/main>/,
+    )[1];
+    assert.equal((list.match(/class="example-card-link"/g) ?? []).length, methods.length);
+    for (const { href } of methods) {
+      const route = localeHref(href, locale);
+      assert.ok(list.includes(`href="${route}"`), `Missing method: ${route}`);
+      assert.ok(
+        sitemap.includes(`https://gpt-vis.antv.vision${route}</loc>`),
+        `Missing sitemap entry: ${route}`,
+      );
+    }
     const galleryPath = localeHref('/examples/annotations', locale);
     const gallery = readFileSync(join(out, `${galleryPath}.html`), 'utf8');
     const main = gallery.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
@@ -274,7 +288,7 @@ if (process.argv.includes('--export')) {
     }
   }
   console.log(
-    `Validated ${analysisTypes.length} bilingual annotation guides, taxonomy, gallery links, and sitemap entries.`,
+    `Validated ${analysisTypes.length} bilingual annotation guides, ${methods.length} methods, taxonomy, gallery links, and sitemap entries.`,
   );
   console.log(
     `Validated language metadata, unique anchors, and internal links on ${checked} exported pages.`,
