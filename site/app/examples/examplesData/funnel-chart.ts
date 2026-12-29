@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const funnelChartData = {
   id: 'funnel-chart',
   name: 'Funnel Chart',
@@ -50,37 +51,24 @@ export const funnelChartData = {
             description: 'Stage value.',
           },
           {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'locale',
-            type: 'optional',
-            valueType: "'en-US' | 'zh-CN'",
-            description:
-              'Locale for values and built-in metric labels. Defaults to the visualization locale.',
-          },
-          {
             property: 'conversionRateLabel',
             type: 'optional',
             valueType: 'string',
             description: 'Custom label used for stage and overall conversion-rate annotations.',
           },
           {
-            property: 'style',
+            property: 'label',
             type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Show, hide, or format the stage values. This does not change conversion-rate annotations.',
           },
+          ...titleOptions,
+          {
+            ...tooltipOption,
+            description: 'D3 format for stage values and drop-offs, not conversion rates.',
+          },
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -127,10 +115,9 @@ export const funnelChartData = {
           { category: '付费签约', value: 3480 },
         ],
         title: '企业服务销售转化漏斗',
-        locale: 'zh-CN',
         conversionRateLabel: '转化效率',
       },
-      dsl: 'vis funnel\ndata\n  - category "访问落地页"\n    value 128000\n  - category "提交线索"\n    value 43600\n  - category "完成演示"\n    value 18200\n  - category "进入试用"\n    value 9700\n  - category "付费签约"\n    value 3480\ntitle "企业服务销售转化漏斗"\nlocale zh-CN\nconversionRateLabel "转化效率"',
+      dsl: 'vis funnel\ndata\n  - category "访问落地页"\n    value 128000\n  - category "提交线索"\n    value 43600\n  - category "完成演示"\n    value 18200\n  - category "进入试用"\n    value 9700\n  - category "付费签约"\n    value 3480\ntitle "企业服务销售转化漏斗"\nconversionRateLabel "转化效率"',
     },
     {
       title: 'Inverted funnel',
@@ -147,6 +134,20 @@ export const funnelChartData = {
         title: 'Asset Size Distribution',
       },
       dsl: 'vis funnel\ndata\n  - category "<50m"\n    value 7\n  - category "50-100m"\n    value 16\n  - category "100-200m"\n    value 59\n  - category "200-300m"\n    value 53\n  - category ">300m"\n    value 312\ntitle "Asset Size Distribution"',
+    },
+    {
+      title: 'Full stage counts with thousands separators',
+      description: 'Full stage counts with thousands separators',
+      json: {
+        type: 'funnel',
+        data: [
+          { category: 'Visits', value: 12500 },
+          { category: 'Signups', value: 4250 },
+          { category: 'Purchases', value: 1875 },
+        ],
+        label: { format: ',.0f' },
+      },
+      dsl: 'vis funnel\ndata\n  - category Visits\n    value 12500\n  - category Signups\n    value 4250\n  - category Purchases\n    value 1875\nlabel\n  format ",.0f"',
     },
   ],
 };

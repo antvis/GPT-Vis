@@ -1,7 +1,10 @@
-import type { Annotation } from '../../types/annotation';
+import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw } from '../registry';
 import type { G2AnnotationContext } from '../runtime';
+import { resolveAnchors } from '../utils';
+
+const anchorCount = { min: 2 };
 
 /** One axis value spans a chart; multiple anchors form an ordered path. */
 export const path: AnnotationComponent<'path', 'g2' | 'g6'> & {
@@ -12,24 +15,25 @@ export const path: AnnotationComponent<'path', 'g2' | 'g6'> & {
   g6: () => drawG6,
 };
 
-type Region = {
+export type PathRegion = {
   fill: string;
   fillOpacity: number;
   visible?: () => boolean;
   positions?: (
-    context: Pick<G2AnnotationContext<object>, 'library' | 'axisValue' | 'getScene'>,
+    context: Pick<G2AnnotationContext<object>, 'axisValue' | 'sampleLine'>,
     coordinate: Parameters<G2AnnotationContext<object>['position']>[1],
   ) => Point[][];
 };
 
-const regions = new WeakMap<object, Region>();
+type PathGeometry<T extends object = object> = PathRegion | { segment: () => AnnotationData<T>[] };
+const geometries = new WeakMap<object, PathGeometry>();
 
 function createPath<T extends object>(
   options: Omit<Extract<Annotation<T>, { type: 'path' }>, 'type'>,
-  region?: Region,
+  geometry?: PathGeometry<T>,
 ): Extract<Annotation<T>, { type: 'path' }>[] {
   const annotation = { ...options, type: 'path' as const };
-  if (region) regions.set(annotation, region);
+  if (geometry) geometries.set(annotation, geometry);
   return [annotation];
 }
 
@@ -37,7 +41,9 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
   const { defaults, mapping } = context;
   return {
     marks: annotations.map((annotation) => {
-      const region = regions.get(annotation);
+      const geometry = geometries.get(annotation);
+      const region = geometry && 'fill' in geometry ? geometry : undefined;
+      const segment = geometry && 'segment' in geometry ? geometry.segment : undefined;
       const connected = Array.isArray(annotation.data);
       const axis = !Array.isArray(annotation.data) && annotation.data[mapping.x] !== undefined;
       const style = getStyle(
@@ -59,7 +65,7 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
               return resolved.map((positions) => ({ positions }));
             }
           : undefined,
-        zIndex: region ? -1 : 1,
+        layer: region ? 'region' : 'reference',
         clip: !!region,
         label: {
           ...(connected ? { selector: 'last' } : {}),
@@ -83,20 +89,23 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
           if (!Array.isArray(annotation.data)) {
             const x = annotation.data[mapping.x];
             const y = annotation.data[mapping.y];
-            return native(
-              [0],
-              scale,
-              {
-                ...value,
-                x: [x === undefined ? 0 : context.axisValue('x', x)],
-                y: [y === undefined ? 0 : context.axisValue('y', y)],
-              },
-              coordinate,
-            );
+            if (x === undefined && y === undefined) return [[], []];
+            const a =
+              x === undefined
+                ? 0
+                : context.tryAxisValue('x', x, true, context.chartType === 'histogram');
+            const b = y === undefined ? 0 : context.tryAxisValue('y', y);
+            if (a === undefined || b === undefined) return [[], []];
+            return native([0], scale, { ...value, x: [a], y: [b] }, coordinate);
           }
-          const positions = annotation.data.map((datum) => context.position(datum, coordinate));
-          if (positions.some((point) => !point)) return [[], []];
-          const points = positions as Point[];
+          const anchors = resolveAnchors(
+            segment ? segment() : annotation.data,
+            (datum) => context.position(datum, coordinate),
+            anchorCount,
+          );
+          if (!anchors) return [[], []];
+          const points = segment ? clipSegment(anchors) : anchors;
+          if (!points) return [[], []];
           return native(
             points.map((_, i) => i),
             scale,
@@ -113,13 +122,31 @@ const drawG2: AnnotationDraw<'path', 'g2'> = (annotations, context) => {
   };
 };
 
+/** Clip in normalized plot coordinates so labels follow the visible endpoint too. */
+function clipSegment([a, b]: Point[]): Point[] | undefined {
+  let start = 0;
+  let end = 1;
+  for (const axis of [0, 1] as const) {
+    const delta = b[axis] - a[axis];
+    if (delta === 0) {
+      if (a[axis] < 0 || a[axis] > 1) return;
+      continue;
+    }
+    const lower = -a[axis] / delta;
+    const upper = (1 - a[axis]) / delta;
+    start = Math.max(start, Math.min(lower, upper));
+    end = Math.min(end, Math.max(lower, upper));
+  }
+  if (start >= end) return;
+  return [start, end].map((t) => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+}
+
 const drawG6: AnnotationDraw<'path', 'g6'> = (annotations, context) => {
   for (const annotation of annotations) {
     if (!Array.isArray(annotation.data))
       throw new Error('Invalid annotation: graph path needs an array of anchors.');
-    const positions = annotation.data.map((datum) => context.position(datum));
-    if (positions.some((point) => !point)) continue;
-    const points = positions as Point[];
+    const points = resolveAnchors(annotation.data, context.position, anchorCount);
+    if (!points) continue;
     points.slice(1).forEach((point, index) => context.segments.push([points[index], point]));
     context.add('path', {
       ...getStyle(annotation.style, context.defaults),

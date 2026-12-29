@@ -14,7 +14,11 @@ export function GalleryActions({ locale }: { locale: Locale }) {
         <span>{t('View all works')}</span>
         <ArrowRight size={17} aria-hidden="true" />
       </a>
-      <Link href="/gallery/contribute" className={cn(styles.heroButton, styles.heroSecondary)}>
+      <Link
+        href="/gallery/contribute"
+        prefetch={false}
+        className={cn(styles.heroButton, styles.heroSecondary)}
+      >
         <GitPullRequest size={16} aria-hidden="true" />
         <span>{t('Submit your work')}</span>
         <ArrowUpRight size={15} aria-hidden="true" />
@@ -39,7 +43,11 @@ export function CollectionDock({ locale }: { locale: Locale }) {
       <ul className={styles.collectionDockList}>
         {galleryCollections.map((collection) => (
           <li key={collection.slug}>
-            <Link href={collectionHref(collection)} className={styles.collectionDockLink}>
+            <Link
+              href={collectionHref(collection)}
+              prefetch={false}
+              className={styles.collectionDockLink}
+            >
               <span className={styles.collectionDockCard}>
                 <span className={styles.dockHeader}>
                   <span>{t('Collections')}</span>
@@ -70,26 +78,7 @@ export function CollectionDock({ locale }: { locale: Locale }) {
                   <span>{t('Explore the collection')}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
-                <svg
-                  className={styles.dockPaperclip}
-                  viewBox="0 0 18 34"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 25V8a5 5 0 0 1 10 0v18a6.5 6.5 0 0 1-13 0V10a3 3 0 0 1 6 0v15"
-                    stroke="#647480"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M6 25V8a5 5 0 0 1 10 0v18a6.5 6.5 0 0 1-13 0V10a3 3 0 0 1 6 0v15"
-                    stroke="#e9f0f4"
-                    strokeWidth=".85"
-                    strokeLinecap="round"
-                    transform="translate(-.35 -.35)"
-                  />
-                </svg>
+                <span className={styles.dockPaperclip} aria-hidden="true" />
               </span>
             </Link>
           </li>

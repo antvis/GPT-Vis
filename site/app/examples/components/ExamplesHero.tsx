@@ -6,10 +6,12 @@ export function ExamplesHero({
   locale,
   kind,
   count,
+  panelCount,
 }: {
   locale: Locale;
   kind: 'charts' | 'annotations';
   count: number;
+  panelCount?: number;
 }) {
   const t = getTranslator(locale);
   const analysis = kind === 'annotations';
@@ -31,7 +33,12 @@ export function ExamplesHero({
         <div className="examples-hero-notes">
           <span>
             <Icon className="size-3.5" aria-hidden="true" />
-            {count} {t(analysis ? 'analysis capabilities' : 'chart types')}
+            {panelCount
+              ? t('{charts} basic visualizations · {layouts} multi-panel layouts', {
+                  charts: count,
+                  layouts: panelCount,
+                })
+              : `${count} ${t(analysis ? 'analysis capabilities' : 'chart types')}`}
           </span>
           <span>
             <Braces className="size-3.5" aria-hidden="true" />

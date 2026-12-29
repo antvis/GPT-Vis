@@ -1,3 +1,4 @@
+import { annotationsOption, appearanceOptions, titleOptions } from './chart-options';
 export const networkGraphData = {
   id: 'network-graph',
   name: 'Network Graph',
@@ -89,19 +90,9 @@ export const networkGraphData = {
             valueType: "'force' | 'circular' | 'grid' | 'radial' | 'concentric' | 'dagre'",
             description: 'Layout algorithm, default is "force".',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
+          ...titleOptions,
+          annotationsOption,
+          ...appearanceOptions,
         ],
       },
     ],

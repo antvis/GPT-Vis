@@ -1,4 +1,5 @@
 import type { ChartType } from '../../types';
+import { getPercentFormatter } from '../../util';
 import { labelConnectors, nativePercentageLabels, type LabelConnector } from '../label';
 import type { Point } from '../layout';
 import type { AnnotationComponent } from '../registry';
@@ -10,18 +11,39 @@ import { highlight } from './highlight';
 export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> = {
   g2: (annotations, { mapping, chartType }) =>
     annotations.flatMap((annotation) => {
-      const rows = selectedRows(mapping.data, annotation.data);
-      const share = contributionShare(mapping.data, rows, mapping.y);
+      const rows = selectedRows(mapping, annotation.data);
+      if (chartType === 'heatmap' && !rows.length) return [];
+      const share = contributionShare(mapping.data, rows, mapping.value ?? mapping.y);
       if (share === undefined) return [];
+      const { series } = mapping;
+      const selectors = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
+      // Only a series-only selector asks to emphasize the series rather than its observations.
+      const wholeSeries = new Set(
+        series
+          ? selectors.filter(
+              (target) => Object.keys(target).length === 1 && Object.hasOwn(target, series),
+            )
+          : [],
+      );
+      const observations = selectors.filter((target) => !wholeSeries.has(target));
       const highlights = highlight.create({
+        scope: !observations.length
+          ? 'series'
+          : observations.length === selectors.length
+            ? 'observation'
+            : {
+                observations: new Set(selectedRows(mapping, observations)),
+                series: new Set(selectedRows(mapping, [...wholeSeries])),
+              },
         data: rows,
-        label: getLabel(annotation.label, share, rows.length),
+        label: getLabel(annotation, share, rows.length),
         style: annotation.style,
       });
+      if (chartType === 'heatmap') return highlights;
       highlights.forEach((highlight) =>
         labelConnectors.set(highlight, contributionConnector(chartType)),
       );
-      if (rows.length === 1 && annotation.label === undefined)
+      if (rows.length === 1 && annotation.label === undefined && !annotation.format)
         highlights.forEach((highlight) => nativePercentageLabels.add(highlight));
       return highlights;
     }),
@@ -31,8 +53,9 @@ export const contribution: AnnotationComponent<'contribution', 'g2' | 'table'> =
       const share = contributionShare(data, rows, annotation.data.field);
       if (share === undefined) return [];
       const highlights = highlight.create({
+        scope: 'element',
         data: rows.map((row) => ({ row, column: annotation.data.column })),
-        label: getLabel(annotation.label, share, rows.length),
+        label: getLabel(annotation, share, rows.length),
         style: annotation.style,
       });
       highlights.forEach((highlight) =>
@@ -99,12 +122,13 @@ function contributionConnector(chartType: ChartType): LabelConnector {
   };
 }
 
-function getLabel(label: string | undefined, share: number, count: number) {
+function getLabel(
+  { label, format }: { label?: string; format?: string },
+  share: number,
+  count: number,
+) {
   if (label !== undefined) return label;
-  const percentage = new Intl.NumberFormat('en-US', {
-    style: 'percent',
-    maximumFractionDigits: 1,
-  }).format(share);
+  const percentage = getPercentFormatter({ type: 'share', format })(share);
   return `${count > 1 ? `Selected ${count} items` : 'Contribution'}: ${percentage}`;
 }
 

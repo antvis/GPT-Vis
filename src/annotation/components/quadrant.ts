@@ -1,13 +1,12 @@
-import type { Annotation } from '../../types/annotation';
 import type { AnnotationComponent } from '../registry';
-import { axisPosition, finiteValue } from '../utils';
+import { axisPosition, axisRange, finiteValue, formatNumber } from '../utils';
 import { path } from './path';
 import { range } from './range';
 import { text } from './text';
 
 /** Four named decision regions share the chart's numeric dividers and theme. */
 export const quadrant: AnnotationComponent<'quadrant'> = {
-  g2: (annotations, { mapping, defaults }) =>
+  g2: (annotations, { mapping, defaults, locale }) =>
     annotations.flatMap((annotation) => {
       if (
         !annotation.data ||
@@ -34,20 +33,19 @@ export const quadrant: AnnotationComponent<'quadrant'> = {
             : (annotation.labels?.[name] ??
               `${right ? 'High' : 'Low'} ${mapping.x} · ${top ? 'High' : 'Low'} ${mapping.y}`);
           return [
-            ...range.create(
-              {
-                data: { [mapping.x]: [x, x], [mapping.y]: [y, y] } as Extract<
-                  Annotation<(typeof mapping.data)[number]>,
-                  { type: 'range' }
-                >['data'],
-                label: '',
-                style: {
-                  fill: annotation.style?.fill ?? defaults.palette[i % defaults.palette.length],
-                  fillOpacity: annotation.style?.fillOpacity ?? 0.06,
-                },
-              },
-              bounds,
-            ),
+            ...(annotation.highlight === undefined || annotation.highlight === name
+              ? range.create(
+                  {
+                    data: { ...axisRange(mapping.x, [x, x]), ...axisRange(mapping.y, [y, y]) },
+                    label: '',
+                    style: {
+                      fill: annotation.style?.fill ?? defaults.palette[i % defaults.palette.length],
+                      fillOpacity: annotation.style?.fillOpacity ?? 0.06,
+                    },
+                  },
+                  bounds,
+                )
+              : []),
             ...(label
               ? text.create(
                   {
@@ -74,7 +72,9 @@ export const quadrant: AnnotationComponent<'quadrant'> = {
         const value = axis === 'x' ? x : y;
         return path.create({
           data: axisPosition(field, value),
-          label: annotation.label ?? `${axis.toUpperCase()}: ${value}`,
+          label:
+            annotation.label ??
+            `${axis.toUpperCase()}: ${formatNumber(value, annotation.format, locale)}`,
           style: { lineDash: [4, 4], ...annotation.style },
         });
       });

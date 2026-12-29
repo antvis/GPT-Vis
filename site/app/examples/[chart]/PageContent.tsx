@@ -14,8 +14,9 @@ import {
   ExampleUseCases,
 } from '../components/ExampleGuide';
 import { chartIcons } from '../exampleIcons';
-import { groupedExamplesData } from '../examplesData';
+import { groupedExamplesData, panelExampleGroup } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
+import { requiredSdkAvailability } from '../sdk-availability';
 
 const allCharts = groupedExamplesData.flatMap((group) => group.charts);
 
@@ -57,13 +58,21 @@ export default function ChartDocContent({
   const previous = allCharts[index - 1];
   const next = allCharts[index + 1];
   const overview = t(chartData.description).split(/(?<=\.)\s/)[0];
+  const jsonGuide =
+    chart === 'bullet-chart'
+      ? '/docs/charts#bullet-charts'
+      : group === panelExampleGroup
+        ? '/docs/reference/api'
+        : undefined;
   const annotationCharts: Record<string, string> = {
     'line-chart': 'line',
     'area-chart': 'area',
     'column-chart': 'column',
     'bar-chart': 'bar',
+    'bullet-chart': 'bullet',
     'scatter-chart': 'scatter',
     'pie-chart': 'pie',
+    heatmap: 'heatmap',
     table: 'table',
   };
   const annotationChart = annotationCharts[chart];
@@ -72,23 +81,6 @@ export default function ChartDocContent({
   );
   const hasAnnotations =
     supportedAnnotations.length > 0 || chart === 'network-graph' || chart === 'summary';
-  const configGroups = chartData.knowledge.config.map((group, index) => ({
-    ...group,
-    config: [
-      ...group.config,
-      ...(hasAnnotations && index === 0
-        ? [
-            {
-              property: 'annotations',
-              type: 'optional',
-              valueType: 'Annotation[]',
-              description:
-                'Annotation configurations; see the annotation support matrix and examples.',
-            },
-          ]
-        : []),
-    ],
-  }));
 
   return (
     <main className="examples-main example-detail" id="examples-content">
@@ -107,8 +99,9 @@ export default function ChartDocContent({
         </a>
         <a href="#options">{t('Configuration')}</a>
         {hasAnnotations && <a href="#annotations">{t('Analysis annotations')}</a>}
-        <Link href="/docs/syntax">
-          {t('JSON & Syntax guide')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        <Link href={jsonGuide ?? '/docs/syntax'}>
+          {t(jsonGuide ? 'JSON configuration' : 'JSON & Syntax guide')}{' '}
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </Link>
       </nav>
       <ExampleUseCases items={chartData.knowledge.useCases} locale={locale} />
@@ -121,7 +114,6 @@ export default function ChartDocContent({
           id="visual-examples-heading"
           eyebrow={t('01 / EXPLORE')}
           title={t('See it in action.')}
-          description={t('Switch to Code to copy an example.')}
         />
         <div className="example-live-list">
           {chartData.examples.map((example, exampleIndex) => (
@@ -131,6 +123,13 @@ export default function ChartDocContent({
               dsl={example.dsl}
               json={example.json}
               chartId={`${chart}-${exampleIndex}`}
+              scene={'scene' in example ? example.scene : undefined}
+              context={'context' in example ? example.context : undefined}
+              sdkAvailability={
+                'sdkCapabilities' in example
+                  ? requiredSdkAvailability(...(example.sdkCapabilities ?? []))
+                  : undefined
+              }
             />
           ))}
         </div>
@@ -211,7 +210,7 @@ export default function ChartDocContent({
           title={t('Make it yours.')}
           description={t('The properties available for this chart.')}
         />
-        <ExampleOptions groups={configGroups} locale={locale} />
+        <ExampleOptions groups={chartData.knowledge.config} locale={locale} />
       </section>
       <ExamplePagination
         locale={locale}

@@ -1,0 +1,209 @@
+.book {
+  background: #f4f2e9;
+  color: #153831;
+  font:
+    15px/1.65 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #deded5;
+  border-radius: 20px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.book header {
+  background-color: #103e35;
+  background-image:
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+    linear-gradient(#ffffff08 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #fff;
+  padding: 26px 4%;
+}
+.book h2,
+.book h3,
+.book p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.55;
+}
+.book h2 {
+  font-size: clamp(24px, 3.9cqw, 46px);
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  margin: 10px 0 4px;
+}
+.book em {
+  font-style: normal;
+  color: #ffb277;
+  white-space: nowrap;
+}
+.book h3 {
+  font-size: clamp(18px, 2.1cqw, 24px);
+  font-weight: 700;
+}
+.book p {
+  font-size: 14px;
+  color: #4b625a;
+  margin-top: 6px;
+}
+.book header p,
+.kicker,
+.totals {
+  color: #d2e8d9;
+}
+.kicker,
+.line,
+.book output {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.kicker {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.kicker span {
+  border: 1px solid #84ac96;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.totals {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px dashed #7b9b8b;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 13px;
+}
+.totals strong {
+  display: block;
+  font:
+    700 clamp(19px, 3cqw, 34px)/1.3 ui-monospace,
+    monospace;
+  color: white;
+}
+.totals div:last-child strong {
+  color: #ffb277;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  padding: 20px;
+}
+.layout section {
+  min-width: 0;
+  background: white;
+  padding: clamp(16px, 2.5cqw, 30px);
+  border-radius: 12px;
+}
+.book .note {
+  border-left: 3px solid #e97537;
+  padding-left: 12px;
+  color: #153831;
+}
+.layout .receipt {
+  background: #ffe7c7;
+}
+.receipt label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+.receipt label b {
+  float: right;
+}
+.receipt input {
+  display: block;
+  width: 100%;
+  accent-color: #126457;
+  height: 26px;
+  cursor: pointer;
+  margin: 6px 0;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed #b99875;
+  margin-bottom: 12px;
+}
+.actions button {
+  background: #fff9ed;
+  color: #153831;
+  border: 1px solid #bc9f80;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.actions button[aria-pressed='true'] {
+  background: #103e35;
+  color: white;
+  border-color: #103e35;
+}
+.actions button:hover {
+  box-shadow: 0 0 0 2px #147465;
+}
+.line {
+  padding: 3px 0;
+}
+.book output {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: #103e35;
+  color: white;
+  border-radius: 8px;
+}
+.book output b {
+  font-size: 23px;
+}
+.book details {
+  margin: 0 24px 20px;
+}
+.book summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 12px;
+}
+.book table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+.book td,
+.book th {
+  padding: 6px;
+  border-bottom: 1px solid #d5d9cf;
+  text-align: right;
+}
+.book tfoot {
+  font-weight: bold;
+}
+.orange {
+  background: #ffe7c7;
+}
+@container (max-width:800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+  .book details {
+    margin: 0 16px 16px;
+  }
+  .kicker {
+    letter-spacing: 0;
+  }
+  .kicker span {
+    padding: 2px 6px;
+  }
+}

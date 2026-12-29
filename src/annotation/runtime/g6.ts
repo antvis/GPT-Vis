@@ -2,11 +2,12 @@ import { Label, type Graph } from '@antv/g6';
 import type { getAnnotationDefaults } from '../../theme/annotation';
 import type { GraphData } from '../../types';
 import type { AnnotationData } from '../../types/annotation';
+import { selectHighlights } from '../components/highlight';
 import { placeLabel, routeLeader, type Box, type Point, type Segment } from '../layout';
 import { mergeAnnotations, type AnnotationGroup } from '../merge';
 import type { RendererAnnotation } from '../registry';
 import { drawAnnotations, prepareAnnotations } from '../registry';
-import { createPointPulse, getDimOpacity, selectedRows } from '../utils';
+import { createPointPulse, getDimOpacity, selectUniqueAnchor } from '../utils';
 import type { AnnotationBindingOptions } from './index';
 
 type Scene = ReturnType<Graph['getCanvas']>['document'];
@@ -62,7 +63,8 @@ export function bindAnnotations<T extends object>(
   const groups = mergeAnnotations(prepared);
   const cleanupHighlights = bindHighlights(options, annotations);
   const position = (selector: AnnotationData<Datum>): Point | undefined => {
-    const row = rows.find((row) => row === selector) ?? selectDatum(rows, selector);
+    const row = rows.find((row) => row === selector) ?? selectUniqueAnchor(rows, selector);
+    if (!row) return undefined;
     const id = 'source' in row ? edgeIds[data.edges.indexOf(row)] : row.name;
     if (graph.getElementVisibility(id) === 'hidden') return undefined;
     const anchor =
@@ -101,12 +103,12 @@ function bindHighlights(
   );
   if (!highlights.length) return () => {};
   const rows = [...data.nodes, ...data.edges];
-  const selections = highlights.map((annotation) => {
-    const selected = selectedRows(rows, annotation.data);
-    if (!selected.length) throw new Error('Invalid annotation: highlight matches no data.');
-    return { annotation, rows: selected };
-  });
-  const dim = getDimOpacity(highlights, defaults.highlight.dimOpacity);
+  const selections = selectHighlights(rows, highlights);
+  if (!selections.length) return () => {};
+  const dim = getDimOpacity(
+    selections.map(({ annotation }) => annotation),
+    defaults.highlight.dimOpacity,
+  );
   const restore: (() => void)[] = [];
   for (const [index, row] of rows.entries()) {
     const edge = index >= data.nodes.length;
@@ -136,18 +138,6 @@ function bindHighlights(
     disposed = true;
     restore.forEach((reset) => reset());
   };
-}
-
-function selectDatum(data: Datum[], selector: Partial<Datum>) {
-  const entries = Object.entries(selector);
-  const matches = data.filter((row) =>
-    entries.every(([key, value]) => row[key as keyof Datum] === value),
-  );
-  if (matches.length !== 1)
-    throw new Error(
-      `Invalid annotation: selector matches ${matches.length} objects; expected one.`,
-    );
-  return matches[0];
 }
 
 /** Native canvas shapes and labels, independent of the graph's own node and edge labels. */

@@ -56,12 +56,23 @@ describe('crossing calculations', () => {
         ],
       ),
     ).toMatchObject([
-      { data: { x: 1, y: 2 }, label: 'Crosses above 2' },
-      { data: { x: 3, y: 2 }, label: 'Crosses below 2' },
+      { data: { x: 1, y: 2 }, label: '' },
+      { data: { x: 3, y: 2 }, label: '' },
     ]);
     expect(
       points([{ type: 'crossing', threshold: 0, direction: 'down' }], samples([-1, 1, -1])),
     ).toMatchObject([{ data: { x: 1.5, y: 0 } }]);
+  });
+  it('keeps explicit marker labels and the known threshold label', () => {
+    const result = configs(
+      [{ type: 'crossing', threshold: 0, label: 'Passes target' }],
+      samples([-1, 1]),
+      { chartType: 'area' },
+    );
+    expect(result).toMatchObject([
+      { type: 'path', label: 'Threshold: 0' },
+      { type: 'point', label: 'Passes target' },
+    ]);
   });
   it.each([
     [[-1, 0, -1], []],
@@ -89,7 +100,7 @@ describe('crossing calculations', () => {
       rows,
       { mapping: { data: rows, x: 'x', y: 'y', series: 'group' } },
     );
-    expect(result).toMatchObject([{ data: { x: 2, y: 2 }, label: 'Crosses above' }]);
+    expect(result).toMatchObject([{ data: { x: 2, y: 2 }, label: '' }]);
     expect(rows[0].x).toBe(0);
   });
   it('preserves excluded observations as breaks in the source sequence', () => {

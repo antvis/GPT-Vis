@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const liquidChartData = {
   id: 'liquid-chart',
   name: 'Liquid Chart',
@@ -35,24 +36,14 @@ export const liquidChartData = {
             description: 'Chart shape, default is "circle".',
           },
           {
-            property: 'title',
+            property: 'label',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'boolean | { format: string }',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Use false to hide the center label, or a D3 percentage format such as .2% to show two decimal places.',
           },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -97,6 +88,18 @@ export const liquidChartData = {
         title: 'System Availability',
       },
       dsl: 'vis liquid\npercent 0.999\nshape rect\ntitle "System Availability"',
+    },
+    {
+      title: 'Fill level with a two-decimal percentage',
+      description: 'Fill level with a two-decimal percentage',
+      json: { type: 'liquid', percent: 0.375, label: { format: '.2%' } },
+      dsl: 'vis liquid\npercent 0.375\nlabel\n  format ".2%"',
+    },
+    {
+      title: 'Fill level without a center label',
+      description: 'Fill level without a center label',
+      json: { type: 'liquid', percent: 0.375, label: false },
+      dsl: 'vis liquid\npercent 0.375\nlabel false',
     },
   ],
 };

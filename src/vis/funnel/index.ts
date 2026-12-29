@@ -1,13 +1,21 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
-  CHART_FONT_FAMILY,
-  CHART_STYLE_DEFAULTS,
-  formatDataLabelValue,
+  createChart,
+  getChartTitle,
   getChartVisualTokens,
-  getDataLabels,
-  resolveChartLocale,
+  getInteraction,
+  getLabels,
+  getState,
+  getTooltip,
+  subtractSafe,
 } from '../../util';
 
 /**
@@ -28,6 +36,8 @@ export interface FunnelConfig {
   title?: string;
   subtitle?: string;
   conversionRateLabel?: string;
+  label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -38,33 +48,6 @@ export interface FunnelInstance {
   render: (config: FunnelConfig) => void;
   destroy: () => void;
 }
-
-const FUNNEL_LABELS = {
-  'en-US': {
-    baseline: 'Baseline',
-    conversionRate: 'Conversion Rate',
-    currentValue: 'Current value',
-    dropOff: 'Drop-off from previous',
-    overallConversionRate: 'Overall conversion',
-    stageConversion: 'Stage conversion',
-  },
-  'zh-CN': {
-    baseline: '基准',
-    conversionRate: '转化率',
-    currentValue: '当前值',
-    dropOff: '较上一步流失',
-    overallConversionRate: '整体转化率',
-    stageConversion: '阶段转化率',
-  },
-} as const;
-
-const formatConversionRate = (start: number, end: number): string => {
-  if (!Number.isFinite(start) || !Number.isFinite(end) || start === 0) return '—';
-  return `${((end / start) * 100).toFixed(1)}%`;
-};
-
-const formatMetricLabel = (label: string, value: string, locale: string): string =>
-  locale === 'zh-CN' ? `${label}：${value}` : `${label}: ${value}`;
 
 /**
  * Funnel chart component using G2 5.0.
@@ -105,13 +88,9 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       title,
       subtitle,
       conversionRateLabel,
+      label,
       style: localStyle = {},
     } = config;
-    const chartLocale = resolveChartLocale(locale);
-    const labels = FUNNEL_LABELS[chartLocale];
-    const numberFormatter = new Intl.NumberFormat(chartLocale);
-    const stageConversionRateLabel = conversionRateLabel ?? labels.conversionRate;
-    const overallConversionRateLabel = conversionRateLabel ?? labels.overallConversionRate;
 
     // Clean up previous chart if exists
     if (chart) {
@@ -139,12 +118,8 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
     };
     const colors = rendererTheme.category10 as string[];
 
-    const tokens = getChartVisualTokens(rendererTheme.type);
-
     const connectorMark = connectorStyle;
 
-    const formatTooltipValue = (value: number): string =>
-      Number.isFinite(value) ? numberFormatter.format(value) : '—';
     const isInverted = data.length > 1 && data[0].value < data[data.length - 1].value;
     const metricsByCategory = new Map(
       data.map((item, index) => {
@@ -152,58 +127,30 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
         return [
           item.category,
           {
-            conversion: previous
-              ? formatConversionRate(previous.value, item.value)
-              : labels.baseline,
-            dropOff: previous ? Math.max(0, previous.value - item.value) : null,
+            previous: previous?.value,
+            dropOff: previous ? Math.max(0, subtractSafe(previous.value, item.value)) : null,
           },
         ];
       }),
     );
-    const funnelTooltip = {
-      title: 'category',
-      items: [
-        (d: FunnelDataItem) => ({
-          name: labels.currentValue,
-          value: formatTooltipValue(d.value),
-        }),
-        (d: FunnelDataItem) => ({
-          name: labels.stageConversion,
-          value: metricsByCategory.get(d.category)?.conversion ?? '—',
-        }),
-        (d: FunnelDataItem) => ({
-          name: labels.dropOff,
-          value:
-            metricsByCategory.get(d.category)?.dropOff === null
-              ? '—'
-              : formatTooltipValue(metricsByCategory.get(d.category)?.dropOff ?? Number.NaN),
-        }),
-      ],
-    };
-    const primaryLabels =
-      getDataLabels(rendererTheme, {
-        style: {
-          fontFamily: CHART_FONT_FAMILY,
-          fontSize: 12,
-          fontWeight: 500,
-          lineHeight: 17,
-        },
-        defaultVisible: true,
-        text: ({ category, value }: FunnelDataItem) =>
-          `${category}\n${Number.isFinite(value) ? formatDataLabelValue(value) : '—'}`,
-        position: 'inside',
-        contrast: 'inside',
-      }) ?? [];
+    const funnelTooltip = getTooltip({
+      type: 'funnel',
+      tooltip: config.tooltip,
+      locale,
+      metrics: metricsByCategory,
+    });
+    const funnelLabels = getLabels(rendererTheme, {
+      type: 'funnel',
+      data,
+      inverted: isInverted,
+      conversionRateLabel,
+      locale,
+      label,
+      hasExplicitLabelFill: appearance.hasExplicitLabelFill,
+    });
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-      paddingLeft: 56,
-      paddingRight: 118,
-    });
+    chart = createChart({ container, width, height, paddingLeft: 56, paddingRight: 118 });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -212,7 +159,7 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
       animate: false,
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       children: [
         {
           type: 'interval',
@@ -230,55 +177,9 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
           },
           legend: false,
           tooltip: funnelTooltip,
-          labels: [
-            ...primaryLabels,
-            {
-              text: (_d: FunnelDataItem, index: number, items: FunnelDataItem[]) =>
-                (isInverted ? index < items.length - 1 : index > 0) ? '———' : '',
-              position: isInverted ? 'bottom-right' : 'top-right',
-              fill: tokens.textSecondary,
-              fillOpacity: 0.72,
-              dx: 8,
-              dy: isInverted ? 6 : -6,
-              style: {
-                fontFamily: CHART_FONT_FAMILY,
-                fontSize: 8,
-                fontWeight: 400,
-                letterSpacing: -2,
-              },
-            },
-            {
-              text: (_d: FunnelDataItem, index: number, items: FunnelDataItem[]) => {
-                const from = isInverted ? items[index] : items[index - 1];
-                const to = isInverted ? items[index + 1] : items[index];
-                return from && to
-                  ? formatMetricLabel(
-                      stageConversionRateLabel,
-                      formatConversionRate(from.value, to.value),
-                      chartLocale,
-                    )
-                  : '';
-              },
-              position: isInverted ? 'bottom-right' : 'top-right',
-              textAlign: 'left',
-              textBaseline: 'middle',
-              fill: tokens.textPrimary,
-              dx: 26,
-              style: {
-                fontFamily: CHART_FONT_FAMILY,
-                fontSize: 11,
-                fontWeight: 500,
-              },
-            },
-          ],
+          labels: funnelLabels.stages,
           style: intervalMark,
-          state: {
-            active: {
-              fillOpacity: 1,
-              stroke: tokens.separator,
-              lineWidth: 3,
-            },
-          },
+          state: getState({ type: 'funnel', theme: rendererTheme.type }),
         },
         ...(data.length > 1
           ? [
@@ -300,34 +201,13 @@ export const Funnel = (options: VisualizationOptions): FunnelInstance => {
                 },
                 tooltip: false,
                 style: connectorMark,
-                labels: [
-                  {
-                    text: formatMetricLabel(
-                      overallConversionRateLabel,
-                      formatConversionRate(data[0].value, data[data.length - 1].value),
-                      chartLocale,
-                    ),
-                    position: 'left',
-                    textAlign: 'start',
-                    textBaseline: 'middle',
-                    fill: tokens.textPrimary,
-                    dx: 8,
-                    style: {
-                      fontFamily: CHART_FONT_FAMILY,
-                      fontSize: 11,
-                      fontWeight: 500,
-                    },
-                  },
-                ],
+                labels: funnelLabels.connector,
               },
             ]
           : []),
       ],
       axis: false,
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-      },
+      interaction: getInteraction({ type: 'funnel' }),
 
       theme: rendererTheme,
     };

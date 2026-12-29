@@ -1,0 +1,304 @@
+{
+  "version": "1.6.2",
+  "previousVersion": "1.6.1",
+  "title": {
+    "en": "Mini charts, scatter trend lines and range highlights",
+    "zh": "迷你图、散点趋势线与区间高亮"
+  },
+  "summary": {
+    "en": "Show progress in a table cell, fit a line to a scatter plot, or highlight observations in a target range. If you use side columns or bullet charts, see the tooltip and target tick changes below.",
+    "zh": "在表格单元格里对比进度，给散点图添加拟合线，或突出目标区间内的数据。使用附列或子弹图时，请留意下方提示框和目标刻线的变化。"
+  },
+  "highlights": [
+    {
+      "id": "mini-charts",
+      "title": { "en": "Mini lines in a channel report", "zh": "迷你折线图：在表格里看渠道趋势" },
+      "description": {
+        "en": "Set mini: true on a line, area or bullet chart to simplify the axes and hide the legend while keeping tooltips. This table pairs each channel's conversion rate and daily change with a 14-day line chart. Read each trend on its own scale and compare rates in the numeric column.",
+        "zh": "折线图、面积图和子弹图设置 mini: true 后会精简坐标轴、隐藏图例并保留提示框。下表把各渠道的转化率、日变化和近 14 天的走势放在同一行。每条折线独立定标，看走势用折线，比较绝对值看转化率列。"
+      },
+      "image": {
+        "file": "mini-line-table.png",
+        "width": 648,
+        "height": 363,
+        "alt": {
+          "en": "Three rows of channel data with mini line charts beside conversion rates of 66%, 48% and 38%.",
+          "zh": "三行渠道数据分别展示 66%、48%、38% 的转化率、日变化和迷你折线图。"
+        }
+      },
+      "link": {
+        "path": "/examples/line-chart",
+        "label": { "en": "Explore the table example", "zh": "查看折线图表格示例" }
+      }
+    },
+    {
+      "id": "mini-area",
+      "title": {
+        "en": "Mini area chart in a conversion card",
+        "zh": "迷你面积图：在指标卡里看转化率波动"
+      },
+      "description": {
+        "en": "The latest conversion rate is 66%, up 10% from yesterday. The area chart below the figure puts that rise in context: the rate peaked at 68% a week earlier.",
+        "zh": "最新转化率为 66%，较昨日增长 10%。数字下方的面积图显示，转化率一周前曾达到 68%，今天虽有回升，但还没回到峰值。"
+      },
+      "image": {
+        "file": "mini-area-card.png",
+        "width": 448,
+        "height": 244,
+        "alt": {
+          "en": "Conversion card showing 66% above a two-week area chart ranging from 42% to 68%.",
+          "zh": "转化率指标卡上方显示 66%，下方迷你面积图展示两周内从 42% 到 68% 的波动。"
+        }
+      },
+      "link": {
+        "path": "/examples/area-chart",
+        "label": { "en": "Explore the area chart card", "zh": "查看面积图指标卡示例" }
+      }
+    },
+    {
+      "id": "mini-bullet",
+      "title": {
+        "en": "Mini bullet chart next to an order count",
+        "zh": "迷你子弹图：在订单量旁标出目标"
+      },
+      "description": {
+        "en": "The bar reaches 820 orders, past the tick at 740. The card shows how far the team exceeded its goal: 10.8%.",
+        "zh": "一月完成 820 单，条形超过了 740 单的目标刻线。指标卡同时给出超额比例：10.8%。"
+      },
+      "image": {
+        "file": "mini-bullet-card.png",
+        "width": 448,
+        "height": 156,
+        "alt": {
+          "en": "January orders card with a mini bullet chart showing 820 orders against a target of 740.",
+          "zh": "一月订单指标卡中，迷你子弹图的实际值 820 超过目标刻线 740。"
+        }
+      },
+      "link": {
+        "path": "/examples/bullet-chart",
+        "label": { "en": "Explore the bullet chart card", "zh": "查看子弹图指标卡示例" }
+      }
+    },
+    {
+      "id": "side-column-alignment",
+      "title": { "en": "Align the gap to target by row", "zh": "附列对齐：逐行比较目标差距" },
+      "description": {
+        "en": "In sideColumns, set align to left, center or right on each column. Here the right-aligned values show the supplied gap to target in percentage points. Set title to an empty string to omit a header.",
+        "zh": "sideColumns 的每一列都可用 align 指定左对齐、居中或右对齐。下图将各团队与目标的差距按行右对齐，单位为百分点。差距由数据提供，表头可用空字符串隐藏。"
+      },
+      "image": {
+        "file": "mini-bullet.png",
+        "width": 620,
+        "height": 154,
+        "alt": {
+          "en": "Billing is 3 points below target, Accounts 2 above and Delivery 12 below.",
+          "zh": "账单低于目标 3 个百分点，账户高于目标 2 个百分点，配送低于目标 12 个百分点。"
+        }
+      },
+      "example": {
+        "type": "bullet",
+        "mini": true,
+        "data": [
+          { "category": "Billing", "measures": [82], "targets": [85], "gap": "-3" },
+          { "category": "Accounts", "measures": [92], "targets": [90], "gap": "+2" },
+          { "category": "Delivery", "measures": [68], "targets": [80], "gap": "-12" }
+        ],
+        "annotations": [
+          {
+            "type": "sideColumns",
+            "columns": [{ "field": "gap", "title": "Gap (pp)", "align": "right" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scatter-trend",
+      "title": { "en": "Fit a trend and highlight an interval", "zh": "拟合趋势，突出指定区间" },
+      "description": {
+        "en": "The trendLine annotation fits one linear trend to all visible points in each numeric scatter panel. Here rangeX highlights points from 4 to 7 hours, including both endpoints. The highlight does not filter the fit. You can also set highlight: true on rangeY and fixed rectangular ranges.",
+        "zh": "trendLine 对每个数值散点图面板中的全部可见点拟合一条直线。下图用 rangeX 高亮 4 到 7 小时内的观测，包含两个端点，拟合仍使用全部可见点。rangeY 和固定矩形区间 range 也支持 highlight: true。"
+      },
+      "image": {
+        "file": "scatter-trend.png",
+        "width": 740,
+        "height": 340,
+        "alt": {
+          "en": "A rising fit across all observations with the 4 to 7 hour interval highlighted.",
+          "zh": "拟合线整体上升，4 到 7 小时区间内的散点高亮。"
+        }
+      },
+      "example": {
+        "type": "scatter",
+        "axisXTitle": "Practice (hours)",
+        "axisYTitle": "Score",
+        "data": [
+          { "x": 1, "y": 48 },
+          { "x": 2, "y": 60 },
+          { "x": 2.5, "y": 52 },
+          { "x": 3, "y": 61 },
+          { "x": 4, "y": 57 },
+          { "x": 4.5, "y": 70 },
+          { "x": 5, "y": 62 },
+          { "x": 5.5, "y": 68 },
+          { "x": 6, "y": 76 },
+          { "x": 7, "y": 69 },
+          { "x": 7.5, "y": 84 },
+          { "x": 8, "y": 74 },
+          { "x": 9, "y": 90 },
+          { "x": 10, "y": 86 }
+        ],
+        "annotations": [
+          { "type": "rangeX", "range": [4, 7], "highlight": true, "style": { "fill": "#00866c" } },
+          { "type": "trendLine" }
+        ]
+      }
+    },
+    {
+      "id": "range-highlight",
+      "title": {
+        "en": "Color just the part of a bar inside a range",
+        "zh": "区间变色：只突出条形落在区间内的部分"
+      },
+      "description": {
+        "en": "Use rangeY with highlight: true to color the portion between 30 and 60 minutes. Shorter bars stay blue. Longer bars turn blue again past 60. Setting fillOpacity to zero removes the background band without removing the highlight.",
+        "zh": "给 rangeY 设置 highlight: true，只有 30 到 60 分钟之间的条形变色。不到 30 分钟的条形保持蓝色，超过 60 分钟的部分恢复蓝色。将 fillOpacity 设为 0 可以隐藏区间底色，保留条形上的高亮。"
+      },
+      "image": {
+        "file": "range-highlight.png",
+        "width": 740,
+        "height": 290,
+        "alt": {
+          "en": "Four bars at 24, 45, 60 and 82 minutes. Only the portions between 30 and 60 minutes are red.",
+          "zh": "四条横条分别为 24、45、60 和 82 分钟，只有 30 至 60 分钟之间的部分显示红色。"
+        }
+      },
+      "example": {
+        "type": "bar",
+        "axisYTitle": "Minutes",
+        "data": [
+          { "category": "Route A", "value": 24 },
+          { "category": "Route B", "value": 45 },
+          { "category": "Route C", "value": 60 },
+          { "category": "Route D", "value": 82 }
+        ],
+        "annotations": [
+          {
+            "type": "rangeY",
+            "range": [30, 60],
+            "highlight": true,
+            "label": "",
+            "style": { "fill": "#d93451", "fillOpacity": 0 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-patterns",
+      "title": { "en": "Distinguish series by line pattern", "zh": "用线型区分不同系列" },
+      "description": {
+        "en": "Actual orders use a solid line, the forecast uses dashes and the target uses dots. In JSON, style.mark.line.type sets the default for line, area, radar and dual-axes charts. The first three also accept style.series[name].line.type for an exact group name.",
+        "zh": "下图用实线表示实际订单量、虚线表示预测、点线表示目标。在 JSON 中，style.mark.line.type 设置折线图、面积图、雷达图和双轴图的默认线型。前三种图还支持用 style.series[name].line.type 按完整分组名指定线型。"
+      },
+      "image": {
+        "file": "line-patterns.png",
+        "width": 740,
+        "height": 320,
+        "alt": {
+          "en": "A solid line for actual orders, a rising dashed forecast and a dotted target at 26 orders.",
+          "zh": "实际订单量为实线，逐日上升的预测为虚线，26 单的目标为水平点线。"
+        }
+      },
+      "example": {
+        "type": "line",
+        "axisYTitle": "Orders",
+        "data": [
+          { "time": "Mon", "group": "Actual", "value": 12 },
+          { "time": "Mon", "group": "Forecast", "value": 9 },
+          { "time": "Mon", "group": "Target", "value": 26 },
+          { "time": "Tue", "group": "Actual", "value": 16 },
+          { "time": "Tue", "group": "Forecast", "value": 10 },
+          { "time": "Tue", "group": "Target", "value": 26 },
+          { "time": "Wed", "group": "Actual", "value": 13 },
+          { "time": "Wed", "group": "Forecast", "value": 11 },
+          { "time": "Wed", "group": "Target", "value": 26 },
+          { "time": "Thu", "group": "Actual", "value": 19 },
+          { "time": "Thu", "group": "Forecast", "value": 12 },
+          { "time": "Thu", "group": "Target", "value": 26 },
+          { "time": "Fri", "group": "Actual", "value": 21 },
+          { "time": "Fri", "group": "Forecast", "value": 13 },
+          { "time": "Fri", "group": "Target", "value": 26 },
+          { "time": "Sat", "group": "Actual", "value": 18 },
+          { "time": "Sat", "group": "Forecast", "value": 14 },
+          { "time": "Sat", "group": "Target", "value": 26 },
+          { "time": "Sun", "group": "Actual", "value": 23 },
+          { "time": "Sun", "group": "Forecast", "value": 15 },
+          { "time": "Sun", "group": "Target", "value": 26 }
+        ],
+        "style": {
+          "mark": { "line": { "type": "dotted" } },
+          "series": {
+            "Actual": { "line": { "type": "solid" } },
+            "Forecast": { "line": { "type": "dashed" } }
+          }
+        }
+      },
+      "link": {
+        "path": "/docs/styles",
+        "label": { "en": "Line pattern examples", "zh": "线型配置示例" }
+      }
+    },
+    {
+      "id": "scales-and-colors",
+      "title": { "en": "Read positive and negative radar values", "zh": "辨别雷达图中的正负值" },
+      "description": {
+        "en": "When positive and negative values share a scale (align: true), a zero ring separates growth from decline. East China's profit fell 12%, while South China's rose 15%. With separate scales, read zero on each axis instead.",
+        "zh": "正负值并存时，设置 align: true 共享刻度，雷达图会用零值环分隔增长与下降。以利润为例，华东下降 12%，落在环内；华南增长 15%，落在环外。若各轴独立定标，则按各自的零点读数。"
+      },
+      "image": {
+        "file": "radar-zero.png",
+        "width": 660,
+        "height": 420,
+        "alt": {
+          "en": "Radar chart of regional changes with profit at minus 12% inside the zero ring and plus 15% outside it.",
+          "zh": "两地同比变化雷达图中，利润的负 12% 位于零值环内，正 15% 位于环外。"
+        }
+      },
+      "example": {
+        "type": "radar",
+        "align": true,
+        "title": "Year-over-year change by region (%)",
+        "data": [
+          { "name": "Order value", "value": -8, "group": "East China" },
+          { "name": "Sales", "value": 24, "group": "East China" },
+          { "name": "Orders", "value": 8, "group": "East China" },
+          { "name": "New buyers", "value": 30, "group": "East China" },
+          { "name": "Profit", "value": -12, "group": "East China" },
+          { "name": "Order value", "value": 12, "group": "South China" },
+          { "name": "Sales", "value": -6, "group": "South China" },
+          { "name": "Orders", "value": 20, "group": "South China" },
+          { "name": "New buyers", "value": 10, "group": "South China" },
+          { "name": "Profit", "value": 15, "group": "South China" }
+        ]
+      },
+      "link": {
+        "path": "/examples/radar-chart",
+        "label": { "en": "Compare radar scales", "zh": "比较雷达图刻度" }
+      }
+    },
+    {
+      "id": "fixes",
+      "title": { "en": "Rendering fixes", "zh": "渲染修复" },
+      "description": {
+        "en": "Radar charts now render axes whose values are all zero. Histograms order bins by value even for unsorted samples. Hollow and stroke-based points retain their data colors. Side columns no longer clip at the edge of bar charts.",
+        "zh": "雷达图可以正常绘制全为零的维度。直方图在样本未排序时仍按数值排列分箱。空心点和描边符号保留数据对应的颜色。修复了条形图附列在边缘被裁切的问题。"
+      }
+    }
+  ],
+  "migration": {
+    "description": {
+      "en": "Unlike 1.6.1, sideColumns no longer adds fields to tooltips on bar, column, bullet or categorical scatter charts, even when the columns collapse. Bullet tooltips show ranges only for rows without measures or targets. Target ticks no longer inherit style.mark.point; remove point overrides meant for ticks. To keep details accessible on narrow screens, render them beside the chart from the same data. This example uses a separate list with id details.",
+      "zh": "与 1.6.1 不同，条形图、柱状图、子弹图和类目散点图的 sideColumns 不再向提示框追加字段，窄屏收起附列时也不例外。子弹图仅在该行既无实绩也无目标时才在提示框显示区间。目标刻线不再继承 style.mark.point，请移除专为刻线设置的点样式。若窄屏也需要查阅明细，可用同一份数据在图旁单独展示。下例使用 id 为 details 的列表。"
+    },
+    "code": "import { Bullet } from '@antv/gpt-vis';\n\nconst data = [{ category: 'Billing', measures: [82], targets: [85], ranges: [60, 80, 100], gap: '-3 pp' }];\nBullet({ container: '#chart' }).render({\n  data,\n  annotations: [{ type: 'sideColumns', columns: [{ field: 'gap', title: 'Gap' }] }],\n});\ndocument.getElementById('details')?.replaceChildren(...data.map(row => {\n  const item = document.createElement('li');\n  item.textContent = `${row.category}: ${row.gap}; thresholds: ${row.ranges.join(', ')}`;\n  return item;\n}));"
+  }
+}

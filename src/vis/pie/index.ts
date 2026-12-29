@@ -1,15 +1,24 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
-  CHART_STYLE_DEFAULTS,
+  createChart,
   getChartAnimation,
+  getChartTitle,
   getChartVisualTokens,
-  getColorLegend,
-  getDataLabels,
-  getElementHoverScaleInteraction,
+  getInteraction,
+  getLabels,
+  getLegend,
+  getState,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -27,6 +36,8 @@ export interface PieConfig {
   type?: 'pie';
   data: PieDataItem[];
   innerRadius?: number;
+  label?: DataLabelConfig;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   title?: string;
   subtitle?: string;
@@ -66,14 +77,13 @@ export interface PieInstance {
  * pie.destroy();
  * ```
  */
-export const Pie = (options: VisualizationOptions): PieInstance => {
+export const Pie = (options: VisualizationOptions): PieInstance => createPie(options);
+
+export function createPie(options: VisualizationOptions, inPanel = false) {
   const { container, width, height, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
   let hasRendered = false;
-
-  // Precision multiplier for rounding percentages to 4 decimal places
-  const PERCENTAGE_PRECISION_MULTIPLIER = 10000;
 
   /**
    * Render the pie chart with the given configuration.
@@ -82,6 +92,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     const {
       data = [],
       innerRadius,
+      label,
       theme = chartTheme,
       title,
       subtitle,
@@ -106,12 +117,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -120,7 +126,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
       animate: getChartAnimation(hasRendered, 'waveIn'),
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: {
         y: 'value',
         color: 'category',
@@ -133,44 +139,17 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
       scale: {
         color: { range: colors },
       },
-      legend: getColorLegend(true),
-      labels: getDataLabels(rendererTheme, {
-        defaultVisible: data.length <= 8,
-        text: (d: any) => {
-          const percentage = sumValue
-            ? Math.round((d.value / sumValue) * 100 * PERCENTAGE_PRECISION_MULTIPLIER) /
-              PERCENTAGE_PRECISION_MULTIPLIER
-            : 0;
-          const formattedPercentage = Number(percentage.toFixed(1)).toString();
-          return `${d.category}: ${formattedPercentage}%`;
-        },
-        style: { annotationNativePercentage: true },
-        position: 'outside',
-        contrast: 'outside',
-        transform: [{ type: 'exceedAdjust', offsetX: 4, offsetY: 4 }, { type: 'overlapHide' }],
+      legend: getLegend({ visible: true }),
+      labels: getLabels(rendererTheme, {
+        type: 'pie',
+        label,
+        count: data.length,
+        total: sumValue,
+        panel: inPanel && typeof container !== 'string' ? container : undefined,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: d.category,
-            value: d.value,
-          }),
-        ],
-      },
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-        elementHoverScale: {
-          ...getElementHoverScaleInteraction(rendererTheme.type),
-          shadow: false,
-        },
-        elementSelect: { single: true },
-      },
-      state: {
-        active: { fillOpacity: 1 },
-        inactive: { fillOpacity: 0.3 },
-        selected: { fillOpacity: 1 },
-      },
+      tooltip: getTooltip({ type: 'pie', tooltip: config.tooltip, locale: options.locale }),
+      interaction: getInteraction({ type: 'pie', theme: rendererTheme.type }),
+      state: getState({ type: 'pie' }),
       style: intervalMark,
 
       theme: rendererTheme,
@@ -180,6 +159,7 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'pie',
+      locale: options.locale,
       chart,
       annotations: config.annotations,
       mapping: { x: 'category', y: 'value', data },
@@ -203,7 +183,8 @@ export const Pie = (options: VisualizationOptions): PieInstance => {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('pie', render),
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

@@ -37,10 +37,7 @@
   overflow: hidden;
   margin-top: calc(-1 * var(--site-header-height));
   padding: calc(var(--site-header-height) + var(--hero-top-padding)) 24px 24px;
-  background:
-    radial-gradient(ellipse at 96% 36%, var(--site-accent), transparent 55%),
-    radial-gradient(ellipse at 4% 28%, var(--site-sand), transparent 56%),
-    linear-gradient(180deg, var(--site-paper), #faf9f5 58%, #fff);
+  background: var(--site-ambient-wash);
 }
 
 .hero::before,
@@ -101,27 +98,63 @@
   max-width: 1000px;
   text-align: center;
 }
-.announcement {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  background: #fff9;
-  padding: 5px 10px 5px 6px;
-  font-size: 11px;
-  color: var(--muted);
+.slogan {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  max-width: 100%;
+  vertical-align: top;
 }
-.announcement:hover {
+.releaseTag {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-start: calc(100% + 16px);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.releaseTagFace {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px 8px 28px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--site-paper) url('/home/paper-grain.svg');
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 55%),
+    1px 2px 2px rgb(36 43 48 / 12%),
+    4px 7px 10px -7px rgb(36 43 48 / 36%);
+  transform: rotate(-4deg);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.releaseTagFace::before {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-start: 7px;
+  width: 15px;
+  height: 28px;
+  background: url('/home/paperclip.svg') center / contain no-repeat;
+  filter: drop-shadow(1px 1px 0 rgb(36 43 48 / 25%));
+  transform: rotate(10deg);
+  pointer-events: none;
+  content: '';
+}
+.releaseTag:is(:hover, :focus-visible) .releaseTagFace {
   border-color: var(--accent);
 }
-.newBadge {
-  border-radius: 999px;
-  background: var(--site-accent);
+.releaseTagNew {
   color: var(--accent);
-  padding: 1px 6px;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .eyebrow {
   display: flex;
@@ -134,9 +167,8 @@
     Consolas,
     monospace;
 }
-.heroCopy .eyebrow {
-  justify-content: center;
-  margin: 28px 0 16px;
+.slogan .eyebrow {
+  margin: 0 0 12px;
 }
 .eyebrow > span {
   color: var(--muted);
@@ -385,11 +417,8 @@
 
 @media (min-width: 1100px) {
   .hero {
-    --hero-top-padding: 24px;
+    --hero-top-padding: 52px;
     padding-bottom: 12px;
-  }
-  .heroCopy .eyebrow {
-    margin-block: 14px 10px;
   }
   .heroDescription {
     margin-top: 16px;
@@ -404,6 +433,25 @@
   }
 }
 @media (max-width: 960px) {
+  .slogan:has(.releaseTag) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-items: center;
+  }
+  .slogan:has(.releaseTag) .eyebrow {
+    justify-self: start;
+    margin: 0;
+    text-align: start;
+  }
+  .slogan:has(.releaseTag) h1 {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .releaseTag {
+    position: static;
+    grid-area: 1 / 2;
+    justify-self: end;
+    min-height: 48px;
+  }
   .heroGuides svg {
     width: clamp(116px, 14.5vw, 144px);
   }
@@ -458,13 +506,8 @@
   .hero {
     padding-inline: 18px;
   }
-  .heroCopy .eyebrow {
-    margin-top: 26px;
+  .slogan .eyebrow {
     font-size: 9px;
-  }
-  .announcement {
-    font-size: 9px;
-    gap: 6px;
   }
   .heroDescription {
     max-width: 320px;

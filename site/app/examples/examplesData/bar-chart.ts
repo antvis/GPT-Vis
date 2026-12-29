@@ -1,3 +1,11 @@
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisYFormat,
+  categoryValueTitles,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const barChartData = {
   id: 'bar-chart',
   name: 'Bar Chart',
@@ -75,36 +83,18 @@ export const barChartData = {
             description: 'Whether to enable stacking.',
           },
           {
-            property: 'title',
+            property: 'label',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'boolean | { format: string }',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Value labels are on by default. Use false to hide them or a D3 format such as +.2f to show signed values with two decimal places.',
           },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...categoryValueTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -142,6 +132,24 @@ export const barChartData = {
         axisYTitle: 'Language',
       },
       dsl: 'vis bar\ndata\n  - category Python\n    value 28.1\n  - category JavaScript\n    value 18.5\n  - category Java\n    value 15.6\n  - category "C/C++"\n    value 12.3\n  - category TypeScript\n    value 8.2\n  - category Go\n    value 5.7\n  - category Rust\n    value 3.8\n  - category Kotlin\n    value 2.9\ntitle "Language Popularity 2024"\naxisXTitle "Popularity Index"\naxisYTitle Language',
+    },
+    {
+      title: 'Regional Sales Change',
+      description: 'Regional sales gains and losses compared against zero.',
+      json: {
+        type: 'bar',
+        data: [
+          { category: 'East', value: 8.45 },
+          { category: 'North', value: 4.2 },
+          { category: 'Central', value: 0.35 },
+          { category: 'South', value: -3.75 },
+          { category: 'West', value: -6.8 },
+        ],
+        title: 'Regional Sales Change',
+        axisYTitle: 'Sales Change (10k CNY)',
+        label: { format: '+.2f' },
+      },
+      dsl: 'vis bar\ndata\n  - category East\n    value 8.45\n  - category North\n    value 4.2\n  - category Central\n    value 0.35\n  - category South\n    value -3.75\n  - category West\n    value -6.8\ntitle "Regional Sales Change"\naxisYTitle "Sales Change (10k CNY)"\nlabel\n  format "+.2f"',
     },
     {
       title: 'Grouped bars',

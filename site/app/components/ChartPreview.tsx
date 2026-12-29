@@ -5,7 +5,7 @@ import { useTranslation } from './I18nProvider';
 import { useEffect, useMemo, useRef } from 'react';
 import { GPTVis } from '../../../src';
 import { cn } from '../lib/cn';
-import { localizeSample } from '../lib/i18n';
+import { chartLocale, localizeSample } from '../lib/i18n';
 import { useExampleTheme } from '../themes/active-theme';
 import { useLocale } from './I18nProvider';
 
@@ -60,7 +60,7 @@ export function ChartPreview({
           container: wrapper,
           wrapper: propsWrapper,
           theme,
-          locale: locale === 'zh' ? 'zh-CN' : 'en-US',
+          locale: chartLocale(locale),
         });
       }
       try {

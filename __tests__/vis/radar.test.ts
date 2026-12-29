@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from '../../src/syntax/parser';
+import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 import { Radar } from '../../src/vis/radar';
 import { chartOptions } from '../helpers/renderers';
 
@@ -124,6 +125,33 @@ describe('render - radar theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+  it('matches the group on a radar polygon, not a dimension name', () => {
+    const data = ['Actual', 'Plan'].flatMap((group) => [
+      { name: 'Speed', value: 10, group },
+      { name: 'Quality', value: 12, group },
+      { name: 'Cost', value: 8, group },
+    ]);
+    Radar(options).render({
+      data,
+      style: { series: { Plan: { line: { type: 'dashed' } }, Cost: { line: { type: 'dotted' } } } },
+    });
+    const chart = chartOptions.at(-1);
+    expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
+    expect(chart.animate).toBe(false);
+    Radar(options).render({ data, style: { mark: { line: { type: 'dashed' } } } });
+    expect(chartOptions.at(-1).style.lineDash).toEqual(CHART_STYLE_DEFAULTS.lineDash);
+  });
+
+  it('distinguishes missing groups from explicitly empty group names', () => {
+    const data = ['A', 'B', 'C'].flatMap((name) => [
+      { name, value: 3 },
+      { name, value: 5, group: '' },
+    ]);
+    Radar(options).render({ data, style: { series: { '': { line: { type: 'dashed' } } } } });
+    const chart = chartOptions.at(-1);
+    expect(chart.data.map(chart.style.lineDash)).toEqual([[], CHART_STYLE_DEFAULTS.lineDash]);
+  });
+
   it('applies line, axis and legend styles', () => {
     Radar(options).render({
       data: [
@@ -149,6 +177,53 @@ describe('render - radar theme', () => {
           itemLabelFill: '#334155',
         },
       },
+    });
+  });
+});
+
+describe('render - radar scales', () => {
+  it.each([
+    ['a zero dimension', [0, 60], false, [0, 1], [0, 60]],
+    ['only zeros', [0, 0], false, [0, 1], [0, 1]],
+    ['only zeros, aligned', [0, 0], true, [0, 1], [0, 1]],
+    ['an invalid value', [NaN, 60], false, [0, 1], [0, 60]],
+    ['a negative dimension', [-20, 60], false, [-20, 0], [0, 60]],
+    ['a negative dimension, aligned', [-20, 60], true, [-20, 60], [-20, 60]],
+  ])('covers zero and the values with %s', (_, [speed, power], align, first, second) => {
+    chartOptions.length = 0;
+    Radar(options).render({
+      data: [
+        { name: 'Speed', value: speed },
+        { name: 'Power', value: power },
+      ],
+      align,
+    });
+
+    const { position, position1 } = chartOptions.at(-1).scale;
+    expect([position.domainMin, position.domainMax]).toEqual(first);
+    expect([position1.domainMin, position1.domainMax]).toEqual(second);
+  });
+});
+
+describe('render - radar tooltip', () => {
+  it.each([false, true])('uses polygon hit testing and raw dimensions with align=%s', (align) => {
+    chartOptions.length = 0;
+    const data = ['A', 'B'].flatMap((group, i) => [
+      { name: 'Speed', value: 80 + i, group },
+      { name: 'Strength', value: i, group },
+      { name: 'Range', value: 125 + i, group },
+    ]);
+
+    Radar(options).render({ data, align });
+
+    expect(chartOptions.at(-1)).toMatchObject({
+      coordinate: { type: 'radar' },
+      interaction: { tooltip: { series: false } },
+      encode: { position: ['Speed', 'Strength', 'Range'], color: 'group' },
+      data: [
+        { group: 'A', Speed: 80, Strength: 0, Range: 125 },
+        { group: 'B', Speed: 81, Strength: 1, Range: 126 },
+      ],
     });
   });
 });

@@ -1,10 +1,30 @@
-import type { BuiltinThemeName, ThemeSpec } from './theme';
+import type { BuiltinThemeName, ThemeSpec, ThemeStyle } from './theme';
 
 export type { Annotation, AnnotationOptions, AnnotationStyle } from './annotation';
 export type { BuiltinThemeName, ChartType, ThemeSpec, ThemeStyle, ThemeTokens } from './theme';
 
 /** Built-in visualization themes supported by GPT-Vis. */
 export type VisualizationTheme = BuiltinThemeName | ThemeSpec;
+
+/** Show, hide, or set a D3 number format for a chart's data labels. */
+export type DataLabelConfig = boolean | { format: string };
+
+/** D3 number format applied only to numeric tooltip values. */
+export type TooltipConfig = { format: string };
+
+/** Allow extra business fields on literals without requiring an index signature on interfaces. */
+export type WithFields<T> = T | (T & Record<string, unknown>);
+
+type LineType = 'solid' | 'dashed' | 'dotted';
+
+export type LineChartStyle = ThemeStyle & {
+  mark?: { line?: { type?: LineType } };
+};
+
+export type SeriesLineStyle = LineChartStyle & {
+  /** Local line overrides keyed by the exact data[].group value. */
+  series?: Record<string, { line: { type: LineType } }>;
+};
 
 /** Common construction options shared by every visualization. */
 export interface VisualizationOptions {

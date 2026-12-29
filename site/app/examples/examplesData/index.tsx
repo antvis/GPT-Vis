@@ -1,11 +1,15 @@
 import { areaChartData } from './area-chart';
 import { barChartData } from './bar-chart';
 import { boxplotData } from './boxplot';
+import { bulletChartData } from './bullet-chart';
 import { columnChartData } from './column-chart';
+import { concatData } from './concat';
 import { dualAxesData } from './dual-axes';
+import { facetData } from './facet';
 import { fishboneDiagramData } from './fishbone-diagram';
 import { flowDiagramData } from './flow-diagram';
 import { funnelChartData } from './funnel-chart';
+import { heatmapData } from './heatmap';
 import { histogramData } from './histogram';
 import { indentedTreeData } from './indented-tree';
 import { lineChartData } from './line-chart';
@@ -31,11 +35,15 @@ export type ChartEntry =
   | typeof pieChartData
   | typeof areaChartData
   | typeof barChartData
+  | typeof bulletChartData
   | typeof histogramData
   | typeof scatterChartData
+  | typeof heatmapData
   | typeof wordcloudData
   | typeof treemapData
   | typeof dualAxesData
+  | typeof concatData
+  | typeof facetData
   | typeof radarChartData
   | typeof liquidChartData
   | typeof funnelChartData
@@ -53,7 +61,7 @@ export type ChartEntry =
   | typeof mindmapData
   | typeof fishboneDiagramData;
 
-export const groupedExamplesData = [
+export const basicExampleGroups = [
   {
     id: 'statistics',
     title: 'Statistics',
@@ -63,8 +71,10 @@ export const groupedExamplesData = [
       pieChartData,
       areaChartData,
       barChartData,
+      bulletChartData,
       histogramData,
       scatterChartData,
+      heatmapData,
       wordcloudData,
       treemapData,
       dualAxesData,
@@ -96,3 +106,14 @@ export const groupedExamplesData = [
     charts: [tableData, summaryData] as ChartEntry[],
   },
 ];
+
+export const basicExampleCount = basicExampleGroups.reduce(
+  (count, group) => count + group.charts.length,
+  0,
+);
+export const panelExampleGroup = {
+  id: 'multi-panel',
+  title: 'Multi-panel layouts',
+  charts: [concatData, facetData] as ChartEntry[],
+};
+export const groupedExamplesData = [...basicExampleGroups, panelExampleGroup];

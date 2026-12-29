@@ -1,8 +1,9 @@
 import { Chart, type MarkComponent } from '@antv/g2';
 import { describe, expect, it } from 'vitest';
 import { bindAnnotations } from '../../../src/annotation';
+import { thresholdHighlight } from '../../../src/annotation/components/threshold-highlight';
 import type { RendererAnnotation } from '../../../src/annotation/registry';
-import { getAnnotationStyle } from '../../../src/theme/annotation';
+import { getAnnotationDefaults, getAnnotationStyle } from '../../../src/theme/annotation';
 import { getThemeObject } from '../../../src/theme/g2';
 
 type Row = { x: number; y: number; group?: string };
@@ -12,6 +13,32 @@ const data: Row[] = [
 ];
 const defaults = getAnnotationStyle(getThemeObject('line'));
 type Mark = NonNullable<Parameters<MarkComponent>[0]>;
+
+it.each([
+  ['above', false, [2]],
+  ['above', true, [1, 2]],
+  ['below', false, [0]],
+  ['below', true, [0, 1]],
+] as const)(
+  'selects table cells %s the threshold (inclusive=%s)',
+  (direction, inclusive, selected) => {
+    const data = [10, 20, 30].map((y, x) => ({ x, y }));
+    expect(
+      thresholdHighlight.table(
+        [
+          {
+            type: 'thresholdHighlight',
+            threshold: 20,
+            direction,
+            inclusive,
+            data: { field: 'y', column: 'x' },
+          },
+        ],
+        { chartType: 'table', data, defaults: getAnnotationDefaults('table') },
+      ),
+    ).toMatchObject([{ data: selected.map((i) => ({ row: data[i], column: 'x' })) }]);
+  },
+);
 
 /** Geometry is already transformed: interval bounds can represent a stack or a negative baseline. */
 function setup({

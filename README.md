@@ -18,7 +18,7 @@ Render charts from JSON or Syntax, add analysis annotations, and reuse your them
 [Website](https://gpt-vis.antv.vision/) · [Documentation](https://gpt-vis.antv.vision/docs) · [Examples](https://gpt-vis.antv.vision/examples) · [Theme Studio](https://gpt-vis.antv.vision/themes) · [Agent Skill](https://gpt-vis.antv.vision/docs/agent-skill)
 
 <a href="https://gpt-vis.antv.vision/">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*VNswTozYmrAAAAAAcvAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis: turn AI answers into charts with 26 visualizations, analysis annotations, reusable themes, and Agent Skill. Visit the English website." />
+  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*TxuvTpO001wAAAAAgEAAAAgAemJ7AQ/fmt.webp" width="100%" alt="GPT-Vis: Turn AI answers into charts. Chart gallery featuring streaming, Agent Skill and themes." />
 </a>
 
 </div>
@@ -29,9 +29,10 @@ Render charts from JSON or Syntax, add analysis annotations, and reuse your them
 - ✍️ **Markdown-like Syntax** — Simple syntax that LLMs can generate directly, easy to learn and use
 - 🌊 **Streaming Rendering** — Native support for AI model streaming output, renders as it generates
 - 🛡️ **Fault Tolerant** — Gracefully handles incomplete or malformed data, adapts to the uncertainty of AI-generated content
-- 📊 **26 Chart Types** — Statistical charts, relationship graphs, and text visualizations covering mainstream scenarios
+- **[Chart types](#chart-types)**: 28 visualizations plus composition and faceting.
 - 🎨 **Reusable Themes** — Share one ThemeSpec across all chart types; preview and refine it in Theme Studio, or create it with an AI skill
-- **28 Analysis Capabilities** — Mark extremes, ranks, means, targets, regions, and crossings, with statistical references computed by the SDK
+- **[Analysis annotations](#analysis-annotations)**: Mark ranks, averages, targets and unusual values.
+- **[Analysis methods](#analysis-methods)**: Explore 30 analysis scenarios, from trend detection to change attribution.
 - **Agent Skill** — Give AI assistants guidance for chart selection, configuration, framework integration, and theme creation
 
 Built on [G2](https://github.com/antvis/G2), [G6](https://github.com/antvis/G6), and [T8](https://github.com/antvis/T8). Works with vanilla JavaScript, React, Vue, and other browser frameworks.
@@ -114,6 +115,66 @@ data
 
 [Quickstart](https://gpt-vis.antv.vision/docs/quickstart) · [Syntax guide](https://gpt-vis.antv.vision/docs/syntax) · [API reference](https://gpt-vis.antv.vision/docs/reference/api)
 
+## Chart types
+
+28 visualizations and 2 layouts for combining charts or splitting data into panels.
+
+[![Chart types](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*nO0MRrGztF4AAAAAgDAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/examples)
+
+**Trends & comparisons** <sup>8</sup> <kbd>[Line Chart](https://gpt-vis.antv.vision/examples/line-chart)</kbd> <kbd>[Column Chart](https://gpt-vis.antv.vision/examples/column-chart)</kbd> <kbd>[Area Chart](https://gpt-vis.antv.vision/examples/area-chart)</kbd> <kbd>[Bar Chart](https://gpt-vis.antv.vision/examples/bar-chart)</kbd> <kbd>[Bullet Chart](https://gpt-vis.antv.vision/examples/bullet-chart)</kbd> <kbd>[Dual Axes Chart](https://gpt-vis.antv.vision/examples/dual-axes)</kbd> <kbd>[Radar Chart](https://gpt-vis.antv.vision/examples/radar-chart)</kbd> <kbd>[Waterfall Chart](https://gpt-vis.antv.vision/examples/waterfall-chart)</kbd>
+
+**Composition & flows** <sup>6</sup> <kbd>[Pie Chart](https://gpt-vis.antv.vision/examples/pie-chart)</kbd> <kbd>[Word Cloud](https://gpt-vis.antv.vision/examples/wordcloud)</kbd> <kbd>[Treemap](https://gpt-vis.antv.vision/examples/treemap)</kbd> <kbd>[Liquid Chart](https://gpt-vis.antv.vision/examples/liquid-chart)</kbd> <kbd>[Funnel Chart](https://gpt-vis.antv.vision/examples/funnel-chart)</kbd> <kbd>[Sankey Diagram](https://gpt-vis.antv.vision/examples/sankey-diagram)</kbd>
+
+**Distribution & relationships** <sup>6</sup> <kbd>[Histogram](https://gpt-vis.antv.vision/examples/histogram)</kbd> <kbd>[Scatter Chart](https://gpt-vis.antv.vision/examples/scatter-chart)</kbd> <kbd>[Heatmap](https://gpt-vis.antv.vision/examples/heatmap)</kbd> <kbd>[Venn Diagram](https://gpt-vis.antv.vision/examples/venn-diagram)</kbd> <kbd>[Boxplot](https://gpt-vis.antv.vision/examples/boxplot)</kbd> <kbd>[Violin Chart](https://gpt-vis.antv.vision/examples/violin-chart)</kbd>
+
+**Relationship** <sup>6</sup> <kbd>[Flow Diagram](https://gpt-vis.antv.vision/examples/flow-diagram)</kbd> <kbd>[Network Graph](https://gpt-vis.antv.vision/examples/network-graph)</kbd> <kbd>[Organization Chart](https://gpt-vis.antv.vision/examples/organization-chart)</kbd> <kbd>[Indented Tree](https://gpt-vis.antv.vision/examples/indented-tree)</kbd> <kbd>[Mind Map](https://gpt-vis.antv.vision/examples/mindmap)</kbd> <kbd>[Fishbone diagram](https://gpt-vis.antv.vision/examples/fishbone-diagram)</kbd>
+
+**Text** <sup>2</sup> <kbd>[Table](https://gpt-vis.antv.vision/examples/table)</kbd> <kbd>[Summary](https://gpt-vis.antv.vision/examples/summary)</kbd>
+
+**Multi-panel layouts** <sup>2</sup> <kbd>[Chart Composition](https://gpt-vis.antv.vision/examples/concat)</kbd> <kbd>[Chart Faceting](https://gpt-vis.antv.vision/examples/facet)</kbd>
+
+## Analysis annotations
+
+Use 32 analysis annotations to mark peaks, rankings and thresholds, or place marks directly with 6 drawing primitives.
+
+[![Analysis annotations](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*3B-WR4XfSWQAAAAAgCAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/examples/annotations)
+
+**Extremes & observations** <sup>8</sup> <kbd>[Maximum X](https://gpt-vis.antv.vision/examples/annotations/maxX)</kbd> <kbd>[Minimum X](https://gpt-vis.antv.vision/examples/annotations/minX)</kbd> <kbd>[Maximum Y](https://gpt-vis.antv.vision/examples/annotations/maxY)</kbd> <kbd>[Minimum Y](https://gpt-vis.antv.vision/examples/annotations/minY)</kbd> <kbd>[First observation](https://gpt-vis.antv.vision/examples/annotations/first)</kbd> <kbd>[Last observation](https://gpt-vis.antv.vision/examples/annotations/last)</kbd> <kbd>[Local peaks](https://gpt-vis.antv.vision/examples/annotations/peak)</kbd> <kbd>[Local valleys](https://gpt-vis.antv.vision/examples/annotations/valley)</kbd>
+
+**Ranking & contribution** <sup>7</sup> <kbd>[Top N](https://gpt-vis.antv.vision/examples/annotations/topN)</kbd> <kbd>[Bottom N](https://gpt-vis.antv.vision/examples/annotations/bottomN)</kbd> <kbd>[Series emphasis](https://gpt-vis.antv.vision/examples/annotations/group)</kbd> <kbd>[Contribution](https://gpt-vis.antv.vision/examples/annotations/contribution)</kbd> <kbd>[Pareto](https://gpt-vis.antv.vision/examples/annotations/pareto)</kbd> <kbd>[Dumbbell comparison](https://gpt-vis.antv.vision/examples/annotations/dumbbell)</kbd> <kbd>[Side columns](https://gpt-vis.antv.vision/examples/annotations/sideColumns)</kbd>
+
+**Statistical references** <sup>6</sup> <kbd>[Mean reference](https://gpt-vis.antv.vision/examples/annotations/mean)</kbd> <kbd>[Median reference](https://gpt-vis.antv.vision/examples/annotations/median)</kbd> <kbd>[Quantile reference](https://gpt-vis.antv.vision/examples/annotations/quantile)</kbd> <kbd>[IQR outliers](https://gpt-vis.antv.vision/examples/annotations/outlier)</kbd> <kbd>[Centroid](https://gpt-vis.antv.vision/examples/annotations/centroid)</kbd> <kbd>[Trend line](https://gpt-vis.antv.vision/examples/annotations/trendLine)</kbd>
+
+**Thresholds & targets** <sup>4</sup> <kbd>[X threshold line](https://gpt-vis.antv.vision/examples/annotations/thresholdX)</kbd> <kbd>[Y threshold line](https://gpt-vis.antv.vision/examples/annotations/thresholdY)</kbd> <kbd>[Target or baseline](https://gpt-vis.antv.vision/examples/annotations/target)</kbd> <kbd>[Threshold emphasis](https://gpt-vis.antv.vision/examples/annotations/thresholdHighlight)</kbd>
+
+**Ranges & regions** <sup>5</sup> <kbd>[X interval](https://gpt-vis.antv.vision/examples/annotations/rangeX)</kbd> <kbd>[Y interval](https://gpt-vis.antv.vision/examples/annotations/rangeY)</kbd> <kbd>[Inside range](https://gpt-vis.antv.vision/examples/annotations/rangeInside)</kbd> <kbd>[Outside range](https://gpt-vis.antv.vision/examples/annotations/rangeOutside)</kbd> <kbd>[Quadrants](https://gpt-vis.antv.vision/examples/annotations/quadrant)</kbd>
+
+**Events & crossings** <sup>2</sup> <kbd>[Event marker](https://gpt-vis.antv.vision/examples/annotations/event)</kbd> <kbd>[Crossings](https://gpt-vis.antv.vision/examples/annotations/crossing)</kbd>
+
+**Drawing primitives** <sup>6</sup> <kbd>[Path](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd> <kbd>[Range](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd> <kbd>[Point](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd> <kbd>[Connector](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd> <kbd>[Text](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd> <kbd>[Highlight](https://gpt-vis.antv.vision/docs/annotations#drawing-primitives)</kbd>
+
+## Analysis methods
+
+Explore 30 analysis scenarios from the [AVA Skill](https://github.com/antvis/AVA). Each includes interactive GPT-Vis charts, findings and reusable JSON.
+
+[![Analysis methods](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gwgxQZH-dBMAAAAAgCAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/examples/methods)
+
+**Trends & changes** <sup>4</sup> <kbd>[Significant change](https://gpt-vis.antv.vision/examples/methods/significant-change)</kbd> <kbd>[Sustained trend](https://gpt-vis.antv.vision/examples/methods/sustained-trend)</kbd> <kbd>[Trend divergence](https://gpt-vis.antv.vision/examples/methods/trend-divergence)</kbd> <kbd>[Change point](https://gpt-vis.antv.vision/examples/methods/change-point)</kbd>
+
+**Drivers of change** <sup>6</sup> <kbd>[Change contribution](https://gpt-vis.antv.vision/examples/methods/change-contribution)</kbd> <kbd>[Contribution by dimension](https://gpt-vis.antv.vision/examples/methods/multidimensional-contribution)</kbd> <kbd>[Recursive drill-down](https://gpt-vis.antv.vision/examples/methods/recursive-drilldown)</kbd> <kbd>[Factor decomposition](https://gpt-vis.antv.vision/examples/methods/factor-decomposition)</kbd> <kbd>[Mix effect](https://gpt-vis.antv.vision/examples/methods/structural-effect)</kbd> <kbd>[New, lost & retained](https://gpt-vis.antv.vision/examples/methods/entry-exit-decomposition)</kbd>
+
+**Distribution & concentration** <sup>4</sup> <kbd>[Pareto analysis](https://gpt-vis.antv.vision/examples/methods/pareto)</kbd> <kbd>[Concentration](https://gpt-vis.antv.vision/examples/methods/concentration)</kbd> <kbd>[Long-tail value](https://gpt-vis.antv.vision/examples/methods/long-tail)</kbd> <kbd>[Distribution patterns](https://gpt-vis.antv.vision/examples/methods/distribution-pattern)</kbd>
+
+**Anomaly diagnosis** <sup>4</sup> <kbd>[Dynamic baseline](https://gpt-vis.antv.vision/examples/methods/dynamic-baseline)</kbd> <kbd>[Persistent anomaly](https://gpt-vis.antv.vision/examples/methods/persistent-anomaly)</kbd> <kbd>[Anomaly by dimension](https://gpt-vis.antv.vision/examples/methods/multidimensional-anomaly)</kbd> <kbd>[Anomaly impact](https://gpt-vis.antv.vision/examples/methods/anomaly-impact)</kbd>
+
+**Opportunities** <sup>4</sup> <kbd>[Quadrant analysis](https://gpt-vis.antv.vision/examples/methods/quadrant-analysis)</kbd> <kbd>[Benchmark gap](https://gpt-vis.antv.vision/examples/methods/benchmark-gap)</kbd> <kbd>[Input/output efficiency](https://gpt-vis.antv.vision/examples/methods/input-output-efficiency)</kbd> <kbd>[Funnel bottleneck](https://gpt-vis.antv.vision/examples/methods/funnel-bottleneck)</kbd>
+
+**Segments** <sup>3</sup> <kbd>[Subgroup discovery](https://gpt-vis.antv.vision/examples/methods/subgroup-discovery)</kbd> <kbd>[Segment lift](https://gpt-vis.antv.vision/examples/methods/segment-lift)</kbd> <kbd>[Segment stability](https://gpt-vis.antv.vision/examples/methods/segment-stability)</kbd>
+
+**Relationships** <sup>4</sup> <kbd>[Correlation matrix](https://gpt-vis.antv.vision/examples/methods/correlation-matrix)</kbd> <kbd>[Nonlinear association](https://gpt-vis.antv.vision/examples/methods/nonlinear-association)</kbd> <kbd>[Stratified association](https://gpt-vis.antv.vision/examples/methods/stratified-association)</kbd> <kbd>[Simpson’s paradox](https://gpt-vis.antv.vision/examples/methods/simpsons-paradox)</kbd>
+
+**Scenarios** <sup>1</sup> <kbd>[Opportunity impact](https://gpt-vis.antv.vision/examples/methods/opportunity-impact)</kbd>
+
 ## Render as your model responds
 
 Pass the accumulated output to `render()` on each update. GPT-Vis supports partial input so charts can appear before the response is complete.
@@ -138,13 +199,7 @@ function onToken(token) {
 
 [Streaming guide →](https://gpt-vis.antv.vision/docs/streaming)
 
-## 28 ways to explain a finding
-
-Use `annotations` to put means, targets, rankings, and outliers directly on the chart.
-
-<a href="https://gpt-vis.antv.vision/examples/annotations">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*EyCDSqhgboEAAAAASCAAAAgAemJ7AQ/original" width="100%" loading="lazy" alt="GPT-Vis annotation comparison: revenue mean and target, response-time reference band and IQR outlier." />
-</a>
+## Add a mean and a target line
 
 Reuse the quickstart data and add a mean reference and a revenue target of 140:
 
@@ -158,21 +213,7 @@ chart.render({
 
 The mean is **110.5** and June's revenue of **148** exceeds the target, in USD 10k. The SDK computes the mean; your configuration supplies the target.
 
-<details>
-<summary>See all 28 analysis capabilities</summary>
-
-| Intent                          | Capabilities                                                                 | `type` identifiers                                                |
-| ------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Extremes & observations · 8** | X/Y maximum and minimum, first and last observation, local peaks and valleys | `maxX`, `minX`, `maxY`, `minY`, `first`, `last`, `peak`, `valley` |
-| **Ranking & contribution · 4**  | Top N, Bottom N, series emphasis, contribution                               | `topN`, `bottomN`, `group`, `contribution`                        |
-| **Statistical references · 5**  | Mean, median, quantile, IQR outliers, scatter center or weighted center      | `mean`, `median`, `quantile`, `outlier`, `centroid`               |
-| **Thresholds & targets · 4**    | X/Y threshold lines, target or baseline, threshold emphasis                  | `thresholdX`, `thresholdY`, `target`, `thresholdHighlight`        |
-| **Ranges & regions · 5**        | X/Y intervals, inside/outside range, quadrants                               | `rangeX`, `rangeY`, `rangeInside`, `rangeOutside`, `quadrant`     |
-| **Events & crossings · 2**      | Event markers, threshold crossings or two-series intersections               | `event`, `crossing`                                               |
-
-</details>
-
-[Explore all 28 capabilities](https://gpt-vis.antv.vision/examples/annotations) · [Supported charts, selectors, and calculation rules](https://gpt-vis.antv.vision/docs/annotations)
+[Supported charts, selectors, and calculation rules](https://gpt-vis.antv.vision/docs/annotations)
 
 These capabilities describe the current source. Check that your chosen SDK release includes the annotations you need; installing the Skill does not upgrade the rendering library.
 
@@ -209,6 +250,54 @@ chart.render({
   innerRadius: 0.6,
 });
 ```
+
+**Panel charts:**
+
+Use `concat` for independent charts, or `facet` for one dataset split by a field. Both take
+objects only (no `vis` syntax or nesting). Both layouts require GPT-Vis `1.6.1` or later.
+
+```typescript
+import { GPTVis, type ConcatConfig, type FacetConfig } from '@antv/gpt-vis';
+
+const overview: ConcatConfig = {
+  type: 'concat',
+  title: 'Orders',
+  charts: [
+    {
+      type: 'line',
+      title: 'Monthly',
+      data: [
+        { time: 'Jan', value: 120 },
+        { time: 'Feb', value: 180 },
+      ],
+    },
+    {
+      type: 'pie',
+      title: 'By channel',
+      data: [
+        { category: 'Online', value: 210 },
+        { category: 'Retail', value: 90 },
+      ],
+    },
+  ],
+};
+const regions: FacetConfig = {
+  type: 'facet',
+  by: 'region',
+  chart: { type: 'column' },
+  data: [
+    { region: 'East', category: 'Online', value: 130 },
+    { region: 'East', category: 'Retail', value: 90 },
+    { region: 'West', category: 'Online', value: 80 },
+  ],
+};
+new GPTVis({ container: '#overview' }).render(overview);
+new GPTVis({ container: '#regions' }).render(regions);
+```
+
+- `concat.charts` accepts `bar`, `column`, `line`, `area`, `scatter` and `pie` in any order. Each uses its own data and scales. With comparable units, `shareScales: ['value']` locks the value domain and ticks for the first four types only. Bar, column and area scales include zero. Categories and times remain independent.
+- `facet.chart.type` accepts `bar`, `column`, `line`, `area` and `scatter`. Supply the single-chart rows plus a nonblank string field named by `by`. Leave `data` and `title` out of `chart`. Panels share axis domains; missing categories stay empty. The optional row field `group` controls series colors independently of `by`. When `chart.type` is `scatter`, `includeOverall: true` shows all input points in the first panel without aggregation. For other templates, prepare the overall data yourself and use `concat` to display it alongside the detail charts.
+- Both support `title`, `subtitle`, `theme` and `style`. Child settings override inherited styles. Panels wrap automatically, so allow the container to grow beyond the requested height.
 
 For theme names, custom ThemeSpec objects, and style overrides, see [Themes and styles](#themes-and-styles).
 
@@ -373,7 +462,7 @@ chart.render({
 
 ### Reusable custom themes
 
-Pass a `ThemeSpec` object to the constructor's `theme` option to share colors, typography, spacing, and mark styles across all 26 chart types, including graphs, Table, and Summary:
+Pass a `ThemeSpec` object to the constructor's `theme` option to share colors, typography, spacing, and mark styles across all chart types, including graphs, Table, and Summary:
 
 ```typescript
 import { GPTVis, type ThemeSpec } from '@antv/gpt-vis';
@@ -393,53 +482,6 @@ Explore [Theme Studio](https://gpt-vis.antv.vision/themes), read the [theme docu
 Unchanged Studio presets can be used by their built-in names. After customization, pass the full object as `theme`; a custom `id` is metadata and does not register a new name.
 
 Use a chart’s `style` to override theme colors and mark styles, as shown in the object configuration and Syntax examples above.
-
-## Chart Types
-
-26 chart types covering statistical analysis, relationship networks, and text visualization.
-
-### Statistical Charts (18)
-
-| Chart      | Type Identifier |
-| ---------- | --------------- |
-| Line       | `line`          |
-| Area       | `area`          |
-| Column     | `column`        |
-| Bar        | `bar`           |
-| Pie        | `pie`           |
-| Scatter    | `scatter`       |
-| Radar      | `radar`         |
-| Funnel     | `funnel`        |
-| Waterfall  | `waterfall`     |
-| Dual Axes  | `dual-axes`     |
-| Histogram  | `histogram`     |
-| Boxplot    | `boxplot`       |
-| Violin     | `violin`        |
-| Venn       | `venn`          |
-| Sankey     | `sankey`        |
-| Treemap    | `treemap`       |
-| Word Cloud | `word-cloud`    |
-| Liquid     | `liquid`        |
-
-### Relationship Charts (6)
-
-| Chart              | Type Identifier      |
-| ------------------ | -------------------- |
-| Flow Diagram       | `flow-diagram`       |
-| Network Graph      | `network-graph`      |
-| Mindmap            | `mindmap`            |
-| Indented Tree      | `indented-tree`      |
-| Organization Chart | `organization-chart` |
-| Fishbone Diagram   | `fishbone-diagram`   |
-
-### Text Visualization (2)
-
-| Chart   | Type Identifier |
-| ------- | --------------- |
-| Table   | `table`         |
-| Summary | `summary`       |
-
-Explore all examples → [Examples Gallery](https://gpt-vis.antv.vision/examples)
 
 ## Framework Integration
 
@@ -617,7 +659,7 @@ Copy GPT-Vis React components directly into your project via shadcn CLI — full
 
 ### Base Component
 
-The universal `GPTVis` component accepts vis syntax strings or config objects for all 26 chart types:
+The universal `GPTVis` component accepts vis syntax strings or config objects for the chart types supported by the installed SDK:
 
 ```bash
 npx shadcn@latest add @gpt-vis/gpt-vis
@@ -665,11 +707,12 @@ import { Line } from '@/components/ui/line';
 />;
 ```
 
-All 26 chart types are available. Install any by name:
+Install any chart component by name:
 
 ```bash
 npx shadcn@latest add @gpt-vis/pie
 npx shadcn@latest add @gpt-vis/bar
+npx shadcn@latest add @gpt-vis/heatmap
 npx shadcn@latest add @gpt-vis/mindmap
 # ...and more
 ```

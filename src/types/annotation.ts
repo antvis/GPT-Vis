@@ -21,7 +21,7 @@ interface RangeStyle extends LineStyle {
 }
 
 interface PointStyle extends StrokeStyle {
-  /** Defaults to a ring at existing points, or a filled marker at empty positions. */
+  /** Line markers keep the original point color when matched. Other charts keep existing points visible. */
   fill?: string;
   /** Marker size in pixels, matching theme point sizing: circle radius; other shapes scale proportionally. */
   size?: number;
@@ -37,10 +37,15 @@ interface HighlightStyle extends StrokeStyle {
 
 /** Shared label and style options; each annotation supplies its supported style subset. */
 export interface AnnotationOptions<TStyle extends LabelStyle = LabelStyle> {
-  /** Analysis components supply defaults; a string replaces the text, and '' hides it. */
+  /** Omit for the annotation's default (no label for trendLine), set text, or use '' to hide it. */
   label?: string;
   style?: TStyle;
 }
+
+type NumericAnnotationOptions<TStyle extends LabelStyle> = AnnotationOptions<TStyle> & {
+  /** D3 format for generated numeric values only. Explicit label text takes precedence. */
+  format?: string;
+};
 
 /** Select original observations without exposing renderer-specific fields. */
 type Selection<T extends object> = AnnotationData<T> | AnnotationData<T>[];
@@ -60,10 +65,28 @@ type PathOptions<T extends object> = AnnotationOptions<LineStyle> & {
   data: Selection<T>;
 };
 
-type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> & {
-  /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
-  data: { [K in keyof T]?: [T[K], T[K]] };
+/** @internal The ordered numeric pair shared by range configuration and selection. */
+export type NumericBounds = [lower: number, upper: number];
+
+type BandOptions = {
+  /** Line charts: each sample gives the original X value and its ordered Y bounds. */
+  range: [x: string | number, ...NumericBounds][];
 };
+
+type RangeHighlightOptions = {
+  /** Recolor marks inside the fixed bounds without changing area fills. Defaults to false. */
+  highlight?: boolean;
+};
+
+type RangeOptions<T extends object> = AnnotationOptions<RangeStyle> &
+  (
+    | (RangeHighlightOptions & {
+        /** Only axis fields are accepted at runtime. An omitted axis spans the plot. */
+        data: { [K in keyof T]?: [T[K], T[K]] };
+        range?: never;
+      })
+    | (BandOptions & { data?: Selection<T>; highlight?: never })
+  );
 
 type ConnectorOptions<T extends object> = AnnotationOptions<LineStyle> & {
   /** Two anchors to connect or compare; labels and computed results come from the caller. */
@@ -86,7 +109,7 @@ type TextOptions<T extends object> = AnnotationOptions & {
   label: string;
 };
 
-type SelectionOptions<T extends object> = AnnotationOptions<HighlightStyle> & {
+type SelectionOptions<T extends object> = NumericAnnotationOptions<HighlightStyle> & {
   /** Omit to analyze all input observations. */
   data?: Selection<T>;
 };
@@ -103,7 +126,9 @@ type RankOptions = AnnotationOptions<HighlightStyle> & {
   n: number;
 };
 
-type ThresholdOptions = AnnotationOptions<Omit<HighlightStyle, 'fillOpacity' | 'dimOpacity'>> & {
+type ThresholdOptions = NumericAnnotationOptions<
+  Omit<HighlightStyle, 'fillOpacity' | 'dimOpacity'>
+> & {
   threshold: number;
   /** Emphasize values above or below the threshold. Defaults to above. */
   direction?: 'above' | 'below';
@@ -111,17 +136,23 @@ type ThresholdOptions = AnnotationOptions<Omit<HighlightStyle, 'fillOpacity' | '
   inclusive?: boolean;
 };
 
-type AxisRangeOptions = AnnotationOptions<RangeStyle> & {
-  /** Numeric bounds are ordered; strings identify time or category boundaries. */
-  range: [number, number] | [string, string];
-};
+type AxisRangeOptions = NumericAnnotationOptions<RangeStyle> &
+  RangeHighlightOptions & {
+    /** Numeric bounds are ordered; strings identify time or category boundaries. */
+    range: [number, number] | [string, string];
+  };
 
-type RangeHighlightOptions = AnnotationOptions<HighlightStyle> & {
+type FixedRangeBounds = {
   /** Ordered bounds: inside includes endpoints, outside is strictly beyond them. */
-  range: [number, number];
+  range: NumericBounds;
 };
 
-type OutlierOptions = AnnotationOptions<HighlightStyle> & {
+type RangeHighlightDefinition<T extends object> = {
+  g2: SelectionOptions<T> & (FixedRangeBounds | BandOptions);
+  table: NumericAnnotationOptions<HighlightStyle> & FixedRangeBounds & { data: TableMapping<T> };
+};
+
+type OutlierOptions = NumericAnnotationOptions<HighlightStyle> & {
   /** Positive IQR fence multiplier. Defaults to 1.5. Each series needs at least four finite values. */
   factor?: number;
 };
@@ -137,17 +168,20 @@ type CalculationDefinition<T extends object, Options> = {
   table: Options & { data: TableMapping<T> };
 };
 
-type StatisticOptions<T extends object> = AnnotationOptions<LineStyle> & {
-  /** Logical data axis, independent of chart transposition. Defaults to y. */
+type StatisticOptions<T extends object> = NumericAnnotationOptions<LineStyle> & {
+  /** Logical axis before transposition. Defaults to y, or x for categorical scatter. */
   axis?: 'x' | 'y';
   data?: Selection<T>;
 };
 
+type QuadrantRegion = 'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight';
+
 type CrossingOptions<T extends object> = AnnotationOptions<PointStyle> & {
   direction?: 'up' | 'down' | 'both';
+  /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
   pulse?: boolean;
 } & (
-    | { threshold: number; data?: Selection<T> }
+    | { threshold: number; data?: Selection<T>; format?: string }
     | {
         threshold?: never;
         /** Compare the first selected series against the second. */
@@ -163,7 +197,25 @@ interface AnnotationDefinitions<T extends object> {
   };
   range: { g2: RangeOptions<T> };
   connector: { g2: ConnectorOptions<T>; g6: ConnectorOptions<T> };
-  point: { g2: PointOptions<T>; g6: PointOptions<T> };
+  dumbbell: { g2: { label?: never; style?: Omit<LineStyle, keyof LabelStyle> } };
+  sideColumns: {
+    g2: {
+      columns: readonly {
+        field: string;
+        title?: string;
+        align?: 'left' | 'center' | 'right';
+      }[];
+      label?: never;
+      style?: never;
+    };
+  };
+  point: {
+    g2: PointOptions<T> & {
+      /** Draw dashed guides from the marker to the specified logical axes. */
+      dropTo?: ('x' | 'y')[];
+    };
+    g6: PointOptions<T>;
+  };
   text: { g2: TextOptions<T>; g6: TextOptions<T> };
   highlight: {
     g2: AnnotationOptions<HighlightStyle> & { data: Selection<T> };
@@ -182,14 +234,20 @@ interface AnnotationDefinitions<T extends object> {
   topN: CalculationDefinition<T, RankOptions>;
   bottomN: CalculationDefinition<T, RankOptions>;
   thresholdHighlight: CalculationDefinition<T, ThresholdOptions>;
-  rangeInside: CalculationDefinition<T, RangeHighlightOptions>;
-  rangeOutside: CalculationDefinition<T, RangeHighlightOptions>;
+  rangeInside: RangeHighlightDefinition<T>;
+  rangeOutside: RangeHighlightDefinition<T>;
   outlier: CalculationDefinition<T, OutlierOptions>;
   contribution: {
     /** Selected values are summed and divided by the total of all input observations. */
-    g2: AnnotationOptions<HighlightStyle> & { data: Selection<T> };
-    table: AnnotationOptions<HighlightStyle> & {
+    g2: NumericAnnotationOptions<HighlightStyle> & { data: Selection<T> };
+    table: NumericAnnotationOptions<HighlightStyle> & {
       data: TableMapping<T> & { row: Selection<T> };
+    };
+  };
+  pareto: {
+    g2: NumericAnnotationOptions<StrokeStyle> & {
+      /** Inclusive cutoff in [0, 1]. The ranked column shares must cover the full total. */
+      threshold: number;
     };
   };
   group: { g2: GroupOptions };
@@ -201,22 +259,37 @@ interface AnnotationDefinitions<T extends object> {
       p: number;
     };
   };
-  thresholdX: { g2: AnnotationOptions<LineStyle> & { threshold: string | number } };
-  thresholdY: { g2: AnnotationOptions<LineStyle> & { threshold: number } };
+  thresholdX: { g2: NumericAnnotationOptions<LineStyle> & { threshold: string | number } };
+  thresholdY: {
+    g2: NumericAnnotationOptions<LineStyle> & {
+      threshold: number;
+      /** X-axis endpoints of the line. Omit to span the plot. */
+      span?: AxisRangeOptions['range'];
+    };
+  };
   target: {
     g2: AnnotationOptions<LineStyle> & { axis?: 'x' | 'y' } & (
-        { target: number; data?: never } | { target?: never; data: AnnotationData<T>[] }
+        | { target: number; data?: never; format?: string }
+        | { target?: never; data: AnnotationData<T>[] }
       );
   };
-  event: { g2: AnnotationOptions<LineStyle> & { data: Selection<T>; axis?: 'x' | 'y' } };
+  event: {
+    g2: NumericAnnotationOptions<LineStyle> & {
+      /** An axis position, a complete coordinate, or a unique observation selector. */
+      data: Selection<T>;
+      axis?: 'x' | 'y';
+    };
+  };
   rangeX: { g2: AxisRangeOptions };
   rangeY: { g2: AxisRangeOptions };
   quadrant: {
-    g2: AnnotationOptions<RangeStyle> & {
+    g2: NumericAnnotationOptions<RangeStyle> & {
       /** Intersection of the two numeric dividers, using the chart's original axis fields. */
       data: AnnotationData<T>;
+      /** Fill only this region. Omit to fill all four regions. */
+      highlight?: QuadrantRegion;
       /** Names of the four regions. Defaults describe high/low axis values; label: '' hides all text. */
-      labels?: Partial<Record<'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight', string>>;
+      labels?: Partial<Record<QuadrantRegion, string>>;
     };
   };
   centroid: {
@@ -224,7 +297,14 @@ interface AnnotationDefinitions<T extends object> {
       data?: Selection<T>;
       /** Nonnegative weights; omit for the arithmetic center. */
       weight?: keyof T & string;
+      /** Animate the halo by default; false keeps it static. Respects reduced-motion preferences. */
       pulse?: boolean;
+    };
+  };
+  trendLine: {
+    g2: AnnotationOptions<LineStyle> & {
+      /** Fit Y on X with an intercept across visible observations in this scatter panel. */
+      method?: 'linear';
     };
   };
   crossing: { g2: CrossingOptions<T> };

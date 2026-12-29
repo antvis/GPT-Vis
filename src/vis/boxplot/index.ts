@@ -1,7 +1,19 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getCartesianAxis, getColorLegend } from '../../util';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import {
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getTooltip,
+} from '../../util';
 
 /**
  * BoxplotDataItem is the type for each data item in the boxplot chart.
@@ -23,6 +35,8 @@ export interface BoxplotConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & {
     startAtZero?: boolean;
   };
@@ -122,22 +136,15 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
 
     const showPoints = !hasGroupField;
     const boxStyle = appearance.mark.box;
-    const resolvedPointStyle = appearance.mark.point;
     const markStyle = showPoints
       ? {
           ...prefixMarkStyle('box', boxStyle),
-          ...prefixMarkStyle('point', resolvedPointStyle),
+          ...prefixMarkStyle('point', appearance.point.markStyle()),
         }
       : { ...boxStyle, point: false };
-    const legend = getColorLegend(hasGroupField);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -146,11 +153,15 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       animate: false,
       type: 'boxplot',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
+      interaction: getInteraction({ type: 'boxplot' }),
       encode: encode,
-      axis: getCartesianAxis(
+      tooltip: getTooltip({ type: 'boxplot', tooltip: config.tooltip, locale: options.locale }),
+      axis: getAxis(
         {
-          xType: 'category',
+          chart: { type: 'boxplot' },
+          locale: options.locale,
+          axisYFormat: config.axisYFormat,
           xValues: data.map(({ category }) => category),
           container,
           chartWidth: width,
@@ -159,7 +170,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
           axisYTitle,
         },
         rendererTheme,
-      ),
+      ).axis,
       scale: {
         x: { paddingInner: 0.6, paddingOuter: 0.3 },
         series: { paddingInner: 0.3, paddingOuter: 0.1 },
@@ -169,7 +180,7 @@ export const Boxplot = (options: VisualizationOptions): BoxplotInstance => {
       // Grouped boxplots keep outliers disabled because G2's point child does
       // not inherit the composite color scale used by legend filtering.
       style: { stroke: 'black', ...markStyle },
-      legend: legend === false ? { color: false } : { color: { position: 'top', ...legend.color } },
+      legend: getLegend({ visible: hasGroupField, type: 'distribution' }),
 
       theme: rendererTheme,
     };

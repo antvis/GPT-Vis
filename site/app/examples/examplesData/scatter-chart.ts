@@ -1,3 +1,15 @@
+import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisXFormat,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
+import { palmerPenguins } from './palmer-penguins';
+
 export const scatterChartData = {
   id: 'scatter-chart',
   name: 'Scatter Chart',
@@ -56,8 +68,9 @@ export const scatterChartData = {
           {
             property: 'data.y',
             type: 'required',
-            valueType: 'number',
-            description: 'Numeric variable on the Y-axis.',
+            valueType: 'number | string',
+            description:
+              'Use numbers for a numeric Y-axis or strings for categories. Do not mix the two.',
           },
           {
             property: 'data.group',
@@ -66,36 +79,39 @@ export const scatterChartData = {
             description: 'Group name.',
           },
           {
-            property: 'title',
+            property: 'data.size',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'number',
+            sdkAvailability: SDK_AVAILABILITY.scatterSize,
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Finite positive observation value for bubble area, not a pixel radius. Missing, invalid, or equal sizes use ordinary dots.',
           },
           {
-            property: 'style',
+            property: 'data.label',
             type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
+            valueType: 'string | number | null',
+            description:
+              'Point label. An empty string hides it. By default, use Y for numeric points and X for categories.',
+            sdkAvailability: SDK_AVAILABILITY.scatterLabels,
           },
+          {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description:
+              'Point labels are hidden by default. Use true to show them or a D3 format for numeric labels.',
+            sdkAvailability: SDK_AVAILABILITY.scatterLabels,
+          },
+          ...titleOptions,
+          ...axisTitles,
+          axisXFormat,
+          {
+            ...axisYFormat,
+            description: 'D3 format for numeric Y-axis ticks. Does not affect category labels.',
+          },
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -703,6 +719,21 @@ export const scatterChartData = {
         axisYTitle: 'Conversion Rate (%)',
       },
       dsl: 'vis scatter\ndata\n  - x 18\n    y 3.2\n    group "New Customers"\n  - x 26\n    y 4.1\n    group "New Customers"\n  - x 34\n    y 4.8\n    group "New Customers"\n  - x 43\n    y 5.5\n    group "New Customers"\n  - x 55\n    y 5.9\n    group "New Customers"\n  - x 16\n    y 4.4\n    group "Returning Customers"\n  - x 24\n    y 5.3\n    group "Returning Customers"\n  - x 32\n    y 6.1\n    group "Returning Customers"\n  - x 41\n    y 6.8\n    group "Returning Customers"\n  - x 52\n    y 7.4\n    group "Returning Customers"\n  - x 20\n    y 5.8\n    group "VIP Customers"\n  - x 29\n    y 6.9\n    group "VIP Customers"\n  - x 38\n    y 7.8\n    group "VIP Customers"\n  - x 47\n    y 8.6\n    group "VIP Customers"\n  - x 58\n    y 9.1\n    group "VIP Customers"\ntitle "Campaign Efficiency by Audience Segment"\naxisXTitle "Cost per Acquisition (USD)"\naxisYTitle "Conversion Rate (%)"',
+    },
+    {
+      title: 'Palmer penguins: bubble area shows body mass',
+      sdkCapabilities: ['scatterSize'] as const,
+      description: 'Palmer penguins: bubble area shows body mass',
+      json: {
+        type: 'scatter',
+        data: palmerPenguins,
+        title: 'Palmer penguins (2009)',
+        subtitle: 'Bubble area: body mass (g)',
+        axisXTitle: 'Bill length (mm)',
+        axisYTitle: 'Flipper length (mm)',
+        style: { mark: { point: { size: 4, fillOpacity: 0.55 } } },
+      },
+      dsl: undefined,
     },
   ],
 };

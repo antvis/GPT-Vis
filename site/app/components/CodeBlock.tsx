@@ -2,6 +2,7 @@ import { type CSSProperties } from 'react';
 import { codeToTokens, type BundledLanguage, type ThemedToken } from 'shiki';
 import { cn } from '../lib/cn';
 import { CopyButton } from './CopyButton';
+import './code-block.css';
 
 type Theme = 'dark' | 'light';
 
@@ -47,7 +48,10 @@ export async function CodeBlock({
   });
 
   return (
-    <div className={cn('code-block-shell', wrapperStyles[theme])} data-code-theme={theme}>
+    <div
+      className={cn('code-block-shell overflow-hidden rounded-lg', wrapperStyles[theme])}
+      data-code-theme={theme}
+    >
       <div className="code-block-toolbar">
         <span>{label ?? lang}</span>
         {!hideCopy && <CopyButton text={code} theme={theme} />}

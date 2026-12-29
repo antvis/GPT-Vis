@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const flowDiagramData = {
   id: 'flow-diagram',
   name: 'Flow Diagram',
@@ -80,25 +81,8 @@ export const flowDiagramData = {
             valueType: 'string',
             description: 'Edge label, used in branching scenarios.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

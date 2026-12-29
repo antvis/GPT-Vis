@@ -1,0 +1,186 @@
+{
+  "version": "1.6.0",
+  "previousVersion": "1.5.0",
+  "title": {
+    "en": "Heatmaps, Pareto charts, and comparison bands",
+    "zh": "热力图、帕累托分析与折线区间带"
+  },
+  "summary": {
+    "en": "Compare values in a heatmap, see which categories contribute most with a Pareto annotation, and find observations outside a changing reference band. Scatterplots can use bubble area to show a third variable.",
+    "zh": "用热力图比较矩阵中的数值，用帕累托标注找出贡献最大的类别，用折线区间带识别超出动态参考范围的观测值。散点图还可以用气泡面积表示第三个变量。"
+  },
+  "highlights": [
+    {
+      "id": "heatmap",
+      "title": { "en": "Heatmaps with cell annotations", "zh": "支持单元格标注的热力图" },
+      "description": {
+        "en": "Use row, column, and value to build a heatmap. Missing values stay distinct from zero. Annotations such as topN, outlier, and contribution can call out cells without changing the underlying values.",
+        "zh": "用 row、column 和 value 构成热力图，缺失值与零值分开显示。可以用 topN、outlier 或 contribution 等标注突出需要关注的单元格，而不改变原始数值。"
+      },
+      "link": {
+        "path": "/examples/heatmap",
+        "label": { "en": "More heatmap examples", "zh": "更多热力图示例" }
+      },
+      "image": {
+        "file": "heatmap.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Heatmap of weekly orders by region with the two highest values outlined",
+          "zh": "按地区展示每周订单量的热力图，描边突出最大的两个值"
+        }
+      },
+      "example": {
+        "type": "heatmap",
+        "title": "Weekly orders by region",
+        "data": [
+          { "row": "North", "column": "Week 1", "value": 22 },
+          { "row": "North", "column": "Week 2", "value": 24 },
+          { "row": "North", "column": "Week 3", "value": 25 },
+          { "row": "North", "column": "Week 4", "value": 23 },
+          { "row": "South", "column": "Week 1", "value": 30 },
+          { "row": "South", "column": "Week 2", "value": 21 },
+          { "row": "South", "column": "Week 3", "value": null },
+          { "row": "South", "column": "Week 4", "value": 24 },
+          { "row": "East", "column": "Week 1", "value": 18 },
+          { "row": "East", "column": "Week 2", "value": 56 },
+          { "row": "East", "column": "Week 3", "value": 26 },
+          { "row": "East", "column": "Week 4", "value": 23 },
+          { "row": "West", "column": "Week 1", "value": 3 },
+          { "row": "West", "column": "Week 2", "value": 17 },
+          { "row": "West", "column": "Week 3", "value": 0 },
+          { "row": "West", "column": "Week 4", "value": 26 }
+        ],
+        "annotations": [{ "type": "topN", "n": 2 }]
+      }
+    },
+    {
+      "id": "pareto",
+      "title": {
+        "en": "Cumulative contribution on ranked columns",
+        "zh": "在排序柱状图上查看累计贡献"
+      },
+      "description": {
+        "en": "Add pareto to columns that are already ranked from highest to lowest and represent the full total. The overlay shows cumulative share and highlights the categories needed to reach the threshold, including the category that crosses it.",
+        "zh": "对已按数值从大到小排列、且覆盖完整总量的柱状图添加 pareto 标注。累计曲线展示贡献比例，标注会突出达到阈值所需的类别，包括使累计占比首次达到或超过阈值的类别。"
+      },
+      "image": {
+        "file": "pareto.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Ranked return causes with a cumulative share line and an 80 percent cutoff",
+          "zh": "按占比排序的退货原因柱状图，叠加累计占比曲线和 80% 阈值"
+        }
+      },
+      "example": {
+        "type": "column",
+        "title": "Pareto of return causes",
+        "axisYTitle": "Share of returns",
+        "label": { "format": ".0%" },
+        "data": [
+          { "category": "Fit", "value": 0.35 },
+          { "category": "Damage", "value": 0.24 },
+          { "category": "Wrong item", "value": 0.16 },
+          { "category": "Late delivery", "value": 0.09 },
+          { "category": "Changed mind", "value": 0.07 },
+          { "category": "Quality", "value": 0.05 },
+          { "category": "Other", "value": 0.04 }
+        ],
+        "annotations": [{ "type": "pareto", "threshold": 0.8 }]
+      }
+    },
+    {
+      "id": "line-bands",
+      "title": { "en": "Changing bounds on line charts", "zh": "随横轴位置变化的折线上下界" },
+      "description": {
+        "en": "Pass [x, lower, upper] samples to range, rangeInside, or rangeOutside. The band shares the line chart's scale, and the analysis annotations highlight observations on the chosen side of the bounds.",
+        "zh": "给 range、rangeInside 或 rangeOutside 传入一组 [x, lower, upper]。区间带和折线共用坐标轴，分析标注可高亮落在范围内或范围外的观测值。"
+      },
+      "image": {
+        "file": "line-bands.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Line chart with a changing shaded reference band and two observations highlighted outside it",
+          "zh": "带有动态参考区间的折线图，高亮区间外的两个观测值"
+        }
+      },
+      "example": {
+        "type": "line",
+        "title": "Response time outside the expected band",
+        "axisXTitle": "Day",
+        "axisYTitle": "Milliseconds",
+        "data": [
+          { "time": 1, "value": 42 },
+          { "time": 2, "value": 49 },
+          { "time": 3, "value": 75 },
+          { "time": 4, "value": 59 },
+          { "time": 5, "value": 35 },
+          { "time": 6, "value": 54 }
+        ],
+        "annotations": [
+          {
+            "type": "rangeOutside",
+            "range": [
+              [1, 30, 54],
+              [2, 35, 56],
+              [3, 38, 60],
+              [4, 42, 63],
+              [5, 41, 65],
+              [6, 39, 67]
+            ],
+            "style": { "fill": "#ba4979", "fillOpacity": 0.8, "dimOpacity": 0.35 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "scatter-bubbles",
+      "title": { "en": "Bubble area and quadrant emphasis", "zh": "气泡面积与象限高亮" },
+      "description": {
+        "en": "Supply positive numeric size values on scatter observations to make bubble area proportional to the data. Use quadrant.highlight to shade just one region.",
+        "zh": "为散点图数据提供正数 size，让气泡面积与数值成比例。用 quadrant.highlight 可以只给一个象限着色。"
+      },
+      "example": {
+        "type": "scatter",
+        "title": "Customer segments by retention and growth",
+        "axisXTitle": "Retention (%)",
+        "axisYTitle": "Growth (%)",
+        "data": [
+          { "x": 32, "y": 5, "size": 15 },
+          { "x": 40, "y": 17, "size": 30 },
+          { "x": 54, "y": 9, "size": 50 },
+          { "x": 64, "y": 22, "size": 35 },
+          { "x": 73, "y": 28, "size": 90 },
+          { "x": 85, "y": 13, "size": 50 }
+        ],
+        "annotations": [
+          { "type": "quadrant", "data": { "x": 60, "y": 15 }, "highlight": "topRight" }
+        ]
+      }
+    },
+    {
+      "id": "annotation-and-tooltip-fixes",
+      "title": {
+        "en": "Clearer annotations, labels, and tooltips",
+        "zh": "更清晰的标注、标签和提示框"
+      },
+      "description": {
+        "en": "Events can mark intersections on line and area charts, and line point annotations support guides to the axes. Unresolved annotation targets no longer prevent charts from rendering. Short bar labels have better contrast, and radar and violin tooltips show the correct hover details.",
+        "zh": "折线图和面积图的事件标注可以标出交点，折线点标注支持绘制连到坐标轴的辅助线。找不到标注目标时，图表仍可渲染。短条形的标签对比更清晰，雷达图和小提琴图的提示框也修复了悬停详情。"
+      },
+      "link": {
+        "path": "/docs/annotations",
+        "label": { "en": "Annotation guide", "zh": "标注文档" }
+      }
+    }
+  ],
+  "migration": {
+    "description": {
+      "en": "In quoted GPT-Vis Syntax text, backslash-n now produces a newline. Double the backslash to keep it literal. Scatter now reads data[].size as a bubble area value; omit or rename an existing business field called size to keep uniformly sized points. For an event that should draw only a reference line, use path with the event-axis value and an explicit label and dash style.",
+      "zh": "GPT-Vis Syntax 的带引号文本现在会把反斜杠加 n 解析为换行。要保留反斜杠原文，请把它写成两个反斜杠。散点图现在会读取 data[].size 来设置气泡面积；如果旧数据里的 size 只是业务字段，可以移除或重命名它，让圆点保持同样大小。如果事件只需画参考线，请改用 path，传入事件轴位置，并显式设置标签和虚线样式。"
+    },
+    "code": "const syntax = String.raw`vis line\ntitle \"C:\\\\new\\\\notes.txt\"\ndata\n  - time 1\n    value 20\n  - time 2\n    value 50`;\n\nconst scatterData = rows.map(({ size: originalSize, ...row }) => ({\n  ...row,\n  originalSize,\n}));\n\nconst reference = {\n  type: 'path',\n  data: { time: 4 },\n  label: 'Event: 4',\n  style: { lineDash: [4, 4] },\n} as const;"
+  }
+}

@@ -9,10 +9,14 @@ export { Bar } from './vis/bar';
 export type { BarConfig, BarDataItem } from './vis/bar';
 export { Boxplot } from './vis/boxplot';
 export type { BoxplotConfig, BoxplotDataItem } from './vis/boxplot';
+export { Bullet } from './vis/bullet';
+export type { BulletConfig, BulletDataItem } from './vis/bullet';
 export { Column } from './vis/column';
 export type { ColumnConfig, ColumnDataItem } from './vis/column';
+export type { ConcatConfig } from './vis/concat';
 export { DualAxes } from './vis/dual-axes';
 export type { DualAxesConfig, DualAxesSeriesItem } from './vis/dual-axes';
+export type { FacetConfig } from './vis/facet';
 export { FishboneDiagram } from './vis/fishbone-diagram';
 export type {
   FishboneDiagramConfig,
@@ -23,6 +27,8 @@ export { FlowDiagram } from './vis/flow-diagram';
 export type { FlowDiagramConfig } from './vis/flow-diagram';
 export { Funnel } from './vis/funnel';
 export type { FunnelConfig, FunnelDataItem } from './vis/funnel';
+export { Heatmap } from './vis/heatmap';
+export type { HeatmapConfig, HeatmapDataItem } from './vis/heatmap';
 export { Histogram } from './vis/histogram';
 export type { HistogramConfig } from './vis/histogram';
 export { IndentedTree } from './vis/indented-tree';

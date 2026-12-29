@@ -64,7 +64,6 @@ function createPreset(
         point: {
           size: serif ? 3 : 4,
           shape: serif ? 'hollow' : 'point',
-          stroke: colors.background,
         },
         interval: { stroke: colors.background },
         treemap: { stroke: colors.background },
@@ -260,7 +259,7 @@ export const THEME_PRESETS: readonly (ThemeSpec & { id: BuiltinThemeName })[] = 
       mark: {
         line: { shape: 'hv', lineCap: 'square' },
         area: { shape: 'hv', fillOpacity: 0.22 },
-        point: { shape: 'diamond', size: 4, stroke: '#080d1a' },
+        point: { shape: 'diamond', size: 4 },
         interval: { stroke: '#080d1a' },
         treemap: { stroke: '#080d1a' },
         liquid: { shape: 'rect', contentFontSize: 30, contentFontWeight: 700 },

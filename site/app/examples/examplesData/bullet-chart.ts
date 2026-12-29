@@ -1,0 +1,187 @@
+import type { BulletConfig } from '../../../../src';
+import { SDK_AVAILABILITY } from '../sdk-availability';
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisYFormat,
+  categoryValueTitles,
+  miniOption,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
+
+const resolution = {
+  type: 'bullet',
+  axisYTitle: 'First-contact resolution (%)',
+  data: [
+    { category: 'Billing', measures: [82], targets: [85], ranges: [60, 80, 100] },
+    { category: 'Accounts', measures: [92], targets: [90], ranges: [60, 80, 100] },
+    { category: 'Delivery', measures: [68], targets: [80], ranges: [60, 80, 100] },
+  ],
+} satisfies BulletConfig;
+
+export const bulletWithGaps = {
+  ...resolution,
+  data: resolution.data.map((row) => ({ ...row, gap: row.measures[0] - row.targets[0] })),
+  annotations: [{ type: 'sideColumns', columns: [{ field: 'gap', title: 'Gap (pp)' }] }],
+} satisfies BulletConfig;
+
+const multiple = {
+  type: 'bullet',
+  axisYTitle: 'Orders',
+  data: [
+    { category: 'North', measures: [72, 88], targets: [80, 110] },
+    { category: 'South', measures: [91, 76], targets: [85, 105] },
+    { category: 'East', measures: [64, 83], targets: [75, 95] },
+    { category: 'West', measures: [86, 69], targets: [80, 100] },
+  ],
+} satisfies BulletConfig;
+
+const vertical = {
+  type: 'bullet',
+  orientation: 'vertical',
+  axisYTitle: 'On-time delivery',
+  axisYFormat: '.0%',
+  label: { format: '.0%' },
+  tooltip: { format: '.0%' },
+  data: [
+    { category: 'Jan', measures: [0.78], targets: [0.85] },
+    { category: 'Feb', measures: [0.84], targets: [0.88] },
+    { category: 'Mar', measures: [0.94], targets: [0.9] },
+    { category: 'Apr', measures: [0.89], targets: [0.92] },
+  ],
+} satisfies BulletConfig;
+
+const mini = {
+  type: 'bullet',
+  mini: true,
+  data: [
+    { category: 'Jan', measures: [820], targets: [740] },
+    { category: 'Feb', measures: [760], targets: [810] },
+    { category: 'Mar', measures: [940], targets: [880] },
+    { category: 'Apr', measures: [890], targets: [920] },
+    { category: 'May', measures: [1050], targets: [910] },
+    { category: 'Jun', measures: [1120], targets: [980] },
+    { category: 'Jul', measures: [930], targets: [1020] },
+    { category: 'Aug', measures: [980], targets: [940] },
+    { category: 'Sep', measures: [1160], targets: [1050] },
+    { category: 'Oct', measures: [1240], targets: [1090] },
+    { category: 'Nov', measures: [1510], targets: [1280] },
+    { category: 'Dec', measures: [1430], targets: [1460] },
+  ],
+} satisfies BulletConfig;
+
+const january = mini.data[0];
+const metric = {
+  type: 'bullet',
+  mini: true,
+  data: [january],
+} satisfies BulletConfig;
+
+const description =
+  'A bullet chart compares actual values with targets and performance bands for each category.';
+
+export const bulletChartData = {
+  id: 'bullet-chart',
+  name: 'Bullet Chart',
+  galleryDsl: undefined,
+  galleryJson: resolution,
+  description,
+  knowledge: {
+    introduction: description,
+    useCases: [
+      'Check which teams met their individual targets.',
+      'Compare two periods against a baseline and a stretch goal on the same scale.',
+    ],
+    config: [
+      {
+        name: 'Configuration Options',
+        config: [
+          {
+            property: 'type',
+            type: 'required',
+            valueType: 'string',
+            description: 'Value must be "bullet".',
+            sdkAvailability: SDK_AVAILABILITY.bullet,
+          },
+          {
+            property: 'data',
+            type: 'required',
+            valueType: 'Object[]',
+            description: 'One row per category. Supply at least one measure, target, or range.',
+          },
+          {
+            property: 'data.category',
+            type: 'required',
+            valueType: 'string',
+            description: 'Unique category name. Duplicate valid rows hide that category.',
+          },
+          {
+            property: 'data.measures',
+            type: 'optional',
+            valueType: 'number[]',
+            description:
+              'Actual values drawn from zero. The first is on top and labeled by default.',
+          },
+          {
+            property: 'data.targets',
+            type: 'optional',
+            valueType: 'number[]',
+            description: 'One tick per target. Use an array even for a single target.',
+          },
+          {
+            property: 'data.ranges',
+            type: 'optional',
+            valueType: 'number[]',
+            description:
+              'Strictly increasing band boundaries, not widths. A positive first boundary starts the bands at zero. Omit for a neutral track.',
+          },
+          {
+            property: 'orientation',
+            type: 'optional',
+            valueType: "'horizontal' | 'vertical'",
+            description: 'Horizontal by default. Vertical places categories along the bottom.',
+          },
+          {
+            property: 'label',
+            type: 'optional',
+            valueType: 'boolean | { format: string }',
+            description: 'Show or format values on bars. Mini charts omit bar labels.',
+          },
+          miniOption,
+          ...titleOptions,
+          ...categoryValueTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
+        ],
+      },
+    ],
+  },
+  examples: [
+    { title: 'Resolution rates against team targets and performance bands', json: resolution },
+    { title: 'Gap to target in percentage points', json: bulletWithGaps },
+    { title: 'Orders this month and last month against two targets', json: multiple },
+    { title: 'Vertical bullets with percentage labels', json: vertical },
+    { title: 'Mini bullet chart of monthly orders against targets', json: mini },
+    {
+      title: 'January orders in a metric card',
+      json: metric,
+      scene: {
+        id: 'mini-metric',
+        type: 'metric',
+        layout: 'inline',
+        label: 'Orders',
+        period: '2025-01',
+        value: String(january.measures[0]),
+        change: (january.measures[0] / january.targets[0] - 1) * 100,
+        comparison: 'vs. target',
+      } as const,
+    },
+  ].map((example) => ({
+    ...example,
+    sdkCapabilities: 'mini' in example.json ? (['bullet', 'mini'] as const) : (['bullet'] as const),
+    dsl: undefined,
+  })),
+};

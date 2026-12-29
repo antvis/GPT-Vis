@@ -6,7 +6,7 @@ import type {
   VisualizationOptions,
   VisualizationTheme,
 } from '../../types';
-import { getGraphTitle } from '../../util';
+import { getGraphTitle, resolveContainer } from '../../util';
 
 export type OrganizationChartData = TreeGraphData;
 
@@ -134,12 +134,7 @@ export const OrganizationChart = (options: VisualizationOptions): OrganizationCh
       graph = null;
     }
 
-    const containerEl =
-      typeof container === 'string' ? document.querySelector<HTMLElement>(container) : container;
-
-    if (!containerEl) {
-      throw new Error('OrganizationChart: container element not found');
-    }
+    const containerEl = resolveContainer(container);
 
     containerEl.innerHTML = '';
 

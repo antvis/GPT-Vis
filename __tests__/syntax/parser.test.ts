@@ -24,6 +24,47 @@ describe('isVisSyntax', () => {
 });
 
 describe('parse - basic functionality', () => {
+  it('keeps D3 formats as strings, including numeric precisions and series axes', () => {
+    expect(
+      parse(
+        'vis line\naxisXFormat 08\naxisYFormat .2%\ntooltip\n  format ",.4f"\nlabel\n  format .3',
+      ),
+    ).toEqual({
+      type: 'line',
+      axisXFormat: '08',
+      axisYFormat: '.2%',
+      tooltip: { format: ',.4f' },
+      label: { format: '.3' },
+    });
+    expect(
+      parse('vis dual-axes\nseries\n  - type line\n    axisYFormat .2\n    data\n      - .25')
+        .series,
+    ).toEqual([{ type: 'line', axisYFormat: '.2', data: [0.25] }]);
+    expect(parse('vis table\ndata\n  - format 12\n    axisYFormat 1').data).toEqual([
+      { format: 12, axisYFormat: 1 },
+    ]);
+  });
+
+  it.each(['line', 'area', 'bullet'])(
+    'parses mini with the existing tooltip format for %s',
+    (type) => {
+      expect(parse(`vis ${type}\nmini true\ntooltip\n  format .2`)).toEqual({
+        type,
+        mini: true,
+        tooltip: { format: '.2' },
+      });
+    },
+  );
+
+  it('parses a top-level label format block without changing the boolean shorthand', () => {
+    expect(parse('vis bar\nlabel\n  format "+.2f"\ntitle Growth')).toEqual({
+      type: 'bar',
+      label: { format: '+.2f' },
+      title: 'Growth',
+    });
+    expect(parse('vis bar\nlabel false').label).toBe(false);
+  });
+
   it('should parse chart type', () => {
     const result = parse('vis pie');
     expect(result.type).toBe('pie');
@@ -571,6 +612,26 @@ data
 });
 
 describe('parse - quoted string values', () => {
+  it('decodes explicit line breaks in quoted text without changing bare strings', () => {
+    const result = parse(String.raw`vis bar
+title "First line\nSecond line"
+subtitle Literal\ntext
+data
+  - category 'North\nAmerica'
+    value 1
+  - category "Literal \\n text"
+    value 2`);
+    expect(result).toEqual({
+      type: 'bar',
+      title: 'First line\nSecond line',
+      subtitle: String.raw`Literal\ntext`,
+      data: [
+        { category: 'North\nAmerica', value: 1 },
+        { category: String.raw`Literal \n text`, value: 2 },
+      ],
+    });
+  });
+
   it('should parse double-quoted simple array items with spaces', () => {
     const result = parse(`
 vis dual-axes

@@ -8,6 +8,10 @@ export function getLocale(pathname: string): Locale {
   return /^\/zh(?:\/|$)/.test(pathname) ? 'zh' : 'en';
 }
 
+export function chartLocale(locale: Locale) {
+  return locale === 'zh' ? 'zh-CN' : 'en-US';
+}
+
 export function stripLocale(path: string): string {
   return path.replace(/^\/zh(?=\/|[?#]|$)/, '') || '/';
 }
@@ -17,8 +21,14 @@ export function localeHref(href: string, locale: Locale): string {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const bare = stripLocale(href);
   const path = bare.startsWith('/') ? bare : `/${bare}`;
-  if (/\.[^/]+$/.test(path.split(/[?#]/)[0])) return href;
-  if (!/^\/(?:[?#]|$|(?:docs|examples|themes|gallery)(?:[/?#]|$))/.test(path)) return href;
+  const pathname = path.split(/[?#]/)[0];
+  const releasePage = /^\/releases(?:\/\d+\.\d+\.\d+)?\/?$/.test(pathname);
+  if (
+    !releasePage &&
+    (/\.[^/]+$/.test(pathname) ||
+      !/^\/(?:[?#]|$|(?:docs|examples|themes|gallery)(?:[/?#]|$))/.test(path))
+  )
+    return href;
   return locale === 'zh' ? `/zh${path === '/' ? '' : path}` : path;
 }
 
@@ -41,7 +51,7 @@ export function localizeSample<T>(value: T, locale: Locale): T {
         .split('\n')
         .map((line) =>
           line.replace(
-            /^(\s*(?:-\s*)?(?:title|axisXTitle|axisYTitle|name|description|category|group|time|source|target)\s+)(.+)$/,
+            /^(\s*(?:-\s*)?(?:title|axisXTitle|axisYTitle|name|description|category|group|time|source|target|row|column)\s+)(.+)$/,
             (_, prefix: string, raw: string) => {
               const label = raw.replace(/^"(.*)"$/, '$1');
               const translated = t(label);
@@ -58,7 +68,16 @@ export function localizeSample<T>(value: T, locale: Locale): T {
   if (Array.isArray(value)) return value.map((item) => localizeSample(item, locale)) as T;
   if (value && typeof value === 'object')
     return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, localizeSample(item, locale)]),
+      Object.entries(value).map(([key, item]) => {
+        // Unlike dual-axes series arrays, style.series uses data labels as keys.
+        if (key === 'series' && item && typeof item === 'object' && !Array.isArray(item)) {
+          return [
+            key,
+            Object.fromEntries(Object.entries(item).map(([name, style]) => [t(name), style])),
+          ];
+        }
+        return [key, localizeSample(item, locale)];
+      }),
     ) as T;
   return value;
 }

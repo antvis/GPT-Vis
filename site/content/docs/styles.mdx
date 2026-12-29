@@ -36,6 +36,23 @@ chart.render({
 });
 ```
 
+## Line patterns
+
+GPT-Vis `1.6.2` adds line patterns to JSON configurations only, not visualization Syntax. Set `style.mark.line.type` to `solid`, `dashed`, or `dotted` for data lines in line and dual-axes charts or outlines in area and radar charts. The renderer chooses the spacing. Fills, points, columns, grids, and annotations stay unchanged.
+
+Line, area, and radar charts can override the pattern by exact `data[].group` name. Other series inherit the chart default or theme:
+
+```json
+{
+  "style": {
+    "mark": { "line": { "type": "solid" } },
+    "series": { "Prior 7-day mean": { "line": { "type": "dashed" } } }
+  }
+}
+```
+
+Use these settings on an individual chart, not in ThemeSpec. Dual-axes charts support only the chart default, not overrides by axis title. An explicit `style.mark.line.lineDash` array or JavaScript callback on the chart takes precedence over both presets.
+
 ## Category palettes <a id="palette" />
 
 `style.palette` assigns colors to categories or series. A reusable theme can set the same palette through `tokens.category10` or `tokens.category20`.
@@ -60,7 +77,7 @@ style
 | Statistical charts  | `title`, `axis`, `legend`, `label`, and chart-specific `mark` blocks |
 | Relationship graphs | `node`, `edge`, and supported labels                                 |
 | Table               | `table.header`, `table.cell`, `table.border`                         |
-| Summary             | `summary` in the constructor’s theme configuration                   |
+| Summary             | `summary` in the theme or the Summary object's `style`              |
 
 Supported fields vary by chart. Follow the [chart examples](/examples) and [Theme configuration reference](/docs/reference/theme-spec) rather than copying options from G2 or G6 directly. A theme refines existing marks; it does not add new marks or change chart structure.
 

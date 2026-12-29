@@ -1,5 +1,6 @@
 import { LineCrosshair, Tag, type LineCrosshairOptions, type TagOptions } from '@antv/component';
 import { selectPlotArea, type Chart, type G2Context } from '@antv/g2';
+import { getNumberPrecision, roundNumber } from '../number-precision';
 import { CHART_FONT_FAMILY, getChartVisualTokens } from '../tokens';
 
 type RuntimeView = NonNullable<G2Context['views']>[number];
@@ -10,6 +11,8 @@ type TagStyle = NonNullable<TagOptions['style']>;
 type Point = [number, number];
 
 export type CrosshairAxisLabelsOptions = {
+  formatX?: (value: number) => string;
+  formatY?: (value: number) => string;
   showXLabel?: boolean;
   useStandaloneYLabel?: boolean;
   yAxisPosition?: 'left' | 'right';
@@ -80,17 +83,9 @@ const formatCrosshairAxisValue = (
       Math.max(precision ?? MAX_CROSSHAIR_DECIMAL_PLACES, 0),
       MAX_CROSSHAIR_DECIMAL_PLACES,
     );
-    return Number(displayValue.toFixed(decimalPlaces)).toString();
+    return String(roundNumber(displayValue, decimalPlaces));
   }
   return String(displayValue);
-};
-
-const getNumberPrecision = (value: number): number => {
-  if (!Number.isFinite(value) || value === 0) return 0;
-  const normalizedValue = Number(value.toPrecision(12));
-  const [coefficient, exponentText = '0'] = Math.abs(normalizedValue).toExponential().split('e');
-  const coefficientPrecision = coefficient.split('.')[1]?.length || 0;
-  return Math.max(0, coefficientPrecision - Number(exponentText));
 };
 
 const getCrosshairScalePrecision = (scale?: RuntimeScale): number | undefined => {
@@ -106,7 +101,9 @@ const getCrosshairScalePrecision = (scale?: RuntimeScale): number | undefined =>
   }
   if (!Number.isFinite(interval)) return undefined;
 
-  return Math.min(getNumberPrecision(interval) + 2, MAX_CROSSHAIR_DECIMAL_PLACES);
+  // Suppress noise from subtracting ticks without reducing the precision of source values.
+  const step = Number(interval.toPrecision(12));
+  return Math.min(getNumberPrecision(step) + 2, MAX_CROSSHAIR_DECIMAL_PLACES);
 };
 
 const getCrosshairTagStyle = (
@@ -291,6 +288,8 @@ export const bindCrosshairAxisLabels = (
   chart: Chart,
   theme: string,
   {
+    formatX,
+    formatY,
     showXLabel = true,
     useStandaloneYLabel = false,
     yAxisPosition = 'left',
@@ -408,12 +407,18 @@ export const bindCrosshairAxisLabels = (
     const xValue = latestXValue ?? invertCrosshairValue(view.scale.x, invertedPosition?.[0]);
     const yValue =
       invertCrosshairValue(yScale, invertedPosition?.[1]) ?? event.data?.items?.[0]?.value;
-    const xText = formatCrosshairAxisValue(xValue, view.scale.x.getFormatter?.());
-    const yText = formatCrosshairAxisValue(
-      yValue,
-      yScale?.getFormatter?.(),
-      getCrosshairScalePrecision(yScale),
-    );
+    const xText =
+      typeof xValue === 'number' && formatX
+        ? formatX(xValue)
+        : formatCrosshairAxisValue(xValue, view.scale.x.getFormatter?.());
+    const yText =
+      typeof yValue === 'number' && formatY
+        ? formatY(yValue)
+        : formatCrosshairAxisValue(
+            yValue,
+            yScale?.getFormatter?.(),
+            getCrosshairScalePrecision(yScale),
+          );
 
     if (!xText || !yText) {
       hideCrosshairs();

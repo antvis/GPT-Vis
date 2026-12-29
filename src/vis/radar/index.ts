@@ -1,11 +1,20 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  SeriesLineStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getColorLegend,
-  getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getState,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -26,8 +35,10 @@ export interface RadarConfig {
   title?: string;
   subtitle?: string;
   align?: boolean;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle;
+  style?: SeriesLineStyle;
 }
 
 /**
@@ -42,32 +53,16 @@ export interface RadarInstance {
  * Transform radar data to parallel coordinates format.
  * Groups data by group field and converts to position-based encoding.
  */
-function transformRadarToParallel(data: RadarDataItem[]) {
-  if (!data || data.length === 0) {
-    return [];
+function transformRadarToParallel(
+  data: RadarDataItem[],
+): Record<string, number | string | undefined>[] {
+  // Keep missing groups distinct from an explicitly named empty group.
+  const groups = new Map<string | undefined, Record<string, number>>();
+  for (const { group, name, value } of data) {
+    if (!groups.has(group)) groups.set(group, {});
+    groups.get(group)![name] = value;
   }
-
-  // Group data by group field
-  const groups: { [key: string]: RadarDataItem[] } = {};
-  data.forEach((item) => {
-    const groupKey = item.group || '';
-    if (!groups[groupKey]) {
-      groups[groupKey] = [];
-    }
-    groups[groupKey].push(item);
-  });
-
-  // Transform to parallel format
-  return Object.entries(groups).map(([group, values]) => {
-    const parallelValues: any = {};
-    values.forEach(({ name, value }) => {
-      parallelValues[name] = value;
-    });
-    return {
-      ...parallelValues,
-      group,
-    };
-  });
+  return Array.from(groups, ([group, values]) => ({ ...values, group }));
 }
 
 /**
@@ -134,15 +129,17 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
     // Transform data to parallel format
     const position = Object.keys(parallelData[0] || {}).filter((key) => key !== 'group');
     const hasMultipleSeries = parallelData.length > 1;
-    const legend = getColorLegend(parallelData.length > 1);
+
+    // Each axis covers zero and its own values, or all values when they are aligned.
+    const extents = position.map((name): [number, number] => {
+      const values = (
+        align ? data.map((d) => d.value) : parallelData.map((row) => row[name])
+      ).filter((value): value is number => Number.isFinite(value));
+      return [Math.min(0, ...values), Math.max(0, ...values)];
+    });
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -151,7 +148,7 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       animate: false,
       type: 'line',
       data: parallelData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       coordinate: { type: 'radar' },
       inset: 24,
       encode: {
@@ -160,38 +157,36 @@ export const Radar = (options: VisualizationOptions): RadarInstance => {
       },
       scale: {
         ...Object.fromEntries(
-          Array.from({ length: position.length }, (_, i) => {
-            const scaleConfig: any = { domainMin: 0, nice: true };
-            if (align) {
-              const allValues = data.map((d) => d.value).filter((v) => v != null);
-              scaleConfig.domainMax = Math.max(...allValues);
-            }
-            return [`position${i === 0 ? '' : i}`, scaleConfig];
-          }),
+          extents.map(([domainMin, domainMax], i) => [
+            `position${i === 0 ? '' : i}`,
+            // G2 cannot draw an axis with the empty domain [0, 0].
+            { domainMin, domainMax: domainMin === domainMax ? 1 : domainMax, nice: true },
+          ]),
         ),
         color: {
           range: colors,
         },
       },
-      axis: Object.fromEntries(
-        Array.from({ length: position.length }, (_, i) => {
-          const defaults = {
-            label: align ? i === 0 : true,
-            tickFilter: (_: string, idx: number) => {
-              return !(i !== 0 && idx === 0);
-            },
-            grid: i === 0,
-          };
-          return [`position${i === 0 ? '' : i}`, { ...defaults, ...rendererTheme.axis }];
-        }),
-      ),
+      axis: getAxis(
+        {
+          positions: position.length,
+          align,
+          extents,
+          axisYFormat: config.axisYFormat,
+          locale: options.locale,
+        },
+        rendererTheme,
+      ).axis,
       style: lineMark,
-      state: hasMultipleSeries ? getLineHighlightState(lineWidth) : undefined,
-      legend: legend === false ? false : { color: { ...legend.color, itemMarker: 'smooth' } },
-      interaction: {
-        tooltip: true,
-        ...(hasMultipleSeries ? getSeriesHighlightByColorInteraction() : {}),
-      },
+      tooltip: getTooltip({
+        type: 'radar',
+        tooltip: config.tooltip,
+        locale: options.locale,
+        fields: position,
+      }),
+      state: hasMultipleSeries ? getState({ type: 'line', lineWidth }) : undefined,
+      legend: getLegend({ visible: hasMultipleSeries, type: 'radar' }),
+      interaction: getInteraction({ type: 'radar', grouped: hasMultipleSeries }),
 
       theme: rendererTheme,
     };

@@ -7,17 +7,20 @@ import ts from 'typescript';
 import { docsMarkdown } from '../app/lib/docs-markdown.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = join(site, 'app/lib/i18n.ts');
-const compiled = ts.transpileModule(readFileSync(source, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-}).outputText;
-const evaluated = { exports: {} };
-new Function('require', 'module', 'exports', compiled)(
-  createRequire(source),
-  evaluated,
-  evaluated.exports,
+const require = createRequire(import.meta.url);
+require.extensions['.ts'] = (module, path) => {
+  const { outputText } = ts.transpileModule(readFileSync(path, 'utf8'), {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+  });
+  module._compile(outputText, path);
+};
+const { localeHref, stripLocale, getLocale, chartLocale, getTranslator, localizeSample } = require(
+  join(site, 'app/lib/i18n.ts'),
 );
-const { localeHref, stripLocale, getLocale, getTranslator, localizeSample } = evaluated.exports;
 
 for (const path of [
   '/',
@@ -30,6 +33,8 @@ for (const path of [
   assert.equal(localeHref(zh, 'en'), path);
   assert.equal(localeHref(zh, 'zh'), zh);
   assert.equal(getLocale(zh.split(/[?#]/)[0]), 'zh');
+  assert.equal(chartLocale(getLocale(zh)), 'zh-CN');
+  assert.equal(chartLocale(getLocale(path)), 'en-US');
 }
 for (const path of [
   'https://example.com/docs',
@@ -56,6 +61,15 @@ assert.deepEqual(localizeSample(sample, 'zh'), {
   title: '月度收入',
 });
 assert.equal(JSON.stringify(sample), original, 'Translation must not mutate the shared fixtures');
+const comparison = localizeSample(
+  {
+    data: [{ group: 'Prior 7-day mean' }],
+    style: { series: { 'Prior 7-day mean': { line: { type: 'dashed' } } } },
+  },
+  'zh',
+);
+assert.equal(comparison.data[0].group, '此前 7 日均值');
+assert.equal(comparison.style.series[comparison.data[0].group].line.type, 'dashed');
 assert.equal(
   localizeSample('vis line\ntitle "Monthly revenue"\ndata\n  - time Jan\n    value 18', 'zh'),
   'vis line\ntitle "月度收入"\ndata\n  - time "一月"\n    value 18',
@@ -89,22 +103,10 @@ for (const file of docs) {
   assert.doesNotMatch(docsMarkdown(chinese), /^<h[2-4]|^<span id=/m);
 }
 // Keep published analysis counts, type names, and translated guide copy in sync.
-function readTsData(path) {
-  const code = ts.transpileModule(readFileSync(path, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  const evaluatedModule = { exports: {} };
-  new Function('require', 'module', 'exports', code)(
-    createRequire(path),
-    evaluatedModule,
-    evaluatedModule.exports,
-  );
-  return evaluatedModule.exports;
-}
-const { annotationsData, annotationGroups, annotationHref, annotationVariants } = readTsData(
+const { annotationsData, annotationGroups, annotationHref, annotationVariants } = require(
   join(site, 'app/examples/examplesData/annotations.ts'),
 );
-const { annotationGuides, commonAnnotationOptions } = readTsData(
+const { annotationGuides, commonAnnotationOptions } = require(
   join(site, 'app/examples/examplesData/annotationGuides.ts'),
 );
 const analysisTypes = annotationsData.examples.map(({ type }) => type);
@@ -254,7 +256,21 @@ if (process.argv.includes('--export')) {
     checked++;
   }
   const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const { methods } = require('../app/examples/methods/catalog.ts');
   for (const locale of ['en', 'zh']) {
+    const path = localeHref('/examples/methods', locale);
+    const list = readFileSync(join(out, `${path}.html`), 'utf8').match(
+      /<main[^>]*>([\s\S]*?)<\/main>/,
+    )[1];
+    assert.equal((list.match(/class="example-card-link"/g) ?? []).length, methods.length);
+    for (const { href } of methods) {
+      const route = localeHref(href, locale);
+      assert.ok(list.includes(`href="${route}"`), `Missing method: ${route}`);
+      assert.ok(
+        sitemap.includes(`https://gpt-vis.antv.vision${route}</loc>`),
+        `Missing sitemap entry: ${route}`,
+      );
+    }
     const galleryPath = localeHref('/examples/annotations', locale);
     const gallery = readFileSync(join(out, `${galleryPath}.html`), 'utf8');
     const main = gallery.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
@@ -272,7 +288,7 @@ if (process.argv.includes('--export')) {
     }
   }
   console.log(
-    `Validated ${analysisTypes.length} bilingual annotation guides, taxonomy, gallery links, and sitemap entries.`,
+    `Validated ${analysisTypes.length} bilingual annotation guides, ${methods.length} methods, taxonomy, gallery links, and sitemap entries.`,
   );
   console.log(
     `Validated language metadata, unique anchors, and internal links on ${checked} exported pages.`,

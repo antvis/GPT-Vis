@@ -36,6 +36,23 @@ chart.render({
 });
 ```
 
+<h2 id="line-patterns">设置线型</h2>
+
+自 GPT-Vis `1.6.2` 起可在 JSON 中设置线型，暂不支持可视化 Syntax。`style.mark.line.type` 设置折线图和双轴图的数据折线、面积图和雷达图的轮廓线。可选 `solid`（实线）、`dashed`（虚线）、`dotted`（点线），间距由库自动设置。填充、数据点、柱子、网格和标注不受影响。
+
+折线图、面积图和雷达图还可以按 `data[].group` 完整名称覆盖指定系列的线型。其他系列继承本图默认线型或主题：
+
+```json
+{
+  "style": {
+    "mark": { "line": { "type": "solid" } },
+    "series": { "Prior 7-day mean": { "line": { "type": "dashed" } } }
+  }
+}
+```
+
+这些配置仅用于单图，不写入 ThemeSpec。双轴图只能统一设置全部折线，不按轴标题选择系列。单图显式设置的 `style.mark.line.lineDash` 数组或 JavaScript 回调优先于两处线型配置。
+
 <span id="palette" />
 
 <h2 id="category-palettes">分类配色</h2>
@@ -62,7 +79,7 @@ style
 | 统计图 | `title`、`axis`、`legend`、`label`，以及各图表支持的 `mark` 样式块 |
 | 关系图 | `node`、`edge` 及受支持的标签样式 |
 | 表格 | `table.header`、`table.cell`、`table.border` |
-| 摘要 | 构造函数主题配置中的 `summary` |
+| 摘要 | 主题或摘要对象 `style` 中的 `summary` |
 
 各图表支持的字段不同，请参考[图表示例](/zh/examples)和[主题配置参考](/zh/docs/reference/theme-spec)，不要直接复制 G2 或 G6 的配置。主题用于调整已有图形的外观，不会添加图形或改变图表结构。
 

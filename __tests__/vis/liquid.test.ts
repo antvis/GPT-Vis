@@ -70,6 +70,19 @@ describe('render - liquid theme', () => {
   beforeEach(() => {
     chartOptions.length = 0;
   });
+
+  it('formats or hides the percentage without changing the fill level', () => {
+    const chart = Liquid(options);
+    chart.render({ percent: 0.375 });
+    expect(chartOptions.at(-1)).toMatchObject({ data: 0.375, style: { contentText: '37.5%' } });
+
+    chart.render({ percent: 0.375, label: { format: 'invalid format' } });
+    expect(chartOptions.at(-1).style.contentText).toBe('37.5%');
+    chart.render({ percent: 0.375, label: { format: '.2%' } });
+    expect(chartOptions.at(-1)).toMatchObject({ data: 0.375, style: { contentText: '37.50%' } });
+    chart.render({ percent: 0.375, label: false });
+    expect(chartOptions.at(-1)).toMatchObject({ data: 0.375, style: { contentText: '' } });
+  });
   it('applies theme text colors and lets local content styles override them', () => {
     const theme: VisualizationTheme = {
       id: 'composite-text',

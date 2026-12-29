@@ -5,6 +5,7 @@ import type { AnnotationBindingOptions } from './index';
 
 export interface TableContext<T extends object> {
   chartType: 'table';
+  locale?: string;
   container: HTMLElement;
   content: HTMLElement;
   data: T[];

@@ -1,3 +1,5 @@
+import type * as G2 from '@antv/g2';
+
 export const chartOptions: any[] = [];
 export const graphOptions: any[] = [];
 export const textInstances: MockText[] = [];
@@ -40,6 +42,27 @@ export class MockChart {
     this.listeners.clear();
     return this;
   }
+}
+
+/** Keep the real G2 mark library for annotations, but capture chart options without a DOM. */
+export function mockAnnotationRenderer(
+  g2: typeof G2,
+): Omit<typeof g2, 'Chart'> & { Chart: typeof MockChart } {
+  return {
+    ...g2,
+    Chart: class extends MockChart {
+      private library = g2.stdlib();
+      constructor(private optionsInput: { width?: number; height?: number } = {}) {
+        super();
+      }
+      getContainer() {
+        return { clientWidth: this.optionsInput.width, clientHeight: this.optionsInput.height };
+      }
+      getContext() {
+        return { library: this.library };
+      }
+    },
+  };
 }
 
 export class MockGraph {

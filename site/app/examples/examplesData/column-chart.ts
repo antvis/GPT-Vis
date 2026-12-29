@@ -1,3 +1,11 @@
+import {
+  annotationsOption,
+  appearanceOptions,
+  axisTitles,
+  axisYFormat,
+  titleOptions,
+  tooltipOption,
+} from './chart-options';
 export const columnChartData = {
   id: 'column-chart',
   name: 'Column Chart',
@@ -79,36 +87,18 @@ export const columnChartData = {
             description: 'Whether to enable stacking.',
           },
           {
-            property: 'title',
+            property: 'label',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'axisXTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'X-axis title.',
-          },
-          {
-            property: 'axisYTitle',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Y-axis title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'boolean | { format: string }',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Use false to hide value labels, or set a D3 format for the displayed numbers.',
           },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          ...axisTitles,
+          axisYFormat,
+          tooltipOption,
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -227,6 +217,21 @@ export const columnChartData = {
         axisYTitle: 'Revenue (10K USD)',
       },
       dsl: 'vis column\ndata\n  - category "Consumer Electronics"\n    value 186\n  - category "Home and Kitchen"\n    value 142\n  - category "Beauty and Personal Care"\n    value 128\n  - category "Sports and Outdoors"\n    value 116\n  - category "Books and Learning"\n    value 94\n  - category "Pet Supplies"\n    value 83\n  - category "Automotive Accessories"\n    value 76\n  - category "Office Equipment"\n    value 68\ntitle "Revenue by Detailed Product Category"\naxisXTitle "Product Category"\naxisYTitle "Revenue (10K USD)"',
+    },
+    {
+      title: 'Signed value labels on columns',
+      description: 'Signed value labels on columns',
+      json: {
+        type: 'column',
+        data: [
+          { category: 'North', value: 8.4 },
+          { category: 'East', value: 2.1 },
+          { category: 'South', value: -3.7 },
+          { category: 'West', value: -6.3 },
+        ],
+        label: { format: '+.2f' },
+      },
+      dsl: 'vis column\ndata\n  - category North\n    value 8.4\n  - category East\n    value 2.1\n  - category South\n    value -3.7\n  - category West\n    value -6.3\nlabel\n  format "+.2f"',
     },
   ],
 };

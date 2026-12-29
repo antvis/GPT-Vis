@@ -5,5 +5,6 @@ export default defineConfig({
     include: ['__tests__/**/*.test.ts', '__tests__/**/*.spec.ts'],
     globals: true,
     environment: 'node',
+    coverage: { include: ['src/**/*.ts'] },
   },
 });

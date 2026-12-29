@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const treemapData = {
   id: 'treemap',
   name: 'Treemap',
@@ -90,25 +91,9 @@ export const treemapData = {
             valueType: 'Object[]',
             description: 'Subcategory list.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          tooltipOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

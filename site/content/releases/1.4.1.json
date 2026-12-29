@@ -1,0 +1,31 @@
+{
+  "version": "1.4.1",
+  "previousVersion": "1.4.0",
+  "title": {
+    "en": "Theme and style compatibility for summaries",
+    "zh": "摘要的主题与样式兼容性"
+  },
+  "summary": {
+    "en": "Summary objects accept the same theme and style fields as other visualizations, while existing T8 string inputs continue to work.",
+    "zh": "摘要的对象配置现在可以像其他图表一样使用 theme 和 style，原有的 T8 字符串输入仍然可用。"
+  },
+  "highlights": [
+    {
+      "id": "summary-style",
+      "title": {
+        "en": "Style a summary without changing the next render",
+        "zh": "给单次摘要渲染设置样式"
+      },
+      "description": {
+        "en": "A summary can use a theme or style override for one render, including its metric text, background, and annotations. The next render falls back to the construction theme unless it supplies its own override.",
+        "zh": "摘要可以为本次渲染覆盖主题或样式，包括指标文字、背景和标注。下一次渲染未传入覆盖项时，仍使用初始化主题。"
+      },
+      "example": {
+        "type": "summary",
+        "text": "# Revenue\n\nRevenue reached [240](metric_value).",
+        "style": { "summary": { "colorMetricValue": "#2563eb" } },
+        "annotations": [{ "type": "highlight", "data": { "text": "240" } }]
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { ChartPreview } from '@/app/components/ChartPreview';
 
 <h2 id="json-configuration">JSON 配置</h2>
 
-配置必须包含 `type`，取值为 [26 种图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
+配置必须包含 `type`，取值为[支持的图表类型](/zh/docs/charts)之一。具体的数据字段由图表类型决定。
 
 ```typescript
 chart.render({
@@ -56,6 +56,7 @@ data
 - 属性可写成 `key value` 或 `key: value`。
 - 数组项使用 `-`，其属性通过缩进表示。
 - 包含空格的文本使用引号。引号中的值保持字符串类型，例如 `"2026"` 和 `"true"`。
+- 引号内用 `\n` 换行，用 `\\` 表示一个反斜杠。例如，热力图数据项中的 `label "订单量\nz -3.5"` 会生成两行单元格文字。
 - 层级图中的 `children` 缩进到父项下方。
 - 视觉覆盖配置放在 `style` 中，数据和布局选项保留在文档规定的层级。
 
@@ -100,7 +101,7 @@ series
 
 <h2 id="text-summaries">文字摘要</h2>
 
-Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `render()`，在构造函数主题中配置外观。参见[摘要示例](/zh/examples/summary)。
+将 T8 文本直接传给 `render()`，不加 `vis` 前缀。需要为单次摘要指定主题或样式时，可传入 `{ type: 'summary', text, theme, style }`，其中 `text` 仍是 T8 文本。参见[摘要示例](/zh/examples/summary)。
 
 <h2 id="themes-and-local-styles">主题与局部样式</h2>
 
@@ -108,19 +109,16 @@ Summary 使用 T8 文本语法，不使用普通图表 JSON。将文本传给 `r
 
 <h2 id="annotations">分析标注</h2>
 
-已接入的图表支持 JSON 的 `annotations` 数组或等价的嵌套 Syntax。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。需要文字强调时，Summary 也接受 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
+需要给图表加标注时，请使用 JSON 配置的 `annotations` 数组，图表 Syntax 不支持该数组。算法参数放在标注 `data` 外，详见[标注配置与图表支持](/zh/docs/annotations)。Summary 的文字强调使用 `{ type: "summary", text, annotations }` 对象，`text` 仍为 T8。
 
-```text
-vis line
-data
-  - time 1
-    value 20
-  - time 2
-    value 50
-  - time 3
-    value 30
-annotations
-  - type mean
-  - type thresholdY
-    threshold 40
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": 1, "value": 20 },
+    { "time": 2, "value": 50 },
+    { "time": 3, "value": 30 }
+  ],
+  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
+}
 ```

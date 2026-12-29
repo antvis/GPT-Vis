@@ -1,3 +1,4 @@
+import { annotationsOption, appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const pieChartData = {
   id: 'pie-chart',
   name: 'Pie Chart',
@@ -56,24 +57,19 @@ export const pieChartData = {
             description: 'Set to 0.6 to enable donut chart mode.',
           },
           {
-            property: 'title',
+            property: 'label',
             type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
+            valueType: 'boolean | { format: string }',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Share labels are on by default. Use false to hide them or a D3 format such as .2% to show percentages with two decimal places.',
           },
+          ...titleOptions,
           {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
+            ...tooltipOption,
+            description: 'D3 format for the original slice value, not its share.',
           },
+          annotationsOption,
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',
@@ -108,20 +104,18 @@ export const pieChartData = {
     },
     {
       title: 'Donut chart',
-      description: 'Donut chart',
+      description: 'Cloud and other IT budget shares, shown to two decimal places.',
       json: {
         type: 'pie',
         data: [
-          { category: 'Cloud Services', value: 35 },
-          { category: 'Cybersecurity', value: 22 },
-          { category: 'Software Licenses', value: 20 },
-          { category: 'Hardware Maintenance', value: 15 },
-          { category: 'Tech Support', value: 8 },
+          { category: 'Cloud', value: 300 },
+          { category: 'Other', value: 20 },
         ],
         innerRadius: 0.6,
         title: 'Enterprise IT Budget Allocation',
+        label: { format: '.2%' },
       },
-      dsl: 'vis pie\ndata\n  - category "Cloud Services"\n    value 35\n  - category Cybersecurity\n    value 22\n  - category "Software Licenses"\n    value 20\n  - category "Hardware Maintenance"\n    value 15\n  - category "Tech Support"\n    value 8\ninnerRadius 0.6\ntitle "Enterprise IT Budget Allocation"',
+      dsl: 'vis pie\ndata\n  - category Cloud\n    value 300\n  - category Other\n    value 20\ninnerRadius 0.6\ntitle "Enterprise IT Budget Allocation"\nlabel\n  format ".2%"',
     },
   ],
 };

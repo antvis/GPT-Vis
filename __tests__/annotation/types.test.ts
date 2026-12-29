@@ -5,12 +5,16 @@ import type {
   AnnotationStyle,
   AreaConfig,
   BarConfig,
+  Bullet,
+  BulletConfig,
   ColumnConfig,
   GPTVisConfig,
   LineConfig,
   NetworkGraphConfig,
   PieConfig,
+  Scatter,
   ScatterConfig,
+  ScatterDataItem,
   Summary,
   SummaryConfig,
   TableConfig,
@@ -356,6 +360,41 @@ it('derives chart capabilities from registration while preserving renderer-speci
   void [linePeak, areaValley, rankedPie, rankedTable, tableMappingOnPie];
 });
 
+it('reuses range styles across charts and limits highlighting to fixed ranges', () => {
+  const style: AnnotationStyle<'range'> = { fill: '#222' };
+  const range = { type: 'range', data: { value: [1, 2] }, style } satisfies NonNullable<
+    BarConfig['annotations']
+  >[number];
+  const bar: BarConfig = { data: [], annotations: [range] };
+  const line: LineConfig = {
+    data: [],
+    annotations: [
+      range,
+      { ...range, highlight: true },
+      { type: 'rangeX', range: ['Mon', 'Wed'], highlight: true, style },
+      { type: 'rangeY', range: [10, 20], highlight: false, format: '.1f' },
+      // @ts-expect-error Observation selection does not recolor partial paths.
+      { type: 'rangeInside', range: [1, 2], highlight: true },
+      // @ts-expect-error Dynamic bands classify observations separately.
+      { type: 'range', range: [[1, 2, 3]], highlight: true },
+    ],
+  };
+  void [bar, line];
+});
+
+it('exposes all three dynamic range annotations only to line charts', () => {
+  type DynamicRange<C extends { annotations?: unknown[] }> = Extract<
+    NonNullable<C['annotations']>[number],
+    { range: unknown[][] }
+  >;
+  expectTypeOf<DynamicRange<LineConfig>['type']>().toEqualTypeOf<
+    'range' | 'rangeInside' | 'rangeOutside'
+  >();
+  expectTypeOf<
+    DynamicRange<AreaConfig | BarConfig | ColumnConfig | ScatterConfig | TableConfig>
+  >().toBeNever();
+});
+
 it('keeps analysis rules outside data and removes implementation and external-result options', () => {
   type Row = { category: string; value: number };
   type Rank = Extract<Annotation<Row>, { type: 'topN' }>;
@@ -487,6 +526,7 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
     annotations: [
       { type: 'highlight', data: { name: 'City' } },
       { type: 'centroid', weight: 'population' },
+      { type: 'trendLine', method: 'linear', style: { stroke: '#176b68' } },
     ],
   };
   const missingCoordinate: ScatterConfig = {
@@ -508,4 +548,67 @@ it('accepts original scatter weight fields and checks explicitly supplied row ty
     annotations: [{ type: 'centroid', weight: 'populaton' }],
   };
   void [scatter, weighted, unified, missingCoordinate, missingWeight, invalidSelector, invalid];
+});
+
+it('shares category comparisons between standalone and unified charts', () => {
+  type BulletInput = Parameters<ReturnType<typeof Bullet>['render']>[0];
+  type SideColumns = Extract<Annotation<ScatterDataItem<string>>, { type: 'sideColumns' }>;
+  expectTypeOf<SideColumns['columns'][number]>().not.toHaveProperty('tooltip');
+  expectTypeOf<BulletInput>().toEqualTypeOf<BulletConfig>();
+  expectTypeOf<BulletConfig>().toMatchTypeOf<GPTVisConfig>();
+  function forward<T extends ScatterDataItem>(
+    chart: ReturnType<typeof Scatter>,
+    config: ScatterConfig<T>,
+  ) {
+    chart.render(config);
+  }
+  const category: GPTVisConfig = {
+    type: 'scatter',
+    data: [{ x: 0.28, y: 'Chengdu', label: 'Before', change: '+8 pp' }],
+    label: true,
+    annotations: [{ type: 'dumbbell' }, { type: 'sideColumns', columns: [{ field: 'change' }] }],
+  };
+  const invalid: ScatterConfig<ScatterDataItem<string>> = {
+    data: [],
+    // @ts-expect-error Labels come from the row, not a field selector.
+    label: { field: 'note' },
+    // @ts-expect-error Side columns have a single configuration key.
+    annotations: [{ type: 'sideColumns', fields: [{ field: 'change' }] }],
+  };
+  void [forward, category, invalid];
+});
+
+it('limits scatter fits to linear regression on numeric axes', () => {
+  const numeric: ScatterConfig = {
+    data: [],
+    // @ts-expect-error Only linear regression is supported.
+    annotations: [{ type: 'trendLine', method: 'quadratic' }],
+  };
+  const categorical: ScatterConfig<ScatterDataItem<string>> = {
+    data: [{ x: 1, y: 'A' }],
+    // @ts-expect-error Fits require two numeric coordinates.
+    annotations: [{ type: 'trendLine' }],
+  };
+  void [numeric, categorical];
+});
+
+it('allows numeric annotations to infer X on categorical scatter', () => {
+  const category: ScatterConfig<ScatterDataItem<string>> = {
+    data: [{ x: 1, y: 'A' }],
+    annotations: [
+      { type: 'mean' },
+      { type: 'target', target: 3 },
+      // @ts-expect-error Y cannot be used for a numeric statistic in categorical scatter.
+      { type: 'mean', axis: 'y' },
+      {
+        type: 'target',
+        // @ts-expect-error A target path requires numeric Y values.
+        data: [
+          { x: 1, y: 'A' },
+          { x: 2, y: 'B' },
+        ],
+      },
+    ],
+  };
+  void category;
 });

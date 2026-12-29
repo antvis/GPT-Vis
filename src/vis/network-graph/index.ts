@@ -4,7 +4,7 @@ import type { RendererAnnotation } from '../../annotation/registry';
 import { getAnnotationDefaults } from '../../theme/annotation';
 import { getThemeObject } from '../../theme/g6';
 import type { GraphData, ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getGraphTitle } from '../../util';
+import { getGraphTitle, resolveContainer } from '../../util';
 
 export type NetworkGraphNode = GraphData['nodes'][number];
 export type NetworkGraphEdge = GraphData['edges'][number];
@@ -102,12 +102,7 @@ export const NetworkGraph = (options: VisualizationOptions): NetworkGraphInstanc
     const nodeTheme = appearance.node;
     const edgeTheme = appearance.edge;
 
-    const containerEl =
-      typeof container === 'string' ? document.querySelector<HTMLElement>(container) : container;
-
-    if (!containerEl) {
-      throw new Error('NetworkGraph: container element not found');
-    }
+    const containerEl = resolveContainer(container);
 
     // Clear previous content
     containerEl.innerHTML = '';

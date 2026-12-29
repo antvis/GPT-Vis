@@ -1,8 +1,10 @@
 import type { getAnnotationDefaults } from '../../theme/annotation';
 import type { Annotation } from '../../types/annotation';
 import {
+  bindHeatmapLabels,
   bindLabels,
   bindPieLabels,
+  cellEndpointLabels,
   getLabelColorWidth,
   groupLabels,
   labelConnectors,
@@ -26,14 +28,50 @@ export const highlight: AnnotationComponent<'highlight'> & {
   create: typeof createHighlight;
 } = {
   create: createHighlight,
-  g2: (annotations, context) => [drawG2, ...createSeriesMarkers(annotations, context)],
+  g2: (annotations, context) => {
+    const { chartType, mapping } = context;
+    const selections = selectHighlights(mapping.data, annotations);
+    if (chartType !== 'line' && chartType !== 'area') {
+      const draw = (
+        _annotations: typeof annotations,
+        drawContext: G2AnnotationContext<(typeof mapping.data)[number]>,
+      ) => drawG2(selections, drawContext);
+      return chartType === 'scatter'
+        ? [draw, ...createPointMarkers(selections.flatMap(computedObservations), 'reuse')]
+        : draw;
+    }
+
+    const field = getSeriesField(context);
+    const { series, points } =
+      chartType === 'line'
+        ? splitLineHighlights(selections, field)
+        : { series: selections, points: selectAreaPoints(selections, mapping.data, field) };
+    return [
+      (_annotations, drawContext) => {
+        if (series.length) applySeriesHighlights(series, drawContext);
+        return { marks: createHighlightLabels(selections, drawContext) };
+      },
+      ...createPointMarkers(
+        points,
+        chartType === 'line' ? 'replace' : 'reuse',
+        chartType === 'line' ? context.defaults.highlight.dimOpacity : undefined,
+      ),
+    ];
+  },
   g6: () => drawG6,
   table: () => drawTable,
   summary: () => drawSummary,
 };
 
-// Computed targets retain observation identity; user selectors still match by field values.
-const computedHighlights = new WeakSet<object>();
+/** A mixed selection tracks both scopes independently; an observation can belong to both. */
+type HighlightScope =
+  | 'observation'
+  | 'series'
+  | 'element'
+  | { observations: ReadonlySet<object>; series: ReadonlySet<object> };
+
+// Computed targets retain observation identity and explicitly declare their emphasis scope.
+const computedHighlights = new WeakMap<object, HighlightScope>();
 
 type HighlightConfig<T extends object> = Omit<
   Extract<Annotation, { type: 'highlight' }>,
@@ -44,8 +82,7 @@ type HighlightConfig<T extends object> = Omit<
 
 /** Create configurations for later merging and drawing; empty selections are a no-op. */
 function createHighlight<T extends object>(
-  options: Omit<HighlightConfig<T>, 'type'>,
-  computed = true,
+  options: Omit<HighlightConfig<T>, 'type'> & { scope: HighlightScope },
 ): HighlightConfig<T>[] {
   if (Array.isArray(options.data) && !options.data.length) return [];
   const annotation = {
@@ -54,31 +91,32 @@ function createHighlight<T extends object>(
     label: options.label,
     style: options.style,
   };
-  if (computed) computedHighlights.add(annotation);
+  computedHighlights.set(annotation, options.scope);
   return [annotation];
 }
 
-const drawG2: AnnotationDraw<'highlight', 'g2'> = (annotations, context) => {
-  const selections = selectHighlights(context.mapping.data, annotations);
+function drawG2<T extends object>(selections: Selection<T>[], context: G2AnnotationContext<T>) {
+  if (!selections.length) return {};
   let labelSelections = selections;
   const results: AnnotationResult[] = [];
   switch (context.chartType) {
-    case 'line':
-    case 'area':
-      if (selections.length) applySeriesHighlights(selections, context);
-      break;
     case 'bar':
     case 'column':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
       break;
     case 'scatter':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'point');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'point');
       break;
+    case 'heatmap': {
+      applyNativeHighlights(context.sourceMarks, selections, context, 'cell');
+      const cellLabel = ({ annotation }: { annotation: object }) =>
+        cellEndpointLabels.has(annotation) || rankedLabels.has(annotation);
+      results.push(bindHeatmapLabels(selections.filter(cellLabel), context));
+      labelSelections = selections.filter((selection) => !cellLabel(selection));
+      break;
+    }
     case 'pie':
-      if (selections.length)
-        applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
+      applyNativeHighlights(context.sourceMarks, selections, context, 'interval');
       results.push(bindPieLabels(selections, context));
       labelSelections = selections.filter(({ annotation }) => !rankedLabels.has(annotation));
       break;
@@ -87,7 +125,7 @@ const drawG2: AnnotationDraw<'highlight', 'g2'> = (annotations, context) => {
   }
   results.push({ marks: createHighlightLabels(labelSelections, context) });
   return mergeResults(results);
-};
+}
 
 const drawG6: AnnotationDraw<'highlight', 'g6'> = (annotations, context) => {
   // The G6 runtime applies native appearance before render; place explanations after layout.
@@ -122,25 +160,38 @@ const drawSummary: AnnotationDraw<'highlight', 'summary'> = (annotations, contex
   cleanup: bindSummaryHighlights(context.container, context.content, annotations, context.defaults),
 });
 
-type Selection<T extends object> = ReturnType<typeof selectHighlights<T>>[number];
+type DataHighlight<T extends object> = Extract<
+  RendererAnnotation<T, 'g2' | 'g6'>,
+  { type: 'highlight' }
+>;
+
+type Selection<T extends object> = {
+  annotation: DataHighlight<T>;
+  targets: SelectionTarget<T>[];
+  rows: T[];
+  matches: (row: object) => boolean;
+};
 
 /** Preserve native paint and borders unless an annotation explicitly overrides them. */
 function applyNativeHighlights<T extends object>(
   marks: MarkOptions[],
   selections: Selection<T>[],
   context: G2AnnotationContext<T>,
-  outline: 'none' | 'series' | 'point' | 'interval',
+  outline: 'none' | 'series' | 'point' | 'interval' | 'cell',
 ) {
   const { defaults } = context;
   const annotations = selections.map(({ annotation }) => annotation);
+  const cell = outline === 'cell';
   const pie = context.chartType === 'pie';
   const dim = getDimOpacity(
     annotations,
-    pie
-      ? defaults.highlight.pieDimOpacity
-      : annotations.some((annotation) => labelConnectors.has(annotation))
-        ? defaults.highlight.contributionDimOpacity
-        : defaults.highlight.dimOpacity,
+    cell
+      ? 1
+      : pie
+        ? defaults.highlight.pieDimOpacity
+        : annotations.some((annotation) => labelConnectors.has(annotation))
+          ? defaults.highlight.contributionDimOpacity
+          : defaults.highlight.dimOpacity,
   );
   for (const mark of marks) {
     const style = { ...mark.style };
@@ -160,16 +211,25 @@ function applyNativeHighlights<T extends object>(
         );
       },
     };
+    // Neighbors share cell edges; their ordinary grid stroke must not cover the outline.
+    if (cell)
+      mark.style.zIndex = (...args: [object, ...unknown[]]) =>
+        Number(original('zIndex', 0, args)) +
+        (selections.some(({ matches }) => matches(args[0])) ? 1 : 0);
     // Closed areas retain their own fill and border; the companion line owns the contour.
     if (outline !== 'none')
       for (const key of ['stroke', 'lineWidth'] as const) {
-        if (!annotations.some((annotation) => annotation.style?.[key] !== undefined)) continue;
-        mark.style[key] = (...args: [object | object[], ...unknown[]]) =>
-          selectedAnnotations(args[0])
-            .map(({ annotation }) => annotation.style?.[key])
-            .filter((value) => value !== undefined)
-            .at(-1) ??
-          original(
+        if (!cell && !annotations.some((annotation) => annotation.style?.[key] !== undefined))
+          continue;
+        mark.style[key] = (...args: [object | object[], ...unknown[]]) => {
+          const selected = selectedAnnotations(args[0]);
+          const override = selected.findLast(
+            ({ annotation }) => annotation.style?.[key] !== undefined,
+          )?.annotation.style?.[key];
+          if (override !== undefined) return override;
+          if (cell && selected.length)
+            return key === 'stroke' ? defaults.labels.highlight.fill : defaults.highlight.lineWidth;
+          return original(
             key,
             key === 'lineWidth'
               ? outline === 'series'
@@ -177,11 +237,12 @@ function applyNativeHighlights<T extends object>(
                 : outline === 'point'
                   ? defaults.lineWidth.point
                   : 0
-              : outline === 'interval'
+              : outline === 'interval' || cell
                 ? 'none'
                 : context.color(Array.isArray(args[0]) ? args[0][0] : args[0]),
             args,
           );
+        };
       }
     for (const key of ['fill', 'fillOpacity'] as const) {
       if (!annotations.some((annotation) => annotation.style?.[key] !== undefined)) continue;
@@ -210,43 +271,105 @@ function applySeriesHighlights<T extends object>(
   }
 }
 
-/** Resolve the union before creating markers; a fully selected series needs no extra points. */
-function createSeriesMarkers<T extends object>(
-  annotations: Extract<RendererAnnotation<T, 'g2'>, { type: 'highlight' }>[],
-  {
-    chartType,
-    mapping,
-    sourceMarks,
-  }: Pick<G2AnnotationContext<T>, 'chartType' | 'mapping'> &
-    Partial<Pick<G2AnnotationContext<T>, 'sourceMarks'>>,
-) {
-  switch (chartType) {
-    case 'line':
-    case 'area': {
-      const selections = selectHighlights(mapping.data, annotations);
-      const selected = new Set(selections.flatMap(({ rows }) => rows));
-      const series = sourceMarks?.find((mark) => mark.type === 'line' || mark.type === 'area');
-      const field =
-        mapping.series ??
-        (typeof series?.encode?.color === 'string' ? series.encode.color : undefined);
-      return [...selected].flatMap((row) => {
-        const seriesRows = mapping.data.filter(
-          (datum) => !field || datum[field as keyof T] === row[field as keyof T],
-        );
-        if (seriesRows.every((datum) => selected.has(datum))) return [];
-        const { style } = selections.findLast((selection) => selection.matches(row))!.annotation;
-        return point.create(
-          {
-            data: row,
-            style: { fill: style?.fill, stroke: style?.stroke, lineWidth: style?.lineWidth },
-          },
-          { useSourceGeometry: true, fillOpacity: style?.fillOpacity },
-        );
-      });
+function getSeriesField<T extends object>({
+  mapping,
+  sourceMarks,
+}: Pick<G2AnnotationContext<T>, 'mapping'> & Partial<Pick<G2AnnotationContext<T>, 'sourceMarks'>>) {
+  if (mapping.series) return mapping.series;
+  const series = sourceMarks?.find((mark) => mark.type === 'line' || mark.type === 'area');
+  return typeof series?.encode?.color === 'string' ? series.encode.color : undefined;
+}
+
+function splitLineHighlights<T extends object>(selections: Selection<T>[], field?: string) {
+  const series: Selection<T>[] = [];
+  const points: Selection<T>[] = [];
+  for (const selection of selections) {
+    const { annotation, targets } = selection;
+    const scope = computedHighlights.get(annotation);
+    if (scope === 'element') continue;
+    if (scope === 'series') {
+      series.push(selection);
+    } else if (scope === 'observation' || (!scope && !field)) {
+      points.push(selection);
+    } else if (typeof scope === 'object') {
+      const seriesTargets = targets.filter(({ rows }) => rows.some((row) => scope.series.has(row)));
+      if (seriesTargets.length) series.push(combineTargets(annotation, seriesTargets));
+      points.push(...computedObservations(selection));
+    } else {
+      const seriesTargets: SelectionTarget<T>[] = [];
+      const pointTargets: SelectionTarget<T>[] = [];
+      for (const target of targets) {
+        const seriesOnly = target.fields.length === 1 && target.fields[0] === field;
+        (seriesOnly ? seriesTargets : pointTargets).push(target);
+      }
+      if (seriesTargets.length) series.push(combineTargets(annotation, seriesTargets));
+      if (pointTargets.length) points.push(combineTargets(annotation, pointTargets));
     }
-    default:
-      return [];
   }
+  return { series, points };
+}
+
+function computedObservations<T extends object>(selection: Selection<T>): Selection<T>[] {
+  const { annotation, targets } = selection;
+  const scope = computedHighlights.get(annotation);
+  if (scope === 'observation') return [selection];
+  if (typeof scope !== 'object') return [];
+  const observations = targets.filter(({ rows }) =>
+    rows.some((row) => scope.observations.has(row)),
+  );
+  return observations.length ? [combineTargets(annotation, observations)] : [];
+}
+
+/** Keep the partial-series fallback for public area highlights, not for computed annotations. */
+function selectAreaPoints<T extends object>(selections: Selection<T>[], data: T[], field?: string) {
+  const key = (row: T) => (field ? row[field as keyof T] : undefined);
+  const covered = new Set(selections.flatMap(({ rows }) => rows));
+  const incomplete = new Set(data.filter((row) => !covered.has(row)).map(key));
+  return selections.flatMap((selection) =>
+    computedHighlights.has(selection.annotation)
+      ? computedObservations(selection)
+      : [{ ...selection, rows: selection.rows.filter((row) => incomplete.has(key(row))) }],
+  );
+}
+
+function createPointMarkers<T extends object>(
+  selections: Selection<T>[],
+  nativePoint: 'reuse' | 'replace',
+  defaultDimOpacity?: number,
+) {
+  const selected = new Map<T, Selection<T>[]>();
+  for (const selection of selections) {
+    for (const row of selection.rows) {
+      const matches = selected.get(row);
+      if (matches) matches.push(selection);
+      else selected.set(row, [selection]);
+    }
+  }
+  // Each observation gets one marker; markers with matching paint can share a native mark.
+  type Style = Selection<T>['annotation']['style'];
+  const batches = new Map<Style, Map<number | undefined, T[]>>();
+  for (const [row, matches] of selected) {
+    const annotations = matches.map(({ annotation }) => annotation);
+    const { style } = annotations.at(-1)!;
+    const dimOpacity =
+      defaultDimOpacity === undefined ? undefined : getDimOpacity(annotations, defaultDimOpacity);
+    const byOpacity = batches.get(style) ?? new Map<number | undefined, T[]>();
+    const rows = byOpacity.get(dimOpacity);
+    if (rows) rows.push(row);
+    else byOpacity.set(dimOpacity, [row]);
+    batches.set(style, byOpacity);
+  }
+  return [...batches].flatMap(([style, byOpacity]) =>
+    [...byOpacity].flatMap(([dimOpacity, rows]) =>
+      point.create<T>(
+        {
+          data: rows,
+          style: { fill: style?.fill, stroke: style?.stroke, lineWidth: style?.lineWidth },
+        },
+        { useSourceGeometry: true, nativePoint, fillOpacity: style?.fillOpacity, dimOpacity },
+      ),
+    ),
+  );
 }
 
 function createHighlightLabels<T extends object>(
@@ -370,17 +493,35 @@ function createHighlightLabels<T extends object>(
     });
 }
 
-/** Selection uses original fields and intentionally allows a selector to match a whole series. */
-function selectHighlights<T extends object>(
-  data: T[],
-  annotations: Extract<RendererAnnotation<T, 'g2'>, { type: 'highlight' }>[],
+type SelectionTarget<T extends object> = {
+  fields: string[];
+  rows: T[];
+  matches: (row: object) => boolean;
+};
+
+function combineTargets<T extends object>(
+  annotation: DataHighlight<T>,
+  targets: SelectionTarget<T>[],
 ) {
+  return {
+    annotation,
+    targets,
+    rows: [...new Set(targets.flatMap(({ rows }) => rows))],
+    matches: (row: object) => targets.some((target) => target.matches(row)),
+  };
+}
+
+/** Keep individual selectors available so a union of observations is not mistaken for a series. */
+export function selectHighlights<T extends object>(
+  data: T[],
+  annotations: DataHighlight<T>[],
+): Selection<T>[] {
   const originals = new Set(data);
-  return annotations.map((annotation) => {
+  return annotations.flatMap((annotation) => {
     const targets = Array.isArray(annotation.data) ? annotation.data : [annotation.data];
     if (!targets.length) throw new Error('Invalid annotation: highlight needs target data.');
-    const selectors: ((row: object) => boolean)[] = [];
-    const rows = new Set<T>();
+    const exact = computedHighlights.has(annotation);
+    const resolved: SelectionTarget<T>[] = [];
     for (const target of targets) {
       if (
         !target ||
@@ -390,24 +531,17 @@ function selectHighlights<T extends object>(
       )
         throw new Error('Invalid annotation: highlight needs a nonempty original-field selector.');
       const entries = Object.entries(target);
-      if (entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
+      if (data.length && entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
         throw new Error('Invalid annotation: highlight contains an unknown field.');
       // Computed selections retain observation identity, including identical input rows.
-      const exact = computedHighlights.has(annotation);
-      const matchesRow = (row: object) =>
+      const matches = (row: object) =>
         exact && originals.has(row as T)
           ? row === target
           : entries.every(([key, value]) => (row as Record<string, unknown>)[key] === value);
-      selectors.push(matchesRow);
-      const matches = data.filter(matchesRow);
-      if (!matches.length) throw new Error('Invalid annotation: highlight matches no data.');
-      matches.forEach((row) => rows.add(row));
+      const rows = data.filter(matches);
+      if (rows.length) resolved.push({ fields: entries.map(([key]) => key), rows, matches });
     }
-    return {
-      annotation,
-      rows: [...rows],
-      matches: (row: object) => selectors.some((matches) => matches(row)),
-    };
+    return resolved.length ? [combineTargets(annotation, resolved)] : [];
   });
 }
 

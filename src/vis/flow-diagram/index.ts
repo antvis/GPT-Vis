@@ -1,7 +1,7 @@
 import { ExtensionCategory, Graph, HoverActivate, idOf, register, type NodeData } from '@antv/g6';
 import { getThemeObject } from '../../theme/g6';
 import type { GraphData, ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getGraphTitle } from '../../util';
+import { getGraphTitle, resolveContainer } from '../../util';
 
 /**
  * FlowDiagramConfig defines the configuration for rendering the flow diagram.
@@ -173,14 +173,7 @@ export const FlowDiagram = (options: VisualizationOptions): FlowDiagramInstance 
     const edgeTheme = appearance.edge.style;
 
     // Resolve container element
-    let containerEl: HTMLElement;
-    if (typeof container === 'string') {
-      const el = document.getElementById(container.replace(/^#/, ''));
-      if (!el) throw new Error(`Container element "${container}" not found`);
-      containerEl = el;
-    } else {
-      containerEl = container;
-    }
+    const containerEl = resolveContainer(container);
 
     containerEl.style.backgroundColor = backgroundColor;
 

@@ -24,13 +24,25 @@ The options remain flat: `label` contains the text and `style` controls appearan
 
 ## Label
 
-| Value    | Result                                                                                                                 |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Omitted  | Analysis annotations generate their default text. Drawing primitives have no generated label; `text` requires `label`. |
-| A string | Replace the generated text with the complete string.                                                                   |
-| `""`     | Hide the annotation label.                                                                                             |
+| Value    | Result                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Omitted  | Use the annotation's default. For example, `mean` shows a label, while `trendLine` draws only the line. |
+| A string | Show the supplied text instead of any default label.                                                    |
+| `""`     | Hide the annotation label.                                                                              |
+
+Drawing primitives do not generate labels. The `text` primitive requires `label`.
 
 `label` is always a string, not a style object or a template. Placeholders such as `{rank}` and `{value}` are not expanded. When an annotation generates one label per item, a custom string replaces each label with that same text. `group` uses one shared explanation for a custom label; `contribution` uses one combined explanation. `quadrant.labels` names the four regions separately, while `label: ""` hides all quadrant text.
+
+## Format
+
+Use a D3 `format` string for generated numbers, for example `{ type: 'rangeY', range: [0.1, 0.25], format: '.0%' }` displays `10%` and `25%`. Formatting does not change the bounds, custom text, date strings or ranks. For `target` it applies only to a fixed target; for `crossing`, only to a fixed threshold.
+
+## Range highlighting
+
+For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (since GPT-Vis `1.6.2`) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
+
+The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` affects only the background. Bounds are inclusive. Later highlights take precedence over earlier ones and over `thresholdHighlight`. Dynamic bands do not support this option; use `rangeInside` or `rangeOutside` to classify observations.
 
 ## Annotation style
 
@@ -48,12 +60,13 @@ The options remain flat: `label` contains the text and `style` controls appearan
 | `dimOpacity`    | `number`   | Opacity multiplier for unselected chart geometry; defaults to 0.16.      |
 | `size`          | `number`   | Marker size in pixels: circle radius; other shapes scale proportionally. |
 
-Color fields accept CSS color strings. Every type accepts `labelFill` and `labelFontSize`. Additional fields depend on the annotation:
+Color fields accept CSS color strings. Annotations in the table support `labelFill` and `labelFontSize`. Two annotations have no `label`: `dumbbell` only accepts `stroke`, `lineWidth` and `lineDash` in `style`, and `sideColumns` does not accept `style`.
 
 | Annotation types                                                                                                                                                     | Additional style fields                                    |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `text`                                                                                                                                                               | None                                                       |
-| `path`, `connector`, `mean`, `median`, `quantile`, `thresholdX`, `thresholdY`, `target`, `event`                                                                     | `stroke`, `lineWidth`, `lineDash`                          |
+| `path`, `connector`, `mean`, `median`, `quantile`, `trendLine`, `thresholdX`, `thresholdY`, `target`, `event`                                                        | `stroke`, `lineWidth`, `lineDash`                          |
+| `pareto`                                                                                                                                                          | `stroke`, `lineWidth`                                     |
 | `range`, `rangeX`, `rangeY`, `quadrant`                                                                                                                              | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `lineDash`   |
 | `point`, `centroid`, `crossing`                                                                                                                                      | `fill`, `stroke`, `lineWidth`, `size`                      |
 | `highlight`, `maxX`, `minX`, `maxY`, `minY`, `first`, `last`, `peak`, `valley`, `topN`, `bottomN`, `rangeInside`, `rangeOutside`, `outlier`, `group`, `contribution` | `fill`, `fillOpacity`, `stroke`, `lineWidth`, `dimOpacity` |
@@ -61,4 +74,4 @@ Color fields accept CSS color strings. Every type accepts `labelFill` and `label
 
 Generated parts consume the fields relevant to their geometry: quadrant fill controls regions and stroke controls dividers. Table and summary emphasis uses the fields supported by those renderers; it does not add chart markers or reference bands. Crossing markers retain their directional colors by default.
 
-Highlight preserves original series colors and borders unless explicitly overridden. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.
+Highlight preserves the original fill by default. Heatmaps add an outline in the theme's annotation text color and do not dim unselected cells. Use `style.stroke` and `style.dimOpacity` to override these defaults. Data label outlines are independent of annotation shape strokes. Use [themes](/docs/themes) for shared chart appearance, and [annotation examples](/examples/annotations) to inspect individual results.

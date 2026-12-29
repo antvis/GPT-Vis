@@ -1,3 +1,4 @@
+import { annotationsOption, appearanceOptions, titleOptions } from './chart-options';
 export const tableData = {
   id: 'table',
   name: 'Table',
@@ -70,19 +71,9 @@ export const tableData = {
             valueType: 'Object[]',
             description: "Table data. Each object's fields correspond to the table headers.",
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
+          ...titleOptions,
+          annotationsOption,
+          ...appearanceOptions,
         ],
       },
     ],

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GPTVis, ThemeSpec } from '../../../src';
 import { withChartTheme } from '../lib/chart-input';
 import { cn } from '../lib/cn';
-import { localizeSample } from '../lib/i18n';
+import { chartLocale, localizeSample } from '../lib/i18n';
 import { useInView } from '../lib/use-in-view';
 import { useLocale } from './I18nProvider';
 import styles from './live-chart.module.css';
@@ -129,7 +129,7 @@ export function LiveChart({
             height,
             theme: wrapperTheme,
             wrapper,
-            locale: locale === 'zh' ? 'zh-CN' : 'en-US',
+            locale: chartLocale(locale),
           });
           instance.current = chart;
           const current = latest.current;

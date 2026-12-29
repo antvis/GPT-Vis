@@ -1,15 +1,22 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  LineChartStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
 import {
   bindCrosshairAxisLabels,
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  createChart,
+  getAxis,
   getChartAnimation,
-  getColorLegend,
-  getLineHighlightState,
-  getSeriesHighlightByColorInteraction,
-  getSharedTooltipInteraction,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getState,
+  getTooltip,
 } from '../../util';
 
 /**
@@ -19,6 +26,7 @@ export type DualAxesSeriesItem = {
   type: 'line' | 'column';
   data: number[];
   axisYTitle?: string;
+  axisYFormat?: string;
 };
 
 /**
@@ -31,8 +39,9 @@ export interface DualAxesConfig {
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
-  style?: ThemeStyle & {
+  style?: LineChartStyle & {
     startAtZero?: boolean;
   };
 }
@@ -93,7 +102,7 @@ function transformData(series: DualAxesSeriesItem[], categories: string[]) {
  * ```
  */
 export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupCrosshairAxisLabels: (() => void) | null = null;
@@ -120,7 +129,6 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     }
 
     const cartesianAxisOptions = {
-      xType: 'category' as const,
       xValues: categories,
       axisXTitle,
       container,
@@ -130,7 +138,10 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
 
     const appearance = getThemeObject('dual-axes', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const cartesianAxis = getCartesianAxis(cartesianAxisOptions, rendererTheme);
+    const { axis: cartesianAxis, seriesAxis } = getAxis(
+      { ...cartesianAxisOptions, locale, chart: { type: 'dual-axes' } },
+      rendererTheme,
+    );
     const intervalMark = {
       fillOpacity: 0.86,
       columnWidthRatio: CHART_STYLE_DEFAULTS.intervalWidthRatio,
@@ -154,12 +165,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const data = transformData(series, categories);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Sort series: column first, then line (line rendered last appears on top)
     const sortedSeries = series
@@ -168,37 +174,33 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
         const order = ['column', 'line'];
         return order.indexOf(a.item.type) - order.indexOf(b.item.type);
       });
-    const seriesMeta = sortedSeries.map(({ item, originalIndex }, index) => ({
-      item,
-      yField: getSeriesField(originalIndex),
-      displayName: item.axisYTitle || getSeriesField(originalIndex),
-      color: colors[index % colors.length],
-    }));
+    const seriesMeta = sortedSeries.map(({ item, originalIndex }, index) => {
+      const color = colors[index % colors.length];
+      const yField = getSeriesField(originalIndex);
+      return {
+        item,
+        yField,
+        axis: { y: seriesAxis(item, color) },
+        displayName: item.axisYTitle || yField,
+        color,
+      };
+    });
     const seriesByField = new Map(
       seriesMeta.map(({ item, yField, displayName }) => [yField, { type: item.type, displayName }]),
     );
 
     // Create children configurations for each series
-    const children = seriesMeta.map(({ item, yField, displayName, color }) => {
-      const tooltip = {
-        items: [
-          (datum: Record<string, unknown>) => ({
-            name: displayName,
-            value: datum[yField],
-          }),
-        ],
-      };
+    const lineAnimation = getChartAnimation(hasRendered, { type: 'line', chart, style: lineMark });
+    const children = seriesMeta.map(({ item, yField, displayName, color, axis }) => {
+      const tooltip = getTooltip({
+        type: 'dual-axes',
+        tooltip: config.tooltip,
+        locale,
+        displayName,
+        yField,
+      });
 
       if (item.type === 'column') {
-        const axis = {
-          y: {
-            ...cartesianAxis.y,
-            title: item.axisYTitle || false,
-            titleFill: color,
-            titleFontWeight: 500,
-            ...rendererTheme.axis,
-          },
-        };
         return {
           type: 'interval',
           encode: {
@@ -210,23 +212,12 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             y: { nice: true, zero: startAtZero },
           },
           tooltip,
-          axis: { y: axis.y },
+          axis,
           style: { fill: color, ...intervalMark },
           animate: getChartAnimation(hasRendered, 'growInY'),
         };
       } else {
         const lineWidth = lineMark.lineWidth;
-        const axis = {
-          y: {
-            ...cartesianAxis.y,
-            title: item.axisYTitle || false,
-            position: 'right',
-            titleFill: color,
-            titleFontWeight: 500,
-            grid: false,
-            ...rendererTheme.axis,
-          },
-        };
         // line type
         return {
           type: 'line',
@@ -239,16 +230,15 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
             y: { independent: true, zero: startAtZero },
           },
           tooltip,
-          axis: { y: axis.y },
+          axis,
           style: { stroke: color, ...lineMark },
-          state: getLineHighlightState(lineWidth),
-          animate: getChartAnimation(hasRendered, 'pathIn'),
+          state: getState({ type: 'line', lineWidth }),
+          animate: lineAnimation,
         };
       }
     });
 
     const xAxis = cartesianAxis.x;
-    const legend = getColorLegend(series.length > 0);
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -256,7 +246,7 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
     const chartOptions: any = {
       type: 'view',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       children,
       axis: { x: xAxis },
       scale: {
@@ -266,33 +256,19 @@ export const DualAxes = (options: VisualizationOptions): DualAxesInstance => {
           range: seriesMeta.map(({ color }) => color),
         },
       },
-      legend:
-        legend === false
-          ? false
-          : {
-              color: {
-                ...legend.color,
-                labelFormatter: (value: string) => seriesByField.get(value)?.displayName || value,
-                itemMarker: (value: string) =>
-                  seriesByField.get(value)?.type === 'line' ? 'smooth' : 'rect',
-              },
-            },
-      interaction: {
-        tooltip: getSharedTooltipInteraction({ crosshairs: true }),
-        ...getSeriesHighlightByColorInteraction(),
-      },
+      legend: getLegend({ visible: series.length > 0, type: 'dual-axes', series: seriesByField }),
+      interaction: getInteraction({ type: 'dual-axes' }),
 
       theme: rendererTheme,
     };
 
     chart.options(chartOptions);
-    const lineYFields = seriesMeta
-      .filter(({ item }) => item.type === 'line')
-      .map(({ yField }) => yField);
-    if (lineYFields.length) {
+    const lineSeries = seriesMeta.filter(({ item }) => item.type === 'line');
+    if (lineSeries.length) {
       const currentChart = chart;
-      const cleanups = lineYFields.map((yField, index) =>
+      const cleanups = lineSeries.map(({ yField, axis }, index) =>
         bindCrosshairAxisLabels(currentChart, baseTheme, {
+          formatY: axis.y.labelFormatter,
           showXLabel: index === 0,
           useStandaloneYLabel: true,
           yAxisPosition: 'right',

@@ -3,7 +3,7 @@ import { annotationField, axisPosition, finiteValue, formatNumber } from '../uti
 import { path } from './path';
 
 export const target: AnnotationComponent<'target'> = {
-  g2: (annotations, { mapping }) =>
+  g2: (annotations, { mapping, locale }) =>
     annotations.flatMap((annotation) => {
       const field = annotationField(mapping, annotation.axis);
       if (annotation.target !== undefined && annotation.data !== undefined)
@@ -25,7 +25,7 @@ export const target: AnnotationComponent<'target'> = {
           annotation.label ??
           (annotation.target === undefined
             ? 'Target'
-            : `Target: ${formatNumber(annotation.target)}`),
+            : `Target: ${formatNumber(annotation.target, annotation.format, locale, field)}`),
         style: { lineDash: [4, 4], ...annotation.style },
       });
     }),

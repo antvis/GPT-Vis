@@ -12,7 +12,9 @@ export function resolveContainer(container: string | HTMLElement): HTMLElement {
         `Container element "${container}" cannot be resolved in a non-browser environment.`,
       );
     }
-    const el = document.querySelector<HTMLElement>(container);
+    // G2 also accepts bare IDs, including IDs that are not valid CSS selectors.
+    const id = container.startsWith('#') ? container.slice(1) : container;
+    const el = document.getElementById(id) ?? document.querySelector<HTMLElement>(container);
     if (!el) {
       throw new Error(`Container element "${container}" not found`);
     }

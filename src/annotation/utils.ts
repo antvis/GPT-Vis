@@ -1,14 +1,53 @@
 import type { ShapeComponent } from '@antv/g2';
 import type { getAnnotationDefaults } from '../theme/annotation';
-import type { Annotation, AnnotationData } from '../types/annotation';
+import type { Annotation, AnnotationData, NumericBounds } from '../types/annotation';
+import {
+  formatCompactNumber,
+  formatCoordinate,
+  resolveNumberFormatter,
+} from '../util/number-format';
 import type { Point } from './layout';
 import type { G2AnnotationContext } from './runtime/g2';
 
+/** A drawing anchor must select one observation, never the first of several matches. */
+export function selectUniqueAnchor<T extends object>(data: T[], selector: AnnotationData<T>) {
+  const entries = Object.entries(selector);
+  if (!entries.length) return undefined;
+  let match: T | undefined;
+  for (const row of data) {
+    if (!entries.every(([key, value]) => row[key as keyof T] === value)) continue;
+    if (match !== undefined) return undefined;
+    match = row;
+  }
+  return match;
+}
+
+/** Connected marks are drawable only when every required anchor resolves. */
+export function resolveAnchors<T>(
+  selectors: readonly T[],
+  locate: (selector: T) => Point | undefined,
+  { min, max = Infinity }: { min: number; max?: number },
+): Point[] | undefined {
+  if (selectors.length < min || selectors.length > max) return undefined;
+  const points: Point[] = [];
+  for (const selector of selectors) {
+    const point = locate(selector);
+    if (!point) return undefined;
+    points.push(point);
+  }
+  return points;
+}
+
+type SelectionSource<T extends object> = T[] | { data: T[]; selectorData?: T[] };
+
 /** Resolve original-field selectors without reordering or modifying business data. */
 export function selectRows<T extends object>(
-  data: T[],
+  source: SelectionSource<T>,
   selectors?: AnnotationData<T> | AnnotationData<T>[],
-) {
+  { allowUnmatched = false }: { allowUnmatched?: boolean } = {},
+): T[] {
+  const data: T[] = Array.isArray(source) ? source : source.data;
+  const selectorData: T[] = Array.isArray(source) ? data : (source.selectorData ?? data);
   if (selectors === undefined) return data;
   const targets = Array.isArray(selectors) ? selectors : [selectors];
   if (!targets.length) throw new Error('Invalid annotation: selection needs target data.');
@@ -22,12 +61,15 @@ export function selectRows<T extends object>(
     )
       throw new Error('Invalid annotation: selection needs a nonempty original-field selector.');
     const entries = Object.entries(target);
-    if (data.length && entries.some(([key]) => !data.some((row) => Object.hasOwn(row, key))))
+    if (
+      selectorData.length &&
+      entries.some(([key]) => !selectorData.some((row) => Object.hasOwn(row, key)))
+    )
       throw new Error('Invalid annotation: selection contains an unknown field.');
-    const matches = data.filter((row) =>
+    const matches = selectorData.filter((row) =>
       entries.every(([key, value]) => row[key as keyof T] === value),
     );
-    if (data.length && !matches.length)
+    if (!allowUnmatched && selectorData.length && !matches.length)
       throw new Error('Invalid annotation: selection matches no data.');
     matches.forEach((row) => selected.add(row));
   }
@@ -87,31 +129,23 @@ export function selectRank<T extends object>(
 }
 
 export function selectRange<T extends object>(
-  data: T[],
+  rows: T[],
   field: keyof T & string,
-  range: [number, number],
-  outside: boolean,
+  getBounds: (row: T) => NumericBounds | undefined,
+  matches: (value: number, bounds: NumericBounds) => boolean,
 ) {
-  if (
-    !Array.isArray(range) ||
-    range.length !== 2 ||
-    !range.every(Number.isFinite) ||
-    range[0] > range[1]
-  )
-    throw new Error('Invalid annotation: range needs two finite, ordered bounds.');
-  return numericRows(data, field)
-    .filter(({ value }) =>
-      outside ? value < range[0] || value > range[1] : value >= range[0] && value <= range[1],
-    )
-    .map(({ row }) => row);
+  return numericRows(rows, field).flatMap(({ row, value }) => {
+    const pair = getBounds(row);
+    return pair && matches(value, pair) ? [row] : [];
+  });
 }
 
 export function selectedRows<T extends object>(
-  data: T[],
+  source: SelectionSource<T>,
   selectors: AnnotationData<T> | AnnotationData<T>[],
 ) {
   if (selectors === undefined) throw new Error('Invalid annotation: selection needs target data.');
-  return selectRows(data, selectors);
+  return selectRows(source, selectors);
 }
 
 /** Compare neighbours within each series in business order. Missing values break sequences. */
@@ -242,11 +276,22 @@ export function axisRange<T extends object>(field: keyof T & string, bounds: unk
     throw new Error('Invalid annotation: range boundaries must have the same type.');
   if (typeof bounds[0] === 'number' && bounds[0] > bounds[1])
     throw new Error('Invalid annotation: numeric range bounds must be ordered.');
-  return { [field]: bounds } as Extract<Annotation<T>, { type: 'range' }>['data'];
+  return { [field]: bounds } as Extract<Annotation<T>, { type: 'range'; range?: never }>['data'];
 }
 
-export function formatNumber(value: number) {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+export function formatNumber(
+  value: unknown,
+  format?: string,
+  locale?: string,
+  field?: string,
+  source: 'input' | 'computed' = 'input',
+) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return String(value);
+  // A numeric time coordinate such as 2024 is not a measure to abbreviate.
+  const explicit = resolveNumberFormatter(format);
+  if (explicit) return explicit(value);
+  if (field === 'time') return source === 'computed' ? formatCoordinate(value) : String(value);
+  return formatCompactNumber(value, locale);
 }
 
 /** G2 and G6 share the native AntV scene and animation API. */

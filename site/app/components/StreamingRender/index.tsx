@@ -1,6 +1,7 @@
 'use client';
 
-import { useTranslation } from '../I18nProvider';
+import { chartLocale } from '../../lib/i18n';
+import { useLocale, useTranslation } from '../I18nProvider';
 
 import { GPTVis } from '@antv/gpt-vis';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -20,10 +21,12 @@ export default function StreamingRender(props: StreamingRenderProps) {
 
 function StreamingSession({ code, streaming, onComplete, maxHeight }: StreamingRenderProps) {
   const t = useTranslation();
+  const locale = useLocale();
   const [streamedCode, setStreamedCode] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
   const codePanelRef = useRef<HTMLDivElement>(null);
   const gptVisRef = useRef<GPTVis | null>(null);
+  const lastRendered = useRef('');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const progressRef = useRef(0);
   const userScrolledUpRef = useRef(false);
@@ -61,6 +64,18 @@ function StreamingSession({ code, streaming, onComplete, maxHeight }: StreamingR
     return () => clearInterval(scrollTimer);
   }, [streaming]);
 
+  // Restore the last complete slice even when the stream is paused or finished.
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const chart = new GPTVis({ container: containerRef.current, locale: chartLocale(locale) });
+    gptVisRef.current = chart;
+    if (lastRendered.current) chart.render(lastRendered.current);
+    return () => {
+      chart.destroy();
+      gptVisRef.current = null;
+    };
+  }, [locale]);
+
   // Start/stop streaming based on prop
   useEffect(() => {
     if (!streaming) {
@@ -70,7 +85,6 @@ function StreamingSession({ code, streaming, onComplete, maxHeight }: StreamingR
 
     stopStreaming();
     let i = progressRef.current;
-    let lastRendered = '';
 
     timerRef.current = setInterval(() => {
       i++;
@@ -82,13 +96,10 @@ function StreamingSession({ code, streaming, onComplete, maxHeight }: StreamingR
       const lastNewline = partial.lastIndexOf('\n');
       const renderSlice = isEnd ? partial : lastNewline > 0 ? partial.slice(0, lastNewline) : '';
 
-      if (renderSlice && renderSlice !== lastRendered && containerRef.current) {
-        if (!gptVisRef.current) {
-          gptVisRef.current = new GPTVis({ container: containerRef.current });
-        }
+      if (renderSlice && renderSlice !== lastRendered.current && gptVisRef.current) {
         try {
           gptVisRef.current.render(renderSlice);
-          lastRendered = renderSlice;
+          lastRendered.current = renderSlice;
         } catch {
           // partial syntax not yet parseable, ignore
         }
@@ -103,14 +114,6 @@ function StreamingSession({ code, streaming, onComplete, maxHeight }: StreamingR
 
     return stopStreaming;
   }, [streaming, code, stopStreaming, onComplete]);
-
-  useEffect(() => {
-    return () => {
-      stopStreaming();
-      gptVisRef.current?.destroy();
-      gptVisRef.current = null;
-    };
-  }, [stopStreaming]);
 
   return (
     <div className="w-full rounded-xl border border-gray-200 overflow-hidden bg-white">

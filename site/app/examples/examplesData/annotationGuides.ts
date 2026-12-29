@@ -1,4 +1,5 @@
 import type { ExampleOption } from '../components/ExampleGuide';
+import { SDK_AVAILABILITY } from '../sdk-availability';
 import type { AnalysisType } from './annotations';
 
 export const commonAnnotationOptions = [
@@ -17,15 +18,121 @@ export const commonAnnotationOptions = [
     description:
       'Reuse the shared style definition with the fields supported by this annotation type.',
   },
+  {
+    property: 'format',
+    valueType: 'string',
+    typeHref: '/docs/reference/annotation-options#format',
+    type: 'optional',
+    description: 'D3 format for numbers in generated labels. Custom text stays unchanged.',
+  },
 ] satisfies readonly ExampleOption[];
 
 export function getAnnotationOptions(type: AnalysisType): readonly ExampleOption[] {
-  return commonAnnotationOptions.map((option) =>
-    option.property === 'style' ? { ...option, valueType: `AnnotationStyle<'${type}'>` } : option,
-  );
+  if (type === 'sideColumns') return [];
+  if (type === 'dumbbell')
+    return [{ ...commonAnnotationOptions[1], valueType: "AnnotationStyle<'dumbbell'>" }];
+  const numeric = !['topN', 'bottomN', 'group', 'centroid', 'trendLine'].includes(type);
+  return commonAnnotationOptions
+    .filter((option) => option.property !== 'format' || numeric)
+    .map((option) =>
+      option.property === 'style' ? { ...option, valueType: `AnnotationStyle<'${type}'>` } : option,
+    );
 }
 
+const axisRangeGuide = {
+  useCases: [
+    'Show a meaningful interval along an axis.',
+    'Highlight the part of a line or bar inside the interval.',
+  ],
+  notes: [
+    'The unselected axis spans the plot. Numeric bounds must be finite and ordered.',
+    'Both endpoints are included. On bar charts, X selects categories and Y selects values.',
+    'Use style.fill to set the highlight color and style.fillOpacity: 0 to hide the background.',
+  ],
+  options: [
+    {
+      property: 'range',
+      valueType: '[number, number] | [string, string]',
+      type: 'required',
+      description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
+    },
+    {
+      property: 'highlight',
+      valueType: 'boolean',
+      type: 'optional',
+      defaultValue: 'false',
+      sdkAvailability: SDK_AVAILABILITY.rangeHighlight,
+      description:
+        'Recolor line segments, points and parts of bars inside the bounds. Area fills stay unchanged.',
+    },
+  ],
+} as const;
+
+const intervalGuide = {
+  useCases: [
+    'Emphasize values within or beyond a reference interval.',
+    'Keep the bounds visible while highlighting observations.',
+  ],
+  notes: [
+    'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Heatmaps and tables highlight cells without a reference band.',
+    'Dynamic bands are line-only. Missing bounds break the band, and dimOpacity affects unselected points, not the source line.',
+    'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
+  ],
+  options: [
+    {
+      property: 'range',
+      valueType: '[number, number] | [string | number, number, number][]',
+      type: 'required',
+      description:
+        'Use fixed [lower, upper] bounds, or on line charts pass [x, lower, upper] samples. Match the exact source X values.',
+    },
+    {
+      property: 'data',
+      valueType: 'Selection | TableMapping',
+      type: 'optional',
+      description: 'Optional chart selection; tables require a calculation mapping.',
+    },
+  ],
+} satisfies {
+  useCases: readonly string[];
+  notes: readonly string[];
+  options: readonly ExampleOption[];
+};
+
 export const annotationGuides = {
+  dumbbell: {
+    useCases: ['Compare before and after values across categories.'],
+    notes: [
+      'Use a string Y and two distinct groups per category. Ties keep both points without a line.',
+    ],
+    options: [],
+  },
+  sideColumns: {
+    useCases: [
+      'Show sample sizes alongside the values they describe.',
+      'Show the gap between each actual value and its target on a bullet chart.',
+    ],
+    notes: [
+      'Supply the field values in the data. For example, calculate each gap before rendering.',
+      'Side columns do not add tooltip entries, even when space is too limited to show them.',
+    ],
+    options: [
+      {
+        property: 'columns',
+        valueType: "{ field: string; title?: string; align?: 'left' | 'center' | 'right' }[]",
+        type: 'required',
+        description:
+          'Choose a field for each column. Set title to an empty string to hide its heading.',
+      },
+      {
+        property: 'columns[].align',
+        valueType: "'left' | 'center' | 'right'",
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.sideColumnAlign,
+        description: 'Align text in columns to the right of the plot. Defaults to left.',
+      },
+    ],
+  },
   maxX: {
     useCases: [
       'Identify the boundary observations on a numeric or time axis.',
@@ -120,11 +227,12 @@ export const annotationGuides = {
   },
   last: {
     useCases: [
-      'Mark the start or end of the input sequence.',
-      'Explain the first or last observation after selection.',
+      'Mark the latest available observation in each series.',
+      'Explain the final observation in a filtered selection.',
     ],
     notes: [
-      'Uses filtered input order, without sorting by X. Across multiple series, selection is overall rather than per series.',
+      'Without data, selects each visible series’ last valid observation in input order. Heatmaps select one final valid cell, not one per row or column.',
+      'With data, selects only the last matching observation in input order across all series. No X sorting is applied.',
     ],
     options: [
       {
@@ -286,6 +394,21 @@ export const annotationGuides = {
       },
     ],
   },
+  pareto: {
+    useCases: ['Show which ranked causes account for a target share of the total.'],
+    notes: [
+      'Pass ranked column shares that sum to 1. GPT-Vis adds them in display order to draw the cumulative line.',
+      'The first cumulative observation at or above the threshold is marked. Hiding the cumulative line also hides its marker and guide.',
+    ],
+    options: [
+      {
+        property: 'threshold',
+        valueType: 'number',
+        type: 'required',
+        description: 'Inclusive cutoff from 0 to 1.',
+      },
+    ],
+  },
   mean: {
     useCases: [
       'Put individual measurements in statistical context.',
@@ -388,6 +511,21 @@ export const annotationGuides = {
       },
     ],
   },
+  trendLine: {
+    useCases: ['Compare the overall trend with the trend in each facet.'],
+    notes: [
+      'The line spans the observed X range. It requires at least two distinct X values.',
+      'Point colors do not split the fit. Toggling groups in the legend rescales the axes and refits the line to the visible points.',
+    ],
+    options: [
+      {
+        property: 'method',
+        valueType: "'linear'",
+        type: 'optional',
+        description: 'Fit Y on X by ordinary least squares with an intercept. Defaults to linear.',
+      },
+    ],
+  },
   centroid: {
     useCases: [
       'Show the calculated center of a scatter distribution.',
@@ -416,7 +554,7 @@ export const annotationGuides = {
         valueType: 'boolean',
         type: 'optional',
         description: 'Animate the marker halo; respects reduced-motion preferences.',
-        defaultValue: 'false',
+        defaultValue: 'true',
       },
     ],
   },
@@ -451,6 +589,13 @@ export const annotationGuides = {
         valueType: 'number',
         type: 'required',
         description: 'Finite numeric reference value.',
+      },
+      {
+        property: 'span',
+        valueType: '[number, number] | [string, string]',
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.thresholdYSpan,
+        description: 'Logical X-axis endpoints of the line. Omit to span the plot.',
       },
     ],
   },
@@ -522,84 +667,10 @@ export const annotationGuides = {
       },
     ],
   },
-  rangeX: {
-    useCases: [
-      'Show a meaningful interval along an axis.',
-      'Keep a reference region behind the observations.',
-    ],
-    notes: ['The unselected axis spans the plot. Numeric bounds must be finite and ordered.'],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number] | [string, string]',
-        type: 'required',
-        description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
-      },
-    ],
-  },
-  rangeY: {
-    useCases: [
-      'Show a meaningful interval along an axis.',
-      'Keep a reference region behind the observations.',
-    ],
-    notes: ['The unselected axis spans the plot. Numeric bounds must be finite and ordered.'],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number] | [string, string]',
-        type: 'required',
-        description: 'Ordered numeric bounds, or time/category boundaries on the selected axis.',
-      },
-    ],
-  },
-  rangeInside: {
-    useCases: [
-      'Emphasize values within or beyond a reference interval.',
-      'Keep the bounds visible while highlighting observations.',
-    ],
-    notes: [
-      'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Tables highlight cells without a reference band.',
-      'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
-    ],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number]',
-        type: 'required',
-        description: 'Ordered finite numeric bounds.',
-      },
-      {
-        property: 'data',
-        valueType: 'Selection | TableMapping',
-        type: 'optional',
-        description: 'Optional chart selection; tables require a calculation mapping.',
-      },
-    ],
-  },
-  rangeOutside: {
-    useCases: [
-      'Emphasize values within or beyond a reference interval.',
-      'Keep the bounds visible while highlighting observations.',
-    ],
-    notes: [
-      'rangeInside includes both endpoints; rangeOutside selects values strictly beyond the bounds. Tables highlight cells without a reference band.',
-      'Tables require data.field for calculation; data.row limits candidates and data.column selects the emphasized column.',
-    ],
-    options: [
-      {
-        property: 'range',
-        valueType: '[number, number]',
-        type: 'required',
-        description: 'Ordered finite numeric bounds.',
-      },
-      {
-        property: 'data',
-        valueType: 'Selection | TableMapping',
-        type: 'optional',
-        description: 'Optional chart selection; tables require a calculation mapping.',
-      },
-    ],
-  },
+  rangeX: axisRangeGuide,
+  rangeY: axisRangeGuide,
+  rangeInside: intervalGuide,
+  rangeOutside: intervalGuide,
   quadrant: {
     useCases: [
       'Divide a scatter plot into four decision regions.',
@@ -621,6 +692,14 @@ export const annotationGuides = {
         type: 'optional',
         description: 'Names for topRight, topLeft, bottomLeft, and bottomRight.',
       },
+      {
+        property: 'highlight',
+        valueType: "'topRight' | 'topLeft' | 'bottomLeft' | 'bottomRight'",
+        type: 'optional',
+        sdkAvailability: SDK_AVAILABILITY.quadrantHighlight,
+        description:
+          'Shade one region and keep the dividers and labels. Omit to shade all four regions.',
+      },
     ],
   },
   event: {
@@ -629,14 +708,17 @@ export const annotationGuides = {
       'Align a supplied event position with a trend.',
     ],
     notes: [
-      'Events are supplied by the caller, not detected. Use positions or selectors that identify a unique observation.',
+      'Events are supplied by the caller, not detected. Unresolved or ambiguous observation selectors are skipped.',
+      'On line and area charts, supplying only the event-axis position marks the line and reads each series where it intersects that line.',
+      'A full coordinate marks the supplied point without snapping it to a series. A unique observation selector marks the visible source point.',
+      'Explicit points replace automatic intersections on the same event line. For only a reference line, use path; for only a point, use point.',
     ],
     options: [
       {
         property: 'data',
         valueType: 'Selection',
         type: 'required',
-        description: 'Event positions or unique original-data selectors.',
+        description: 'Axis positions, complete coordinates, or unique original-data selectors.',
       },
       {
         property: 'axis',
@@ -655,6 +737,7 @@ export const annotationGuides = {
     notes: [
       'Line and area only, with unstacked series. Use either a finite threshold or exactly two source-series selectors.',
       'Missing observations break crossings. Direction compares the first selected series against the second.',
+      'Crossing markers have no coordinate readouts or labels by default. Set label to add an explanation.',
     ],
     options: [
       {
@@ -682,7 +765,7 @@ export const annotationGuides = {
         valueType: 'boolean',
         type: 'optional',
         description: 'Animate the marker halo; respects reduced-motion preferences.',
-        defaultValue: 'false',
+        defaultValue: 'true',
       },
     ],
   },

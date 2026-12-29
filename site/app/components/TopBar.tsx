@@ -2,11 +2,10 @@
 
 import { useTranslation } from './I18nProvider';
 
-import { BookOpen, House, Images, LayoutGrid, Menu, Palette } from 'lucide-react';
+import { BookOpen, House, Images, LayoutGrid, Menu, Palette, Tag } from 'lucide-react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
-import packageInfo from '../../../package.json';
 import { stripLocale } from '../lib/i18n';
 import { GithubIcon } from './GithubIcon';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -27,20 +26,34 @@ function subscribeToScroll(onChange: () => void) {
 const isScrolled = () => window.scrollY > 12;
 const serverIsScrolled = () => false;
 
-export function TopBar() {
+export function TopBar({ releaseVersion }: { releaseVersion?: string }) {
   const t = useTranslation();
   const pathname = stripLocale(usePathname());
   const scrolled = useSyncExternalStore(subscribeToScroll, isScrolled, serverIsScrolled);
   const current = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  const onReleases = pathname === '/releases' || pathname.startsWith('/releases/');
   return (
     <>
-      <header className="site-header" data-blended={pathname === '/' && !scrolled}>
+      <header className="site-header" data-blended={(pathname === '/' || onReleases) && !scrolled}>
         <div className="site-header-inner">
-          <Link href="/" className="site-brand" aria-label={t('GPT-Vis home')}>
-            <Image src="/gpt-vis-logo.png" alt="" width={32} height={32} />
-            <strong>GPT-Vis</strong>
-            <span>{packageInfo.version}</span>
-          </Link>
+          <div className="site-brand-group">
+            <Link href="/" className="site-brand" aria-label={t('GPT-Vis home')}>
+              <Image src="/gpt-vis-logo.png" alt="" width={32} height={32} />
+              <strong>GPT-Vis</strong>
+            </Link>
+            <div className="site-release-meta">
+              {releaseVersion && <span className="site-release-version">{releaseVersion}</span>}
+              <Link
+                href="/releases"
+                className="site-icon-link"
+                title={t('Release notes')}
+                aria-label={t('Release notes')}
+                aria-current={pathname === '/releases' ? 'page' : undefined}
+              >
+                <Tag className="size-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
           <nav className="site-desktop-nav" aria-label={t('Home navigation')}>
             <Link href="/" aria-current={current('/') ? 'page' : undefined}>
               <House className="size-3.5" aria-hidden="true" />
@@ -96,6 +109,10 @@ export function TopBar() {
                   {t(item.label)}
                 </Link>
               ))}
+              <Link href="/releases" aria-current={pathname === '/releases' ? 'page' : undefined}>
+                <Tag className="size-4" aria-hidden="true" />
+                {t('Release notes')}
+              </Link>
             </nav>
           </details>
         </div>

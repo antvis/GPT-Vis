@@ -5,12 +5,11 @@ on:
     tags:
       - '[0-9]*.[0-9]*.[0-9]*'
 
-permissions:
-  id-token: write
-  contents: read
-
 jobs:
   release:
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +17,12 @@ jobs:
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Validate stable release notes
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: node site/scripts/release-notes.mjs check "$VERSION"
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -31,9 +36,39 @@ jobs:
         run: pnpm build
 
       - name: Publish to NPM
+        env:
+          VERSION: ${{ github.ref_name }}
         run: |
-          if [[ "${{ github.ref_name }}" == *"-beta"* ]]; then
+          if [[ "$VERSION" == *"-beta"* ]]; then
             npm publish --access public --tag beta
           else
             npm publish --access public
           fi
+
+  announce:
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Create GitHub Release from reviewed notes
+        env:
+          VERSION: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: node site/scripts/announce-release.mjs "$VERSION"
+
+  deploy-site:
+    needs: announce
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: refs/heads/ai

@@ -4,7 +4,7 @@ import { ChartPreview } from '@/app/components/ChartPreview';
 
 ## JSON configuration <a id="json-config" />
 
-A configuration must contain a `type` matching one of the [26 supported chart types](/docs/charts). Data fields depend on that type.
+A configuration must contain a `type` matching one of the [supported chart types](/docs/charts). Data fields depend on that type.
 
 ```typescript
 chart.render({
@@ -54,6 +54,7 @@ Pass the string directly to `chart.render(syntax)`. During streaming, send the f
 - Write a property as `key value` or `key: value`.
 - Use `-` for array items and indentation for their properties.
 - Quote text containing spaces. Quoted values stay strings, including `"2026"` and `"true"`.
+- Inside quotes, use `\n` for a line break and `\\` for a literal backslash. In a heatmap, `label "Orders\nz -3.5"` in a data row creates two lines of cell text.
 - Indent `children` under its parent item for hierarchical charts.
 - Put visual overrides under `style`; keep data and layout options at their documented level.
 
@@ -98,7 +99,7 @@ Use the [chart reference](/docs/charts) to find a complete example for your data
 
 ## Text summaries
 
-Summary uses T8 text syntax, rather than ordinary chart JSON. Pass the text to `render()` and use the constructor’s theme configuration for its appearance. See [Summary examples](/examples/summary).
+Pass T8 text directly to `render()` without a `vis` prefix. To specify a theme or style for one summary, use `{ type: 'summary', text, theme, style }` with the same T8 text. See [Summary examples](/examples/summary).
 
 ## Themes and local styles
 
@@ -106,19 +107,16 @@ Pass a reusable theme configuration to the constructor for report-wide styling. 
 
 ## Annotations
 
-Supported charts accept an `annotations` array in JSON or the equivalent nested Syntax. Keep calculation options outside annotation `data`; see [annotation configurations and chart support](/docs/annotations). Summary can also accept `{ type: "summary", text, annotations }` when text highlighting is needed; its `text` remains T8.
+Use a JSON configuration to add an `annotations` array to a supported chart. Chart Syntax does not support the `annotations` array. Keep calculation options outside annotation `data`; see [annotation configurations and chart support](/docs/annotations). For Summary highlights, use `{ type: "summary", text, annotations }` and keep the `text` in T8.
 
-```text
-vis line
-data
-  - time 1
-    value 20
-  - time 2
-    value 50
-  - time 3
-    value 30
-annotations
-  - type mean
-  - type thresholdY
-    threshold 40
+```json
+{
+  "type": "line",
+  "data": [
+    { "time": 1, "value": 20 },
+    { "time": 2, "value": 50 },
+    { "time": 3, "value": 30 }
+  ],
+  "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
+}
 ```

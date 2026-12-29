@@ -1,10 +1,50 @@
 import type { ComponentType } from 'react';
+import * as agentRetryCost from '../../content/gallery/cases/agent-retry-cost';
+import agentRetryCostPreview from '../../content/gallery/cases/agent-retry-cost/preview.webp';
 import * as autumnCityClimate from '../../content/gallery/cases/autumn-city-climate';
 import autumnCityClimatePreview from '../../content/gallery/cases/autumn-city-climate/preview.webp';
+import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
+import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
+import * as busWait from '../../content/gallery/cases/bus-wait';
+import busWaitPreview from '../../content/gallery/cases/bus-wait/preview.webp';
+import * as campusBudget from '../../content/gallery/cases/campus-budget';
+import campusBudgetPreview from '../../content/gallery/cases/campus-budget/preview.webp';
+import * as campusJobSkillDemand from '../../content/gallery/cases/campus-job-skill-demand';
+import campusJobSkillDemandPreview from '../../content/gallery/cases/campus-job-skill-demand/preview.webp';
+import * as chinaCrudeOilDashboard from '../../content/gallery/cases/china-crude-oil-dashboard';
+import chinaCrudeOilDashboardPreview from '../../content/gallery/cases/china-crude-oil-dashboard/preview.webp';
+import * as coffeeGrowthContribution from '../../content/gallery/cases/coffee-growth-contribution';
+import coffeeGrowthContributionPreview from '../../content/gallery/cases/coffee-growth-contribution/preview.webp';
+import * as cveKevExploitationGap from '../../content/gallery/cases/cve-kev-exploitation-gap';
+import cveKevExploitationGapPreview from '../../content/gallery/cases/cve-kev-exploitation-gap/preview.webp';
 import * as demoCommunityReport from '../../content/gallery/cases/demo-community-report';
 import demoCommunityReportPreview from '../../content/gallery/cases/demo-community-report/preview.webp';
 import * as demoRetailDashboard from '../../content/gallery/cases/demo-retail-dashboard';
 import demoRetailDashboardPreview from '../../content/gallery/cases/demo-retail-dashboard/preview.webp';
+import * as detectionThresholdAudit from '../../content/gallery/cases/detection-threshold-audit';
+import detectionThresholdAuditPreview from '../../content/gallery/cases/detection-threshold-audit/preview.webp';
+import * as energyTransitionPaths from '../../content/gallery/cases/energy-transition-paths';
+import energyTransitionPathsPreview from '../../content/gallery/cases/energy-transition-paths/preview.webp';
+import * as fcmLighting from '../../content/gallery/cases/fcm-lighting-segmentation';
+import fcmLightingPreview from '../../content/gallery/cases/fcm-lighting-segmentation/preview.webp';
+import * as insideCodex from '../../content/gallery/cases/inside-codex';
+import insideCodexPreview from '../../content/gallery/cases/inside-codex/preview.webp';
+import * as jerseyCityBikePeaks from '../../content/gallery/cases/jersey-city-bike-peaks';
+import jerseyCityBikePeaksPreview from '../../content/gallery/cases/jersey-city-bike-peaks/preview.webp';
+import * as kaoyanRegistrationTurningPoint from '../../content/gallery/cases/kaoyan-registration-turning-point';
+import kaoyanRegistrationTurningPointPreview from '../../content/gallery/cases/kaoyan-registration-turning-point/preview.webp';
+import * as libraryUsage from '../../content/gallery/cases/library-usage';
+import libraryUsagePreview from '../../content/gallery/cases/library-usage/preview.webp';
+import * as llmServingEnginesPulse from '../../content/gallery/cases/llm-serving-engines-pulse';
+import llmServingEnginesPulsePreview from '../../content/gallery/cases/llm-serving-engines-pulse/preview.webp';
+import * as capacityShift from '../../content/gallery/cases/performance-capacity-shift';
+import capacityShiftPreview from '../../content/gallery/cases/performance-capacity-shift/preview.webp';
+import * as reviewClock from '../../content/gallery/cases/pr-review-clock';
+import reviewClockPreview from '../../content/gallery/cases/pr-review-clock/preview.webp';
+import * as pythonAiSdkPulse from '../../content/gallery/cases/python-ai-sdk-pulse';
+import pythonAiSdkPulsePreview from '../../content/gallery/cases/python-ai-sdk-pulse/preview.webp';
+import * as pythonWhoMaintains from '../../content/gallery/cases/python-who-maintains';
+import pythonWhoMaintainsPreview from '../../content/gallery/cases/python-who-maintains/preview.webp';
 import * as seeconf2026100 from '../../content/gallery/cases/seeconf-2026-100';
 import seeconf2026100Preview from '../../content/gallery/cases/seeconf-2026-100/preview.webp';
 import * as seeconf2026101 from '../../content/gallery/cases/seeconf-2026-101';
@@ -159,6 +199,10 @@ import * as seeconf202698 from '../../content/gallery/cases/seeconf-2026-98';
 import seeconf202698Preview from '../../content/gallery/cases/seeconf-2026-98/preview.webp';
 import * as seeconf202699 from '../../content/gallery/cases/seeconf-2026-99';
 import seeconf202699Preview from '../../content/gallery/cases/seeconf-2026-99/preview.webp';
+import * as steamIndiePricing from '../../content/gallery/cases/steam-indie-pricing';
+import steamIndiePricingPreview from '../../content/gallery/cases/steam-indie-pricing/preview.webp';
+import * as winterDaylight from '../../content/gallery/cases/winter-daylight';
+import winterDaylightPreview from '../../content/gallery/cases/winter-daylight/preview.webp';
 import seeConfCollection from '../../content/gallery/collections/seeconf-2026.json';
 import type {
   GalleryCollection,
@@ -175,9 +219,24 @@ type GalleryWorkModule = {
 };
 
 const cases = {
+  'cve-kev-exploitation-gap': [cveKevExploitationGap, cveKevExploitationGapPreview],
+  'china-crude-oil-dashboard': [chinaCrudeOilDashboard, chinaCrudeOilDashboardPreview],
+  'inside-codex': [insideCodex, insideCodexPreview],
+  'python-ai-sdk-pulse': [pythonAiSdkPulse, pythonAiSdkPulsePreview],
+  'bfcl-tool-calling-gap': [bfclToolCallingGap, bfclToolCallingGapPreview],
+  'pr-review-clock': [reviewClock, reviewClockPreview],
+  'winter-daylight': [winterDaylight, winterDaylightPreview],
+  'fcm-lighting-segmentation': [fcmLighting, fcmLightingPreview],
+  'detection-threshold-audit': [detectionThresholdAudit, detectionThresholdAuditPreview],
+  'library-usage': [libraryUsage, libraryUsagePreview],
+  'llm-serving-engines-pulse': [llmServingEnginesPulse, llmServingEnginesPulsePreview],
+  'agent-retry-cost': [agentRetryCost, agentRetryCostPreview],
+  'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
   'autumn-city-climate': [autumnCityClimate, autumnCityClimatePreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
+  'energy-transition-paths': [energyTransitionPaths, energyTransitionPathsPreview],
+  'jersey-city-bike-peaks': [jerseyCityBikePeaks, jerseyCityBikePeaksPreview],
   'seeconf-2026-28': [seeconf202628, seeconf202628Preview],
   'seeconf-2026-29': [seeconf202629, seeconf202629Preview],
   'seeconf-2026-30': [seeconf202630, seeconf202630Preview],
@@ -255,6 +314,16 @@ const cases = {
   'seeconf-2026-102': [seeconf2026102, seeconf2026102Preview],
   'seeconf-2026-103': [seeconf2026103, seeconf2026103Preview],
   'seeconf-2026-104': [seeconf2026104, seeconf2026104Preview],
+  'campus-budget': [campusBudget, campusBudgetPreview],
+  'campus-job-skill-demand': [campusJobSkillDemand, campusJobSkillDemandPreview],
+  'coffee-growth-contribution': [coffeeGrowthContribution, coffeeGrowthContributionPreview],
+  'performance-capacity-shift': [capacityShift, capacityShiftPreview],
+  'bus-wait': [busWait, busWaitPreview],
+  'kaoyan-registration-turning-point': [
+    kaoyanRegistrationTurningPoint,
+    kaoyanRegistrationTurningPointPreview,
+  ],
+  'python-who-maintains': [pythonWhoMaintains, pythonWhoMaintainsPreview],
 } satisfies Record<string, [GalleryWorkModule, GalleryThumbnail]>;
 
 const entries = Object.entries(cases);

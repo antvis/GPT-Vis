@@ -197,4 +197,34 @@ describe('SSR render', () => {
     expect(vis.toBuffer()).toImageEqual('__tests__/snapshot', 'radar-custom-style');
     vis.destroy();
   });
+
+  it.each([false, true])('radar with a zero dimension, align=%s', async (align) => {
+    const vis = await render({
+      type: 'radar',
+      align,
+      data: [
+        { name: 'Speed', value: 0 },
+        { name: 'Power', value: align ? 0 : 60 },
+        { name: 'Range', value: align ? 0 : 70 },
+      ],
+    });
+
+    expect(vis.toBuffer().length).toBeGreaterThan(0);
+    vis.destroy();
+  });
+
+  it.each([false, true])('radar with positive and negative values, align=%s', async (align) => {
+    const vis = await render({
+      type: 'radar',
+      align,
+      data: [
+        { name: 'Q1', value: 24 },
+        { name: 'Q2', value: -12 },
+        { name: 'Q3', value: 8 },
+      ],
+    });
+
+    expect(vis.toBuffer().length).toBeGreaterThan(0);
+    vis.destroy();
+  });
 });

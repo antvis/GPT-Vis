@@ -1,53 +1,124 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
+import { parseKeyValue } from '../../syntax/parser';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+  WithFields,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
+  createChart,
+  getAxis,
   getChartAnimation,
-  getColorLegend,
-  getPointHighlightState,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getLegend,
+  getState,
+  getTooltip,
+  panelColor,
+  renderChart,
+  type PanelContext,
 } from '../../util';
 
 /**
  * ScatterDataItem is the type for each data item in the scatter chart.
  */
-export type ScatterDataItem = {
+export type ScatterDataItem<Y extends number | string = number> = {
   x: number;
-  y: number;
+  y: Y;
   group?: string;
+  /** Optional positive observation value (e.g. population) for point area, not a pixel radius. */
+  size?: number;
+  /** Null uses the numeric coordinate. An empty string hides this point's label. */
+  label?: string | number | null;
 };
 
-/** Accept business fields without requiring caller interfaces to have an index signature. */
-type ScatterRow = ScatterDataItem | (ScatterDataItem & Record<string, unknown>);
+type ScatterDatum = ScatterDataItem | ScatterDataItem<string>;
+type AnnotationRow = ScatterDataItem<number | string> & Record<string, unknown>;
 
-/** Distribute row alternatives so custom selector and weight fields remain available. */
-type ScatterAnnotation<T extends ScatterDataItem> = T extends ScatterDataItem
-  ? RendererAnnotation<T, 'g2', 'scatter'>
-  : never;
+// Require a coordinate policy whenever the registry enables another scatter annotation.
+const axisPolicy = {
+  sideColumns: 'category',
+  dumbbell: 'category',
+  centroid: 'numeric',
+  trendLine: 'numeric',
+  quadrant: 'numeric',
+  minY: 'numeric',
+  maxY: 'numeric',
+  thresholdY: 'numeric',
+  thresholdHighlight: 'numeric',
+  rangeInside: 'numeric',
+  rangeOutside: 'numeric',
+  topN: 'numeric',
+  bottomN: 'numeric',
+  outlier: 'numeric',
+  contribution: 'numeric',
+  mean: 'inferX',
+  median: 'inferX',
+  quantile: 'inferX',
+  target: 'inferX',
+  path: 'both',
+  range: 'both',
+  connector: 'both',
+  point: 'both',
+  text: 'both',
+  highlight: 'both',
+  thresholdX: 'both',
+  rangeX: 'both',
+  rangeY: 'both',
+  minX: 'both',
+  maxX: 'both',
+  first: 'both',
+  last: 'both',
+  group: 'both',
+} as const satisfies Record<
+  RendererAnnotation<AnnotationRow, 'g2', 'scatter'>['type'],
+  'category' | 'numeric' | 'inferX' | 'both'
+>;
+type Policy = typeof axisPolicy;
+type ForAxis<P extends Policy[keyof Policy]> = {
+  [K in keyof Policy]: Policy[K] extends P ? K : never;
+}[keyof Policy];
+type CategoryAnnotations<A> =
+  | Extract<A, { type: ForAxis<'both' | 'category'> }>
+  | (Extract<A, { type: Exclude<ForAxis<'inferX'>, 'target'> }> & { axis?: 'x' })
+  | (Extract<A, { type: 'target' }> & { axis?: 'x'; target: number });
+type ScatterAnnotation<T extends ScatterDatum> =
+  T extends ScatterDataItem<string>
+    ? CategoryAnnotations<RendererAnnotation<T, 'g2', 'scatter'>>
+    : Exclude<RendererAnnotation<T, 'g2', 'scatter'>, { type: ForAxis<'category'> }>;
 
 /**
  * ScatterConfig defines the configuration for rendering the scatter chart.
  */
-export interface ScatterConfig<T extends ScatterDataItem = ScatterRow> {
+export interface ScatterConfig<T extends ScatterDatum = WithFields<ScatterDataItem>> {
   type?: 'scatter';
-  data: T[];
+  data: WithFields<T>[];
+  annotations?: ScatterAnnotation<T>[];
   title?: string;
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisXFormat?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
-  annotations?: ScatterAnnotation<T>[];
+  label?: DataLabelConfig;
 }
 
 /**
  * ScatterInstance represents a scatter chart instance with render and destroy methods.
  */
 export interface ScatterInstance {
-  render: <T extends ScatterDataItem>(config: ScatterConfig<T>) => void;
+  render: <T extends ScatterDatum>(config: ScatterConfig<T>) => void;
   destroy: () => void;
 }
 
@@ -75,8 +146,10 @@ export interface ScatterInstance {
  * scatter.destroy();
  * ```
  */
-export const Scatter = (options: VisualizationOptions): ScatterInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+export const Scatter = (options: VisualizationOptions): ScatterInstance => createScatter(options);
+
+export function createScatter(options: VisualizationOptions, panel?: PanelContext) {
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let hasRendered = false;
   let cleanupAnnotations: (() => void) | undefined;
@@ -84,16 +157,22 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
   /**
    * Render the scatter chart with the given configuration.
    */
-  const render = <T extends ScatterDataItem>(config: ScatterConfig<T>): void => {
+  const render = <T extends ScatterDatum>(config: ScatterConfig<T>, syntax?: string): void => {
     const {
-      data = [],
+      data: rows = [],
       theme = chartTheme,
       title,
       subtitle,
       axisXTitle,
       axisYTitle,
+      label,
+      annotations: requestedAnnotations,
       style: localStyle = {},
     } = config;
+
+    const data = syntax && hasPendingPoint(rows, syntax) ? rows.slice(0, -1) : rows;
+    const category = hasScatterCategories(data);
+    const annotations = resolveScatterAnnotations<AnnotationRow>(requestedAnnotations, category);
 
     // Clean up previous chart if exists
     if (chart) {
@@ -101,97 +180,100 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
       chart.destroy();
     }
 
-    // Get colors from style.palette or theme defaults
-    const hasGroupField = data.length > 0 && data[0]?.group !== undefined;
+    const hasGroupField = category
+      ? data.some(({ group }) => group !== undefined)
+      : data[0]?.group !== undefined;
     const appearance = getThemeObject('scatter', theme, localStyle);
     const { theme: rendererTheme } = appearance;
-    const pointStyle = {
-      shape: 'point',
-      size: CHART_STYLE_DEFAULTS.scatterPointSize,
-      lineWidth: CHART_STYLE_DEFAULTS.pointLineWidth,
-      fillOpacity: 0.88,
-      stroke: rendererTheme.view!.viewFill as string,
-      ...appearance.mark.point,
-    };
+    const { size: pointSize, ...pointMark } = appearance.point.markStyle();
     const colors = rendererTheme.category10 as string[];
 
-    const { size: pointSize, ...pointMark } = pointStyle;
-
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
-    // Configure chart encode based on whether there's a group field
-    let encode: any = {};
-    const scaleConfig: any = {
-      y: { nice: true },
-      x: { nice: true },
+    const hidePoints = pointSize === 0;
+    const size = hidePoints
+      ? undefined
+      : resolvePointSize(panel?.sizeExtent ?? getPointSizeExtent(data), pointSize);
+    const encode = {
+      x: 'x',
+      y: 'y',
+      ...(hasGroupField ? { color: 'group' } : {}),
+      size: size ?? pointSize,
+    };
+    const scale = {
+      y: category ? { type: 'band', range: [0, 1] } : (panel?.y ?? { nice: true }),
+      x: panel?.x ?? { nice: true },
+      ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
+      ...(typeof size === 'function' ? { size: { type: 'identity' } } : {}),
     };
 
-    if (hasGroupField) {
-      encode = {
-        x: 'x',
-        y: 'y',
-        color: 'group',
-        size: pointSize,
-      };
-      scaleConfig.color = { range: colors };
-    } else {
-      encode = {
-        x: 'x',
-        y: 'y',
-        size: pointSize,
-      };
-    }
-
-    // Configure chart options
-    // Note: Using 'any' type due to G2's complex type system with transformations
-    // This is consistent with how G2 5.0 is used elsewhere in the codebase
     const chartOptions: any = {
-      animate: getChartAnimation(hasRendered, 'fadeIn'),
+      animate: category ? false : getChartAnimation(hasRendered, 'fadeIn'),
       type: 'point',
       data,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
+      ...(panel ? { paddingLeft: 62, paddingRight: 8, paddingBottom: 52, paddingTop: 12 } : {}),
       encode,
-      legend: getColorLegend(hasGroupField),
-      scale: scaleConfig,
-      axis: getCartesianAxis({ axisXTitle, axisYTitle, xType: 'number' }, rendererTheme),
+      legend: getLegend({
+        visible: hasGroupField && !panel?.groups,
+        type: 'scatter',
+        sized: !!scale.size,
+      }),
+      scale,
+      axis: getAxis(
+        {
+          container,
+          chartWidth: width,
+          chartHeight: height,
+          axisXTitle,
+          axisYTitle,
+          axisXFormat: config.axisXFormat,
+          axisYFormat: config.axisYFormat,
+          locale,
+          chart: {
+            type: 'scatter',
+            categories: category ? data.map(({ y }) => String(y)) : undefined,
+          },
+        },
+        rendererTheme,
+      ).axis,
+      labels: getLabels(rendererTheme, {
+        type: 'scatter',
+        locale,
+        label,
+      }),
       style: {
         ...pointMark,
-        ...(!hasGroupField ? { fill: colors[0] } : {}),
+        // G2 falls back to its default radius when the encoded radius is zero.
+        ...(hidePoints ? { visibility: 'hidden', pointerEvents: 'none' } : {}),
       },
-      // A same-color stroke enlarges the rendered path without changing its transform or
-      // hit area, so repeated pointer events cannot accumulate scale.
-      state: getPointHighlightState(),
-      tooltip: {
-        title: (d: any) => (d?.group ? d.group : false),
-        items: [
-          { channel: 'x', name: axisXTitle ?? 'x' },
-          { channel: 'y', name: axisYTitle ?? 'y' },
-        ],
-      },
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-      },
+      state: getState({ type: 'scatter', colorChannel: appearance.point.colorChannel }),
+      tooltip: getTooltip({
+        type: 'scatter',
+        tooltip: config.tooltip,
+        locale,
+        category,
+        axisXTitle,
+        axisYTitle,
+      }),
+      interaction: getInteraction({ type: 'scatter' }),
 
       theme: rendererTheme,
     };
 
     chart.options(chartOptions);
-    cleanupAnnotations = bindAnnotations({
+    cleanupAnnotations = bindAnnotations<AnnotationRow>({
       renderer: 'g2',
       chartType: 'scatter',
+      locale,
+      layout: panel?.layout,
       chart,
-      annotations: config.annotations,
+      annotations,
       mapping: { x: 'x', y: 'y', series: hasGroupField ? 'group' : undefined, data },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
     hasRendered = true;
   };
 
@@ -209,7 +291,102 @@ export const Scatter = (options: VisualizationOptions): ScatterInstance => {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('scatter', render),
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}
+
+/** Defer only the last observation while its coordinates are still arriving. */
+function hasPendingPoint(rows: ScatterDatum[], syntax: string) {
+  const last = rows.at(-1);
+  if (last === undefined) return false;
+  const end = syntax.trimEnd();
+  // Only the active data section can contain an unfinished observation.
+  const lines = end.split('\n');
+  const section = lines.findLast((line) => /^[^\s-]/.test(line));
+  if (section?.trimEnd() !== 'data') return false;
+  const line = lines.at(-1)!.trim();
+  // A bare field name such as `- x` is parsed as a scalar until its value arrives.
+  if (typeof last !== 'object') return line.startsWith('-') && line.slice(1).trim() === last;
+  if (!Object.hasOwn(last, 'x') || !Object.hasOwn(last, 'y')) return true;
+
+  const token = parseKeyValue(line);
+  if (token?.key !== 'x' && token?.key !== 'y') return false;
+  const { key, value } = token;
+  if (syntax.slice(end.length).includes('\n')) return false;
+  if (!value) return true;
+  // An unquoted category such as 2025Q1 initially parses as a number.
+  if (key === 'y' && typeof rows[0].y === 'string' && typeof last.y !== 'string') return true;
+  // Completed numbers and quoted strings have already been decoded by parse().
+  if (last[key] !== value) return false;
+  if (/^["']/.test(value)) return true;
+  const numeric = key === 'x' || typeof rows[0].y === 'number';
+  return numeric && /^(?:[+-]?\.?|[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?)$/.test(value);
+}
+
+/** X is numeric. Infer Y without coercing category strings such as "001". */
+function hasScatterCategories(data: ScatterDatum[]) {
+  const category = typeof data[0]?.y === 'string';
+  for (const [index, row] of data.entries()) {
+    if (!Number.isFinite(row?.x))
+      throw new Error(
+        `Invalid scatter data: row ${index + 1}, axis x needs a finite number; put categories on y.`,
+      );
+    if (typeof row.y !== 'string' && !Number.isFinite(row.y))
+      throw new Error(
+        `Invalid scatter data: row ${index + 1}, axis y needs a finite number or a string.`,
+      );
+    if ((typeof row.y === 'string') !== category)
+      throw new Error(`Invalid scatter data: row ${index + 1}, axis y mixes numbers and strings.`);
+  }
+  return category;
+}
+
+function resolveScatterAnnotations<T extends object>(
+  annotations: RendererAnnotation<T, 'g2', 'scatter'>[] | undefined,
+  category: boolean,
+) {
+  return annotations?.flatMap((annotation) => {
+    const policy = axisPolicy[annotation.type];
+    if (!category) return policy === 'category' ? [] : [annotation];
+    if (policy === 'numeric') return [];
+    if (policy === 'inferX') {
+      // A target path uses Y values. Only a fixed target can use the sole numeric axis.
+      if (annotation.type === 'target' && !Number.isFinite(annotation.target)) return [];
+      if ('axis' in annotation && annotation.axis !== undefined && annotation.axis !== 'x')
+        return [];
+      return [{ ...annotation, axis: 'x' as const }];
+    }
+    return [annotation];
+  });
+}
+
+function isPositiveSize(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+type SizeExtent = [min: number, max: number];
+
+export function getPointSizeExtent(data: { size?: number }[]): SizeExtent {
+  let min = Infinity;
+  let max = 0;
+  for (const { size } of data) {
+    if (!isPositiveSize(size)) continue;
+    min = Math.min(min, size);
+    max = Math.max(max, size);
+  }
+  return [min, max];
+}
+
+function resolvePointSize([min, max]: SizeExtent, pointSize: unknown) {
+  if (max === 0) return undefined;
+
+  const radius = isPositiveSize(pointSize) ? pointSize : CHART_STYLE_DEFAULTS.scatterPointSize;
+  if (min >= max) return radius;
+
+  // G2's size channel takes a radius, so its square must be proportional to the field.
+  const maxRoot = Math.sqrt(max);
+  return ({ size }: { size?: number }) =>
+    isPositiveSize(size) ? 2 * (Math.sqrt(size) / maxRoot) * radius : radius;
+}

@@ -1,13 +1,18 @@
 import type { Annotation } from '../../../../src';
+import { requiredSdkAvailability, type SdkCapability } from '../sdk-availability';
+import { bulletWithGaps } from './bullet-chart';
 
 const cartesian = ['line', 'area', 'column', 'bar', 'scatter'] as const;
-export type AnnotationChart = (typeof cartesian)[number] | 'pie' | 'table';
+export type AnnotationChart = (typeof cartesian)[number] | 'bullet' | 'pie' | 'heatmap' | 'table';
 
 export type AnalysisExample = {
   type: Annotation['type'];
   description: string;
   charts: readonly AnnotationChart[];
   options: Record<string, unknown>;
+  sdkCapability?: SdkCapability;
+  defaultSdkCapability?: SdkCapability;
+  sdkCapabilityByChart?: Partial<Record<AnnotationChart, SdkCapability>>;
 };
 
 /** One shared taxonomy for the homepage, gallery, and chart guides. */
@@ -30,7 +35,7 @@ export const annotationGroups = [
     headline: ['See what leads.', 'Know its share.'],
     preview: 'topN',
     chart: 'column',
-    types: ['topN', 'bottomN', 'group', 'contribution'],
+    types: ['topN', 'bottomN', 'group', 'contribution', 'pareto', 'dumbbell', 'sideColumns'],
   },
   {
     id: 'statistics',
@@ -40,7 +45,7 @@ export const annotationGroups = [
     headline: ['Beyond a number.', 'A frame of reference.'],
     preview: 'mean',
     chart: 'line',
-    types: ['mean', 'median', 'quantile', 'outlier', 'centroid'],
+    types: ['mean', 'median', 'quantile', 'outlier', 'centroid', 'trendLine'],
   },
   {
     id: 'thresholds',
@@ -113,13 +118,14 @@ export const annotationsData = {
     {
       type: 'first',
       description: 'Select the first observation in input order, without sorting by X.',
-      charts: cartesian,
+      charts: [...cartesian, 'heatmap'],
       options: {},
     },
     {
       type: 'last',
+      defaultSdkCapability: 'lastObservation',
       description: 'Select the last observation in input order, without sorting by X.',
-      charts: cartesian,
+      charts: [...cartesian, 'heatmap'],
       options: {},
     },
     {
@@ -139,37 +145,37 @@ export const annotationsData = {
     {
       type: 'topN',
       description: 'Rank candidates by value and label each selected item with its rank.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: { n: 2 },
     },
     {
       type: 'bottomN',
       description: 'Rank candidates from smallest to largest, preserving input order for ties.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: { n: 2 },
     },
     {
       type: 'thresholdHighlight',
       description: 'Draw a threshold reference and recolor the portion above or below it.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { threshold: 55 },
     },
     {
       type: 'rangeInside',
       description: 'Show a reference band and emphasize observations within the inclusive bounds.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { range: [30, 60] },
     },
     {
       type: 'rangeOutside',
       description: 'Show a reference band and emphasize observations strictly outside the bounds.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { range: [30, 60] },
     },
     {
       type: 'outlier',
       description: 'Detect value outliers with IQR fences; scatter detection uses Y only.',
-      charts: [...cartesian, 'table'],
+      charts: [...cartesian, 'heatmap', 'table'],
       options: { factor: 1.5 },
     },
     {
@@ -182,8 +188,29 @@ export const annotationsData = {
     {
       type: 'contribution',
       description: 'Sum selected values and divide by the total of all input values.',
-      charts: [...cartesian, 'pie', 'table'],
+      charts: [...cartesian, 'pie', 'heatmap', 'table'],
       options: {},
+    },
+    {
+      type: 'pareto',
+      sdkCapability: 'pareto',
+      description: 'Show the cumulative share and the first rank that reaches a cutoff.',
+      charts: ['column'],
+      options: { threshold: 0.8, name: 'Cumulative share' },
+    },
+    {
+      type: 'dumbbell',
+      sdkCapability: 'dumbbell',
+      description: 'Connect paired observations within each category.',
+      charts: ['scatter'],
+      options: {},
+    },
+    {
+      type: 'sideColumns',
+      sdkCapability: 'sideColumns',
+      description: 'Align extra data fields with each category.',
+      charts: ['bar', 'column', 'scatter', 'bullet'],
+      options: { columns: [{ field: 'sample', title: 'Sample' }] },
     },
     {
       type: 'mean',
@@ -223,19 +250,20 @@ export const annotationsData = {
     },
     {
       type: 'event',
+      sdkCapabilityByChart: { line: 'eventAnchors', area: 'eventAnchors' },
       description: 'Mark one or more event positions with an axis line and a label.',
       charts: ['line', 'area', 'column', 'bar'],
       options: {},
     },
     {
       type: 'rangeX',
-      description: 'Shade a logical X interval; the other axis spans the plot.',
+      description: 'Shade an X interval and optionally highlight the marks within it.',
       charts: cartesian,
       options: { range: [2, 5] },
     },
     {
       type: 'rangeY',
-      description: 'Shade a logical Y interval; the other axis spans the plot.',
+      description: 'Shade a Y interval and optionally highlight the marks within it.',
       charts: cartesian,
       options: { range: [30, 60] },
     },
@@ -251,6 +279,13 @@ export const annotationsData = {
         'Compute a scatter center; the cross marks a calculated position rather than an observed point.',
       charts: ['scatter'],
       options: {},
+    },
+    {
+      type: 'trendLine',
+      sdkCapability: 'trendLine',
+      description: 'Fit one straight line to the numeric observations in each scatter panel.',
+      charts: ['scatter'],
+      options: { method: 'linear' },
     },
     {
       type: 'crossing',
@@ -283,11 +318,15 @@ const previewCharts = {
   bottomN: 'table',
   group: 'column',
   contribution: 'pie',
+  pareto: 'column',
+  dumbbell: 'scatter',
+  sideColumns: 'bar',
   mean: 'column',
   median: 'bar',
   quantile: 'line',
   outlier: 'scatter',
   centroid: 'scatter',
+  trendLine: 'scatter',
   thresholdX: 'scatter',
   thresholdY: 'bar',
   target: 'column',
@@ -307,22 +346,50 @@ export function annotationPreviewChart({ type }: { type: AnalysisType }): Annota
 
 const values = [24, 58, 31, 76, 29, 54, 36, 140];
 const tableValues = [24, 58, 31, 76, 29, 140];
+const heatmapRows = ['North', 'South', 'East', 'West'];
+const heatmapValues = [
+  [22, 24, 25, 23],
+  [30, 21, null, 24],
+  [18, 56, 26, 23],
+  [3, 17, 0, 26],
+];
+const heatmapCells = heatmapValues.flatMap((values, i) =>
+  values.map((value, j) => ({ row: heatmapRows[i], column: `W${j + 1}`, value })),
+);
 
 export type AnnotationVariant = {
   variant: string;
   title: string;
   chart?: AnnotationChart;
   options?: Record<string, unknown>;
+  sdkCapability?: SdkCapability;
 };
 
 const selectedObservations = [{ variant: 'selected', title: 'Analyze selected observations' }];
+const dynamicBand = [
+  [1, 20, 42],
+  [2, 23, 46],
+  [3, 26, 49],
+  [5, 30, 56],
+  [6, 34, 64],
+  [7, 41, 73],
+  [8, 49, 87],
+];
 const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   maxX: selectedObservations,
   minX: selectedObservations,
   maxY: selectedObservations,
   minY: selectedObservations,
   first: selectedObservations,
-  last: selectedObservations,
+  last: [
+    ...selectedObservations,
+    {
+      variant: 'per-series',
+      title: 'Last valid observation per series',
+      chart: 'line',
+      sdkCapability: 'lastObservation',
+    },
+  ],
   peak: [
     {
       variant: 'prominent',
@@ -349,13 +416,30 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   ],
   rangeInside: [
     { variant: 'narrow', title: 'Narrower value interval', options: { range: [40, 55] } },
+    {
+      variant: 'dynamic',
+      title: 'Inside a changing band',
+      chart: 'line',
+      sdkCapability: 'bandRanges',
+      options: { range: dynamicBand },
+    },
   ],
   rangeOutside: [
     { variant: 'narrow', title: 'Narrower value interval', options: { range: [40, 55] } },
+    {
+      variant: 'dynamic',
+      title: 'Outside a changing band',
+      chart: 'line',
+      sdkCapability: 'bandRanges',
+      options: { range: dynamicBand },
+    },
   ],
   outlier: [{ variant: 'factor', title: 'Wider IQR fences', options: { factor: 3 } }],
   group: [{ variant: 'stacked', title: 'Highlight a stacked series' }],
   contribution: [{ variant: 'single', title: 'Contribution of one observation' }],
+  pareto: [],
+  dumbbell: [],
+  sideColumns: [],
   mean: [
     {
       variant: 'x-axis',
@@ -374,11 +458,77 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
   ],
   quantile: [{ variant: 'lower', title: 'Lower quartile', options: { p: 0.25 } }],
   thresholdX: [{ variant: 'position', title: 'Move the X reference' }],
-  thresholdY: [{ variant: 'higher', title: 'Higher Y threshold', options: { threshold: 90 } }],
+  thresholdY: [
+    { variant: 'higher', title: 'Higher Y threshold', options: { threshold: 90 } },
+    {
+      variant: 'numeric-span',
+      title: 'Threshold over part of the time axis',
+      chart: 'line',
+      sdkCapability: 'thresholdYSpan',
+      options: { span: [2, 6] },
+    },
+    {
+      variant: 'category-span',
+      title: 'Threshold across selected categories',
+      chart: 'bar',
+      sdkCapability: 'thresholdYSpan',
+      options: { span: ['B', 'F'] },
+    },
+  ],
   target: [{ variant: 'path', title: 'Changing target baseline' }],
-  event: [{ variant: 'multiple', title: 'Multiple event positions' }],
-  rangeX: [{ variant: 'wide', title: 'Wider X interval' }],
-  rangeY: [{ variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } }],
+  event: [
+    { variant: 'multiple', title: 'Multiple event positions' },
+    { variant: 'intersections', title: 'Event time only: line and series readouts', chart: 'line' },
+    {
+      variant: 'coordinate',
+      title: 'Full coordinate: mark only the supplied point',
+      chart: 'line',
+    },
+    {
+      variant: 'observation',
+      title: 'Observation selector: mark only the matching point',
+      chart: 'line',
+    },
+  ],
+  rangeX: [
+    {
+      variant: 'highlight',
+      title: 'Highlight the outline without changing the area fill',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'line',
+      title: 'Highlight the line and points without a background',
+      chart: 'line',
+      options: { highlight: true, style: { fill: '#00835d', fillOpacity: 0 } },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'categories',
+      title: 'Highlight whole columns from B through E',
+      chart: 'column',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    { variant: 'wide', title: 'Wider X interval' },
+  ],
+  rangeY: [
+    {
+      variant: 'highlight',
+      title: 'Highlight points in the value range',
+      options: { highlight: true },
+      sdkCapability: 'rangeHighlight',
+    },
+    {
+      variant: 'bars',
+      title: 'Highlight only the part of each bar between 30 and 60',
+      chart: 'bar',
+      options: { highlight: true, style: { fill: '#d93451' } },
+      sdkCapability: 'rangeHighlight',
+    },
+    { variant: 'wide', title: 'Wider Y interval', options: { range: [20, 90] } },
+  ],
   quadrant: [
     {
       variant: 'labels',
@@ -392,12 +542,24 @@ const parameterVariants: Record<AnalysisType, AnnotationVariant[]> = {
         },
       },
     },
+    {
+      variant: 'single-region',
+      title: 'Shade only the upper-right quadrant',
+      sdkCapability: 'quadrantHighlight',
+      options: { highlight: 'topRight', style: { fillOpacity: 0.18 } },
+    },
   ],
   centroid: [{ variant: 'weighted', title: 'Weighted center' }],
+  trendLine: [],
   crossing: [
     { variant: 'series', title: 'Two-series intersections' },
     { variant: 'up', title: 'Upward crossings only', options: { direction: 'up' } },
     { variant: 'down', title: 'Downward crossings only', options: { direction: 'down' } },
+    {
+      variant: 'label',
+      title: 'Name an upward crossing',
+      options: { direction: 'up', label: 'Target reached' },
+    },
   ],
 };
 
@@ -411,12 +573,48 @@ export function annotationVariants(example: AnalysisExample): AnnotationVariant[
   ];
 }
 
+export function annotationExampleSdkAvailability(
+  example: AnalysisExample,
+  chart: AnnotationChart,
+  variant = 'default',
+) {
+  return requiredSdkAvailability(
+    chart === 'heatmap' || chart === 'bullet' ? chart : undefined,
+    example.sdkCapability,
+    example.sdkCapabilityByChart?.[chart],
+    variant === 'default'
+      ? example.defaultSdkCapability
+      : parameterVariants[example.type as AnalysisType].find((item) => item.variant === variant)
+          ?.sdkCapability,
+  );
+}
+
 /** Keep examples in the public data shapes; annotations use those same original fields. */
 export function annotationExample(
   example: AnalysisExample,
   chart: AnnotationChart,
   variant = 'default',
 ): Record<string, unknown> {
+  if (chart === 'bullet' && example.type === 'sideColumns') return bulletWithGaps;
+  if (chart === 'heatmap') {
+    const annotation: Record<string, unknown> = { type: example.type, ...example.options };
+    if (['thresholdHighlight', 'rangeInside', 'rangeOutside', 'outlier'].includes(example.type))
+      annotation.label = '';
+    if (example.type === 'rangeOutside') annotation.range = [17, 30];
+    if (example.type === 'contribution') annotation.data = { row: 'East' };
+    Object.assign(
+      annotation,
+      parameterVariants[example.type as AnalysisType].find((item) => item.variant === variant)
+        ?.options,
+    );
+    return {
+      type: chart,
+      data: heatmapCells,
+      axisXTitle: 'Week',
+      axisYTitle: 'Region',
+      annotations: [annotation],
+    };
+  }
   const xField =
     chart === 'scatter' ? 'x' : chart === 'line' || chart === 'area' ? 'time' : 'category';
   const yField = chart === 'scatter' ? 'y' : 'value';
@@ -429,6 +627,26 @@ export function annotationExample(
   }));
   const annotation: Record<string, unknown> = { type: example.type, ...example.options };
   const options: Record<string, unknown> = {};
+
+  if (example.type === 'dumbbell') {
+    data = [
+      { y: 'App', x: 34, group: 'Before' },
+      { y: 'App', x: 42, group: 'After' },
+      { y: 'Web', x: 32, group: 'Before' },
+      { y: 'Web', x: 28, group: 'After' },
+      { y: 'Email', x: 18, group: 'Before' },
+      { y: 'Email', x: 26, group: 'After' },
+    ];
+  }
+  if (example.type === 'sideColumns') {
+    data = [
+      { category: 'App', value: 42, sample: 1240 },
+      { category: 'Web', value: 28, sample: 860 },
+      { category: 'Email', value: 26, sample: 620 },
+    ].map(({ category, value, sample }) =>
+      chart === 'scatter' ? { x: value, y: category, sample } : { category, value, sample },
+    );
+  }
 
   if (
     example.type === 'maxX' ||
@@ -457,13 +675,39 @@ export function annotationExample(
       options.stack = true;
     }
   }
+  if (example.type === 'last' && variant === 'per-series') {
+    data = data.flatMap((row, index) => [
+      { ...row, group: 'Actual' },
+      ...(index < 6 ? [{ ...row, [yField]: Number(row[yField]) * 0.7, group: 'Budget' }] : []),
+    ]);
+  }
   if (example.type === 'event') annotation.data = { [xField]: xValue(3) };
   if (example.type === 'event' && variant === 'multiple')
     annotation.data = [{ [xField]: xValue(1) }, { [xField]: xValue(5) }];
+  if (
+    example.type === 'event' &&
+    (variant === 'intersections' || variant === 'coordinate' || variant === 'observation')
+  ) {
+    data = data.flatMap((row) => [
+      { ...row, group: 'Actual' },
+      { ...row, [yField]: Number((Number(row[yField]) * 0.7).toFixed(1)), group: 'Budget' },
+    ]);
+    annotation.label = 'Campaign launch';
+    if (variant === 'coordinate') annotation.data = { [xField]: xValue(3), [yField]: 68 };
+    if (variant === 'observation') annotation.data = { [xField]: xValue(3), group: 'Actual' };
+  }
   if (example.type === 'contribution')
     annotation.data = [{ [xField]: xValue(3) }, { [xField]: xValue(data.length - 1) }];
   if (example.type === 'contribution' && variant === 'single')
     annotation.data = { [xField]: xValue(3) };
+  if (example.type === 'pareto') {
+    data = [0.35, 0.24, 0.16, 0.09, 0.07, 0.05, 0.04].map((value, index) => ({
+      category: String(index + 1),
+      value,
+    }));
+    options.axisXTitle = 'Cause rank';
+    options.axisYTitle = 'Share of returns';
+  }
   if (example.type === 'thresholdX') annotation.threshold = xValue(3);
   if (example.type === 'rangeX') annotation.range = [xValue(1), xValue(4)];
   if (example.type === 'rangeX' && variant === 'wide') annotation.range = [xValue(0), xValue(6)];

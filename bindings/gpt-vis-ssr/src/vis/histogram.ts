@@ -16,6 +16,14 @@ export type HistogramOptions = CommonOptions &
     style?: HistogramStyle;
   };
 
+// Intervals use a band scale, whose domain otherwise keeps the order of the samples.
+const orderBins = () => (index: number[], mark: any) => {
+  const { x, x1 } = mark.encode;
+  const edges = new Set<number>(index.flatMap((i) => [x.value[i], x1.value[i]]));
+  const domain = [...edges].sort((a, b) => a - b);
+  return [index, { ...mark, scale: { ...mark.scale, x: { ...mark.scale?.x, domain } } }];
+};
+
 export async function Histogram(options: HistogramOptions) {
   const {
     data,
@@ -44,7 +52,7 @@ export async function Histogram(options: HistogramOptions) {
       y: 'count',
       color: () => 'all',
     },
-    transform: [{ type: 'binX', y: 'count', thresholds: binNumber }],
+    transform: [{ type: 'binX', y: 'count', thresholds: binNumber }, { type: orderBins as any }],
     style: {
       minHeight: 1,
       columnWidthRatio: 1,

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GPT-Vis histogram bin options",
+  "type": "object",
+  "oneOf": [
+    {
+      "properties": {
+        "mode": { "const": "targetCount" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      },
+      "required": ["mode", "count"],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "mode": { "const": "fixedWidth" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "boundary": { "type": "number", "default": 0 }
+      },
+      "required": ["mode", "width"],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -105,4 +105,13 @@ describe('SSR render', () => {
     expect(vis.toBuffer()).toImageEqual('__tests__/snapshot', 'histogram-style');
     vis.destroy();
   });
+
+  it('histogram does not depend on the order of the samples', async () => {
+    const sorted = await render({ type: 'histogram', data: [60, 78, 88, 95, 100], binNumber: 5 });
+    const unsorted = await render({ type: 'histogram', data: [78, 88, 60, 100, 95], binNumber: 5 });
+
+    expect(unsorted.toBuffer().equals(sorted.toBuffer())).toBe(true);
+    sorted.destroy();
+    unsorted.destroy();
+  });
 });

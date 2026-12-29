@@ -5,6 +5,17 @@ import { getThemeObject } from '../../../src/theme/g2';
 
 const defaults = getAnnotationStyle(getThemeObject('line'));
 describe('median', () => {
+  it('hides floating-point noise in the time label', () => {
+    const data = [0.1, 0.2].map((time) => ({ time, revenue: 10 }));
+    expect(
+      median.g2([{ type: 'median', axis: 'x' }], {
+        chartType: 'line',
+        mapping: { x: 'time', y: 'revenue', data },
+        defaults,
+      }),
+    ).toMatchObject([{ label: 'Median: 0.15' }]);
+  });
+
   it.each([
     [[30, 10, 20], 20],
     [[30, null, NaN, 10], 20],

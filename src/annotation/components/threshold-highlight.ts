@@ -1,8 +1,8 @@
 import type { AnnotationData } from '../../types/annotation';
 import type { Point } from '../layout';
 import type { AnnotationComponent, AnnotationDraw, RendererAnnotation } from '../registry';
-import type { G2AnnotationContext, MarkElement } from '../runtime/g2';
-import { numericRows, selectRows } from '../utils';
+import type { G2AnnotationContext } from '../runtime';
+import { formatNumber, numericRows, selectRows } from '../utils';
 import { highlight } from './highlight';
 import { path } from './path';
 
@@ -10,9 +10,19 @@ import { path } from './path';
 export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' | 'table'> = {
   g2: (annotations, context) => {
     const { mapping, chartType } = context;
+    const field = mapping.value ?? mapping.y;
+    if (chartType === 'heatmap')
+      return annotations.flatMap((annotation) =>
+        highlight.create({
+          scope: 'element',
+          data: selectThreshold(selectRows(mapping, annotation.data), field, annotation),
+          label: annotation.label ?? thresholdLabel(annotation, context.locale),
+          style: annotation.style,
+        }),
+      );
     const selections = annotations.map((annotation) => ({
       annotation,
-      rows: selectThreshold(selectRows(mapping.data, annotation.data), mapping.y, annotation),
+      rows: selectThreshold(selectRows(mapping.data, annotation.data), field, annotation),
       color: getColor(annotation, context),
     }));
     const references = selections.flatMap(({ annotation }) =>
@@ -20,9 +30,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         data: { [mapping.y]: annotation.threshold } as AnnotationData<
           (typeof mapping.data)[number]
         >,
-        label:
-          annotation.label ??
-          `${annotation.direction === 'below' ? 'Below' : 'Above'} threshold: ${annotation.threshold}`,
+        label: annotation.label ?? thresholdLabel(annotation, context.locale),
         style: {
           stroke: annotation.style?.stroke,
           lineDash: [4, 4],
@@ -38,6 +46,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
           ...references,
           ...selections.flatMap(({ annotation, rows, color }) =>
             highlight.create({
+              scope: 'observation',
               data: rows,
               style: { ...annotation.style, fill: color, stroke: color },
             }),
@@ -47,7 +56,7 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
         return [drawG2, ...references];
     }
   },
-  table: (annotations, { data, defaults }) =>
+  table: (annotations, { data, defaults, locale }) =>
     annotations.flatMap((annotation) => {
       const rows = selectThreshold(
         selectRows(data, annotation.data.row),
@@ -56,14 +65,20 @@ export const thresholdHighlight: AnnotationComponent<'thresholdHighlight', 'g2' 
       );
       const color = annotation.style?.fill ?? annotation.style?.stroke ?? defaults.highlight.color;
       return highlight.create({
+        scope: 'element',
         data: rows.map((row) => ({ row, column: annotation.data.column })),
-        label:
-          annotation.label ??
-          `${annotation.direction === 'below' ? 'Below' : 'Above'} threshold: ${annotation.threshold}`,
+        label: annotation.label ?? thresholdLabel(annotation, locale),
         style: { fill: color, stroke: color, ...annotation.style },
       });
     }),
 };
+
+function thresholdLabel(
+  { direction, threshold, format }: { direction?: string; threshold: number; format?: string },
+  locale?: string,
+) {
+  return `${direction === 'below' ? 'Below' : 'Above'} threshold: ${formatNumber(threshold, format, locale)}`;
+}
 
 /** Paint original native elements after G2 resolves scales, stacking and coordinate transforms. */
 const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context) => {
@@ -91,79 +106,48 @@ const drawG2: AnnotationDraw<'thresholdHighlight', 'g2'> = (annotations, context
         throw new Error('Invalid annotation: line thresholds must select complete series.');
     }
   }
-  const original = new Map<MarkElement, { key: string; paint: string }>();
-  const reset = () => {
-    for (const [element, { key, paint }] of original) element.setAttribute(key, paint);
-  };
-  return {
-    update: () => {
-      const elements = (context.getScene().querySelectorAll('.element') as MarkElement[]).filter(
-        (element) => !element.__removed__ && !element.getAttribute('annotationKind'),
-      );
-      const live = new Set(elements);
-      for (const element of original.keys()) if (!live.has(element)) original.delete(element);
-      reset();
-      const coordinate = context.getCoordinate();
-      const pointAt = (value: number) =>
-        coordinate.map([0.5, context.axisValue('y', value)]) as Point;
-      for (const element of elements) {
-        if (
-          element.markType !== 'area' &&
-          element.markType !== 'line' &&
-          element.markType !== 'interval' &&
-          element.markType !== 'point'
-        )
-          continue;
-        const rows = context.getSourceData(element);
-        const active = selections.filter((selection) =>
-          rows.every((row) => selection.rows.includes(row)),
-        );
-        if (!active.length) continue;
-        const first = active[0].annotation;
-        const a = pointAt(first.threshold);
-        const b = pointAt(first.threshold + Math.max(1, Math.abs(first.threshold)) * 1e-6);
-        const horizontal = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
-        const dimension = horizontal ? 0 : 1;
-        const increasing = b[dimension] > a[dimension];
-        // Coordinate direction may reverse after transposition or scale inversion.
-        const regions = active.map(({ annotation, color }) => ({
-          position: pointAt(annotation.threshold)[dimension],
-          inclusive: annotation.inclusive,
-          greater: (annotation.direction ?? 'above') === 'above' ? increasing : !increasing,
-          color,
-        }));
-        const key = element.markType === 'line' ? 'stroke' : 'fill';
-        if (!original.has(element))
-          original.set(element, { key, paint: element.getAttribute(key) as string });
-        const base = original.get(element)!.paint;
-        const { min, max } = element.getLocalBounds();
-        const center = (min[dimension] + max[dimension]) / 2;
-        let paint = thresholdPaint(
-          element.markType === 'area' ? 'transparent' : base,
-          element.markType === 'point' ? center : min[dimension],
-          element.markType === 'point' ? center : max[dimension],
-          regions,
-          horizontal,
-        );
-        if (element.markType === 'area') {
-          if (paint === 'transparent') continue;
-          const background = base.includes('gradient(')
-            ? base
-            : `linear-gradient(0deg, ${base} 0%, ${base} 100%)`;
-          const region = paint.includes('gradient(')
-            ? paint
-            : `linear-gradient(0deg, ${paint} 0%, ${paint} 100%)`;
-          // Native layered fills retain the theme gradient beneath a transparent region mask.
-          paint = `${background}, ${region}`;
-        }
-        element.setAttribute(key, paint);
-      }
-    },
-    cleanup: () => {
-      reset();
-      original.clear();
-    },
-  };
+  const pointAt = (value: number) =>
+    context.getCoordinate().map([0.5, context.axisValue('y', value)]) as Point;
+  context.paint.transform((element, base) => {
+    const rows = context.getSourceData(element);
+    const active = selections.filter((selection) =>
+      rows.every((row) => selection.rows.includes(row)),
+    );
+    if (!active.length) return;
+    const first = active[0].annotation;
+    const a = pointAt(first.threshold);
+    const b = pointAt(first.threshold + Math.max(1, Math.abs(first.threshold)) * 1e-6);
+    const horizontal = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
+    const dimension = horizontal ? 0 : 1;
+    const increasing = b[dimension] > a[dimension];
+    // Coordinate direction may reverse after transposition or scale inversion.
+    const regions = active.map(({ annotation, color }) => ({
+      position: pointAt(annotation.threshold)[dimension],
+      inclusive: annotation.inclusive,
+      greater: (annotation.direction ?? 'above') === 'above' ? increasing : !increasing,
+      color,
+    }));
+    const { min, max } = element.getLocalBounds();
+    const center = (min[dimension] + max[dimension]) / 2;
+    const paint = thresholdPaint(
+      element.markType === 'area' ? 'transparent' : base,
+      element.markType === 'point' ? center : min[dimension],
+      element.markType === 'point' ? center : max[dimension],
+      regions,
+      horizontal,
+    );
+    if (element.markType !== 'area') return paint;
+    if (paint === 'transparent') return;
+    const background = base.includes('gradient(')
+      ? base
+      : `linear-gradient(0deg, ${base} 0%, ${base} 100%)`;
+    const region = paint.includes('gradient(')
+      ? paint
+      : `linear-gradient(0deg, ${paint} 0%, ${paint} 100%)`;
+    // Native layered fills retain the theme gradient beneath a transparent region mask.
+    return `${background}, ${region}`;
+  });
+  return {};
 };
 
 function getColor<T extends object>(

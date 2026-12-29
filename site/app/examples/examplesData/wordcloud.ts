@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions, tooltipOption } from './chart-options';
 export const wordcloudData = {
   id: 'wordcloud',
   name: 'Word Cloud',
@@ -78,24 +79,15 @@ export const wordcloudData = {
             description: 'Importance score of the word (frequency, weight, etc.).',
           },
           {
-            property: 'title',
+            property: 'locale',
             type: 'optional',
             valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
             description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
+              'Locale for values and built-in metric labels. Defaults to the visualization locale.',
           },
-          {
-            property: 'style',
-            type: 'optional',
-            valueType: 'Object',
-            description: 'Chart style.',
-          },
+          ...titleOptions,
+          { ...tooltipOption, description: 'D3 format for word weights, not ranks or shares.' },
+          ...appearanceOptions,
           {
             property: 'style.backgroundColor',
             type: 'optional',

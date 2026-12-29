@@ -1,7 +1,7 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
 import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getDataLabels } from '../../util';
+import { createChart, getChartTitle, getLabels } from '../../util';
 
 /**
  * VennDataItem is the type for each data item in the venn chart.
@@ -96,12 +96,7 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
     }));
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -121,7 +116,7 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
           },
         ],
       },
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       encode: { d: 'path', color: 'key' },
       scale: {
         color: { range: colors },
@@ -131,12 +126,9 @@ export const Venn = (options: VisualizationOptions): VennInstance => {
         opacity: (d: VennDataItem) => (normalizeVennSets(d.sets).length > 1 ? 0.001 : 0.65),
         ...pathMark,
       },
-      labels: getDataLabels(rendererTheme, {
-        style: { fillOpacity: 0.85, fontSize: 10 },
-        defaultVisible: true,
-        position: 'inside',
-        contrast: 'inside',
-        text: (d: VennDataItem) => d.label || '',
+      labels: getLabels(rendererTheme, {
+        type: 'venn',
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
 
       theme: rendererTheme,

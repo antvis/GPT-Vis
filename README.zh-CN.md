@@ -18,7 +18,7 @@
 [官网](https://gpt-vis.antv.vision/zh/) · [文档](https://gpt-vis.antv.vision/zh/docs) · [示例](https://gpt-vis.antv.vision/zh/examples) · [主题工作台](https://gpt-vis.antv.vision/zh/themes) · [Agent Skill](https://gpt-vis.antv.vision/zh/docs/agent-skill)
 
 <a href="https://gpt-vis.antv.vision/zh/">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*kvnpTJBzpr4AAAAAcdAAAAgAemJ7AQ/original" width="100%" alt="GPT-Vis：让 AI 的洞察跃然图上。26 种可视化、分析标注、主题定制与 Agent Skill。点击访问中文官网。" />
+  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*TxuvTpO001wAAAAAgEAAAAgAemJ7AQ/fmt.webp" width="100%" alt="GPT-Vis：让 AI 的洞察跃然图上。支持流式渲染、Agent Skill 和主题定制。" />
 </a>
 
 </div>
@@ -29,9 +29,10 @@
 - ✍️ **类 Markdown 语法** — LLM 可以直接生成的简洁语法，易学易用
 - 🌊 **流式渲染** — 原生支持 AI 模型流式输出，边生成边渲染
 - 🛡️ **高容错** — 优雅处理不完整、格式异常的数据，适配 AI 生成内容的不确定性
-- 📊 **26 种图表** — 统计图表、关系图表、文本可视化，覆盖主流场景
+- **[图表类型](#图表类型)**：28 种基础图表，支持组合与分面布局。
 - 🎨 **可复用主题** — 一份 ThemeSpec 应用于所有图表，在 Theme Studio 预览微调，也可通过 AI Skill 创建
-- **28 种分析能力** — 在图表中标出极值、排名、均值、目标、区间和交点，由 SDK 计算统计参考
+- **[分析标注](#分析标注)**：在图表上标出排名、均值、目标与异常区间。
+- **[分析方法](#分析方法)**：查看趋势变化、异常诊断、变动归因等 30 个分析场景。
 - **Agent Skill** — 为 AI 助手提供选图、配置生成、框架集成与主题创建指南
 
 基于 [G2](https://github.com/antvis/G2)、[G6](https://github.com/antvis/G6) 与 [T8](https://github.com/antvis/T8) 构建，支持原生 JavaScript、React、Vue 等浏览器端框架。
@@ -114,6 +115,66 @@ data
 
 [快速开始](https://gpt-vis.antv.vision/zh/docs/quickstart) · [Syntax 指南](https://gpt-vis.antv.vision/zh/docs/syntax) · [API 参考](https://gpt-vis.antv.vision/zh/docs/reference/api)
 
+## 图表类型
+
+28 种基础图表，另有组合图和分面图 2 种多图布局。
+
+[![图表类型](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*nO0MRrGztF4AAAAAgDAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/zh/examples)
+
+**趋势与对比** <sup>8</sup> <kbd>[折线图](https://gpt-vis.antv.vision/zh/examples/line-chart)</kbd> <kbd>[柱状图](https://gpt-vis.antv.vision/zh/examples/column-chart)</kbd> <kbd>[面积图](https://gpt-vis.antv.vision/zh/examples/area-chart)</kbd> <kbd>[条形图](https://gpt-vis.antv.vision/zh/examples/bar-chart)</kbd> <kbd>[子弹图](https://gpt-vis.antv.vision/zh/examples/bullet-chart)</kbd> <kbd>[双轴图](https://gpt-vis.antv.vision/zh/examples/dual-axes)</kbd> <kbd>[雷达图](https://gpt-vis.antv.vision/zh/examples/radar-chart)</kbd> <kbd>[瀑布图](https://gpt-vis.antv.vision/zh/examples/waterfall-chart)</kbd>
+
+**构成与流向** <sup>6</sup> <kbd>[饼图](https://gpt-vis.antv.vision/zh/examples/pie-chart)</kbd> <kbd>[词云](https://gpt-vis.antv.vision/zh/examples/wordcloud)</kbd> <kbd>[矩形树图](https://gpt-vis.antv.vision/zh/examples/treemap)</kbd> <kbd>[水波图](https://gpt-vis.antv.vision/zh/examples/liquid-chart)</kbd> <kbd>[漏斗图](https://gpt-vis.antv.vision/zh/examples/funnel-chart)</kbd> <kbd>[桑基图](https://gpt-vis.antv.vision/zh/examples/sankey-diagram)</kbd>
+
+**分布与关联** <sup>6</sup> <kbd>[直方图](https://gpt-vis.antv.vision/zh/examples/histogram)</kbd> <kbd>[散点图](https://gpt-vis.antv.vision/zh/examples/scatter-chart)</kbd> <kbd>[热力图](https://gpt-vis.antv.vision/zh/examples/heatmap)</kbd> <kbd>[韦恩图](https://gpt-vis.antv.vision/zh/examples/venn-diagram)</kbd> <kbd>[箱线图](https://gpt-vis.antv.vision/zh/examples/boxplot)</kbd> <kbd>[小提琴图](https://gpt-vis.antv.vision/zh/examples/violin-chart)</kbd>
+
+**关系图** <sup>6</sup> <kbd>[流程图](https://gpt-vis.antv.vision/zh/examples/flow-diagram)</kbd> <kbd>[关系网络图](https://gpt-vis.antv.vision/zh/examples/network-graph)</kbd> <kbd>[组织结构图](https://gpt-vis.antv.vision/zh/examples/organization-chart)</kbd> <kbd>[缩进树](https://gpt-vis.antv.vision/zh/examples/indented-tree)</kbd> <kbd>[思维导图](https://gpt-vis.antv.vision/zh/examples/mindmap)</kbd> <kbd>[鱼骨图](https://gpt-vis.antv.vision/zh/examples/fishbone-diagram)</kbd>
+
+**文本** <sup>2</sup> <kbd>[表格](https://gpt-vis.antv.vision/zh/examples/table)</kbd> <kbd>[摘要](https://gpt-vis.antv.vision/zh/examples/summary)</kbd>
+
+**多图布局** <sup>2</sup> <kbd>[组合图](https://gpt-vis.antv.vision/zh/examples/concat)</kbd> <kbd>[分面图](https://gpt-vis.antv.vision/zh/examples/facet)</kbd>
+
+## 分析标注
+
+用 32 种分析标注突出峰值、排名和阈值，也可以用 6 种基础标注直接标记指定位置。
+
+[![分析标注](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*3B-WR4XfSWQAAAAAgCAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/zh/examples/annotations)
+
+**极值与观测** <sup>8</sup> <kbd>[X 最大值](https://gpt-vis.antv.vision/zh/examples/annotations/maxX)</kbd> <kbd>[X 最小值](https://gpt-vis.antv.vision/zh/examples/annotations/minX)</kbd> <kbd>[Y 最大值](https://gpt-vis.antv.vision/zh/examples/annotations/maxY)</kbd> <kbd>[Y 最小值](https://gpt-vis.antv.vision/zh/examples/annotations/minY)</kbd> <kbd>[首项](https://gpt-vis.antv.vision/zh/examples/annotations/first)</kbd> <kbd>[末项](https://gpt-vis.antv.vision/zh/examples/annotations/last)</kbd> <kbd>[局部峰值](https://gpt-vis.antv.vision/zh/examples/annotations/peak)</kbd> <kbd>[局部谷值](https://gpt-vis.antv.vision/zh/examples/annotations/valley)</kbd>
+
+**排名与贡献** <sup>7</sup> <kbd>[前 N 项](https://gpt-vis.antv.vision/zh/examples/annotations/topN)</kbd> <kbd>[后 N 项](https://gpt-vis.antv.vision/zh/examples/annotations/bottomN)</kbd> <kbd>[系列强调](https://gpt-vis.antv.vision/zh/examples/annotations/group)</kbd> <kbd>[贡献占比](https://gpt-vis.antv.vision/zh/examples/annotations/contribution)</kbd> <kbd>[帕累托](https://gpt-vis.antv.vision/zh/examples/annotations/pareto)</kbd> <kbd>[哑铃对比](https://gpt-vis.antv.vision/zh/examples/annotations/dumbbell)</kbd> <kbd>[辅助列](https://gpt-vis.antv.vision/zh/examples/annotations/sideColumns)</kbd>
+
+**统计参考** <sup>6</sup> <kbd>[均值参考](https://gpt-vis.antv.vision/zh/examples/annotations/mean)</kbd> <kbd>[中位数参考](https://gpt-vis.antv.vision/zh/examples/annotations/median)</kbd> <kbd>[分位数参考](https://gpt-vis.antv.vision/zh/examples/annotations/quantile)</kbd> <kbd>[异常值](https://gpt-vis.antv.vision/zh/examples/annotations/outlier)</kbd> <kbd>[中心点](https://gpt-vis.antv.vision/zh/examples/annotations/centroid)</kbd> <kbd>[趋势线](https://gpt-vis.antv.vision/zh/examples/annotations/trendLine)</kbd>
+
+**阈值与目标** <sup>4</sup> <kbd>[X 轴阈值线](https://gpt-vis.antv.vision/zh/examples/annotations/thresholdX)</kbd> <kbd>[Y 轴阈值线](https://gpt-vis.antv.vision/zh/examples/annotations/thresholdY)</kbd> <kbd>[目标或基准](https://gpt-vis.antv.vision/zh/examples/annotations/target)</kbd> <kbd>[阈值强调](https://gpt-vis.antv.vision/zh/examples/annotations/thresholdHighlight)</kbd>
+
+**区间与区域** <sup>5</sup> <kbd>[X 轴区间](https://gpt-vis.antv.vision/zh/examples/annotations/rangeX)</kbd> <kbd>[Y 轴区间](https://gpt-vis.antv.vision/zh/examples/annotations/rangeY)</kbd> <kbd>[区间内强调](https://gpt-vis.antv.vision/zh/examples/annotations/rangeInside)</kbd> <kbd>[区间外强调](https://gpt-vis.antv.vision/zh/examples/annotations/rangeOutside)</kbd> <kbd>[四象限](https://gpt-vis.antv.vision/zh/examples/annotations/quadrant)</kbd>
+
+**事件与交点** <sup>2</sup> <kbd>[事件标记](https://gpt-vis.antv.vision/zh/examples/annotations/event)</kbd> <kbd>[交点与阈值突破](https://gpt-vis.antv.vision/zh/examples/annotations/crossing)</kbd>
+
+**基础标注** <sup>6</sup> <kbd>[路径](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd> <kbd>[区间](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd> <kbd>[点](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd> <kbd>[连接线](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd> <kbd>[文字](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd> <kbd>[高亮](https://gpt-vis.antv.vision/zh/docs/annotations#drawing-primitives)</kbd>
+
+## 分析方法
+
+用 GPT-Vis 展示 [AVA Skill](https://github.com/antvis/AVA) 的 30 个分析场景。每个示例都包含交互图表、分析结论和可复制的 JSON。
+
+[![分析方法](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*gwgxQZH-dBMAAAAAgCAAAAgAemJ7AQ/fmt.webp)](https://gpt-vis.antv.vision/zh/examples/methods)
+
+**趋势与变化** <sup>4</sup> <kbd>[显著变化分析](https://gpt-vis.antv.vision/zh/examples/methods/significant-change)</kbd> <kbd>[持续趋势分析](https://gpt-vis.antv.vision/zh/examples/methods/sustained-trend)</kbd> <kbd>[趋势分化分析](https://gpt-vis.antv.vision/zh/examples/methods/trend-divergence)</kbd> <kbd>[变化点分析](https://gpt-vis.antv.vision/zh/examples/methods/change-point)</kbd>
+
+**变化归因与指标拆解** <sup>6</sup> <kbd>[变动贡献分析](https://gpt-vis.antv.vision/zh/examples/methods/change-contribution)</kbd> <kbd>[多维贡献分析](https://gpt-vis.antv.vision/zh/examples/methods/multidimensional-contribution)</kbd> <kbd>[递归下钻分析](https://gpt-vis.antv.vision/zh/examples/methods/recursive-drilldown)</kbd> <kbd>[指标因素拆解](https://gpt-vis.antv.vision/zh/examples/methods/factor-decomposition)</kbd> <kbd>[结构效应分析](https://gpt-vis.antv.vision/zh/examples/methods/structural-effect)</kbd> <kbd>[新增流失存量分解](https://gpt-vis.antv.vision/zh/examples/methods/entry-exit-decomposition)</kbd>
+
+**分布与集中度** <sup>4</sup> <kbd>[帕累托分析](https://gpt-vis.antv.vision/zh/examples/methods/pareto)</kbd> <kbd>[集中度分析](https://gpt-vis.antv.vision/zh/examples/methods/concentration)</kbd> <kbd>[长尾价值分析](https://gpt-vis.antv.vision/zh/examples/methods/long-tail)</kbd> <kbd>[特殊分布分析](https://gpt-vis.antv.vision/zh/examples/methods/distribution-pattern)</kbd>
+
+**异常诊断** <sup>4</sup> <kbd>[动态基线异常检测](https://gpt-vis.antv.vision/zh/examples/methods/dynamic-baseline)</kbd> <kbd>[持续异常分析](https://gpt-vis.antv.vision/zh/examples/methods/persistent-anomaly)</kbd> <kbd>[多维异常定位](https://gpt-vis.antv.vision/zh/examples/methods/multidimensional-anomaly)</kbd> <kbd>[异常影响量分析](https://gpt-vis.antv.vision/zh/examples/methods/anomaly-impact)</kbd>
+
+**机会识别** <sup>4</sup> <kbd>[四象限机会分析](https://gpt-vis.antv.vision/zh/examples/methods/quadrant-analysis)</kbd> <kbd>[基准差距分析](https://gpt-vis.antv.vision/zh/examples/methods/benchmark-gap)</kbd> <kbd>[投入产出效率分析](https://gpt-vis.antv.vision/zh/examples/methods/input-output-efficiency)</kbd> <kbd>[漏斗瓶颈分析](https://gpt-vis.antv.vision/zh/examples/methods/funnel-bottleneck)</kbd>
+
+**群体分析** <sup>3</sup> <kbd>[特殊子群体发现](https://gpt-vis.antv.vision/zh/examples/methods/subgroup-discovery)</kbd> <kbd>[群体 Lift 分析](https://gpt-vis.antv.vision/zh/examples/methods/segment-lift)</kbd> <kbd>[群体稳定性分析](https://gpt-vis.antv.vision/zh/examples/methods/segment-stability)</kbd>
+
+**关联分析** <sup>4</sup> <kbd>[多变量相关分析](https://gpt-vis.antv.vision/zh/examples/methods/correlation-matrix)</kbd> <kbd>[非线性关联分析](https://gpt-vis.antv.vision/zh/examples/methods/nonlinear-association)</kbd> <kbd>[分层关联分析](https://gpt-vis.antv.vision/zh/examples/methods/stratified-association)</kbd> <kbd>[辛普森悖论检查](https://gpt-vis.antv.vision/zh/examples/methods/simpsons-paradox)</kbd>
+
+**情景分析** <sup>1</sup> <kbd>[机会影响量估算](https://gpt-vis.antv.vision/zh/examples/methods/opportunity-impact)</kbd>
+
 ## 模型边生成，图表边呈现
 
 每次收到新内容时，将累计输出传给 `render()`。GPT-Vis 支持不完整输入，让图表在响应完成前开始呈现。
@@ -138,13 +199,7 @@ function onToken(token) {
 
 [流式渲染指南 →](https://gpt-vis.antv.vision/zh/docs/streaming)
 
-## 28 种分析能力
-
-通过 `annotations` 表达分析意图，让均值、目标、排名和异常值直接显示在图表中。
-
-<a href="https://gpt-vis.antv.vision/zh/examples/annotations">
-  <img src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*K7X8TK5NDl4AAAAASDAAAAgAemJ7AQ/original" width="100%" loading="lazy" alt="GPT-Vis 分析标注前后对比：收入均值与目标线、响应时间参考区间与 IQR 异常值。" />
-</a>
+## 添加均值与目标线
 
 复用快速开始中的数据，添加均值参考线和 140 万元目标线：
 
@@ -158,21 +213,7 @@ chart.render({
 
 均值为 **110.5 万元**，6 月收入 **148 万元**超过目标。统计参考由 SDK 计算，目标值由配置提供。
 
-<details>
-<summary>查看全部 28 种分析能力</summary>
-
-| 分析用途           | 能力                                                 | `type` 配置值                                                     |
-| ------------------ | ---------------------------------------------------- | ----------------------------------------------------------------- |
-| **极值与观测 · 8** | X/Y 最大值与最小值、首尾观测、局部峰值与谷值         | `maxX`, `minX`, `maxY`, `minY`, `first`, `last`, `peak`, `valley` |
-| **排名与贡献 · 4** | Top N、Bottom N、系列强调、贡献占比                  | `topN`, `bottomN`, `group`, `contribution`                        |
-| **统计参考 · 5**   | 均值、中位数、分位数、IQR 异常值、散点中心或加权中心 | `mean`, `median`, `quantile`, `outlier`, `centroid`               |
-| **阈值与目标 · 4** | X/Y 阈值线、目标或基线、阈值强调                     | `thresholdX`, `thresholdY`, `target`, `thresholdHighlight`        |
-| **区间与区域 · 5** | X/Y 区间、区间内外强调、象限                         | `rangeX`, `rangeY`, `rangeInside`, `rangeOutside`, `quadrant`     |
-| **事件与交点 · 2** | 事件标记、阈值穿越或双系列交点                       | `event`, `crossing`                                               |
-
-</details>
-
-[体验全部 28 种能力](https://gpt-vis.antv.vision/zh/examples/annotations) · [支持的图表、数据选择与计算规则](https://gpt-vis.antv.vision/zh/docs/annotations)
+[支持的图表、数据选择与计算规则](https://gpt-vis.antv.vision/zh/docs/annotations)
 
 这些能力以当前源码为准。使用时请确认所选 SDK 版本包含需要的标注；安装 Skill 不会升级渲染库。
 
@@ -373,7 +414,7 @@ chart.render({
 
 ### 可复用的自定义主题
 
-向构造函数的 `theme` 传入 `ThemeSpec` 对象，即可让全部 26 种图表共享颜色、字体、间距和 Mark 样式，包括关系图、Table 和 Summary：
+向构造函数的 `theme` 传入 `ThemeSpec` 对象，即可让所有图表共享颜色、字体、间距和 Mark 样式，包括关系图、Table 和 Summary：
 
 ```typescript
 import { GPTVis, type ThemeSpec } from '@antv/gpt-vis';
@@ -393,53 +434,6 @@ const chart = new GPTVis({ container: '#chart', theme });
 未修改的工作台预设可直接使用内置名称。自定义后需要把完整对象传给 `theme`；自定义 `id` 只是元数据，不会注册新的主题名称。
 
 单张图表仍可通过 `style` 覆盖主题中的配色和 Mark 样式，见上面的对象配置与 Syntax 示例。
-
-## 图表类型
-
-支持 26 种图表，覆盖统计分析、关系网络、文本可视化三大类。
-
-### 统计图表（18 种）
-
-| 图表     | 类型标识     |
-| -------- | ------------ |
-| 折线图   | `line`       |
-| 面积图   | `area`       |
-| 柱状图   | `column`     |
-| 条形图   | `bar`        |
-| 饼图     | `pie`        |
-| 散点图   | `scatter`    |
-| 雷达图   | `radar`      |
-| 漏斗图   | `funnel`     |
-| 瀑布图   | `waterfall`  |
-| 双轴图   | `dual-axes`  |
-| 直方图   | `histogram`  |
-| 箱线图   | `boxplot`    |
-| 小提琴图 | `violin`     |
-| 韦恩图   | `venn`       |
-| 桑基图   | `sankey`     |
-| 矩形树图 | `treemap`    |
-| 词云     | `word-cloud` |
-| 水波图   | `liquid`     |
-
-### 关系图表（6 种）
-
-| 图表       | 类型标识             |
-| ---------- | -------------------- |
-| 流程图     | `flow-diagram`       |
-| 网络图     | `network-graph`      |
-| 思维导图   | `mindmap`            |
-| 缩进树     | `indented-tree`      |
-| 组织架构图 | `organization-chart` |
-| 鱼骨图     | `fishbone-diagram`   |
-
-### 文本可视化（2 种）
-
-| 图表     | 类型标识  |
-| -------- | --------- |
-| 表格     | `table`   |
-| 文本摘要 | `summary` |
-
-查看全部示例 → [图表示例](https://gpt-vis.antv.vision/zh/examples)
 
 ## 框架集成
 
@@ -617,7 +611,7 @@ document.getElementById('content').innerHTML = marked.parse(markdown);
 
 ### 基础组件
 
-通用的 `GPTVis` 组件，支持全部 26 种图表类型的 vis 语法字符串或 JSON 配置对象：
+通用的 `GPTVis` 组件支持多种图表类型的 vis 语法字符串或 JSON 配置对象，具体类型以已安装的 SDK 为准：
 
 ```bash
 npx shadcn@latest add @gpt-vis/gpt-vis
@@ -665,11 +659,12 @@ import { Line } from '@/components/ui/line';
 />;
 ```
 
-全部 26 种图表类型均可用，按名称安装即可：
+按图表名称安装即可：
 
 ```bash
 npx shadcn@latest add @gpt-vis/pie
 npx shadcn@latest add @gpt-vis/bar
+npx shadcn@latest add @gpt-vis/heatmap
 npx shadcn@latest add @gpt-vis/mindmap
 # ...等等
 ```

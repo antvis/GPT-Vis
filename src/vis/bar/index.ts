@@ -1,15 +1,29 @@
-import { Chart } from '@antv/g2';
-import { bindAnnotations } from '../../annotation';
+import type { Chart } from '@antv/g2';
+import { bindAnnotations, withAnnotationDefaults } from '../../annotation';
 import type { RendererAnnotation } from '../../annotation/registry';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
+import type {
+  DataLabelConfig,
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+  WithFields,
+} from '../../types';
 import {
   CHART_STYLE_DEFAULTS,
-  getCartesianAxis,
-  getCategoryBackgroundHighlightState,
-  getCategoryHighlightInteraction,
-  getColorLegend,
-  getDataLabels,
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLabels,
+  getLegend,
+  getState,
+  getTooltip,
+  panelColor,
+  panelPadding,
+  renderChart,
+  type PanelContext,
 } from '../../util';
 
 /**
@@ -26,15 +40,17 @@ export type BarDataItem = {
  */
 export interface BarConfig {
   type?: 'bar';
-  data: BarDataItem[];
+  data: WithFields<BarDataItem>[];
   group?: boolean;
   stack?: boolean;
   title?: string;
   subtitle?: string;
-  /** Show value labels. Defaults to `true`. */
-  label?: boolean;
+  /** Show value labels or customize their D3 number format. Defaults to `true`. */
+  label?: DataLabelConfig;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   theme?: VisualizationTheme;
   style?: ThemeStyle;
   annotations?: RendererAnnotation<BarDataItem, 'g2', 'bar'>[];
@@ -74,8 +90,12 @@ export interface BarInstance {
  * bar.destroy();
  * ```
  */
-export const Bar = (options: VisualizationOptions): BarInstance => {
-  const { container, width, height, theme: chartTheme = 'default' } = options;
+export const Bar = (options: VisualizationOptions): BarInstance => createBar(options);
+
+/** The composition host supplies a locked value scale instead of exposing new Bar options. */
+export function createBar(options: VisualizationOptions, panel?: PanelContext) {
+  const sharedScale = panel?.y;
+  const { container, width, height, locale, theme: chartTheme = 'default' } = options;
   let chart: Chart | null = null;
   let cleanupAnnotations: (() => void) | undefined;
 
@@ -115,12 +135,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     const colors = rendererTheme.category10 as string[];
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart encode and transform based on group/stack
     let encode: any = {};
@@ -142,65 +157,69 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       encode = { x: 'category', y: 'value' };
     }
 
-    // Configure scale
-    const scaleConfig: any = {
-      y: { nice: true },
-      ...(hasGroupField ? { color: { range: colors } } : {}),
+    const layout = {
+      grouped: hasGroupField && group && !stack,
+      stacked: hasGroupField && stack,
     };
-    // Configure chart options
-    // Note: Using 'any' type due to G2's complex type system with transformations
-    // This is consistent with how G2 5.0 is used elsewhere in the codebase
-    const chartOptions: any = {
+    const showLabel = label !== false;
+    const cartesianAxis = getAxis(
+      {
+        chart: { type: 'bar', data, stacked: layout.stacked, labels: showLabel, sharedScale },
+        locale,
+        axisYFormat: config.axisYFormat,
+        xValues: panel?.x?.domain ?? data.map(({ category }) => category),
+        container,
+        chartWidth: width,
+        chartHeight: height,
+        axisXTitle,
+        axisYTitle,
+      },
+      rendererTheme,
+    );
+    const interval = {
       // G2 growInX currently computes interval label bounds from the animated
       // clip path, which leaves inside labels at the axis baseline. Keep the
       // interval and its labels in sync until the upstream runtime is fixed.
       animate: false,
       type: 'interval',
       data,
-      title: title ? { title, subtitle } : '',
       encode,
       transform,
-      coordinate: { transform: [{ type: 'transpose' }] },
-      scale: scaleConfig,
-      axis: getCartesianAxis(
-        {
-          xType: 'category',
-          xValues: data.map(({ category }) => category),
-          container,
-          chartWidth: width,
-          chartHeight: height,
-          axisXTitle,
-          axisYTitle,
-          transposed: true,
-        },
-        rendererTheme,
-      ),
-      legend: getColorLegend(hasGroupField),
-      labels: getDataLabels(rendererTheme, {
-        visible: label,
-        defaultVisible: true,
+      labels: getLabels(rendererTheme, {
+        type: 'bar',
+        locale,
+        label,
         text: 'value',
-        position: 'right',
-        contrast: 'inside',
-        dx: -4,
-        dy: 0,
-        transform: [{ type: 'overflowHide' }],
+        grouped: layout.grouped,
+        hasExplicitLabelFill: appearance.hasExplicitLabelFill,
       }),
-      tooltip: {
-        items: [
-          (d: any) => ({
-            name: hasGroupField ? d.group : axisYTitle || d.category,
-            value: d.value,
-          }),
-        ],
-      },
-      state: getCategoryBackgroundHighlightState(baseTheme),
-      interaction: {
-        tooltip: true,
-        elementHighlight: getCategoryHighlightInteraction(),
-      },
+      tooltip: getTooltip({
+        type: 'bar',
+        tooltip: config.tooltip,
+        locale,
+        grouped: hasGroupField,
+        axisYTitle,
+      }),
+      state: getState({ type: 'bar', theme: baseTheme }),
       style: intervalMark,
-
+    };
+    const { referenceMarks } = cartesianAxis;
+    const chartOptions: any = {
+      ...(referenceMarks.length
+        ? { type: 'view', children: [interval, ...referenceMarks] }
+        : interval),
+      title: getChartTitle(title, subtitle),
+      coordinate: { transform: [{ type: 'transpose' }] },
+      ...panelPadding(panel),
+      scale: {
+        y: cartesianAxis.valueScale,
+        ...(panel?.x ? { x: panel.x } : {}),
+        ...(layout.grouped && showLabel ? { x: { ...panel?.x, paddingInner: 0.44 } } : {}),
+        ...(hasGroupField ? { color: panelColor(data, colors, panel) } : {}),
+      },
+      axis: cartesianAxis.axis,
+      legend: getLegend({ visible: hasGroupField && !panel?.groups }),
+      interaction: getInteraction({ type: 'bar' }),
       theme: rendererTheme,
     };
 
@@ -208,6 +227,8 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
     cleanupAnnotations = bindAnnotations({
       renderer: 'g2',
       chartType: 'bar',
+      locale,
+      layout: panel?.layout,
       chart,
       annotations: config.annotations,
       mapping: {
@@ -219,7 +240,7 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
       },
       themeObject: appearance,
     });
-    chart.render();
+    renderChart(chart, panel);
   };
 
   /**
@@ -235,7 +256,8 @@ export const Bar = (options: VisualizationOptions): BarInstance => {
   };
 
   return {
-    render,
+    render: withAnnotationDefaults('bar', render),
     destroy,
+    fit: () => chart?.forceFit(),
   };
-};
+}

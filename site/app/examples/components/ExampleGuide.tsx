@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, Lightbulb } from 'lucide-react';
 import type { ReactNode } from 'react';
 import Link from '../../components/LocaleLink';
 import { getTranslator, type Locale } from '../../lib/i18n';
+import { sdkAvailabilityLabel, type SdkAvailability } from '../sdk-availability';
 
 export function ExampleDetailHeading({
   eyebrow,
@@ -79,6 +80,7 @@ export type ExampleOption = {
   type: string;
   description: string;
   defaultValue?: string;
+  sdkAvailability?: SdkAvailability;
 };
 export function ExampleOptions({
   groups,
@@ -157,7 +159,14 @@ export function ExampleOptions({
                           <code>{t(option.defaultValue ?? '—')}</code>
                         </td>
                       )}
-                      <td>{t(option.description)}</td>
+                      <td>
+                        {t(option.description)}
+                        {option.sdkAvailability && (
+                          <span className="example-option-sdk">
+                            {sdkAvailabilityLabel(option.sdkAvailability, t)}
+                          </span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -180,19 +189,31 @@ export function ExamplePagination({
   previous?: AdjacentExample;
   next?: AdjacentExample;
   locale: Locale;
-  kind?: 'charts' | 'annotations';
+  kind?: 'charts' | 'annotations' | 'methods';
 }) {
   const t = getTranslator(locale);
   return (
     <nav
       className="example-pagination"
-      aria-label={t(kind === 'annotations' ? 'More annotations' : 'More chart types')}
+      aria-label={t(
+        kind === 'methods'
+          ? 'More methods'
+          : kind === 'annotations'
+            ? 'More annotations'
+            : 'More chart types',
+      )}
     >
       {previous ? (
         <Link href={previous.href}>
           <span>
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            {t(kind === 'annotations' ? 'Previous annotation' : 'Previous chart')}
+            {t(
+              kind === 'methods'
+                ? 'Previous method'
+                : kind === 'annotations'
+                  ? 'Previous annotation'
+                  : 'Previous chart',
+            )}
           </span>
           <strong>{previous.title}</strong>
         </Link>
@@ -202,7 +223,13 @@ export function ExamplePagination({
       {next ? (
         <Link href={next.href}>
           <span>
-            {t(kind === 'annotations' ? 'Next annotation' : 'Next chart')}
+            {t(
+              kind === 'methods'
+                ? 'Next method'
+                : kind === 'annotations'
+                  ? 'Next annotation'
+                  : 'Next chart',
+            )}
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </span>
           <strong>{next.title}</strong>

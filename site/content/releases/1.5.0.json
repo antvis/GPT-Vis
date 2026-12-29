@@ -1,0 +1,138 @@
+{
+  "version": "1.5.0",
+  "previousVersion": "1.4.1",
+  "title": {
+    "en": "Chart labels and value axes",
+    "zh": "图表标签与数值轴"
+  },
+  "summary": {
+    "en": "Format chart data labels, read large and mixed-sign values more easily, and fit long axis labels and tooltips into smaller charts. The website also introduces the Community Gallery.",
+    "zh": "数据标签支持自定义格式，大数和正负混合数据更易读，窄屏上的轴标签和提示框也更紧凑。官网同期上线了社区作品区。"
+  },
+  "highlights": [
+    {
+      "id": "value-labels",
+      "title": { "en": "Formatted labels and a zero baseline", "zh": "自定义标签格式与零基线" },
+      "description": {
+        "en": "Use label.format with a D3 format string on bar, column, pie, funnel, liquid, or waterfall charts. This example shows signed values to two decimal places. A solid zero line separates positive and negative bars, and the label format leaves axis ticks and tooltip values unchanged.",
+        "zh": "条形图、柱状图、饼图、漏斗图、水波图和瀑布图可用 label.format 指定 D3 格式。示例显示正负号和两位小数，用实线零基线分隔正负值；标签格式不改变轴刻度或提示框数值。"
+      },
+      "image": {
+        "file": "value-labels.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Four columns above and below a solid zero line, labeled with signed values to two decimal places",
+          "zh": "四个柱形分布在实线零基线上下，标签标出正负号和两位小数"
+        }
+      },
+      "example": {
+        "type": "column",
+        "label": { "format": "+.2f" },
+        "data": [
+          { "category": "North", "value": 28.42 },
+          { "category": "South", "value": -12.67 },
+          { "category": "East", "value": 19.36 },
+          { "category": "West", "value": -7.15 }
+        ]
+      }
+    },
+    {
+      "id": "compact-labels",
+      "title": { "en": "Shorter labels for large numbers", "zh": "大数标签自动简写" },
+      "description": {
+        "en": "Large values in data labels can use SI suffixes such as k and M without changing the source data. The waterfall shows the default formatting without a custom formatter.",
+        "zh": "数据标签会用 k、M 等 SI 后缀简写大数，原始数据不变。示例中的瀑布图使用默认格式，没有配置自定义格式化。"
+      },
+      "image": {
+        "file": "compact-labels.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Waterfall chart with step labels abbreviated using k and M",
+          "zh": "使用 k 和 M 简写各阶段数值的瀑布图"
+        }
+      },
+      "example": {
+        "type": "waterfall",
+        "data": [
+          { "category": "Opening", "value": 1250000 },
+          { "category": "New sales", "value": 560000 },
+          { "category": "Refunds", "value": -230000 },
+          { "category": "Renewals", "value": 340000 }
+        ]
+      }
+    },
+    {
+      "id": "responsive-axes",
+      "title": { "en": "Axis labels adapt to the available space", "zh": "坐标轴标签随图宽调整" },
+      "description": {
+        "en": "Category labels can rotate or skip overlapping ticks as space shrinks. Time labels tilt only when there is room for the full date, and continuous numeric ticks stay horizontal. This 500-pixel chart shows every other category label to avoid overlap.",
+        "zh": "图表变窄时，类目标签会按空间调整角度或隐藏重叠项。时间标签只在能放下完整日期时倾斜，连续数值刻度保持水平。这个 500 像素宽的示例隔项显示类目，避免文字挤在一起。"
+      },
+      "image": {
+        "file": "responsive-axes.png",
+        "width": 500,
+        "height": 360,
+        "alt": {
+          "en": "A narrow line chart showing every other category label on the horizontal axis",
+          "zh": "横轴隔项显示类目标签的窄版折线图"
+        }
+      },
+      "example": {
+        "type": "line",
+        "data": [
+          { "time": "North America Region", "value": 32 },
+          { "time": "Southeast Asia Region", "value": 48 },
+          { "time": "European Central Region", "value": 41 },
+          { "time": "International Region", "value": 58 }
+        ]
+      }
+    },
+    {
+      "id": "tooltips",
+      "title": { "en": "More compact tooltips", "zh": "更紧凑的提示框" },
+      "description": {
+        "en": "Default tooltips size to their content instead of enforcing a minimum width. Padding and row spacing are smaller, and long values can wrap rather than overflowing. Hover a column to see the new layout.",
+        "zh": "默认提示框不再撑到固定最小宽度，内边距和行间距更紧凑，长值可以换行。悬停在示例的柱子上就能看到新布局。"
+      },
+      "image": {
+        "file": "tooltips.png",
+        "width": 830,
+        "height": 360,
+        "alt": {
+          "en": "Compact tooltip showing the value of a hovered column",
+          "zh": "悬停柱形时显示紧凑的数值提示框"
+        }
+      },
+      "example": {
+        "type": "column",
+        "data": [
+          { "category": "North", "value": 28 },
+          { "category": "South", "value": 19 },
+          { "category": "East", "value": 32 },
+          { "category": "West", "value": 14 }
+        ]
+      }
+    },
+    {
+      "id": "community-gallery",
+      "title": { "en": "Website: Community Gallery", "zh": "官网更新：社区作品" },
+      "description": {
+        "en": "The refreshed website adds a gallery of dashboards, reports, and community projects, including the SEE Conf 2026 collection. Open a work to see the visualization in context.",
+        "zh": "新版官网新增社区作品区，收录仪表盘、数据报告和 SEE Conf 2026 专题作品。打开单件作品，可以看到图表在具体场景中的用法。"
+      },
+      "link": {
+        "path": "/gallery",
+        "label": { "en": "Browse the Community Gallery", "zh": "浏览社区作品" }
+      }
+    }
+  ],
+  "migration": {
+    "description": {
+      "en": "BarConfig.label and ColumnConfig.label now accept a format object as well as a boolean. Existing true and false render inputs still work. When forwarding the explicit flag to a boolean-only API, narrow the field first.",
+      "zh": "BarConfig.label 和 ColumnConfig.label 现在也接受格式对象，原来的 true 和 false 仍然可以传入。如果要把显式开关传给只接受布尔值的代码，请先缩小类型。"
+    },
+    "code": "const flag =\n  typeof config.label === 'boolean'\n    ? config.label\n    : undefined;"
+  }
+}

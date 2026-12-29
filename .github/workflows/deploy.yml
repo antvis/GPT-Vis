@@ -1,16 +1,25 @@
 name: Deploy Site to GitHub Pages
 
 on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
   push:
     branches:
       - ai
     paths:
+      - 'cn/**'
       - 'site/**'
       - 'src/**'
       - 'package.json'
 
 permissions:
   contents: write
+
+concurrency:
+  group: deploy-gpt-vis-site
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -20,6 +29,8 @@ jobs:
         node-version: [22.x]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Install dependencies
         uses: ./.github/actions/prepare-install

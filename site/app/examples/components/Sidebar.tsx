@@ -3,20 +3,47 @@
 import { useLocale, useTranslation } from '../../components/I18nProvider';
 import { localeHref } from '../../lib/i18n';
 
-import { ArrowUpRight, Braces, ChevronDown, LayoutGrid, Menu } from 'lucide-react';
+import { ArrowUpRight, Braces, ChartSpline, ChevronDown, LayoutGrid, Menu } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Link from '../../components/LocaleLink';
 import { cn } from '../../lib/cn';
 import { annotationIcons } from '../annotationIcons';
 import { chartIcons } from '../exampleIcons';
-import { groupedExamplesData } from '../examplesData';
+import { basicExampleCount, groupedExamplesData, panelExampleGroup } from '../examplesData';
 import { annotationGroups, annotationHref, annotationsData } from '../examplesData/annotations';
+import { methodGroups, methods } from '../methods/catalog';
 
 const HEADER_OFFSET = 88;
-const allChartIds = groupedExamplesData.flatMap((group) => group.charts.map((chart) => chart.id));
+const libraries = {
+  charts: groupedExamplesData.map((group) => ({
+    id: group.id,
+    name: group.title,
+    items: group.charts.map(({ id, name }) => ({
+      id,
+      name,
+      href: `/examples/${id}`,
+      Icon: chartIcons[id],
+    })),
+  })),
+  annotations: annotationGroups.map((group) => ({
+    id: group.id,
+    name: group.name,
+    items: group.types.map((id) => ({
+      id,
+      name: id,
+      href: annotationHref(id),
+      Icon: annotationIcons[id],
+    })),
+  })),
+  methods: methodGroups.map((group) => ({
+    id: group.id,
+    name: group.name,
+    items: group.methods.map((method) => ({ ...method, Icon: undefined })),
+  })),
+};
 
 interface SidebarProps {
-  library?: 'charts' | 'annotations';
+  library?: keyof typeof libraries;
   activeId?: string;
   onClick?: (id: string) => void;
 }
@@ -28,7 +55,9 @@ export function Sidebar({
 }: SidebarProps) {
   const t = useTranslation();
   const locale = useLocale();
+  const groups = libraries[library];
   const isAnalysis = library === 'annotations';
+  const isMethods = library === 'methods';
   const isControlled = controlledActiveId !== undefined;
   const [scrollActiveId, setScrollActiveId] = useState('');
   const activeId = controlledActiveId ?? scrollActiveId;
@@ -43,13 +72,13 @@ export function Sidebar({
       },
       { rootMargin: `-${HEADER_OFFSET}px 0px -60% 0px`, threshold: 0 },
     );
-    const ids = isAnalysis ? annotationsData.examples.map(({ type }) => type) : allChartIds;
-    ids.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
+    for (const group of groups)
+      for (const { id } of group.items) {
+        const element = document.getElementById(id);
+        if (element) observer.observe(element);
+      }
     return () => observer.disconnect();
-  }, [isControlled, isAnalysis]);
+  }, [isControlled, groups]);
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
@@ -72,76 +101,59 @@ export function Sidebar({
   const menu = (
     <>
       <div className="examples-sidebar-libraries">
-        <Link href="/examples" aria-current={!isAnalysis ? 'page' : undefined}>
+        <Link href="/examples" aria-current={library === 'charts' ? 'page' : undefined}>
           <LayoutGrid className="size-4" aria-hidden="true" />
           <span>{t('Visualizations')}</span>
-          <b>{allChartIds.length}</b>
+          <b>
+            {basicExampleCount} + {panelExampleGroup.charts.length}
+          </b>
         </Link>
         <Link href="/examples/annotations" aria-current={isAnalysis ? 'page' : undefined}>
           <Braces className="size-4" aria-hidden="true" />
-          <span>{t('Analysis capabilities')}</span>
+          <span>{t('Analysis annotations')}</span>
           <b>{annotationsData.examples.length}</b>
+        </Link>
+        <Link href="/examples/methods" aria-current={isMethods ? 'page' : undefined}>
+          <ChartSpline className="size-4" aria-hidden="true" />
+          <span>{t('Analysis methods')}</span>
+          <b>{methods.length}</b>
         </Link>
       </div>
       <nav
         className="examples-sidebar-nav"
-        aria-label={t(isAnalysis ? 'Analysis capabilities' : 'Chart types')}
+        aria-label={t(
+          isMethods ? 'Analysis methods' : isAnalysis ? 'Analysis annotations' : 'Chart types',
+        )}
       >
-        {isAnalysis
-          ? annotationGroups.map((group) => (
-              <section key={group.id}>
-                <h2>
-                  <Link href={isControlled ? `/examples/annotations#${group.id}` : `#${group.id}`}>
-                    {t(group.name)}
+        {groups.map((group) => {
+          const title = typeof group.name === 'string' ? t(group.name) : group.name[locale];
+          return (
+            <section key={group.id}>
+              <h2>
+                {library === 'charts' ? (
+                  title
+                ) : (
+                  <Link href={isControlled ? `/examples/${library}#${group.id}` : `#${group.id}`}>
+                    {title}
                   </Link>
-                  <span>{group.types.length}</span>
-                </h2>
-                {group.types.map((type) => {
-                  const Icon = annotationIcons[type];
-                  return (
-                    <a
-                      key={type}
-                      href={isControlled ? localeHref(annotationHref(type), locale) : `#${type}`}
-                      className={cn('examples-sidebar-link', activeId === type && 'is-active')}
-                      aria-current={
-                        activeId === type ? (isControlled ? 'page' : 'location') : undefined
-                      }
-                      onClick={(event) => handleClick(event, type)}
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      <span>{type}</span>
-                    </a>
-                  );
-                })}
-              </section>
-            ))
-          : groupedExamplesData.map((group) => (
-              <section key={group.id}>
-                <h2>
-                  {t(group.title)}
-                  <span>{group.charts.length}</span>
-                </h2>
-                {group.charts.map((chart) => {
-                  const Icon = chartIcons[chart.id];
-                  return (
-                    <a
-                      key={chart.id}
-                      href={
-                        isControlled ? localeHref(`/examples/${chart.id}`, locale) : `#${chart.id}`
-                      }
-                      onClick={(event) => handleClick(event, chart.id)}
-                      aria-current={
-                        activeId === chart.id ? (isControlled ? 'page' : 'location') : undefined
-                      }
-                      className={cn('examples-sidebar-link', activeId === chart.id && 'is-active')}
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      <span>{t(chart.name)}</span>
-                    </a>
-                  );
-                })}
-              </section>
-            ))}
+                )}
+                <span>{group.items.length}</span>
+              </h2>
+              {group.items.map(({ id, name, href, Icon }) => (
+                <a
+                  key={id}
+                  href={isControlled ? localeHref(href, locale) : `#${id}`}
+                  className={cn('examples-sidebar-link', activeId === id && 'is-active')}
+                  aria-current={activeId === id ? (isControlled ? 'page' : 'location') : undefined}
+                  onClick={(event) => handleClick(event, id)}
+                >
+                  {Icon && <Icon className="size-4" aria-hidden="true" />}
+                  <span>{typeof name === 'string' ? t(name) : name[locale]}</span>
+                </a>
+              ))}
+            </section>
+          );
+        })}
       </nav>
       <div className="examples-sidebar-footer">
         <Braces className="size-4" aria-hidden="true" />
@@ -162,7 +174,13 @@ export function Sidebar({
       <details className="examples-mobile-menu" key={controlledActiveId}>
         <summary>
           <Menu className="size-4" aria-hidden="true" />
-          {t(isAnalysis ? 'Browse analysis capabilities' : 'Browse chart types')}{' '}
+          {t(
+            isMethods
+              ? 'Browse analysis methods'
+              : isAnalysis
+                ? 'Browse analysis capabilities'
+                : 'Browse chart types',
+          )}{' '}
           <ChevronDown className="size-4" aria-hidden="true" />
         </summary>
         <div>{menu}</div>

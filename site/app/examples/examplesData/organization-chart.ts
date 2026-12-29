@@ -1,3 +1,4 @@
+import { appearanceOptions, titleOptions } from './chart-options';
 export const organizationChartData = {
   id: 'organization-chart',
   name: 'Organization Chart',
@@ -74,19 +75,8 @@ export const organizationChartData = {
             valueType: 'Object[]',
             description: 'Child node array, representing subordinate positions or departments.',
           },
-          {
-            property: 'title',
-            type: 'optional',
-            valueType: 'string',
-            description: 'Chart title.',
-          },
-          {
-            property: 'theme',
-            type: 'optional',
-            valueType: 'BuiltinThemeName | ThemeSpec',
-            description:
-              'Built-in theme name or custom theme object; default is "default". See Documentation → Custom Themes.',
-          },
+          ...titleOptions,
+          ...appearanceOptions,
         ],
       },
     ],

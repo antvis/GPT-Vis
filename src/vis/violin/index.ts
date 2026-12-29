@@ -1,7 +1,20 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
+import { group, max, min, quantile } from '@antv/vendor/d3-array';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import { getCartesianAxis, getColorLegend } from '../../util';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import {
+  createChart,
+  getAxis,
+  getChartTitle,
+  getInteraction,
+  getLegend,
+  getTooltip,
+} from '../../util';
 
 /**
  * ViolinDataItem is the type for each data item in the violin chart.
@@ -23,6 +36,8 @@ export interface ViolinConfig {
   subtitle?: string;
   axisXTitle?: string;
   axisYTitle?: string;
+  axisYFormat?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle & {
     startAtZero?: boolean;
   };
@@ -35,6 +50,8 @@ export interface ViolinInstance {
   render: (config: ViolinConfig) => void;
   destroy: () => void;
 }
+
+const boxChannels = { y: 'min', y1: 'q1', y2: 'q2', y3: 'q3', y4: 'max' };
 
 /**
  * Violin chart component using G2 5.0.
@@ -100,91 +117,83 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     const startAtZero = localStyle.startAtZero || false;
     const densityStyle = appearance.mark.density;
 
-    const legend = getColorLegend(hasGroupField);
-
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
+    chart = createChart({ container, width, height });
+
+    // KDE concatenates grouping fields with '-', so pass a single unambiguous key.
+    const samples = data.map((datum) => ({
+      ...datum,
+      distributionKey: JSON.stringify([datum.category, hasGroupField ? datum.group : null]),
+    }));
+    const summaries = new Map(
+      Array.from(
+        group(samples, (d) => d.distributionKey),
+        ([key, rows]) => {
+          const { category, group } = rows[0];
+          const values = rows.map((d) => d.value);
+          return [
+            key,
+            {
+              category,
+              group,
+              min: min(values),
+              q1: quantile(values, 0.25),
+              q2: quantile(values, 0.5),
+              q3: quantile(values, 0.75),
+              max: max(values),
+            },
+          ];
+        },
+      ),
+    );
+    // Keep the boxplot's min/max whiskers and quartiles as the source for both marks.
+    const tooltip = getTooltip({
+      type: 'violin',
+      tooltip: config.tooltip,
+      locale: options.locale,
+      fields: Object.values(boxChannels),
+      grouped: hasGroupField,
     });
-
-    // Configure chart children for violin plot
-    // Violin plot is composed of density plot + boxplot overlay
-    let children = [];
-
-    if (hasGroupField) {
-      // Grouped violin plot: density by category and group
-      children = [
-        {
-          type: 'density',
-          data: {
-            transform: [{ type: 'kde', field: 'value', groupBy: ['category', 'group'] }],
-          },
-          encode: {
-            x: 'category',
-            y: 'y',
-            color: 'group',
-            series: 'group',
-            size: 'size',
-          },
-          scale: {
-            y: { nice: true },
-            color: { range: colors },
-          },
-          style: densityStyle,
+    const encode = {
+      x: 'category',
+      color: hasGroupField ? 'group' : 'category',
+      ...(hasGroupField ? { series: 'group' } : {}),
+    };
+    const scale = { y: { nice: true }, color: { range: colors } };
+    const children = [
+      {
+        type: 'density',
+        data: {
+          transform: [
+            {
+              type: 'kde',
+              field: 'value',
+              groupBy: ['distributionKey'],
+              ...(!hasGroupField ? { size: 20 } : {}),
+            },
+            {
+              type: 'map',
+              callback: (d: (typeof samples)[number]) => ({
+                ...d,
+                ...summaries.get(d.distributionKey),
+              }),
+            },
+          ],
         },
-        {
-          type: 'boxplot',
-          encode: {
-            x: 'category',
-            y: 'value',
-            series: 'group',
-            color: 'group',
-          },
-          style: { ...boxMark, point: false },
-          scale: {
-            y: { nice: true },
-            color: { range: colors },
-          },
-        },
-      ];
-    } else {
-      // Simple violin plot: density by category only
-      children = [
-        {
-          type: 'density',
-          data: {
-            transform: [{ type: 'kde', field: 'value', groupBy: ['category'], size: 20 }],
-          },
-          encode: {
-            x: 'category',
-            y: 'y',
-            color: 'category',
-            size: 'size',
-          },
-          scale: {
-            y: { nice: true },
-            color: { range: colors },
-          },
-          style: densityStyle,
-        },
-        {
-          type: 'boxplot',
-          encode: {
-            x: 'category',
-            y: 'value',
-            color: 'category',
-          },
-          style: { ...boxMark, point: false },
-          scale: {
-            y: { nice: true },
-            color: { range: colors },
-          },
-        },
-      ];
-    }
+        encode: { ...encode, y: 'y', size: 'size' },
+        scale,
+        style: densityStyle,
+        tooltip,
+      },
+      {
+        type: 'box',
+        data: [...summaries.values()],
+        encode: { ...encode, ...boxChannels },
+        scale,
+        style: boxMark,
+        tooltip,
+      },
+    ];
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -192,11 +201,13 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
     const chartOptions: any = {
       animate: false,
       type: 'view',
-      data,
-      title: title ? { title, subtitle } : '',
-      axis: getCartesianAxis(
+      data: samples,
+      title: getChartTitle(title, subtitle),
+      axis: getAxis(
         {
-          xType: 'category',
+          chart: { type: 'violin' },
+          locale: options.locale,
+          axisYFormat: config.axisYFormat,
           xValues: data.map(({ category }) => category),
           container,
           chartWidth: width,
@@ -205,12 +216,13 @@ export const Violin = (options: VisualizationOptions): ViolinInstance => {
           axisYTitle,
         },
         rendererTheme,
-      ),
+      ).axis,
       scale: {
         y: { nice: true, zero: startAtZero },
       },
-      children: children,
-      legend: legend === false ? { color: false } : { color: { position: 'top', ...legend.color } },
+      children,
+      legend: getLegend({ visible: hasGroupField, type: 'distribution' }),
+      interaction: getInteraction({ type: 'violin' }),
 
       theme: rendererTheme,
     };

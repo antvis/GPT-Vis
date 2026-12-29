@@ -1,28 +1,16 @@
-import { Chart } from '@antv/g2';
+import type { Chart } from '@antv/g2';
 import { getThemeObject } from '../../theme/g2';
-import type { ThemeStyle, VisualizationOptions, VisualizationTheme } from '../../types';
-import {
-  CHART_STYLE_DEFAULTS,
-  getElementHoverScaleInteraction,
-  resolveChartLocale,
-} from '../../util';
+import type {
+  ThemeStyle,
+  TooltipConfig,
+  VisualizationOptions,
+  VisualizationTheme,
+} from '../../types';
+import { createChart, getChartTitle, getInteraction, getState, getTooltip } from '../../util';
 
 const WORD_CLOUD_MAX_WORDS = 50;
 const WORD_CLOUD_FONT_FAMILY = 'Impact';
 const WORD_CLOUD_ROTATIONS = [-90, -60, -30, 0, 30, 60] as const;
-
-const WORD_CLOUD_LABELS = {
-  'en-US': {
-    rank: 'Rank',
-    share: 'Share of total weight',
-    weight: 'Weight / frequency',
-  },
-  'zh-CN': {
-    rank: '排名',
-    share: '占总权重',
-    weight: '权重 / 词频',
-  },
-} as const;
 
 type PreparedWordCloudDataItem = WordCloudDataItem & {
   fontWeight: number;
@@ -114,6 +102,7 @@ export interface WordCloudConfig {
   title?: string;
   subtitle?: string;
   locale?: string;
+  tooltip?: TooltipConfig;
   style?: ThemeStyle;
 }
 
@@ -165,15 +154,6 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
       locale: renderLocale = locale,
       style: localStyle = {},
     } = config;
-    const chartLocale = resolveChartLocale(renderLocale);
-    const labels = WORD_CLOUD_LABELS[chartLocale];
-    const valueFormatter = new Intl.NumberFormat(chartLocale, {
-      maximumFractionDigits: 2,
-    });
-    const percentageFormatter = new Intl.NumberFormat(chartLocale, {
-      style: 'percent',
-      maximumFractionDigits: 2,
-    });
 
     // Clean up previous chart if exists
     if (chart) {
@@ -191,12 +171,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
     const rotationRandom = createSeededRandom(layoutSeed ^ 0x9e3779b9);
 
     // Create chart
-    chart = new Chart({
-      container,
-      width,
-      height,
-      autoFit: true,
-    });
+    chart = createChart({ container, width, height });
 
     // Configure chart options
     // Note: Using 'any' type due to G2's complex type system with transformations
@@ -205,7 +180,7 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
       animate: false,
       type: 'wordCloud',
       data: preparedData,
-      title: title ? { title, subtitle } : '',
+      title: getChartTitle(title, subtitle),
       layout: {
         font: fontFamily,
         fontSize: [11, 44],
@@ -232,38 +207,9 @@ export const WordCloud = (options: VisualizationOptions): WordCloudInstance => {
         color: { range: colors },
       },
       legend: false,
-      state: {
-        active: {
-          fillOpacity: 1,
-          strokeOpacity: 1,
-        },
-        inactive: {
-          fillOpacity: 0.3,
-          strokeOpacity: 0.3,
-        },
-      },
-      tooltip: {
-        title: 'text',
-        items: [
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.weight,
-            value: valueFormatter.format(d.value),
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.rank,
-            value: `#${d.rank}`,
-          }),
-          (d: PreparedWordCloudDataItem) => ({
-            name: labels.share,
-            value: percentageFormatter.format(d.share),
-          }),
-        ],
-      },
-      interaction: {
-        tooltip: true,
-        elementHighlight: { delay: CHART_STYLE_DEFAULTS.interactionDelay },
-        elementHoverScale: getElementHoverScaleInteraction(rendererTheme.type),
-      },
+      state: getState({ type: 'word-cloud' }),
+      tooltip: getTooltip({ type: 'word-cloud', tooltip: config.tooltip, locale: renderLocale }),
+      interaction: getInteraction({ type: 'word-cloud', theme: rendererTheme.type }),
 
       theme: rendererTheme,
     };
