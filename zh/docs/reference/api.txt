@@ -27,7 +27,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 10:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L11"]}],"p":false,"v":null},"c":"$Q12"}]]
 f:[["children",{"s":"zh","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q10"}]]
 5:[["children",{"s":"(zh)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2544b6851237ed9a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"zh","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","zh","docs","reference","api"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"LChz6KWNwHCqGzSVWtfox"}
+0:{"P":null,"c":["","zh","docs","reference","api"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"HRcFR1aXiUxrMB7ItU7LE"}
 4:C
 1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1f:I[86869,[],"IconMark"]
@@ -374,7 +374,7 @@ series
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-35:T3f07,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
+35:T408c,根据要表达的数据关系选择图表。每个示例页都提供数据字段、配置项及 JSON 或 Syntax 示例。
 
 <h2 id="number-format">数值格式</h2>
 
@@ -406,7 +406,7 @@ chart.render({
 
 <h2 id="mini">迷你图</h2>
 
-源码预览，`1.6.1` 尚不支持。在指标卡或表格单元格中，给[折线图](/zh/examples/line-chart#mini-metric)、[面积图](/zh/examples/area-chart#mini-detail)或[子弹图](/zh/examples/bullet-chart#mini-metric)加上 `mini: true` 即可。省略或设为 `false` 使用普通图。容器尺寸由宿主决定。
+自 GPT-Vis `1.6.2` 起支持迷你图。在指标卡或表格单元格中，给[折线图](/zh/examples/line-chart#mini-metric)、[面积图](/zh/examples/area-chart#mini-detail)或[子弹图](/zh/examples/bullet-chart#mini-metric)加上 `mini: true` 即可。省略或设为 `false` 使用普通图。容器尺寸由宿主决定。
 
 ```json
 {
@@ -494,6 +494,8 @@ chart.render({
 
 `sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，也不向提示框追加内容。图例筛选后，附列仍与有可见数据的类目对齐。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
 
+自 `1.6.2` 起，子弹图目标刻线不再继承 `style.mark.point`。若窄屏用户需要查看附列值或区间边界，请在图表旁另列表格。
+
 单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
@@ -505,6 +507,8 @@ chart.render({
 | 对照目标     | [子弹图](/zh/examples/bullet-chart)                                                                       |
 | 组合两个指标 | [双轴图](/zh/examples/dual-axes)                                                                          |
 | 展示逐步增减 | [瀑布图](/zh/examples/waterfall-chart)                                                                    |
+
+自 GPT-Vis `1.6.2` 起，[雷达图](/zh/examples/radar-chart)在有负值时会标出零点。默认各轴独立定标；若各指标单位相同，可设 `align: true` 共享刻度，正负值并存时会显示零值环。
 
 展示排名贡献和累计覆盖率时，在柱状图中使用 [`pareto` 标注](/zh/docs/annotations#pareto)。
 
@@ -579,7 +583,7 @@ chart.render({
 <h2 id="analysis-annotations">分析标注</h2>
 
 通过[分析标注和 6 种基础标注](/zh/docs/annotations)展示结论。各图表支持的能力不同，以支持矩阵和[交互示例](/zh/examples/annotations)为准，不默认所有图表支持全部标注。
-36:T873f,GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
+36:T8784,GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置的 `annotations` 数组使用。一项分析标注可以将多个图元和交互封装成一个配置。
 
 [查看交互示例](/examples/annotations)，切换支持的图表类型，复制完整配置。
 
@@ -614,7 +618,7 @@ chart.render({
 
 类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。[`sideColumns` 标注](/zh/examples/annotations/sideColumns)可用于类目散点、子弹图和条／柱图。[子弹图示例](/zh/examples/annotations/sideColumns#chart-example-bullet)在附列中显示每行数据里已算好的目标差距。
 
-无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。
+自 GPT-Vis `1.6.2` 起，右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。所有列标题均为空字符串时不预留表头空间。
 
 迷你子弹图会在坐标轴、标题和附列占位后检查绘图区。宽度不足或行高不够时，附列和表头会一起收起，空间足够时自动恢复。无论附列是否可见，都不会向原图的提示框追加内容。
 
@@ -750,7 +754,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="fixed-range-highlighting">固定区间高亮</h2>
 
-[`rangeX`](/zh/examples/annotations/rangeX#example-highlight) 和 [`rangeY`](/zh/examples/annotations/rangeY#example-highlight) 默认只绘制区间底色。设置 `highlight: true`（源码预览）后，区间内的图形也会变色，包含两个端点。
+[`rangeX`](/zh/examples/annotations/rangeX#example-highlight) 和 [`rangeY`](/zh/examples/annotations/rangeY#example-highlight) 默认只绘制区间底色。自 GPT-Vis `1.6.2` 起，设置 `highlight: true` 后，区间内的图形也会变色，包含两个端点。
 
 ```json
 { "type": "rangeX", "range": [2, 5], "highlight": true }
@@ -847,7 +851,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="scatter-trend-lines">散点拟合线</h2>
 
-[`trendLine`](/zh/examples/annotations/trendLine)（源码预览）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板对当前可见的行等权拟合一条线。`group` 只区分颜色，点大小不影响权重。只传入抽样数据时，拟合线也只代表这批样本。
+[`trendLine`](/zh/examples/annotations/trendLine)（自 GPT-Vis `1.6.2` 起支持）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板对当前可见的行等权拟合一条线。`group` 只区分颜色，点大小不影响权重。只传入抽样数据时，拟合线也只代表这批样本。
 
 在单图中，通过图例隐藏或恢复分组时，散点图按可见数据自动调整坐标轴范围，并重新拟合直线。分面之间共享坐标轴范围，图例只展示颜色，不过滤数据。
 
@@ -931,7 +935,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
-单轴区间用 [`rangeX` 或 `rangeY`](#fixed-range-highlighting)。要高亮矩形区域，在基础标注 `range` 的 `data` 中同时指定两个轴字段。下例高亮中心落在矩形内或边界上的散点（源码预览）：
+单轴区间用 [`rangeX` 或 `rangeY`](#fixed-range-highlighting)。要高亮矩形区域，在基础标注 `range` 的 `data` 中同时指定两个轴字段。下例高亮中心落在矩形内或边界上的散点（自 GPT-Vis `1.6.2` 起支持）：
 
 ```json
 { "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }
@@ -1171,7 +1175,7 @@ data
 <h2 id="next-steps">下一步</h2>
 
 受支持的字段请看[主题配置参考](/zh/docs/reference/theme-spec)，单张图表的覆盖方式请看[图表样式](/zh/docs/styles)。主题控制外观，数据、布局和图表行为仍由图表配置控制。
-39:Tc9b,import { ChartPreview } from '@/app/components/ChartPreview';
+39:Tc87,import { ChartPreview } from '@/app/components/ChartPreview';
 
 使用 `theme` 统一整份报告的外观。如果某张图表需要不同的配色或图形样式，在渲染配置中设置 `style`。
 
@@ -1209,9 +1213,9 @@ chart.render({
 });
 ```
 
-<h2 id="line-patterns">设置线型（源码预览）</h2>
+<h2 id="line-patterns">设置线型</h2>
 
-新线型配置仅支持 JSON，尚未随 SDK 发布，暂不支持可视化 Syntax。`style.mark.line.type` 设置折线图和双轴图的数据折线、面积图和雷达图的轮廓线。可选 `solid`（实线）、`dashed`（虚线）、`dotted`（点线），间距由库自动设置。填充、数据点、柱子、网格和标注不受影响。
+自 GPT-Vis `1.6.2` 起可在 JSON 中设置线型，暂不支持可视化 Syntax。`style.mark.line.type` 设置折线图和双轴图的数据折线、面积图和雷达图的轮廓线。可选 `solid`（实线）、`dashed`（虚线）、`dotted`（点线），间距由库自动设置。填充、数据点、柱子、网格和标注不受影响。
 
 折线图、面积图和雷达图还可以按 `data[].group` 完整名称覆盖指定系列的线型。其他系列继承本图默认线型或主题：
 
@@ -1695,7 +1699,7 @@ interface ThemeSpec {
 <h2 id="import-and-validate">导入与校验</h2>
 
 [主题工作台](/zh/themes)会检查导入 JSON 的结构，并在所有图表类型中预览。导出前请检查实际使用的图表。通过 TypeScript 编写主题时，从 `@antv/gpt-vis` 导入 `ThemeSpec` 并为对象标注该类型。
-3f:T1c55,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
+3f:T1c66,`label` 和 `style` 是各标注顶层共用的配置项。TypeScript 定义为 `AnnotationOptions<TStyle>`；例如，`AnnotationStyle<'topN'>` 表示 `topN` 支持的样式字段。
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1737,7 +1741,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 <h2 id="range-highlighting">区间高亮</h2>
 
-`rangeX`、`rangeY` 和固定 `range` 的 `highlight`（源码预览）为布尔值，默认 `false`。它与 `style` 同级，不写在 `style` 里。示例见[固定区间高亮](/zh/docs/annotations#fixed-range-highlighting)。
+`rangeX`、`rangeY` 和固定 `range` 的 `highlight`（自 GPT-Vis `1.6.2` 起支持）为布尔值，默认 `false`。它与 `style` 同级，不写在 `style` 里。示例见[固定区间高亮](/zh/docs/annotations#fixed-range-highlighting)。
 
 高亮颜色依次取 `fill`、`stroke`、主题强调色，`fillOpacity` 仅作用于背景。包含区间两端，重叠时后声明的高亮优先于之前的高亮和 `thresholdHighlight`。动态区间带不支持此选项；按观测值筛选请用 `rangeInside` 或 `rangeOutside`。
 

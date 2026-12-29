@@ -26,7 +26,7 @@ e:I[30359,["2348","$6","8437","$7","2243","$8","4856","$9","1717","$a"],"TopBar"
 11:[["children",{"s":{"n":"slug","t":"c","k":"annotations","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q12"}]]
 f:[["children",{"s":"docs","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/cabfc3fcfb8b9ddb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L10"]}],"p":false,"v":null},"c":"$Q11"}]]
 5:[["children",{"s":"(en)","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2544b6851237ed9a.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n          try {\n            if (location.pathname === '/' && localStorage.getItem('gpt-vis.locale') === 'zh') {\n              location.replace('/zh' + location.search + location.hash);\n            }\n          } catch (_) {}\n        "}}]}],["$","body",null,{"className":"antialiased","children":["$","$Lb",null,{"locale":"en","children":[["$","$Ld",null,{}],["$","$Le",null,{"releaseVersion":"1.6.1"}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qf"}]]
-0:{"P":null,"c":["","docs","annotations"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"LChz6KWNwHCqGzSVWtfox"}
+0:{"P":null,"c":["","docs","annotations"],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"HRcFR1aXiUxrMB7ItU7LE"}
 4:C
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 1e:I[86869,[],"IconMark"]
@@ -370,7 +370,7 @@ Use a JSON configuration to add an `annotations` array to a supported chart. Cha
   "annotations": [{ "type": "mean" }, { "type": "thresholdY", "threshold": 40 }]
 }
 ```
-34:T417e,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
+34:T433d,Choose a chart for the relationship you want to show. Each example page includes data fields, supported options, and JSON or Syntax configurations.
 
 <h2 id="number-format">Number formats</h2>
 
@@ -402,7 +402,7 @@ Bar, column, and waterfall charts hide overlapping value labels, giving priority
 
 <h2 id="mini">Mini charts</h2>
 
-Source preview, not available in `1.6.1`. For a metric card or table cell, add `mini: true` to a [line](/examples/line-chart#mini-metric), [area](/examples/area-chart#mini-detail), or [bullet chart](/examples/bullet-chart#mini-metric). Omit it or set it to `false` for the regular chart. The host sets the container size.
+Available since GPT-Vis `1.6.2`. For a metric card or table cell, add `mini: true` to a [line](/examples/line-chart#mini-metric), [area](/examples/area-chart#mini-detail), or [bullet chart](/examples/bullet-chart#mini-metric). Omit it or set it to `false` for the regular chart. The host sets the container size.
 
 ```json
 {
@@ -490,6 +490,8 @@ Categories run down the page by default. Use `orientation: 'vertical'` for categ
 
 The `sideColumns` annotation works on bullet, categorical scatter, bar, and column charts. A missing `title` uses the field name. A cell is shown only if the category has one distinct non-empty text or finite number for that field. Repeated identical values are fine; conflicting values leave the cell empty. Side columns do not affect numeric limits or tooltip content. After legend filtering, they stay aligned with categories that have visible data. Sort or filter `data` before calling `render()` again. Use JSON for these annotation options.
 
+Since `1.6.2`, bullet target ticks no longer inherit `style.mark.point`. If readers need side column values or range boundaries on small screens, show them in a separate table alongside the chart.
+
 For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ container }).render(config)`. The same options apply, and `type` can be omitted with this entry point.
 
 ## Trends and comparisons
@@ -501,6 +503,8 @@ For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ 
 | Compare against targets | [Bullet](/examples/bullet-chart)                                                             |
 | Combine two measures    | [Dual axes](/examples/dual-axes)                                                             |
 | Show sequential changes | [Waterfall](/examples/waterfall-chart)                                                       |
+
+Since GPT-Vis `1.6.2`, [radar charts](/examples/radar-chart) mark zero when values include negatives. Each axis has its own scale by default. For values in the same units, set `align: true` to share a scale and show a zero ring when values span both signs.
 
 For ranked contributions and cumulative coverage, use a column chart with the [`pareto` annotation](/docs/annotations#pareto).
 
@@ -575,7 +579,7 @@ See [themes](/docs/themes) and [chart styling](/docs/styles).
 ## Analysis annotations
 
 Add findings with [analysis annotations and six primitives](/docs/annotations). Support varies by chart; use the support matrix and [interactive examples](/examples/annotations) rather than assuming every chart accepts every annotation.
-35:T8f25,GPT-Vis provides **32 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
+35:T8f62,GPT-Vis provides **32 analysis annotations** and six drawing primitives. Put them in the chart’s `annotations` array. An analysis annotation can combine multiple marks and interactions into one configuration.
 
 [Explore the live examples](/examples/annotations), try supported chart types, and copy complete configurations.
 
@@ -610,7 +614,7 @@ Logical X/Y refer to data mappings before transposition: line/area use `time/val
 
 Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/examples/annotations/sideColumns) works on categorical scatter, bullet, bar, and column charts. The [bullet chart example](/examples/annotations/sideColumns#chart-example-bullet) displays the gap to target supplied in each row.
 
-For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. Side columns accept `left` (default), `center`, or `right`. When all titles are empty, the chart reserves no header row.
+Since GPT-Vis `1.6.2`, side columns accept `align` values of `left` (default), `center`, or `right`. For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. When all titles are empty, the chart reserves no header row.
 
 Mini bullet charts check the space left after axes, titles, and side columns. If the plot is too narrow or the rows are too short, the columns and headers collapse together. They return when space allows. Side columns never add entries to the chart tooltip, even when collapsed.
 
@@ -748,7 +752,7 @@ On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of 
 
 ## Fixed range highlighting
 
-[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Set `highlight: true` (source preview) to also color marks inside the interval, including both endpoints.
+[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Since GPT-Vis `1.6.2`, set `highlight: true` to also color marks inside the interval, including both endpoints.
 
 ```json
 { "type": "rangeX", "range": [2, 5], "highlight": true }
@@ -845,7 +849,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 ## Scatter trend lines
 
-[`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
+[`trendLine`](/examples/annotations/trendLine) (since GPT-Vis `1.6.2`) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
 
 In a standalone scatter plot, toggling groups in the legend automatically rescales the axes and refits the line to the visible rows. Facets share axis domains. Their shared legend shows colors but does not filter rows.
 
@@ -929,7 +933,7 @@ All six support line, area, column, bar, and scatter. Network graph supports pat
 
 The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
-For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (source preview):
+For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (since GPT-Vis `1.6.2`):
 
 ```json
 { "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }
@@ -1165,7 +1169,7 @@ data
 ## Next steps
 
 See [Theme configuration reference](/docs/reference/theme-spec) for supported fields and [chart styling](/docs/styles) for per-chart overrides. Themes control appearance; data, layouts, and chart behavior stay in the chart configuration.
-38:Tce5,import { ChartPreview } from '@/app/components/ChartPreview';
+38:Tcd8,import { ChartPreview } from '@/app/components/ChartPreview';
 
 Use the `theme` option for a report-wide appearance. Use the render configuration’s `style` when a single chart needs a different palette or supported mark settings.
 
@@ -1205,7 +1209,7 @@ chart.render({
 
 ## Line patterns
 
-Source preview for JSON configurations, not yet available in the released SDK or visualization Syntax. Set `style.mark.line.type` to `solid`, `dashed`, or `dotted` for data lines in line and dual-axes charts or outlines in area and radar charts. The renderer chooses the spacing. Fills, points, columns, grids, and annotations stay unchanged.
+GPT-Vis `1.6.2` adds line patterns to JSON configurations only, not visualization Syntax. Set `style.mark.line.type` to `solid`, `dashed`, or `dotted` for data lines in line and dual-axes charts or outlines in area and radar charts. The renderer chooses the spacing. Fills, points, columns, grids, and annotations stay unchanged.
 
 Line, area, and radar charts can override the pattern by exact `data[].group` name. Other series inherit the chart default or theme:
 
@@ -1687,7 +1691,7 @@ Avoid a fixed node `fill` if categories should keep their palette colors. Fields
 ## Import and validate
 
 [Theme Studio](/themes) checks the shape of imported JSON and previews it across all chart types. Inspect the charts you use before exporting. For TypeScript authoring, import `ThemeSpec` from `@antv/gpt-vis` and assign the object to that type.
-3e:T1d4b,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
+3e:T1d52,`label` and `style` are shared options at the top level of each annotation. The TypeScript contract is `AnnotationOptions<TStyle>`; `AnnotationStyle<'topN'>`, for example, selects the style fields supported by `topN`.
 
 ```typescript
 import type { Annotation, AnnotationOptions, AnnotationStyle } from '@antv/gpt-vis';
@@ -1729,7 +1733,7 @@ Use a D3 `format` string for generated numbers, for example `{ type: 'rangeY', r
 
 ## Range highlighting
 
-For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (source preview) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
+For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (since GPT-Vis `1.6.2`) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
 
 The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` affects only the background. Bounds are inclusive. Later highlights take precedence over earlier ones and over `thresholdHighlight`. Dynamic bands do not support this option; use `rangeInside` or `rangeOutside` to classify observations.
 
@@ -1868,7 +1872,7 @@ gptVis.destroy(): void
 
 Destroys the GPTVis instance and cleans up all allocated resources.
 10:["$","div",null,{"className":"docs-site","children":[["$","a",null,{"href":"#docs-content","className":"docs-skip","children":["Skip to content"," "]}],["$","details",null,{"className":"docs-mobile-chapters","children":[["$","summary",null,{"children":[["$","$L2c",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"size-4","aria-hidden":"true"}],"Browse documentation"," ",["$","$L2c",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"size-4","aria-hidden":"true"}]]}],["$","$L2f",null,{"searchable":[{"slug":"introduction","text":"$30"},{"slug":"agent-skill","text":"$31"},{"slug":"quickstart","text":"$32"},{"slug":"syntax","text":"$33"},{"slug":"charts","text":"$34"},{"slug":"annotations","text":"$35"},{"slug":"streaming","text":"$36"},{"slug":"themes","text":"$37"},{"slug":"styles","text":"$38"},{"slug":"integrations/frameworks","text":"$39"},{"slug":"integrations/markdown","text":"$3a"},{"slug":"integrations/shadcn","text":"$3b"},{"slug":"integrations/ecosystem","text":"$3c"},{"slug":"reference/theme-spec","text":"$3d"},{"slug":"reference/annotation-options","text":"$3e"},{"slug":"reference/api","text":"$3f"}]}]]}],"$L40"]}]
-42:T8f64,# Analysis annotations
+42:T8fa1,# Analysis annotations
 
 Use analysis annotations and drawing primitives to show findings in supported charts.
 
@@ -1907,7 +1911,7 @@ Logical X/Y refer to data mappings before transposition: line/area use `time/val
 
 Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/examples/annotations/sideColumns) works on categorical scatter, bullet, bar, and column charts. The [bullet chart example](/examples/annotations/sideColumns#chart-example-bullet) displays the gap to target supplied in each row.
 
-For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. Side columns accept `left` (default), `center`, or `right`. When all titles are empty, the chart reserves no header row.
+Since GPT-Vis `1.6.2`, side columns accept `align` values of `left` (default), `center`, or `right`. For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. When all titles are empty, the chart reserves no header row.
 
 Mini bullet charts check the space left after axes, titles, and side columns. If the plot is too narrow or the rows are too short, the columns and headers collapse together. They return when space allows. Side columns never add entries to the chart tooltip, even when collapsed.
 
@@ -2043,7 +2047,7 @@ On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of 
 
 ## Fixed range highlighting
 
-[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Set `highlight: true` (source preview) to also color marks inside the interval, including both endpoints.
+[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Since GPT-Vis `1.6.2`, set `highlight: true` to also color marks inside the interval, including both endpoints.
 
 ```json
 { "type": "rangeX", "range": [2, 5], "highlight": true }
@@ -2140,7 +2144,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 ## Scatter trend lines
 
-[`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
+[`trendLine`](/examples/annotations/trendLine) (since GPT-Vis `1.6.2`) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
 
 In a standalone scatter plot, toggling groups in the legend automatically rescales the axes and refits the line to the visible rows. Facets share axis domains. Their shared legend shows colors but does not filter rows.
 
@@ -2224,7 +2228,7 @@ All six support line, area, column, bar, and scatter. Network graph supports pat
 
 The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
-For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (source preview):
+For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (since GPT-Vis `1.6.2`):
 
 ```json
 { "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }
@@ -2294,7 +2298,7 @@ ab:I[40042,["9185","$1f","1600","$20","6228","$21","2348","$6","8409","$22","376
 49:["$","$Lab","annotations",{}]
 4c:["$","code",null,{"children":"sideColumns"}]
 4d:["$","$L4a",null,{"href":"/examples/annotations/sideColumns#chart-example-bullet","children":"bullet chart example"}]
-4e:["$","p",null,{"children":["For a right-aligned value without a header, use ",["$","code",null,{"children":"{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }"}],". Side columns accept ",["$","code",null,{"children":"left"}]," (default), ",["$","code",null,{"children":"center"}],", or ",["$","code",null,{"children":"right"}],". When all titles are empty, the chart reserves no header row."]}]
+4e:["$","p",null,{"children":["Since GPT-Vis ",["$","code",null,{"children":"1.6.2"}],", side columns accept ",["$","code",null,{"children":"align"}]," values of ",["$","code",null,{"children":"left"}]," (default), ",["$","code",null,{"children":"center"}],", or ",["$","code",null,{"children":"right"}],". For a right-aligned value without a header, use ",["$","code",null,{"children":"{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }"}],". When all titles are empty, the chart reserves no header row."]}]
 4f:["$","p",null,{"children":"Mini bullet charts check the space left after axes, titles, and side columns. If the plot is too narrow or the rows are too short, the columns and headers collapse together. They return when space allows. Side columns never add entries to the chart tooltip, even when collapsed."}]
 51:["$","span",null,{"id":"all-28-analysis-annotations"}]
 52:["$","h2",null,{"id":"analysis-annotations","children":"Analysis annotations"}]
@@ -2316,7 +2320,7 @@ ab:I[40042,["9185","$1f","1600","$20","6228","$21","2348","$6","8409","$22","376
 63:["$","p",null,{"children":[["$","code",null,{"children":"rangeInside"}]," and ",["$","code",null,{"children":"rangeOutside"}]," select observations by their numeric values: inside includes endpoints and outside is strict. Heatmaps and tables emphasize the selected cells or rows without a reference band."]}]
 64:["$","p",null,{"children":["On line charts, both ",["$","code",null,{"children":"rangeInside"}]," and ",["$","code",null,{"children":"rangeOutside"}]," accept a fixed ",["$","code",null,{"children":"range"}]," of ",["$","code",null,{"children":"[lower, upper]"}]," or, since GPT-Vis ",["$","code",null,{"children":"1.6.0"}],", a dynamic ",["$","code",null,{"children":"range"}]," of ",["$","code",null,{"children":"[[x, lower, upper], ...]"}],". Fixed bounds draw two reference lines. Dynamic bounds draw a band that breaks at missing or invalid pairs. Only drawable band segments contribute bounds to the Y-axis domain. A row with valid bounds can still be selected even if it has no adjacent row to form a band. Selected observations are marked, and ",["$","code",null,{"children":"style.dimOpacity"}]," controls the dimming of unselected points, not the source lines. Other charts and tables use fixed ",["$","code",null,{"children":"range"}]," bounds."]}]
 66:["$","h2",null,{"id":"fixed-range-highlighting","children":"Fixed range highlighting"}]
-67:["$","p",null,{"children":[["$","$L4a",null,{"href":"/examples/annotations/rangeX#example-highlight","children":["$","code",null,{"children":"rangeX"}]}]," and ",["$","$L4a",null,{"href":"/examples/annotations/rangeY#example-highlight","children":["$","code",null,{"children":"rangeY"}]}]," shade the background by default. Set ",["$","code",null,{"children":"highlight: true"}]," (source preview) to also color marks inside the interval, including both endpoints."]}]
+67:["$","p",null,{"children":[["$","$L4a",null,{"href":"/examples/annotations/rangeX#example-highlight","children":["$","code",null,{"children":"rangeX"}]}]," and ",["$","$L4a",null,{"href":"/examples/annotations/rangeY#example-highlight","children":["$","code",null,{"children":"rangeY"}]}]," shade the background by default. Since GPT-Vis ",["$","code",null,{"children":"1.6.2"}],", set ",["$","code",null,{"children":"highlight: true"}]," to also color marks inside the interval, including both endpoints."]}]
 69:["$","ul",null,{"children":["\n",["$","li",null,{"children":[["$","strong",null,{"children":"Time or categories:"}]," ",["$","code",null,{"children":"rangeX"}]," colors the ",["$","$L4a",null,{"href":"/examples/annotations/rangeX#example-line","children":"line and points"}]," or ",["$","$L4a",null,{"href":"/examples/annotations/rangeX#example-categories","children":"whole columns"}]," in the interval. On area charts it colors the outline and points, not the area fill."]}],"\n",["$","li",null,{"children":[["$","strong",null,{"children":"Values:"}]," ",["$","code",null,{"children":"rangeY"}]," colors only the ",["$","$L4a",null,{"href":"/examples/annotations/rangeY#example-bars","children":"parts of bars"}]," between the bounds. For a bar ending at 76, ",["$","code",null,{"children":"[30, 60]"}]," colors the segment from 30 to 60. ",["$","code",null,{"children":"rangeInside"}]," would skip the bar because 76 is outside the interval. On a scatter plot the point center determines whether it is highlighted."]}],"\n"]}]
 6b:["$","p",null,{"children":["Set ",["$","code",null,{"children":"style.fillOpacity: 0"}]," to hide the background without losing the highlight. Where fixed ranges overlap, the last highlighted range wins over earlier ranges and ",["$","code",null,{"children":"thresholdHighlight"}],". For changing bounds, use ",["$","code",null,{"children":"rangeInside"}]," or ",["$","code",null,{"children":"rangeOutside"}]," to select observations."]}]
 6c:["$","h2",null,{"id":"pareto","children":"Pareto"}]
@@ -2342,7 +2346,7 @@ ab:I[40042,["9185","$1f","1600","$20","6228","$21","2348","$6","8409","$22","376
 81:["$","p",null,{"children":["Explicit points take precedence over automatic intersections when both forms appear at the same axis position in one annotation. Both use the same default pulsing halo. Explicit markers do not dim other points or repeat the event label. ",["$","code",null,{"children":"label: \"\""}]," hides the text, not the marks. ",["$","code",null,{"children":"event"}]," does not detect change points. Compare the ",["$","$L4a",null,{"href":"/examples/annotations/event#visual-examples","children":"interactive event examples"}],"."]}]
 82:["$","p",null,{"children":[["$","strong",null,{"children":["Migrating from ",["$","code",null,{"children":"1.5.0"}],":"]}]," A complete coordinate or observation selector used to draw only the reference line. To keep that appearance, use ",["$","code",null,{"children":"path"}]," and pass only the resolved event-axis value. For example, replace an event at ",["$","code",null,{"children":"(4, 76)"}]," with ",["$","code",null,{"children":"{\"type\":\"path\",\"data\":{\"time\":4},\"label\":\"Event: 4\",\"style\":{\"lineDash\":[4,4]}}"}],". For a point without a reference line, use ",["$","code",null,{"children":"point"}],"."]}]
 84:["$","h2",null,{"id":"scatter-trend-lines","children":"Scatter trend lines"}]
-85:["$","p",null,{"children":[["$","$L4a",null,{"href":"/examples/annotations/trendLine","children":["$","code",null,{"children":"trendLine"}]}]," (source preview) fits Y on X by ordinary least squares with an intercept. ",["$","code",null,{"children":"method"}]," defaults to ",["$","code",null,{"children":"\"linear\""}],". Each numeric scatter panel fits one line to its visible rows with equal weights. ",["$","code",null,{"children":"group"}]," controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit."]}]
+85:["$","p",null,{"children":[["$","$L4a",null,{"href":"/examples/annotations/trendLine","children":["$","code",null,{"children":"trendLine"}]}]," (since GPT-Vis ",["$","code",null,{"children":"1.6.2"}],") fits Y on X by ordinary least squares with an intercept. ",["$","code",null,{"children":"method"}]," defaults to ",["$","code",null,{"children":"\"linear\""}],". Each numeric scatter panel fits one line to its visible rows with equal weights. ",["$","code",null,{"children":"group"}]," controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit."]}]
 86:["$","p",null,{"children":"In a standalone scatter plot, toggling groups in the legend automatically rescales the axes and refits the line to the visible rows. Facets share axis domains. Their shared legend shows colors but does not filter rows."}]
 87:["$","p",null,{"children":"The line spans the visible X range without expanding the axes. With fewer than two distinct visible X values, the line and its label disappear and points regain their original opacity. Constant Y produces a horizontal line."}]
 88:["$","p",null,{"children":["The line has no label by default. To add one, use ",["$","code",null,{"children":"{ \"type\": \"trendLine\", \"label\": \"Linear fit\" }"}],"."]}]
@@ -2361,7 +2365,7 @@ ab:I[40042,["9185","$1f","1600","$20","6228","$21","2348","$6","8409","$22","376
 98:["$","p",null,{"children":"All six support line, area, column, bar, and scatter. Network graph supports path, point, connector, text, and highlight; graph paths require anchor arrays. Pie, heatmap, table, and summary support highlight only among these primitives. Other relationship/hierarchy charts are not yet integrated."}]
 99:["$","p",null,{"children":[["$","strong",null,{"children":[["$","code",null,{"children":"path"}]," on histograms (since GPT-Vis ",["$","code",null,{"children":"1.6.1"}],"):"]}]," Use ",["$","code",null,{"children":"data: { value: 40 }"}]," for a vertical reference, ",["$","code",null,{"children":"data: { count: 10 }"}]," for a horizontal reference, or at least two ordered ",["$","code",null,{"children":"{ value, count }"}]," positions for a custom path. ",["$","code",null,{"children":"value"}]," is the continuous sample axis and ",["$","code",null,{"children":"count"}]," is the bin frequency. Path positions do not affect binning or axis domains."]}]
 9a:["$","p",null,{"children":["The ",["$","$L4a",null,{"href":"/examples/line-chart#visual-examples","children":"line chart examples"}]," show point guides, a standalone dynamic band, and the difference between point and series emphasis."]}]
-9b:["$","p",null,{"children":["For a single axis, use ",["$","$L4a",null,{"href":"#fixed-range-highlighting","children":[["$","code",null,{"children":"rangeX"}]," or ",["$","code",null,{"children":"rangeY"}]]}],". To highlight a rectangle, set both axis fields in the ",["$","code",null,{"children":"range"}]," primitive's ",["$","code",null,{"children":"data"}],". This scatter example colors points whose centers are inside or on the boundary (source preview):"]}]
+9b:["$","p",null,{"children":["For a single axis, use ",["$","$L4a",null,{"href":"#fixed-range-highlighting","children":[["$","code",null,{"children":"rangeX"}]," or ",["$","code",null,{"children":"rangeY"}]]}],". To highlight a rectangle, set both axis fields in the ",["$","code",null,{"children":"range"}]," primitive's ",["$","code",null,{"children":"data"}],". This scatter example colors points whose centers are inside or on the boundary (since GPT-Vis ",["$","code",null,{"children":"1.6.2"}],"):"]}]
 9d:["$","p",null,{"children":["Dynamic line bands (since GPT-Vis ",["$","code",null,{"children":"1.6.0"}],") do not support ",["$","code",null,{"children":"highlight"}],". Supply the samples on the annotation, not in the chart's data rows:"]}]
 9f:["$","p",null,{"children":["The first item of each sample is the original ",["$","code",null,{"children":"time"}]," value, not the row index. It matches exactly, without converting strings to numbers or dates. Do not repeat an X value within one annotation. Entries with no matching source row are ignored. Optional ",["$","code",null,{"children":"data"}]," selects source rows without changing their order. If series use different bounds at the same X, create one annotation per series with ",["$","code",null,{"children":"data: { group: ... }"}],". A band segment needs at least two distinct X positions to draw or affect the Y-axis domain. Set ",["$","code",null,{"children":"label"}]," once to label the whole band. Use ",["$","code",null,{"children":"rangeInside"}]," or ",["$","code",null,{"children":"rangeOutside"}]," when you also need matching points marked."]}]
 a0:["$","p",null,{"children":["For positions, complete axis fields specify independent coordinates; other selectors must identify a unique row. Network anchors use original node fields such as ",["$","code",null,{"children":"name"}],"; edge highlights can select original ",["$","code",null,{"children":"source"}]," and ",["$","code",null,{"children":"target"}]," fields. ",["$","code",null,{"children":"connector.orientation"}]," is ",["$","code",null,{"children":"\"horizontal\""}]," or ",["$","code",null,{"children":"\"vertical\""}]," for dimension/bracket; it controls the comparison span."]}]
