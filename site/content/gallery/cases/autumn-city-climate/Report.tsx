@@ -68,7 +68,7 @@ export default function AutumnCityClimate() {
               三种<span>温度与雨的节奏</span>
             </h2>
             <p className={styles.lead}>
-              从夏季余温到初冬寒潮，三座城市怎样降温？雨水是均匀落下，还是集中在少数日子？这里用每日观测和统一的「干爽温和日」口径，阅读秋季舒适感的迁移。
+              从夏季余温到 11 月降温转冷，三座城市怎样降温？雨水是均匀落下，还是集中在少数日子？这里用逐日网格再分析数据和统一的「干爽温和日」口径，阅读秋季舒适感的迁移。
             </p>
           </div>
           <aside className={styles.heroNote} aria-label="报告核心发现">
@@ -264,6 +264,7 @@ export default function AutumnCityClimate() {
                 label="北京、上海、广州秋季降水量最大的三天合计占全季降水量的百分比"
                 height={280}
                 translateInput={false}
+       ranslateInput={false}
               />
             </figure>
           </div>
@@ -415,6 +416,13 @@ export default function AutumnCityClimate() {
           <span>Autumn City Climate · 北京 / 上海 / 广州</span>
           <span>
             Open-Meteo · Weather data by Open-Meteo.com · CC BY 4.0 · 派生指标与图表由本作品计算
+          </span>
+        </footer>
+      </div>
+    </article>
+  );
+}
+com · CC BY 4.0 · 派生指标与图表由本作品计算
           </span>
         </footer>
       </div>
