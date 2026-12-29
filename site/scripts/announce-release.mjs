@@ -85,7 +85,7 @@ if (dryRun) {
     });
     const created = await github('/releases', {
       tag_name: version,
-      name: `GPT-Vis ${version}`,
+      name: version,
       target_commitish: commit,
       body: `${body}\n\n---\n\n${generated.body}`,
       draft: false,

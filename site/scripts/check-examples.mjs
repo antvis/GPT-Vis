@@ -68,6 +68,9 @@ const custom = {
 assert.equal(requiredSdkAvailability(), undefined);
 assert.equal(requiredSdkAvailability('heatmap', 'histogramBin'), '1.6.1');
 assert.equal(requiredSdkAvailability('panels'), '1.6.1');
+for (const feature of ['mini', 'trendLine', 'sideColumnAlign', 'lineType', 'radarZero', 'rangeHighlight']) {
+  assert.equal(requiredSdkAvailability(feature), '1.6.2', feature);
+}
 const charts = groupedExamplesData.flatMap((group) => group.charts);
 checkChartOptions(charts);
 

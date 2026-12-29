@@ -30,7 +30,7 @@ Bar, column, and waterfall charts hide overlapping value labels, giving priority
 
 <h2 id="mini">Mini charts</h2>
 
-Source preview, not available in `1.6.1`. For a metric card or table cell, add `mini: true` to a [line](/examples/line-chart#mini-metric), [area](/examples/area-chart#mini-detail), or [bullet chart](/examples/bullet-chart#mini-metric). Omit it or set it to `false` for the regular chart. The host sets the container size.
+Available since GPT-Vis `1.6.2`. For a metric card or table cell, add `mini: true` to a [line](/examples/line-chart#mini-metric), [area](/examples/area-chart#mini-detail), or [bullet chart](/examples/bullet-chart#mini-metric). Omit it or set it to `false` for the regular chart. The host sets the container size.
 
 ```json
 {
@@ -118,6 +118,8 @@ Categories run down the page by default. Use `orientation: 'vertical'` for categ
 
 The `sideColumns` annotation works on bullet, categorical scatter, bar, and column charts. A missing `title` uses the field name. A cell is shown only if the category has one distinct non-empty text or finite number for that field. Repeated identical values are fine; conflicting values leave the cell empty. Side columns do not affect numeric limits or tooltip content. After legend filtering, they stay aligned with categories that have visible data. Sort or filter `data` before calling `render()` again. Use JSON for these annotation options.
 
+Since `1.6.2`, bullet target ticks no longer inherit `style.mark.point`. If readers need side column values or range boundaries on small screens, show them in a separate table alongside the chart.
+
 For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ container }).render(config)`. The same options apply, and `type` can be omitted with this entry point.
 
 ## Trends and comparisons
@@ -129,6 +131,8 @@ For a standalone chart, import `Bullet` from `@antv/gpt-vis` and call `Bullet({ 
 | Compare against targets | [Bullet](/examples/bullet-chart)                                                             |
 | Combine two measures    | [Dual axes](/examples/dual-axes)                                                             |
 | Show sequential changes | [Waterfall](/examples/waterfall-chart)                                                       |
+
+Since GPT-Vis `1.6.2`, [radar charts](/examples/radar-chart) mark zero when values include negatives. Each axis has its own scale by default. For values in the same units, set `align: true` to share a scale and show a zero ring when values span both signs.
 
 For ranked contributions and cumulative coverage, use a column chart with the [`pareto` annotation](/docs/annotations#pareto).
 

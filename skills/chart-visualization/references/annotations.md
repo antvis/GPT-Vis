@@ -34,7 +34,7 @@
 
 ## 基础标注
 
-单轴区间优先用 `rangeX` 或 `rangeY`。同时限定两个轴的矩形用固定 `range`，如 `{"type":"range","data":{"x":[1,5],"y":[2,4]},"highlight":true}`。动态区间带不支持 `highlight`。
+单轴区间优先用 `rangeX` 或 `rangeY`。同时限定两个轴的矩形用固定 `range`，如 `{"type":"range","data":{"x":[1,5],"y":[2,4]},"highlight":true}`。这三种固定区间的 `highlight` 自 GPT-Vis `1.6.2` 起支持。动态区间带不支持 `highlight`。
 
 | type      | data                                   | 专有配置与限制                                                                                           |
 | --------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -239,7 +239,7 @@ highlight 另支持 summary。尚未接入的图表类型不能因为底层同�
 
 ### 散点拟合线
 
-`trendLine`（源码预览）仅支持 `method: "linear"`（默认）。每个面板对当前可见行做带截距的普通最小二乘拟合，只覆盖可见点的 X 范围。`group` 不拆分拟合，点大小不影响权重。Y 恒定时绘制水平线。比较分层和总体时，在 `facet.chart.annotations` 中配置一次，并设置 `includeOverall: true`。
+`trendLine`（自 GPT-Vis `1.6.2` 起支持）仅支持 `method: "linear"`（默认）。每个面板对当前可见行做带截距的普通最小二乘拟合，只覆盖可见点的 X 范围。`group` 不拆分拟合，点大小不影响权重。Y 恒定时绘制水平线。比较分层和总体时，在 `facet.chart.annotations` 中配置一次，并设置 `includeOverall: true`。
 
 单图中，图例切换分组显隐时，按可见行自动调整坐标轴范围并重新拟合。可见点的 X 取值不足两种时，隐藏线和标签，散点恢复原有透明度。分面共享坐标轴范围，图例不提供过滤交互。
 
@@ -359,7 +359,7 @@ rangeX/rangeY 默认只绘制逻辑轴区间背景，另一轴覆盖绘图区；
 ## 样式字段
 
 - 有说明标签的标注支持 `style.labelFill`、`style.labelFontSize`。`dumbbell` 仅支持线条样式；`sideColumns` 不接受 `style`。两者都不接受 `label`。
-- `sideColumns` 右侧附列可设 `align: 'left' | 'center' | 'right'`。`title: ''` 隐藏表头。附列仅用于图上展示，不向提示框追加内容。
+- 自 GPT-Vis `1.6.2` 起，`sideColumns` 右侧附列可设 `align: 'left' | 'center' | 'right'`。`title: ''` 隐藏表头。附列收起后也不会出现在提示框中，重要信息请另附明细。
 - path、connector 及其统计参考派生支持 `stroke`、`lineWidth`、`lineDash`。
 - range、rangeX/rangeY、quadrant 另支持 `fill`、`fillOpacity`；象限填充用于区域，线样式用于分界线。
 - point、centroid、crossing 支持 `fill`、`stroke`、`lineWidth`、`size`。

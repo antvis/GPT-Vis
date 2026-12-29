@@ -30,7 +30,7 @@ chart.render({
 
 <h2 id="mini">迷你图</h2>
 
-源码预览，`1.6.1` 尚不支持。在指标卡或表格单元格中，给[折线图](/zh/examples/line-chart#mini-metric)、[面积图](/zh/examples/area-chart#mini-detail)或[子弹图](/zh/examples/bullet-chart#mini-metric)加上 `mini: true` 即可。省略或设为 `false` 使用普通图。容器尺寸由宿主决定。
+自 GPT-Vis `1.6.2` 起支持迷你图。在指标卡或表格单元格中，给[折线图](/zh/examples/line-chart#mini-metric)、[面积图](/zh/examples/area-chart#mini-detail)或[子弹图](/zh/examples/bullet-chart#mini-metric)加上 `mini: true` 即可。省略或设为 `false` 使用普通图。容器尺寸由宿主决定。
 
 ```json
 {
@@ -118,6 +118,8 @@ chart.render({
 
 `sideColumns` 标注可用于子弹图、类目散点、条形图和柱状图。省略 `title` 时使用字段名。同一类目的同一字段只有一个不同的非空文本或有限数值时才显示；相同值可重复，冲突值留空。附列不参与定标，也不向提示框追加内容。图例筛选后，附列仍与有可见数据的类目对齐。排序或过滤后重新传入 `data`。这些标注选项使用 JSON。
 
+自 `1.6.2` 起，子弹图目标刻线不再继承 `style.mark.point`。若窄屏用户需要查看附列值或区间边界，请在图表旁另列表格。
+
 单独使用子弹图时，也可以从 `@antv/gpt-vis` 导入 `Bullet`，调用 `Bullet({ container }).render(config)`。配置不变，此时可省略 `type`。
 
 <h2 id="trends-and-comparisons">趋势与比较</h2>
@@ -129,6 +131,8 @@ chart.render({
 | 对照目标     | [子弹图](/zh/examples/bullet-chart)                                                                       |
 | 组合两个指标 | [双轴图](/zh/examples/dual-axes)                                                                          |
 | 展示逐步增减 | [瀑布图](/zh/examples/waterfall-chart)                                                                    |
+
+自 GPT-Vis `1.6.2` 起，[雷达图](/zh/examples/radar-chart)在有负值时会标出零点。默认各轴独立定标；若各指标单位相同，可设 `align: true` 共享刻度，正负值并存时会显示零值环。
 
 展示排名贡献和累计覆盖率时，在柱状图中使用 [`pareto` 标注](/zh/docs/annotations#pareto)。
 

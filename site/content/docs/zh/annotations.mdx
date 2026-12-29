@@ -33,7 +33,7 @@ GPT-Vis 提供 **32 种分析标注**和 6 种基础标注，通过图表配置�
 
 类目散点还可用 [`dumbbell` 标注](/zh/docs/charts#category-dots-and-dumbbells)连接成对的观测。[`sideColumns` 标注](/zh/examples/annotations/sideColumns)可用于类目散点、子弹图和条／柱图。[子弹图示例](/zh/examples/annotations/sideColumns#chart-example-bullet)在附列中显示每行数据里已算好的目标差距。
 
-无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。所有列标题均为空字符串时不预留表头空间。
+自 GPT-Vis `1.6.2` 起，右侧附列的 `align` 可选 `left`（默认）、`center` 或 `right`。无表头且右对齐的数值列可写成 `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`。所有列标题均为空字符串时不预留表头空间。
 
 迷你子弹图会在坐标轴、标题和附列占位后检查绘图区。宽度不足或行高不够时，附列和表头会一起收起，空间足够时自动恢复。无论附列是否可见，都不会向原图的提示框追加内容。
 
@@ -169,7 +169,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="fixed-range-highlighting">固定区间高亮</h2>
 
-[`rangeX`](/zh/examples/annotations/rangeX#example-highlight) 和 [`rangeY`](/zh/examples/annotations/rangeY#example-highlight) 默认只绘制区间底色。设置 `highlight: true`（源码预览）后，区间内的图形也会变色，包含两个端点。
+[`rangeX`](/zh/examples/annotations/rangeX#example-highlight) 和 [`rangeY`](/zh/examples/annotations/rangeY#example-highlight) 默认只绘制区间底色。自 GPT-Vis `1.6.2` 起，设置 `highlight: true` 后，区间内的图形也会变色，包含两个端点。
 
 ```json
 { "type": "rangeX", "range": [2, 5], "highlight": true }
@@ -266,7 +266,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 <h2 id="scatter-trend-lines">散点拟合线</h2>
 
-[`trendLine`](/zh/examples/annotations/trendLine)（源码预览）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板对当前可见的行等权拟合一条线。`group` 只区分颜色，点大小不影响权重。只传入抽样数据时，拟合线也只代表这批样本。
+[`trendLine`](/zh/examples/annotations/trendLine)（自 GPT-Vis `1.6.2` 起支持）用带截距的普通最小二乘法拟合 Y 与 X 的关系。`method` 默认为 `"linear"`。每个数值散点图面板对当前可见的行等权拟合一条线。`group` 只区分颜色，点大小不影响权重。只传入抽样数据时，拟合线也只代表这批样本。
 
 在单图中，通过图例隐藏或恢复分组时，散点图按可见数据自动调整坐标轴范围，并重新拟合直线。分面之间共享坐标轴范围，图例只展示颜色，不过滤数据。
 
@@ -350,7 +350,7 @@ Top N 可通过完整 `label` 字符串覆盖说明，或用 `label: ""` 隐藏�
 
 在[折线图示例](/zh/examples/line-chart#visual-examples)中可以对照点投影线、独立动态区间带，以及观测点和整条系列的强调效果。
 
-单轴区间用 [`rangeX` 或 `rangeY`](#fixed-range-highlighting)。要高亮矩形区域，在基础标注 `range` 的 `data` 中同时指定两个轴字段。下例高亮中心落在矩形内或边界上的散点（源码预览）：
+单轴区间用 [`rangeX` 或 `rangeY`](#fixed-range-highlighting)。要高亮矩形区域，在基础标注 `range` 的 `data` 中同时指定两个轴字段。下例高亮中心落在矩形内或边界上的散点（自 GPT-Vis `1.6.2` 起支持）：
 
 ```json
 { "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }

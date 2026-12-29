@@ -1,0 +1,119 @@
+{
+  "version": "1.6.2",
+  "previousVersion": "1.6.1",
+  "title": {
+    "en": "Mini charts, scatter trend lines and range highlights",
+    "zh": "迷你图、散点趋势线与区间高亮"
+  },
+  "summary": {
+    "en": "Show progress in a table cell, fit a line to a scatter plot, or highlight observations in a target range. If you use side columns or bullet charts, see the tooltip and target tick changes below.",
+    "zh": "在表格单元格里对比进度，给散点图添加拟合线，或突出目标区间内的数据。使用附列或子弹图时，请留意下方提示框和目标刻线的变化。"
+  },
+  "highlights": [
+    {
+      "id": "mini-charts",
+      "title": { "en": "Compare results in a small space", "zh": "在小空间里对比实际值与目标" },
+      "description": {
+        "en": "Set mini: true on line, area or bullet charts to keep simplified axes and tooltips without a legend. In this bullet chart, each tick marks the target. The right-aligned side column shows the supplied gap in percentage points.",
+        "zh": "折线图、面积图和子弹图设置 mini: true 后会精简坐标轴、隐藏图例并保留提示框。下图的刻线表示目标，右对齐的附列显示数据中已算好的差距，单位为百分点。"
+      },
+      "image": {
+        "file": "mini-bullet.png",
+        "width": 620,
+        "height": 154,
+        "alt": {
+          "en": "Billing is 3 points below target, Accounts 2 above and Delivery 12 below.",
+          "zh": "账单低于目标 3 个百分点，账户高于目标 2 个百分点，配送低于目标 12 个百分点。"
+        }
+      },
+      "example": {
+        "type": "bullet",
+        "mini": true,
+        "data": [
+          { "category": "Billing", "measures": [82], "targets": [85], "gap": "-3" },
+          { "category": "Accounts", "measures": [92], "targets": [90], "gap": "+2" },
+          { "category": "Delivery", "measures": [68], "targets": [80], "gap": "-12" }
+        ],
+        "annotations": [
+          {
+            "type": "sideColumns",
+            "columns": [{ "field": "gap", "title": "Gap (pp)", "align": "right" }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scatter-trend",
+      "title": { "en": "Fit a trend and highlight an interval", "zh": "拟合趋势，突出指定区间" },
+      "description": {
+        "en": "The trendLine annotation fits one linear trend to all visible points in each numeric scatter panel. Here rangeX highlights points from 4 to 7 hours, including both endpoints. The highlight does not filter the fit. You can also set highlight: true on rangeY and fixed rectangular ranges.",
+        "zh": "trendLine 对每个数值散点图面板中的全部可见点拟合一条直线。下图用 rangeX 高亮 4 到 7 小时内的观测，包含两个端点，拟合仍使用全部可见点。rangeY 和固定矩形区间 range 也支持 highlight: true。"
+      },
+      "image": {
+        "file": "scatter-trend.png",
+        "width": 740,
+        "height": 340,
+        "alt": {
+          "en": "A rising fit across all observations with the 4 to 7 hour interval highlighted.",
+          "zh": "拟合线整体上升，4 到 7 小时区间内的散点高亮。"
+        }
+      },
+      "example": {
+        "type": "scatter",
+        "axisXTitle": "Practice (hours)",
+        "axisYTitle": "Score",
+        "data": [
+          { "x": 1, "y": 48 },
+          { "x": 2, "y": 60 },
+          { "x": 2.5, "y": 52 },
+          { "x": 3, "y": 61 },
+          { "x": 4, "y": 57 },
+          { "x": 4.5, "y": 70 },
+          { "x": 5, "y": 62 },
+          { "x": 5.5, "y": 68 },
+          { "x": 6, "y": 76 },
+          { "x": 7, "y": 69 },
+          { "x": 7.5, "y": 84 },
+          { "x": 8, "y": 74 },
+          { "x": 9, "y": 90 },
+          { "x": 10, "y": 86 }
+        ],
+        "annotations": [
+          { "type": "rangeX", "range": [4, 7], "highlight": true, "style": { "fill": "#00866c" } },
+          { "type": "trendLine" }
+        ]
+      }
+    },
+    {
+      "id": "line-patterns",
+      "title": { "en": "Distinguish series by line pattern", "zh": "用线型区分不同系列" },
+      "description": {
+        "en": "In JSON, set style.mark.line.type to solid, dashed or dotted on line, area, radar and dual-axes charts. On line, area and radar charts, use style.series[name].line.type to override the pattern for an exact group name, such as Forecast.",
+        "zh": "在折线图、面积图、雷达图和双轴图的 JSON 中，可通过 style.mark.line.type 设置实线、虚线或点线。除双轴图外，还可以用 style.series[name].line.type 按完整分组名指定线型，例如只将预测系列画成虚线。"
+      },
+      "link": {
+        "path": "/docs/styles",
+        "label": { "en": "Line pattern examples", "zh": "线型配置示例" }
+      }
+    },
+    {
+      "id": "scales-and-colors",
+      "title": { "en": "Read positive and negative radar values", "zh": "辨别雷达图中的正负值" },
+      "description": {
+        "en": "Radar charts mark zero for negative data and render axes whose values are all zero. Histograms now order bins by value even for unsorted samples. Hollow and stroke-based points retain their data colors.",
+        "zh": "雷达图在有负值时标出零点，全为零的维度也能正常绘制。直方图在样本未排序时仍按数值排列分箱。空心点和描边符号保留数据对应的颜色。"
+      },
+      "link": {
+        "path": "/examples/radar-chart",
+        "label": { "en": "Compare radar scales", "zh": "比较雷达图刻度" }
+      }
+    }
+  ],
+  "migration": {
+    "description": {
+      "en": "Unlike 1.6.1, sideColumns no longer adds fields to tooltips on bar, column, bullet or categorical scatter charts, even when the columns collapse. Bullet tooltips show ranges only for rows without measures or targets. Target ticks no longer inherit style.mark.point; remove point overrides meant for ticks. To keep details accessible on narrow screens, render them beside the chart from the same data. This example uses a separate list with id details.",
+      "zh": "与 1.6.1 不同，条形图、柱状图、子弹图和类目散点图的 sideColumns 不再向提示框追加字段，窄屏收起附列时也不例外。子弹图仅在该行既无实绩也无目标时才在提示框显示区间。目标刻线不再继承 style.mark.point，请移除专为刻线设置的点样式。若窄屏也需要查阅明细，可用同一份数据在图旁单独展示。下例使用 id 为 details 的列表。"
+    },
+    "code": "import { Bullet } from '@antv/gpt-vis';\n\nconst data = [{ category: 'Billing', measures: [82], targets: [85], ranges: [60, 80, 100], gap: '-3 pp' }];\nBullet({ container: '#chart' }).render({\n  data,\n  annotations: [{ type: 'sideColumns', columns: [{ field: 'gap', title: 'Gap' }] }],\n});\ndocument.getElementById('details')?.replaceChildren(...data.map(row => {\n  const item = document.createElement('li');\n  item.textContent = `${row.category}: ${row.gap}; thresholds: ${row.ranges.join(', ')}`;\n  return item;\n}));"
+  }
+}

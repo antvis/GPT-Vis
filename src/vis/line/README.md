@@ -31,11 +31,11 @@
 | style                        | object              | 选填     | -         | 图表样式                                |
 | style.backgroundColor        | string              | 选填     | -         | 背景颜色，合法颜色值                    |
 | style.palette                | string[]            | 选填     | -         | 颜色映射，合法颜色值数组                |
-| style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖线型（源码预览） |
+| style.series[name].line.type | string              | 选填     | -         | 按 `group` 完整名称覆盖线型（自 1.6.2） |
 
 ## 示例
 
-### 仅将对照系列画成虚线（源码预览）
+### 仅将对照系列画成虚线
 
 ```json
 {
@@ -52,7 +52,7 @@
 }
 ```
 
-按系列设置线型仅支持 JSON，尚未随 SDK 发布。`solid` 表示实线，`dashed` 表示虚线，`dotted` 表示点线。未指定的系列沿用默认线型。
+自 GPT-Vis `1.6.2` 起可在 JSON 中按系列设置线型。`solid` 表示实线，`dashed` 表示虚线，`dotted` 表示点线。未指定的系列沿用默认线型。
 
 ### 展示出生人口变化趋势
 
