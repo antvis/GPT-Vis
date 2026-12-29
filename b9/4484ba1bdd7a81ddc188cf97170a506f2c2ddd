@@ -1,0 +1,119 @@
+src/theme/g2.ts
+  s_0df6896abce9a1::t_7d65b7ec036754 50-56,60-64,66-73,611,620-622
+  s_0df6896abce9a1::t_6494c81c7d5ed1 4,36-43,57-59,655
+skills/chart-visualization/references/distribution-relation.md
+  s_0df6896abce9a1::t_6166d5629f4ea5 139
+site/content/docs/zh/styles.mdx
+  s_0df6896abce9a1::t_c79b77639a663f 39,41,43,46-48,50-51,54
+  s_0df6896abce9a1::t_6166d5629f4ea5 49
+__tests__/vis/compact.test.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 34
+__tests__/vis/radar.test.ts
+  s_0df6896abce9a1::t_3c6e6ef0ef8bb1 134-137
+  s_0df6896abce9a1::t_6494c81c7d5ed1 141,150
+site/app/lib/i18n.ts
+  s_0df6896abce9a1::t_01c317767c7b3b 74-77
+  s_0df6896abce9a1::t_c79b77639a663f 71-73,78-80
+src/types/index.ts
+  s_0df6896abce9a1::t_7d65b7ec036754 21-29
+__tests__/vis/dual-axes.test.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 148-149,159
+  s_0df6896abce9a1::t_b7c95041b9397c 166
+  s_0df6896abce9a1::t_3c6e6ef0ef8bb1 156-158,164-165,167-168
+__tests__/vis/line.test.ts
+  s_0df6896abce9a1::t_3c6e6ef0ef8bb1 165-170,181-189,191-195
+  s_0df6896abce9a1::t_6494c81c7d5ed1 179-180,190,196,205,210
+__tests__/visual/charts/radar/chart-radar-dashed-comparison.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 6
+src/vis/area/README.md
+  s_0df6896abce9a1::t_01c317767c7b3b 20-37
+  s_0df6896abce9a1::t_6166d5629f4ea5 39
+  s_0df6896abce9a1::t_fc85c05b05aced 38
+src/vis/line/README.md
+  s_0df6896abce9a1::t_6166d5629f4ea5 53,57
+  s_0df6896abce9a1::t_01c317767c7b3b 20-36
+site/app/examples/examplesData/line-style.ts
+  s_0df6896abce9a1::t_c79b77639a663f 3-4,6-8,10-18
+__tests__/visual/charts/line/chart-line-dashed-wide-strokes.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 10
+site/scripts/check-i18n.mjs
+  s_0df6896abce9a1::t_c79b77639a663f 71-72
+  s_0df6896abce9a1::t_01c317767c7b3b 64-70
+site/app/examples/sdk-availability.ts
+  s_0df6896abce9a1::t_c79b77639a663f 12
+__tests__/visual/charts/area/chart-area-dashed-stacked-outline.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 6
+__tests__/visual/charts/dual-axes/chart-dual-axes-dashed-line.ts
+  s_0df6896abce9a1::t_01c317767c7b3b 4-7
+site/messages/zh.json
+  s_0df6896abce9a1::t_c79b77639a663f 1773-1774
+site/app/examples/examplesData/radar-chart.ts
+  s_0df6896abce9a1::t_c79b77639a663f 1,100
+site/content/docs/styles.mdx
+  s_0df6896abce9a1::t_c79b77639a663f 39,41,43,46-51,54
+site/app/examples/examplesData/dual-axes.ts
+  s_0df6896abce9a1::t_c79b77639a663f 1,126
+src/vis/dual-axes/index.ts
+  s_0df6896abce9a1::t_7d65b7ec036754 4,44
+site/app/examples/examplesData/line-chart.ts
+  s_0df6896abce9a1::t_c79b77639a663f 3,128,266,287-290
+__tests__/theme/g2.test.ts
+  s_0df6896abce9a1::t_3c6e6ef0ef8bb1 29-32,41-43,49-53,60-62,85-88
+  s_0df6896abce9a1::t_6494c81c7d5ed1 12-14,18,20,23-28,33-36,39,45-48,54-59,63-73,77,80-82
+__tests__/vis/area.test.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 217
+  s_0df6896abce9a1::t_3c6e6ef0ef8bb1 198-202
+site/app/examples/examplesData/area-chart.ts
+  s_0df6896abce9a1::t_c79b77639a663f 2,117
+src/vis/radar/README.md
+  s_0df6896abce9a1::t_6166d5629f4ea5 37
+  s_0df6896abce9a1::t_01c317767c7b3b 20-35
+  s_0df6896abce9a1::t_da4f7e6b504b42 36
+src/vis/dual-axes/README.md
+  s_0df6896abce9a1::t_01c317767c7b3b 20-34
+skills/chart-visualization/references/trend-comparison.md
+  s_0df6896abce9a1::t_6166d5629f4ea5 38,130
+__tests__/visual/charts/line/chart-line-mixed-stroke-patterns.ts
+  s_0df6896abce9a1::t_6494c81c7d5ed1 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b94484ba1bdd7a81ddc188cf97170a506f2c2ddd",
+  "prompts": {},
+  "sessions": {
+    "s_0df6896abce9a1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2846d-00d0-7483-a835-9b9546ba5654",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01c317767c7b3b": 30,
+    "t_29b50eda3c8ac7": 20,
+    "t_3c6e6ef0ef8bb1": 30,
+    "t_3f9de793eb1767": 25,
+    "t_498cd84d7e724e": 21,
+    "t_49b033dd3d99a6": 24,
+    "t_4e7a0dcabcebe8": 24,
+    "t_6166d5629f4ea5": 30,
+    "t_6294367695a903": 20,
+    "t_6494c81c7d5ed1": 30,
+    "t_69bb23b65729da": 15,
+    "t_7680c8368e557d": 24,
+    "t_7d65b7ec036754": 30,
+    "t_8307c8718113ff": 24,
+    "t_9f49a12a028115": 24,
+    "t_b0527fda79d39f": 24,
+    "t_b7c95041b9397c": 30,
+    "t_b8f68ac832639c": 24,
+    "t_bfd2301c60887f": 20,
+    "t_c26ebaef701edd": 24,
+    "t_c79b77639a663f": 30,
+    "t_ddc7a42a58d60a": 29,
+    "t_f55e231101d136": 24
+  }
+}

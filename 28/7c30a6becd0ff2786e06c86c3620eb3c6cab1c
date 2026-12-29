@@ -1,0 +1,54 @@
+src/types/index.ts
+  s_219c91b296698b::t_319ee24e91b7bd 15-17
+site/content/docs/charts.mdx
+  s_219c91b296698b::t_cb6eaee39161a1 74-75
+skills/chart-visualization/references/trend-comparison.md
+  s_219c91b296698b::t_cb6eaee39161a1 57-58
+__tests__/vis/bullet.test.ts
+  s_219c91b296698b::t_cb6eaee39161a1 93,110-112,114-117
+  s_219c91b296698b::t_396eaca1c58fe6 101,103,113
+  s_219c91b296698b::t_319ee24e91b7bd 71-75,94-100,102,104,106-109,118-119,208
+  s_4df0b5a8e1c645::t_41b60f095d173c 105,156-157
+__tests__/visual/charts/bullet/chart-bullet-compact-targets.ts
+  s_219c91b296698b::t_cb6eaee39161a1 1-14
+src/vis/bullet/index.ts
+  s_219c91b296698b::t_319ee24e91b7bd 12,48-52,91-94,96,124,142,144-145,168,181,186,208,215-226,252-257,259-274,282,290,312,386,403,406-407
+  s_4df0b5a8e1c645::t_41b60f095d173c 177,205,249,318-319
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_cb6eaee39161a1 54,221,484
+site/content/docs/zh/charts.mdx
+  s_219c91b296698b::t_cb6eaee39161a1 74-75
+src/syntax/parser.ts
+  s_4df0b5a8e1c645::t_41b60f095d173c 84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "287c30a6becd0ff2786e06c86c3620eb3c6cab1c",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    },
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2400eb961e61d6": 2,
+    "t_319ee24e91b7bd": 35,
+    "t_396eaca1c58fe6": 35,
+    "t_41b60f095d173c": 2,
+    "t_cb6eaee39161a1": 35
+  }
+}

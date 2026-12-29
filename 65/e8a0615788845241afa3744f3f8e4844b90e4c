@@ -1,0 +1,35 @@
+__tests__/annotation/runtime/g2.test.ts
+  s_1134eee6fcf72b::t_9a47757e528d20 379,408,410,420-421,425,437-438
+__tests__/annotation/components/side-columns.test.ts
+  s_1134eee6fcf72b::t_9a47757e528d20 57-60,71-82,87-99,109-120
+  s_1134eee6fcf72b::t_826d8697db3241 61-70,83-86,100-108
+src/annotation/runtime/g2.ts
+  s_1134eee6fcf72b::t_2d37246a87d21b 62-63,672,674,683,685-690,696,701-705,707,718-721,724-726,728-729,751-752
+src/annotation/components/side-columns.ts
+  s_1134eee6fcf72b::t_145433c0d33ea3 22,29,38,46,57-59,70-78,87-88,99-101,104,108-110,113,129,136-140,142-143,161,164,176
+  s_1134eee6fcf72b::t_826d8697db3241 144-147,149
+site/app/examples/examplesData/annotationGuides.ts
+  s_1134eee6fcf72b::t_145433c0d33ea3 83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "65e8a0615788845241afa3744f3f8e4844b90e4c",
+  "prompts": {},
+  "sessions": {
+    "s_1134eee6fcf72b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb68-8ae1-7a40-8e76-88d1abd27864",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_145433c0d33ea3": 12,
+    "t_2d37246a87d21b": 12,
+    "t_826d8697db3241": 12,
+    "t_9a47757e528d20": 12
+  }
+}

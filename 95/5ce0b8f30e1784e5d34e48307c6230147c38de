@@ -1,0 +1,32 @@
+site/app/examples/examplesData/annotationGuides.ts
+  s_52d6632198cb5f::t_bc3000b06ab694 24-26,64-79
+  s_52d6632198cb5f::t_c8471c578efa5c 80-82
+site/app/examples/examplesData/annotations.ts
+  s_52d6632198cb5f::t_bc3000b06ab694 37,200-213,314-315,432-433,583-601
+  s_52d6632198cb5f::t_8189a97581b832 602
+site/app/examples/sdk-availability.ts
+  s_52d6632198cb5f::t_bc3000b06ab694 8-9
+site/app/examples/annotationIcons.tsx
+  s_52d6632198cb5f::t_bc3000b06ab694 13,16,55-56
+site/messages/zh.json
+  s_52d6632198cb5f::t_bc3000b06ab694 2-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "955ce0b8f30e1784e5d34e48307c6230147c38de",
+  "prompts": {},
+  "sessions": {
+    "s_52d6632198cb5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a101-5787-7823-ac0b-9d3b9787624c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_bc3000b06ab694": 6
+  }
+}

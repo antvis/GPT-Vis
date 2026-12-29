@@ -1,0 +1,53 @@
+src/types/index.ts
+  s_219c91b296698b::t_319ee24e91b7bd 14
+site/content/docs/charts.mdx
+  s_219c91b296698b::t_cb6eaee39161a1 93
+skills/chart-visualization/references/trend-comparison.md
+  s_219c91b296698b::t_cb6eaee39161a1 89
+__tests__/vis/bullet.test.ts
+  s_219c91b296698b::t_cb6eaee39161a1 169-170,178
+  s_219c91b296698b::t_396eaca1c58fe6 160
+  s_219c91b296698b::t_319ee24e91b7bd 127-131,150-151,153-154,161,165,167,190-191,317
+src/vis/bullet/index.ts
+  s_219c91b296698b::t_319ee24e91b7bd 96,167,223-231,233-234,260-262,264,274,281,386,403,406-407
+site/content/docs/zh/charts.mdx
+  s_219c91b296698b::t_cb6eaee39161a1 93
+skills/chart-visualization/references/annotations.md
+  s_219c91b296698b::t_752ce175a9b5d3 75-89,347
+__tests__/annotation/components/side-columns.test.ts
+  s_219c91b296698b::t_752ce175a9b5d3 3,22-53
+  s_219c91b296698b::t_ce19798a02a8fd 54
+__tests__/visual/annotations/side-columns/annotation-side-columns-bullet-compact-values.ts
+  s_219c91b296698b::t_0adf68afbe5e65 1-23
+site/content/docs/annotations.mdx
+  s_219c91b296698b::t_14072a2068cea6 36-37
+site/content/docs/zh/annotations.mdx
+  s_219c91b296698b::t_ee6eeb199d617b 36-37
+src/annotation/components/side-columns.ts
+  s_219c91b296698b::t_aba0458f9dbe43 18,34,71,73,77,80-84,87,105-106,109-111,115-120,125,127,132,134,156-160,164-166,186
+src/types/annotation.ts
+  s_219c91b296698b::t_944e3e89c8b8b0 198-208
+__tests__/visual/charts/bullet/chart-bullet-mini-targets.ts
+  s_219c91b296698b::t_a7c9e4d660f5fb 3-5,7-12,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "c8a8575f4ebab5bb2429053898dd378d00becc21",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_319ee24e91b7bd": 35,
+    "t_396eaca1c58fe6": 35,
+    "t_cb6eaee39161a1": 35
+  }
+}

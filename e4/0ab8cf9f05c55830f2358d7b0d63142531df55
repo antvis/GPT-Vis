@@ -1,0 +1,27 @@
+AGENTS.md
+  s_b7c7a0257f6aaf::t_c9a066d02f9c13 1-15,17,19,21-22,24-35
+  s_b7c7a0257f6aaf::t_21dc33bab8150b 16,18,20,23,36-50
+CLAUDE.md
+  s_b7c7a0257f6aaf::t_92e9073dd7b2ba 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e40ab8cf9f05c55830f2358d7b0d63142531df55",
+  "prompts": {},
+  "sessions": {
+    "s_b7c7a0257f6aaf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac8a-0831-7ca2-9fcf-572d04231259",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_21dc33bab8150b": 10,
+    "t_92e9073dd7b2ba": 10,
+    "t_c9a066d02f9c13": 10
+  }
+}

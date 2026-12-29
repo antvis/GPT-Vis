@@ -1,0 +1,22 @@
+CLAUDE.md
+  s_b7c7a0257f6aaf::t_1c8357b4f00ad1 169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "9fd08fc731989390a53d1a95c912e745057e4ce0",
+  "prompts": {},
+  "sessions": {
+    "s_b7c7a0257f6aaf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac8a-0831-7ca2-9fcf-572d04231259",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1c8357b4f00ad1": 10
+  }
+}

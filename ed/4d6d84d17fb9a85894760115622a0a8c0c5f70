@@ -1,0 +1,63 @@
+skills/chart-visualization/references/annotations.md
+  s_1134eee6fcf72b::t_c19c1ab256aa09 75-88
+  s_1134eee6fcf72b::t_96985a15ca96ab 89,360
+skills/chart-visualization/references/trend-comparison.md
+  s_1134eee6fcf72b::t_96985a15ca96ab 82,113
+__tests__/annotation/components/side-columns.test.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 29,57,67,107,114,131,136,143
+__tests__/annotation/components/pareto.test.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 217
+site/content/docs/annotations.mdx
+  s_1134eee6fcf72b::t_96985a15ca96ab 36,38
+skills/chart-visualization/references/distribution-relation.md
+  s_1134eee6fcf72b::t_96985a15ca96ab 47
+__tests__/annotation/types.test.ts
+  s_1134eee6fcf72b::t_c8623e84a61ec1 551-552
+site/content/docs/zh/annotations.mdx
+  s_1134eee6fcf72b::t_96985a15ca96ab 36,38
+site/app/examples/sdk-availability.ts
+  s_1134eee6fcf72b::t_96985a15ca96ab 13
+__tests__/annotation/runtime/g2.test.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 397,409,469,492
+__tests__/vis/bullet.test.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 284,302
+src/annotation/components/side-columns.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 33
+__tests__/visual/annotations/side-columns/annotation-side-columns-bullet-compact-values.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 15
+site/app/examples/examplesData/annotationGuides.ts
+  s_1134eee6fcf72b::t_96985a15ca96ab 78,92
+site/messages/zh.json
+  s_1134eee6fcf72b::t_96985a15ca96ab 11
+site/content/docs/charts.mdx
+  s_1134eee6fcf72b::t_b48eb8a04054cc 84,117,119
+site/content/docs/zh/charts.mdx
+  s_1134eee6fcf72b::t_b48eb8a04054cc 84,117,119
+__tests__/visual/capture.test.ts
+  s_1134eee6fcf72b::t_ada3e436509c6a 444
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "ed4d6d84d17fb9a85894760115622a0a8c0c5f70",
+  "prompts": {},
+  "sessions": {
+    "s_1134eee6fcf72b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb68-8ae1-7a40-8e76-88d1abd27864",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2fff206458badf": 9,
+    "t_96985a15ca96ab": 9,
+    "t_ada3e436509c6a": 9,
+    "t_b48eb8a04054cc": 9,
+    "t_c19c1ab256aa09": 9,
+    "t_c8623e84a61ec1": 9,
+    "t_fba10e5dd5fa7b": 9
+  }
+}

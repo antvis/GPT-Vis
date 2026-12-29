@@ -1,0 +1,44 @@
+__tests__/annotation/runtime/g2.test.ts
+  s_f82c5d09c2c7be::t_62cb167a489ca7 1941,1961
+src/annotation/components/trend-line.ts
+  s_f82c5d09c2c7be::t_684edc67b5897d 6
+site/messages/zh.json
+  s_f82c5d09c2c7be::t_f7f8b529f12a10 1550
+__tests__/visual/capture.test.ts
+  s_f82c5d09c2c7be::t_62cb167a489ca7 584,613,625-626,628-632,639
+src/annotation/scale.ts
+  s_f82c5d09c2c7be::t_684edc67b5897d 48
+site/content/docs/annotations.mdx
+  s_f82c5d09c2c7be::t_f7f8b529f12a10 250
+site/app/examples/examplesData/annotationGuides.ts
+  s_f82c5d09c2c7be::t_f7f8b529f12a10 470
+src/annotation/registry.ts
+  s_f82c5d09c2c7be::t_684edc67b5897d 101
+src/annotation/runtime/g2.ts
+  s_f82c5d09c2c7be::t_684edc67b5897d 584
+site/content/docs/zh/annotations.mdx
+  s_f82c5d09c2c7be::t_f7f8b529f12a10 248,250
+skills/chart-visualization/references/annotations.md
+  s_f82c5d09c2c7be::t_f7f8b529f12a10 242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "f6d746aa9738e3c3431926b4ccaec9bd8a5ce273",
+  "prompts": {},
+  "sessions": {
+    "s_f82c5d09c2c7be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab53-2d48-7df3-a617-35d67c33b063",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_62cb167a489ca7": 19,
+    "t_684edc67b5897d": 19,
+    "t_f7f8b529f12a10": 19
+  }
+}

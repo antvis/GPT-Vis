@@ -1,0 +1,118 @@
+src/annotation/components/contribution.ts
+  s_96fe4a3161e37d::t_ec47f3e0451fa1 5,130
+src/vis/dual-axes/index.ts
+  s_96fe4a3161e37d::t_c86f0de003494a 18,140-141,181-183,191,197-202,216,234,284,286
+  s_96fe4a3161e37d::t_f08d190d695ca0 184-190
+src/util/component/label.ts
+  s_96fe4a3161e37d::t_f08d190d695ca0 59-62,68-76
+  s_96fe4a3161e37d::t_de7f6995fd1994 4,49-54,63,66-67,77
+src/vis/bar/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 25
+  s_96fe4a3161e37d::t_3942ad7056ec6d 20,199-205
+src/util/component/tooltip.ts
+  s_96fe4a3161e37d::t_f08d190d695ca0 16-18,46-48,60-62,65-66
+  s_96fe4a3161e37d::t_9a7488cd3bc56d 1-4,42-43,53-59,63-64,67-75
+  s_96fe4a3161e37d::t_b33f020eb03816 5-15,19-41,44-45,49-52
+src/vis/word-cloud/index.ts
+  s_96fe4a3161e37d::t_384022e478bd3f 12,249-251,254-256,258
+src/vis/scatter/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 22-24
+  s_96fe4a3161e37d::t_384022e478bd3f 21,271-274,277,279,283-284,286
+src/vis/pie/index.ts
+  s_96fe4a3161e37d::t_bfa97db77d54d9 19,161-165
+src/vis/boxplot/index.ts
+  s_96fe4a3161e37d::t_bfa97db77d54d9 9,158
+src/util/component/legend.ts
+  s_96fe4a3161e37d::t_fc3400572ace0c 1-3,6-52
+src/vis/area/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 26
+  s_96fe4a3161e37d::t_3942ad7056ec6d 20,168-174
+__tests__/util/component/axis.test.ts
+  s_96fe4a3161e37d::t_feee182214b209 22-33
+src/vis/violin/index.ts
+  s_96fe4a3161e37d::t_bfa97db77d54d9 10,150-152,155-156
+src/vis/line/index.ts
+  s_96fe4a3161e37d::t_3942ad7056ec6d 18,146-152
+  s_96fe4a3161e37d::t_8029bd10dacee6 24
+src/annotation/utils.ts
+  s_96fe4a3161e37d::t_ec47f3e0451fa1 282-283,288-290
+  s_96fe4a3161e37d::t_f08d190d695ca0 284-287
+src/vis/bullet/index.ts
+  s_96fe4a3161e37d::t_384022e478bd3f 206-210,227
+  s_96fe4a3161e37d::t_8029bd10dacee6 19
+__tests__/util/component/legend.test.ts
+  s_96fe4a3161e37d::t_feee182214b209 2,8-12
+  s_96fe4a3161e37d::t_b1cb4906e49e4b 13
+eslint.config.js
+  s_96fe4a3161e37d::t_233f1403926a59 95-101
+  s_96fe4a3161e37d::t_0a4fc01e3c42c6 89-94,102-106
+src/vis/waterfall/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 10
+  s_96fe4a3161e37d::t_bfa97db77d54d9 248-251,253-255,257
+src/vis/column/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 26
+  s_96fe4a3161e37d::t_3942ad7056ec6d 20,217-223,251
+src/vis/funnel/index.ts
+  s_96fe4a3161e37d::t_384022e478bd3f 15,170-172,175,180,182
+  s_96fe4a3161e37d::t_8029bd10dacee6 17
+  s_96fe4a3161e37d::t_f08d190d695ca0 176,178
+src/util/index.ts
+  s_96fe4a3161e37d::t_fc3400572ace0c 5
+  s_96fe4a3161e37d::t_0a4fc01e3c42c6 6-13,16,28
+  s_96fe4a3161e37d::t_9a7488cd3bc56d 15
+src/vis/heatmap/index.ts
+  s_96fe4a3161e37d::t_fc3400572ace0c 185,215,235-237,239-240,320,409,456
+  s_96fe4a3161e37d::t_f08d190d695ca0 14-21,258-264
+src/vis/histogram/index.ts
+  s_96fe4a3161e37d::t_f08d190d695ca0 12-18
+  s_96fe4a3161e37d::t_de7f6995fd1994 146-150,175,199,213-218
+src/annotation/runtime/g2.ts
+  s_96fe4a3161e37d::t_ec47f3e0451fa1 12,60,225,488
+src/vis/treemap/index.ts
+  s_96fe4a3161e37d::t_bfa97db77d54d9 9,136-138,140,142,145
+src/annotation/components/pareto.ts
+  s_96fe4a3161e37d::t_ec47f3e0451fa1 3,6,9-10,17,42,60-64,83-87
+src/vis/facet/index.ts
+  s_96fe4a3161e37d::t_8029bd10dacee6 14
+src/util/component/axis.ts
+  s_96fe4a3161e37d::t_f08d190d695ca0 76-79,165-168
+  s_96fe4a3161e37d::t_c86f0de003494a 68-75,80-99,101,164,169-178
+__tests__/util/component/tooltip.test.ts
+  s_96fe4a3161e37d::t_feee182214b209 1-42,45-46
+  s_96fe4a3161e37d::t_f08d190d695ca0 43-44
+src/vis/radar/index.ts
+  s_96fe4a3161e37d::t_c86f0de003494a 11,15,185,192-193,195-200
+  s_96fe4a3161e37d::t_f08d190d695ca0 186-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "f30ab15826d24bd7b850a630b1491124da86c5fe",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a4fc01e3c42c6": 18,
+    "t_233f1403926a59": 18,
+    "t_384022e478bd3f": 18,
+    "t_3942ad7056ec6d": 18,
+    "t_8029bd10dacee6": 18,
+    "t_9a7488cd3bc56d": 18,
+    "t_b33f020eb03816": 18,
+    "t_bfa97db77d54d9": 18,
+    "t_c86f0de003494a": 18,
+    "t_de7f6995fd1994": 18,
+    "t_ec47f3e0451fa1": 18,
+    "t_f08d190d695ca0": 18,
+    "t_fc3400572ace0c": 18,
+    "t_feee182214b209": 18
+  }
+}

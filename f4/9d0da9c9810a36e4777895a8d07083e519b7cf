@@ -1,0 +1,67 @@
+site/content/docs/zh/charts.mdx
+  s_7f390d92d84a96::t_cf13f2b79e2518 31,33,35,39-40,44-48,55-56
+  s_7f390d92d84a96::t_1d8ef948713919 37-38,41-43
+  s_7f390d92d84a96::t_9891f2b8fd04c5 36
+skills/chart-visualization/references/trend-comparison.md
+  s_7f390d92d84a96::t_cf13f2b79e2518 44-46,50-51
+src/util/component/axis.ts
+  s_7f390d92d84a96::t_c7d9a9e59e059f 145
+  s_7f390d92d84a96::t_63271496a64737 3,11,133,136,138,144,146,150-151,181,197,219,232,359
+  s_7f390d92d84a96::t_8ad14d6fbe501a 346-350
+site/content/docs/charts.mdx
+  s_7f390d92d84a96::t_cf13f2b79e2518 31,33,35,39-40,44-48,55-56
+  s_7f390d92d84a96::t_1d8ef948713919 37-38,41-43
+  s_7f390d92d84a96::t_91ccf3095d21a8 36
+src/vis/area/index.ts
+  s_7f390d92d84a96::t_63271496a64737 143
+site/app/examples/examplesData/compact-trends.ts
+  s_7f390d92d84a96::t_d6c0dbeb45055a 10
+  s_7f390d92d84a96::t_8ad14d6fbe501a 17,25
+  s_7f390d92d84a96::t_1d8ef948713919 18,26
+src/vis/line/index.ts
+  s_7f390d92d84a96::t_63271496a64737 134
+src/vis/bullet/index.ts
+  s_7f390d92d84a96::t_63271496a64737 112
+__tests__/vis/bullet.test.ts
+  s_7f390d92d84a96::t_c7d9a9e59e059f 148-162
+__tests__/util/component/axis.test.ts
+  s_7f390d92d84a96::t_c7d9a9e59e059f 95-108
+site/app/examples/examplesData/bullet-chart.ts
+  s_7f390d92d84a96::t_d6c0dbeb45055a 146,191
+  s_7f390d92d84a96::t_8ad14d6fbe501a 153-154,161-162
+src/theme/g2.ts
+  s_7f390d92d84a96::t_8ad14d6fbe501a 670-673
+  s_7f390d92d84a96::t_63271496a64737 1,565,669
+  s_7f390d92d84a96::t_c7d9a9e59e059f 339-341,343
+__tests__/vis/compact.test.ts
+  s_7f390d92d84a96::t_c7d9a9e59e059f 46-56
+__tests__/theme/g2.test.ts
+  s_7f390d92d84a96::t_c7d9a9e59e059f 7-22
+site/messages/zh.json
+  s_7f390d92d84a96::t_1d8ef948713919 1775-1776
+  s_7f390d92d84a96::t_d6c0dbeb45055a 676-679
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "f49d0da9c9810a36e4777895a8d07083e519b7cf",
+  "prompts": {},
+  "sessions": {
+    "s_7f390d92d84a96": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7e2-92b6-7870-82d5-0370a8312987",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1d8ef948713919": 14,
+    "t_63271496a64737": 14,
+    "t_8ad14d6fbe501a": 14,
+    "t_c7d9a9e59e059f": 14,
+    "t_cf13f2b79e2518": 14,
+    "t_d6c0dbeb45055a": 14
+  }
+}

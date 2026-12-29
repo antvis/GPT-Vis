@@ -1,0 +1,58 @@
+src/util/component/tooltip.ts
+  s_4df0b5a8e1c645::t_65cfd67a60be53 323-325,330,354-355,368
+  s_4df0b5a8e1c645::t_f98d0aeb0241ef 364-367
+  s_4df0b5a8e1c645::t_74122bf99d1b19 299,314-318,322,346,350,352-353,363,369-370
+site/messages/zh.json
+  s_4df0b5a8e1c645::t_74122bf99d1b19 1775
+src/util/index.ts
+  s_4df0b5a8e1c645::t_f98d0aeb0241ef 21-26
+src/annotation/runtime/g2.ts
+  s_4df0b5a8e1c645::t_65cfd67a60be53 555
+site/app/examples/examplesData/bullet-chart.ts
+  s_4df0b5a8e1c645::t_f98d0aeb0241ef 199-200
+  s_4df0b5a8e1c645::t_74122bf99d1b19 198,201
+__tests__/syntax/parser.test.ts
+  s_4df0b5a8e1c645::t_74122bf99d1b19 48
+src/util/interaction.ts
+  s_4df0b5a8e1c645::t_65cfd67a60be53 23-24,133-136,142
+  s_4df0b5a8e1c645::t_74122bf99d1b19 62,143
+  s_4df0b5a8e1c645::t_f98d0aeb0241ef 105-106,138-141
+src/vis/bullet/index.ts
+  s_4df0b5a8e1c645::t_f98d0aeb0241ef 251-261,279-284
+  s_4df0b5a8e1c645::t_65cfd67a60be53 21,63,82,87-88,241,306
+  s_4df0b5a8e1c645::t_31c2c20b737e9b 138-144
+__tests__/vis/bullet.test.ts
+  s_4df0b5a8e1c645::t_74122bf99d1b19 212-218
+__tests__/visual/charts/bullet/chart-bullet-compact-tooltip.ts
+  s_4df0b5a8e1c645::t_74122bf99d1b19 1-12
+__tests__/visual/capture.test.ts
+  s_4df0b5a8e1c645::t_5b0612a7933c02 432-441,444-458,463-476
+  s_4df0b5a8e1c645::t_10de1312eacb61 442-443,459-462
+  s_4df0b5a8e1c645::t_e6519395bffac7 324-325
+  s_4df0b5a8e1c645::t_31c2c20b737e9b 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "2dae03914dba7e01948cb3dc8bbc352e8484c692",
+  "prompts": {},
+  "sessions": {
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10de1312eacb61": 12,
+    "t_31c2c20b737e9b": 13,
+    "t_5b0612a7933c02": 12,
+    "t_65cfd67a60be53": 12,
+    "t_74122bf99d1b19": 12,
+    "t_e6519395bffac7": 13,
+    "t_f98d0aeb0241ef": 12
+  }
+}

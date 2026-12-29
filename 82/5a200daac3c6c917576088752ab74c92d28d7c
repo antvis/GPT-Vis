@@ -1,0 +1,29 @@
+site/messages/zh.json
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 663-664
+skills/chart-visualization/references/trend-comparison.md
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 85
+site/scripts/check-examples.mjs
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 77-81
+site/content/docs/zh/charts.mdx
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 103
+site/app/examples/examplesData/bullet-chart.ts
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 68-76,235-248
+site/content/docs/charts.mdx
+  s_4df0b5a8e1c645::t_81b3cc4dc24449 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "825a200daac3c6c917576088752ab74c92d28d7c",
+  "prompts": {},
+  "sessions": {
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  }
+}

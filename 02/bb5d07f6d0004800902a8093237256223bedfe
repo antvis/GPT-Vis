@@ -1,0 +1,55 @@
+site/content/docs/zh/charts.mdx
+  s_52d6632198cb5f::t_0d7cbfe4aec4dc 138
+site/content/releases/1.6.1.json
+  s_52d6632198cb5f::t_c47809aab0faac 1-188
+site/scripts/check-examples.mjs
+  s_52d6632198cb5f::t_0d7cbfe4aec4dc 66-67,101-102
+site/app/examples/sdk-availability.ts
+  s_52d6632198cb5f::t_0d7cbfe4aec4dc 4,7-9
+  s_52d6632198cb5f::t_4a34988d5346d1 34-35
+site/content/docs/charts.mdx
+  s_52d6632198cb5f::t_0d7cbfe4aec4dc 138
+README.md
+  s_52d6632198cb5f::t_5eeb720dc423a9 216
+package.json
+  s_52d6632198cb5f::t_927f4749096b85 3
+site/content/docs/annotations.mdx
+  s_52d6632198cb5f::t_96caa932a9120a 148,299
+site/content/docs/reference/api.mdx
+  s_52d6632198cb5f::t_4eeeff5bfe7393 31
+site/content/docs/zh/annotations.mdx
+  s_52d6632198cb5f::t_38396bd4372c2d 146,297
+site/content/docs/zh/reference/api.mdx
+  s_52d6632198cb5f::t_507691ce0c5f64 31
+skills/chart-visualization/references/annotations.md
+  s_52d6632198cb5f::t_2150aedcdd9dc4 46,251
+skills/chart-visualization/references/distribution-relation.md
+  s_52d6632198cb5f::t_0e320d38ce956b 10,21-22,43,68
+skills/chart-visualization/references/panels.md
+  s_52d6632198cb5f::t_6c7d41efe77b4d 3
+skills/chart-visualization/references/trend-comparison.md
+  s_52d6632198cb5f::t_7fd070d03b53b2 55-56
+src/vis/histogram/README.md
+  s_52d6632198cb5f::t_f2c618ee210174 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "02bb5d07f6d0004800902a8093237256223bedfe",
+  "prompts": {},
+  "sessions": {
+    "s_52d6632198cb5f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a101-5787-7823-ac0b-9d3b9787624c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d7cbfe4aec4dc": 6,
+    "t_4a34988d5346d1": 6,
+    "t_c47809aab0faac": 6
+  }
+}

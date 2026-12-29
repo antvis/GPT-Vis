@@ -1,0 +1,187 @@
+src/vis/concat/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-43
+src/vis/line/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 19-25,89-91,127,170,174,220-221,235,242,264,266
+site/app/examples/components/ExamplesHero.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 9,14,36-41
+site/app/examples/components/LibraryNavigation.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 4,19
+__tests__/visual/charts/concat/chart-concat-rotated-labels-with-contribution.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-32
+src/vis/concat/README.md
+  s_96fe4a3161e37d::t_5510d075a0513d 1-16
+__tests__/visual/charts/concat/chart-concat-mixed-sales-overview.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-50
+__tests__/gpt-vis/panel-config.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-27
+__tests__/visual/charts/facet/chart-facet-line-series-colors.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-21
+__tests__/visual/charts/concat/chart-concat-narrow-donut-labels.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-29
+__tests__/visual/charts/facet/chart-facet-shared-axes-dark.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-4
+site/app/examples/examples.css
+  s_96fe4a3161e37d::t_5510d075a0513d 477-480,693,706-716,721-732
+site/scripts/check-examples.mjs
+  s_96fe4a3161e37d::t_5510d075a0513d 23-25,38,70-76,159-162
+src/gpt-vis/panel-grid.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-260
+src/util/component/panel.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-96
+__tests__/visual/charts/concat/chart-concat-shared-value-alignment.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-32
+__tests__/visual/charts/concat/chart-concat-shared-contribution-gutter.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-25
+__tests__/util/component/panel.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-63
+site/content/docs/zh/integrations/ecosystem.mdx
+  s_96fe4a3161e37d::t_5510d075a0513d 24
+src/vis-wrapper/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 51,75-77,224-227,266-269
+__tests__/visual/capture.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 136-139,200-208
+src/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 16,19
+src/annotation/scale.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 5-37,45,50-53,56-61,63-64,66
+__tests__/helpers/panel-element.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-14
+src/gpt-vis/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 4,6,8,10,12,14-15,17-18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,73,75,100-103,163,165,225-227,232-235,239-247,249,251-260,266
+src/util/component/axis.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 18,26-33,135,185,209-214,276,285-288,322-333
+  s_96fe4a3161e37d::t_7ddf601d23b666 216
+__tests__/visual/charts/facet/chart-facet-bar-wrapped-headings.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-19
+__tests__/visual/charts/facet/chart-facet-stratified-association.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-4
+site/app/examples/examplesData/iowa-electricity.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-53
+src/vis/pie/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 78-80,153-159,219,221
+skills/chart-visualization/references/panels.md
+  s_96fe4a3161e37d::t_5510d075a0513d 1-58
+__tests__/annotation/scale.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 3-9
+__tests__/visual/charts/facet/chart-facet-area-stacked-totals.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-16
+__tests__/helpers/renderers.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-2,49
+__tests__/vis/concat.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-248
+__tests__/visual/charts/concat/chart-concat-recursive-drilldown.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-4
+site/app/examples/examplesData/facet.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-117
+__tests__/visual/charts/facet/chart-facet-rotated-category-labels.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-17
+__tests__/visual/charts/facet/chart-facet-column-missing-categories.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-18
+site/app/themes/examples.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 2,42
+src/vis/area/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 21-27,96-98,135,191,198,209,285-286,300,308,330,332
+__tests__/annotation/runtime/g2.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 6,153-176
+src/types/theme.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 7,9
+site/messages/zh.json
+  s_96fe4a3161e37d::t_5510d075a0513d 2-43,78
+__tests__/vis/facet.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-157
+src/vis/facet/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-104
+site/app/components/ChartExample.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 22,26-33,41,53-64,92-96
+__tests__/visual/composition-data.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-50
+__tests__/visual/charts/concat/chart-concat-shared-vertical-contribution-inset.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-31
+__tests__/visual/charts/facet/chart-facet-balanced-four-panels.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-4
+site/app/examples/[chart]/PageContent.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 17,112-114,136
+site/app/examples/components/Sidebar.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 12,78-80
+skills/chart-visualization/SKILL.md
+  s_96fe4a3161e37d::t_5510d075a0513d 29
+site/app/examples/examplesData/weather.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-45
+site/app/examples/examplesData/concat.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-108
+site/app/examples/sdk-availability.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 7
+src/annotation/runtime/g2.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 19,229-236,244,553-554,615-618,629,632,664-676
+src/gpt-vis/panel-config.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-160
+src/gpt-vis/process-config.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-47
+README.md
+  s_96fe4a3161e37d::t_5510d075a0513d 213-260
+__tests__/gpt-vis/process-config.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-62
+__tests__/visual/charts/concat/chart-concat-shared-axis-on-narrow-screen.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-4
+__tests__/visual/charts/facet/chart-facet-shared-dynamic-range.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-27
+site/app/examples/examplesData/anscombe.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-46
+site/app/examples/PageContent.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 11,26,35-40
+site/content/docs/reference/api.mdx
+  s_96fe4a3161e37d::t_5510d075a0513d 1-2,29-95
+  s_96fe4a3161e37d::t_5d9d3340df0879 96
+__tests__/visual/fixture.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 15
+  s_96fe4a3161e37d::t_0d1e16ab21736d 29-32
+site/content/docs/zh/reference/api.mdx
+  s_96fe4a3161e37d::t_5510d075a0513d 1-2,29-95
+  s_96fe4a3161e37d::t_f542623619a264 96
+site/app/examples/examplesData/index.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 5,7,43-44,62,106-116
+src/vis/scatter/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 22,143-145,202-204,212-214,217,225,297,303,323,325,396-398,406-410
+__tests__/gpt-vis/panel-grid.test.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-25
+src/vis/bar/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 21-26,93-97,176,220,223-225,228,241,253,271,273
+  s_96fe4a3161e37d::t_b1e8dce99f9d83 173
+__tests__/visual/charts/concat/chart-concat-shared-range-annotation.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-24
+site/app/examples/exampleIcons.tsx
+  s_96fe4a3161e37d::t_5510d075a0513d 9,36,38
+src/vis/column/index.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 21-27,94-97,133,186-192,198-200,237,240,252,266,284,286
+site/content/docs/integrations/ecosystem.mdx
+  s_96fe4a3161e37d::t_5510d075a0513d 24
+__tests__/visual/charts/concat/chart-concat-column-drilldown.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 1-32
+src/vis/facet/README.md
+  s_96fe4a3161e37d::t_5510d075a0513d 1-17
+src/vis-wrapper/styles.ts
+  s_96fe4a3161e37d::t_5510d075a0513d 153-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "200bd3fd3a5c5179af56dc9c57c26e6bee10ad09",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d1e16ab21736d": 16,
+    "t_514a27a39edb28": 16,
+    "t_5510d075a0513d": 16,
+    "t_7ddf601d23b666": 16,
+    "t_b1e8dce99f9d83": 16
+  }
+}

@@ -1,0 +1,50 @@
+site/content/docs/zh/annotations.mdx
+  s_f82c5d09c2c7be::t_dd53723231ed23 248-250
+src/annotation/runtime/g2.ts
+  s_f82c5d09c2c7be::t_b253140dc754c5 56-57,488,495,573
+__tests__/annotation/runtime/g2.test.ts
+  s_f82c5d09c2c7be::t_dd53723231ed23 1941,1959-1961,1964-1968,1971-1972
+site/content/docs/annotations.mdx
+  s_f82c5d09c2c7be::t_dd53723231ed23 250-252
+src/annotation/registry.ts
+  s_f82c5d09c2c7be::t_b253140dc754c5 98-103
+skills/chart-visualization/references/annotations.md
+  s_f82c5d09c2c7be::t_dd53723231ed23 242-243
+__tests__/annotation/scale.test.ts
+  s_f82c5d09c2c7be::t_dd53723231ed23 11-41
+site/app/examples/examplesData/annotationGuides.ts
+  s_f82c5d09c2c7be::t_dd53723231ed23 470
+site/messages/zh.json
+  s_f82c5d09c2c7be::t_dd53723231ed23 1546
+src/annotation/scale.ts
+  s_f82c5d09c2c7be::t_b253140dc754c5 44,49-52
+src/annotation/components/trend-line.ts
+  s_f82c5d09c2c7be::t_b253140dc754c5 6,36
+__tests__/visual/capture.test.ts
+  s_f82c5d09c2c7be::t_31a6a1c71ac484 579-582
+  s_f82c5d09c2c7be::t_a136837de0d75d 12,324,551
+  s_f82c5d09c2c7be::t_32acf7c90b4bde 541-550,552-578,583-589
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a907b54ff11789205fc643126eb266acbf8a402d",
+  "prompts": {},
+  "sessions": {
+    "s_f82c5d09c2c7be": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab53-2d48-7df3-a617-35d67c33b063",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_31a6a1c71ac484": 8,
+    "t_32acf7c90b4bde": 8,
+    "t_a136837de0d75d": 8,
+    "t_b253140dc754c5": 8,
+    "t_dd53723231ed23": 8
+  }
+}

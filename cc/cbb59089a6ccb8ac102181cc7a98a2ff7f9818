@@ -1,0 +1,55 @@
+src/annotation/runtime/g2.ts
+  s_1134eee6fcf72b::t_38421b07e80f9e 60,685,688,695-696,704,711,714-715,756-757,759
+  s_1134eee6fcf72b::t_5d2d50b3f23cbc 61-62,686,697-701,703,705-710,717,727-735,758
+__tests__/annotation/components/side-columns.test.ts
+  s_1134eee6fcf72b::t_d7b1e16cb5c63e 42-44,49-56
+  s_1134eee6fcf72b::t_b5ee47f14fc415 45-48
+site/messages/zh.json
+  s_1134eee6fcf72b::t_80fd58291a04ae 9-11
+site/app/examples/examplesData/annotationGuides.ts
+  s_1134eee6fcf72b::t_b5ee47f14fc415 84-85,99-100
+  s_1134eee6fcf72b::t_80fd58291a04ae 86-98
+src/annotation/components/side-columns.ts
+  s_1134eee6fcf72b::t_5d2d50b3f23cbc 109-110,132,137,141-144
+  s_1134eee6fcf72b::t_b5ee47f14fc415 146-152
+  s_1134eee6fcf72b::t_38421b07e80f9e 13,85-86,131,133,140,210
+  s_1134eee6fcf72b::t_c5f15ac300fbae 138-139
+site/app/examples/sdk-availability.ts
+  s_1134eee6fcf72b::t_80fd58291a04ae 13
+site/content/docs/annotations.mdx
+  s_1134eee6fcf72b::t_80fd58291a04ae 36-38
+site/content/docs/zh/annotations.mdx
+  s_1134eee6fcf72b::t_80fd58291a04ae 36-38
+__tests__/annotation/runtime/g2.test.ts
+  s_1134eee6fcf72b::t_b5ee47f14fc415 394-400
+  s_1134eee6fcf72b::t_80fd58291a04ae 403-404,406-407,420,423
+  s_1134eee6fcf72b::t_d7b1e16cb5c63e 372-393,401-402,405,408-419,421-422,424-430
+__tests__/visual/capture.test.ts
+  s_1134eee6fcf72b::t_d7b1e16cb5c63e 514-515
+  s_1134eee6fcf72b::t_0bbece7c5bba6d 501-505,507-513,516-536,538-544
+  s_1134eee6fcf72b::t_80fd58291a04ae 506,537
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "cccbb59089a6ccb8ac102181cc7a98a2ff7f9818",
+  "prompts": {},
+  "sessions": {
+    "s_1134eee6fcf72b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb68-8ae1-7a40-8e76-88d1abd27864",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0bbece7c5bba6d": 6,
+    "t_38421b07e80f9e": 6,
+    "t_5d2d50b3f23cbc": 6,
+    "t_80fd58291a04ae": 6,
+    "t_b5ee47f14fc415": 6,
+    "t_d7b1e16cb5c63e": 6
+  }
+}

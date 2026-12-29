@@ -1,0 +1,58 @@
+src/vis/area/index.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 5-6,20,88,91-92,130-131,139,153,168
+src/util/component/trend-tooltip.ts
+  s_219c91b296698b::t_0644889ebb3bf7 4,34,70-71,76,88,91,93
+src/util/component/trend.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 4,8,14,16-17,23,26-27,30,35-36,39,48,52,65,75,79,88-89,94
+  s_219c91b296698b::t_592c66541c6489 12,45
+  s_219c91b296698b::t_a54cc3ba7702e1 49-50
+  s_219c91b296698b::t_83af2a5764b29d 42,77
+__tests__/util/component/trend.test.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 8-13,15-37,40-51,53-71,73-80,82-83
+src/util/component/compact.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 1-4,6,11
+  s_219c91b296698b::t_83af2a5764b29d 5,7-10
+__tests__/annotation/runtime/g2.test.ts
+  s_219c91b296698b::t_592c66541c6489 1146
+  s_219c91b296698b::t_a54cc3ba7702e1 1122-1145
+src/util/component/compact-tooltip.ts
+  s_219c91b296698b::t_0644889ebb3bf7 1-74
+__tests__/util/component/compact-tooltip.test.ts
+  s_219c91b296698b::t_d3e9bbed154fd0 1-67
+__tests__/util/component/compact.test.ts
+  s_219c91b296698b::t_592c66541c6489 1-20
+src/vis/line/index.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 5-6,20,85-86,100,121,135
+__tests__/util/component/trend-tooltip.test.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 36-37
+  s_219c91b296698b::t_d3e9bbed154fd0 4,29,31-33,38-39,41-50,52-53
+src/types/trend.ts
+  s_219c91b296698b::t_3e76bd5ee87cc6 1-2,11-24
+  s_219c91b296698b::t_56ca2c4c7f57b8 25
+src/annotation/runtime/g2.ts
+  s_219c91b296698b::t_a54cc3ba7702e1 375-376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "ca6fe7050b8080afb51767504e81a5d91acda2e7",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0644889ebb3bf7": 42,
+    "t_3e76bd5ee87cc6": 42,
+    "t_592c66541c6489": 42,
+    "t_83af2a5764b29d": 42,
+    "t_a54cc3ba7702e1": 42,
+    "t_d3e9bbed154fd0": 42
+  }
+}

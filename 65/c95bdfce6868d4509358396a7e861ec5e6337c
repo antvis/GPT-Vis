@@ -1,0 +1,63 @@
+src/util/data.ts
+  s_b1b0d0aeafc149::t_1edd809b7d2feb 1-2,15-27
+src/util/index.ts
+  s_b1b0d0aeafc149::t_1edd809b7d2feb 20
+src/vis/area/index.ts
+  s_b1b0d0aeafc149::t_b4c46aba73b57f 219-220,234,252-253
+  s_b1b0d0aeafc149::t_a7aa3d6b12e147 5-11,137-157,159,162-169,277-283
+  s_b1b0d0aeafc149::t_36a71655dbc579 13,16,18-23,25-28,37-43,48,50,52-62,69,72-73,109,131-136,160-161,245,248-251,254-260,268,276
+src/vis/line/index.ts
+  s_b1b0d0aeafc149::t_b4c46aba73b57f 184-185,197,213-214
+  s_b1b0d0aeafc149::t_0f2c5ffbae619a 13,16,18-27,36-42,47,49-60,67,70-71,103,125-127,151-152,207,209-212,215-221,229,237
+  s_b1b0d0aeafc149::t_a7aa3d6b12e147 5-11,128-148,150,153-160,238-244
+src/util/component/tooltip.ts
+  s_b1b0d0aeafc149::t_a7aa3d6b12e147 1
+  s_b1b0d0aeafc149::t_81c7e08a11db52 298-394
+__tests__/vis/compact.test.ts
+  s_b1b0d0aeafc149::t_1edd809b7d2feb 3,26
+  s_b1b0d0aeafc149::t_8e669333c35c5e 14-17,104-105
+src/util/interaction.ts
+  s_b1b0d0aeafc149::t_1edd809b7d2feb 7
+__tests__/util/component/tooltip.test.ts
+  s_b1b0d0aeafc149::t_ea2d539fe1f653 1-3,64-127
+src/util/component/axis.ts
+  s_b1b0d0aeafc149::t_b4c46aba73b57f 27,118,121-124,132-133,302
+  s_b1b0d0aeafc149::t_1edd809b7d2feb 23,26,95,97,103,107-113,117,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "65c95bdfce6868d4509358396a7e861ec5e6337c",
+  "prompts": {},
+  "sessions": {
+    "s_b1b0d0aeafc149": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6af-ab67-79c1-a1da-b43f060b814a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_066efe601f8caf": 10,
+    "t_0f2c5ffbae619a": 13,
+    "t_1edd809b7d2feb": 13,
+    "t_2459b8a8f9ead4": 13,
+    "t_36a71655dbc579": 13,
+    "t_63a56ee2f33b5c": 11,
+    "t_7b49a87baf34cf": 11,
+    "t_81b41677e15a71": 10,
+    "t_81c7e08a11db52": 13,
+    "t_8e669333c35c5e": 13,
+    "t_a7aa3d6b12e147": 13,
+    "t_aa0ef0f1e2906f": 13,
+    "t_b39c15cb80201f": 11,
+    "t_b4c46aba73b57f": 13,
+    "t_c4d4966470181c": 13,
+    "t_c507590b735dfb": 13,
+    "t_dad0c489c4bd7b": 13,
+    "t_ea2d539fe1f653": 13,
+    "t_eb5dfcc6fca1c6": 13
+  }
+}

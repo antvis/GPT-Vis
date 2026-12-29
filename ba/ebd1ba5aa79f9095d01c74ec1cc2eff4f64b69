@@ -1,0 +1,38 @@
+__tests__/util/component/axis.test.ts
+  s_4df0b5a8e1c645::t_baf29da91319d7 5
+  s_4df0b5a8e1c645::t_2e2ef83dc7ce30 65-87
+  s_4df0b5a8e1c645::t_d32444dd21c8a6 88
+src/util/component/axis.ts
+  s_4df0b5a8e1c645::t_2e2ef83dc7ce30 119-121
+  s_4df0b5a8e1c645::t_baf29da91319d7 35-36,114,126-127
+  s_4df0b5a8e1c645::t_78049ebc13d7b9 30-34,105-108,128-149
+  s_4df0b5a8e1c645::t_9465df5a93b25f 150
+src/vis/bullet/index.ts
+  s_4df0b5a8e1c645::t_78049ebc13d7b9 26,93-94,100,106,122,139,141-142,174,178-179,184,190,214,255-256,262,264,266-268,274,284
+  s_4df0b5a8e1c645::t_2e2ef83dc7ce30 207-212
+__tests__/vis/bullet.test.ts
+  s_4df0b5a8e1c645::t_2e2ef83dc7ce30 170-176,178-184
+  s_4df0b5a8e1c645::t_baf29da91319d7 156,160-161,169,185-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "baebd1ba5aa79f9095d01c74ec1cc2eff4f64b69",
+  "prompts": {},
+  "sessions": {
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2e2ef83dc7ce30": 9,
+    "t_78049ebc13d7b9": 9,
+    "t_81b3cc4dc24449": 9,
+    "t_baf29da91319d7": 9
+  }
+}

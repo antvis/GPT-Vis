@@ -1,0 +1,22 @@
+.github/workflows/publish-ssr.yml
+  s_757a132ef50006::t_dd01d5788aedcf 4-6,10-17,20-21,23-25,28-30,34-51,54-62,64-77,80-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "1533ad776cfed9bde3eaf24d8165bce6082f1810",
+  "prompts": {},
+  "sessions": {
+    "s_757a132ef50006": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafe-7925-7be2-b796-ffdd278e5b88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_dd01d5788aedcf": 14
+  }
+}

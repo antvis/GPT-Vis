@@ -1,0 +1,22 @@
+site/app/gallery/catalog.ts
+  s_653cd8f5c1fddf::t_e7530abdc5965c 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "ab4e26aadbedcbd3aa00ca31c6accf103c7400c0",
+  "prompts": {},
+  "sessions": {
+    "s_653cd8f5c1fddf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0ef-9ad2-7920-95a6-65b91cf34954",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e7530abdc5965c": 4
+  }
+}

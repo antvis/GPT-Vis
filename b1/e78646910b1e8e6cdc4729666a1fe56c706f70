@@ -1,0 +1,22 @@
+bindings/gpt-vis-ssr/package.json
+  s_757a132ef50006::t_94662f59e869fe 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "b1e78646910b1e8e6cdc4729666a1fe56c706f70",
+  "prompts": {},
+  "sessions": {
+    "s_757a132ef50006": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafe-7925-7be2-b796-ffdd278e5b88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_94662f59e869fe": 28
+  }
+}

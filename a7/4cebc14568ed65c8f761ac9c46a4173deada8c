@@ -1,0 +1,31 @@
+.github/workflows/ci-ssr.yml
+  s_757a132ef50006::t_beb287bbcbedbc 1-39
+bindings/gpt-vis-ssr/package.json
+  s_757a132ef50006::t_71eb47a89998bd 30-31
+  s_757a132ef50006::t_beb287bbcbedbc 29
+bindings/gpt-vis-ssr/__tests__/node-entry.cjs
+  s_757a132ef50006::t_71eb47a89998bd 1-30
+bindings/gpt-vis-ssr/src/vis/spreadsheet.ts
+  s_757a132ef50006::t_71eb47a89998bd 32-43,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "a74cebc14568ed65c8f761ac9c46a4173deada8c",
+  "prompts": {},
+  "sessions": {
+    "s_757a132ef50006": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aafe-7925-7be2-b796-ffdd278e5b88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_611fe050f118b1": 14,
+    "t_71eb47a89998bd": 14,
+    "t_beb287bbcbedbc": 14
+  }
+}

@@ -1,0 +1,72 @@
+site/content/docs/charts.mdx
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 31-50
+src/types/index.ts
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 15-16
+  s_b1b0d0aeafc149::t_1cb1cf51018755 17
+src/types/trend.ts
+  s_b1b0d0aeafc149::t_3d3cb3684a32ad 1-13
+src/vis/line/index.ts
+  s_b1b0d0aeafc149::t_f0092062098fbe 17,19
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 6,12,26,34-36,52,89,96-97,102-103,110-113,115,123,125-126,132,146,158,170,179,186,198-199,207
+  s_b1b0d0aeafc149::t_10619ff80895fe 86
+  s_b1b0d0aeafc149::t_2b7765a91abaaa 37-39,178
+src/util/component/tooltip.ts
+  s_b1b0d0aeafc149::t_f0092062098fbe 56-59
+src/annotation/runtime/g2.ts
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 54,111,222,376,485,851,855-860
+__tests__/vis/compact.test.ts
+  s_b1b0d0aeafc149::t_3d3cb3684a32ad 1-64,85-171,223-233
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 65-84,172-222
+src/annotation/components/point.ts
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 66-67,110,121,145
+src/vis/area/index.ts
+  s_b1b0d0aeafc149::t_2b7765a91abaaa 38-40,160,169,209
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 6,12,27,35-37,54,96,102-103,108-109,116-119,121,149-159,161-168,170-173,182,186-187,201,210,217,229-230,238
+  s_b1b0d0aeafc149::t_f0092062098fbe 18,20
+  s_b1b0d0aeafc149::t_10619ff80895fe 92
+src/util/component/trend-tooltip.ts
+  s_b1b0d0aeafc149::t_1701357c5acfed 34-36
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 47,55,73-86,91,104-130,150-153,156,158
+  s_b1b0d0aeafc149::t_3d3cb3684a32ad 1-33,37-46,48-54,56-72,87-90,92-103,131-149,154-155,157,159-162
+__tests__/visual/charts/line/chart-line-compact-tooltip.ts
+  s_b1b0d0aeafc149::t_3d3cb3684a32ad 1-10
+src/util/component/trend.ts
+  s_b1b0d0aeafc149::t_3d3cb3684a32ad 1-6,8-10,15-21,23-25,27,37-38,40-44,46-57,59,61-68,72-73,75-82,84,86-87,91,94-97,99,113-159
+  s_b1b0d0aeafc149::t_f0092062098fbe 28-36
+  s_b1b0d0aeafc149::t_1701357c5acfed 7,11,13-14,69-71,85,89,92-93,98
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 12,22,26,39,45,58,60,74,83,88,90,100-112
+site/content/docs/zh/charts.mdx
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 31-50
+skills/chart-visualization/references/trend-comparison.md
+  s_b1b0d0aeafc149::t_e6d7e59a3fb3a7 5-6
+src/syntax/parser.ts
+  s_b1b0d0aeafc149::t_2b7765a91abaaa 84
+src/util/index.ts
+  s_b1b0d0aeafc149::t_282f6e8dcf42dd 18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b777a58a5298f5c69a5c8669e7b0008b94839691",
+  "prompts": {},
+  "sessions": {
+    "s_b1b0d0aeafc149": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6af-ab67-79c1-a1da-b43f060b814a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10619ff80895fe": 1,
+    "t_1701357c5acfed": 1,
+    "t_1dd44590b24dbe": 1,
+    "t_282f6e8dcf42dd": 1,
+    "t_2b7765a91abaaa": 1,
+    "t_3d3cb3684a32ad": 1,
+    "t_e6d7e59a3fb3a7": 1,
+    "t_f0092062098fbe": 1
+  }
+}

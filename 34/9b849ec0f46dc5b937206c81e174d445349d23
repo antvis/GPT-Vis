@@ -1,0 +1,43 @@
+src/annotation/components/range.ts
+  s_b7c7a0257f6aaf::t_50e645fbdbda98 224
+src/annotation/layout.ts
+  s_b7c7a0257f6aaf::t_50e645fbdbda98 3-11
+src/annotation/components/threshold-highlight.ts
+  s_b7c7a0257f6aaf::t_50e645fbdbda98 115-116,121
+src/annotation/range-highlight.ts
+  s_b7c7a0257f6aaf::t_4ec1bbca56e159 1,7-13,17-35,39-42,57-58,61-62,65,68,114
+  s_b7c7a0257f6aaf::t_15091dad636f40 54
+src/annotation/runtime/g2.ts
+  s_b7c7a0257f6aaf::t_80ce6c35804d9c 16-23,25-26,107,148,391-392,396-402,422,544-554,645-646,648,722,739,741-744,854-859,861-863,898,900-901
+  s_b7c7a0257f6aaf::t_3037079ce7c983 24,860
+__tests__/annotation/runtime/g2.test.ts
+  s_b7c7a0257f6aaf::t_84e8b5ed8253e2 154-160,163-164,167,178,187,192,204,208,210-211,215-265
+  s_b7c7a0257f6aaf::t_c790b6eed5a4cc 290-292,297-299
+  s_b7c7a0257f6aaf::t_8758abe88d843a 282-289,293-296,300-317
+  s_b7c7a0257f6aaf::t_308ca8aa04c726 266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "349b849ec0f46dc5b937206c81e174d445349d23",
+  "prompts": {},
+  "sessions": {
+    "s_b7c7a0257f6aaf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac8a-0831-7ca2-9fcf-572d04231259",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_15091dad636f40": 1,
+    "t_4ec1bbca56e159": 1,
+    "t_50e645fbdbda98": 1,
+    "t_80ce6c35804d9c": 1,
+    "t_84e8b5ed8253e2": 1,
+    "t_8758abe88d843a": 1,
+    "t_c790b6eed5a4cc": 1
+  }
+}

@@ -1,0 +1,34 @@
+__tests__/theme/g2.test.ts
+  s_4df0b5a8e1c645::t_65d2f9405b524d 7-11
+src/vis/bullet/index.ts
+  s_4df0b5a8e1c645::t_65d2f9405b524d 122-123,125
+  s_4df0b5a8e1c645::t_dd0ff2b8b13b6b 124,209
+src/theme/g2.ts
+  s_4df0b5a8e1c645::t_65d2f9405b524d 496
+__tests__/visual/charts/bullet/chart-bullet-neon-circuit-targets.ts
+  s_4df0b5a8e1c645::t_65d2f9405b524d 1-15
+__tests__/vis/bullet.test.ts
+  s_4df0b5a8e1c645::t_3769259b87ffc2 4,34-42,44,46-52
+  s_4df0b5a8e1c645::t_65d2f9405b524d 43,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "0c11489999475df3ecf8ee72b1e635110a5c3f0c",
+  "prompts": {},
+  "sessions": {
+    "s_4df0b5a8e1c645": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6e0-7bd3-77c1-8b29-fafc638ac753",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3769259b87ffc2": 4,
+    "t_65d2f9405b524d": 5,
+    "t_dd0ff2b8b13b6b": 4
+  }
+}

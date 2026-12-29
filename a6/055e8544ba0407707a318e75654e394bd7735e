@@ -1,0 +1,22 @@
+__tests__/visual/charts/bullet/chart-bullet-compact-targets.ts
+  s_219c91b296698b::t_a7c9e4d660f5fb 3-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a6055e8544ba0407707a318e75654e394bd7735e",
+  "prompts": {},
+  "sessions": {
+    "s_219c91b296698b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287ea-4a8c-70e3-9e23-ab02629a5e41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a7c9e4d660f5fb": 35
+  }
+}

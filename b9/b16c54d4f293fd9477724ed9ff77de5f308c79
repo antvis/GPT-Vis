@@ -1,0 +1,146 @@
+src/util/component/legend.ts
+  s_96fe4a3161e37d::t_322c9a510c7327 4-8,10
+  s_96fe4a3161e37d::t_8430619be21577 9,11-12
+src/vis/dual-axes/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 14,251
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 16,272
+src/util/number-format.ts
+  s_96fe4a3161e37d::t_2ceb535cd28b9a 54,62,80,83
+  s_96fe4a3161e37d::t_55acfa01491feb 55-61,63-64,68-79,81-82,84-95
+  s_96fe4a3161e37d::t_322c9a510c7327 65-67
+__tests__/vis/bullet.test.ts
+  s_96fe4a3161e37d::t_b0ade9d9187a40 33-41
+src/vis/heatmap/index.ts
+  s_96fe4a3161e37d::t_0df638729ff73d 1-2,15,149-150
+  s_96fe4a3161e37d::t_6f9c838c6c402a 16,158
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 18,194
+src/util/component/axis.ts
+  s_96fe4a3161e37d::t_322c9a510c7327 80-83
+  s_96fe4a3161e37d::t_0df638729ff73d 75-79,89-93,97-135
+  s_96fe4a3161e37d::t_72e014f91d10f0 136-137
+src/vis/histogram/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 14,228
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 16,244
+__tests__/vis/area.test.ts
+  s_96fe4a3161e37d::t_56a1b56d94febc 97-110
+src/vis/bar/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 17,215
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 19,226
+src/vis/column/index.ts
+  s_96fe4a3161e37d::t_2ecdca19f07b3c 2,124,127,210,217,246
+  s_96fe4a3161e37d::t_6f9c838c6c402a 17,230
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 19,235
+src/vis/radar/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 12,164
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 14,204
+src/vis/boxplot/index.ts
+  s_96fe4a3161e37d::t_8430619be21577 181
+  s_96fe4a3161e37d::t_6f9c838c6c402a 9,155
+__tests__/annotation/components/pareto.test.ts
+  s_96fe4a3161e37d::t_56a1b56d94febc 59-73
+src/vis/scatter/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 18,227
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 20,289
+src/vis/violin/index.ts
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 10,223
+  s_96fe4a3161e37d::t_6f9c838c6c402a 203
+  s_96fe4a3161e37d::t_8430619be21577 222
+src/vis/line/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 16,211
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 18,219
+src/vis/waterfall/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 10,214
+src/annotation/index.ts
+  s_96fe4a3161e37d::t_2ecdca19f07b3c 1
+src/util/interaction.ts
+  s_96fe4a3161e37d::t_149daf4e85f4e9 1,4-9,16-26,31-49,55-60,62-74,116,119,131-161
+  s_96fe4a3161e37d::t_0df638729ff73d 61
+  s_96fe4a3161e37d::t_322c9a510c7327 27-30,50-54
+src/annotation/registry.ts
+  s_96fe4a3161e37d::t_2ecdca19f07b3c 1,244-246,253-259,262-269
+  s_96fe4a3161e37d::t_8430619be21577 238-241,260-261,322,326
+  s_96fe4a3161e37d::t_2ceb535cd28b9a 242-243,270,347
+  s_96fe4a3161e37d::t_322c9a510c7327 247-252,325
+  s_96fe4a3161e37d::t_db63baadc25189 271
+__tests__/vis/funnel.test.ts
+  s_96fe4a3161e37d::t_56a1b56d94febc 96-103
+src/annotation/components/pareto.ts
+  s_96fe4a3161e37d::t_322c9a510c7327 16-20
+  s_96fe4a3161e37d::t_55acfa01491feb 4
+  s_96fe4a3161e37d::t_2ecdca19f07b3c 11
+  s_96fe4a3161e37d::t_2ceb535cd28b9a 2,7-8,12,45
+__tests__/vis/word-cloud.test.ts
+  s_96fe4a3161e37d::t_56a1b56d94febc 94-109
+src/vis/sankey/index.ts
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 4,138
+  s_96fe4a3161e37d::t_6f9c838c6c402a 118
+src/util/component/label.ts
+  s_96fe4a3161e37d::t_55acfa01491feb 5,160,167-168
+__tests__/vis/heatmap.test.ts
+  s_96fe4a3161e37d::t_298b5e33e93526 53-68
+src/util/index.ts
+  s_96fe4a3161e37d::t_149daf4e85f4e9 19,21
+  s_96fe4a3161e37d::t_6f9c838c6c402a 14
+  s_96fe4a3161e37d::t_2ceb535cd28b9a 26
+src/vis/pie/index.ts
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 17,166
+  s_96fe4a3161e37d::t_6f9c838c6c402a 14,132
+src/annotation/components/contribution.ts
+  s_96fe4a3161e37d::t_55acfa01491feb 2,6
+  s_96fe4a3161e37d::t_2ceb535cd28b9a 131
+__tests__/vis/pie.test.ts
+  s_96fe4a3161e37d::t_c10f1ed16ab886 140-148
+src/vis/treemap/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 9,121
+src/vis/bullet/index.ts
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 20,23,247,268
+  s_96fe4a3161e37d::t_6f9c838c6c402a 19,21-22,24-28,240
+src/vis/venn/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 4,124
+src/vis/area/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 16,274
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 18,283
+src/vis/word-cloud/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 10,210
+  s_96fe4a3161e37d::t_55acfa01491feb 12,178,254
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 11,257
+src/util/component/title.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 3-6
+src/vis/funnel/index.ts
+  s_96fe4a3161e37d::t_132bcc4cc49f7b 14,329
+  s_96fe4a3161e37d::t_55acfa01491feb 16,72
+  s_96fe4a3161e37d::t_6f9c838c6c402a 12,217
+src/vis/liquid/index.ts
+  s_96fe4a3161e37d::t_6f9c838c6c402a 9,117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "b9b16c54d4f293fd9477724ed9ff77de5f308c79",
+  "prompts": {},
+  "sessions": {
+    "s_96fe4a3161e37d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cff-69e7-73d3-8882-9d9f46f0d2b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0df638729ff73d": 2,
+    "t_132bcc4cc49f7b": 2,
+    "t_149daf4e85f4e9": 1,
+    "t_298b5e33e93526": 19,
+    "t_2ceb535cd28b9a": 2,
+    "t_2ecdca19f07b3c": 1,
+    "t_322c9a510c7327": 3,
+    "t_55acfa01491feb": 1,
+    "t_56a1b56d94febc": 19,
+    "t_6f9c838c6c402a": 1,
+    "t_8430619be21577": 19,
+    "t_b0ade9d9187a40": 19,
+    "t_c10f1ed16ab886": 19
+  }
+}
