@@ -1,0 +1,24 @@
+site/content/releases/1.6.2.json
+  s_3efbbe6acae8e7::t_94fa8f3bf6d41d 21-23,29-32,36-39,45-51,53-56,60-63,69-75,77-80,158-161,167-173,176-177,179-182,184-193,203-209,212-213,215-235,237-243,258-264,267-269,271-280,294
+  s_3efbbe6acae8e7::t_adc1281582487b 15,17-20,24-28,33-35,40-44,52,57-59,64-68,76,81-87,156-157,162-166,174-175,178,183,194,199-202,210-211,214,236,254-257,265-266,270,281,287-293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1a8a44282c4c3a18a855eb723ed93dc6a8d63efc",
+  "prompts": {},
+  "sessions": {
+    "s_3efbbe6acae8e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfbc-885e-74c1-abb7-11584aead4b5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_94fa8f3bf6d41d": 6,
+    "t_adc1281582487b": 6
+  }
+}
