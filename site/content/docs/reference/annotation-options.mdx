@@ -40,7 +40,7 @@ Use a D3 `format` string for generated numbers, for example `{ type: 'rangeY', r
 
 ## Range highlighting
 
-For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (source preview) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
+For `rangeX`, `rangeY` and fixed `range` annotations, `highlight` (since GPT-Vis `1.6.2`) is a boolean that defaults to `false`. Set it on the annotation, not inside `style`. See [fixed range highlighting](/docs/annotations#fixed-range-highlighting) for examples.
 
 The highlight uses `fill`, then `stroke`, then the theme accent. `fillOpacity` affects only the background. Bounds are inclusive. Later highlights take precedence over earlier ones and over `thresholdHighlight`. Dynamic bands do not support this option; use `rangeInside` or `rangeOutside` to classify observations.
 

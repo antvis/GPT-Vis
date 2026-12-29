@@ -145,9 +145,9 @@
 }
 ```
 
-同一 `group` 表示一个对比对象。默认各维度独立定标；同单位的指标需要比较绝对量级时用 `align: true` 共享刻度。独立定标时各轴零点可能不同，不要把同一圈解读为共同零点。
+同一 `group` 表示一个对比对象。自 GPT-Vis `1.6.2` 起，有负值时会标出零点。默认各维度独立定标，各轴零点可能不同。指标单位相同且需要比较绝对量级时用 `align: true` 共享刻度，正负值并存时会显示零值环。
 
-雷达图的 `style.series[name].line.type` **尚未随 SDK 发布**。仅在确认源码构建支持时用于单图 JSON，不写入 ThemeSpec。按 `data[].group` 完整名称指定轮廓线型（`solid`、`dashed`、`dotted`），例如 `"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }`，不要传入维度名称。
+雷达图的 `style.series[name].line.type` 自 GPT-Vis `1.6.2` 起支持。仅用于单图 JSON，不写入 ThemeSpec。按 `data[].group` 完整名称指定轮廓线型（`solid`、`dashed`、`dotted`），例如 `"style": { "series": { "对照组": { "line": { "type": "dashed" } } } }`，不要传入维度名称。
 
 ## `venn`
 

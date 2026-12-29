@@ -33,7 +33,7 @@ Logical X/Y refer to data mappings before transposition: line/area use `time/val
 
 Categorical scatter also supports the [`dumbbell` annotation](/docs/charts#category-dots-and-dumbbells) for paired observations. The [`sideColumns` annotation](/examples/annotations/sideColumns) works on categorical scatter, bullet, bar, and column charts. The [bullet chart example](/examples/annotations/sideColumns#chart-example-bullet) displays the gap to target supplied in each row.
 
-For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. Side columns accept `left` (default), `center`, or `right`. When all titles are empty, the chart reserves no header row.
+Since GPT-Vis `1.6.2`, side columns accept `align` values of `left` (default), `center`, or `right`. For a right-aligned value without a header, use `{ type: 'sideColumns', columns: [{ field: 'total', title: '', align: 'right' }] }`. When all titles are empty, the chart reserves no header row.
 
 Mini bullet charts check the space left after axes, titles, and side columns. If the plot is too narrow or the rows are too short, the columns and headers collapse together. They return when space allows. Side columns never add entries to the chart tooltip, even when collapsed.
 
@@ -171,7 +171,7 @@ On line charts, both `rangeInside` and `rangeOutside` accept a fixed `range` of 
 
 ## Fixed range highlighting
 
-[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Set `highlight: true` (source preview) to also color marks inside the interval, including both endpoints.
+[`rangeX`](/examples/annotations/rangeX#example-highlight) and [`rangeY`](/examples/annotations/rangeY#example-highlight) shade the background by default. Since GPT-Vis `1.6.2`, set `highlight: true` to also color marks inside the interval, including both endpoints.
 
 ```json
 { "type": "rangeX", "range": [2, 5], "highlight": true }
@@ -268,7 +268,7 @@ Explicit points take precedence over automatic intersections when both forms app
 
 ## Scatter trend lines
 
-[`trendLine`](/examples/annotations/trendLine) (source preview) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
+[`trendLine`](/examples/annotations/trendLine) (since GPT-Vis `1.6.2`) fits Y on X by ordinary least squares with an intercept. `method` defaults to `"linear"`. Each numeric scatter panel fits one line to its visible rows with equal weights. `group` controls color only, and point size does not affect the fit. A sample yields a sample fit, not a population fit.
 
 In a standalone scatter plot, toggling groups in the legend automatically rescales the axes and refits the line to the visible rows. Facets share axis domains. Their shared legend shows colors but does not filter rows.
 
@@ -352,7 +352,7 @@ All six support line, area, column, bar, and scatter. Network graph supports pat
 
 The [line chart examples](/examples/line-chart#visual-examples) show point guides, a standalone dynamic band, and the difference between point and series emphasis.
 
-For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (source preview):
+For a single axis, use [`rangeX` or `rangeY`](#fixed-range-highlighting). To highlight a rectangle, set both axis fields in the `range` primitive's `data`. This scatter example colors points whose centers are inside or on the boundary (since GPT-Vis `1.6.2`):
 
 ```json
 { "type": "range", "data": { "x": [1, 5], "y": [2, 4] }, "highlight": true }

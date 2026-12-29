@@ -37,11 +37,11 @@
 
 多系列累计趋势设置 `stack: true`。折线图和面积图的 `axisXFormat` 仅用于数值型 `time`，不用于日期字符串。
 
-折线图和面积图的 `style.series[name].line.type` **尚未随 SDK 发布**。使用已发布 SDK、版本未知或输出 Syntax 时，用颜色区分系列。仅在确认源码构建支持时，在单图 JSON 中按 `data[].group` 完整名称指定 `solid`、`dashed` 或 `dotted`，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。面积图只改变轮廓。`style.series` 不写入 ThemeSpec。
+自 GPT-Vis `1.6.2` 起，单图 JSON 可用 `style.mark.line.type` 设置折线图、双轴图的数据折线及面积图、雷达图的轮廓线型。可选 `solid`、`dashed` 或 `dotted`。双轴图只支持统一线型。其他三种图还可按 `data[].group` 完整名称覆盖线型，例如 `"style": { "series": { "此前 7 日均值": { "line": { "type": "dashed" } } } }`。其他系列继承默认线型。不要写入 ThemeSpec。使用旧版 SDK、版本未知或输出 Syntax 时，用颜色区分系列。
 
 ## 迷你图
 
-`1.6.1` 尚不支持迷你图。使用支持该功能的 SDK 时，先按分析意图选 `line`、`area` 或 `bullet`，再在图表顶层加 `mini: true`。只接受布尔值，普通图省略此项。容器尺寸由宿主决定。
+迷你图自 GPT-Vis `1.6.2` 起支持。先按分析意图选 `line`、`area` 或 `bullet`，再在图表顶层加 `mini: true`。只接受布尔值，普通图省略此项。容器尺寸由宿主决定。
 
 ```json
 {
@@ -110,7 +110,7 @@
 
 - 普通图的首个实绩画在最上层且显示数值；可以用 `label: false` 关闭，或用 `label.format` 设数值格式。
 - 业绩、目标和区间边界使用同一数值轴。`ranges` 填严格递增的连续区间边界，首项为正时从零起画；没有业务档位时省略 `ranges`，无效边界不画分段也不补轨道。无效实绩或目标不画且不改变剩余项的主次；同一类目有多条有效记录时不代选。
-- 默认横向，`orientation: 'vertical'` 竖向。整行 Tooltip 显示实绩和目标，没有这两项时显示区间。普通条柱图不用 `target` 接口模拟子弹图。
+- 默认横向，`orientation: 'vertical'` 竖向。自 `1.6.2` 起，整行 Tooltip 显示实绩和目标，没有这两项时才显示区间；目标刻线不再继承 `style.mark.point`。普通条柱图不用 `target` 接口模拟子弹图。
 
 ## `dual-axes`
 

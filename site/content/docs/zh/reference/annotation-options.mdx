@@ -40,7 +40,7 @@ const annotations: Annotation<{ category: string; value: number }>[] = [
 
 <h2 id="range-highlighting">区间高亮</h2>
 
-`rangeX`、`rangeY` 和固定 `range` 的 `highlight`（源码预览）为布尔值，默认 `false`。它与 `style` 同级，不写在 `style` 里。示例见[固定区间高亮](/zh/docs/annotations#fixed-range-highlighting)。
+`rangeX`、`rangeY` 和固定 `range` 的 `highlight`（自 GPT-Vis `1.6.2` 起支持）为布尔值，默认 `false`。它与 `style` 同级，不写在 `style` 里。示例见[固定区间高亮](/zh/docs/annotations#fixed-range-highlighting)。
 
 高亮颜色依次取 `fill`、`stroke`、主题强调色，`fillOpacity` 仅作用于背景。包含区间两端，重叠时后声明的高亮优先于之前的高亮和 `thresholdHighlight`。动态区间带不支持此选项；按观测值筛选请用 `rangeInside` 或 `rangeOutside`。
 
