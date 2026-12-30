@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Braces, Sparkles } from 'lucide-react';
+import github from '../public/github-stats.json';
 import { GenerationDemo } from './components/GenerationDemo';
 import { analysisCases } from './components/home/analysis-cases';
 import { AnalysisShowcase } from './components/home/AnalysisShowcase';
@@ -184,7 +185,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <ThemeGallery />
         </div>
       </section>
-      <CommunitySection />
+      <CommunitySection stats={github.stats} />
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
           <Link href="/">
