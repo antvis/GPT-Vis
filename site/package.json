@@ -7,8 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/generate-skill.mjs && node scripts/release-notes.mjs catalog",
-    "predev": "node scripts/generate-skill.mjs && node scripts/release-notes.mjs catalog",
+    "prebuild": "node scripts/generate-skill.mjs && node scripts/release-notes.mjs catalog && node scripts/github-stats.mjs",
+    "predev": "node scripts/generate-skill.mjs && node scripts/release-notes.mjs catalog && node scripts/github-stats.mjs --offline",
     "check:docs": "node scripts/check-docs.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:examples": "node scripts/check-examples.mjs"

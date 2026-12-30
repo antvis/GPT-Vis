@@ -1,193 +1,130 @@
-const money = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
-const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
-const sum = (rows: { value: number }[]) => rows.reduce((total, row) => total + row.value, 0);
+import { methodGroups, type MethodId } from '../../examples/methods/catalog';
+import { scenarios } from '../../examples/methods/scenarios';
+import { getTranslator, type Locale } from '../../lib/i18n';
 
-const regionalSales = [
-  ['East', 24000],
-  ['South', 18000],
-  ['North', 16000],
-  ['West', 10000],
-  ['East', 21382],
-  ['South', 14150],
-  ['North', 12991],
-  ['West', 8764],
-] as const;
-const monthlySales = [
-  ['2026-01-01', 5000],
-  ['2026-01-15', 7000],
-  ['2026-02-01', 10000],
-  ['2026-02-15', 8000],
-  ['2026-03-01', 9000],
-  ['2026-03-15', 6000],
-  ['2026-04-01', 14000],
-  ['2026-04-15', 10000],
-] as const;
-const channelSales = [
-  ['Organic', 'Q3', 26000],
-  ['Organic', 'Q4', 21000],
-  ['Paid', 'Q3', 18000],
-  ['Paid', 'Q4', 24000],
-  ['Referral', 'Q3', 8000],
-  ['Referral', 'Q4', 10000],
-  ['Organic', 'Q4', 18000],
-] as const;
+// Pick one example per topic on the server. Group marks that explain the same finding.
+export function analysisCases(locale: Locale) {
+  const t = getTranslator(locale);
+  const examples = scenarios(locale);
+  const method = (id: MethodId) => {
+    const group = methodGroups.find((group) => group.methods.some((m) => m.id === id))!;
+    const { name, href } = group.methods.find((m) => m.id === id)!;
+    const { question, finding } = examples[id];
+    return { id, topic: group.name[locale], title: name[locale], href, question, finding };
+  };
 
-function groupRevenue<Row extends readonly [...string[], number]>(
-  rows: readonly Row[],
-  group: (row: Row) => string,
-) {
-  const totals = new Map<string, number>();
-  rows.forEach((row) => {
-    const key = group(row);
-    totals.set(key, (totals.get(key) ?? 0) + Number(row.at(-1)));
-  });
-  return [...totals];
+  const { annotations: changes, ...picking } = examples['change-point'].json;
+  const { annotations: contribution, ...heatmap } = examples['multidimensional-contribution'].json;
+  const { annotations: cumulative, ...column } = examples.pareto.json;
+  const { annotations: references, ...line } = examples['dynamic-baseline'].json;
+  const bounds = references.find((mark) => mark.type === 'rangeOutside')!.range;
+  const mean = references.find(
+    (mark) => mark.type === 'thresholdY' && !bounds.includes(mark.threshold),
+  )!;
+  const { annotations: gaps, ...bullet } = examples['benchmark-gap'].json;
+  const { annotations: lift, ...bar } = examples['segment-lift'].json;
+  const { annotations: trend, ...scatter } = examples['nonlinear-association'].json;
+  const plateau = trend.find((mark) => mark.type === 'rangeX')!;
+
+  return [
+    {
+      ...method('change-point'),
+      chart: { ...picking, type: 'area' as const },
+      question: t('Did picking times stay lower after Nov 8?'),
+      value: '28.8',
+      caption: t('min per pick from Nov 8'),
+      layers: [
+        {
+          label: t('Oct 30 spike'),
+          marks: changes.filter((m) => m.type === 'point').map((m) => ({ ...m, label: '' })),
+        },
+        {
+          label: t('Shift'),
+          marks: changes.filter((m) => m.type === 'event' || m.type === 'rangeX'),
+        },
+        { label: t('Period means'), marks: changes.filter((m) => m.type === 'thresholdY') },
+      ],
+    },
+    {
+      ...method('multidimensional-contribution'),
+      chart: heatmap,
+      value: String(heatmap.data[0].value),
+      caption: t('East online sales (CNY 10k)'),
+      layers: [{ label: t('Largest decline'), marks: contribution }],
+    },
+    {
+      ...method('pareto'),
+      chart: column,
+      value: cumulative[0].label,
+      caption: t('of sales from 11 products'),
+      finding: t(
+        'Rank the products by sales and add up their shares. The first ten reach 79.83%. The eleventh takes the total past 80%.',
+      ),
+      layers: [{ label: t('Cumulative share'), marks: cumulative }],
+    },
+    {
+      ...method('dynamic-baseline'),
+      chart: line,
+      value: String(line.data.at(-1)!.value),
+      caption: t('orders on Sep 28'),
+      finding: t(
+        'The previous eight Mondays set a range of 876 to 1,068 orders. The latest Monday fell 65 orders below that range.',
+      ),
+      layers: [
+        {
+          // Keep the label off the line so the last observations remain visible on narrow screens.
+          label: mean.label,
+          marks: [{ ...mean, label: '' }],
+        },
+        {
+          label: t('Bounds'),
+          marks: references.filter(
+            (mark) =>
+              mark.type === 'rangeOutside' ||
+              (mark.type === 'thresholdY' && bounds.includes(mark.threshold)),
+          ),
+        },
+        {
+          label: t('Anomaly'),
+          marks: references.filter((mark) => mark.type === 'thresholdX' || mark.type === 'point'),
+        },
+      ],
+    },
+    {
+      ...method('benchmark-gap'),
+      chart: bullet,
+      value: `+${bullet.data[0].gain}`,
+      caption: t('potential activations in Chengdu'),
+      layers: [{ label: t('Gap and gain'), marks: gaps }],
+    },
+    {
+      ...method('segment-lift'),
+      chart: bar,
+      value: bar.data[0].lift,
+      caption: t('renewal rate for frequent members'),
+      layers: [{ label: 'Lift', marks: lift }],
+    },
+    {
+      ...method('nonlinear-association'),
+      chart: scatter,
+      value: `${plateau.range[0]}%`,
+      caption: t('discount at the plateau'),
+      finding: t(
+        'Group sales by discount and compare the medians. Beyond 24% off, median daily sales stay between 157.8 and 158.8 units.',
+      ),
+      layers: [
+        { label: t('Bin medians'), marks: trend.filter((mark) => mark.type !== 'rangeX') },
+        { label: t('Plateau'), marks: [plateau] },
+      ],
+    },
+    {
+      ...method('opportunity-impact'),
+      chart: examples['opportunity-impact'].json,
+      value: '24,800',
+      caption: t('CNY in estimated net value'),
+      layers: [],
+    },
+  ];
 }
 
-const regions = groupRevenue(regionalSales, ([region]) => region)
-  .map(([category, value]) => ({ category, value }))
-  .sort((left, right) => right.value - left.value);
-const monthNames = ['Jan', 'Feb', 'Mar', 'Apr'];
-const months = groupRevenue(monthlySales, ([date]) => date.slice(5, 7))
-  .sort(([left], [right]) => left.localeCompare(right))
-  .map(([month, value]) => ({ time: monthNames[Number(month) - 1], value }));
-const channels = groupRevenue(channelSales, ([channel, quarter]) => `${channel}/${quarter}`).map(
-  ([key, value]) => {
-    const [category, group] = key.split('/');
-    return { category, group, value };
-  },
-);
-const q4 = channels.filter(({ group }) => group === 'Q4');
-const regionalLeader = regions[0];
-const channelLeader = q4.reduce((leader, row) => (row.value > leader.value ? row : leader));
-const april = months[3];
-const eastShare = percent(regionalLeader.value / sum(regions));
-const aprilGrowth = percent(april.value / months[2].value - 1);
-const organicShare = percent(channelLeader.value / sum(q4));
-const chartOptions = { axisXTitle: false, axisYTitle: false, label: false };
-
-type AnalysisCase = {
-  id: string;
-  label: string;
-  question: string;
-  answer: string;
-  values: Record<string, string>;
-  title: string;
-  file: string;
-  query: string;
-  finding: [string, string];
-  annotationNote: string;
-  chartLabel: string;
-  sourceHeaders: string[];
-  source: string[][];
-  resultHeaders: string[];
-  result: string[][];
-  focusRow: number;
-  input: Record<string, unknown>;
-};
-
-export const cases: AnalysisCase[] = [
-  {
-    id: 'regions',
-    label: 'Rank regions',
-    question: 'Which region brings in the most revenue?',
-    answer: 'East leads with {revenue}, contributing {share} of total revenue.',
-    values: { revenue: money.format(regionalLeader.value), share: eastShare },
-    title: 'Revenue by region',
-    file: 'regional-sales.csv',
-    query:
-      'SELECT region, SUM(revenue) AS revenue\nFROM sales\nGROUP BY region\nORDER BY revenue DESC;',
-    finding: ['East’s share', eastShare],
-    annotationNote: 'Highlight the leader and show its share of total revenue.',
-    chartLabel: 'Bar chart',
-    sourceHeaders: ['Region', 'Revenue'],
-    source: regionalSales.map(([region, value]) => [region, money.format(value)]),
-    resultHeaders: ['Region', 'Total revenue'],
-    result: regions.map(({ category, value }) => [category, money.format(value)]),
-    focusRow: 0,
-    input: {
-      ...chartOptions,
-      type: 'bar',
-      data: regions,
-      annotations: [
-        {
-          type: 'contribution',
-          data: { category: regionalLeader.category },
-          label: eastShare,
-          style: { dimOpacity: 0.3 },
-        },
-      ],
-    },
-  },
-  {
-    id: 'trend',
-    label: 'Track revenue',
-    question: 'How did revenue change from January to April?',
-    answer:
-      'April reached {revenue}, up {growth} from March. Revenue doubled compared with January.',
-    values: { revenue: money.format(april.value), growth: aprilGrowth },
-    title: 'Monthly revenue',
-    file: 'monthly-sales.csv',
-    query:
-      "SELECT STRFTIME('%m', date) AS month, SUM(revenue) AS revenue\nFROM sales\nGROUP BY 1\nORDER BY 1;",
-    finding: ['Month over month', `+${aprilGrowth}`],
-    annotationNote: 'Mark the highest month and the local low with analysis annotations.',
-    chartLabel: 'Line chart',
-    sourceHeaders: ['Date', 'Revenue'],
-    source: monthlySales.map(([date, value]) => [date, money.format(value)]),
-    resultHeaders: ['Month', 'Total revenue'],
-    result: months.map(({ time, value }) => [time, money.format(value)]),
-    focusRow: months.indexOf(april),
-    input: {
-      ...chartOptions,
-      type: 'line',
-      data: months,
-      annotations: [
-        { type: 'maxY', label: 'Highest month', style: { dimOpacity: 0.45 } },
-        { type: 'valley', label: 'Local low', style: { dimOpacity: 0.45 } },
-      ],
-    },
-  },
-  {
-    id: 'channels',
-    label: 'Compare channels',
-    question: 'Which channel leads revenue in Q4?',
-    answer: 'Organic ranks first in Q4 with {revenue}, accounting for {share} of Q4 revenue.',
-    values: { revenue: money.format(channelLeader.value), share: organicShare },
-    title: 'Revenue by channel',
-    file: 'channel-sales.csv',
-    query:
-      'SELECT channel, quarter, SUM(revenue) AS revenue\nFROM sales\nGROUP BY channel, quarter\nORDER BY channel, quarter;',
-    finding: ['Organic’s Q4 share', organicShare],
-    annotationNote: 'Rank the Q4 values and highlight the leading channel.',
-    chartLabel: 'Grouped columns',
-    sourceHeaders: ['Channel', 'Quarter', 'Revenue'],
-    source: channelSales.map(([channel, quarter, value]) => [
-      channel,
-      quarter,
-      money.format(value),
-    ]),
-    resultHeaders: ['Channel', 'Quarter', 'Total revenue'],
-    result: channels.map(({ category, group, value }) => [category, group, money.format(value)]),
-    focusRow: channels.indexOf(channelLeader),
-    input: {
-      ...chartOptions,
-      type: 'column',
-      group: true,
-      data: channels,
-      annotations: [
-        {
-          type: 'topN',
-          n: 1,
-          data: { group: 'Q4' },
-          label: 'Q4 leader',
-          style: { dimOpacity: 0.4 },
-        },
-      ],
-    },
-  },
-];
+export type AnalysisCase = ReturnType<typeof analysisCases>[number];

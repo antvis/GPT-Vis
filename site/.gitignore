@@ -40,6 +40,9 @@ yarn-error.log*
 # shadcn registry build output
 /public/r/
 
+# Public counters generated at build time
+/public/github-stats.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

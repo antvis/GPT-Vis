@@ -65,6 +65,7 @@
 }
 .board {
   position: relative;
+  container-type: inline-size;
   min-width: 0;
   height: 320px;
 }
@@ -262,6 +263,15 @@
   .section[data-visible='true'] .board {
     animation: arrive 180ms ease-out both;
   }
+  .section[data-visible='true'] .starDigitTrack {
+    animation-name: roll;
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateY(0);
+  }
 }
 @keyframes arrive {
   from {
@@ -346,5 +356,14 @@
   .sticker {
     top: 110px;
     right: 0;
+  }
+}
+@container (width < 410px) {
+  .ideaSlip {
+    display: none;
+  }
+  .sticker {
+    top: auto;
+    bottom: 12px;
   }
 }
