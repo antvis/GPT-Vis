@@ -33,18 +33,9 @@ const drawings = {
     <>
       <ellipse cx="29" cy="13" rx="18" ry="5" />
       <path d="M11 13v22c0 7 36 7 36 0V13m-36 9c0 7 36 7 36 0m-36 9c0 7 36 7 36 0" />
-      <rect x="92" y="8" width="38" height="32" rx="4" />
-      <path d="M99 16h24m-24 6h12" opacity=".5" />
-      <path d="m100 32 7-5 7 2 8-7" />
-      <circle cx="122" cy="22" r="1.5" fill="currentColor" stroke="none" />
-    </>
-  ),
-  annotations: (
-    <>
-      <path d="M8 40h42m-34-7V21m13 12V16m13 17V24" opacity=".55" />
-      <path d="M12 13v-3h13q4 0 4-3 0 3 4 3h13v3" />
-      <path d="M95 8h32q5 0 5 5v17q0 5-5 5h-22l-8 5v-5h-2q-5 0-5-5V13q0-5 5-5Z" />
-      <path d="M98 18h26m-26 8h18" opacity=".6" />
+      <path d="M91 8v32h44m-44-16h44" strokeDasharray="3 3" opacity=".6" />
+      <path d="m93 30 10-12 10 5 10-13 10 20" />
+      <circle cx="123" cy="10" r="3" fill="currentColor" />
     </>
   ),
   themes: (

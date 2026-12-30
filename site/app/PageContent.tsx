@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Braces, Sparkles } from 'lucide-react';
 import { GenerationDemo } from './components/GenerationDemo';
+import { analysisCases } from './components/home/analysis-cases';
 import { AnalysisShowcase } from './components/home/AnalysisShowcase';
-import { AnnotationShowcase } from './components/home/AnnotationShowcase';
 import { CommunitySection } from './components/home/CommunitySection';
 import { HeadingArtwork } from './components/home/HeadingArtwork';
 import { HeroArtwork } from './components/home/HeroArtwork';
@@ -18,15 +18,15 @@ import { getTranslator, type Locale } from './lib/i18n';
 import { pageMetadata } from './lib/page-metadata';
 import { releasePath, releases } from './releases/data';
 
-const analysisCount = annotationsData.examples.length;
+const annotationCount = annotationsData.examples.length;
 
 export const pageMetadataFor = (locale: Locale) =>
   pageMetadata({
     locale,
     title: 'GPT-Vis — Turn AI answers into charts.',
     description: getTranslator(locale)(
-      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, explain findings with {annotations} analysis capabilities, and customize themes.',
-      { annotations: analysisCount },
+      'An open-source visualization library for AI agents and applications. Render charts from JSON or Syntax, explore {methods} analysis methods and highlight findings with {annotations} analysis annotations.',
+      { methods: methods.length, annotations: annotationCount },
     ),
     path: '/',
   });
@@ -133,66 +133,33 @@ export default function Home({ locale }: { locale: Locale }) {
           </Link>
         </p>
       </section>
-      <section className={styles.section} id="ava" aria-labelledby="ava-heading">
+      <section className={styles.section} id="analysis" aria-labelledby="analysis-heading">
+        <span id="ava" className={styles.avaAnchor} />
         <Reveal className={styles.sectionHeading} data-wash="amber">
           <div>
             <div className={styles.headingKicker}>
-              <p className={styles.eyebrow}>{t('AVA / ANALYSIS')}</p>
+              <p className={styles.eyebrow}>{t('03 / ANALYSIS, MADE VISIBLE')}</p>
               <HeadingArtwork kind="analysis" />
             </div>
-            <h2 id="ava-heading">
+            <h2 id="analysis-heading">
               {t('Ask a question.')} <br />
               {t('See the evidence.')}
             </h2>
           </div>
-          <p>
-            {t(
-              'AVA answers a question from the data. GPT-Vis draws the chart and marks the finding.',
-            )}
-          </p>
-        </Reveal>
-        <AnalysisShowcase />
-        <div className={styles.analysisFooter}>
-          <span>{t('Explore trends, anomalies and the drivers of change.')}</span>
-          <Link href="/examples/methods" className={styles.secondaryButton}>
-            {t('See all {count} analysis methods', { count: methods.length })}
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-      <section className={styles.upcoming} id="analysis" aria-labelledby="analysis-heading">
-        <div className={styles.section}>
-          <Reveal className={styles.sectionHeading} data-wash="rose">
-            <div>
-              <div className={styles.headingKicker}>
-                <p className={styles.eyebrow}>{t('03 / ANALYSIS, MADE VISIBLE')}</p>
-                <HeadingArtwork kind="annotations" />
-              </div>
-              <h2 id="analysis-heading">
-                {t('From data points.')} <br />
-                {t('To a clearer story.')}
-              </h2>
-            </div>
-            <p>
-              {t(
-                '{count} analysis capabilities, built into your charts. Find turning points, compare against a target, or show what contributes most. Each finding stays connected to the data and configuration behind it.',
-                { count: analysisCount },
-              )}
-            </p>
-          </Reveal>
-          <AnnotationShowcase />
-          <div className={styles.analysisFooter}>
-            <span>
-              {t('Multiple visualizations. {annotations} ways to bring the findings into focus.', {
-                annotations: analysisCount,
-              })}
-            </span>
-            <Link href="/examples/annotations" className={styles.secondaryButton}>
-              {t('Explore analysis capabilities')}{' '}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+          <nav className={styles.analysisLinks} aria-label={t('Example libraries')}>
+            <Link href="/examples/methods">
+              <strong>{methods.length}</strong>
+              {t('Analysis methods')} <ArrowUpRight size={16} aria-hidden="true" />
+              <span>{t('Find patterns in data')}</span>
             </Link>
-          </div>
-        </div>
+            <Link href="/examples/annotations">
+              <strong>{annotationCount}</strong>
+              {t('Analysis annotations')} <ArrowUpRight size={16} aria-hidden="true" />
+              <span>{t('Mark evidence on a chart')}</span>
+            </Link>
+          </nav>
+        </Reveal>
+        <AnalysisShowcase examples={analysisCases(locale)} />
       </section>
       <section className={styles.appearance} id="themes" aria-labelledby="themes-heading">
         <div className={styles.section}>

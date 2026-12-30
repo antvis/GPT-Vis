@@ -76,6 +76,7 @@ checkChartOptions(charts);
 
 const { methods, methodGroups } = require(join(site, 'app/examples/methods/catalog.ts'));
 const { scenarios } = require(join(site, 'app/examples/methods/scenarios.ts'));
+const { analysisCases } = require(join(site, 'app/components/home/analysis-cases.ts'));
 const ids = methods.map(({ id }) => id);
 assert.equal(methods.length, 30);
 assert.equal(
@@ -84,6 +85,25 @@ assert.equal(
 );
 const en = scenarios('en');
 const zh = scenarios('zh');
+for (const [locale, scenariosById] of Object.entries({ en, zh })) {
+  const examples = analysisCases(locale);
+  assert.deepEqual(
+    examples.map(({ topic }) => topic),
+    methodGroups.map(({ name }) => name[locale]),
+    'The homepage must cover each analysis topic in catalog order',
+  );
+  assert.equal(new Set(examples.map(({ chart }) => chart.type)).size, examples.length);
+  for (const { id, chart, layers } of examples) {
+    const source = scenariosById[id].json;
+    assert.deepEqual(chart.data, source.data, id);
+    assert.deepEqual(
+      layers.flatMap(({ marks }) => marks.map((mark) => mark.type)).sort(),
+      (source.annotations ?? []).map((mark) => mark.type).sort(),
+      `${id}: the homepage controls must cover all annotations`,
+    );
+  }
+}
+
 function numbers(value) {
   if (value && typeof value === 'object') return Object.values(value).flatMap(numbers);
   return typeof value === 'number' ? [value] : [];
