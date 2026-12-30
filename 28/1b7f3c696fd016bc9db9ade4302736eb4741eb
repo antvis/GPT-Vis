@@ -1,0 +1,45 @@
+site/app/components/home/CommunitySection.tsx
+  s_9e1be5a0bfe3fb::t_0473c1f34eb317 12-15,19-20,25-26,41,147
+  s_9e1be5a0bfe3fb::t_b87b5814808500 21-24,34-38,125-144,151-162
+site/scripts/github-stats.test.mjs
+  s_9e1be5a0bfe3fb::t_235c8d1e5f9e17 1-30,34-40,43-45
+  s_9e1be5a0bfe3fb::t_7bf2414c30185f 31-33,41-42
+site/app/PageContent.tsx
+  s_9e1be5a0bfe3fb::t_a2717f12b4a147 2,188
+site/scripts/github-stats.mjs
+  s_9e1be5a0bfe3fb::t_3c206692d79226 1-47,51-61,67
+  s_9e1be5a0bfe3fb::t_7bf2414c30185f 48-50,62-66
+site/package.json
+  s_9e1be5a0bfe3fb::t_3c206692d79226 10-11
+site/app/components/home/community.module.css
+  s_9e1be5a0bfe3fb::t_0473c1f34eb317 266-274,369
+  s_9e1be5a0bfe3fb::t_3dce39a8f9de34 68,361-368
+site/.gitignore
+  s_9e1be5a0bfe3fb::t_3c206692d79226 43-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "281b7f3c696fd016bc9db9ade4302736eb4741eb",
+  "prompts": {},
+  "sessions": {
+    "s_9e1be5a0bfe3fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c182-fb16-7992-8b78-5ac8c7fc965e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0473c1f34eb317": 9,
+    "t_235c8d1e5f9e17": 9,
+    "t_3c206692d79226": 9,
+    "t_3dce39a8f9de34": 9,
+    "t_7bf2414c30185f": 9,
+    "t_a2717f12b4a147": 9,
+    "t_b87b5814808500": 9,
+    "t_e4fd0efc3942e5": 9
+  }
+}
