@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import * as agentRetryCost from '../../content/gallery/cases/agent-retry-cost';
 import agentRetryCostPreview from '../../content/gallery/cases/agent-retry-cost/preview.webp';
+import * as autumnCityClimate from '../../content/gallery/cases/autumn-city-climate';
+import autumnCityClimatePreview from '../../content/gallery/cases/autumn-city-climate/preview.webp';
 import * as bfclToolCallingGap from '../../content/gallery/cases/bfcl-tool-calling-gap';
 import bfclToolCallingGapPreview from '../../content/gallery/cases/bfcl-tool-calling-gap/preview.webp';
 import * as busWait from '../../content/gallery/cases/bus-wait';
@@ -231,6 +233,7 @@ const cases = {
   'agent-retry-cost': [agentRetryCost, agentRetryCostPreview],
   'steam-indie-pricing': [steamIndiePricing, steamIndiePricingPreview],
   'demo-community-report': [demoCommunityReport, demoCommunityReportPreview],
+  'autumn-city-climate': [autumnCityClimate, autumnCityClimatePreview],
   'demo-retail-dashboard': [demoRetailDashboard, demoRetailDashboardPreview],
   'energy-transition-paths': [energyTransitionPaths, energyTransitionPathsPreview],
   'jersey-city-bike-peaks': [jerseyCityBikePeaks, jerseyCityBikePeaksPreview],
