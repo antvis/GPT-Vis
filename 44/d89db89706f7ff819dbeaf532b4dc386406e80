@@ -7,6 +7,7 @@ site/app/PageContent.tsx
   s_6a8f760b19c158::t_7b680d3f51c508 69
   s_6a8f760b19c158::t_b6af5829f1c9f9 76-78
   s_6a8f760b19c158::t_b34f8f6b23dd62 1,42,70,72-73,75,79,81-82
+  s_6a8f760b19c158::t_779dc72df0cad5 74
 site/app/home.module.css
   s_6a8f760b19c158::t_26017389ed7477 34,151,154-155,158-159,170,206-207,212,214-216,220-222,226,390,392,396,434,470,473,476
   s_6a8f760b19c158::t_ff637e3a779d5d 39-40,62,71,76
@@ -18,6 +19,7 @@ site/app/home.module.css
   s_6a8f760b19c158::t_dfba4f5e1aa94d 67,397,409-411
   s_6a8f760b19c158::t_567b6d01584b4d 235-236
   s_6a8f760b19c158::t_b681e7dc7ae7a9 160,237
+  s_6a8f760b19c158::t_950a6d3e5117c2 393
 site/messages/zh.json
   s_6a8f760b19c158::t_b178788895f7f8 128-130
   s_6a8f760b19c158::t_371dca5694662e 124-125,132-133
@@ -64,7 +66,9 @@ site/app/components/home/hero-artwork.module.css
     "t_567b6d01584b4d": 6,
     "t_731abb79294040": 6,
     "t_74b19fc1bfc430": 6,
+    "t_779dc72df0cad5": 9,
     "t_7b680d3f51c508": 9,
+    "t_950a6d3e5117c2": 9,
     "t_a45ae351a765a3": 3,
     "t_b178788895f7f8": 6,
     "t_b34f8f6b23dd62": 2,
