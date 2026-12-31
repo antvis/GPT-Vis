@@ -1,0 +1,49 @@
+__tests__/annotation/runtime/g2.test.ts
+  s_14295d97eafc91::t_eeffde9f29a90c 1592-1650
+__tests__/theme/g2.test.ts
+  s_14295d97eafc91::t_f3623447817499 2,9-40
+__tests__/visual/annotations/last/annotation-last-line-series-dark.ts
+  s_14295d97eafc91::t_c5c094fb92cc6d 1-7
+__tests__/visual/annotations/max-x/annotation-max-x-scatter-tied-boundary.ts
+  s_14295d97eafc91::t_42815c5c469c26 1-25
+src/annotation/components/first.ts
+  s_14295d97eafc91::t_085db1625ba861 13
+src/annotation/components/highlight.ts
+  s_14295d97eafc91::t_47119b649f5fb9 74-75,86,95,289,315,393-397,414-415,423-427,446,453,457
+src/annotation/components/last.ts
+  s_14295d97eafc91::t_8399d744556694 20
+src/annotation/components/max-x.ts
+  s_14295d97eafc91::t_d31e516b839f6f 12
+src/annotation/components/max-y.ts
+  s_14295d97eafc91::t_23ba991644c330 12
+src/annotation/components/min-x.ts
+  s_14295d97eafc91::t_6efd0abbfd2bee 12
+src/annotation/components/min-y.ts
+  s_14295d97eafc91::t_42dee6545c9801 12
+src/annotation/components/peak.ts
+  s_14295d97eafc91::t_9583dbbd461f4e 14
+src/annotation/components/valley.ts
+  s_14295d97eafc91::t_9c678e27e5ddaf 14
+src/annotation/label.ts
+  s_14295d97eafc91::t_637a28ddc2dbf3 1,29-30,249-250,257,270-274
+src/annotation/runtime/g2.ts
+  s_14295d97eafc91::t_71e229333e3f91 15,626-627,629
+src/theme/annotation.ts
+  s_14295d97eafc91::t_6c548dd44e01d2 1,130-137,168-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "9c755435b8738cb17f0d57c43bc45396e3d4ceca",
+  "prompts": {},
+  "sessions": {
+    "s_14295d97eafc91": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0a0-b987-7190-96a3-0ed490b585ad",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "interstellarmt <787982239@qq.com>"
+    }
+  }
+}
