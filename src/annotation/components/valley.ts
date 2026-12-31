@@ -11,6 +11,7 @@ export const valley: AnnotationComponent<'valley', 'g2'> = {
         .flatMap((row) =>
           highlight.create({
             scope: 'observation',
+            labelRole: 'value',
             data: [row],
             label:
               annotation.label ??

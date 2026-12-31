@@ -9,6 +9,7 @@ export const maxX: AnnotationComponent<'maxX', 'g2'> = {
         (row) =>
           highlight.create({
             scope: 'observation',
+            labelRole: 'value',
             data: [row],
             label:
               annotation.label ??

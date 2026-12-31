@@ -17,6 +17,7 @@ export const last: AnnotationComponent<'last', 'g2'> = {
       return targets.flatMap((row) => {
         const highlights = highlight.create({
           scope: 'observation',
+          labelRole: 'value',
           data: [row],
           label:
             annotation.label ??

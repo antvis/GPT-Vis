@@ -1589,6 +1589,65 @@ describe('G2 native annotation adapter', () => {
     expect(center(draw()[0][0])).toEqual([20, 60]);
   });
 
+  it('uses the native series color for each last observation and keeps label overrides', () => {
+    const data = [
+      { x: 4, y: 6, group: 'A' },
+      { x: 4, y: 3, group: 'B' },
+    ];
+    const { chart, draw, marks } = setup(data, { view: true });
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'line',
+      chart,
+      annotations: [{ type: 'last', style: { labelFill: '#123456', labelFontSize: 15 } }],
+      mapping: { x: 'x', y: 'y', series: 'group', data },
+      themeObject: theme,
+    });
+    const colors = ['#214ece', '#a02281'];
+    draw(
+      data,
+      [],
+      undefined,
+      undefined,
+      colors.map((color) => ({ color })),
+    );
+    const labels = marks().flatMap((mark) => mark.labels);
+    expect(labels.map((label) => label.text())).toEqual(['A: 6', 'B: 3']);
+    expect(labels.map((label) => label.connectorStroke())).toEqual(colors);
+    expect(labels.map((label) => label.annotationColors().colors[0])).toEqual(colors);
+    expect(labels[0]).toMatchObject({
+      fill: '#123456',
+      fontSize: 15,
+      backgroundStrokeOpacity: 0,
+      backgroundLineWidth: 1,
+    });
+  });
+
+  it('keeps a single observation distinct from multi-target explanations and rank labels', () => {
+    const data = [
+      { x: 4, y: 6 },
+      { x: 8, y: 3 },
+    ];
+    const { chart, draw, marks } = setup(data);
+    bindAnnotations({
+      renderer: 'g2',
+      chartType: 'scatter',
+      chart,
+      annotations: [
+        { type: 'highlight', data: { x: 4 }, label: 'Focus' },
+        { type: 'highlight', data, label: 'Together' },
+        { type: 'topN', n: 1, label: 'Rank' },
+      ],
+      mapping: { x: 'x', y: 'y', data },
+      themeObject: theme,
+    });
+    draw(data, [[[40, 40]], [[80, 70]]]);
+    const labels = marks().flatMap((mark) => mark.labels);
+    expect(
+      Object.fromEntries(labels.map((label) => [label.text(), label.backgroundStrokeOpacity])),
+    ).toEqual({ Focus: 0, Together: 1, Rank: 1 });
+  });
+
   it('places group notes independently of missing observations and follows visibility and resize', () => {
     const data = [
       { x: 2, y: NaN, group: 'A' },

@@ -71,7 +71,8 @@ type HighlightScope =
   | { observations: ReadonlySet<object>; series: ReadonlySet<object> };
 
 // Computed targets retain observation identity and explicitly declare their emphasis scope.
-const computedHighlights = new WeakMap<object, HighlightScope>();
+type HighlightIntent = { scope: HighlightScope; labelRole?: 'value' };
+const computedHighlights = new WeakMap<object, HighlightIntent>();
 
 type HighlightConfig<T extends object> = Omit<
   Extract<Annotation, { type: 'highlight' }>,
@@ -82,7 +83,7 @@ type HighlightConfig<T extends object> = Omit<
 
 /** Create configurations for later merging and drawing; empty selections are a no-op. */
 function createHighlight<T extends object>(
-  options: Omit<HighlightConfig<T>, 'type'> & { scope: HighlightScope },
+  options: Omit<HighlightConfig<T>, 'type'> & HighlightIntent,
 ): HighlightConfig<T>[] {
   if (Array.isArray(options.data) && !options.data.length) return [];
   const annotation = {
@@ -91,7 +92,7 @@ function createHighlight<T extends object>(
     label: options.label,
     style: options.style,
   };
-  computedHighlights.set(annotation, options.scope);
+  computedHighlights.set(annotation, { scope: options.scope, labelRole: options.labelRole });
   return [annotation];
 }
 
@@ -285,7 +286,7 @@ function splitLineHighlights<T extends object>(selections: Selection<T>[], field
   const points: Selection<T>[] = [];
   for (const selection of selections) {
     const { annotation, targets } = selection;
-    const scope = computedHighlights.get(annotation);
+    const scope = computedHighlights.get(annotation)?.scope;
     if (scope === 'element') continue;
     if (scope === 'series') {
       series.push(selection);
@@ -311,7 +312,7 @@ function splitLineHighlights<T extends object>(selections: Selection<T>[], field
 
 function computedObservations<T extends object>(selection: Selection<T>): Selection<T>[] {
   const { annotation, targets } = selection;
-  const scope = computedHighlights.get(annotation);
+  const scope = computedHighlights.get(annotation)?.scope;
   if (scope === 'observation') return [selection];
   if (typeof scope !== 'object') return [];
   const observations = targets.filter(({ rows }) =>
@@ -389,6 +390,11 @@ function createHighlightLabels<T extends object>(
       const note = groupLabels.has(annotation);
       const pie = context.chartType === 'pie';
       const connect = labelConnectors.get(annotation);
+      // A computed selection can target one row but describe a rank, range or aggregate.
+      const intent = computedHighlights.get(annotation);
+      const observation = intent
+        ? intent.labelRole === 'value'
+        : !pie && context.chartType !== 'heatmap' && rows.length === 1;
       const index = connect ? connectorIndex++ : 0;
       let anchors: Point[] = [];
       let bracket: ConnectorShape | undefined;
@@ -405,6 +411,8 @@ function createHighlightLabels<T extends object>(
         ),
       ];
       const [py, px] = defaults.labels.highlight.padding;
+      const groupKey = defaults.groupKey;
+      const groupWidth = () => getLabelColorWidth(colors(), groupKey);
       const textStyle = context.getTextStyle(annotation);
       return context.createMark(
         { ...annotation, data: row },
@@ -412,7 +420,11 @@ function createHighlightLabels<T extends object>(
           nativeType: 'point',
           style: { fill: 'none', stroke: 'none' },
           label: {
-            connectorStroke: annotation.style?.stroke ?? defaults.stroke,
+            ...(observation
+              ? defaults.observationLabel(annotation.style, !!context.mapping.series, () =>
+                  context.color(row),
+                )
+              : { connectorStroke: annotation.style?.stroke ?? defaults.stroke }),
             ...(connect
               ? {
                   annotationBracket: () => bracket,
@@ -431,18 +443,18 @@ function createHighlightLabels<T extends object>(
             ...(note
               ? {
                   annotationNote: true,
-                  annotationColors: colors,
+                  annotationColors: () => ({ colors: colors(), key: groupKey }),
                   connector: false,
                   position: 'inside',
                   textAlign: 'right',
                   textBaseline: 'top',
                   dx: -px,
                   dy: py,
-                  backgroundPadding: () => [py, px, py, px + getLabelColorWidth(colors())],
+                  backgroundPadding: () => [py, px, py, px + groupWidth()],
                   wordWrapWidth: () =>
                     Math.max(
                       annotation.style?.labelFontSize ?? defaults.labelFontSize,
-                      textStyle.wordWrapWidth() - getLabelColorWidth(colors()),
+                      textStyle.wordWrapWidth() - groupWidth(),
                     ),
                 }
               : {}),

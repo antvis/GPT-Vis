@@ -12,7 +12,7 @@ import type { getThemeObject } from '../../theme/g2';
 import type { ChartType, TooltipConfig } from '../../types';
 import type { Annotation, AnnotationData } from '../../types/annotation';
 import type { ConnectorShape } from '../components/connector';
-import { drawLabelColors } from '../label';
+import { drawLabelColors, type LabelColors } from '../label';
 import {
   pixelTolerance,
   placeLabel,
@@ -623,16 +623,10 @@ export function bindAnnotations<T extends object>(
     );
     for (const card of placed) {
       drawLabelLeader(card, obstacles);
-      const colors = card.label.getAttribute('annotationColors') as string[] | undefined;
-      if (!colors?.length) continue;
+      const keys = card.label.getAttribute('annotationColors') as LabelColors | undefined;
+      if (!keys) continue;
       card.label.querySelector('.annotation-label-colors')?.remove();
-      drawLabelColors(
-        card.label,
-        document,
-        colors,
-        measureLabel(card.label),
-        defaults.labels.highlight.padding[1],
-      );
+      if (keys.colors.length) drawLabelColors(card.label, document, keys, measureLabel(card.label));
     }
     return labels;
   };

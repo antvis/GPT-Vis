@@ -1,9 +1,42 @@
 import { describe, expect, it } from 'vitest';
+import { getAnnotationStyle } from '../../src/theme/annotation';
 import { getThemeObject } from '../../src/theme/g2';
 import type { SeriesLineStyle } from '../../src/types';
 import { CHART_STYLE_DEFAULTS } from '../../src/util/tokens';
 
 const base = { id: 'test', label: 'Test' } as const;
+
+describe('G2 observation labels', () => {
+  const { observationLabel, labels } = getAnnotationStyle(
+    getThemeObject('line', 'dark', { backgroundColor: '#282a31' }),
+  );
+
+  it('keeps the same footprint with a series key and resolves the color at draw time', () => {
+    let source = '#123456';
+    const label = observationLabel(undefined, true, () => source);
+    expect(label.backgroundFill).toBe('#282a31');
+    expect(label.backgroundStrokeOpacity).toBe(0);
+    const [top, right, bottom, left] = label.backgroundPadding!;
+    const [py, px] = labels.highlight.padding;
+    expect([top, bottom, left + right]).toEqual([py, py, px * 2]);
+    const { key } = label.annotationColors!();
+    expect(key.inset + key.width + key.gap).toBe(left);
+    expect(label.connectorStroke()).toBe(source);
+    source = '#fedcba';
+    expect(label.annotationColors!().colors).toEqual([source]);
+    expect(label.connectorStroke()).toBe(source);
+  });
+
+  it('respects local paint and omits keys on ungrouped observations', () => {
+    const source = () => '#123456';
+    const label = observationLabel({ stroke: '#fe8', fill: '#258' }, false, source);
+    expect(label.annotationColors).toBeUndefined();
+    expect(label.backgroundPadding).toBeUndefined();
+    expect(label.connectorStroke()).toBe('#fe8');
+    expect(observationLabel({ fill: '#258' }, false, source).connectorStroke()).toBe('#258');
+    expect(observationLabel({ fill: 'none' }, false, source).connectorStroke()).toBe(source());
+  });
+});
 
 describe('G2 line mark styles', () => {
   const theme = { ...base, style: { mark: { line: { lineDash: [3, 2] } } } };
