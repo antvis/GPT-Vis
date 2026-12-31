@@ -1,4 +1,4 @@
-import type { getAnnotationDefaults } from '../theme/annotation';
+import type { getAnnotationDefaults, getAnnotationStyle } from '../theme/annotation';
 import type { ConnectorShape } from './components/connector';
 import type { Box, Point } from './layout';
 import type { AnnotationResult, RendererAnnotation } from './registry';
@@ -26,8 +26,8 @@ export const cellEndpointLabels = new WeakSet<object>();
 /** Group explanations identify their selected native colors without adding public options. */
 export const groupLabels = new WeakSet<object>();
 
-const colorSize = 10;
-const colorGap = 6;
+type ColorKey = ReturnType<typeof getAnnotationStyle>['groupKey'];
+export type LabelColors = { colors: string[]; key: ColorKey };
 
 type Defaults = ReturnType<typeof getAnnotationDefaults>;
 
@@ -246,17 +246,16 @@ export function bindLabels(
 }
 
 /** Reserve space inside the measured card, so color keys participate in label avoidance. */
-export function getLabelColorWidth(colors: string[]) {
-  return colors.length * (colorSize + colorGap);
+export function getLabelColorWidth(colors: string[], key: ColorKey) {
+  return colors.length * (key.width + key.gap);
 }
 
 /** Native canvas color keys stay inside their label and share its movement and cleanup. */
 export function drawLabelColors(
   label: Pick<LabelElement, 'appendChild'>,
   scene: Scene,
-  colors: string[],
+  { colors, key }: LabelColors,
   box: Box,
-  padding: number,
 ) {
   const keys = scene.createElement('g', {
     className: 'annotation-label-colors',
@@ -268,11 +267,11 @@ export function drawLabelColors(
       scene.createElement('rect', {
         className: 'annotation-label-color',
         style: {
-          x: box.x + padding + index * (colorSize + colorGap),
-          y: box.y + (box.height - colorSize) / 2,
-          width: colorSize,
-          height: colorSize,
-          radius: 2,
+          x: box.x + key.inset + index * (key.width + key.gap),
+          y: box.y + (box.height - key.height) / 2,
+          width: key.width,
+          height: key.height,
+          radius: key.radius,
           fill,
           stroke: 'none',
           pointerEvents: 'none',

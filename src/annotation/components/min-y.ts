@@ -9,6 +9,7 @@ export const minY: AnnotationComponent<'minY', 'g2'> = {
         (row) =>
           highlight.create({
             scope: 'observation',
+            labelRole: 'value',
             data: [row],
             label:
               annotation.label ??

@@ -1,4 +1,4 @@
-import type { ChartType, ThemeStyle, VisualizationTheme } from '../types';
+import type { AnnotationStyle, ChartType, ThemeStyle, VisualizationTheme } from '../types';
 import { CHART_FONT_FAMILY, CHART_STYLE_DEFAULTS, getChartVisualTokens } from '../util/tokens';
 import type { getThemeObject } from './g2';
 import { mergeTheme } from './merge';
@@ -127,6 +127,14 @@ export function getAnnotationStyle({ theme, mark, point }: ReturnType<typeof get
   const palette = theme.category10 as string[];
   const visual = getChartVisualTokens(theme.type);
   const tooltip = (theme.tooltip?.css as Record<string, Record<string, unknown>>)['.g2-tooltip'];
+  const labels = getLabelStyles({
+    surface: (tooltip['background-color'] ?? visual.tooltipBackground) as string,
+    border: (theme.axis?.lineStroke ?? visual.tooltipBorder) as string,
+    accent: palette[0],
+    text: theme.label?.fill as string,
+    fontWeight: (theme.label?.fontWeight ?? 400) as number | 'normal' | 'bold',
+    radius: Number.parseFloat(String(tooltip['border-radius'] ?? 6)),
+  });
   return {
     palette,
     directions: {
@@ -157,13 +165,33 @@ export function getAnnotationStyle({ theme, mark, point }: ReturnType<typeof get
       theme.axis?.labelFontFamily ??
       CHART_FONT_FAMILY) as string,
     labelFontSize: (theme.label?.fontSize ?? theme.axis?.labelFontSize ?? 12) as number,
-    labels: getLabelStyles({
-      surface: (tooltip['background-color'] ?? visual.tooltipBackground) as string,
-      border: (theme.axis?.lineStroke ?? visual.tooltipBorder) as string,
-      accent: palette[0],
-      text: theme.label?.fill as string,
-      fontWeight: (theme.label?.fontWeight ?? 400) as number | 'normal' | 'bold',
-      radius: Number.parseFloat(String(tooltip['border-radius'] ?? 6)),
-    }),
+    labels,
+    groupKey: { width: 10, height: 10, radius: 2, gap: 6, inset: labels.highlight.padding[1] },
+    observationLabel(
+      style: AnnotationStyle<'highlight'> | undefined,
+      grouped: boolean,
+      sourceColor: () => string,
+    ) {
+      const fill =
+        style?.fill === 'none' || style?.fill === 'transparent' ? undefined : style?.fill;
+      const color = () => style?.stroke ?? fill ?? sourceColor();
+      const [py, px] = labels.highlight.padding;
+      const key = { width: 3, height: 10, radius: 1, gap: 5, inset: 3 };
+      // Fit the key inside the existing padding, preserving the measured label width.
+      const left = key.inset + key.width + key.gap;
+      return {
+        backgroundFill: theme.view?.viewFill ?? visual.background,
+        backgroundFillOpacity: 0.93,
+        // Removing the stroke changes G2's measured bounds for tied observations.
+        backgroundStrokeOpacity: 0,
+        backgroundRadius: 0,
+        connectorStroke: color,
+        connectorStrokeOpacity: 0.7,
+        ...(grouped && {
+          backgroundPadding: [py, 2 * px - left, py, left],
+          annotationColors: () => ({ colors: [color()], key }),
+        }),
+      };
+    },
   };
 }

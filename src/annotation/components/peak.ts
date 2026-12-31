@@ -11,6 +11,7 @@ export const peak: AnnotationComponent<'peak', 'g2'> = {
         .flatMap((row) =>
           highlight.create({
             scope: 'observation',
+            labelRole: 'value',
             data: [row],
             label:
               annotation.label ??
