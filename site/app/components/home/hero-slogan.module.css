@@ -1,7 +1,6 @@
 .headline {
   margin: 0;
-  overflow: hidden;
-  font-size: clamp(48px, 6.2vw, 80px);
+  font-size: 56px;
   font-weight: 700;
   line-height: 1.06;
 }
@@ -11,19 +10,19 @@
   padding-block-end: 0.13em;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1100px) and (min-height: 821px) {
   .headline {
     font-size: 72px;
     line-height: 1.04;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 580px) {
   .headline {
-    font-size: 56px;
+    font-size: 40px;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 370px) {
   .headline {
-    font-size: clamp(36px, 10.8vw, 44px);
+    font-size: 32px;
   }
 }
