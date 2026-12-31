@@ -1,9 +1,9 @@
 :HL["/_next/static/css/4cb15b9c9de458c4.css","style"]
-:HL["/_next/static/css/3361102813766e29.css","style"]
+:HL["/_next/static/css/f0e1f9169b8332ef.css","style"]
 :HL["/_next/static/css/44b0b063654daf21.css","style"]
 :HL["/_next/static/css/3e829040fbf9c3a7.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"seeconf-2026-104","s":["collections","contribute"]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"gallery","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":262256,"c":"$Q2"}]]
-0:{"b":"w0gyHdMKuS9vz_RtLoWnD","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"eFAwgkrg3fbJdiYQEVf31","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
