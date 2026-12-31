@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Braces, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, Palette } from 'lucide-react';
 import github from '../public/github-stats.json';
 import { GenerationDemo } from './components/GenerationDemo';
 import { analysisCases } from './components/home/analysis-cases';
@@ -6,7 +6,6 @@ import { AnalysisShowcase } from './components/home/AnalysisShowcase';
 import { CommunitySection } from './components/home/CommunitySection';
 import { HeadingArtwork } from './components/home/HeadingArtwork';
 import { HeroArtwork } from './components/home/HeroArtwork';
-import { HeroGuides } from './components/home/HeroGuides';
 import { HeroSlogan } from './components/home/HeroSlogan';
 import { IntegrationOptions } from './components/home/IntegrationOptions';
 import { Reveal } from './components/home/Reveal';
@@ -38,10 +37,9 @@ export default function Home({ locale }: { locale: Locale }) {
   return (
     <main className={styles.page} id="main-content">
       <section className={styles.hero} aria-labelledby="hero-heading">
-        <HeroGuides className={styles.heroGuides} />
         <div className={styles.heroCopy}>
           <div className={styles.slogan}>
-            <p className={styles.eyebrow}>{t('OPEN-SOURCE VISUALIZATION FOR AI')}</p>
+            <p className={styles.eyebrow}>{t('Open-source visual analytics for AI agents')}</p>
             <HeroSlogan locale={locale} />
             {latestRelease && (
               <Link
@@ -57,38 +55,34 @@ export default function Home({ locale }: { locale: Locale }) {
             )}
           </div>
           <p className={styles.heroDescription}>
-            {t(
-              'Ask your assistant for a chart, or bring live visualizations into your app. Render multiple visualization types as your model responds, from statistical charts to relationship graphs, tables, and summaries. Style them all with one theme.',
-            )}{' '}
+            {t('Use AVA to spot trends, anomalies, and top contributors.')}{' '}
+            <span>{t('GPT-Vis marks the evidence on interactive charts.')}</span>
           </p>
           <div className={styles.actions}>
             <a href="#integrate" className={styles.primaryButton}>
-              {t('Use with your agent')} <ArrowRight className="size-4" aria-hidden="true" />
+              {t('Set up Agent Skill')} <ArrowRight className="size-4" aria-hidden="true" />
             </a>
             <Link href="/docs/quickstart" className={styles.secondaryButton}>
-              {t('Build with the SDK')} <ArrowUpRight className="size-4" aria-hidden="true" />
+              {t('Use the SDK')} <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <p className={styles.heroFootnote}>
-            {t('Use in desktop assistants, coding agents, and editors that support Skills.')}{' '}
-          </p>
+          <nav className={styles.heroLinks} aria-label={t('Explore GPT-Vis')}>
+            <Link href="/examples">
+              <ChartNoAxesCombined size={15} aria-hidden="true" /> {t('Charts')}
+            </Link>
+            <Link href="/examples/annotations">
+              <strong>{t('{count} annotations', { count: annotationCount })}</strong>
+            </Link>
+            <Link href="/examples/methods">
+              <strong>{t('{count} methods', { count: methods.length })}</strong>
+            </Link>
+            <Link href="/themes">
+              <Palette size={15} aria-hidden="true" /> {t('Themes')}
+            </Link>
+          </nav>
         </div>
-        <HeroArtwork />
+        <HeroArtwork locale={locale} />
       </section>
-      <div className={styles.proofStrip}>
-        <span>{t('Multiple chart types')}</span>
-        <span>
-          <Braces className="size-4" aria-hidden="true" />
-          Syntax & JSON
-        </span>
-        <span>
-          <Sparkles className="size-4" aria-hidden="true" />
-          {t('Agent Skill included')}{' '}
-        </span>
-        <span>
-          {t('Built on')} <strong>G2 · G6 · T8</strong>
-        </span>
-      </div>
       <section className={styles.section} id="integrate" aria-labelledby="integrate-heading">
         <Reveal className={styles.sectionHeading} data-wash="sage">
           <div>
